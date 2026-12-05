@@ -155,9 +155,14 @@ of GC, rather than equality of the trees stored at the two pointers. -/
 theorem eqResult_word (cfg : Builtins) (p q : Ptr) :
     C.encodePtr (eqResult cfg p q) =
       if C.encodePtr p = C.encodePtr q then (cfg.truth : Int) else 0 := by
-  have equivalent : C.encodePtr p = C.encodePtr q ↔ p = q :=
-    ⟨C.encodePtr_injective, congrArg C.encodePtr⟩
-  simp [eqResult, equivalent, C.encodePtr]
+  by_cases same : p = q
+  · subst q
+    simp [eqResult, C.encodePtr]
+  · have different : C.encodePtr p ≠ C.encodePtr q := by
+      intro eq
+      exact same (C.encodePtr_injective eq)
+    rw [if_neg different]
+    simp [eqResult, same, C.encodePtr]
 
 /-- Source sharing yields T; the exact compacted heap yields NIL under the same
 language EQ primitive, although the result still represents the same tree. -/
