@@ -12,6 +12,9 @@ import SectorLisp.RightExample
 import SectorLisp.MixedGC
 import SectorLisp.GcBounds
 import SectorLisp.MixedExample
+import SectorLisp.GcPolicy
+import SectorLisp.GcInt32
+import SectorLisp.GcFinite
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -51,3 +54,16 @@ import SectorLisp.MixedExample
 #print axioms SectorLisp.C.mixed_shared_run
 #print axioms SectorLisp.C.mixed_shared_then_move
 #print axioms SectorLisp.C.mixed_shared_ram
+#print axioms SectorLisp.C.policy_carFirst
+#print axioms SectorLisp.C.policy_cdrFirst
+#print axioms SectorLisp.C.policy_complete_trace
+#print axioms SectorLisp.C.policy_gc_total_preserves
+#print axioms SectorLisp.C.checked_gc_erases
+#print axioms SectorLisp.C.checked_gc_events
+#print axioms SectorLisp.C.checked_gc_output
+#print axioms SectorLisp.C.checked_gc_refines
+#print axioms SectorLisp.C.gc_int32_checked
+#print axioms SectorLisp.C.policy_gc_finite
+#print axioms SectorLisp.C.alternating_shared_runs
+#print axioms SectorLisp.C.mixed_shared_checked
+#print axioms SectorLisp.C.mixed_shared_int32

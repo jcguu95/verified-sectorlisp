@@ -44,7 +44,7 @@ theorem mixed_shared_checked :
       ⟨sharedCollectedMemory, -14, -8⟩ mixedEvents 4 := by
   have closed : OldClosed sharedHeap 0 := by intro a p q ha; omega
   exact gc_int32_checked shared_source_layout closed (by decide) shared_source_fresh
-    shared_represents (by decide) (by decide) mixed_shared_run
+    shared_represents (by decide) (by simp [AtomsFit32, sharedValue]) mixed_shared_run
 
 theorem mixed_shared_int32 : Events32 mixedEvents := checked_gc_events mixed_shared_checked
 

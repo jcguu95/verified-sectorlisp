@@ -16,8 +16,9 @@ At Eval entry, A saves the allocation frontier. After evaluation, B is the
 frontier. Gc traverses the result: pointers x < A are newly allocated cells and
 are recursively copied; atoms and old cells are unchanged. Copying has no
 forwarding table. Returned references are preadjusted by A-B, then the copying
-buffer is moved back with the final loop. Source/target separation, finite C
-RAM and stack capacity are preconditions still to be formalized.
+buffer is moved back with the final loop. Later modules formalize source
+preservation, overlapping moves, finite RAM, integer and parameterized frame
+capacity; actual ABI/machine stack execution remains open.
 
 The experiment gives:
 
@@ -78,17 +79,17 @@ The model uses upward-growing natural-number addresses and an immutable source;
 the C implementation uses downward-growing negative word offsets and one RAM.
 Source cells are retained in these initial modules. The later WordMove and
 Staging modules model the actual predecrement epilogue and its physical layout;
-the recursive Gc-to-layout correspondence remains to be proved. See c-staging.md.
+the later RecursiveGC, RightGC and MixedGC modules establish the live recursive
+Gc-to-layout correspondence. See gc-traces.md for the policy/resource extension.
 
-For a clean tree-language evaluator theorem, restrict EQ to atoms in the
-well-formed-program specification. This is a proposed verification domain,
-not an assertion that the upstream language already forbids EQ on cons cells.
-To cover every behavior that its EQ accepts, use a heap-aware semantics exposing
-allocation/collection, or a suitable nondeterministic identity specification.
+An atom-EQ tree-language theorem could provide a separate restricted-domain
+result. The active goal includes every supported EQ behavior and requires a
+heap-aware semantics exposing allocation/collection, or a suitable explicitly
+stated nondeterministic identity specification.
 Do not claim context equivalence for unrestricted EQ from tree preservation.
 
-Next: connect recursive Gc to the staged layout, derive old-region closure from
-allocation history and immutability, connect the pure evaluator, then add the 8086 instruction
+Next: derive old-region closure from evaluator allocation history and immutability,
+connect the evaluator with an address-sensitive Lisp semantics, then add the 8086 instruction
 subset and fixed bytes. Original assembly uses 16-bit segments, wraparound, BIOS
 contracts, and overlapping instruction/data regions. Its GC control flow also
 needs a separate correspondence check; C correctness alone proves no binary claim.
