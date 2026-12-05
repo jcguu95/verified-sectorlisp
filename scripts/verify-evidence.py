@@ -20,7 +20,8 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'c-staging-layout-v2', 'c-staging-example-v1', 'copy-region-v1',
              'recursive-gc-v2', 'recursive-example-v1', 'gc-mirror-v1', 'right-gc-v1',
              'right-example-v1', 'gc-trace-v1', 'mixed-gc-v2', 'gc-bounds-r1-v2',
-             'mixed-example-r1-v2', 'mixed-trace-audit-r1-v1']:
+             'mixed-example-r1-v2', 'gc-policy-r1-v2', 'gc-int32-r1-v1',
+             'gc-finite-r1-v2', 'gc-finite-audit-r1-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
@@ -95,10 +96,10 @@ report = {'isolated_recovery_verified': True, 'interactive_wordmove_proof_verifi
           'recursive_word_collector_verified': True,
           'verified_recursive_argument_orders': ['car_before_cdr', 'cdr_before_car'],
           'mixed_recursive_order_verified': True,
-          'mixed_order_policy_totality_verified': False,
+          'mixed_order_policy_totality_verified': True,
           'gc_per_access_ram_verified': True,
           'parameterized_gc_frame_budget_verified': True,
-          'gc_integer_value_bounds_verified': False,
+          'gc_integer_value_bounds_verified': True,
           'c_compiler_verified': False, 'recursion_stack_verified': False,
           'local_lean_execution': False, 'binary_verified': False}
 (root / 'evidence' / 'verification.json').write_text(json.dumps(report, indent=2) + '\n')
