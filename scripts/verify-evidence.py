@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -18,7 +19,8 @@ records = []
 for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-move-v2',
              'c-staging-layout-v2', 'c-staging-example-v1', 'copy-region-v1',
              'recursive-gc-v2', 'recursive-example-v1', 'gc-mirror-v1', 'right-gc-v1',
-             'right-example-v1', 'both-orders-audit-v1']:
+             'right-example-v1', 'gc-trace-v1', 'mixed-gc-v2', 'gc-bounds-r1-v2',
+             'mixed-example-r1-v2', 'mixed-trace-audit-r1-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
@@ -60,10 +62,33 @@ assert final_step['source_sha256'] == sha(root / 'SectorLisp/WordMove.lean')
 assert final_step['goal']['goals'] == []
 assert not any(d.get('severity') == 1 for d in final_step['diagnostics'])
 assert any(r.get('interactive_session_complete') and r['server_exit_code'] == 0 for r in rows)
-report = {'interactive_wordmove_proof_verified': True, 'interactive_lean_server_verified': True, 'verified_jobs': records, 'upstream_commit': upstream['commit'],
+recovery = json.loads((root / 'evidence/recovery-r1-verification.json').read_text())
+assert recovery['checks'] == dict.fromkeys(['source', 'checkpoint', 'artifacts', 'environment', 'old_jobs'], True)
+assert recovery['environment']['expected'] == recovery['environment']['observed']
+assert recovery['environment']['expected']['runtime'] == 'lean-4.35.0-rc3'
+assert recovery['environment']['expected']['dependencies']['Std'] == 'runtime-archive-sha256:1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997'
+assert not recovery['old_jobs']['replay']
+assert recovery['old_jobs']['disposition'] == 'independent_work_only'
+snapshot = recovery['verifier'].removeprefix('sector-lisp-source-receipt-recovery-')
+assert re.fullmatch('[0-9a-f]{40}', snapshot)
+source_manifest = subprocess.check_output(['git', 'show', snapshot + ':source-pins.sha256'], cwd=root)
+assert hashlib.sha256(source_manifest).hexdigest() == recovery['source_manifest_sha256']
+artifact_manifest = root / 'evidence/recovery-r1-artifacts.sha256'
+assert sha(artifact_manifest) == recovery['artifacts_manifest_sha256']
+receipts = [json.loads(p.read_text()) for p in (root / 'evidence').glob('*-receipt.json')]
+for line in artifact_manifest.read_text().splitlines():
+    artifact_hash, artifact_path = line.split()
+    assert any(r.get('state') == 'succeeded' and r.get('artifact_path') == artifact_path
+               and r.get('artifact_sha256') == artifact_hash for r in receipts)
+assert 'REMOTE_SESSION_READY session=' + recovery['session'] in (root / 'evidence/recovery-r1-setup.log').read_text()
+report = {'isolated_recovery_verified': True, 'interactive_wordmove_proof_verified': True, 'interactive_lean_server_verified': True, 'verified_jobs': records, 'upstream_commit': upstream['commit'],
           'recursive_word_collector_verified': True,
           'verified_recursive_argument_orders': ['car_before_cdr', 'cdr_before_car'],
-          'mixed_recursive_order_verified': False,
+          'mixed_recursive_order_verified': True,
+          'mixed_order_policy_totality_verified': False,
+          'gc_per_access_ram_verified': True,
+          'parameterized_gc_frame_budget_verified': True,
+          'gc_integer_value_bounds_verified': False,
           'c_compiler_verified': False, 'recursion_stack_verified': False,
           'local_lean_execution': False, 'binary_verified': False}
 (root / 'evidence' / 'verification.json').write_text(json.dumps(report, indent=2) + '\n')
