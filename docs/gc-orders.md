@@ -41,6 +41,7 @@ These theorems cover two fixed policies: every recursive node uses car-first,
 or every recursive node uses cdr-first. The subsequent
 [mixed-order trace milestone](gc-traces.md) permits independent orders at each
 node and proves finite-run preservation, per-access RAM bounds and a parameterized
-frame budget. Arbitrary-policy totality, integer values/operands and actual ABI
-stack lowering remain open. Compiled C, symbols, the evaluator and the pinned
+frame budget. Its subsequent policy/resource extension proves arbitrary-policy
+totality and integer values/operands under explicit atom bounds. Actual ABI
+stack lowering remains open. Compiled C, symbols, the evaluator and the pinned
 8086 binary remain unverified.

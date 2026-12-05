@@ -52,23 +52,32 @@ are retained separately.
 - **remote host checked:** The sixteen-event genuinely mixed witness and the integrated module
   audit. The isolated recovery's source/runtime/artifact checks are retained.
 
-## Policy totality and integer operands: final integrated audit pending
+## Completed milestone: policy totality and integer operands
 
 - **remote host checked:** Every order-selection policy succeeds with sufficient depth fuel from a
   valid source, rather than only quantifying over finite execution derivations.
 - **remote host checked:** Explicit atom bounds imply per-event stored/loaded values and every arithmetic
   operand/return pointer fit the specified C int range.
-- The combined `GcFinite.lean` theorem and concrete alternating-depth witness
-  are undergoing their final remote host check, followed by the whole-project audit.
+- **remote host checked:** The combined `GcFinite.lean` theorem, concrete alternating-depth
+  witness and whole-project audit. Successful jobs are `gc-policy-r1-v2`,
+  `gc-int32-r1-v1`, `gc-finite-r1-v2` and `gc-finite-audit-r1-v1`; source-bound
+  artifacts and the full dependency audit are retained in `evidence/`.
 - Keep actual ABI/machine stack lowering open for the fixed binary refinement;
   the parameterized frame-budget theorem is not a machine stack execution proof.
 
-## Subsequent milestones
+## Current milestone: evaluator semantics and preserved input invariants
 
-- Complete C sequencing and symbol-table obligations and distinguish tree
-  observations from address-sensitive `EQ` before claiming compiled-C correctness.
-- Relate the evaluator's environment/application behavior to a Lisp semantics,
-  then prove its GC calls satisfy the collector's input invariants and resources.
+- Define the evaluator's dynamic environment/application behavior with heap
+  identity visible to `EQ`; retain a separate tree-observation statement.
+- Prove allocation/collection history maintains representation, fresh frontiers,
+  old-region closure and the finite-resource conditions at every GC boundary.
+- Explicitly model supported symbols and I/O; prove pure operations separately
+  from environment contracts and do not hide BIOS behavior in a semantic premise.
+- Complete C sequencing and symbol-table obligations before claiming compiled-C
+  correctness. A word interpreter alone is not a verified C parser/compiler.
+
+## Final milestone: fixed 8086 binary refinement
+
 - Pin the actual 8086 binary and build a register/memory/BIOS model. Connect its
   collector and evaluator to the established semantic boundary. The C model's
   32-bit integers do not stand in for the binary's 16-bit machine state.

@@ -50,7 +50,8 @@ not by itself cover arbitrary recursive orders or actual machine stacks,
 symbol-table validity, the full evaluator, or 8086 execution. The fixed cdr-first
 policy is covered by the [two-order milestone](gc-orders.md); every finite mixed
 execution and its RAM accesses are covered by the [trace milestone](gc-traces.md).
-Remaining totality, integer and machine-refinement
+The trace milestone now also includes arbitrary-policy totality and explicit
+per-frame/per-event integer certificates. Remaining machine-refinement
 obligations are in [the plan](plan.md). Cons sharing and pointer-sensitive EQ
 remain outside the tree equivalence proved here; the earlier counterexample
 still applies.
