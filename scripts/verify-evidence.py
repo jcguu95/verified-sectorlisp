@@ -15,7 +15,9 @@ for name, expected in upstream['files'].items():
 
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 records = []
-for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-move-v2', 'c-staging-layout-v2', 'c-staging-example-v1', 'c-staging-milestone-audit-v1']:
+for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-move-v2',
+             'c-staging-layout-v2', 'c-staging-example-v1', 'copy-region-v1',
+             'recursive-gc-v2', 'recursive-example-v1', 'recursive-milestone-audit-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
@@ -32,7 +34,7 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
                     'source_sha256': row['source_sha256'],
                     'artifact_sha256': row['artifact_sha256'],
                     'host': row['host'], 'exit_code': row['exit_code']})
-for path in (root / 'SectorLisp').glob('*.lean'):
+for path in [root / 'SectorLisp.lean', *(root / 'SectorLisp').glob('*.lean')]:
     assert not re.search(r'\b(sorry|admit|axiom)\b', path.read_text()), str(path)
 lsp = json.loads((root / 'evidence/lean-lsp-probe-v2-receipt.json').read_text())
 assert lsp['state'] == 'succeeded' and lsp['exit_code'] == 0
@@ -58,6 +60,9 @@ assert final_step['goal']['goals'] == []
 assert not any(d.get('severity') == 1 for d in final_step['diagnostics'])
 assert any(r.get('interactive_session_complete') and r['server_exit_code'] == 0 for r in rows)
 report = {'interactive_wordmove_proof_verified': True, 'interactive_lean_server_verified': True, 'verified_jobs': records, 'upstream_commit': upstream['commit'],
+          'recursive_word_collector_verified': True,
+          'verified_recursive_argument_orders': ['car_before_cdr'],
+          'c_compiler_verified': False, 'recursion_stack_verified': False,
           'local_lean_execution': False, 'binary_verified': False}
 (root / 'evidence' / 'verification.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report, indent=2))
