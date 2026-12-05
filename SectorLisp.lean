@@ -9,6 +9,9 @@ import SectorLisp.RecursiveGC
 import SectorLisp.RecursiveExample
 import SectorLisp.RightGC
 import SectorLisp.RightExample
+import SectorLisp.MixedGC
+import SectorLisp.GcBounds
+import SectorLisp.MixedExample
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -40,3 +43,11 @@ import SectorLisp.RightExample
 #print axioms SectorLisp.C.shared_right_wordGc_runs
 #print axioms SectorLisp.C.shared_right_then_move
 #print axioms SectorLisp.C.shared_order_comparison
+#print axioms SectorLisp.C.mixed_gc_refines
+#print axioms SectorLisp.C.mixed_gc_then_move
+#print axioms SectorLisp.C.gc_run_ram_bounds
+#print axioms SectorLisp.C.gcRun_primitive_frame_bound
+#print axioms SectorLisp.C.gc_run_stack_bytes
+#print axioms SectorLisp.C.mixed_shared_run
+#print axioms SectorLisp.C.mixed_shared_then_move
+#print axioms SectorLisp.C.mixed_shared_ram
