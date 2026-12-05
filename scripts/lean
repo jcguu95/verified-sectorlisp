@@ -37,7 +37,7 @@ case "$source_file" in
   SectorLisp/HeapCompact.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC Mirror RightGC GcTrace MixedGC EvalHeap' ;;
   SectorLisp/GcBoundary.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC RecursiveExample Mirror RightGC GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact' ;;
   SectorLisp/GcBoundaryExample.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC RecursiveExample Mirror RightGC GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact GcBoundary' ;;
-  *) imports='GC Copy Resources WordMove Staging StagingExample CopyRegion RecursiveGC RecursiveExample Mirror RightGC RightExample GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite' ;;
+  *) imports='GC Copy Resources WordMove Staging StagingExample CopyRegion RecursiveGC RecursiveExample Mirror RightGC RightExample GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact GcBoundary GcBoundaryExample' ;;
 esac
 for module_name in $imports; do
   artifact=.lake/build/lib/lean/SectorLisp/$module_name.olean

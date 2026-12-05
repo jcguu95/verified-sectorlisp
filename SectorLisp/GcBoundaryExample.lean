@@ -41,12 +41,12 @@ theorem shared_heapInvariant : HeapInvariant sharedHeap 3 := by
       · subst a
         simp [sharedHeap] at hc
         rcases hc with ⟨rfl, rfl⟩
-        exact ⟨by decide, trivial⟩
+        exact ⟨by simp [OldPtr], trivial⟩
       · by_cases h2 : a = 2
         · subst a
           simp [sharedHeap] at hc
           rcases hc with ⟨rfl, rfl⟩
-          exact ⟨by decide, by decide⟩
+          exact ⟨by simp [OldPtr], by simp [OldPtr]⟩
         · simp [sharedHeap, h0, h1, h2] at hc
   · intro a ha
     have possibilities : a = 0 ∨ a = 1 ∨ a = 2 := by omega
@@ -98,7 +98,7 @@ theorem shared_can_allocate_again :
       OldAgree h (write h 4 (.cell 3, .atom 0)) 4 := by
   obtain ⟨h, valid, layout, tree, root, tail⟩ := shared_boundary_state
   have boundary := evaluator_cons_boundary valid layout
-    (p := .cell 3) (q := .atom 0) (by decide) trivial
+    (p := .cell 3) (q := .atom 0) (by simp [OldPtr]) trivial
   exact ⟨h, tree, boundary.1, boundary.2.1, boundary.2.2.1⟩
 
 end SectorLisp.C
