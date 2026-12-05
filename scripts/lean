@@ -26,6 +26,7 @@ case "$source_file" in
   SectorLisp/Mirror.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC' ;;
   SectorLisp/RightGC.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC Mirror' ;;
   SectorLisp/RightExample.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC RecursiveExample Mirror RightGC' ;;
+  SectorLisp/GcTrace.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC Mirror RightGC' ;;
   *) imports='GC Copy Resources WordMove Staging StagingExample CopyRegion RecursiveGC RecursiveExample Mirror RightGC RightExample' ;;
 esac
 for module_name in $imports; do
