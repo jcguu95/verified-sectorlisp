@@ -7,6 +7,8 @@ import SectorLisp.StagingExample
 import SectorLisp.CopyRegion
 import SectorLisp.RecursiveGC
 import SectorLisp.RecursiveExample
+import SectorLisp.RightGC
+import SectorLisp.RightExample
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -32,3 +34,9 @@ import SectorLisp.RecursiveExample
 #print axioms SectorLisp.C.wordGc_complete_preserves
 #print axioms SectorLisp.C.shared_wordGc_runs
 #print axioms SectorLisp.C.shared_recursive_then_move
+#print axioms SectorLisp.C.wordGcRight_refines
+#print axioms SectorLisp.C.right_collector_then_move
+#print axioms SectorLisp.C.wordGcRight_complete_preserves
+#print axioms SectorLisp.C.shared_right_wordGc_runs
+#print axioms SectorLisp.C.shared_right_then_move
+#print axioms SectorLisp.C.shared_order_comparison

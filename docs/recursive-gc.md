@@ -5,7 +5,8 @@ using signed word addresses. `wordGc` tests `x < frontier mark`, reads car from
 the live memory, recursively evaluates it, then reads cdr from the resulting
 memory and recursively evaluates that. `wordCons` writes cdr at `--cx`, then
 car at `--cx`, and returns the allocation address plus `A-B`. The chosen
-recursive argument order is car before cdr.
+recursive argument order is car before cdr. The subsequent
+[two-order milestone](gc-orders.md) supplies a cdr-before-car model as well.
 
 ## Established bridge
 
