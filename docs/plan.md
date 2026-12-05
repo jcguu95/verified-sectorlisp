@@ -72,7 +72,8 @@ are retained separately.
   heap, a fresh frontier and the real source-word encoding. Every mixed-order
   GC execution, and every bounded executable policy, preserves the full heap
   invariant and all caller roots older than the saved mark. The exact shared
-  witness and integrated audit are pending their final checks.
+  witness permits subsequent evaluator allocation. All four foundation modules
+  and the integrated audit passed; see [scope and evidence](evaluator-heap.md).
 - Define the evaluator's dynamic environment/application behavior with heap
   identity visible to `EQ`; retain a separate tree-observation statement.
 - Prove the evaluator maintains these invariants and its caller roots through
@@ -82,6 +83,9 @@ are retained separately.
   from environment contracts and do not hide BIOS behavior in a semantic premise.
 - Complete C sequencing and symbol-table obligations before claiming compiled-C
   correctness. A word interpreter alone is not a verified C parser/compiler.
+
+The remaining procedure, symbol/I/O and separate C/8086 source obligations are
+recorded in [the evaluator correspondence design](evaluator-semantics-design.md).
 
 ## Final milestone: fixed 8086 binary refinement
 
