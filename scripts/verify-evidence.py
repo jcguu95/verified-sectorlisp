@@ -15,7 +15,7 @@ for name, expected in upstream['files'].items():
 
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 records = []
-for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2']:
+for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'gc-milestone-audit-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
