@@ -33,7 +33,7 @@ case "$source_file" in
   SectorLisp/GcPolicy.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC Mirror RightGC GcTrace MixedGC' ;;
   SectorLisp/GcInt32.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC Mirror RightGC GcTrace MixedGC GcBounds' ;;
   SectorLisp/GcFinite.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC RecursiveExample Mirror RightGC GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32' ;;
-  *) imports='GC Copy Resources WordMove Staging StagingExample CopyRegion RecursiveGC RecursiveExample Mirror RightGC RightExample GcTrace MixedGC GcBounds MixedExample' ;;
+  *) imports='GC Copy Resources WordMove Staging StagingExample CopyRegion RecursiveGC RecursiveExample Mirror RightGC RightExample GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite' ;;
 esac
 for module_name in $imports; do
   artifact=.lake/build/lib/lean/SectorLisp/$module_name.olean

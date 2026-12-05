@@ -19,9 +19,11 @@ tree representation agrees with the input.
 `mixed_gc_then_move` starts with the original physical source and a fresh frontier;
 it derives the output layout and region rather than assuming them. The subsequent
 overlap-safe epilogue yields the original tree at the returned adjusted root.
-Peak depth is at most represented tree depth plus one. This is universal over
-finite execution derivations; it is not yet a totality theorem for every possible
-order-selection policy. Policy totality remains a separate obligation.
+Peak depth is at most represented tree depth plus one. This theorem quantifies
+over finite execution derivations. `GcPolicy.lean` additionally proves every
+policy-selected execution succeeds when fuel exceeds tree depth. A policy may
+inspect the unfolded path, current memory, counter and source pointer. Constant
+policies correspond to the two existing fixed-order executable collectors.
 
 ## Finite resources
 
@@ -37,10 +39,21 @@ byte size and proves that the resulting budget suffices. Neither actual C ABI
 frame sizes nor machine stack stores are certified by that parameterized theorem.
 Those must be related to a compiler or to the actual 8086 instruction trace.
 
-RAM addresses do not establish that every stored value or every arithmetic
-operand fits C int. Arbitrarily large natural-number atom codes are still
-permitted by the semantic representation. A bound on those codes, per-event
-value checks and arithmetic/return-pointer checks remain to be proved.
+`GcInt32.lean` adds the explicit `AtomsFit32` premise: each represented atom
+code is at most 2147483647. From this bound and temporary allocation capacity,
+`gc_int32_checked` derives a recursive `CheckedGcRun` certificate for the exact
+operational execution. Every call's threshold, offset, counter and pointer;
+each cdr address; each Cons operand, predecrement and adjusted return pointer;
+and every event address and loaded/stored value fit signed 32-bit int.
+The certificate erases to `GcRun` and has no tree-preservation premise.
+Atom code bounds alone do not certify the symbol table or printer reads.
+
+`GcFinite.lean` combines successful policy execution, that arithmetic certificate,
+RAM access bounds, the parameterized frame budget and the post-move tree result
+in `policy_gc_finite`. Its premises are initial representation/layout, old-region
+closure, a fresh frontier, ordered marks, depth fuel, unfolded allocation capacity,
+atom bounds and an explicit per-frame byte budget. The arithmetic model is for
+32-bit C int; the binary's actual 16-bit state remains a separate obligation.
 
 ## Mixed witness
 
@@ -48,7 +61,9 @@ value checks and arithmetic/return-pointer checks remain to be proved.
 at the first leaf and tail. Its sixteen events form an actual mixed execution
 on the original shared-DAG memory. The result ends at scratch cx=-14, returns
 adjusted root -8 and compacts with overlapping source/destination. The tree and
-RAM theorems are instantiated on that same operational trace.
+RAM theorems are instantiated on that same operational trace. `GcFinite.lean`
+adds the corresponding executable alternating-depth policy and the integer
+certificate/value bound on all sixteen events of that trace.
 
 Compiled C, symbol-table validity, the evaluator and 8086 refinement remain open.
 Tree equality does not assert unrestricted cons-identity EQ preservation.
