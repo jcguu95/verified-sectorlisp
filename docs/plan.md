@@ -32,15 +32,15 @@ from its input heap. See [the checked scope](recursive-gc.md). The accepted
 verification report binds successful source/artifact jobs; development failures
 are retained separately.
 
-## Current milestone: the other recursive order
+## Completed milestone: the other recursive order
 
 - **remote host checked:** Heap/tree mirror lemmas and preservation of depth/cell count.
 - **remote host checked:** Cdr-first live-word recursion, source preservation, staging
   refinement and an end-to-end tree theorem with sufficient fuel.
-- Check the original shared DAG under both fixed orders and audit the integrated
+- **remote host checked:** Check the original shared DAG under both fixed orders and audit the integrated
   modules. Record different physical layouts without assuming EQ equivalence.
 
-## Next milestone: mixed order and resource traces
+## Current milestone: mixed order and resource traces
 
 - Introduce a live-word execution relation that permits either argument order
   independently at each copied node; prove every such execution preserves the

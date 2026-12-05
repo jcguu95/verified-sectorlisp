@@ -65,8 +65,9 @@ No compiled C or 8086 binary has been verified. The subsequent
 [recursive collector milestone](recursive-gc.md) establishes StagedLayout and
 RegionRep from an initial valid source heap for a live-word model that evaluates
 car before cdr. Source preservation and allocation order are proved there.
-The other argument order, full C semantics, recursion-stack resources and
-machine execution remain open. The epilogue theorem itself still states its
+The [two-order milestone](gc-orders.md) also checks a fixed cdr-first policy.
+Mixed orders, full C semantics, recursion-stack resources and machine execution
+remain open. The epilogue theorem itself still states its
 layout/representation conditions explicitly.
 
 ## Interactive proof development
