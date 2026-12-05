@@ -52,12 +52,14 @@ are retained separately.
 - **remote host checked:** The sixteen-event genuinely mixed witness and the integrated module
   audit. The isolated recovery's source/runtime/artifact checks are retained.
 
-## Current milestone: policy totality and integer operands
+## Policy totality and integer operands: final integrated audit pending
 
-- Prove every order-selection policy succeeds with sufficient depth fuel from a
+- **remote host checked:** Every order-selection policy succeeds with sufficient depth fuel from a
   valid source, rather than only quantifying over finite execution derivations.
-- Bound atom codes and prove per-event stored/loaded values and every arithmetic
+- **remote host checked:** Explicit atom bounds imply per-event stored/loaded values and every arithmetic
   operand/return pointer fit the specified C int range.
+- The combined `GcFinite.lean` theorem and concrete alternating-depth witness
+  are undergoing their final remote host check, followed by the whole-project audit.
 - Keep actual ABI/machine stack lowering open for the fixed binary refinement;
   the parameterized frame-budget theorem is not a machine stack execution proof.
 
