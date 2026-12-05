@@ -38,9 +38,9 @@ preserve unrestricted cons identity.
 ## Open obligations
 
 These theorems cover two fixed policies: every recursive node uses car-first,
-or every recursive node uses cdr-first. A nondeterministic execution relation
-allowing an independent order at each node is still needed before claiming
-coverage of every C evaluation permitted by unspecified argument order.
-That relation is the next step, followed by per-access finite-memory and
-integer checks and explicit recursive stack resources. Compiled C, symbols,
-the evaluator and the pinned 8086 binary remain unverified.
+or every recursive node uses cdr-first. The subsequent
+[mixed-order trace milestone](gc-traces.md) permits independent orders at each
+node and proves finite-run preservation, per-access RAM bounds and a parameterized
+frame budget. Arbitrary-policy totality, integer values/operands and actual ABI
+stack lowering remain open. Compiled C, symbols, the evaluator and the pinned
+8086 binary remain unverified.

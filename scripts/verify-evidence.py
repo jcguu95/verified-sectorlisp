@@ -78,8 +78,12 @@ assert sha(artifact_manifest) == recovery['artifacts_manifest_sha256']
 receipts = [json.loads(p.read_text()) for p in (root / 'evidence').glob('*-receipt.json')]
 for line in artifact_manifest.read_text().splitlines():
     artifact_hash, artifact_path = line.split()
-    assert any(r.get('state') == 'succeeded' and r.get('artifact_path') == artifact_path
-               and r.get('artifact_sha256') == artifact_hash for r in receipts)
+    matching = [r for r in receipts if r.get('state') == 'succeeded'
+                and r.get('artifact_path') == artifact_path and r.get('artifact_sha256') == artifact_hash]
+    assert matching
+    assert any(hashlib.sha256(subprocess.check_output(
+        ['git', 'show', snapshot + ':' + r['source_path']], cwd=root)).hexdigest()
+        == r['source_sha256'] for r in matching)
 assert 'REMOTE_SESSION_READY session=' + recovery['session'] in (root / 'evidence/recovery-r1-setup.log').read_text()
 report = {'isolated_recovery_verified': True, 'interactive_wordmove_proof_verified': True, 'interactive_lean_server_verified': True, 'verified_jobs': records, 'upstream_commit': upstream['commit'],
           'recursive_word_collector_verified': True,

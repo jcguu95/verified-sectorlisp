@@ -34,7 +34,8 @@ Follow `the remote verification setup`; see [remote host notes](docs/remote-note
 After syncing a genuine committed checkout and preparing its pinned runtime:
 
 ```sh
-the remote verification setup compute submit --session slispprover-01a247da \
+export SECTORLISP_REMOTE_SESSION=slispprover-01a247da-restore-01de877c484004ab
+the remote verification setup compute submit --session "$SECTORLISP_REMOTE_SESSION" \
   --job-id UNIQUE_ID --project /path/to/verification \
   --kind lean --work-class research -- \
   /path/to/verification \

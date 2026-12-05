@@ -66,7 +66,9 @@ No compiled C or 8086 binary has been verified. The subsequent
 RegionRep from an initial valid source heap for a live-word model that evaluates
 car before cdr. Source preservation and allocation order are proved there.
 The [two-order milestone](gc-orders.md) also checks a fixed cdr-first policy.
-Mixed orders, full C semantics, recursion-stack resources and machine execution
+The [mixed-order trace milestone](gc-traces.md) checks every finite mixed-order
+run, its RAM accesses and a parameterized frame budget. Policy totality,
+integer values/operands, full C semantics and actual machine stack execution
 remain open. The epilogue theorem itself still states its
 layout/representation conditions explicitly.
 

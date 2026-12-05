@@ -40,16 +40,26 @@ are retained separately.
 - **remote host checked:** Check the original shared DAG under both fixed orders and audit the integrated
   modules. Record different physical layouts without assuming EQ equivalence.
 
-## Current milestone: mixed order and resource traces
+## Mixed order and resource traces
 
-- Introduce a live-word execution relation that permits either argument order
-  independently at each copied node; prove every such execution preserves the
+- **remote host checked:** A live-word execution relation permits either argument order
+  independently at each copied node; every finite execution preserves the
   represented tree after compaction.
-- Record load/store addresses and prove each lies in the actual finite RAM
-  interval under a temporary-allocation bound.
-- Record live recursive frame depth and prove a sufficient finite frame budget.
-  State byte-size/ABI assumptions separately until machine stack lowering is
-  verified; check integer operands and atom-code bounds explicitly.
+- **remote host checked:** Load/store events all lie in the actual finite RAM interval
+  under a temporary-allocation bound.
+- **remote host checked:** Live recursive frame depth and a parameterized finite frame
+  budget. Byte-size/ABI assumptions remain explicit until machine stack lowering.
+- Check the sixteen-event genuinely mixed witness and the integrated module
+  audit. The isolated recovery's source/runtime/artifact checks are retained.
+
+## Current milestone: policy totality and integer operands
+
+- Prove every order-selection policy succeeds with sufficient depth fuel from a
+  valid source, rather than only quantifying over finite execution derivations.
+- Bound atom codes and prove per-event stored/loaded values and every arithmetic
+  operand/return pointer fit the specified C int range.
+- Keep actual ABI/machine stack lowering open for the fixed binary refinement;
+  the parameterized frame-budget theorem is not a machine stack execution proof.
 
 ## Subsequent milestones
 
