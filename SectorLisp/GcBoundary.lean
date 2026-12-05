@@ -83,7 +83,8 @@ theorem gc_boundary_invariant {src : Heap} {mark base : Nat} {m : Memory}
       out.root = encodePtr root' ∧
       SourceLayout (move (2 * count) out.memory (frontier mark) (frontier base)).memory h' ∧
       HeapInvariant h' next' ∧ OldPtr next' root' ∧ Represents h' root' v ∧
-      OldAgree src h' mark ∧ count ≤ v.cells := by
+      OldAgree src h' mark ∧
+      (∀ q w, OldPtr mark q → Represents src q w → Represents h' q w) ∧ count ≤ v.cells := by
   have closed := heapOrdered_oldClosed valid.ordered mark
   obtain ⟨r, s, vr⟩ := mixed_gc_heapInvariant (sourceBound_of_fresh valid.fresh) closed order
     hv (Nat.le_refl _) (initial_heapState source closed valid.fresh) valid run
@@ -97,19 +98,53 @@ theorem gc_boundary_invariant {src : Heap} {mark base : Nat} {m : Memory}
     exact s.allowed
   let h' := compactHeap r.heap mark base (r.next - base)
   let root' := mapPtr (renumber mark base) r.root
+  have agree : OldAgree src h' mark := by
+    intro a ha
+    exact (compactHeap_oldAgree r.heap mark base (r.next - base) a ha).trans (s.state.agree a ha)
   refine ⟨h', mark + (r.next - base), root', r.next - base, ?_, rfl, summary_root s,
     compactHeap_layout order vr.ordered s.state.staged,
     compactHeap_invariant order validR closedR, compactHeap_root_live allowedR,
     compactHeap_represents order vr.ordered
-      (regionRep_of_represents s.state.closed s.lower s.tree s.allowed), ?_, ?_⟩
+      (regionRep_of_represents s.state.closed s.lower s.tree s.allowed), agree, ?_, ?_⟩
   · rw [countEq]
     exact summary_cx s
-  · intro a ha
-    exact (compactHeap_oldAgree r.heap mark base (r.next - base) a ha).trans (s.state.agree a ha)
+  · intro q w old tree
+    exact represents_old closed agree tree old
   · have := s.upper
     omega
+
+/-- Successful bounded policy execution restores all invariants needed by the
+next evaluator step and every caller root older than the saved mark. -/
+theorem policy_gc_restores (choose : OrderPolicy) {src : Heap} {mark base fuel : Nat}
+    {m : Memory} {p v} (valid : HeapInvariant src base) (source : SourceLayout m src)
+    (order : mark ≤ base) (hv : Represents src p v) (hf : v.depth < fuel)
+    (capacity : base + v.cells ≤ 8192) (atoms : AtomsFit32 v)
+    (frameBytes availableBytes : Nat) (stack : frameBytes * (v.depth + 1) ≤ availableBytes) :
+    ∃ out events peak h' next' root' count,
+      wordGcPolicy choose mark (frontier mark - frontier base) fuel [] m (frontier base)
+        (encodePtr p) = some out ∧
+      CheckedGcRun mark (frontier mark - frontier base) m (frontier base) (encodePtr p)
+        out events peak ∧
+      SourceLayout (move (2 * count) out.memory (frontier mark) (frontier base)).memory h' ∧
+      HeapInvariant h' next' ∧ OldPtr next' root' ∧ out.root = encodePtr root' ∧
+      Represents h' root' v ∧ OldAgree src h' mark ∧
+      (∀ q w, OldPtr mark q → Represents src q w → Represents h' q w) ∧
+      Events32 events ∧
+      (∀ event, event ∈ events → -16384 ≤ event.address ∧ event.address < 16384) ∧
+      frameBytes * peak ≤ availableBytes ∧ next' = mark + count ∧
+      count ≤ v.cells ∧ next' ≤ 8192 := by
+  have closed := heapOrdered_oldClosed valid.ordered mark
+  obtain ⟨out, events, peak, next, exec, checked, ints, cxSafe, rootSafe, ram, budget,
+    cx, lower, upper, tree⟩ :=
+    policy_gc_finite choose source closed order valid.fresh hv hf capacity atoms
+      frameBytes availableBytes stack
+  obtain ⟨h', next', root', count, scratch, final, root, layout, valid', live, tree', agree,
+    roots, size⟩ := gc_boundary_invariant valid source order hv (checked_gc_erases checked)
+  exact ⟨out, events, peak, h', next', root', count, exec, checked, layout, valid', live,
+    root, tree', agree, roots, ints, ram, budget, final, size, by omega⟩
 
 end SectorLisp.C
 
 #print axioms SectorLisp.C.mixed_gc_heapInvariant
 #print axioms SectorLisp.C.gc_boundary_invariant
+#print axioms SectorLisp.C.policy_gc_restores
