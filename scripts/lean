@@ -20,6 +20,7 @@ case "$source_file" in
   SectorLisp/Resources.lean) imports='GC Copy' ;;
   SectorLisp/Staging.lean) imports='GC WordMove' ;;
   SectorLisp/StagingExample.lean) imports='GC Copy WordMove Staging' ;;
+  SectorLisp/CopyRegion.lean) imports='GC Copy WordMove Staging' ;;
   *) imports='GC Copy Resources WordMove Staging StagingExample' ;;
 esac
 for module_name in $imports; do
