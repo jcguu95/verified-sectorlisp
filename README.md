@@ -15,6 +15,9 @@ The current continuation is recorded in [the verification plan](docs/plan.md).
 - `SectorLisp/CopyRegion.lean`: output-region closure derived from copy execution.
 - `SectorLisp/RecursiveGC.lean`: live-memory recursive collection and an end-to-end tree theorem.
 - `SectorLisp/RecursiveExample.lean`: an original-source-to-compacted-tree witness.
+- `SectorLisp/Mirror.lean`: heap/tree symmetry for cdr-first abstract copying.
+- `SectorLisp/RightGC.lean`: cdr-first live-memory collection and tree preservation.
+- `SectorLisp/RightExample.lean`: comparison of both fixed orders on a shared DAG.
 - `tests/gc_probe.c`: probes against the unmodified upstream C reference.
 - `evidence/`: logs, source-bound remote host receipts and artifact evidence.
 
@@ -35,7 +38,8 @@ the remote verification setup compute submit --session slispprover-01a247da \
 ```
 
 Compile in order: GC, Copy, Resources, WordMove, Staging, StagingExample,
-CopyRegion, RecursiveGC, RecursiveExample, then SectorLisp.lean.
+CopyRegion, RecursiveGC, RecursiveExample, Mirror, RightGC, RightExample,
+then SectorLisp.lean.
 The launcher verifies source pins and only the imported artifacts
 required for the selected source, so this order also works for a fresh checkout. Use a new job ID for changed inputs. Collect status,
 log and receipt using `python3 scripts/retired-run-helper UNIQUE_ID` on the Mac; this
