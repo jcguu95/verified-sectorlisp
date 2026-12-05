@@ -63,6 +63,12 @@ assert final_step['goal']['goals'] == []
 assert not any(d.get('severity') == 1 for d in final_step['diagnostics'])
 assert any(r.get('interactive_session_complete') and r['server_exit_code'] == 0 for r in rows)
 recovery = json.loads((root / 'evidence/recovery-r1-verification.json').read_text())
+admission = json.loads((root / 'evidence/recovery-r1-admission.json').read_text())
+assert admission['session'] == recovery['session'] and admission['generation'] == recovery['generation']
+assert admission['current']['host'] == recovery['host']
+assert admission['current']['placement_token'] == recovery['placement_token']
+assert admission['current']['placement_state'] == 'READY'
+assert admission['current']['readiness_evidence'] == 'project-verification-sha256:' + sha(root / 'evidence/recovery-r1-verification.json')
 assert recovery['checks'] == dict.fromkeys(['source', 'checkpoint', 'artifacts', 'environment', 'old_jobs'], True)
 assert recovery['environment']['expected'] == recovery['environment']['observed']
 assert recovery['environment']['expected']['runtime'] == 'lean-4.35.0-rc3'

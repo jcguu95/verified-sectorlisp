@@ -40,7 +40,7 @@ are retained separately.
 - **remote host checked:** Check the original shared DAG under both fixed orders and audit the integrated
   modules. Record different physical layouts without assuming EQ equivalence.
 
-## Mixed order and resource traces
+## Completed milestone: finite mixed-order traces and resource conditions
 
 - **remote host checked:** A live-word execution relation permits either argument order
   independently at each copied node; every finite execution preserves the
@@ -49,7 +49,7 @@ are retained separately.
   under a temporary-allocation bound.
 - **remote host checked:** Live recursive frame depth and a parameterized finite frame
   budget. Byte-size/ABI assumptions remain explicit until machine stack lowering.
-- Check the sixteen-event genuinely mixed witness and the integrated module
+- **remote host checked:** The sixteen-event genuinely mixed witness and the integrated module
   audit. The isolated recovery's source/runtime/artifact checks are retained.
 
 ## Current milestone: policy totality and integer operands
