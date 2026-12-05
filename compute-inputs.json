@@ -30,6 +30,7 @@
     "SectorLisp/RightGC.lean": "30217712f1f5d124bb47dc4993b1307eca2ff70e0faf7d4d531f6638dcf56275",
     "SectorLisp/Staging.lean": "94d630a0d13e21effd1689e8e8f370d0c00522183816a3ceadce49f6a4d52328",
     "SectorLisp/StagingExample.lean": "5bfcd433e9cfc52a6fb925dfc31a48a94f0e9e82d37c2a08d9ca26af3652b178",
+    "SectorLisp/WordMemory.lean": "5b668676fbbf089350c780465e3964a42da046a982681034c3fc446f02a8194d",
     "SectorLisp/WordMove.lean": "549738e8686288efb44d3996f31824bace2fe5674d7094de7f6b376f3f577201",
     "SectorLisp.lean": "b74e0bde39342ec9a3a54a708854be71be94b244139b9ffd017b4b0abd5fd967",
     "upstream/bestline.c": "928e423ff285ebf2cb0f460587637f9d018e82a5c0187e4e5222faa2b0fd0911",
