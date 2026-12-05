@@ -7,6 +7,14 @@ def mixedLeaf1 : GcResult := ⟨consWords sharedSourceMemory 3 1 0, -8, -2⟩
 def mixedLeaf2 : GcResult := ⟨consWords mixedLeaf1.memory 4 1 0, -10, -4⟩
 def mixedTail : GcResult := ⟨consWords mixedLeaf2.memory 5 (-4) 0, -12, -6⟩
 
+def mixedLeaf1Events : List Access :=
+  [.read (-1) 0, .read (-2) 1, .write (-7) 0, .write (-8) 1]
+def mixedLeaf2Events : List Access :=
+  [.read (-2) 1, .read (-1) 0, .write (-9) 0, .write (-10) 1]
+def mixedTailEvents : List Access :=
+  [.read (-3) 0, .read (-4) (-2), .read (-2) 1, .read (-1) 0,
+   .write (-9) 0, .write (-10) 1, .write (-11) 0, .write (-12) (-4)]
+
 def mixedEvents : List Access :=
   [.read (-6) (-2), .read (-1) 0, .read (-2) 1,
    .write (-7) 0, .write (-8) 1,
@@ -19,15 +27,18 @@ cdr-first. All sixteen events read/write the live memory of this execution. -/
 theorem mixed_shared_run :
     GcRun 0 6 sharedSourceMemory (-6) (-6)
       ⟨sharedCollectedMemory, -14, -8⟩ mixedEvents 4 := by
-  apply GcRun.carFirst (rp := mixedLeaf1) (rq := mixedTail) (by decide)
+  apply GcRun.carFirst (mark := 0) (k := 6) (m := sharedSourceMemory) (cx := -6) (x := -6)
+    (rp := mixedLeaf1) (rq := mixedTail) (ep := mixedLeaf1Events) (eq := mixedTailEvents)
+    (dp := 2) (dq := 3) (by decide)
   · apply GcRun.cdrFirst (rp := ⟨sharedSourceMemory, -6, 1⟩)
-      (rq := ⟨sharedSourceMemory, -6, 0⟩) (by decide)
+      (rq := ⟨sharedSourceMemory, -6, 0⟩) (ep := []) (eq := []) (dp := 1) (dq := 1) (by decide)
     · exact .done _ _ _ (by decide)
     · exact .done _ _ _ (by decide)
-  · apply GcRun.cdrFirst (rp := mixedLeaf2) (rq := ⟨mixedLeaf1.memory, -8, 0⟩) (by decide)
+  · apply GcRun.cdrFirst (rp := mixedLeaf2) (rq := ⟨mixedLeaf1.memory, -8, 0⟩)
+      (ep := mixedLeaf2Events) (eq := []) (dp := 2) (dq := 1) (by decide)
     · exact .done _ _ _ (by decide)
     · apply GcRun.carFirst (rp := ⟨mixedLeaf1.memory, -8, 1⟩)
-        (rq := ⟨mixedLeaf1.memory, -8, 0⟩) (by decide)
+        (rq := ⟨mixedLeaf1.memory, -8, 0⟩) (ep := []) (eq := []) (dp := 1) (dq := 1) (by decide)
       · exact .done _ _ _ (by decide)
       · exact .done _ _ _ (by decide)
 
