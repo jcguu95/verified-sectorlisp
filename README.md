@@ -8,6 +8,9 @@ See [findings and theorem scope](docs/first-stage.md).
 - `SectorLisp/GC.lean`: representation, frame, copying preservation and relocation.
 - `SectorLisp/Copy.lean`: executable copier and a sharing counterexample.
 - `SectorLisp/Resources.lean`: sufficient fuel and an unfolded-tree allocation bound.
+- `SectorLisp/WordMove.lean`: C predecrement move, overlap and memory bounds.
+- `SectorLisp/Staging.lean`: negative-pointer layout and finite C arithmetic bounds.
+- `SectorLisp/StagingExample.lean`: a concrete overlapping physical-layout witness.
 - `tests/gc_probe.c`: probes against the unmodified upstream C reference.
 - `evidence/`: logs, source-bound remote host receipts and artifact evidence.
 
@@ -27,14 +30,17 @@ the remote verification setup compute submit --session slispprover-01a247da \
   -o .lake/build/lib/lean/SectorLisp/GC.olean SectorLisp/GC.lean
 ```
 
-Compile GC before Copy. Use a new job ID for changed inputs. Collect status,
+Compile in order: GC, Copy, Resources, WordMove, Staging, StagingExample, then
+SectorLisp.lean. The launcher verifies source pins and only the imported artifacts
+required for the selected source, so this order also works for a fresh checkout. Use a new job ID for changed inputs. Collect status,
 log and receipt using `python3 scripts/retired-run-helper UNIQUE_ID` on the Mac; this
 only controls remote host and never executes Lean locally. Pull the artifact with
 `remote-runner connect pull --job-id UNIQUE_ID` to verify the receipt's artifact hash.
 
 The C observation probe can be run with `scripts/check-c.sh`. It uses the
 upstream K&R C definitions, so the compiler emits deprecated-prototype warnings.
-No claim of C memory safety or 8086 binary verification has been established.
+The C epilogue has a checked word-memory model; compiled C and the 8086 binary
+remain unverified. See [the staging milestone](docs/c-staging.md).
 
 The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
 in-memory proof edits and diagnostics in one remote server process. Submit

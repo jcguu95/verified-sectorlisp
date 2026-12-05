@@ -15,7 +15,7 @@ for name, expected in upstream['files'].items():
 
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 records = []
-for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'gc-milestone-audit-v1']:
+for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-move-v2', 'c-staging-layout-v2', 'c-staging-example-v1', 'c-staging-milestone-audit-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
@@ -45,7 +45,19 @@ assert json.JSONDecoder().raw_decode(log_text[log_text.index('{'):])[0] == summa
 assert summary['document_sha256'] == sha(root / 'SectorLisp/LspDemo.lean')
 assert summary['goal_after']['goals'] == [] and summary['final_errors'] == 0
 assert summary['server_exit_code'] == 0
-report = {'interactive_lean_server_verified': True, 'verified_jobs': records, 'upstream_commit': upstream['commit'],
+interactive = json.loads((root / 'evidence/wordmove-interactive-v2-receipt.json').read_text())
+assert interactive['state'] == 'succeeded' and interactive['exit_code'] == 0
+assert sha(root / interactive['source_path']) == interactive['source_sha256']
+interactive_log = root / 'evidence/wordmove-interactive-v2-log.log'
+assert sha(interactive_log) == interactive['output_sha256']
+final_step = json.loads((root / 'evidence/interactive-wordmove-v2-step-1.json').read_text())
+rows = [json.loads(line) for line in interactive_log.read_text().splitlines() if line.startswith('{')]
+assert final_step == next(r for r in rows if r.get('step') == 1)
+assert final_step['source_sha256'] == sha(root / 'SectorLisp/WordMove.lean')
+assert final_step['goal']['goals'] == []
+assert not any(d.get('severity') == 1 for d in final_step['diagnostics'])
+assert any(r.get('interactive_session_complete') and r['server_exit_code'] == 0 for r in rows)
+report = {'interactive_wordmove_proof_verified': True, 'interactive_lean_server_verified': True, 'verified_jobs': records, 'upstream_commit': upstream['commit'],
           'local_lean_execution': False, 'binary_verified': False}
 (root / 'evidence' / 'verification.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report, indent=2))
