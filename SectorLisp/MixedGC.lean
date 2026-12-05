@@ -109,7 +109,7 @@ theorem peak_cons_bound {x y : Value} {dp dq : Nat}
     max dp dq + 1 ≤ (Value.cons x y).depth + 1 := by
   have hx := Nat.le_max_left x.depth y.depth
   have hy := Nat.le_max_right x.depth y.depth
-  have hm : max dp dq ≤ max x.depth y.depth + 1 := Nat.max_le (by omega) (by omega)
+  have hm : max dp dq ≤ max x.depth y.depth + 1 := Nat.max_le.mpr ⟨by omega, by omega⟩
   simp only [Value.depth]
   omega
 
@@ -126,7 +126,10 @@ theorem mixed_gc_refines {src : Heap} {mark base : Nat}
     ∃ r, RunSummary src mark base h next v out peak r := by
   induction hv generalizing m h next out events peak with
   | atom s =>
-    have stop : frontier mark ≤ encodePtr (.atom s) := by unfold frontier encodePtr; omega
+    have stop : frontier mark ≤ encodePtr (.atom s) := by
+      change frontier mark ≤ (s : Int)
+      unfold frontier
+      omega
     obtain ⟨rfl, _, rfl⟩ := gcRun_stops run stop
     exact ⟨⟨h, next, .atom s⟩, stopped_summary closed state (.atom s) trivial⟩
   | @cons a p q x y hc hp hq ihp ihq =>
