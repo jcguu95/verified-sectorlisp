@@ -13,7 +13,7 @@ The local Mac holds committed sources and controls remote host; it never runs Le
   32-bit arithmetic bounds, plus a concrete physical-layout witness.
 - Persistent remote Lean server editing and independent batch verification.
 
-## Current milestone: recursive collector bridge
+## Completed milestone: recursive collector bridge (car before cdr)
 
 1. **remote host checked:** Prove successful abstract copying returns only old or newly allocated scratch
    references, with a closed output region. Derive `RegionRep` from the actual
@@ -25,7 +25,12 @@ The local Mac holds committed sources and controls remote host; it never runs Le
 3. **remote host checked:** Combine collector correspondence, semantic preservation and the existing
    epilogue theorem. Obtain an end-to-end tree result from an initially valid
    source heap, sufficient fuel and capacity.
-4. Check a shared-DAG execution and audit all theorem dependencies on remote host.
+4. **remote host checked:** Check a shared-DAG execution and audit all theorem dependencies on remote host.
+
+The signed-word collector now establishes the staging and region conditions
+from its input heap. See [the checked scope](recursive-gc.md). The accepted
+verification report covers ten successful source/artifact jobs; development
+failures are retained separately.
 
 ## Subsequent milestones
 
