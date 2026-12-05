@@ -19,6 +19,11 @@ import SectorLisp.EvalHeap
 import SectorLisp.HeapCompact
 import SectorLisp.GcBoundary
 import SectorLisp.GcBoundaryExample
+import SectorLisp.LogicalGc
+import SectorLisp.LispSemantics
+import SectorLisp.LispBasic
+import SectorLisp.LogicalProperties
+import SectorLisp.EvalInvariant
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -86,3 +91,19 @@ import SectorLisp.GcBoundaryExample
 #print axioms SectorLisp.C.shared_heapInvariant
 #print axioms SectorLisp.C.shared_boundary_state
 #print axioms SectorLisp.C.shared_can_allocate_again
+
+#print axioms SectorLisp.C.mixed_gc_logical
+#print axioms SectorLisp.C.word_gc_heapCollect
+#print axioms SectorLisp.Lisp.eqResult_word
+#print axioms SectorLisp.Lisp.gc_alias_eq_observation
+#print axioms SectorLisp.Lisp.buildTree_valid
+#print axioms SectorLisp.Lisp.buildTree_cells
+#print axioms SectorLisp.Lisp.assoc_live
+#print axioms SectorLisp.Lisp.pairlis_valid
+#print axioms SectorLisp.C.logical_gc_summary
+#print axioms SectorLisp.C.heapCollect_valid
+#print axioms SectorLisp.Lisp.eval_valid
+#print axioms SectorLisp.Lisp.evlis_valid
+#print axioms SectorLisp.Lisp.evcon_valid
+#print axioms SectorLisp.Lisp.apply_valid
+#print axioms SectorLisp.Lisp.eval_result_represents
