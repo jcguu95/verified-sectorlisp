@@ -64,6 +64,17 @@ verify_axiom_audit('gc-policy-int32-axiom-audit.json', {
 verify_axiom_audit('eval-heap-axiom-audit.json', {
     'eval-heap-r1-v4', 'heap-compact-r1-v1', 'gc-boundary-r1-v1',
     'gc-boundary-example-r1-v2', 'eval-heap-audit-r1-v1'})
+archive = json.loads((root / 'evidence/eval-heap-artifact-archive.json').read_text())
+assert {r['job_id'] for r in archive['artifacts']} == {
+    'eval-heap-r1-v4', 'heap-compact-r1-v1', 'gc-boundary-r1-v1',
+    'gc-boundary-example-r1-v2', 'eval-heap-audit-r1-v1'}
+for row in archive['artifacts']:
+    receipt = json.loads((root / 'evidence' / (row['job_id'] + '-receipt.json')).read_text())
+    assert sha(root / row['path']) == row['sha256'] == receipt['artifact_sha256']
+bundle = archive['source_bundle']
+assert sha(root / bundle['path']) == bundle['sha256']
+assert subprocess.check_output(['git', 'bundle', 'list-heads', bundle['path']], cwd=root,
+                               text=True).strip() == bundle['heads']
 lsp = json.loads((root / 'evidence/lean-lsp-probe-v2-receipt.json').read_text())
 assert lsp['state'] == 'succeeded' and lsp['exit_code'] == 0
 assert sha(root / lsp['source_path']) == lsp['source_sha256']
