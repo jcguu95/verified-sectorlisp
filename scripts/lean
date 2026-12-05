@@ -41,6 +41,7 @@ case "$source_file" in
   SectorLisp/LispSemantics.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC RecursiveExample Mirror RightGC GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact GcBoundary GcBoundaryExample LogicalGc' ;;
   SectorLisp/LispBasic.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC RecursiveExample Mirror RightGC GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact GcBoundary GcBoundaryExample LogicalGc LispSemantics' ;;
   SectorLisp/LogicalProperties.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC RecursiveExample Mirror RightGC GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact GcBoundary GcBoundaryExample LogicalGc LispSemantics LispBasic' ;;
+  SectorLisp/EvalInvariant.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC RecursiveExample Mirror RightGC GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact GcBoundary GcBoundaryExample LogicalGc LispSemantics LispBasic LogicalProperties' ;;
   *) imports='GC Copy Resources WordMove Staging StagingExample CopyRegion RecursiveGC RecursiveExample Mirror RightGC RightExample GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact GcBoundary GcBoundaryExample' ;;
 esac
 for module_name in $imports; do

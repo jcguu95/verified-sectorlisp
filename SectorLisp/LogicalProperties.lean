@@ -30,7 +30,7 @@ theorem logical_finish_summary {src : Heap} {mark base : Nat} {h kHeap : Heap}
     ?_, regionClosed_write state.region order hn (allowed_mono (by omega) hp)
       (allowed_mono (by omega) hq)⟩,
     extends_trans extension ext, by change next ≤ n + 1; omega, ?_,
-    Or.inr ⟨hn, by omega⟩,
+    Or.inr ⟨hn, by change n < n + 1; omega⟩,
     .cons (write_here kHeap n (p, q)) (represents_mono ext vp) (represents_mono ext vq)⟩
   · intro a ha
     have ne : a ≠ n := by omega
@@ -94,7 +94,7 @@ theorem heapCollect_valid {mark : Nat} {h h' : Heap} {base next' : Nat} {p root'
     HeapInvariant h' next' ∧ mark ≤ next' ∧ OldPtr next' root' ∧
       OldAgree h h' mark ∧ (∃ v, Represents h p v ∧ Represents h' root' v) := by
   cases run with
-  | @run h base p r logical =>
+  | @run r logical =>
     obtain ⟨v, hv⟩ := heapInvariant_represents valid live
     have closed := heapOrdered_oldClosed valid.ordered mark
     have summary := logical_gc_summary closed order logical v hv (Nat.le_refl _)
