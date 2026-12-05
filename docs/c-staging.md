@@ -61,13 +61,13 @@ symbol-table validity and reader/printer behavior are separate obligations.
 
 ## Precise remaining gap
 
-No compiled C or 8086 binary has been verified. The recursive upstream Gc must
-still be related to the abstract copier and shown to establish StagedLayout and
-RegionRep from an initial valid source heap. That proof needs source immutability,
-allocation order, enough temporary RAM/stack, and an account of the recursive
-argument evaluation order. This milestone establishes the epilogue's semantics
-under those explicitly stated layout/representation conditions; it does not hide
-the missing recursive collector proof as a completed result.
+No compiled C or 8086 binary has been verified. The subsequent
+[recursive collector milestone](recursive-gc.md) establishes StagedLayout and
+RegionRep from an initial valid source heap for a live-word model that evaluates
+car before cdr. Source preservation and allocation order are proved there.
+The other argument order, full C semantics, recursion-stack resources and
+machine execution remain open. The epilogue theorem itself still states its
+layout/representation conditions explicitly.
 
 ## Interactive proof development
 

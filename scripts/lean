@@ -22,7 +22,8 @@ case "$source_file" in
   SectorLisp/StagingExample.lean) imports='GC Copy WordMove Staging' ;;
   SectorLisp/CopyRegion.lean) imports='GC Copy WordMove Staging' ;;
   SectorLisp/RecursiveGC.lean) imports='GC Copy Resources WordMove Staging CopyRegion' ;;
-  *) imports='GC Copy Resources WordMove Staging StagingExample' ;;
+  SectorLisp/RecursiveExample.lean) imports='GC Copy Resources WordMove Staging CopyRegion RecursiveGC' ;;
+  *) imports='GC Copy Resources WordMove Staging StagingExample CopyRegion RecursiveGC RecursiveExample' ;;
 esac
 for module_name in $imports; do
   artifact=.lake/build/lib/lean/SectorLisp/$module_name.olean

@@ -3,6 +3,7 @@
 A Lean 4 experiment connecting Sector Lisp heap behavior to Lisp semantics.
 The first milestone focuses on copying GC and the observable sharing boundary.
 See [findings and theorem scope](docs/first-stage.md).
+The current continuation is recorded in [the verification plan](docs/plan.md).
 
 - Upstream is pinned at `162c845c1dc3d0ac445951b6ef5af9f660682143`.
 - `SectorLisp/GC.lean`: representation, frame, copying preservation and relocation.
@@ -11,6 +12,9 @@ See [findings and theorem scope](docs/first-stage.md).
 - `SectorLisp/WordMove.lean`: C predecrement move, overlap and memory bounds.
 - `SectorLisp/Staging.lean`: negative-pointer layout and finite C arithmetic bounds.
 - `SectorLisp/StagingExample.lean`: a concrete overlapping physical-layout witness.
+- `SectorLisp/CopyRegion.lean`: output-region closure derived from copy execution.
+- `SectorLisp/RecursiveGC.lean`: live-memory recursive collection and an end-to-end tree theorem.
+- `SectorLisp/RecursiveExample.lean`: an original-source-to-compacted-tree witness.
 - `tests/gc_probe.c`: probes against the unmodified upstream C reference.
 - `evidence/`: logs, source-bound remote host receipts and artifact evidence.
 
@@ -30,8 +34,9 @@ the remote verification setup compute submit --session slispprover-01a247da \
   -o .lake/build/lib/lean/SectorLisp/GC.olean SectorLisp/GC.lean
 ```
 
-Compile in order: GC, Copy, Resources, WordMove, Staging, StagingExample, then
-SectorLisp.lean. The launcher verifies source pins and only the imported artifacts
+Compile in order: GC, Copy, Resources, WordMove, Staging, StagingExample,
+CopyRegion, RecursiveGC, RecursiveExample, then SectorLisp.lean.
+The launcher verifies source pins and only the imported artifacts
 required for the selected source, so this order also works for a fresh checkout. Use a new job ID for changed inputs. Collect status,
 log and receipt using `python3 scripts/retired-run-helper UNIQUE_ID` on the Mac; this
 only controls remote host and never executes Lean locally. Pull the artifact with
@@ -41,6 +46,8 @@ The C observation probe can be run with `scripts/check-c.sh`. It uses the
 upstream K&R C definitions, so the compiler emits deprecated-prototype warnings.
 The C epilogue has a checked word-memory model; compiled C and the 8086 binary
 remain unverified. See [the staging milestone](docs/c-staging.md).
+The [recursive collector bridge](docs/recursive-gc.md) supplies the staging
+conditions from live memory under an explicit car-before-cdr argument order.
 
 The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
 in-memory proof edits and diagnostics in one remote server process. Submit
