@@ -74,10 +74,13 @@ are retained separately.
   invariant and all caller roots older than the saved mark. The exact shared
   witness permits subsequent evaluator allocation. All four foundation modules
   and the integrated audit passed; see [scope and evidence](evaluator-heap.md).
-- Define the evaluator's dynamic environment/application behavior with heap
-  identity visible to `EQ`; retain a separate tree-observation statement.
-- Prove the evaluator maintains these invariants and its caller roots through
-  Assoc, Evlis, Pairlis, Evcon, Apply and nested Eval. Derive each GC call's
+- **remote host checked:** Heap-aware operational rules make dynamic application and raw
+  pointer EQ explicit. The live-word collector refines their logical GC boundary.
+- **remote host checked:** BuildTree, Assoc and both Pairlis allocation orders preserve
+  valid heaps. Mutual induction proves Eval, Evlis, Evcon and Apply preserve
+  caller cells and return live pointers; finite tree representation follows.
+  See [scope and evidence](lisp-evaluator-invariants.md).
+- Complete the actual word evaluator correspondence. Derive each GC call's
   finite-resource conditions from its explicit program/input resource budget.
 - Explicitly model supported symbols and I/O; prove pure operations separately
   from environment contracts and do not hide BIOS behavior in a semantic premise.
