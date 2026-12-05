@@ -15,6 +15,10 @@ import SectorLisp.MixedExample
 import SectorLisp.GcPolicy
 import SectorLisp.GcInt32
 import SectorLisp.GcFinite
+import SectorLisp.EvalHeap
+import SectorLisp.HeapCompact
+import SectorLisp.GcBoundary
+import SectorLisp.GcBoundaryExample
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -67,3 +71,18 @@ import SectorLisp.GcFinite
 #print axioms SectorLisp.C.alternating_shared_runs
 #print axioms SectorLisp.C.mixed_shared_checked
 #print axioms SectorLisp.C.mixed_shared_int32
+#print axioms SectorLisp.heapInvariant_write
+#print axioms SectorLisp.heapOrdered_oldClosed
+#print axioms SectorLisp.heapInvariant_represents
+#print axioms SectorLisp.C.evaluator_cons_boundary
+#print axioms SectorLisp.C.compactHeap_invariant
+#print axioms SectorLisp.C.compactHeap_layout
+#print axioms SectorLisp.C.compactHeap_represents
+#print axioms SectorLisp.C.compactHeap_oldAgree
+#print axioms SectorLisp.C.mixed_gc_heapInvariant
+#print axioms SectorLisp.C.gc_boundary_invariant
+#print axioms SectorLisp.C.policy_gc_restores
+#print axioms SectorLisp.C.encodePtr_injective
+#print axioms SectorLisp.C.shared_heapInvariant
+#print axioms SectorLisp.C.shared_boundary_state
+#print axioms SectorLisp.C.shared_can_allocate_again

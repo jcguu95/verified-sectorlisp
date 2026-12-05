@@ -25,6 +25,10 @@ The current continuation is recorded in [the verification plan](docs/plan.md).
 - `SectorLisp/GcPolicy.lean`: totality of arbitrary path/state order-selection policies.
 - `SectorLisp/GcInt32.lean`: per-frame arithmetic and per-event int32 certificates.
 - `SectorLisp/GcFinite.lean`: combined totality, finite resources and tree preservation.
+- `SectorLisp/EvalHeap.lean`: immutable allocation, old closure and finite representation.
+- `SectorLisp/HeapCompact.lean`: the complete compacted heap and its word-memory layout.
+- `SectorLisp/GcBoundary.lean`: whole-heap and caller-root restoration after GC.
+- `SectorLisp/GcBoundaryExample.lean`: shared-result identity and subsequent allocation.
 - `tests/gc_probe.c`: probes against the unmodified upstream C reference.
 - `evidence/`: logs, source-bound remote host receipts and artifact evidence.
 
@@ -48,7 +52,7 @@ the remote verification setup compute submit --session "$SECTORLISP_REMOTE_SESSI
 Compile in order: GC, Copy, Resources, WordMove, Staging, StagingExample,
 CopyRegion, RecursiveGC, RecursiveExample, Mirror, RightGC, RightExample,
 GcTrace, MixedGC, GcBounds, MixedExample, GcPolicy, GcInt32, GcFinite,
-then SectorLisp.lean.
+EvalHeap, HeapCompact, GcBoundary, GcBoundaryExample, then SectorLisp.lean.
 The launcher verifies source pins and only the imported artifacts
 required for the selected source, so this order also works for a fresh checkout. Use a new job ID for changed inputs. Collect status,
 log and receipt using `python3 scripts/retired-run-helper UNIQUE_ID` on the Mac; this
@@ -65,6 +69,8 @@ The [two-order milestone](docs/gc-orders.md) checks cdr-first recursion as well;
 the [mixed-order trace milestone](docs/gc-traces.md) adds universal finite-run
 preservation and per-access RAM checks, followed by policy totality and explicit
 integer-value/arithmetic certificates. Actual ABI/machine stack lowering remains open.
+The [evaluator heap foundation](docs/evaluator-heap.md) restores a complete heap
+after collection and preserves caller roots; evaluator semantics remain open.
 
 The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
 in-memory proof edits and diagnostics in one remote server process. Submit
