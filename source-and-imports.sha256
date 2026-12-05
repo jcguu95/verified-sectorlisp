@@ -36,6 +36,7 @@ cf1b412857a7ca1f9e108b933e6c96350e69b7631a342d7a34c9bfab95eeb8be  .lake/build/li
 5ad10b0e7d79343aafdb8849785404671ecf5b7356663214c809eccd941d05af  .lake/build/lib/lean/SectorLisp/GcInt32.olean
 79518073ecf74f1db50e25f5b2bf6b4ca0d1f1766747db95140e92e87adc8b66  .lake/build/lib/lean/SectorLisp/GcPolicy.olean
 3e3ab2f1cb01cd5aa58c58b4843f00d5e5e3c52d7cb5a758c23123bd758f0efa  .lake/build/lib/lean/SectorLisp/GcTrace.olean
+4fcc5682582e3e0d3d6ba4ed1e5b3184d6a6a77b41818405dcdfa2a92dfce1d9  .lake/build/lib/lean/SectorLisp/HeapCompact.olean
 f1f5fb62e33ef880d57a4574cfa65382ce89005c83fddd49ec697e7d20e47842  .lake/build/lib/lean/SectorLisp/Mirror.olean
 47c9e4afbcf28072b36e838cbf1a1877c9aa9e247b0a5940b2c461005528ceb3  .lake/build/lib/lean/SectorLisp/MixedExample.olean
 b2bf674e13a2493a4366b1d47c1d7b24eb768252ed702d21d133c287d22a9dfc  .lake/build/lib/lean/SectorLisp/MixedGC.olean
