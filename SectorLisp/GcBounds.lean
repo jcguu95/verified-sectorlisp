@@ -82,7 +82,6 @@ theorem mixed_gc_event_range {src : Heap} {mark base : Nat}
         have bq := ihq hnp sp.state runq
         have cx : out.cx = frontier (rq.next + 1) := by
           rw [output, summary_cx sq, wordCons_frontier]
-          rfl
         have lower : out.cx ≤ frontier base := by
           rw [cx]
           have := sq.lower
@@ -98,13 +97,17 @@ theorem mixed_gc_event_range {src : Heap} {mark base : Nat}
           omega
         have lowerq : out.cx ≤ oq.cx - 2 := by
           rw [output]
-          rfl
+          exact Int.le_refl _
         have upperq : oq.cx ≤ 0 := by rw [summary_cx sq]; unfold frontier; omega
         have bq' := accessRange_mono (by omega : out.cx ≤ oq.cx) bq
         rw [trace]
         simpa only [List.append_assoc] using
-          accessRange_append (accessRange_cons read.1 (accessRange_mono lowerp bp))
-            (accessRange_append (accessRange_cons read.2 bq')
+          accessRange_append
+            (accessRange_cons (event := .read (encodePtr (.cell a)) (m (encodePtr (.cell a))))
+              read.1 (accessRange_mono lowerp bp))
+            (accessRange_append
+              (accessRange_cons (event := .read (encodePtr (.cell a) + 1)
+                (op.memory (encodePtr (.cell a) + 1))) read.2 bq')
               (consAccess_range out.cx oq.cx op.root oq.root lowerq upperq))
       · obtain ⟨op, oq, ep, eq, dp, dq, runq, runp, output, trace, height⟩ := right
         have cdr : m (encodePtr (.cell a) + 1) = encodePtr q := (state.source a p q hc).2
@@ -118,7 +121,6 @@ theorem mixed_gc_event_range {src : Heap} {mark base : Nat}
         have bp := ihp hnq sq.state runp
         have cx : out.cx = frontier (rp.next + 1) := by
           rw [output, summary_cx sp, wordCons_frontier]
-          rfl
         have lower : out.cx ≤ frontier base := by
           rw [cx]
           have := sp.lower
@@ -132,13 +134,17 @@ theorem mixed_gc_event_range {src : Heap} {mark base : Nat}
           unfold frontier
           simp only [Int.natCast_add, Int.natCast_one]
           omega
-        have lowerp : out.cx ≤ op.cx - 2 := by rw [output]; rfl
+        have lowerp : out.cx ≤ op.cx - 2 := by rw [output]; exact Int.le_refl _
         have upperp : op.cx ≤ 0 := by rw [summary_cx sp]; unfold frontier; omega
         have bp' := accessRange_mono (by omega : out.cx ≤ op.cx) bp
         rw [trace]
         simpa only [List.append_assoc] using
-          accessRange_append (accessRange_cons read.2 (accessRange_mono lowerq bq))
-            (accessRange_append (accessRange_cons read.1 bp')
+          accessRange_append
+            (accessRange_cons (event := .read (encodePtr (.cell a) + 1)
+              (m (encodePtr (.cell a) + 1))) read.2 (accessRange_mono lowerq bq))
+            (accessRange_append
+              (accessRange_cons (event := .read (encodePtr (.cell a))
+                (oq.memory (encodePtr (.cell a)))) read.1 bp')
               (consAccess_range out.cx op.cx op.root oq.root lowerp upperp))
 
 /-- The actual C negative-half capacity suffices for every traced GC load/store. -/
@@ -167,8 +173,8 @@ theorem gcRun_peak_positive {mark k m cx x out events peak}
     (run : GcRun mark k m cx x out events peak) : 1 ≤ peak := by
   induction run with
   | done => omega
-  | carFirst h hp hq ihp ihq => have := Nat.le_max_left _ _; omega
-  | cdrFirst h hq hp ihq ihp => have := Nat.le_max_left _ _; omega
+  | carFirst => omega
+  | cdrFirst => omega
 
 /-- Copied nodes leave room for a single primitive frame above the Gc caller. -/
 theorem gcRun_primitive_frame_bound {mark k m cx x out events peak}
