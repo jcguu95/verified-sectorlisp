@@ -1,0 +1,56 @@
+/* Exercise the pinned upstream implementation, including its complete Eval GC epilogue. */
+#include <assert.h>
+#define main sectorlisp_repl_main
+#include "../upstream/lisp.c"
+#undef main
+
+static int quote(int x) { return Cons(kQuote, Cons(x, 0)); }
+static int call2(int fn, int x, int y) { return Cons(fn, Cons(x, Cons(y, 0))); }
+static int alias_expression(void) {
+  int x = 100, lambda = 102, a = 104;
+  int body = call2(kCons, x, call2(kCons, x, quote(0)));
+  int fn = Cons(lambda, Cons(Cons(x, 0), Cons(body, 0)));
+  return Cons(fn, Cons(call2(kCons, quote(a), quote(0)), 0));
+}
+int main(void) {
+  int i, mark, before, after, pair, root, b, c, left, right;
+  for (i = 0; i < sizeof(S); ++i) M[i] = S[i];
+  cx = 0;
+  mark = cx;
+  pair = Cons(kT, 0);
+  root = Cons(pair, Cons(pair, 0));
+  before = Car(root) == Car(Cdr(root));
+  b = cx;
+  root = Gc(root, mark, mark - b);
+  c = cx;
+  while (c < b) M[--mark] = M[--b];
+  cx = mark;
+  left = Car(root); right = Car(Cdr(root));
+  after = left == right;
+  assert(before && !after);
+  assert(Car(left) == kT && Car(right) == kT);
+  assert(Cdr(left) == 0 && Cdr(right) == 0);
+  printf("direct GC: EQ aliases before=%d after=%d; tree contents preserved\n", before, after);
+
+  cx = 0;
+  root = Eval(alias_expression(), 0);
+  left = Car(root); right = Car(Cdr(root));
+  assert(left != right);
+  assert(Car(left) == 104 && Car(right) == 104);
+  assert(Cdr(left) == 0 && Cdr(right) == 0);
+  printf("actual Eval: returned ((A) (A)); car/cadr identity equal=%d\n", left == right);
+
+  /* Old cells lie at/above the saved negative allocation mark in the C layout. */
+  cx = 0;
+  pair = Cons(kT, 0);
+  mark = cx;
+  root = Cons(pair, Cons(pair, 0));
+  b = cx;
+  root = Gc(root, mark, mark - b);
+  c = cx;
+  while (c < b) M[--mark] = M[--b];
+  cx = mark;
+  assert(Car(root) == pair && Car(Cdr(root)) == pair);
+  printf("old-region control: old aliases retain identity\n");
+  return 0;
+}

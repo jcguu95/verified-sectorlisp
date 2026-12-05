@@ -1,0 +1,6 @@
+name = "sector-lisp-prover"
+version = "0.1.0"
+defaultTargets = ["SectorLisp"]
+
+[[lean_lib]]
+name = "SectorLisp"
