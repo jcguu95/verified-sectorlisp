@@ -33,14 +33,14 @@ theorem policy_carFirst (mark : Nat) (k : Int) (fuel : Nat) (path : List Bool)
     wordGcPolicy (fun _ _ _ _ => false) mark k fuel path m cx x = wordGc mark k fuel m cx x := by
   induction fuel generalizing path m cx x with
   | zero => rfl
-  | succ fuel ih => simp [wordGcPolicy, wordGc, ih]
+  | succ fuel ih => simp [wordGcPolicy, wordGc, ih] <;> rfl
 
 theorem policy_cdrFirst (mark : Nat) (k : Int) (fuel : Nat) (path : List Bool)
     (m : Memory) (cx x : Int) :
     wordGcPolicy (fun _ _ _ _ => true) mark k fuel path m cx x = wordGcRight mark k fuel m cx x := by
   induction fuel generalizing path m cx x with
   | zero => rfl
-  | succ fuel ih => simp [wordGcPolicy, wordGcRight, ih]
+  | succ fuel ih => simp [wordGcPolicy, wordGcRight, ih] <;> rfl
 
 /-- Totality and an operational trace for every policy, not a premise that
 the policy-selected execution already succeeded. -/
