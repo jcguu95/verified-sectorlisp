@@ -12,7 +12,7 @@ def HeapPrefix (h : Heap) (next : Nat) : Prop :=
 
 structure HeapInvariant (h : Heap) (next : Nat) : Prop where
   ordered : HeapOrdered h
-  prefix : HeapPrefix h next
+  filled : HeapPrefix h next
   fresh : FreshFrom h next
 
 theorem oldPtr_mono {a b : Nat} (order : a ≤ b) {p : Ptr} (old : OldPtr a p) : OldPtr b p := by
@@ -37,19 +37,19 @@ theorem heapOrdered_write {h : Heap} {next : Nat} (ordered : HeapOrdered h)
     exact ⟨hp, hq⟩
   · exact ordered a u v (by simpa [write, eq] using hc)
 
-theorem heapPrefix_write {h : Heap} {next : Nat} (prefix : HeapPrefix h next) (p q : Ptr) :
+theorem heapPrefix_write {h : Heap} {next : Nat} (filled : HeapPrefix h next) (p q : Ptr) :
     HeapPrefix (write h next (p, q)) (next + 1) := by
   intro a ha
   by_cases eq : a = next
   · subst a
     exact ⟨p, q, write_here h next (p, q)⟩
-  · obtain ⟨u, v, hc⟩ := prefix a (by omega)
+  · obtain ⟨u, v, hc⟩ := filled a (by omega)
     exact ⟨u, v, by simp [write, eq, hc]⟩
 
 theorem heapInvariant_write {h : Heap} {next : Nat} (valid : HeapInvariant h next)
     {p q : Ptr} (hp : OldPtr next p) (hq : OldPtr next q) :
     HeapInvariant (write h next (p, q)) (next + 1) :=
-  ⟨heapOrdered_write valid.ordered hp hq, heapPrefix_write valid.prefix p q,
+  ⟨heapOrdered_write valid.ordered hp hq, heapPrefix_write valid.filled p q,
     freshFrom_write valid.fresh (p, q)⟩
 
 theorem empty_heapInvariant : HeapInvariant (fun _ => none) 0 := by
@@ -64,10 +64,10 @@ theorem heapInvariant_represents {h : Heap} {next : Nat} (valid : HeapInvariant 
     {p : Ptr} (live : OldPtr next p) : ∃ v, Represents h p v := by
   have cells : ∀ a, a < next → ∃ v, Represents h (.cell a) v := by
     intro a
-    induction a using Nat.strong_induction_on with
-    | h a ih =>
+    refine Nat.strongRecOn a ?_
+    intro a ih
       intro ha
-      obtain ⟨p, q, hc⟩ := valid.prefix a ha
+      obtain ⟨p, q, hc⟩ := valid.filled a ha
       have earlier := valid.ordered a p q hc
       have repP : ∃ x, Represents h p x := by
         cases p with
@@ -129,7 +129,7 @@ theorem evaluator_cons_boundary {h : Heap} {m : Memory} {next : Nat}
   · intro a ha
     have ne : a ≠ next := by omega
     simp [write, ne]
-  · simpa using wordCons_frontier m 0 0 next (encodePtr p) (encodePtr q)
+  · simpa [encodePtr] using wordCons_frontier m 0 0 next (encodePtr p) (encodePtr q)
 
 end C
 end SectorLisp
