@@ -18,6 +18,10 @@ The current continuation is recorded in [the verification plan](docs/plan.md).
 - `SectorLisp/Mirror.lean`: heap/tree symmetry for cdr-first abstract copying.
 - `SectorLisp/RightGC.lean`: cdr-first live-memory collection and tree preservation.
 - `SectorLisp/RightExample.lean`: comparison of both fixed orders on a shared DAG.
+- `SectorLisp/GcTrace.lean`: mixed-order execution, memory events and recursive depth.
+- `SectorLisp/MixedGC.lean`: refinement of every finite mixed-order execution.
+- `SectorLisp/GcBounds.lean`: per-access RAM bounds and parameterized frame budgets.
+- `SectorLisp/MixedExample.lean`: a sixteen-event mixed-order source-to-tree witness.
 - `tests/gc_probe.c`: probes against the unmodified upstream C reference.
 - `evidence/`: logs, source-bound remote host receipts and artifact evidence.
 
@@ -39,7 +43,7 @@ the remote verification setup compute submit --session slispprover-01a247da \
 
 Compile in order: GC, Copy, Resources, WordMove, Staging, StagingExample,
 CopyRegion, RecursiveGC, RecursiveExample, Mirror, RightGC, RightExample,
-then SectorLisp.lean.
+GcTrace, MixedGC, GcBounds, MixedExample, then SectorLisp.lean.
 The launcher verifies source pins and only the imported artifacts
 required for the selected source, so this order also works for a fresh checkout. Use a new job ID for changed inputs. Collect status,
 log and receipt using `python3 scripts/retired-run-helper UNIQUE_ID` on the Mac; this
@@ -53,7 +57,9 @@ remain unverified. See [the staging milestone](docs/c-staging.md).
 The [recursive collector bridge](docs/recursive-gc.md) supplies the staging
 conditions from live memory under an explicit car-before-cdr argument order.
 The [two-order milestone](docs/gc-orders.md) checks cdr-first recursion as well;
-mixed per-node orders and stack/access resource traces are the current work.
+the [mixed-order trace milestone](docs/gc-traces.md) adds universal finite-run
+preservation and per-access RAM checks. Policy totality, integer-value checks
+and actual ABI/machine stack lowering remain open.
 
 The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
 in-memory proof edits and diagnostics in one remote server process. Submit
