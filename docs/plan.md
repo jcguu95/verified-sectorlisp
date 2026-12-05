@@ -67,10 +67,17 @@ are retained separately.
 
 ## Current milestone: evaluator semantics and preserved input invariants
 
+- **remote host checked foundations:** Immutable Cons allocation derives finite tree
+  representation and old-region closure. Complete compaction restores a dense
+  heap, a fresh frontier and the real source-word encoding. Every mixed-order
+  GC execution, and every bounded executable policy, preserves the full heap
+  invariant and all caller roots older than the saved mark. The exact shared
+  witness and integrated audit are pending their final checks.
 - Define the evaluator's dynamic environment/application behavior with heap
   identity visible to `EQ`; retain a separate tree-observation statement.
-- Prove allocation/collection history maintains representation, fresh frontiers,
-  old-region closure and the finite-resource conditions at every GC boundary.
+- Prove the evaluator maintains these invariants and its caller roots through
+  Assoc, Evlis, Pairlis, Evcon, Apply and nested Eval. Derive each GC call's
+  finite-resource conditions from its explicit program/input resource budget.
 - Explicitly model supported symbols and I/O; prove pure operations separately
   from environment contracts and do not hide BIOS behavior in a semantic premise.
 - Complete C sequencing and symbol-table obligations before claiming compiled-C

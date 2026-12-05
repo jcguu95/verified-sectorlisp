@@ -33,6 +33,7 @@ ab2a44a9cfcc36641a07c7af79bb57e587768cea89eea5f71e1a88c473a8c02b  .lake/build/li
 cf1b412857a7ca1f9e108b933e6c96350e69b7631a342d7a34c9bfab95eeb8be  .lake/build/lib/lean/SectorLisp/EvalHeap.olean
 59f2f13e49fba77f4760fb3f8cff053e66cf39fd61b23eecf4f3e7158c750bb3  .lake/build/lib/lean/SectorLisp/GC.olean
 dc11f99b8b8c7e9a91434bc7f88e12c3e9f4e460ccac6b77b1e8a0eaa3d75eeb  .lake/build/lib/lean/SectorLisp/GcBoundary.olean
+37661c5953ec0dfb89b6fc63238a459c91ad4c260695f28f493d6a1b9aeaff3d  .lake/build/lib/lean/SectorLisp/GcBoundaryExample.olean
 08f7bca53285b7a32a75b5f0e2bbfe730f3c4ee73002cad9cddcf91dee8cc622  .lake/build/lib/lean/SectorLisp/GcBounds.olean
 0e0dc08351f411711e9bc52e10fe1423babe23dc3743dd48299886edd8b7ea9c  .lake/build/lib/lean/SectorLisp/GcFinite.olean
 5ad10b0e7d79343aafdb8849785404671ecf5b7356663214c809eccd941d05af  .lake/build/lib/lean/SectorLisp/GcInt32.olean
