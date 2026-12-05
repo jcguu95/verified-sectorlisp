@@ -44,7 +44,8 @@ theorem wordCons_frontier (m : Memory) (mark base n : Nat) (p q : Int) :
 theorem consWords_here (m : Memory) (n : Nat) (p q : Int) :
     consWords m n p q (cellAddress n) = p ∧
     consWords m n p q (cellAddress n + 1) = q := by
-  simp [consWords, store]
+  have ne : cellAddress n + 1 ≠ cellAddress n := by omega
+  simp [consWords, store, ne]
 
 theorem consWords_other (m : Memory) (n : Nat) (p q : Int) (a : Nat) (ne : a ≠ n) :
     consWords m n p q (cellAddress a) = m (cellAddress a) ∧
@@ -82,7 +83,8 @@ theorem consWords_staged {m : Memory} {h : Heap} {mark base n : Nat}
   · intro a u v ha hc
     have ne : a ≠ n := by omega
     have original : h a = some (u, v) := by simpa [write, ne] using hc
-    have frame := consWords_other m n _ _ a ne
+    have frame := consWords_other m n (encodePtr (mapPtr (renumber mark base) p))
+      (encodePtr (mapPtr (renumber mark base) q)) a ne
     have fields := layout.1 a u v ha original
     exact ⟨frame.1.trans fields.1, frame.2.trans fields.2⟩
   · intro i u v hi hc
@@ -93,7 +95,8 @@ theorem consWords_staged {m : Memory} {h : Heap} {mark base n : Nat}
       exact consWords_here _ _ _ _
     · have old : i < n - base := by omega
       have original : h (base + i) = some (u, v) := by simpa [write, eq] using hc
-      have frame := consWords_other m n _ _ (base + i) eq
+      have frame := consWords_other m n (encodePtr (mapPtr (renumber mark base) p))
+        (encodePtr (mapPtr (renumber mark base) q)) (base + i) eq
       have fields := layout.2 i u v old original
       exact ⟨frame.1.trans fields.1, frame.2.trans fields.2⟩
 
@@ -194,8 +197,11 @@ theorem wordGc_refines {src : Heap} {mark base fuel h next p r}
                     cellAddress (renumber mark base rq.next) := by
                   have idx : rq.next = base + (rq.next - base) := by omega
                   rw [idx, preadjust_pointer, renumber_scratch _ _ _ order]
-                simp only [wordGc, encodePtr, if_pos test, fields.1, runp,
-                  physicalResult, fieldsAfter.2, runq]
+                simp only [wordGc, show encodePtr (.cell a) = cellAddress a from rfl,
+                  if_pos test, fields.1, runp]
+                simp only [physicalResult]
+                rw [fieldsAfter.2, runq]
+                simp only [physicalResult]
                 rw [wordCons_frontier]
                 simp only [physicalResult, mapPtr, encodePtr, adjusted]
                 rfl
@@ -204,10 +210,11 @@ theorem wordGc_refines {src : Heap} {mark base fuel h next p r}
 theorem sourceBound_of_fresh {src : Heap} {base : Nat} (fresh : FreshFrom src base) :
     SourceBound src base := by
   intro a p q hc
-  by_contra hn
-  have free := fresh a (by omega)
-  rw [hc] at free
-  cases free
+  by_cases ha : a < base
+  · exact ha
+  · have free := fresh a (by omega)
+    rw [hc] at free
+    cases free
 
 theorem mapPtr_old {mark base : Nat} {p : Ptr} (old : OldPtr mark p) :
     mapPtr (renumber mark base) p = p := by

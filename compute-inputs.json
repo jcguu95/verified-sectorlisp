@@ -5,7 +5,7 @@
     "SectorLisp/CopyRegion.lean": "e62027dc37b0fcd46d8dc62c060a013122f469e5e5e2d8a2f7d52763b3d65021",
     "SectorLisp/GC.lean": "a13f31813ed3a1789fd69f46fe24f7e0b290d55923dcd6d444a492e050f00377",
     "SectorLisp/LspDemo.lean": "93a6fc22222ea54f0daeeab8160a76d5a02d6ce98d1b919b2897d41ee126e1fd",
-    "SectorLisp/RecursiveGC.lean": "2a90b9330e93240c856f45d20263c17eb5632534d8888045760b4b0d3f5efa74",
+    "SectorLisp/RecursiveGC.lean": "6e9cc3675002c8e7aee4cabd2124393b090f4c4cb9012d2df4d5198a77bb7fcb",
     "SectorLisp/Resources.lean": "29f935a3db8573478e68d80c5739a327c0e3748e27069c1e02aca7938575c393",
     "SectorLisp/Staging.lean": "94d630a0d13e21effd1689e8e8f370d0c00522183816a3ceadce49f6a4d52328",
     "SectorLisp/StagingExample.lean": "5bfcd433e9cfc52a6fb925dfc31a48a94f0e9e82d37c2a08d9ca26af3652b178",
