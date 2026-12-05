@@ -35,3 +35,8 @@ only controls remote host and never executes Lean locally. Pull the artifact wit
 The C observation probe can be run with `scripts/check-c.sh`. It uses the
 upstream K&R C definitions, so the compiler emits deprecated-prototype warnings.
 No claim of C memory safety or 8086 binary verification has been established.
+
+The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
+in-memory proof edits and diagnostics in one remote server process. Submit
+`/usr/bin/python3.9 scripts/lsp_probe.py` using `remote-runner compute --kind python`;
+this is remote computation even though Python controls the protocol.
