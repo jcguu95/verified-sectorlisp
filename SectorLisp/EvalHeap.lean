@@ -71,19 +71,19 @@ theorem heapInvariant_represents {h : Heap} {next : Nat} (valid : HeapInvariant 
     have earlier := valid.ordered a p q hc
     have repP : ∃ x, Represents h p x := by
       cases p with
-        | atom s => exact ⟨.atom s, .atom s⟩
-        | cell b =>
-          have hb : b < a := earlier.1
-          exact ih b hb (by omega)
-      have repQ : ∃ y, Represents h q y := by
-        cases q with
-        | atom s => exact ⟨.atom s, .atom s⟩
-        | cell b =>
-          have hb : b < a := earlier.2
-          exact ih b hb (by omega)
-      obtain ⟨x, hx⟩ := repP
-      obtain ⟨y, hy⟩ := repQ
-      exact ⟨.cons x y, .cons hc hx hy⟩
+      | atom s => exact ⟨.atom s, .atom s⟩
+      | cell b =>
+        have hb : b < a := earlier.1
+        exact ih b hb (by omega)
+    have repQ : ∃ y, Represents h q y := by
+      cases q with
+      | atom s => exact ⟨.atom s, .atom s⟩
+      | cell b =>
+        have hb : b < a := earlier.2
+        exact ih b hb (by omega)
+    obtain ⟨x, hx⟩ := repP
+    obtain ⟨y, hy⟩ := repQ
+    exact ⟨.cons x y, .cons hc hx hy⟩
   cases p with
   | atom s => exact ⟨.atom s, .atom s⟩
   | cell a => exact cells a live
