@@ -46,9 +46,10 @@ rather than supplying a hand-assumed scratch layout.
 
 This is a mathematical model of the C expressions with one explicit argument
 order. It has not been produced by a verified C parser/compiler, and it does
-not cover the other permitted recursive argument order, C stack exhaustion,
-symbol-table validity, the full evaluator, or 8086 execution. These are the
-next obligations in [the plan](plan.md). Cons sharing and pointer-sensitive EQ
+not cover mixed recursive argument orders, C stack exhaustion, symbol-table
+validity, the full evaluator, or 8086 execution. The fixed cdr-first policy is
+covered by the subsequent [two-order milestone](gc-orders.md). Remaining
+obligations are in [the plan](plan.md). Cons sharing and pointer-sensitive EQ
 remain outside the tree equivalence proved here; the earlier counterexample
 still applies.
 

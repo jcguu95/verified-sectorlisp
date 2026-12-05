@@ -52,6 +52,8 @@ The C epilogue has a checked word-memory model; compiled C and the 8086 binary
 remain unverified. See [the staging milestone](docs/c-staging.md).
 The [recursive collector bridge](docs/recursive-gc.md) supplies the staging
 conditions from live memory under an explicit car-before-cdr argument order.
+The [two-order milestone](docs/gc-orders.md) checks cdr-first recursion as well;
+mixed per-node orders and stack/access resource traces are the current work.
 
 The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
 in-memory proof edits and diagnostics in one remote server process. Submit
