@@ -18,6 +18,11 @@ env = dict(os.environ)
 for name in ('LEAN_PATH', 'LEAN_SRC_PATH', 'LEAN_SYSROOT', 'LD_LIBRARY_PATH'):
     env.pop(name, None)
 env['LEAN_SYSROOT'] = str(sysroot)
+# Use the server's no-Lake fallback with the already verified import path.
+# Direct Lean artifacts have no Lake build traces; --no-build would reject them.
+no_lake = root / 'build/lsp-no-lake'
+assert not no_lake.exists()
+env['LAKE'] = str(no_lake)
 env['LEAN_PATH'] = ':'.join([str(root / '.lake/build/lib/lean'), str(root), str(sysroot / 'lib/lean')])
 messages = queue.Queue()
 transcript = []
@@ -62,6 +67,8 @@ with server_err.open('wb') as err:
         send({'jsonrpc': '2.0', 'id': ident, 'method': method, 'params': params})
         deadline = time.monotonic() + 45
         while True:
+            if time.monotonic() >= deadline:
+                raise TimeoutError(method)
             message = messages.get(timeout=max(0.1, deadline - time.monotonic()))
             transcript.append({'direction': 'server', 'message': message})
             if 'readerError' in message:
@@ -113,7 +120,7 @@ with server_err.open('wb') as err:
                    'elapsed_seconds': time.monotonic() - started,
                    'server_exit_code': proc.returncode,
                    'document_sha256': hashlib.sha256(complete.encode()).hexdigest(),
-                   'persistent_source_modified': False}
+                   'persistent_source_modified': False, 'lake_setup_disabled': True}
         (root / 'evidence/lsp-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
         print(json.dumps(summary, indent=2), flush=True)
     finally:

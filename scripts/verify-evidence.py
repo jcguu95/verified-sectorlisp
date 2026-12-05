@@ -34,7 +34,18 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'gc-miles
                     'host': row['host'], 'exit_code': row['exit_code']})
 for path in (root / 'SectorLisp').glob('*.lean'):
     assert not re.search(r'\b(sorry|admit|axiom)\b', path.read_text()), str(path)
-report = {'verified_jobs': records, 'upstream_commit': upstream['commit'],
+lsp = json.loads((root / 'evidence/lean-lsp-probe-v2-receipt.json').read_text())
+assert lsp['state'] == 'succeeded' and lsp['exit_code'] == 0
+assert sha(root / lsp['source_path']) == lsp['source_sha256']
+lsp_log = root / 'evidence/lean-lsp-probe-v2-log.log'
+assert sha(lsp_log) == lsp['output_sha256']
+summary = json.loads((root / 'evidence/lsp-summary.json').read_text())
+log_text = lsp_log.read_text()
+assert json.JSONDecoder().raw_decode(log_text[log_text.index('{'):])[0] == summary
+assert summary['document_sha256'] == sha(root / 'SectorLisp/LspDemo.lean')
+assert summary['goal_after']['goals'] == [] and summary['final_errors'] == 0
+assert summary['server_exit_code'] == 0
+report = {'interactive_lean_server_verified': True, 'verified_jobs': records, 'upstream_commit': upstream['commit'],
           'local_lean_execution': False, 'binary_verified': False}
 (root / 'evidence' / 'verification.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report, indent=2))
