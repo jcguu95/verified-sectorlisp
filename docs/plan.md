@@ -15,14 +15,14 @@ The local Mac holds committed sources and controls remote host; it never runs Le
 
 ## Current milestone: recursive collector bridge
 
-1. Prove successful abstract copying returns only old or newly allocated scratch
+1. **remote host checked:** Prove successful abstract copying returns only old or newly allocated scratch
    references, with a closed output region. Derive `RegionRep` from the actual
    copy run rather than assuming it.
-2. Define a fuel-bounded signed-word collector that reads the live memory and
+2. **remote host checked:** Define a fuel-bounded signed-word collector that reads the live memory and
    performs the two `Cons` writes before returning the adjusted pointer.
    State the recursive argument order explicitly. Prove fresh scratch writes
    preserve source words and establish `StagedLayout`.
-3. Combine collector correspondence, semantic preservation and the existing
+3. **remote host checked:** Combine collector correspondence, semantic preservation and the existing
    epilogue theorem. Obtain an end-to-end tree result from an initially valid
    source heap, sufficient fuel and capacity.
 4. Check a shared-DAG execution and audit all theorem dependencies on remote host.

@@ -4,6 +4,9 @@ import SectorLisp.Resources
 import SectorLisp.WordMove
 import SectorLisp.Staging
 import SectorLisp.StagingExample
+import SectorLisp.CopyRegion
+import SectorLisp.RecursiveGC
+import SectorLisp.RecursiveExample
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -23,3 +26,9 @@ import SectorLisp.StagingExample
 #print axioms SectorLisp.C.staging_ram_bounds
 #print axioms SectorLisp.C.staging_int32_safe
 #print axioms SectorLisp.C.shared_after_physical_move
+#print axioms SectorLisp.C.copy_region_represents
+#print axioms SectorLisp.C.wordGc_refines
+#print axioms SectorLisp.C.collector_then_move
+#print axioms SectorLisp.C.wordGc_complete_preserves
+#print axioms SectorLisp.C.shared_wordGc_runs
+#print axioms SectorLisp.C.shared_recursive_then_move
