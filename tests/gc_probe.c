@@ -18,6 +18,7 @@ static int alias_expression(void) {
 }
 int main(void) {
   int i, mark, before, after, pair, root, b, c, left, right;
+  int snapshot[256], source_b, words;
   for (i = 0; i < sizeof(S); ++i) M[i] = S[i];
   cx = 0;
   mark = cx;
@@ -67,5 +68,26 @@ int main(void) {
   cx = mark;
   assert(Car(root) == pair && Car(Cdr(root)) == pair);
   printf("old-region control: old aliases retain identity\n");
+  /* A five-cell shared DAG expands to 31 copied cells. The relocation
+     destination overlaps the scratch source; every word must match its snapshot. */
+  cx = 0;
+  mark = cx;
+  root = kT;
+  for (i = 0; i < 5; ++i) root = Cons(root, root);
+  b = cx;
+  root = Gc(root, mark, mark - b);
+  c = cx;
+  source_b = b;
+  words = b - c;
+  assert(words == 62 && words > -source_b);
+  for (i = 0; i < words; ++i) snapshot[i] = M[source_b - i - 1];
+  while (c < b) M[--mark] = M[--b];
+  cx = mark;
+  for (i = 0; i < words; ++i) assert(M[-i - 1] == snapshot[i]);
+  assert(root == -62 && cx == -62);
+  pair = root;
+  for (i = 0; i < 5; ++i) pair = Car(pair);
+  assert(pair == kT);
+  printf("overlap control: 5 input cells -> 31 copied cells; 62 words match source snapshot\n");
   return 0;
 }

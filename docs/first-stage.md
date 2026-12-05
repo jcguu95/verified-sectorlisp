@@ -76,8 +76,9 @@ model bound; it does not establish finite C RAM or machine stack safety.
 This is a GC semantic prototype, not verification of upstream C or a binary.
 The model uses upward-growing natural-number addresses and an immutable source;
 the C implementation uses downward-growing negative word offsets and one RAM.
-Source cells are retained in the model. Reclamation and the actual A/B/C staging
-copy are not yet modeled; the relocation lemma alone does not prove that loop.
+Source cells are retained in these initial modules. The later WordMove and
+Staging modules model the actual predecrement epilogue and its physical layout;
+the recursive Gc-to-layout correspondence remains to be proved. See c-staging.md.
 
 For a clean tree-language evaluator theorem, restrict EQ to atoms in the
 well-formed-program specification. This is a proposed verification domain,
@@ -86,9 +87,8 @@ To cover every behavior that its EQ accepts, use a heap-aware semantics exposing
 allocation/collection, or a suitable nondeterministic identity specification.
 Do not claim context equivalence for unrestricted EQ from tree preservation.
 
-Next: strengthen the unbounded-heap bound to finite staging capacity, derive old-region closure from
-allocation history and immutability, model negative two-word addresses and the
-actual GC staging loop, connect the pure evaluator, then add the 8086 instruction
+Next: connect recursive Gc to the staged layout, derive old-region closure from
+allocation history and immutability, connect the pure evaluator, then add the 8086 instruction
 subset and fixed bytes. Original assembly uses 16-bit segments, wraparound, BIOS
 contracts, and overlapping instruction/data regions. Its GC control flow also
 needs a separate correspondence check; C correctness alone proves no binary claim.

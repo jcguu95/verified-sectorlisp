@@ -1,6 +1,9 @@
 import SectorLisp.GC
 import SectorLisp.Copy
 import SectorLisp.Resources
+import SectorLisp.WordMove
+import SectorLisp.Staging
+import SectorLisp.StagingExample
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -12,3 +15,11 @@ import SectorLisp.Resources
 #print axioms SectorLisp.copied_shared_represents
 #print axioms SectorLisp.sharing_not_preserved
 #print axioms SectorLisp.copy_complete
+
+#print axioms SectorLisp.C.move_word
+#print axioms SectorLisp.C.move_snapshot
+#print axioms SectorLisp.C.move_loop
+#print axioms SectorLisp.C.staging_preserves
+#print axioms SectorLisp.C.staging_ram_bounds
+#print axioms SectorLisp.C.staging_int32_safe
+#print axioms SectorLisp.C.shared_after_physical_move
