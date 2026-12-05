@@ -6,4 +6,7 @@ export LEAN_SYSROOT="$sysroot"
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 export LEAN_PATH="$project_dir/.lake/build/lib/lean:$project_dir:$sysroot/lib/lean"
 printf '%s  %s\n' bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38 "$sysroot/bin/lean" | sha256sum -c - >&2
+if [ -f "$project_dir/source-and-imports.sha256" ]; then
+  (cd "$project_dir"; sha256sum -c source-and-imports.sha256) >&2
+fi
 exec "$sysroot/bin/lean" "$@"
