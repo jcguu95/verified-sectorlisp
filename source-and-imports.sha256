@@ -17,6 +17,7 @@ c0f94ea29b69f50edc17af7e98df5905e3ad3c87e80ee14c48501dcc1f1525a1  upstream/secto
 ab2a44a9cfcc36641a07c7af79bb57e587768cea89eea5f71e1a88c473a8c02b  .lake/build/lib/lean/SectorLisp/Copy.olean
 7b3e27128fded19597fe9b530e4ee9138cd1b550b7fbfd8bec9260daecc89a8f  .lake/build/lib/lean/SectorLisp/CopyRegion.olean
 59f2f13e49fba77f4760fb3f8cff053e66cf39fd61b23eecf4f3e7158c750bb3  .lake/build/lib/lean/SectorLisp/GC.olean
+314a5df857c3f33b30d7302af6e20dcc3572907c7001fb6c3b83dfc3509791c9  .lake/build/lib/lean/SectorLisp/RecursiveExample.olean
 416107fd236b282080b77b43a3941b5b486d7191707596b0d783ecf547a62b0d  .lake/build/lib/lean/SectorLisp/RecursiveGC.olean
 eabb33f5575bfa9331d6c4da6111eb244972122ab7d146afba22d7d5032471a3  .lake/build/lib/lean/SectorLisp/Resources.olean
 b39a0da9d94759d8d3aedb10507d52b65da5f44da0b85dd479625dfdbef850e1  .lake/build/lib/lean/SectorLisp/Staging.olean
