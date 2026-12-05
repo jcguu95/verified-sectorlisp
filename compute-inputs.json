@@ -13,6 +13,7 @@
     "SectorLisp/GcPolicy.lean": "83a494005638ad653a5f4c4d09ec4548658133ed74a9e85e0dd8f3b064e2edcc",
     "SectorLisp/GcTrace.lean": "7f32e9e0688233d1a2650e04be90fcdb42ed261161ca91cd4a280ab1c95988f6",
     "SectorLisp/HeapCompact.lean": "ef2acfc6566c5aa1d466a281bc49980361973ea940341d8dd8a77f1e76517430",
+    "SectorLisp/LogicalGc.lean": "70328dca70c038340e9ff553803fee376b2d41d22485a204449dbe5bcf68bc1e",
     "SectorLisp/LspDemo.lean": "93a6fc22222ea54f0daeeab8160a76d5a02d6ce98d1b919b2897d41ee126e1fd",
     "SectorLisp/Mirror.lean": "10f642d41d5b54c736785e2e7fa0af5dd25915397f3f79272277289f189ae69e",
     "SectorLisp/MixedExample.lean": "1481a79a474e4718e12a5517e564b63d2a84e6f1cce0ee396dd9255ee8a94b2e",
