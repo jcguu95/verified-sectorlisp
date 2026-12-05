@@ -41,23 +41,29 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
                     'host': row['host'], 'exit_code': row['exit_code']})
 for path in [root / 'SectorLisp.lean', *(root / 'SectorLisp').glob('*.lean')]:
     assert not re.search(r'\b(sorry|admit|axiom)\b', path.read_text()), str(path)
-audit = json.loads((root / 'evidence/gc-policy-int32-axiom-audit.json').read_text())
-assert {r['job_id'] for r in audit} == {
-    'gc-policy-r1-v2', 'gc-int32-r1-v1', 'gc-finite-r1-v2', 'gc-finite-audit-r1-v1'}
-for row in audit:
-    receipt = json.loads((root / 'evidence' / (row['job_id'] + '-receipt.json')).read_text())
-    assert row['receipt_repo_head'] == receipt['repo_head']
-    for field in ('source_sha256', 'artifact_sha256'):
-        assert row[field] == receipt[field]
-    assert row['log_sha256'] == receipt['output_sha256']
-    log_text = (root / 'evidence' / (row['job_id'] + '-log.log')).read_text()
-    declarations = []
-    for theorem, dependencies in re.findall(
-            r"'([^']+)' (depends on axioms: \[[^\]]*\]|does not depend on any axioms)", log_text):
-        names = re.findall(r'\[([^\]]*)\]', dependencies)
-        declarations.append({'theorem': theorem, 'axioms': names[0].split(', ') if names else []})
-    assert declarations and declarations == row['declarations']
-    assert all(set(d['axioms']) <= allowed for d in declarations)
+def verify_axiom_audit(filename, expected):
+    audit = json.loads((root / 'evidence' / filename).read_text())
+    assert {r['job_id'] for r in audit} == expected
+    for row in audit:
+        receipt = json.loads((root / 'evidence' / (row['job_id'] + '-receipt.json')).read_text())
+        assert row['receipt_repo_head'] == receipt['repo_head']
+        for field in ('source_sha256', 'artifact_sha256'):
+            assert row[field] == receipt[field]
+        assert row['log_sha256'] == receipt['output_sha256']
+        log_text = (root / 'evidence' / (row['job_id'] + '-log.log')).read_text()
+        declarations = []
+        for theorem, dependencies in re.findall(
+                r"'([^']+)' (depends on axioms: \[[^\]]*\]|does not depend on any axioms)", log_text):
+            names = re.findall(r'\[([^\]]*)\]', dependencies)
+            declarations.append({'theorem': theorem, 'axioms': names[0].split(', ') if names else []})
+        assert declarations and declarations == row['declarations']
+        assert all(set(d['axioms']) <= allowed for d in declarations)
+
+verify_axiom_audit('gc-policy-int32-axiom-audit.json', {
+    'gc-policy-r1-v2', 'gc-int32-r1-v1', 'gc-finite-r1-v2', 'gc-finite-audit-r1-v1'})
+verify_axiom_audit('eval-heap-axiom-audit.json', {
+    'eval-heap-r1-v4', 'heap-compact-r1-v1', 'gc-boundary-r1-v1',
+    'gc-boundary-example-r1-v2', 'eval-heap-audit-r1-v1'})
 lsp = json.loads((root / 'evidence/lean-lsp-probe-v2-receipt.json').read_text())
 assert lsp['state'] == 'succeeded' and lsp['exit_code'] == 0
 assert sha(root / lsp['source_path']) == lsp['source_sha256']
