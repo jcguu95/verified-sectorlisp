@@ -66,11 +66,11 @@ theorem heapInvariant_represents {h : Heap} {next : Nat} (valid : HeapInvariant 
     intro a
     refine Nat.strongRecOn a ?_
     intro a ih
-      intro ha
-      obtain ⟨p, q, hc⟩ := valid.filled a ha
-      have earlier := valid.ordered a p q hc
-      have repP : ∃ x, Represents h p x := by
-        cases p with
+    intro ha
+    obtain ⟨p, q, hc⟩ := valid.filled a ha
+    have earlier := valid.ordered a p q hc
+    have repP : ∃ x, Represents h p x := by
+      cases p with
         | atom s => exact ⟨.atom s, .atom s⟩
         | cell b =>
           have hb : b < a := earlier.1
@@ -100,7 +100,7 @@ theorem heapInvariant_alloc_represents {h : Heap} {next : Nat} (valid : HeapInva
 namespace C
 
 theorem sourceLayout_cons {h : Heap} {m : Memory} {next : Nat}
-    (valid : HeapInvariant h next) (layout : SourceLayout m h) (p q : Ptr) :
+    (layout : SourceLayout m h) (p q : Ptr) :
     SourceLayout (consWords m next (encodePtr p) (encodePtr q)) (write h next (p, q)) := by
   intro a u v hc
   by_cases eq : a = next
@@ -124,7 +124,7 @@ theorem evaluator_cons_boundary {h : Heap} {m : Memory} {next : Nat}
     (∃ x y, Represents (write h next (p, q)) (.cell next) (.cons x y)) ∧
     wordCons m (frontier next) (encodePtr p) (encodePtr q) 0 =
       ⟨consWords m next (encodePtr p) (encodePtr q), frontier (next + 1), encodePtr (.cell next)⟩ := by
-  refine ⟨heapInvariant_write valid hp hq, sourceLayout_cons valid layout p q, ?_,
+  refine ⟨heapInvariant_write valid hp hq, sourceLayout_cons layout p q, ?_,
     heapInvariant_alloc_represents valid hp hq, ?_⟩
   · intro a ha
     have ne : a ≠ next := by omega
