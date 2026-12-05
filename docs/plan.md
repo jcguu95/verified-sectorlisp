@@ -29,14 +29,32 @@ The local Mac holds committed sources and controls remote host; it never runs Le
 
 The signed-word collector now establishes the staging and region conditions
 from its input heap. See [the checked scope](recursive-gc.md). The accepted
-verification report covers ten successful source/artifact jobs; development
-failures are retained separately.
+verification report binds successful source/artifact jobs; development failures
+are retained separately.
+
+## Current milestone: the other recursive order
+
+- **remote host checked:** Heap/tree mirror lemmas and preservation of depth/cell count.
+- **remote host checked:** Cdr-first live-word recursion, source preservation, staging
+  refinement and an end-to-end tree theorem with sufficient fuel.
+- Check the original shared DAG under both fixed orders and audit the integrated
+  modules. Record different physical layouts without assuming EQ equivalence.
+
+## Next milestone: mixed order and resource traces
+
+- Introduce a live-word execution relation that permits either argument order
+  independently at each copied node; prove every such execution preserves the
+  represented tree after compaction.
+- Record load/store addresses and prove each lies in the actual finite RAM
+  interval under a temporary-allocation bound.
+- Record live recursive frame depth and prove a sufficient finite frame budget.
+  State byte-size/ABI assumptions separately until machine stack lowering is
+  verified; check integer operands and atom-code bounds explicitly.
 
 ## Subsequent milestones
 
-- Cover both permitted recursive argument orders; distinguish tree observations
-  from address-sensitive `EQ`. Specify C integer, sequencing, recursion-stack
-  and symbol-table obligations before claiming compiled-C correctness.
+- Complete C sequencing and symbol-table obligations and distinguish tree
+  observations from address-sensitive `EQ` before claiming compiled-C correctness.
 - Relate the evaluator's environment/application behavior to a Lisp semantics,
   then prove its GC calls satisfy the collector's input invariants and resources.
 - Pin the actual 8086 binary and build a register/memory/BIOS model. Connect its
