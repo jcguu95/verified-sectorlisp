@@ -4,22 +4,22 @@ namespace SectorLisp.Lisp
 
 /-- Common branch proofs for the four generated mutual recursors. -/
 macro "invariant_branches" : tactic => `(tactic| (
-  next st s env result lookup =>
-    intro valid liveE liveEnv
+  next =>
+    intro st s env result lookup valid liveE liveEnv
     exact ⟨valid, keeps_refl _, assoc_live lookup valid liveEnv⟩
-  next st e args env value rest fields argsFields =>
-    intro valid liveE liveEnv
+  next =>
+    intro st e args env value rest fields argsFields valid liveE liveEnv
     have args := fetch_live valid liveE fields
     exact ⟨valid, keeps_refl _, (fetch_live valid args.2 argsFields).1⟩
-  next st st1 e args env value events h' next' root' fields conditional collected conditionalIH =>
-    intro valid liveE liveEnv
+  next =>
+    intro st st1 e args env value events h' next' root' fields conditional collected conditionalIH valid liveE liveEnv
     have argsLive := (fetch_live valid liveE fields).2
     obtain ⟨valid1, kept, liveValue⟩ := conditionalIH valid argsLive liveEnv
     obtain ⟨valid', lower, live', agree, trees⟩ :=
       C.heapCollect_valid collected valid1 kept.1 liveValue
     exact ⟨valid', ⟨lower, fun a ha => (agree a ha).trans (kept.2 a ha)⟩, live'⟩
-  next st st1 st2 e fn args env values result ev1 ev2 h' next' root' fields notQuote notCond arguments applied collected argumentsIH appliedIH =>
-    intro valid liveE liveEnv
+  next =>
+    intro st st1 st2 e fn args env values result ev1 ev2 h' next' root' fields notQuote notCond arguments applied collected argumentsIH appliedIH valid liveE liveEnv
     have inputs := fetch_live valid liveE fields
     obtain ⟨valid1, kept1, liveValues⟩ := argumentsIH valid inputs.2 liveEnv
     obtain ⟨valid2, kept2, liveResult⟩ := appliedIH valid1
@@ -28,11 +28,11 @@ macro "invariant_branches" : tactic => `(tactic| (
     obtain ⟨valid', lower, live', agree, trees⟩ :=
       C.heapCollect_valid collected valid2 kept.1 liveResult
     exact ⟨valid', ⟨lower, fun a ha => (agree a ha).trans (kept.2 a ha)⟩, live'⟩
-  next st env =>
-    intro valid liveArgs liveEnv
+  next =>
+    intro st env valid liveArgs liveEnv
     exact ⟨valid, keeps_refl _, trivial⟩
-  next st st1 st2 args e oldTail env value ignored tail values ev1 ev2 fields head tailFields remaining headIH remainingIH =>
-    intro valid liveArgs liveEnv
+  next =>
+    intro st st1 st2 args e oldTail env value ignored tail values ev1 ev2 fields head tailFields remaining headIH remainingIH valid liveArgs liveEnv
     have inputs := fetch_live valid liveArgs fields
     obtain ⟨valid1, kept1, liveValue⟩ := headIH valid inputs.1 liveEnv
     have tailLive := (fetch_live valid1 (oldPtr_mono kept1.1 liveArgs) tailFields).2
@@ -41,8 +41,8 @@ macro "invariant_branches" : tactic => `(tactic| (
     exact ⟨alloc_valid valid2 (oldPtr_mono kept2.1 liveValue) liveValues,
       keeps_trans (keeps_trans kept1 kept2) (alloc_keeps st2 value values),
       by change st2.next < st2.next + 1; omega⟩
-  next st st1 st2 clauses clause rest test payload env predicate bodyTail body bodyRest ignored result ev1 ev2 fields testFields tested positive afterTest bodyFields chosen testedIH chosenIH =>
-    intro valid liveClauses liveEnv
+  next =>
+    intro st st1 st2 clauses clause rest test payload env predicate bodyTail body bodyRest ignored result ev1 ev2 fields testFields tested positive afterTest bodyFields chosen testedIH chosenIH valid liveClauses liveEnv
     have clauseLive := (fetch_live valid liveClauses fields).1
     have testLive := (fetch_live valid clauseLive testFields).1
     obtain ⟨valid1, kept1, livePredicate⟩ := testedIH valid testLive liveEnv
@@ -51,8 +51,8 @@ macro "invariant_branches" : tactic => `(tactic| (
     obtain ⟨valid2, kept2, liveResult⟩ := chosenIH valid1 bodyLive
       (oldPtr_mono kept1.1 liveEnv)
     exact ⟨valid2, keeps_trans kept1 kept2, liveResult⟩
-  next st st1 st2 clauses clause rest test payload env ignored tail result ev1 ev2 fields testFields tested afterTest remaining testedIH remainingIH =>
-    intro valid liveClauses liveEnv
+  next =>
+    intro st st1 st2 clauses clause rest test payload env ignored tail result ev1 ev2 fields testFields tested afterTest remaining testedIH remainingIH valid liveClauses liveEnv
     have clauseLive := (fetch_live valid liveClauses fields).1
     have testLive := (fetch_live valid clauseLive testFields).1
     obtain ⟨valid1, kept1, livePredicate⟩ := testedIH valid testLive liveEnv
@@ -60,8 +60,8 @@ macro "invariant_branches" : tactic => `(tactic| (
     obtain ⟨valid2, kept2, liveResult⟩ := remainingIH valid1 tailLive
       (oldPtr_mono kept1.1 liveEnv)
     exact ⟨valid2, keeps_trans kept1 kept2, liveResult⟩
-  next st st1 st2 fn args env tag fnTail params bodyTail body rest extended result events fields paramsFields bodyFields paired evaluated evaluatedIH =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st st1 st2 fn args env tag fnTail params bodyTail body rest extended result events fields paramsFields bodyFields paired evaluated evaluatedIH valid liveFn liveArgs liveEnv
     have fnTailLive := (fetch_live valid liveFn fields).2
     have parts := fetch_live valid fnTailLive paramsFields
     have bodyLive := (fetch_live valid parts.2 bodyFields).1
@@ -69,44 +69,44 @@ macro "invariant_branches" : tactic => `(tactic| (
     obtain ⟨valid2, kept2, liveResult⟩ := evaluatedIH valid1
       (oldPtr_mono kept1.1 bodyLive) liveExtended
     exact ⟨valid2, keeps_trans kept1 kept2, liveResult⟩
-  next st st1 st2 s args env fn result ev1 ev2 above resolved applied resolvedIH appliedIH =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st st1 st2 s args env fn result ev1 ev2 above resolved applied resolvedIH appliedIH valid liveFn liveArgs liveEnv
     obtain ⟨valid1, kept1, liveResolved⟩ := resolvedIH valid liveFn liveEnv
     obtain ⟨valid2, kept2, liveResult⟩ := appliedIH valid1 liveResolved
       (oldPtr_mono kept1.1 liveArgs) (oldPtr_mono kept1.1 liveEnv)
     exact ⟨valid2, keeps_trans kept1 kept2, liveResult⟩
-  next st args env p tail q rest fields tailFields =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st args env p tail q rest fields tailFields valid liveFn liveArgs liveEnv
     refine ⟨valid, keeps_refl _, ?_⟩
     unfold eqResult
     split <;> trivial
-  next st args env p tail q rest fields tailFields =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st args env p tail q rest fields tailFields valid liveFn liveArgs liveEnv
     have inputs := fetch_live valid liveArgs fields
     have qLive := (fetch_live valid inputs.2 tailFields).1
     exact ⟨alloc_valid valid inputs.1 qLive, alloc_keeps st p q,
       by change st.next < st.next + 1; omega⟩
-  next st args env p rest fields =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st args env p rest fields valid liveFn liveArgs liveEnv
     refine ⟨valid, keeps_refl _, ?_⟩
     cases p <;> trivial
-  next st args env p rest x y fields objectFields =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st args env p rest x y fields objectFields valid liveFn liveArgs liveEnv
     have objectLive := (fetch_live valid liveArgs fields).1
     exact ⟨valid, keeps_refl _, (fetch_live valid objectLive objectFields).1⟩
-  next st args env p rest x y fields objectFields =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st args env p rest x y fields objectFields valid liveFn liveArgs liveEnv
     have objectLive := (fetch_live valid liveArgs fields).1
     exact ⟨valid, keeps_refl _, (fetch_live valid objectLive objectFields).2⟩
-  next st st1 args env value result readable built =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st st1 args env value result readable built valid liveFn liveArgs liveEnv
     obtain ⟨valid', kept, live, tree⟩ := buildTree_valid built valid
     exact ⟨valid', kept, live⟩
-  next st args env p rest value fields tree =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st args env p rest value fields tree valid liveFn liveArgs liveEnv
     exact ⟨valid, keeps_refl _, trivial⟩
-  next st env =>
-    intro valid liveFn liveArgs liveEnv
+  next =>
+    intro st env valid liveFn liveArgs liveEnv
     exact ⟨valid, keeps_refl _, trivial⟩
 ))
 
