@@ -6,6 +6,10 @@
 
 static int quote(int x) { return Cons(kQuote, Cons(x, 0)); }
 static int call2(int fn, int x, int y) { return Cons(fn, Cons(x, Cons(y, 0))); }
+static int call1(int fn, int x) { return Cons(fn, Cons(x, 0)); }
+static int lambda1(int variable, int body) {
+  return Cons(102, Cons(Cons(variable, 0), Cons(body, 0)));
+}
 static int alias_expression(void) {
   int x = 100, lambda = 102, a = 104;
   int body = call2(kCons, x, call2(kCons, x, quote(0)));
@@ -39,6 +43,17 @@ int main(void) {
   assert(Car(left) == 104 && Car(right) == 104);
   assert(Cdr(left) == 0 && Cdr(right) == 0);
   printf("actual Eval: returned ((A) (A)); car/cadr identity equal=%d\n", left == right);
+
+  cx = 0;
+  root = call1(lambda1(106, call2(kEq, call1(kCar, 106),
+             call1(kCar, call1(kCdr, 106)))), alias_expression());
+  assert(Eval(root, 0) == 0);
+  printf("Lisp observation: EQ of returned aliases = NIL\n");
+  cx = 0;
+  root = call1(lambda1(100, call2(kEq, 100, 100)),
+               call2(kCons, quote(104), quote(0)));
+  assert(Eval(root, 0) == kT);
+  printf("Lisp control: EQ X X before result escape = T\n");
 
   /* Old cells lie at/above the saved negative allocation mark in the C layout. */
   cx = 0;
