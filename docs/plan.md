@@ -93,9 +93,9 @@ are retained separately.
   See [precise resource scope](evaluator-resources.md).
 - **remote host checked:** Instrument all word evaluator rules with cumulative allocation
   charges and recorded counters, including temporary GC scratch, both Pairlis
-  orders, Assoc and object BuildTree. Check erasure and coverage against the
-  existing word relations and derive every recorded frontier from one initial
-  allocation budget; see [meter scope](allocation-meter.md).
+  orders, Assoc and object BuildTree. Erasure and coverage against the
+  existing word relations are proved, and every recorded frontier follows from
+  one initial allocation budget; see [meter scope](allocation-meter.md).
 - Connect the whole-program certificate to every individual memory event,
   scalar operand and recursion frame, including character reader/printer and
   symbol operations. Lower the resulting trace to the fixed machine model.
