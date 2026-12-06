@@ -111,13 +111,13 @@ theorem collect_events_checked {mark : Nat} {st st' : State} {x result : Int} {m
     rw [← matched.1] at values
     obtain ⟨moveEvents, moved⟩ := moveRun_exists (2 * count) out.memory (frontier mark) st.cx
     have moveOrder : st.cx ≤ frontier mark := by rw [matched.1]; unfold frontier; omega
+    have castTwo : ((2 : Nat) : Int) = 2 := by decide
     have moveLower : -16384 ≤ st.cx - (2 * count : Nat) := by
       rw [counter] at lower
-      simpa only [Int.natCast_mul] using lower
+      simpa only [Int.natCast_mul, castTwo] using lower
     have moveUpper : frontier mark ≤ 16384 := by unfold frontier; omega
     have moveInts := moveRun_events32 moved moveOrder moveLower moveUpper values
     have moveRam := moveRun_ram moved moveOrder moveLower moveUpper
-    have castTwo : ((2 : Nat) : Int) = 2 := by decide
     have finals := move_frontiers (2 * count) out.memory (frontier mark) st.cx
     rw [← matched.1, ← input] at checked
     refine ⟨out, events, moveEvents, count, peak, move (2 * count) out.memory (frontier mark) st.cx,
