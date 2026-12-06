@@ -90,7 +90,10 @@ theorem eval_memory_cons {semantic : AssemblyLisp.EvalState} {st : State}
   · apply atomic_fields_frame rep.atomic rep.heap.ds (by rfl) (cons_atomic_bytes rep.atomic layout)
     intro symbol a b defined
     have children := (rep.atomic symbol a b defined).2.1
-    exact ⟨ptrInHeap_mono (by omega) children.1,ptrInHeap_mono (by omega) children.2⟩
+    have nextLower : semantic.data.next ≤ (AssemblyLisp.alloc semantic p q).data.next := by
+      change semantic.data.next ≤ semantic.data.next+1
+      omega
+    exact ⟨ptrInHeap_mono nextLower children.1,ptrInHeap_mono nextLower children.2⟩
   · rw [cons6_regs]
     exact rep.cache
 

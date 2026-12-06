@@ -58,7 +58,7 @@
     "SectorLisp/WordProcedures.lean": "a88a75ec96f3eb93badd0d0b15981d2ad0c41865f93063c6881f14ca9c7c37c7",
     "SectorLisp/WordRefinement.lean": "977c15252f8153bfb999099db40df0c8a342f14be6cc0de206cf45a23e13d48c",
     "SectorLisp/X86/ArchitectureCore.lean": "f5d4eefc710349a11fa1ea06462bc2fa52eaea0880bf06271f8d46f598371522",
-    "SectorLisp/X86/AssemblyFrame.lean": "a3f3c51d78aba15513dbe2c643af256a9bf2547905e474995537bded98c97597",
+    "SectorLisp/X86/AssemblyFrame.lean": "6e97bceecf6a94a2132812a5246f31e3eabad171be4671463173baf167e5121f",
     "SectorLisp/X86/AssemblyRep.lean": "2a4fc69b01ab7e0cc9aa237f62121b7b6820b6345f19c5a32ea2596a0878d0a8",
     "SectorLisp/X86/Binary.lean": "9bc635b7055ddc67a50e11879c192181d776be275c9ad3f75adb964ce3e72b53",
     "SectorLisp/X86/BiosEnvironment.lean": "fa6bc9f9991be8e80a294425b251db05885e2fa5c20c591790b77da180edafee",
