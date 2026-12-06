@@ -10,6 +10,7 @@ set_option maxHeartbeats 32000000
 
 private theorem skip_caller_cursor_decrement (offset : Nat) (bound : offset+1<65536) :
     BitVec.ofNat 16 (offset+1)-1=BitVec.ofNat 16 offset := by
+  change BitVec.ofNat 16 (offset+1)-BitVec.ofNat 16 1=BitVec.ofNat 16 offset
   apply BitVec.eq_of_toNat_eq
   have decrement := word_decrement_toNat (BitVec.ofNat 16 (offset+1)) 1
     (by simp only [BitVec.toNat_ofNat]; omega)
