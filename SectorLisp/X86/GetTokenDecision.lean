@@ -49,7 +49,7 @@ theorem get_token_decision_execution {st : State} (code : RuntimeCodeLoaded st) 
   have one := first.2.2.2.1
   by_cases space : (readByteReg st .al).toNat≤32
   · have target : (tokenDecisionOne st).ip=88 := by
-      simpa [tokenStageTarget,tokenStageTest,space] using one.entry
+      simpa [tokenDecisionOne,tokenDecisionTwo,tokenDecisionThree,tokenStageTarget,tokenStageTest,space] using one.entry
     have post : TokenDecisionPost st (tokenDecisionOne st) :=
       ⟨by simpa [tokenDecisionTarget,space] using target,one.memory,one.segments,one.registers,one.direction,one.interrupt,one.trap⟩
     have run : BiosExecution 2 st (tokenDecisionOne st) world world [] := first.2.1
@@ -58,14 +58,14 @@ theorem get_token_decision_execution {st : State} (code : RuntimeCodeLoaded st) 
         intro actual observed
         have same := (first.2.2.2.2 actual observed).1
         exact ⟨same,by rw [same]; exact run,by rw [same]; exact post⟩))))
-    simpa only [tokenDecisionCount,tokenDecisionState,if_pos space] using result
+    simpa only [tokenDecisionOne,tokenDecisionTwo,tokenDecisionThree,tokenDecisionCount,tokenDecisionState,if_pos space] using result
   · have oneIp : (tokenDecisionOne st).ip=109 := by
-      simpa [tokenStageTarget,tokenStageTest,space] using one.entry
+      simpa [tokenDecisionOne,tokenDecisionTwo,tokenDecisionThree,tokenStageTarget,tokenStageTest,space] using one.entry
     have second := token_stage_execution .paren first.2.2.1 oneIp world
     have two := second.2.2.2.1
-    have oneAl : readByteReg (tokenDecisionOne st) .al=readByteReg st .al := by unfold readByteReg; rw [one.registers]
+    have oneAl : readByteReg (tokenDecisionOne st) .al=readByteReg st .al := by unfold tokenDecisionOne readByteReg; rw [one.registers]
     have combined := bios_execution_append first.2.1 second.2.1
-    have runTwo : BiosExecution 4 st (tokenDecisionTwo st) world world [] := by simpa using combined
+    have runTwo : BiosExecution 4 st (tokenDecisionTwo st) world world [] := by simpa only [tokenDecisionTwo,tokenDecisionOne,List.nil_append] using combined
     have sameTwo : ∀ actual, ArchitectureCore.Steps 4 st actual → actual=tokenDecisionTwo st := by
       intro actual observed
       obtain ⟨middle,front,back⟩ := token_decision_split (n := 2) (m := 2) observed
@@ -74,7 +74,7 @@ theorem get_token_decision_execution {st : State} (code : RuntimeCodeLoaded st) 
       exact (second.2.2.2.2 actual back).1
     by_cases paren : (readByteReg st .al).toNat≤41
     · have target : (tokenDecisionTwo st).ip=118 := by
-        simpa [tokenStageTarget,tokenStageTest,oneAl,paren] using two.entry
+        simpa [tokenDecisionOne,tokenDecisionTwo,tokenDecisionThree,tokenStageTarget,tokenStageTest,show readByteReg (tokenStageJump .space st) .al=readByteReg st .al from oneAl,paren] using two.entry
       have post : TokenDecisionPost st (tokenDecisionTwo st) :=
         ⟨by simpa [tokenDecisionTarget,space,paren] using target,
           two.memory.trans one.memory,two.segments.trans one.segments,two.registers.trans one.registers,
@@ -84,20 +84,20 @@ theorem get_token_decision_execution {st : State} (code : RuntimeCodeLoaded st) 
           intro actual observed
           have same := sameTwo actual observed
           exact ⟨same,by rw [same]; exact runTwo,by rw [same]; exact post⟩))))
-      simpa only [tokenDecisionCount,tokenDecisionState,if_neg space,if_pos paren] using result
+      simpa only [tokenDecisionOne,tokenDecisionTwo,tokenDecisionThree,tokenDecisionCount,tokenDecisionState,if_neg space,if_pos paren] using result
     · have twoIp : (tokenDecisionTwo st).ip=113 := by
-        simpa [tokenStageTarget,tokenStageTest,oneAl,paren] using two.entry
+        simpa [tokenDecisionOne,tokenDecisionTwo,tokenDecisionThree,tokenStageTarget,tokenStageTest,show readByteReg (tokenStageJump .space st) .al=readByteReg st .al from oneAl,paren] using two.entry
       have third := token_stage_execution .lookahead second.2.2.1 twoIp world
       have three := third.2.2.2.1
-      have twoDl : readByteReg (tokenDecisionTwo st) .dl=readByteReg st .dl := by unfold readByteReg; rw [two.registers,one.registers]
+      have twoDl : readByteReg (tokenDecisionTwo st) .dl=readByteReg st .dl := by unfold tokenDecisionTwo tokenDecisionOne readByteReg; rw [two.registers,one.registers]
       have target : (tokenDecisionThree st).ip=tokenDecisionTarget (readByteReg st .al) (readByteReg st .dl) := by
-        simpa [tokenDecisionTarget,space,paren,tokenStageTarget,tokenStageTest,twoDl] using three.entry
+        simpa [tokenDecisionOne,tokenDecisionTwo,tokenDecisionThree,tokenDecisionTarget,space,paren,tokenStageTarget,tokenStageTest,show readByteReg (tokenStageJump .paren (tokenStageJump .space st)) .dl=readByteReg st .dl from twoDl] using three.entry
       have post : TokenDecisionPost st (tokenDecisionThree st) :=
         ⟨target,three.memory.trans (two.memory.trans one.memory),three.segments.trans (two.segments.trans one.segments),
           three.registers.trans (two.registers.trans one.registers),three.direction.trans (two.direction.trans one.direction),
           three.interrupt.trans (two.interrupt.trans one.interrupt),three.trap.trans (two.trap.trans one.trap)⟩
       have runThree : BiosExecution 6 st (tokenDecisionThree st) world world [] := by
-        simpa using bios_execution_append runTwo third.2.1
+        simpa only [tokenDecisionThree,tokenDecisionTwo,tokenDecisionOne,List.nil_append] using bios_execution_append runTwo third.2.1
       have sameThree : ∀ actual, ArchitectureCore.Steps 6 st actual → actual=tokenDecisionThree st := by
         intro actual observed
         obtain ⟨middle,front,back⟩ := token_decision_split (n := 4) (m := 2) observed
@@ -109,7 +109,7 @@ theorem get_token_decision_execution {st : State} (code : RuntimeCodeLoaded st) 
           intro actual observed
           have same := sameThree actual observed
           exact ⟨same,by rw [same]; exact runThree,by rw [same]; exact post⟩))))
-      simpa only [tokenDecisionCount,tokenDecisionState,if_neg space,if_neg paren] using result
+      simpa only [tokenDecisionOne,tokenDecisionTwo,tokenDecisionThree,tokenDecisionCount,tokenDecisionState,if_neg space,if_neg paren] using result
 
 end SectorLisp.X86
 
