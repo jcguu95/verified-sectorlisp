@@ -36,6 +36,7 @@ theorem cdr_procedure_execution {semantic : AssemblyLisp.EvalState} {st : State}
     refine ⟨outRep.heap,word,bound,returned,stack,frame.2.2.2.1,frame.2.2.2.2.1,?_,?_,?_,?_⟩
     · intro reg apartAx apartDi apartSi apartSp
       have same := frame.2.2.2.2.2.2 reg apartAx apartSp
+      unfold cdrRun
       rw [same]
       cases reg <;> simp_all [cdr1,FullCore.execute,scaswData,setReg,setFlags,setIp]
     · exact (congrArg (fun flags => flags.direction) frame.2.2.2.2.2.1).trans

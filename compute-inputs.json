@@ -103,7 +103,7 @@
     "SectorLisp/X86/CdrBranch.lean": "d8d06dc5335735ea424e03148e50fc0750c00b58942007c877c5007ac72f1f88",
     "SectorLisp/X86/CdrBuiltinTail.lean": "77553165294770bf875d1432dc123057b81c28de1ccd527837c0a223dc5a4211",
     "SectorLisp/X86/CdrMachine.lean": "54094f6852133dbde6c5ca811130372e2460744d70b90ce3a535d4f0c297f3d8",
-    "SectorLisp/X86/CdrProcedurePost.lean": "9ea99e93eacc63bf6e196dcb415d5d3884d5c8cf450bec3a20927050f94eee3d",
+    "SectorLisp/X86/CdrProcedurePost.lean": "3e64d844885483f1ccf60b38e899e2cdd8e90997793cd92bf2acb5b10db2ef29",
     "SectorLisp/X86/Cons.lean": "a903e38623b4f462501de5a89b011e00da18a383acb90a19d590d559209ad94e",
     "SectorLisp/X86/ConsAudit.lean": "cc68a235cf96e9da16db89de6b914e382200decfc7b260726c34ac3418f2ea03",
     "SectorLisp/X86/Core.lean": "044a1cdd00bf4c889f60126b7a0dbe6d412a45fe4d9d488028481093da3245f8",
