@@ -86,7 +86,7 @@ theorem example_eval_runs : Eval Lisp.cBuiltins exampleState (-14) 0 exampleOutp
     have copied := GcRun.carFirst (x := -20) (by change (-20 : Int) < -14; decide) cp cq
     simpa [exampleScratch, consAccess, car, cdr, exampleResult, exampleArguments, exampleTail,
       exampleState, exampleState6, exampleState5, exampleState4, exampleState3,
-      exampleState2, exampleState1, exampleState0, alloc, wordCons] using copied
+      exampleState2, exampleState1, exampleState0, alloc, wordCons, store] using copied
   have collected : Collect 7 exampleResult (-20) exampleOutput (-16) :=
     .run (count := 1) gc (by rfl)
   exact .application (fn := 41) (args := -12) (values := -18) (result := -20) (mark := 7)
