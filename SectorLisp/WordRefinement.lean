@@ -367,10 +367,27 @@ theorem apply_refines (cfg : Lisp.Builtins) {st st' : State} {fn args env result
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ run
   word_refinement_branches cfg
 
+theorem eval_correspondence {cfg st st' e env result events}
+    (run : Eval cfg st e env st' result events) {h : Lisp.State} {expression environment : Ptr}
+    (matched : Matches st h) (valid : Lisp.Valid h)
+    (input : e = encodePtr expression) (envEq : env = encodePtr environment)
+    (liveE : OldPtr h.next expression) (liveEnv : OldPtr h.next environment) :
+    ∃ h' p v, Lisp.Eval cfg h expression environment h' p events ∧ Matches st' h' ∧
+      result = encodePtr p ∧ Lisp.Valid h' ∧ Lisp.Keeps h h' ∧ OldPtr h'.next p ∧
+      Represents h'.heap p v ∧ CRepresents st'.memory result v := by
+  obtain ⟨h', p, evaluated, matched', rootEq⟩ :=
+    eval_refines cfg run h expression environment matched valid input envEq liveE liveEnv
+  obtain ⟨valid', kept, live⟩ := Lisp.eval_valid cfg evaluated valid liveE liveEnv
+  obtain ⟨v, tree⟩ := heapInvariant_represents valid' live
+  refine ⟨h', p, v, evaluated, matched', rootEq, valid', kept, live, tree, ?_⟩
+  rw [rootEq]
+  exact tree_encode matched'.2 tree
+
 end SectorLisp.Word
 
 #print axioms SectorLisp.Word.eval_refines
 #print axioms SectorLisp.Word.evlis_refines
 #print axioms SectorLisp.Word.evcon_refines
 #print axioms SectorLisp.Word.apply_refines
+#print axioms SectorLisp.Word.eval_correspondence
 
