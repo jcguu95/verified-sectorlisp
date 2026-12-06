@@ -118,7 +118,7 @@ theorem intern_nul_scan_execution (count : Nat) (st : State)
   | succ count ih =>
     have nonzero : st.memory (physical (st.segments .es) (st.regs .di)) ≠ 0 := by
       simpa using bytes.body 0 (by omega)
-    have continue : ∀ next, InternScanStepPost st next →
+    have continueScan : ∀ next, InternScanStepPost st next →
         ∃ out, ArchitectureCore.Steps (2*(count+1)) next out ∧
           BiosExecution (2*(count+1)) next out world world [] ∧ InternScanLoopPost next out count ∧
           (∀ actual, ArchitectureCore.Steps (2*(count+1)) next actual →
@@ -136,7 +136,7 @@ theorem intern_nul_scan_execution (count : Nat) (st : State)
         exact zero
       exact ih next (scan_bytes_tail bytes post) nextCode nextEntry (post.direction.trans forward) nextZero
     obtain ⟨first,firstBios,firstPost,firstAll⟩ := intern_scan_step_execution loaded entry forward zero world
-    obtain ⟨out,tail,tailBios,tailPost,tailAll⟩ := continue (internScan2 st) firstPost
+    obtain ⟨out,tail,tailBios,tailPost,tailAll⟩ := continueScan (internScan2 st) firstPost
     have cost : 2*(count+1+1) = 2+2*(count+1) := by omega
     refine ⟨out,?_,?_,scan_loop_compose firstPost tailPost,?_⟩
     · rw [cost]
@@ -147,7 +147,7 @@ theorem intern_nul_scan_execution (count : Nat) (st : State)
       rw [cost] at observed
       obtain ⟨next,headRun,restRun⟩ := scan_split observed
       obtain ⟨headBios,headPost⟩ := firstAll next headRun
-      obtain ⟨ignored,existsRun,existsBios,existsPost,restAll⟩ := continue next headPost
+      obtain ⟨ignored,existsRun,existsBios,existsPost,restAll⟩ := continueScan next headPost
       obtain ⟨restBios,restPost⟩ := restAll actual restRun
       constructor
       · rw [cost]
