@@ -67,6 +67,7 @@
     "SectorLisp/X86/ApplyBodyEntry.lean": "b76705b1a322564cce5391141568f4af62ee9be91346364e1c783284b82f23ad",
     "SectorLisp/X86/ApplyCar.lean": "ce098ee512573891d5e968df5693cecd1549a5fe255dd760ca2e20e58bcab582",
     "SectorLisp/X86/ApplyCdr.lean": "17cf924c211d620c52e90ecce781a0018fbcb0b36d80698a3cbc72843796b3cf",
+    "SectorLisp/X86/ApplyCons.lean": "c3db8dc75662d0e8ec174bdd5752e81d47ef43fb2d8281ed9768e2de8b0d9da8",
     "SectorLisp/X86/ApplyDispatch.lean": "93bc82e6524e9d183a4b906cb6ab042eb183e1c26464e1f1d119da3baecd7bae",
     "SectorLisp/X86/ApplyEq.lean": "1c6ce411e9b776aebb0ccf5591c1315beb7898fc245eda87e1ac782f0623b9da",
     "SectorLisp/X86/ApplyLambda.lean": "7986199b48cc8b03b5a2a28c6272cee294d1c20ec2d985cdff5ea4699c75ac60",
