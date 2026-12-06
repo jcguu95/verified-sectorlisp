@@ -16,7 +16,19 @@ def gitfile(head, path):
     return blob_reader.read(head, path)
 def load(path): return json.loads(path.read_text())
 records = {a['job_id']: a for a in map(load, (root / 'evidence').glob('machine-rep-closure-*-archive.json'))}
-by_source = {a['source_path']: a for a in records.values()}
+def current_record(a):
+    if sha((root / a['source_path']).read_bytes()) != a['source_sha256']:
+        return False
+    artifact_path = '.lake/build/lib/lean/' + a['source_path'].removesuffix('.lean') + '.olean'
+    if sha((root / artifact_path).read_bytes()) != a['artifact_sha256']:
+        return False
+    return all(sha((root / i['source_path']).read_bytes()) == i['source_sha256'] and
+               sha((root / ('.lake/build/lib/lean/' + i['source_path'].removesuffix('.lean') + '.olean')).read_bytes()) == i['artifact_sha256']
+               for i in a['imports'])
+current_records = {job:a for job,a in records.items() if current_record(a)}
+by_source = {a['source_path']: a for a in current_records.values()}
+assert len(by_source) == len({a['source_path'] for a in records.values()}), 'a checked source has no current dependency-context archive'
+superseded = sorted(set(records) - set(current_records))
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 current_closure = True
 for job, a in records.items():
@@ -26,7 +38,8 @@ for job, a in records.items():
     assert a['repo_head'] == r['repo_head']
     source = gitfile(r['repo_head'], r['source_path'])
     assert sha(source) == r['source_sha256'] == a['source_sha256']
-    current_closure = current_closure and (root / r['source_path']).read_bytes() == source
+    if job in current_records:
+        current_closure = current_closure and (root / r['source_path']).read_bytes() == source
     assert not re.search(r'\b(sorry|admit|axiom)\b', source.decode())
     checkpoint = root / a['checkpoint']
     manifest = (checkpoint / 'compute-inputs.json').read_bytes()
@@ -39,7 +52,8 @@ for job, a in records.items():
     assert subprocess.check_output(['git', 'bundle', 'list-heads', str(bundle)], cwd=root, text=True).strip() == r['repo_head'] + ' HEAD'
     artifact = checkpoint / (job + '-' + Path(r['artifact_path']).name)
     assert sha(artifact.read_bytes()) == r['artifact_sha256'] == a['artifact_sha256']
-    current_closure = current_closure and sha((root / r['artifact_path']).read_bytes()) == r['artifact_sha256']
+    if job in current_records:
+        current_closure = current_closure and sha((root / r['artifact_path']).read_bytes()) == r['artifact_sha256']
     log = (root / ('evidence/' + job + '-log.log')).read_bytes()
     assert sha(log) == r['output_sha256'] and b'error:' not in log and b'sorryAx' not in log
     declarations = {}
@@ -73,7 +87,11 @@ roots = {'SectorLisp/X86.lean', 'SectorLisp/X86/ConsAudit.lean',
          'SectorLisp/X86/HeapRepAudit.lean', 'SectorLisp/X86/GcAudit.lean',
          'SectorLisp/X86/GcRecursionFrames.lean', 'SectorLisp/X86/GcLispBoundary.lean'}
 assert roots <= by_source.keys(), ('missing completed roots', roots - by_source.keys())
-report = {'fresh_clean_job_count': len(records), 'roots': sorted(roots),
+report = {'fresh_clean_job_count': len(by_source),
+          'historical_clean_archive_count': len(records),
+          'superseded_historical_archives_preserved': superseded,
+          'current_archive_selection_requires_exact_main_import_sources_and_artifacts': True,
+          'roots': sorted(roots),
           'historical_receipt_import_closure_verified': True,
           'current_import_closure_verified': current_closure,
           'active_artifact_use_requires_rechecking_changed_dependency_closure': True,
