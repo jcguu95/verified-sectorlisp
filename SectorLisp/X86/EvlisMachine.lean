@@ -94,7 +94,7 @@ theorem evlis_dispatch_ip {st : State} (auxiliary : Bool) (entry : st.ip = 223) 
   simp only [evlisSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute,conditionHolds]
   rw [evlis_test_ip auxiliary entry]
-  cases (evlisTest auxiliary st).flags.zero <;> decide
+  by_cases zero : (evlisTest auxiliary st).flags.zero = true <;> simp_all [setIp]
 
 theorem evlis_dispatch_steps {st : State} (loaded : RuntimeCodeLoaded st)
     (entry : st.ip = 223) (auxiliary : Bool) :
