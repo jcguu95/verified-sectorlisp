@@ -94,6 +94,7 @@ theorem eval_cell_header_reads {st : State} (forward : st.flags.direction = fals
     (evalCell4 st).regs .di = loadWord st .ds (st.regs .ax+2) := by
   eval_cell_simp
   simp [stringDelta,forward]
+  constructor <;> rfl
 
 private theorem eval_cell_header_ips {st : State} (entry : st.ip = 415) :
     (evalCell1 st).ip = 416 ∧ (evalCell2 st).ip = 417 ∧
