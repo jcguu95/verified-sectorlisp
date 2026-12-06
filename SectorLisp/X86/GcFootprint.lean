@@ -39,7 +39,7 @@ theorem stack_store_interval_frame {st : State} {offset : Word}
     {p : Address} (outside : p.toNat < 31744 + floor ∨ 31744 + ceiling ≤ p.toNat) :
     (storeWord st .ss offset value).memory p = st.memory p := by
   change write16 st.memory (physical (st.segments .ss) offset) value p = _
-  apply write16_interval_frame (stack_word_bounds layout).2
+  apply write16_interval_frame (lower := 31744+floor) (upper := 31744+ceiling) (stack_word_bounds layout).2
   · rw [layout.ss, physical_boot_toNat]
     omega
   · rw [layout.ss, physical_boot_toNat]
