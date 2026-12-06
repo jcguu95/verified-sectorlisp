@@ -233,7 +233,7 @@ theorem eq_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry :
 
 end SectorLisp.X86
 
-#print axioms SectorLisp.X86.eq_tail_sign
+#print axioms SectorLisp.X86.eq_tail_zero
 #print axioms SectorLisp.X86.eq_tail_frame
 #print axioms SectorLisp.X86.eq_tail_steps
 #print axioms SectorLisp.X86.eq_tail_actual
