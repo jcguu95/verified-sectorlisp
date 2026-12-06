@@ -133,6 +133,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/Core.olean": "dcde66b40a516c371f8d592d89b779f8e163a5bb113c1be38190bc6a5cdf8bf3",
     ".lake/build/lib/lean/SectorLisp/X86/Gc.olean": "499f6612b72c56c1e0c13e681516d996ff9e033495e58339071e05b632030ace",
     ".lake/build/lib/lean/SectorLisp/X86/GcAudit.olean": "a6d1510e15844a544017a4de57cae557aff82ad89bd871d2ffea97b9f0a49b4c",
+    ".lake/build/lib/lean/SectorLisp/X86/GcStaging.olean": "301ef79e6d67b8167cff40c45d5c33a37bcb40e67c0947910b654e9734dd5ba8",
     ".lake/build/lib/lean/SectorLisp/X86/HeapRep.olean": "2675903ee95f0fb03ff9cba8e4f0c7c295d40b5d071fbcc794c79b6010ee6a6a",
     ".lake/build/lib/lean/SectorLisp/X86/LoadedCode.olean": "753910ae01e77520d4b6aa925767395fff9e23b26f53cebe0b815b8bd691ac6b",
     ".lake/build/lib/lean/SectorLisp/X86/Memory.olean": "6c3bab9b12cd9f85e22a4405f34bee748d9b29f196c16e740ad7b8c12cd9c155",
