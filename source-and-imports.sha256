@@ -300,6 +300,7 @@ e6c894c24d692e646482a2889d3d993aa4ba2a9ec2dfa677e682f9342b5a277e  .lake/build/li
 9abb40a9a403672b065ed6b9b435858c83714f5c4ce4078a648ba2a2e8a25d7c  .lake/build/lib/lean/SectorLisp/X86/LogicData.olean
 6c3bab9b12cd9f85e22a4405f34bee748d9b29f196c16e740ad7b8c12cd9c155  .lake/build/lib/lean/SectorLisp/X86/Memory.olean
 ba97658eda047721a82c8f470d5b66071d08ed798fec6bf30f6c97386411d441  .lake/build/lib/lean/SectorLisp/X86/PairlisMachine.olean
+6b5ed6145c9498a6c9f9de16520256f28c51ddce6676ea543b72d55f551845d6  .lake/build/lib/lean/SectorLisp/X86/PairlisPrelude.olean
 30198d1193fa73eced139dad8f615592acc267b61388c09ddbaa58d18e2ea674  .lake/build/lib/lean/SectorLisp/X86/PrintHeader.olean
 5dba14723fb645797a52418a51133b4fc4bbf5f5b71d92445d67c8873e0a8431  .lake/build/lib/lean/SectorLisp/X86/RepMove.olean
 5612e67b86754b6e985bfaba52cdb04aebfa1d1015c644ece44f7e2ef5bbb24a  .lake/build/lib/lean/SectorLisp/X86/RuntimeCode.olean
