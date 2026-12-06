@@ -153,12 +153,16 @@ theorem cons_layout_addresses {st : State} (layout : ConsLayout st) :
     (consSecond st).toNat = 31744 + (st.regs .cx).toNat + 2 ∧
     (returnAddress st).toNat = 31744 + (st.regs .sp).toNat := by
   constructor
-  · simp [consFirst, layout.ds, physical_boot_toNat]
+  · unfold consFirst
+    rw [layout.ds, physical_boot_toNat]
   constructor
-  · simp [consSecond, layout.ds, layout.bx, physical_boot_toNat, BitVec.toNat_add]
+  · unfold consSecond
+    rw [layout.ds, layout.bx, physical_boot_toNat]
+    simp [BitVec.toNat_add]
     have bound := layout.heapUpper
     omega
-  · simp [returnAddress, layout.ss, physical_boot_toNat]
+  · unfold returnAddress
+    rw [layout.ss, physical_boot_toNat]
 
 /-- Code/stack/field separation is a consequence of the concrete offset bounds. -/
 theorem cons_space_of_layout {st : State} (layout : ConsLayout st) : ConsSpace st := by
@@ -176,12 +180,14 @@ theorem cons_space_of_layout {st : State} (layout : ConsLayout st) : ConsSpace s
     wordApart_of_lt fb sb (by omega)⟩
   · intro i hi
     have code : (physical (st.segments .cs) (BitVec.ofNat 16 i)).toNat = 31744 + i := by
-      simp [layout.cs, physical_boot_toNat, BitVec.toNat_ofNat]
+      rw [layout.cs, physical_boot_toNat]
+      simp only [BitVec.toNat_ofNat]
       omega
     exact ⟨address_ne_of_toNat_ne (by omega), address_ne_of_toNat_ne (by omega)⟩
   · intro i hi
     have code : (physical (st.segments .cs) (BitVec.ofNat 16 i)).toNat = 31744 + i := by
-      simp [layout.cs, physical_boot_toNat, BitVec.toNat_ofNat]
+      rw [layout.cs, physical_boot_toNat]
+      simp only [BitVec.toNat_ofNat]
       omega
     exact ⟨address_ne_of_toNat_ne (by omega), address_ne_of_toNat_ne (by omega)⟩
 
