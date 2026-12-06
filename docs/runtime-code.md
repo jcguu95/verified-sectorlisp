@@ -30,3 +30,11 @@ weaker invariant, prove its preservation across symbol creation, and recheck
 all dependent machine proofs. It must also retain the symbol encoding, bounded
 string allocation, DF, keyboard/video BIOS and other environment conditions.
 No complete-binary or hardware theorem is claimed here.
+
+The eight declaration dependency records passed remote host in
+`machine-runtime-code-r1-v2`, using only propext and Quot.sound. The source input
+is `2967a0c7038ce3e42a60ed417418a006ea0fabfd`; its six imported/checked artifacts
+and immutable bundle are bound by `evidence/machine-runtime-code-artifact-archive.json`.
+Check with `python3 scripts/verify-machine-gc-staging-evidence.py machine-runtime-code`.
+The failed v1 proof attempt is retained. Complete Intern execution and propagation
+of this weaker code relation through GC/evaluator remain open.
