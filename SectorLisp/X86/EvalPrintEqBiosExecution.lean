@@ -120,7 +120,7 @@ theorem eval_print_eq_bios_execution :
   refine BiosExecution.service (count := 2) (n := 46)
     (print_eq_canonical_identity_call _ (vector := BitVec.ofNat 8 0x10)
       (world := printEqFixtureWorld) (after := printEqDirectWorld1)
-      (event := .teletype ⟨69,0,2⟩) (by decide) (by decide) ?_ (by decide)) ?_
+      (event := .teletype ⟨69,0,2⟩) (by decide) (by decide) ?_ (by simp only [BiosVectorMatches])) ?_
   · apply print_eq_identity_teletype printEqFixtureWorld ⟨69,0,2⟩ <;> decide
   ·
     apply BiosExecution.cpu (print_eq_canonical_cpu_step _ (by decide))
@@ -137,7 +137,7 @@ theorem eval_print_eq_bios_execution :
     refine BiosExecution.service (count := 2) (n := 33)
       (print_eq_canonical_identity_call _ (vector := BitVec.ofNat 8 0x10)
         (world := printEqDirectWorld1) (after := printEqDirectWorld2)
-        (event := .teletype ⟨81,0,2⟩) (by decide) (by decide) ?_ (by decide)) ?_
+        (event := .teletype ⟨81,0,2⟩) (by decide) (by decide) ?_ (by simp only [BiosVectorMatches])) ?_
     · apply print_eq_identity_teletype printEqDirectWorld1 ⟨81,0,2⟩ <;> decide
     ·
       apply BiosExecution.cpu (print_eq_canonical_cpu_step _ (by decide))
