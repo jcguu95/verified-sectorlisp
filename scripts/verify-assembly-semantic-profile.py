@@ -18,7 +18,7 @@ for name,offset in r['builtin_symbol_offsets'].items():
  assert b[offset:offset+len(expected)]==expected,(name,offset)
 text=(root/r['design_reference']['text_path']).read_text()
 assert r['design_reference']['print_return_quote'] in text
-assert '( X X X X )' in text
+assert '(X X X X)' in text
 for field in ['evaluator_machine_refinement_verified','print_machine_return_verified',
               'pairlis_machine_precedence_verified','binary_verified']:
  assert r[field] is False,field
