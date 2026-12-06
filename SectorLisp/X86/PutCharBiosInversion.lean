@@ -5,6 +5,7 @@ namespace SectorLisp.X86
 
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
+set_option autoImplicit false
 
 /-- Independent ABI condition on actual terminating video-handler paths at
 this input state. Preservation is about the actual entered machine state;
@@ -30,10 +31,10 @@ theorem teletype_call_witness {count : Nat} {before middle : State} {world next 
     have vectorEqual : vector=BitVec.ofNat 8 16 := compatible
     have body : ArchitectureCore.Steps firmwareCount (interruptData before (BitVec.ofNat 8 16) 2 image) exited := by
       simpa only [vectorEqual] using firmware
-    have observation : BiosService (interruptData before (BitVec.ofNat 8 16) 2 image) exited world after (.teletype request) := by
+    have observation : BiosService (interruptData before (BitVec.ofNat 8 16) 2 image) exited world next (.teletype request) := by
       simpa only [vectorEqual] using service
-    have frame := assumption.preservation image firmwareCount exited after request valid body returned observation
-    exact ⟨⟨image,firmwareCount,exited,after,request,valid,body,returned,observation,frame⟩,rfl,rfl,rfl,rfl⟩
+    have frame := assumption.preservation image firmwareCount exited next request valid body returned observation
+    exact ⟨⟨image,firmwareCount,exited,next,request,valid,body,returned,observation,frame⟩,rfl,rfl,rfl,rfl⟩
 
 /-- Attach independent ABI to the real INT151 call and retain its original
 remaining trace, with exact firmware count, request and external state. -/
@@ -41,7 +42,7 @@ theorem put_char_trace_teletype_witness {count : Nat} {before out : State} {worl
     (code : RuntimeCodeLoaded before) (entry : before.ip=151) (nonempty : count≠0)
     (assumption : TeletypeFirmwareAssumption before world)
     (run : BiosExecution count before out world after events) :
-    ∃ (witness : TeletypeFirmwareWitness before world) remaining tailEvents,
+    ∃ (witness : TeletypeFirmwareWitness before world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=witness.firmwareCount+2+remaining ∧ events=.teletype witness.request::tailEvents ∧
       BiosExecution remaining (iretData witness.exited) out witness.after after tailEvents := by
   obtain ⟨callCount,remaining,middle,next,request,tailEvents,countEqual,eventList,call,minimum,tail⟩ :=
