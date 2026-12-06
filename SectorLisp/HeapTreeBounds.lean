@@ -9,7 +9,10 @@ theorem pow2_positive (n : Nat) : 0 < 2 ^ n := by
 
 theorem pow2_mono {a b : Nat} (order : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
   induction b with
-  | zero => have eq : a = 0 := by omega; subst a; exact Nat.le_refl _
+  | zero =>
+    have eq : a = 0 := by omega
+    subst a
+    exact Nat.le_refl _
   | succ b ih =>
     by_cases lower : a ≤ b
     · have bound := ih lower
