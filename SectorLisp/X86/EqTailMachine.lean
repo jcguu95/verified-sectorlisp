@@ -116,7 +116,7 @@ theorem eq_tail_frame (firstAuxiliary lastAuxiliary : Bool) (st : State) :
 
 private theorem eq_tail_site_exact {st out : State} (loaded : RuntimeCodeLoaded st) (site : BuiltinSite)
     (entry : st.ip = BitVec.ofNat 16 (builtinSiteOffset site))
-    (notEqual : site ≠ .equalTest) (notAtom : site ≠ .equalTest) (notFalse : site ≠ .falseValue)
+    (notEqual : site ≠ .equalTest) (notAtom : site ≠ .atomTest) (notFalse : site ≠ .falseValue)
     (actual : ArchitectureCore.Step st out) :
     out = RuntimeCore.execute false (builtinSiteInstruction site) (builtinSiteLength site) st := by
   obtain ⟨auxiliary,same⟩ := builtin_site_cases loaded site entry actual
