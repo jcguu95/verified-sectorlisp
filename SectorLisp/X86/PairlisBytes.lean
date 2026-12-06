@@ -51,6 +51,7 @@ theorem pairlis_body_byte_frame {semantic : AssemblyLisp.EvalState} {st : State}
       32768+4*(semantic.data.next+1) := by
     rw [(pairlis_second_registers (pairlisFirst st)).2.2.2.2.1,
       firstPost.representation.heap.frontier,encodeCell_toNat firstPost.representation.heap.capacity]
+    rfl
   have firstHeapOutside : address.toNat < 31744+((pairlisPrep5 st).regs .cx).toNat ∨
       31744+((pairlisPrep5 st).regs .cx).toNat+4 ≤ address.toNat := by
     rw [firstFrontier]
@@ -74,7 +75,9 @@ theorem pairlis_body_byte_frame {semantic : AssemblyLisp.EvalState} {st : State}
   have preparedSecond := pairlis_second_byte_frame firstPost.returned firstSs firstLower firstUpper secondStackOutside
   have allocatedSecond := cons_interval_frame secondLayout secondHeapOutside
   change (cons6 (pairlisSecond3 (pairlisFirst st))).memory address = st.memory address
-  rw [allocatedSecond,preparedSecond,allocated,prepared]
+  rw [allocatedSecond,preparedSecond]
+  unfold pairlisFirst
+  rw [allocated,prepared]
 
 /-- The actual TEST/JZ dispatch changes no bytes and the source SP/frontier
 are retained. Thus the complete 25-step iteration has the same exact footprint
