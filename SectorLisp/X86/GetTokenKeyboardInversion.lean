@@ -15,7 +15,7 @@ structure KeyboardFirmwareAssumption (before : State) (world : BiosWorld) : Prop
     FlagsImage before.flags image →
     ArchitectureCore.Steps firmwareCount (interruptData before (BitVec.ofNat 8 22) 2 image) exited →
     ArchitectureCore.decode (fetch exited)=some (.iret,1) →
-    BiosService (interruptData before (BitVec.ofNat 8 22) 2 image) exited world after (.keyboard key) →
+    BiosService (interruptData before (BitVec.ofNat 8 22) 2 image) exited world next (.keyboard key) →
     KeyboardFirmwareFrame before exited image
 
 /-- Reconstruct the finite firmware witness from the actual raw call.
@@ -31,10 +31,10 @@ theorem keyboard_call_witness {count : Nat} {before middle : State} {world next 
     have vectorEqual : vector=BitVec.ofNat 8 22 := compatible
     have body : ArchitectureCore.Steps firmwareCount (interruptData before (BitVec.ofNat 8 22) 2 image) exited := by
       simpa only [vectorEqual] using firmware
-    have observation : BiosService (interruptData before (BitVec.ofNat 8 22) 2 image) exited world after (.keyboard key) := by
+    have observation : BiosService (interruptData before (BitVec.ofNat 8 22) 2 image) exited world next (.keyboard key) := by
       simpa only [vectorEqual] using service
-    have frame := assumption.preservation image firmwareCount exited after key valid body returned observation
-    exact ⟨⟨image,firmwareCount,exited,after,key,valid,body,returned,observation,frame⟩,rfl,rfl,rfl,rfl⟩
+    have frame := assumption.preservation image firmwareCount exited next key valid body returned observation
+    exact ⟨⟨image,firmwareCount,exited,next,key,valid,body,returned,observation,frame⟩,rfl,rfl,rfl,rfl⟩
 
 /-- Extract the real keyboard witness and the untouched remaining execution
 at98. Counts, processed key, event list, CPU exit and external queue state all
@@ -43,7 +43,7 @@ theorem get_token_trace_keyboard_witness {count : Nat} {before out : State} {wor
     (code : RuntimeCodeLoaded before) (entry : before.ip=98) (nonempty : count≠0)
     (assumption : KeyboardFirmwareAssumption before world)
     (run : BiosExecution count before out world after events) :
-    ∃ (witness : KeyboardFirmwareWitness before world) remaining tailEvents,
+    ∃ (witness : KeyboardFirmwareWitness before world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=witness.firmwareCount+2+remaining ∧ events=.keyboard witness.key::tailEvents ∧
       BiosExecution remaining (iretData witness.exited) out witness.after after tailEvents := by
   obtain ⟨callCount,remaining,middle,next,key,tailEvents,countEqual,eventList,call,minimum,tail⟩ :=
