@@ -204,7 +204,7 @@ theorem atom_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry
           | succ fourth final =>
             cases final
             have same := atom_tail_site_exact thirdCode .truthReturn thirdIp (by decide) (by decide) (by decide) fourth
-            exact ⟨firstAuxiliary,lastAuxiliary,by simpa [atomTail4,flag] using same⟩
+            exact ⟨firstAuxiliary,lastAuxiliary,by simpa [atomTail4,flag,builtinSiteLength] using same⟩
       | true =>
         have secondIp : (atomTail2 firstAuxiliary st).ip = 371 := by simpa [flag] using ips.2.1
         cases tail with
@@ -225,7 +225,7 @@ theorem atom_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry
           | succ fourth final =>
             cases final
             have same := atom_tail_site_exact thirdCode .falseReturn thirdIp (by decide) (by decide) (by decide) fourth
-            exact ⟨firstAuxiliary,lastAuxiliary,by simpa [atomTail4,flag] using same⟩
+            exact ⟨firstAuxiliary,lastAuxiliary,by simpa [atomTail4,flag,builtinSiteLength] using same⟩
 
 end SectorLisp.X86
 
