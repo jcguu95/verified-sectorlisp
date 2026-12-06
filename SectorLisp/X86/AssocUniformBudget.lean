@@ -127,9 +127,9 @@ theorem assoc_count_loop_refines {heap : Heap} {next : Nat} {key environment res
         returned.2.2.2.1,returned.2.2.2.2.1,
         (fun reg apartAx _ _ apartSp => returned.2.2.2.2.2.2.2.2 reg apartAx apartSp),
         returned.2.2.2.2.2.1,returned.2.2.2.2.2.2.1,returned.2.2.2.2.2.2.2.1⟩
-    exact ⟨assocFinish3 (assoc4 st),
-      budget_assoc_full_append (assoc_loop_steps pre.code pre.entry) (assoc_finish_steps hitCode hitIp),
-      assoc_post_transport frame post⟩
+    refine ⟨assocFinish3 (assoc4 st),?_,assoc_post_transport frame post⟩
+    simpa only [Nat.mul_zero,Nat.zero_add] using
+      budget_assoc_full_append (assoc_loop_steps pre.code pre.entry) (assoc_finish_steps hitCode hitIp)
   | @miss environment binding tail other value result misses environmentCell bindingCell different tailRun ih =>
     have comparison := assoc_compare_binding pre.heapRep environmentCell bindingCell
       pre.keyBound pre.keyWord pre.environmentWord pre.bx pre.es pre.forward
@@ -188,7 +188,7 @@ theorem assoc_count_refines {st : State} {heap : Heap} {next : Nat} {key environ
       exact stackUpper
   obtain ⟨out,trace,post⟩ := assoc_count_loop_refines run pre
   refine ⟨out,?_,assoc_post_transport frame post⟩
-  simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using
+  simpa only [show (4*misses+7)+1=4*misses+8 from by omega] using
     FullCore.Steps.succ (assoc_site_step loaded .enter entry) trace
 
 theorem assoc_count_architecture_refines {st : State} {heap : Heap} {next : Nat} {key environment result : Ptr} {misses : Nat}
@@ -249,7 +249,7 @@ theorem eval_symbol_count_execution (effects : AssemblyLisp.PrimitiveEffects)
     (es : st.segments .es = st.segments .ds) (forward : st.flags.direction = false)
     (cs : st.segments .cs = 0x7c0) (ss : st.segments .ss = 0x7c0)
     (stackLower : 512 ≤ (st.regs .sp).toNat) (stackUpper : (st.regs .sp).toNat+1 < 32768) :
-    ∀ auxiliary, ∃ out : State, ArchitectureCore.Steps (4*misses+11) st out ∧
+    ∀ auxiliary : Bool, ∃ out : State, ArchitectureCore.Steps (4*misses+11) st out ∧
       EvalMemoryRep semantic out ∧ AssocPost st out semantic.data.heap semantic.data.next result ∧
       AssemblyLisp.Eval effects semantic (.atom symbol) environment semantic result [] := by
   intro auxiliary
@@ -286,7 +286,7 @@ theorem eval_symbol_count_execution (effects : AssemblyLisp.PrimitiveEffects)
     prefixLower prefixUpper
   refine ⟨out,?_,outputRep,assoc_post_transport (eval_readonly_assoc_frame frame) post,
     .symbol different (AssemblyLisp.assoc_count_semantics run)⟩
-  simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using
+  simpa only [show 3+(4*misses+8)=4*misses+11 from by omega] using
     budget_eval_arch_append sourcePrefix.1 trace
 
 
@@ -350,16 +350,18 @@ theorem eval_symbol_count_observed_prefix_refines (effects : AssemblyLisp.Primit
   subst out
   refine ⟨?_,outputRep,assoc_post_transport (eval_readonly_assoc_frame frame) post,
     .symbol different (AssemblyLisp.assoc_count_semantics run)⟩
-  simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using
+  simpa only [show 3+(4*misses+8)=4*misses+11 from by omega] using
     budget_eval_arch_append observedPrefix suffix
 
 private theorem budget_arch_split {n m : Nat} {before out : State}
     (run : ArchitectureCore.Steps (n+m) before out) :
     ∃ middle, ArchitectureCore.Steps n before middle ∧ ArchitectureCore.Steps m middle out := by
   induction n generalizing before with
-  | zero => exact ⟨before,.zero _,run⟩
+  | zero => exact ⟨before,.zero _,by simpa only [Nat.zero_add] using run⟩
   | succ n ih =>
-    cases run with
+    have normalized : ArchitectureCore.Steps ((n+m)+1) before out := by
+      simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using run
+    cases normalized with
     | succ first tail =>
       obtain ⟨middle,prefixRun,suffixRun⟩ := ih tail
       exact ⟨middle,.succ first prefixRun,suffixRun⟩
@@ -378,7 +380,7 @@ theorem eval_symbol_uniform_procedure (effects : AssemblyLisp.PrimitiveEffects)
     (es : st.segments .es = st.segments .ds) (forward : st.flags.direction = false)
     (cs : st.segments .cs = 0x7c0) (ss : st.segments .ss = 0x7c0)
     (stackLower : 512 ≤ (st.regs .sp).toNat) (stackUpper : (st.regs .sp).toNat+1 < 32768)  :
-    (∀ auxiliary, ∃ out : State, ArchitectureCore.Steps (4*misses+11) st out ∧
+    (∀ auxiliary : Bool, ∃ out : State, ArchitectureCore.Steps (4*misses+11) st out ∧
       EvalProcedurePost semantic semantic st out result ∧
       AssemblyLisp.Eval effects semantic (.atom symbol) environment semantic result []) ∧
     (∀ actual, ArchitectureCore.Steps (4*misses+11) st actual →
@@ -391,7 +393,7 @@ theorem eval_symbol_uniform_procedure (effects : AssemblyLisp.PrimitiveEffects)
     exact ⟨out,trace,eval_readonly_procedure_post loaded post outputRep,semantics⟩
   · intro actual observed
     have decomposed : ArchitectureCore.Steps (3+(4*misses+8)) st actual := by
-      simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using observed
+      simpa only [show 4*misses+11=3+(4*misses+8) from by omega] using observed
     obtain ⟨middle,prefixRun,suffixRun⟩ := budget_arch_split (n := 3) (m := 4*misses+8) decomposed
     have refined := eval_symbol_count_observed_prefix_refines effects different run rep loaded entry
       bound keyWord environmentWord bx es forward cs ss stackLower stackUpper prefixRun
