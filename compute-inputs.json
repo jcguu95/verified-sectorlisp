@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "sources_and_imported_artifacts": {
+    "SectorLisp/AtomBounds.lean": "b7bc244de92784d6c42a9900d2f827eab8b6db20efe819903d9c32437140aec0",
     "SectorLisp/Copy.lean": "e4d5c21549916de81ac9f8f7bfdbd72c82013eecef006cb350dc26baf37b917b",
     "SectorLisp/CopyRegion.lean": "e62027dc37b0fcd46d8dc62c060a013122f469e5e5e2d8a2f7d52763b3d65021",
     "SectorLisp/EvalHeap.lean": "532b919184baafcc3b4fbea52fa137307e0b33b013daf6534ff20753c42644a3",
