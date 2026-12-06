@@ -85,6 +85,8 @@ theorem get_token_space_prefix_execution {st : State} (code : RuntimeCodeLoaded 
       skipped,getTokenSpace,getTokenLook,getTokenEnter,SectorLisp.X86.execute,FullCore.execute,
       byteMoveData,writeByteLocation,readByteLocation,RuntimeCore.readByteSource,writeByteReg,byteRegWord,byteRegHigh,
       byteAluData,byteAluFlags,byteAluResult,wordXorData,wordLogicFlags,setReg,setFlags,setIp,readOperand,writeOperand]
+    intro reg notAx notDi
+    simp [notAx,notDi]
   have outCode : ∀ choice, RuntimeCodeLoaded (getTokenKeyboardPrefix choice st) := by
     intro choice i inside
     simpa only [(post choice).memory,(post choice).segments] using code i inside
