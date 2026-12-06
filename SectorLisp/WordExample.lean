@@ -53,7 +53,7 @@ theorem example_input_matches : Matches exampleState exampleHeap := by
 macro "example_words" : tactic => `(tactic| (
   simp [Fields, exampleOutput, exampleScratch, exampleResult, exampleArguments, exampleTail,
     exampleState, exampleState6, exampleState5, exampleState4, exampleState3,
-    exampleState2, exampleState1, exampleState0, alloc, wordCons, store, frontier]
+    exampleState2, exampleState1, exampleState0, alloc, wordCons, store, frontier, move]
 ))
 
 theorem example_eval_runs : Eval Lisp.cBuiltins exampleState (-14) 0 exampleOutput (-16) [] := by
@@ -95,7 +95,33 @@ theorem example_lisp_correspondence :
   eval_correspondence example_eval_runs example_input_matches example_input_valid rfl rfl
     (by change 6 < 7; decide) trivial
 
+theorem example_output_tree :
+    CRepresents exampleOutput.memory (-16) (.cons (.atom 4) (.atom 0)) := by
+  have car : exampleOutput.memory (-16) = 4 := by example_words
+  have cdr : exampleOutput.memory (-15) = 0 := by example_words
+  apply CRepresents.cons (by decide)
+  · rw [car]; exact .atom 4
+  · rw [cdr]; exact .atom 0
+
+theorem example_exact_result :
+    ∃ h', Lisp.Eval Lisp.cBuiltins exampleHeap (.cell 6) (.atom 0) h' (.cell 7) [] ∧
+      h'.next = 8 ∧ Matches exampleOutput h' ∧ Lisp.Valid h' ∧ Lisp.Keeps exampleHeap h' ∧
+      Represents h'.heap (.cell 7) (.cons (.atom 4) (.atom 0)) := by
+  obtain ⟨h', p, v, evaluated, matched, rootEq, valid, kept, live, tree, words⟩ :=
+    example_lisp_correspondence
+  have pointer : p = .cell 7 := encodePtr_injective rootEq.symm
+  subst p
+  have next : h'.next = 8 := by
+    have counter := matched.1
+    change (-16 : Int) = frontier h'.next at counter
+    unfold frontier at counter
+    omega
+  have desired : Represents h'.heap (.cell 7) (.cons (.atom 4) (.atom 0)) :=
+    tree_decode matched valid live example_output_tree
+  exact ⟨h', evaluated, next, matched, valid, kept, desired⟩
+
 end SectorLisp.Word
 
 #print axioms SectorLisp.Word.example_eval_runs
 #print axioms SectorLisp.Word.example_lisp_correspondence
+#print axioms SectorLisp.Word.example_exact_result
