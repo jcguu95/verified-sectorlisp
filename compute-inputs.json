@@ -326,6 +326,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EvalQuoteRefinement.olean": "343728aff1bcef9e5b7ef0b95094913a4f79f7d968bc6842bd0f48d22b1346d1",
     ".lake/build/lib/lean/SectorLisp/X86/EvalQuoteTail.olean": "7569d940f4863f75c8f808fa67e4d184f0ea714cc9aa65f844214754eebf194a",
     ".lake/build/lib/lean/SectorLisp/X86/EvalTailFrame.olean": "fbe943cb5124c054cb32cb2aa87944022b5773a83d5641f00e587f9de2b4f0c3",
+    ".lake/build/lib/lean/SectorLisp/X86/EvconFrames.olean": "9ae5fceffa2e938aa13f956481c6000fd791d5ce77db4dc0f26b675da5439d7e",
     ".lake/build/lib/lean/SectorLisp/X86/EvconPrelude.olean": "78adb5f8d06d98c85c15899fbfa2d6e9dd01aa7bdb183385d37a3e8b91aa8f61",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisCons.olean": "24805d4f369e3b36223f3b8b24b5c82f33a23e7e032cb5f5f789c477f5ff5450",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisDispatchFrames.olean": "72318f7f68952f958493c114d49b3edbfae0195266ffdb4829e3551354443492",
