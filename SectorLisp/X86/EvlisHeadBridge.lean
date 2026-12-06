@@ -62,8 +62,10 @@ theorem evlis_head_return_bridge {input output : AssemblyLisp.EvalState} {before
     (entry : before.ip = 227) (ss : before.segments .ss = 0x7c0)
     (lower : 516 ≤ (before.regs .sp).toNat) (upper : (before.regs .sp).toNat+1 < 32768) :
     EvlisHeadReturnPost input output before out tail result := by
-  have firstNat := word_decrement_toNat (before.regs .sp) 2 (by omega)
-  have secondNat := word_decrement_toNat (before.regs .sp-2) 2 (by rw [firstNat]; omega)
+  have firstNat : (before.regs .sp-2).toNat = (before.regs .sp).toNat-2 :=
+    word_decrement_toNat (before.regs .sp) 2 (by omega)
+  have secondNat : (before.regs .sp-2-2).toNat = (before.regs .sp-2).toNat-2 :=
+    word_decrement_toNat (before.regs .sp-2) 2 (by rw [firstNat]; omega)
   have calledNat : ((evlisPrep3 before).regs .sp).toNat = (before.regs .sp).toNat-4 := by
     rw [setup.stack,secondNat,firstNat]
     omega
