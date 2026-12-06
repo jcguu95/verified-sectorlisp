@@ -116,8 +116,7 @@ theorem cons_fields {st : State} (space : ConsSpace st) :
     exact write16_at _ _ _
   · exact write16_at _ _ _
 
-theorem cons_flags {st : State} (loaded : CodeLoaded st) (ip : st.ip = 240) (space : ConsSpace st) :
-    (cons6 st).flags = st.flags := steps_flags (cons_steps loaded ip space)
+theorem cons_flags (st : State) : (cons6 st).flags = st.flags := rfl
 
 /-- The concrete procedure precondition uses the boot segment and its two
 separate offset ranges. The strict frontier bound leaves the next CX representable. -/
@@ -233,7 +232,7 @@ theorem cons_machine {st : State} (loaded : CodeLoaded st) (entry : st.ip = 240)
   have run := cons_steps loaded entry space
   exact ⟨run, (cons_loaded loaded space).2.2.2.2.2,
     cons_machine_cell layout, cons6_regs st .ax, cons_frontier layout,
-    cons6_regs st .sp, cons_return space, steps_flags run⟩
+    cons6_regs st .sp, cons_return space, cons_flags st⟩
 
 end SectorLisp.X86
 
