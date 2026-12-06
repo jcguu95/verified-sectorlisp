@@ -42,3 +42,19 @@ comparison. Character reader/printer, symbol-table capacity/strings, protected
 memory, actual compiler frames and fixed 8086 stack/BIOS/boot transitions remain
 separate open obligations. Atom-code bounds do not assert legal interned symbols.
 Exact encoded root equality and cons address EQ remain distinct from tree values.
+
+## Accepted remote host evidence
+
+The five modules passed `gc-actual-bounds-r1-v1`, `move-events-r1-v2`,
+`word-access-bounds-r1-v2`, `gc-move-checks-r1-v2` and `meter-budgets-r1-v2`.
+All Lean checks ran on remote host. The combined `actual-access-audit-r1-v1` check
+prints 166 selected project declarations; the six accepted logs contain 189
+declaration dependency records. Only Lean's standard `propext`,
+`Classical.choice` and `Quot.sound` are allowed by the recorded audit. Failed
+attempts are retained separately and are excluded from accepted evidence.
+
+Receipt-verified artifacts, an immutable source bundle, full receipts/logs,
+structured axiom checks, source/import snapshots and the verification report
+are retained under `evidence/actual-access-*` and
+`.lake/checkpoints/actual-access/`. The report keeps the complete evaluator
+event/scalar/stack certificate, symbol/character I/O and fixed binary unverified.
