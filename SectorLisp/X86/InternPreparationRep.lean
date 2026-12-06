@@ -23,7 +23,7 @@ theorem intern_preparation_eval_memory {semantic : AssemblyLisp.EvalState} {befo
     intro address car cdr found
     simpa [MachineCell,loadWord,post.memory,post.segments] using rep.heap.encoded address car cdr found
   · intro symbol car cdr found
-    simpa [MachineCell,loadWord,post.memory,post.segments] using rep.atomic symbol car cdr found
+    simpa [internPreparedState,MachineCell,loadWord,post.memory,post.segments] using rep.atomic symbol car cdr found
 
 /-- Preparation changes neither DS token bytes nor their terminating NUL. -/
 theorem intern_preparation_token {before out : State} {scratch : Nat} {token : List Byte}
