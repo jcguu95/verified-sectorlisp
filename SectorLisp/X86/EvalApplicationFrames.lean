@@ -5,6 +5,10 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 20000000
 
+private theorem application_frame_decrement (value : Word) (lower : 2 ≤ value.toNat) :
+    (value-2).toNat = value.toNat-2 :=
+  word_decrement_toNat value 2 lower
+
 /-- All four setup stores retain the complete heap-aware evaluator memory and BP
 cache; the state-indexed MachineHeap is rebuilt at the actual call state. -/
 theorem eval_application_prep_eval_memory {semantic : AssemblyLisp.EvalState} {st : State}
@@ -16,7 +20,8 @@ theorem eval_application_prep_eval_memory {semantic : AssemblyLisp.EvalState} {s
   have execution := eval_application_prep_execution rep.heap loaded entry cs ss lower upper
   have frame := eval_application_prep_frame st
   refine ⟨execution.2.2.1,?_,frame.2.2.2.2.2.1.trans rep.cache⟩
-  apply atomic_fields_frame rep.atomic rep.heap.ds (congrFun frame.2.2.2.2.2.2.1 .ds) ?_
+  refine atomic_fields_frame (after := evalApplicationPrep4 st) rep.atomic rep.heap.ds
+    (congrFun frame.2.2.2.2.2.2.1 .ds) ?_ ?_
   · intro symbol car cdr found distance bounded
     have bound := (rep.atomic symbol car cdr found).1
     have below := atomicBelow symbol car cdr found
@@ -34,10 +39,10 @@ theorem eval_application_prep_eval_memory {semantic : AssemblyLisp.EvalState} {s
 theorem eval_application_saved_environment {st : State} (entry : st.ip = 429) (ss : st.segments .ss = 0x7c0)
     (lower : 520 ≤ (st.regs .sp).toNat) (upper : (st.regs .sp).toNat+1 < 32768) :
     loadWord (evalApplicationPrep4 st) .ss (st.regs .sp-2) = st.regs .dx := by
-  have offset1 := word_decrement_toNat (st.regs .sp) 2 (by omega)
-  have offset2 := word_decrement_toNat (st.regs .sp-2) 2 (by rw [offset1]; omega)
-  have offset3 := word_decrement_toNat (st.regs .sp-2-2) 2 (by rw [offset2,offset1]; omega)
-  have offset4 := word_decrement_toNat (st.regs .sp-2-2-2) 2 (by rw [offset3,offset2,offset1]; omega)
+  have offset1 := application_frame_decrement (st.regs .sp) (by omega)
+  have offset2 := application_frame_decrement (st.regs .sp-2) (by rw [offset1]; omega)
+  have offset3 := application_frame_decrement (st.regs .sp-2-2) (by rw [offset2,offset1]; omega)
+  have offset4 := application_frame_decrement (st.regs .sp-2-2-2) (by rw [offset3,offset2,offset1]; omega)
   have point2 : (physical (st.segments .ss) (st.regs .sp-2)).toNat = 31744+((st.regs .sp).toNat-2) := by
     rw [ss,physical_boot_toNat,offset1]
   have point4 : (physical (st.segments .ss) (st.regs .sp-2-2)).toNat = 31744+((st.regs .sp).toNat-4) := by
@@ -69,10 +74,10 @@ theorem eval_application_saved_environment {st : State} (entry : st.ip = 429) (s
 theorem eval_application_saved_mark {st : State} (entry : st.ip = 429) (ss : st.segments .ss = 0x7c0)
     (lower : 520 ≤ (st.regs .sp).toNat) (upper : (st.regs .sp).toNat+1 < 32768) :
     loadWord (evalApplicationPrep4 st) .ss (st.regs .sp-2-2) = st.regs .cx := by
-  have offset1 := word_decrement_toNat (st.regs .sp) 2 (by omega)
-  have offset2 := word_decrement_toNat (st.regs .sp-2) 2 (by rw [offset1]; omega)
-  have offset3 := word_decrement_toNat (st.regs .sp-2-2) 2 (by rw [offset2,offset1]; omega)
-  have offset4 := word_decrement_toNat (st.regs .sp-2-2-2) 2 (by rw [offset3,offset2,offset1]; omega)
+  have offset1 := application_frame_decrement (st.regs .sp) (by omega)
+  have offset2 := application_frame_decrement (st.regs .sp-2) (by rw [offset1]; omega)
+  have offset3 := application_frame_decrement (st.regs .sp-2-2) (by rw [offset2,offset1]; omega)
+  have offset4 := application_frame_decrement (st.regs .sp-2-2-2) (by rw [offset3,offset2,offset1]; omega)
   have point4 : (physical (st.segments .ss) (st.regs .sp-2-2)).toNat = 31744+((st.regs .sp).toNat-4) := by
     rw [ss,physical_boot_toNat,offset2,offset1]
     omega
@@ -98,10 +103,10 @@ theorem eval_application_saved_mark {st : State} (entry : st.ip = 429) (ss : st.
 theorem eval_application_saved_function {st : State} (entry : st.ip = 429) (ss : st.segments .ss = 0x7c0)
     (lower : 520 ≤ (st.regs .sp).toNat) (upper : (st.regs .sp).toNat+1 < 32768) :
     loadWord (evalApplicationPrep4 st) .ss (st.regs .sp-2-2-2) = st.regs .ax := by
-  have offset1 := word_decrement_toNat (st.regs .sp) 2 (by omega)
-  have offset2 := word_decrement_toNat (st.regs .sp-2) 2 (by rw [offset1]; omega)
-  have offset3 := word_decrement_toNat (st.regs .sp-2-2) 2 (by rw [offset2,offset1]; omega)
-  have offset4 := word_decrement_toNat (st.regs .sp-2-2-2) 2 (by rw [offset3,offset2,offset1]; omega)
+  have offset1 := application_frame_decrement (st.regs .sp) (by omega)
+  have offset2 := application_frame_decrement (st.regs .sp-2) (by rw [offset1]; omega)
+  have offset3 := application_frame_decrement (st.regs .sp-2-2) (by rw [offset2,offset1]; omega)
+  have offset4 := application_frame_decrement (st.regs .sp-2-2-2) (by rw [offset3,offset2,offset1]; omega)
   have point6 : (physical (st.segments .ss) (st.regs .sp-2-2-2)).toNat = 31744+((st.regs .sp).toNat-6) := by
     rw [ss,physical_boot_toNat,offset3,offset2,offset1]
     omega
@@ -117,12 +122,12 @@ theorem eval_application_saved_function {st : State} (entry : st.ip = 429) (ss :
     write16_at]
 
 structure EvalApplicationEvlisPre (semantic : AssemblyLisp.EvalState) (before out : State)
-    (function arguments environment : Ptr) : Prop where
+    (function argumentsPtr environment : Ptr) : Prop where
   representation : EvalMemoryRep semantic out
   code : RuntimeCodeLoaded out
   entry : out.ip = 223
-  arguments : out.regs .di = encodePtr arguments
-  argumentsBound : PtrInHeap semantic.data.next arguments
+  arguments : out.regs .di = encodePtr argumentsPtr
+  argumentsBound : PtrInHeap semantic.data.next argumentsPtr
   functionBound : PtrInHeap semantic.data.next function
   environmentBound : PtrInHeap semantic.data.next environment
   savedFunction : loadWord out .ss (before.regs .sp-2-2-2) = encodePtr function
