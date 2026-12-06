@@ -22,10 +22,10 @@ theorem get_token_until_decision {halt : State → Prop} {count : Nat} {st out :
   · refine ⟨oneCount,?_,?_,full.2.2.1,full.2.2.2.1⟩
     · simpa only [tokenDecisionCount,if_pos space] using oneEqual
     · simpa only [tokenDecisionState,if_pos space,tokenDecisionOne] using oneTail
-  · have oneIp : (tokenDecisionOne st).ip=109 := by
+  · have oneIp : (tokenStageJump .space st).ip=109 := by
       simpa [tokenStageTarget,tokenStageTest,space] using onePost.entry
     obtain ⟨twoCount,twoEqual,twoTail,twoCode,twoPost⟩ := token_stage_until .paren oneCode oneIp stop oneTail
-    have oneAl : readByteReg (tokenDecisionOne st) .al=readByteReg st .al := by
+    have oneAl : readByteReg (tokenStageJump .space st) .al=readByteReg st .al := by
       unfold readByteReg
       rw [onePost.registers]
     by_cases paren : (readByteReg st .al).toNat≤41
@@ -33,7 +33,7 @@ theorem get_token_until_decision {halt : State → Prop} {count : Nat} {st out :
       · simp only [tokenDecisionCount,if_neg space,if_pos paren]
         omega
       · simpa only [tokenDecisionState,if_neg space,if_pos paren,tokenDecisionTwo,tokenDecisionOne] using twoTail
-    · have twoIp : (tokenDecisionTwo st).ip=113 := by
+    · have twoIp : (tokenStageJump .paren (tokenStageJump .space st)).ip=113 := by
         simpa [tokenStageTarget,tokenStageTest,oneAl,paren] using twoPost.entry
       obtain ⟨remaining,threeEqual,tail,threeCode,threePost⟩ := token_stage_until .lookahead twoCode twoIp stop twoTail
       refine ⟨remaining,?_,?_,full.2.2.1,full.2.2.2.1⟩
