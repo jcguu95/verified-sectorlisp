@@ -7,7 +7,7 @@ open C
 theorem live_ptr_int32 {next : Nat} {p : Ptr} (capacity : next ≤ 8192)
     (live : OldPtr next p) (atoms : PtrAtoms 2147483647 p) : Int32Safe (encodePtr p) := by
   cases p with
-  | atom s => change s ≤ 2147483647 at atoms; unfold encodePtr Int32Safe; constructor <;> omega
+  | atom s => change s ≤ 2147483647 at atoms; change Int32Safe (s : Int); unfold Int32Safe; constructor <;> omega
   | cell a => exact cellAddress_int32 (by change a < next at live; omega)
 
 /-- Concrete Field loads from a live cons have RAM addresses and bounded values.
@@ -17,7 +17,7 @@ theorem fields_checked {st : State} {h : Lisp.State} (matched : Matches st h)
     {object : Ptr} (live : OldPtr h.next object) {p q : Int}
     (fields : Fields st.memory (encodePtr object) p q) :
     Events32 [.read (encodePtr object) p, .read (encodePtr object + 1) q] ∧
-      (∀ event, event ∈ [.read (encodePtr object) p, .read (encodePtr object + 1) q] →
+      (∀ event : Access, event ∈ [.read (encodePtr object) p, .read (encodePtr object + 1) q] →
         -16384 ≤ event.address ∧ event.address < 16384) := by
   obtain ⟨u, v, found, ep, eq, lu, lv⟩ := fields_decode matched valid live fields
   have bounds := Lisp.fetch_atoms atoms found
@@ -32,7 +32,7 @@ theorem fields_checked {st : State} {h : Lisp.State} (matched : Matches st h)
     refine ⟨events32_cons (event := .read (encodePtr (.cell a)) p) ⟨safeA, safeP⟩
       (events32_cons (event := .read (encodePtr (.cell a) + 1) q) ⟨safeB, safeQ⟩ events32_nil), ?_⟩
     intro event member
-    have cases : event = .read (encodePtr (.cell a)) p ∨ event = .read (encodePtr (.cell a) + 1) q := by
+    have cases : event = Access.read (encodePtr (.cell a)) p ∨ event = Access.read (encodePtr (.cell a) + 1) q := by
       simpa using member
     rcases cases with rfl | rfl <;> simp only [Access.address, encodePtr] <;>
       unfold cellAddress <;> constructor <;> omega

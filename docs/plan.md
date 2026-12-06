@@ -96,6 +96,10 @@ are retained separately.
   orders, Assoc and object BuildTree. Erasure and coverage against the
   existing word relations are proved, and every recorded frontier follows from
   one initial allocation budget; see [meter scope](allocation-meter.md).
+- **Integrating:** Actual scratch capacity derives per-frame GC integer checks
+  and RAM bounds. Trace descending move reads/writes with updated memory, derive
+  bounded scratch source words from GC, and check local Field/Cons operands.
+  Residual budgets flow through sequential calls; see [access scope](actual-access-bounds.md).
 - Connect the whole-program certificate to every individual memory event,
   scalar operand and recursion frame, including character reader/printer and
   symbol operations. Lower the resulting trace to the fixed machine model.

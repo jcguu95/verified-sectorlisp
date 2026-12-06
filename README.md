@@ -56,7 +56,8 @@ EvalHeap, HeapCompact, GcBoundary, GcBoundaryExample, LogicalGc, LispSemantics,
 LispBasic, LogicalProperties, EvalInvariant, WordMemory, WordProcedures,
 WordBasic, WordRefinement, WordExample, AtomBounds, EvalAtoms, HeapTreeBounds,
 GcHeapBudget, WordAtoms, AllocationMeter, MeteredWord, WordMeterBounds,
-MeterCoverage, MeterExample, then SectorLisp.lean.
+MeterCoverage, MeterExample, GcActualBounds, MoveEvents, WordAccessBounds,
+GcMoveChecks, MeterBudgets, then SectorLisp.lean.
 The launcher verifies source pins and only the imported artifacts
 required for the selected source, so this order also works for a fresh checkout. Use a new job ID for changed inputs. Collect status,
 log and receipt using `python3 scripts/retired-run-helper UNIQUE_ID` on the Mac; this
@@ -80,7 +81,9 @@ refines its finite executions with exact result identities and object I/O events
 The [atom and pre-call resource layer](docs/evaluator-resources.md) records
 bounded atoms and conservative heap-derived GC budgets. The [allocation meter](docs/allocation-meter.md)
 records cumulative whole-run charges, including scratch, and bounds every
-recorded frontier. Per-event/scalar and recursion budget lowering,
+recorded frontier. The [actual access layer](docs/actual-access-bounds.md)
+connects collector/move events and local Field/Cons checks to these bounds.
+Complete evaluator event/scalar and recursion budget lowering,
 symbols/character I/O and fixed 8086 refinement remain open.
 
 The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
