@@ -92,22 +92,40 @@ theorem gc_stop_heap {st : State} {h : Heap} {next : Nat} (heap : MachineHeap st
     rw [gc_stop_memory old, gc_stop_segments old]
     exact fields
 
+/-- The return word is within the boot stack segment and below the heap. -/
+structure GcStopResources (st : State) : Prop where
+  cs : st.segments .cs = 0x7c0
+  ss : st.segments .ss = 0x7c0
+  stackLower : 512 ≤ (st.regs .sp).toNat
+  stackUpper : (st.regs .sp).toNat + 1 < 32768
+
+theorem gc_stop_return_word_bounds {st : State} (resources : GcStopResources st) :
+    (st.regs .sp).toNat + 1 < 65536 ∧
+    (physical (st.segments .ss) (st.regs .sp)).toNat + 1 < 1048576 := by
+  have bound := resources.stackUpper
+  constructor
+  · omega
+  · rw [resources.ss, physical_boot_toNat]
+    omega
+
 /-- Atom/old-cell classification derives the branch condition from the Lisp
 representation. It does not assume which instructions the machine will take. -/
 theorem gc_old_refines_lisp {st : State} {h : Heap} {next mark : Nat}
     (heap : MachineHeap st h next) (loaded : CodeLoaded st) (entry : st.ip = 304)
-    (order : mark ≤ next) {p : Ptr} (hp : PtrInHeap next p)
+    (resources : GcStopResources st) (order : mark ≤ next) {p : Ptr} (hp : PtrInHeap next p)
     (root : st.regs .di = encodePtr p) (markReg : st.regs .dx = encodeCell mark)
     (old : OldPtr mark p) :
     Steps 4 st (gcStop4 st) ∧ MachineHeap (gcStop4 st) h next ∧
     (gcStop4 st).regs .ax = encodePtr p ∧ (gcStop4 st).regs .cx = st.regs .cx ∧
-    (gcStop4 st).memory = st.memory ∧ (gcStop4 st).ip = loadWord st .ss (st.regs .sp) := by
+    (gcStop4 st).memory = st.memory ∧ (gcStop4 st).ip = loadWord st .ss (st.regs .sp) ∧
+    (st.regs .sp).toNat + 1 < 65536 ∧
+    (physical (st.segments .ss) (st.regs .sp)).toNat + 1 < 1048576 := by
   have test : (st.regs .di).toNat < (st.regs .dx).toNat := by
     rw [root, markReg]
     exact (gc_unsigned_test heap.capacity order hp).2 old
   exact ⟨gc_stop_steps loaded entry test, gc_stop_heap heap test,
     (gc_stop_registers test .ax).trans root, gc_stop_registers test .cx,
-    gc_stop_memory test, gc_stop_return test⟩
+    gc_stop_memory test, gc_stop_return test, gc_stop_return_word_bounds resources⟩
 
 end SectorLisp.X86
 
@@ -121,3 +139,5 @@ end SectorLisp.X86
 #print axioms SectorLisp.X86.gc_stop_return
 #print axioms SectorLisp.X86.gc_stop_heap
 #print axioms SectorLisp.X86.gc_old_refines_lisp
+
+#print axioms SectorLisp.X86.gc_stop_return_word_bounds
