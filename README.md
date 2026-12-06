@@ -100,5 +100,7 @@ evidence and exact byte certificates. `SectorLisp/X86.lean` audits the initial
 to check the retained evidence without executing Lean. `X86/ConsAudit` also
 audits conditional six-step Cons execution from the loaded image, four-byte
 fields, code/return preservation and derived resource separation; check it with
-`python3 scripts/verify-machine-cons-evidence.py`. Lisp heap representation,
-the remaining instruction subset, GC/evaluator and environment obligations remain open.
+`python3 scripts/verify-machine-cons-evidence.py`. `X86/HeapRep` now connects
+four-byte cells to the existing Lisp heap and proves conditional Cons allocation
+and value refinement; check with `python3 scripts/verify-machine-heap-evidence.py`.
+The remaining instruction subset, GC/evaluator and environment obligations remain open.
