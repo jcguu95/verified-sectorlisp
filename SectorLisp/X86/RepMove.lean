@@ -124,14 +124,14 @@ theorem gc_rep_registers {st : State} {mark base count : Nat}
     change (repMovsbData st).regs .si = _ at regs
     rw [regs, siNat, cxNat]
     unfold encodeCell
-    congr 1
+    apply congrArg (BitVec.ofNat 16)
     omega
   · have regs := repMovsbLoop_forward_regs (st.regs .cx).toNat st forward (Nat.le_refl _)
       sourceBound destinationBound .di
     change (repMovsbData st).regs .di = _ at regs
     rw [regs, diNat, cxNat]
     unfold encodeCell
-    congr 1
+    apply congrArg (BitVec.ofNat 16)
     omega
 
 def gcMove1 (st : State) := execute .repMovsb 2 st
@@ -167,7 +167,7 @@ theorem gc_move_runtime_steps {st : State} (loaded : RuntimeCodeLoaded st) (entr
     rfl
   exact .succ (gc_rep_runtime_step loaded entry)
     (.succ (step_runtime_loaded code1 465 ip1 (by decide) (by decide))
-      (.succ (step_runtime_loaded code2 467 ip2 (by decide) (by decide))
+      (.succ (step_runtime_window code2 467 1 ip2 (by decide) (by decide) (by intro suffix; rfl))
         (.succ (runtime_final_ret_step code3 ip3) (.zero _))))
 
 
