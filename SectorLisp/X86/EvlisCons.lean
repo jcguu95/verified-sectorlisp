@@ -73,7 +73,7 @@ theorem evlis_cons_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have stack : (evlisCons st).regs .sp = st.regs .sp+4 := by
     change (cons6 (evlisConsPop st)).regs .sp = st.regs .sp+4
     rw [cons6_regs,popStack]
-    simp only [show (4 : Word)=2+2 from by decide,add_assoc]
+    simp only [show (4 : Word)=2+2 from by decide,BitVec.add_assoc]
   have post : EvlisConsPost semantic st (evlisCons st) headValue tailValues := by
     refine ⟨run.2.1,code,run.2.2.1,by change semantic.data.next < semantic.data.next+1; omega,
       run.2.2.2,stack,cons6_regs (evlisConsPop st) .dx,cons6_regs (evlisConsPop st) .bx,
