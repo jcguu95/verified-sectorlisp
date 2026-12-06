@@ -21,7 +21,8 @@ theorem evcon_non_nil_word {next : Nat} {predicate : Ptr} {word : Word}
     (encoded : word = encodePtr predicate) (nonNil : predicate ≠ .atom 0) : word ≠ 0 := by
   intro zero
   apply nonNil
-  apply encodePtr_injective capacity bound (show PtrInHeap next (.atom 0) from by decide)
+  apply encodePtr_injective capacity bound (show PtrInHeap next (.atom 0) from by change (0 : Nat) < 32768; decide)
+  rw [show (0 : Word) = BitVec.ofNat 16 0 from by decide] at zero
   simpa only [encodePtr] using encoded.symm.trans zero
 
 def EvconBodyContinuationPost (semantic : AssemblyLisp.EvalState) (before out : State)
@@ -65,6 +66,7 @@ theorem evcon_body_after_predicate {semantic : AssemblyLisp.EvalState} {st : Sta
       intro i bound
       simpa [frame.memory,frame.segments] using loaded i bound
     have nextEntry : (evconReturnDispatch auxiliary st).ip = 402 := by
+      change (evconReturnDispatch auxiliary st).ip = BitVec.ofNat 16 402
       simpa only [if_neg nonzero] using evcon_return_ip entry auxiliary
     have nextStack : ((evconReturnDispatch auxiliary st).regs .sp).toNat = (st.regs .sp).toNat+2 := by
       rw [frame.stack]
