@@ -56,6 +56,7 @@
     "SectorLisp/WordProcedures.lean": "a88a75ec96f3eb93badd0d0b15981d2ad0c41865f93063c6881f14ca9c7c37c7",
     "SectorLisp/WordRefinement.lean": "977c15252f8153bfb999099db40df0c8a342f14be6cc0de206cf45a23e13d48c",
     "SectorLisp/X86/Binary.lean": "9bc635b7055ddc67a50e11879c192181d776be275c9ad3f75adb964ce3e72b53",
+    "SectorLisp/X86/Cons.lean": "ed8d2df7768044caccdfc427d2a2f0f03145f5260f04d6bebfb6a1829c4eb3e6",
     "SectorLisp/X86/Core.lean": "13350f9c673440627b7dfdfd8004b3b354f19c3de090482344bb9d3e837a43bf",
     "SectorLisp/X86/LoadedCode.lean": "d7fd305c77532450481e2d316e35531ca5e605cbdc58a77699870355bc7d6164",
     "SectorLisp/X86/Memory.lean": "872e07eb7c7a0cfb157d2374c0fcd0bde9e01da02500c30cf3f863a7b468dafb",
@@ -123,6 +124,7 @@
     ".lake/build/lib/lean/SectorLisp/WordRefinement.olean": "9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701",
     ".lake/build/lib/lean/SectorLisp/X86/Binary.olean": "6530464d4616b48531a0b6104279a026ff9eb4d7a7f953f5f8587517ca363487",
     ".lake/build/lib/lean/SectorLisp/X86/Core.olean": "fb71c6b7791ad65084b1a28b783c9e55ebafbc64b3419e55965fa68cd6737846",
+    ".lake/build/lib/lean/SectorLisp/X86/Memory.olean": "6c3bab9b12cd9f85e22a4405f34bee748d9b29f196c16e740ad7b8c12cd9c155",
     ".lake/build/lib/lean/SectorLisp/X86/State.olean": "f1d6920b9ea99078295e55475859c6b10411d40ff2fe151c1039c113750bba2a",
     ".lake/build/lib/lean/SectorLisp/X86.olean": "18e229114a53aadded794a8eb40c19f23334d31468d89007ca207a90be1aa6f3"
   },
