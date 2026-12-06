@@ -726,6 +726,7 @@ e0e6b4e3499583b21ac6a81865067715c4fbdf0bdcfd5cc597f84a03c9679ba7  .lake/build/li
 02a95451988f0429bc4aa433a12f3f12821df4ec5dd71882af856cebf2b83d93  .lake/build/lib/lean/SectorLisp/X86/PutCharCrPrefix.olean
 cc5b57b0c05c76a44794a5c3389a88c419afda827df80e5aa4b23d37b1d7504a  .lake/build/lib/lean/SectorLisp/X86/PutCharCrPrefixInversion.olean
 371496bda0603ab9774afea0a2005edd7e8dbb37bcdbdc27cbc4b7a8e441a1cc  .lake/build/lib/lean/SectorLisp/X86/PutCharCrPrefixUntil.olean
+2f18dbd50d9343c536d38a72b4151c42e98b57000f22776ee5ea2e73d8d5240c  .lake/build/lib/lean/SectorLisp/X86/PutCharCrUntil.olean
 5e7f9eadbc7dac78f18dc2af16ab12c2d8395d1d6588264b65bbe7279f91acb2  .lake/build/lib/lean/SectorLisp/X86/PutCharDispatch.olean
 36db9c274b147f2210ad99ca9e715ed185d27881bf68f4f4913b23961f9c9a1d  .lake/build/lib/lean/SectorLisp/X86/PutCharEntry.olean
 ba26b6a46a71c44900e5768c0a4b4f738404f5d44ed56c0175f6d4fde66860e4  .lake/build/lib/lean/SectorLisp/X86/PutCharProcedureFrames.olean
