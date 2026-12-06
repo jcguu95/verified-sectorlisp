@@ -11,6 +11,8 @@ Reclaimed cells never reduce the cumulative charge. It records procedure input
 and return counters, helper Cons counters and the scratch counter before each
 move. Sequential composition adds charges; a caller adds a frame above the peak
 of its nested procedures. Assoc, Pairlis and object BuildTree are instrumented.
+The current frame field counts this instrumented call graph; field access and
+character I/O helper calls need explicit lowering before a C/ABI frame claim.
 The abstract frame meter does not yet lower to compiler/8086 stack bytes.
 Character parser/printer, interning, bestline and BIOS work remain outside the
 object I/O boundary; those operations must acquire their own resource traces.
