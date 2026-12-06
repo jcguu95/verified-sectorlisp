@@ -16,7 +16,7 @@ def read(path):
 subprocess.run([sys.executable, str(root/'scripts/verify-machine-heap-evidence.py')], check=True, stdout=subprocess.DEVNULL)
 base = read('evidence/machine-heap-verification.json')
 jobs = ['machine-gc-core-r1-v1','machine-gc-loaded-r1-v1','machine-gc-cons-r1-v1',
-        'machine-gc-heap-r1-v1','machine-gc-stop-r1-v2','machine-gc-audit-r1-v1']
+        'machine-gc-heap-r1-v1','machine-gc-stop-r1-v3','machine-gc-audit-r1-v1']
 imports = ['gc-model-v1','machine-bytes-r1-v1','machine-state-r1-v1','machine-memory-r1-v2']
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 records = []
