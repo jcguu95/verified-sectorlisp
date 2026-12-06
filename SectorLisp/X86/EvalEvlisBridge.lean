@@ -85,7 +85,7 @@ theorem eval_application_evlis_return_bridge {input output : AssemblyLisp.EvalSt
     exact (callee.callerWords (before.regs .sp-2-2)
       (by rw [calledNat,second,first]; omega) (by rw [second,first]; omega)).trans setup.savedMark
   have envWord : loadWord out .ss (out.regs .sp+4) = encodePtr environment := by
-    rw [stack,show (4 : Word)=2+2 from by decide,← add_assoc,application_sub_add,application_sub_add]
+    rw [stack,show (4 : Word)=2+2 from by decide,← BitVec.add_assoc,application_sub_add,application_sub_add]
     exact (callee.callerWords (before.regs .sp-2)
       (by rw [calledNat,first]; omega) (by rw [first]; omega)).trans setup.savedEnvironment
   refine ⟨callee.representation,callee.code,callee.returned.trans setup.returnWord,callee.resultWord,
