@@ -79,7 +79,7 @@ theorem get_token_keyboard_echo_execution {semantic : AssemblyLisp.EvalState} {b
     simpa only [List.cons_append,List.nil_append] using bios_execution_append keyRun.2.1 echoRun.2.1
   have oldCharacter : readByteReg echo.out .al=readByteReg before .dl := by
     rw [echoPost.oldCharacter]
-    unfold readByteReg
+    simp only [readByteReg,byteRegWord,byteRegHigh,ite_true,ite_false]
     rw [keyPost.registers .dx (by decide)]
   have newCharacter : readByteReg echo.out .dl=normalizeEchoByte keyboard.key.ascii := by
     rw [echoPost.newCharacter,get_token_keyboard_ascii keyPost]
