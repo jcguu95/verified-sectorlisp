@@ -6,6 +6,10 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 20000000
 
+private theorem gc_procedure_decrement (value : Word) (lower : 2 ≤ value.toNat) :
+    (value-2).toNat = value.toNat-2 :=
+  word_decrement_toNat value 2 lower
+
 private theorem gc_procedure_sub_add (word : Word) : word-2+2=word := by
   apply BitVec.eq_of_toNat_eq
   have bound := word.isLt
@@ -86,14 +90,14 @@ theorem eval_application_gc_procedure {input current : AssemblyLisp.EvalState} {
       ((congrFun pre.segments .cs).trans cs) actualSs ((congrFun pre.segments .es).trans es)
       (pre.bx.trans bx) (pre.direction.trans forward) pre.rootWord pre.rootBound pre.savedMark
       stack stackUpper capacity fields floor
-  have first := word_decrement_toNat (before.regs .sp) 2 (by omega)
-  have second := word_decrement_toNat (before.regs .sp-2) 2 (by rw [first]; omega)
+  have first := gc_procedure_decrement (before.regs .sp) (by omega)
+  have second := gc_procedure_decrement (before.regs .sp-2) (by rw [first]; omega)
   have actualStack : (st.regs .sp).toNat = (before.regs .sp).toNat-4 := by
     rw [pre.stack,second,first]
     omega
   have originalStack : out.regs .sp = before.regs .sp+2 := by
     rw [stackResult,pre.stack,show (6 : Word)=2+2+2 from by decide]
-    simp only [← add_assoc,gc_procedure_sub_add]
+    simp only [← BitVec.add_assoc,gc_procedure_sub_add]
   have originalEnvironment : out.regs .dx = before.regs .dx :=
     restoredEnvironment.trans (pre.savedEnvironment.trans pre.environmentWord.symm)
   have originalReturned : out.ip = loadWord before .ss (before.regs .sp) := returned.trans pre.originalReturn
