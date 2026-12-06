@@ -10,7 +10,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 job=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging-r1-v2'
 prefix=sys.argv[2] if len(sys.argv)>2 else 'machine-gc-staging'
-assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes','machine-gc-continue','machine-gc-finish','machine-byte-alu'}
+assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes','machine-gc-continue','machine-gc-finish','machine-byte-alu','machine-gc-footprint'}
 checkpoint=root/('.lake/checkpoints/'+prefix)
 checkpoint.mkdir(parents=True,exist_ok=True)
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -36,7 +36,7 @@ for source in sorted(sources):
              and r.get('artifact_sha256')==sha(path)]
     assert matches,source
     if source==main['source_path']: r=main
-    else: r=sorted(matches,key=lambda r:r['job_id'])[-1]
+    else: r=sorted(matches,key=lambda r:(r['finished_at_utc'],r['job_id']))[-1]
     target=checkpoint/(r['job_id']+'-'+path.name)
     immutable_copy(path,target)
     artifacts.append({'job_id':r['job_id'],'source_path':source,'source_sha256':r['source_sha256'],
