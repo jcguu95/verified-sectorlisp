@@ -178,7 +178,7 @@
     "SectorLisp/X86/PairlisBody.lean": "9be1db357f70ad6b8b85805c5186530c18183f250698af16f2bd4200171acabc",
     "SectorLisp/X86/PairlisBytes.lean": "db64c768c3b7d3c33e47d2733d48f4e24b74ace49cfa00208ada0250cfce9d2d",
     "SectorLisp/X86/PairlisFirstCons.lean": "487f4f317048c3e4a1723e762e68084163f34cc8e62cbe4c8023afde66440e03",
-    "SectorLisp/X86/PairlisFrames.lean": "0829ddc607ce5f98e7a67e961fc92f47c86903f03d421298eb7062eb33d4bc34",
+    "SectorLisp/X86/PairlisFrames.lean": "8f5cf7365cb8a41344167de6960ef7dd07216d71c21bd6cf5c0a6d4737c682c3",
     "SectorLisp/X86/PairlisIteration.lean": "2504c6ae9c3d21ca47c53defaecf7870cb8b7d5bcd1f3cf41115e1e5416ac968",
     "SectorLisp/X86/PairlisMachine.lean": "3083c5c856b58eec0ead4a9f47d95ad06cfc61a487aeef4929cf938d52a693d2",
     "SectorLisp/X86/PairlisPrelude.lean": "dd783caa34c14b003713e42d80691aa84deb3b2907a90e43dec3c94acfdea3f3",
