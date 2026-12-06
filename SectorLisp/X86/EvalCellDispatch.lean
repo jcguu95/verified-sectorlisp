@@ -19,13 +19,13 @@ theorem eval_cell_test_flags {st : State} (auxiliary : Bool) (high : 32768 ≤ (
     (evalAtomTest auxiliary st).flags.zero = false ∧ (evalAtomTest auxiliary st).flags.sign = true := by
   constructor
   · cases flag : (evalAtomTest auxiliary st).flags.zero with
-    | false => exact flag
+    | false => rfl
     | true =>
       have zero := (eval_atom_test_flags auxiliary st).1.mp flag
       rw [zero] at high
       simp at high
   · cases flag : (evalAtomTest auxiliary st).flags.sign with
-    | true => exact flag
+    | true => rfl
     | false =>
       have below := (eval_atom_test_flags auxiliary st).2.mp flag
       omega
@@ -39,8 +39,7 @@ theorem eval_cell_dispatch_ip {st : State} (auxiliary : Bool) (entry : st.ip = 4
   have sign : (evalAtomZero auxiliary st).flags.sign = true := by
     unfold evalAtomZero
     simp only [evalAtomSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
-      SectorLisp.X86.execute,conditionHolds]
-    rw [flags.1]
+      SectorLisp.X86.execute,conditionHolds,flags.1]
     exact flags.2
   unfold evalCellDispatch evalAtomSymbol
   simp only [evalAtomSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
