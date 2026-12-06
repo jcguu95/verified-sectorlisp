@@ -6,12 +6,14 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from git_blob_reader import GitBlobReader
 
 root = Path(__file__).resolve().parents[1]
+blob_reader = GitBlobReader(root)
 def sha(data): return hashlib.sha256(data).hexdigest()
 @cache
 def gitfile(head, path):
-    return subprocess.check_output(['git', 'show', head + ':' + path], cwd=root)
+    return blob_reader.read(head, path)
 def load(path): return json.loads(path.read_text())
 records = {a['job_id']: a for a in map(load, (root / 'evidence').glob('machine-rep-closure-*-archive.json'))}
 by_source = {a['source_path']: a for a in records.values()}

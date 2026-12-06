@@ -6,12 +6,14 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from git_blob_reader import GitBlobReader
 
 root = Path(__file__).resolve().parents[1]
+blob_reader = GitBlobReader(root)
 job = sys.argv[1]
 def digest(data): return hashlib.sha256(data).hexdigest()
 def gitfile(head, path):
-    return subprocess.check_output(['git', 'show', head + ':' + path], cwd=root)
+    return blob_reader.read(head, path)
 def read(path): return json.loads(path.read_text())
 receipt = read(root / ('evidence/' + job + '-receipt.json'))
 assert receipt['state'] == 'succeeded' and receipt['exit_code'] == 0
