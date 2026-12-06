@@ -14,13 +14,18 @@ def forwardCopyBytes : Nat → Memory → Address → Address → Memory
       forwardCopyBytes n (storeByte memory destination (memory source))
         (destination + 1) (source + 1)
 
+private theorem address_one : (1 : Address) = BitVec.ofNat 20 1 := by decide
+private theorem address_zero : BitVec.ofNat 20 0 = (0 : Address) := by decide
+private theorem word_one : (1 : Word) = BitVec.ofNat 16 1 := by decide
+private theorem word_zero : BitVec.ofNat 16 0 = (0 : Word) := by decide
+
 private theorem byte_offset_succ (base : Address) (i : Nat) :
     base + BitVec.ofNat 20 (i + 1) = (base + 1) + BitVec.ofNat 20 i := by
   have offset : BitVec.ofNat 20 (i + 1) = BitVec.ofNat 20 1 + BitVec.ofNat 20 i := by
     rw [BitVec.ofNat_add_ofNat]
     congr 1
     omega
-  rw [offset, BitVec.add_assoc]
+  rw [offset, address_one, BitVec.add_assoc]
 
 private theorem byte_offset_next (base : Address) (i : Nat) :
     (base + BitVec.ofNat 20 i) + 1 = base + BitVec.ofNat 20 (i + 1) := by
@@ -86,8 +91,8 @@ theorem forwardCopyBytes_byte (count : Nat) (memory : Memory) (destination sourc
         omega
       have frame := forwardCopyBytes_frame n
         (storeByte memory destination (memory source)) (destination + 1) (source + 1) apart
-      simpa only [forwardCopyBytes, BitVec.ofNat_zero, BitVec.add_zero,
-        storeByte, if_pos rfl] using frame
+      simpa only [forwardCopyBytes, address_zero, BitVec.add_zero,
+        storeByte, ite_true] using frame
     | succ j =>
       have apart : (source + 1) + BitVec.ofNat 20 j ≠ destination := by
         intro eq
@@ -163,7 +168,8 @@ theorem repMovsbData_segments (st : State) : (repMovsbData st).segments = st.seg
 
 private theorem word_next_toNat (offset : Word) (bound : offset.toNat + 1 < 65536) :
     (offset + 1).toNat = offset.toNat + 1 := by
-  simp only [BitVec.toNat_add]
+  rw [word_one]
+  simp only [BitVec.toNat_add, BitVec.toNat_ofNat]
   omega
 
 private theorem physical_boot_next (offset : Word) (bound : offset.toNat + 1 < 65536) :
@@ -177,6 +183,7 @@ private theorem physical_boot_next (offset : Word) (bound : offset.toNat + 1 < 6
     (physical 0x7c0 offset).toNat + 1 from
       by simpa using byte_offset_toNat (physical 0x7c0 offset) 1 busBound]
   rw [physical_boot_toNat]
+  omega
 
 /-- The architectural REP data loop performs precisely the sequential RAM
 stores above. Segment and offset bounds establish the physical successor
@@ -246,7 +253,8 @@ theorem repMovsbLoop_forward_regs (count : Nat) (st : State)
     have countNext : (next.regs .cx).toNat = (st.regs .cx).toNat - 1 := by
       change (st.regs .cx - 1).toNat = _
       have bound := (st.regs .cx).isLt
-      simp only [BitVec.toNat_sub]
+      rw [word_one]
+      simp only [BitVec.toNat_sub, BitVec.toNat_ofNat]
       omega
     change (repMovsbLoop n next).regs r = _
     rw [ih next nextForward (by rw [countNext]; omega)
@@ -261,7 +269,7 @@ theorem repMovsbData_cx_zero (st : State) (forward : st.flags.direction = false)
     (sourceBound : (st.regs .si).toNat + (st.regs .cx).toNat < 65536)
     (destinationBound : (st.regs .di).toNat + (st.regs .cx).toNat < 65536) :
     (repMovsbData st).regs .cx = 0 := by
-  simpa only [repMovsbData, Nat.sub_self] using
+  simpa only [repMovsbData, Nat.sub_self, word_zero] using
     repMovsbLoop_forward_regs (st.regs .cx).toNat st forward (Nat.le_refl _)
       sourceBound destinationBound .cx
 
