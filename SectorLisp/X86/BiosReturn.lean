@@ -83,9 +83,9 @@ theorem bios_iret_flags_preserved {st exited : State} (layout : InterruptLayout 
 /-- IRET adds no memory writes. Any byte frame established for the BIOS body
 therefore survives its actual return, including the original interpreter code
 bytes even while the BIOS handler itself executes in another CS. -/
-theorem bios_iret_memory_frame {before exited : State} (protected : Address → Prop)
-    (frame : ∀ address, protected address → exited.memory address = before.memory address) :
-    ∀ address, protected address → (iretData exited).memory address = before.memory address := by
+theorem bios_iret_memory_frame {before exited : State} (protectedBytes : Address → Prop)
+    (frame : ∀ address, protectedBytes address → exited.memory address = before.memory address) :
+    ∀ address, protectedBytes address → (iretData exited).memory address = before.memory address := by
   intro address inside
   exact frame address inside
 
