@@ -26,7 +26,7 @@ theorem get_token_trace_echo {semantic : AssemblyLisp.EvalState} {count : Nat} {
       ∀ (first : TeletypeFirmwareWitness (putCharRequestState (getTokenEchoCall st)) world) (auxiliary : Bool),
       TeletypeFirmwareAssumption (putCharRequestState (putCharLfStart auxiliary first.exited)) first.after)
     (run : BiosExecution count st out world after events) :
-    ∃ (witness : GetTokenEchoFirmwareWitness st world) remaining tailEvents,
+    ∃ (witness : GetTokenEchoFirmwareWitness st world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=witness.count+remaining ∧ events=witness.events++tailEvents ∧
       BiosExecution remaining witness.out out witness.after after tailEvents ∧
       GetTokenEchoPost semantic st witness.out scratch token records finish := by

@@ -19,7 +19,7 @@ theorem get_token_until_iteration {semantic : AssemblyLisp.EvalState} {halt : St
     (entry : before.ip=88) (stop : out.ip=118)
     (assumption : TokenIterationFirmwareAssumption before world)
     (run : BiosExecutionUntil halt count before out world after events) :
-    ∃ (firmware : TokenIterationFirmware before world) remaining tailEvents,
+    ∃ (firmware : TokenIterationFirmware before world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=tokenLoopPrefixCount (readByteReg before .dl)+
         (firmware.keyboard.firmwareCount+2+firmware.echo.count+tokenDecisionCount (readByteReg before .dl))+remaining ∧
       events=(.keyboard firmware.keyboard.key::firmware.echo.events)++tailEvents ∧

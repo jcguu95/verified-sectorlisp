@@ -18,7 +18,7 @@ theorem put_char_until_entry_witness {halt : State → Prop} {count : Nat} {befo
     (layout : InterruptLayout before) (cs : before.segments .cs=0x7c0)
     (assumption : TeletypeFirmwareAssumption (putCharRequestState before) world)
     (run : BiosExecutionUntil halt count before out world after events) :
-    ∃ (witness : TeletypeFirmwareWitness (putCharRequestState before) world) remaining tailEvents,
+    ∃ (witness : TeletypeFirmwareWitness (putCharRequestState before) world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=1+(witness.firmwareCount+2+remaining) ∧ events=.teletype witness.request::tailEvents ∧
       BiosExecutionUntil halt remaining (iretData witness.exited) out witness.after after tailEvents ∧
       PutCharBiosPost (putCharRequestState before) (iretData witness.exited) witness.request world witness.after ∧
