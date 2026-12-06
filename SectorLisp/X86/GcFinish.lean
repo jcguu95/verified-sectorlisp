@@ -18,8 +18,15 @@ private theorem gc_finish_window_call :
     decode ((List.range 6).map (fun i => binaryByte (321+i))) =
       some (.callRelative (BitVec.ofNat 16 0xffac),3) := by decide
 
+private theorem word_add_sub_cancel (x y : Word) : x+y-y=x := by
+  apply BitVec.eq_of_toNat_eq
+  have xb := x.isLt
+  have yb := y.isLt
+  simp only [BitVec.toNat_add, BitVec.toNat_sub]
+  omega
+
 macro "gc_finish_entry_simp" : tactic => `(tactic| simp [gcFinish1, gcFinish2,
-  execute, setReg, setIp, storeWord, setMemory, readOperand, BitVec.add_assoc])
+  execute, setReg, setIp, storeWord, setMemory, readOperand, BitVec.add_assoc, word_add_sub_cancel])
 
 /-- Restoring and passing the car to Cons changes DI, while the PUSH inside
 CALL restores the original SP. It has not allocated a heap cell yet. -/
@@ -76,8 +83,8 @@ theorem gc_finish_runtime {st : State} {h : Heap} {mark base next : Nat}
     change (gcFinish1 st).ip+3+BitVec.ofNat 16 0xffac=240; rw [ip1]; rfl
   have stage1 : StagedHeap (gcFinish1 st) h mark base next := stagedHeap_frame heap rfl rfl rfl
   have code1 : RuntimeCodeLoaded (gcFinish1 st) := loaded
-  have sp1 : (gcFinish1 st).regs .sp - 2 = st.regs .sp := by gc_finish_entry_simp
-  have stack1 : StackWordLayout (gcFinish1 st) ((gcFinish1 st).regs .sp-2) := by
+  have sp1 : (gcFinish1 st).regs .sp - BitVec.ofNat 16 2 = st.regs .sp := by gc_finish_entry_simp
+  have stack1 : StackWordLayout (gcFinish1 st) ((gcFinish1 st).regs .sp-BitVec.ofNat 16 2) := by
     rw [sp1]
     exact ⟨resources.cs, resources.ss, by have := resources.lower; omega, by have := resources.upper; omega⟩
   have stage2 : StagedHeap (gcFinish2 st) h mark base next :=
@@ -88,9 +95,9 @@ theorem gc_finish_runtime {st : State} {h : Heap} {mark base next : Nat}
     apply stagedHeap_cons_layout stage2 room
     · exact resources.cs
     · exact resources.ss
-    · simpa only [gc_finish_entry_regs] using bx
-    · rw [gc_finish_entry_regs]; have := resources.lower; omega
-    · rw [gc_finish_entry_regs]; have := resources.upper; omega
+    · simpa [gc_finish_entry_regs] using bx
+    · simpa [gc_finish_entry_regs] using (show 512 ≤ (st.regs .sp).toNat from by have := resources.lower; omega)
+    · simpa [gc_finish_entry_regs] using (show (st.regs .sp).toNat+1 < 32768 from by have := resources.upper; omega)
   have space := cons_space_of_layout layout
   have car2 : (gcFinish2 st).regs .di = encodeGcPtr mark base p := (reg2 .di).trans car
   have cdr2 : (gcFinish2 st).regs .ax = encodeGcPtr mark base q := (reg2 .ax).trans cdr
@@ -99,8 +106,8 @@ theorem gc_finish_runtime {st : State} {h : Heap} {mark base next : Nat}
   have ip8 : (gcFinish8 st).ip = 324 := by
     have callword : loadWord (gcFinish2 st) .ss ((gcFinish2 st).regs .sp) = 324 := by
       change read16 (write16 (gcFinish1 st).memory
-        (physical ((gcFinish1 st).segments .ss) ((gcFinish1 st).regs .sp-2))
-        ((gcFinish1 st).ip+3)) (physical ((gcFinish1 st).segments .ss) ((gcFinish1 st).regs .sp-2))=324
+        (physical ((gcFinish1 st).segments .ss) ((gcFinish1 st).regs .sp-BitVec.ofNat 16 2))
+        ((gcFinish1 st).ip+3)) (physical ((gcFinish1 st).segments .ss) ((gcFinish1 st).regs .sp-BitVec.ofNat 16 2))=324
       rw [write16_at, ip1]; rfl
     exact (cons_return space).trans callword
   have phaseSteps : Steps 2 st (gcFinish2 st) :=
@@ -124,14 +131,13 @@ theorem gc_finish_regs (st : State) (r : Reg) : (gcFinish11 st).regs r =
     | .sp => st.regs .sp + 4
     | _ => st.regs r := by
   cases r <;> simp [gcFinish11, gcFinish8, gc_adjust_regs, cons6_regs,
-    gc_finish_entry_regs, BitVec.add_assoc]
+    gc_finish_entry_regs, BitVec.add_assoc,BitVec.ofNat_add_ofNat]
 
 theorem gc_finish_call_memory (st : State) (entry : st.ip = 320) :
     (gcFinish2 st).memory = write16 st.memory
       (physical (st.segments .ss) (st.regs .sp)) 324 := by
   gc_finish_entry_simp
-  rw [entry]
-  rfl
+  rw [entry,show (320 : Word)+BitVec.ofNat 16 4=BitVec.ofNat 16 324 from by decide]
 
 /-- Caller bytes above the current saved-car word and below the heap survive
 CALL, the two Cons words, and both RETs. -/
@@ -157,20 +163,20 @@ theorem gc_finish_upper_byte {st : State} (entry : st.ip = 320)
 excludes assuming that recursive copying somehow returns to the right caller. -/
 theorem gc_finish_return {st : State} (entry : st.ip = 320)
     (resources : GcCdrResources st) (layout : ConsLayout (gcFinish2 st)) :
-    (gcFinish11 st).ip = loadWord st .ss (st.regs .sp+2) := by
+    (gcFinish11 st).ip = loadWord st .ss (st.regs .sp+BitVec.ofNat 16 2) := by
   have lower := resources.lower
   have upper := resources.upper
-  have offset : (st.regs .sp+2).toNat = (st.regs .sp).toNat+2 := by
-    simp only [BitVec.toNat_add, show (2 : Word).toNat = 2 from by decide]
+  have offset : (st.regs .sp+BitVec.ofNat 16 2).toNat = (st.regs .sp).toNat+2 := by
+    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
     omega
-  let a := physical (st.segments .ss) (st.regs .sp+2)
+  let a := physical (st.segments .ss) (st.regs .sp+BitVec.ofNat 16 2)
   have point : a.toNat = 31744+(st.regs .sp).toNat+2 := by
-    rw [show a = physical (st.segments .ss) (st.regs .sp+2) from rfl,
+    rw [show a = physical (st.segments .ss) (st.regs .sp+BitVec.ofNat 16 2) from rfl,
       resources.ss, physical_boot_toNat, offset]
   have next : (a+1).toNat = a.toNat+1 := address_next_toNat (by omega)
   have first := gc_finish_upper_byte entry resources layout (p := a) (by omega) (by omega)
   have second := gc_finish_upper_byte entry resources layout (p := a+1) (by omega) (by omega)
-  have sp8 : (gcFinish8 st).regs .sp = st.regs .sp+2 := by
+  have sp8 : (gcFinish8 st).regs .sp = st.regs .sp+BitVec.ofNat 16 2 := by
     simp [gcFinish8, cons6_regs, gc_finish_entry_regs]
   rw [show gcFinish11 st = gcAdjust3 (gcFinish8 st) from rfl, gc_adjust_return, sp8]
   change read16 (gcFinish8 st).memory a = read16 st.memory a
