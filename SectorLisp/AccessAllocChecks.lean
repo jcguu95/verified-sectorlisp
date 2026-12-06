@@ -92,7 +92,7 @@ theorem pairlis_safe {st params args env st' result meter accesses}
     have matched1 : Matches (alloc st p q) (Lisp.alloc h p' q') := by rw [ep, eq]; exact allocatedMatches.1
     have valid1 := Lisp.alloc_valid valid lp lq
     have kept1 := Lisp.alloc_keeps h p' q'
-    have atoms1 := heapAtoms_write atoms bp.1 bq.1
+    have atoms1 := heapAtoms_write (next := h.next) atoms bp.1 bq.1
     have remainder := budget_seq_right matched matched1 (within_cons st.cx (matched_nonpositive matched)) budget
     have recursive := ih (Lisp.alloc h p' q') ps' qs' environment matched1 valid1 eps eqs ee
       (oldPtr_mono kept1.1 lps) (oldPtr_mono kept1.1 lqs) (oldPtr_mono kept1.1 le)
@@ -140,9 +140,9 @@ theorem pairlis_safe {st params args env st' result meter accesses}
     have last := cons_safe matched2 (budget_cons lastBudget) bindingLive
       (oldPtr_mono kept2.1 lt) trivial rootTail
     have firstRoot : st1.cx - 2 = encodePtr (.cell h1.next) := allocatedMatches.2
-    have secondCx : (alloc st1 p q).cx = st1.cx - 2 := rfl
-    simpa only [ep0, eq0, ep, eq, et, firstRoot, secondCx] using
-      safe_append (safe_append (safe_append (safe_append fieldsP fieldsQ) recursive) first) last
+    have last' : SafeAccesses (consAccess (st1.cx - 2) (encodePtr (.cell h1.next)) (encodePtr tail')) := last
+    simpa only [ep0, eq0, ep, eq, et, firstRoot] using
+      safe_append (safe_append (safe_append (safe_append fieldsP fieldsQ) recursive) first) last'
 
 end SectorLisp.Word.Traced
 
