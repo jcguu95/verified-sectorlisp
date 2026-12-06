@@ -234,7 +234,7 @@
     "SectorLisp/X86/PrintHeader.lean": "3df4b93e29cedb4b8f9ece3666247cea09394ceec2b40c5bf8ba46394c88a11f",
     "SectorLisp/X86/RepMove.lean": "4ff0aeff6a650ab21ae3c12993e38a1c259bfc47ddd90c90cd87983e2507c9de",
     "SectorLisp/X86/ResolveAssociation.lean": "ad258c5e3db45c6f302314f2201b49799c081bc0570e2f337eebb07461d782c3",
-    "SectorLisp/X86/ResolveDispatch.lean": "416ccd5e606364334abf2bf220c8315543252c66e701e882835117f636933815",
+    "SectorLisp/X86/ResolveDispatch.lean": "50a571a886c030097b4df7684ebce48854efc6207c985edf7fb0279584faff04",
     "SectorLisp/X86/ResolveFrames.lean": "5ba13ac3c72190152fc6cf0e1c0c311d0fa4e03b4f57561c4015db14ca49b6f7",
     "SectorLisp/X86/ResolvePrelude.lean": "687f573238a4e1ba6fff215b287502c8e42e3f1e3d9fb375eb47395fd2827e5f",
     "SectorLisp/X86/RuntimeCode.lean": "9036e5dfea12885c23327553ad83783b82bb2c8d2020f84cb585fac18d6e728b",
