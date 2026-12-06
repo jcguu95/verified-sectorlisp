@@ -37,8 +37,10 @@ theorem get_object_token_return_caller_word {semantic : AssemblyLisp.EvalState}
     (lower : 522≤(before.regs .sp).toNat) (upper : (before.regs .sp).toNat+1<32768)
     {offset : Word} (above : (before.regs .sp).toNat≤offset.toNat) (bound : offset.toNat+1<32768) :
     loadWord returned .ss offset=loadWord before .ss offset := by
+  have decremented : (before.regs .sp-2).toNat=(before.regs .sp).toNat-2 :=
+    word_decrement_toNat (before.regs .sp) 2 (by omega)
   have calledAbove : ((getObjectTokenCall before).regs .sp).toNat≤offset.toNat := by
-    rw [(get_object_token_call_registers before).1,word_decrement_toNat (before.regs .sp) 2 (by omega)]
+    rw [(get_object_token_call_registers before).1,decremented]
     omega
   exact (post.caller offset calledAbove bound).trans
     (get_object_token_call_caller_word entry ss lower upper above bound)
