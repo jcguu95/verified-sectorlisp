@@ -33,22 +33,25 @@ theorem interrupt_byte_frame {st : State} (layout : InterruptLayout st)
   have a6 := interrupt_slot_nat layout 6 (by decide)
   have lower := layout.lower
   have upper := layout.upper
+  simp only [interruptSlot] at a2 a4 a6
   rw [interruptData_memory]
-  rw [write16_interval_frame (address := interruptSlot st 6)
+  rw [write16_interval_frame (address := physical (st.segments .ss) (st.regs .sp-BitVec.ofNat 16 6))
     (lower := 31744+((st.regs .sp).toNat-6)) (upper := 31744+(st.regs .sp).toNat)
     (by rw [a6]; omega) (by rw [a6]; omega) (by rw [a6]; omega) outside]
-  rw [write16_interval_frame (address := interruptSlot st 4)
+  rw [write16_interval_frame (address := physical (st.segments .ss) (st.regs .sp-BitVec.ofNat 16 4))
     (lower := 31744+((st.regs .sp).toNat-6)) (upper := 31744+(st.regs .sp).toNat)
     (by rw [a4]; omega) (by rw [a4]; omega) (by rw [a4]; omega) outside]
-  rw [write16_interval_frame (address := interruptSlot st 2)
+  rw [write16_interval_frame (address := physical (st.segments .ss) (st.regs .sp-BitVec.ofNat 16 2))
     (lower := 31744+((st.regs .sp).toNat-6)) (upper := 31744+(st.regs .sp).toNat)
     (by rw [a2]; omega) (by rw [a2]; omega) (by rw [a2]; omega) outside]
 
 private theorem interrupt_read_above {st : State} (layout : InterruptLayout st)
     (memory : Memory) (value : Word) (saved written : Nat)
     (savedBound : saved ≤ 6) (writtenBound : written ≤ 6) (apart : saved+2 ≤ written) :
-    read16 (write16 memory (interruptSlot st written) value) (interruptSlot st saved) =
-      read16 memory (interruptSlot st saved) := by
+    read16 (write16 memory
+      (physical (st.segments .ss) (st.regs .sp-BitVec.ofNat 16 written)) value)
+      (physical (st.segments .ss) (st.regs .sp-BitVec.ofNat 16 saved)) =
+      read16 memory (physical (st.segments .ss) (st.regs .sp-BitVec.ofNat 16 saved)) := by
   have target := interrupt_slot_nat layout written writtenBound
   have point := interrupt_slot_nat layout saved savedBound
   have lower := layout.lower
