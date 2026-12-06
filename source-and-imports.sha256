@@ -85,6 +85,7 @@ b39a0da9d94759d8d3aedb10507d52b65da5f44da0b85dd479625dfdbef850e1  .lake/build/li
 a3911e8a42b1862c5d849f59d7b2ca2268d2c1ceac2716423542b103ab2ce1f2  .lake/build/lib/lean/SectorLisp/WordBasic.olean
 e6621c4743e91ce7d2fb1cd7bfcf6538fcb09e63910b235b1cd8a03459a61be2  .lake/build/lib/lean/SectorLisp/WordExample.olean
 8a5bc38d028deea2c2b5bc9655d08a04d93b3eeb6a74d26dc0aeef1bae3bf8ab  .lake/build/lib/lean/SectorLisp/WordMemory.olean
+25b5487acd96739e2844d73ce7936da49ab9c121081554989ef7d0ab1e3c20be  .lake/build/lib/lean/SectorLisp/WordMeterBounds.olean
 9030e8209cf4876181ede060af2423b9116713c8cd04e904e724475b41bd2ed2  .lake/build/lib/lean/SectorLisp/WordMove.olean
 a6d8e510f12615545e30d86db01bfd40cbe274221eddd5a340cb9c657075a012  .lake/build/lib/lean/SectorLisp/WordProcedures.olean
 9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701  .lake/build/lib/lean/SectorLisp/WordRefinement.olean

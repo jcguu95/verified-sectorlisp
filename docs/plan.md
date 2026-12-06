@@ -91,8 +91,14 @@ are retained separately.
 - **remote host checked:** A heap-derived pre-call budget supplies collector totality,
   checked integer operands, every GC/move RAM access, full layout and caller roots.
   See [precise resource scope](evaluator-resources.md).
-- Derive a whole-program allocation and recursion certificate covering every
-  intermediate state and nested GC, including Assoc, Pairlis and reader frames.
+- **Integrating:** Instrument all word evaluator rules with cumulative allocation
+  charges and recorded counters, including temporary GC scratch, both Pairlis
+  orders, Assoc and object BuildTree. Check erasure and coverage against the
+  existing word relations and derive every recorded frontier from one initial
+  allocation budget; see [meter scope](allocation-meter.md).
+- Connect the whole-program certificate to every individual memory event,
+  scalar operand and recursion frame, including character reader/printer and
+  symbol operations. Lower the resulting trace to the fixed machine model.
 - Explicitly model supported symbols and I/O; prove pure operations separately
   from environment contracts and do not hide BIOS behavior in a semantic premise.
 - Complete C sequencing and symbol-table obligations before claiming compiled-C
