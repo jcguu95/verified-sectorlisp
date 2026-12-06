@@ -322,6 +322,7 @@ b45c4983fafdb40de8a075cb5ecc9b7e8dc57fd5fbe7576e05b1218b689681bd  .lake/build/li
 23b884655333f22c88c881fcabcf89486cdafceb8b59233b67301b64141ed37a  .lake/build/lib/lean/SectorLisp/X86/BiosExecution.olean
 34e548b3e910d530184ad94eeacf3f2ab0052ab0b042cd4965fbe6b270b66a1f  .lake/build/lib/lean/SectorLisp/X86/BiosReturn.olean
 fd9314c3eab470bd46c9932c8ab56cf53eba80d461707e3dcfa323e52cc7c787  .lake/build/lib/lean/SectorLisp/X86/BuiltinApplyFrame.olean
+197f25f36ffb778dc6be5da87f789570db673a1a317d0ff218eecff002851d93  .lake/build/lib/lean/SectorLisp/X86/BuiltinControlFrame.olean
 857b831bc530e89f9e09b72ab7192e542c664c03ba546ead6f7a266cd45c4a9e  .lake/build/lib/lean/SectorLisp/X86/BuiltinHeader.olean
 e03b27a779e1d13b60001a77705f0fe4db14120c2cbdf7c29ee120e883592ba9  .lake/build/lib/lean/SectorLisp/X86/BuiltinMachine.olean
 3b73c33407040e654f72817292bff1eb0a36e16d06b6621d338be921fdaeed34  .lake/build/lib/lean/SectorLisp/X86/ByteAlu.olean
