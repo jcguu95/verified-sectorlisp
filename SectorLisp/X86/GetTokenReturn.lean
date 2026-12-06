@@ -61,7 +61,7 @@ theorem get_token_return_execution {semantic : AssemblyLisp.EvalState} {st : Sta
   have tokenRep := get_token_terminate_token prefixRep destination rep.heap.ds zero
   have other : ∀ reg, reg ≠ .ax → reg ≠ .si → reg ≠ .sp → (getTokenReturn st).regs reg=st.regs reg := by
     intro reg notAx notSi notSp
-    simp [getTokenReturn,getTokenRestore,getTokenTerminate,getTokenSiteInstruction,RuntimeCore.execute,
+    simp [getTokenReturn,getTokenRestore,termPost.registers,getTokenSiteInstruction,RuntimeCore.execute,
       LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setReg,setIp,notAx,notSi,notSp]
   have outRep : EvalMemoryRep semantic (getTokenReturn st) := by
     refine ⟨?_,?_,(other .bp (by decide) (by decide) (by decide)).trans rep.cache⟩
@@ -71,14 +71,15 @@ theorem get_token_return_execution {semantic : AssemblyLisp.EvalState} {st : Sta
       exact oldRep.heap.encoded address car cdr defined
     · intro symbol car cdr defined
       exact oldRep.atomic symbol car cdr defined
-  have outToken : ScratchTokenRep (getTokenReturn st) scratch token := tokenRep
+  have outToken : ScratchTokenRep (getTokenReturn st) scratch token :=
+    ⟨tokenRep.bound,tokenRep.nonzero,tokenRep.bytes,tokenRep.terminator⟩
   have returned : (getTokenReturn st).ip=loadWord st .ss (st.regs .sp) := by
     change loadWord (getTokenRestore st) .ss ((getTokenRestore st).regs .sp)=_
     have stack : (getTokenRestore st).regs .sp=st.regs .sp := rfl
     rw [stack]
     exact get_token_terminate_stack_word rep.heap.ds ss (by omega) stackBound
   have character : (getTokenReturn st).regs .ax=st.regs .si := by
-    simp [getTokenReturn,getTokenRestore,getTokenSiteInstruction,RuntimeCore.execute,LogicCore.execute,
+    simp [getTokenReturn,getTokenRestore,termPost.registers,getTokenSiteInstruction,RuntimeCore.execute,LogicCore.execute,
       FullCore.execute,SectorLisp.X86.execute,setReg,setIp]
   have stack : (getTokenReturn st).regs .sp=st.regs .sp+2 := rfl
   have post : GetTokenReturnPost semantic st (getTokenReturn st) scratch token :=
@@ -90,18 +91,21 @@ theorem get_token_return_execution {semantic : AssemblyLisp.EvalState} {st : Sta
     | succ first rest =>
       obtain ⟨firstAux,firstEqual⟩ := get_token_site_actual code .terminate entry first
       have fixed : RuntimeCore.execute firstAux (getTokenSiteInstruction .terminate) 2 st=getTokenTerminate st := rfl
+      simp only [getTokenSiteLength] at firstEqual
       rw [fixed] at firstEqual
       cases firstEqual
       cases rest with
       | succ second last =>
         obtain ⟨secondAux,secondEqual⟩ := get_token_site_actual termCode .restore termPost.entry second
         have fixed : RuntimeCore.execute secondAux (getTokenSiteInstruction .restore) 1 (getTokenTerminate st)=getTokenRestore st := rfl
+        simp only [getTokenSiteLength] at secondEqual
         rw [fixed] at secondEqual
         cases secondEqual
         cases last with
         | succ third final =>
           obtain ⟨thirdAux,thirdEqual⟩ := get_token_site_actual restoreCode .returned restoreIp third
           have fixed : RuntimeCore.execute thirdAux (getTokenSiteInstruction .returned) 1 (getTokenRestore st)=getTokenReturn st := rfl
+          simp only [getTokenSiteLength] at thirdEqual
           rw [fixed] at thirdEqual
           cases final
           exact thirdEqual
