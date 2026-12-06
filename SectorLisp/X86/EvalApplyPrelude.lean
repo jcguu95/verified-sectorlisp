@@ -5,9 +5,10 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
 
-private theorem eval_apply_add_sub (word : Word) : word+2-2=word := by
+private theorem eval_apply_add_sub (word increment : Word) : word+increment-increment=word := by
   apply BitVec.eq_of_toNat_eq
   have bound := word.isLt
+  have incrementBound := increment.isLt
   simp only [BitVec.toNat_add,BitVec.toNat_sub]
   omega
 
@@ -18,7 +19,7 @@ def evalApplyPrep2 (st : State) := execute (.pop .ax) 1 (evalApplyPrep1 st)
 def evalApplyPrep3 (st : State) := execute (.callRelative (BitVec.ofNat 16 65430)) 3 (evalApplyPrep2 st)
 
 macro "eval_apply_prep_simp" : tactic => `(tactic| simp [evalApplyPrep1,evalApplyPrep2,evalApplyPrep3,
-  SectorLisp.X86.execute,readOperand,writeOperand,effectiveOffset,setReg,setIp,storeWord,setMemory,eval_apply_add_sub])
+  SectorLisp.X86.execute,readOperand,writeOperand,effectiveOffset,setReg,setIp,storeWord,setMemory,loadWord,eval_apply_add_sub])
 
 theorem eval_apply_prep_frame (st : State) :
     (evalApplyPrep3 st).regs .ax = loadWord st .ss (st.regs .sp) ∧
@@ -72,15 +73,15 @@ theorem eval_apply_prep_execution {st : State} {heap : Heap} {next : Nat}
   have finalCode := call_runtime_loaded secondCode layout (BitVec.ofNat 16 65430) 3
   have ips := eval_apply_prep_ips entry
   have first : FullCore.step st = some (evalApplyPrep1 st) := by
-    apply FullCore.runtime_step_window loaded 435 1 entry (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.xchgReg .ax .si)) (length := 1) loaded 435 1 entry (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have second : FullCore.step (evalApplyPrep1 st) = some (evalApplyPrep2 st) := by
-    apply FullCore.runtime_step_window firstCode 436 1 ips.1 (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.pop .ax)) (length := 1) firstCode 436 1 ips.1 (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have third : FullCore.step (evalApplyPrep2 st) = some (evalApplyPrep3 st) := by
-    apply FullCore.runtime_step_window secondCode 437 3 ips.2.1 (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.callRelative (BitVec.ofNat 16 65430))) (length := 3) secondCode 437 3 ips.2.1 (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have trace : FullCore.Steps 3 st (evalApplyPrep3 st) := .succ first (.succ second (.succ third (.zero _)))
