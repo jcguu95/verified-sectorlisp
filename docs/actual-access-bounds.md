@@ -53,7 +53,8 @@ declaration dependency records. Only Lean's standard `propext`,
 `Classical.choice` and `Quot.sound` are allowed by the recorded audit. Failed
 attempts are retained separately and are excluded from accepted evidence.
 
-Receipt-verified artifacts, an immutable source bundle, full receipts/logs,
+Receipt-verified artifacts and an immutable source bundle at audit input commit
+`5df8a90cc7b73bccbb7d34d86d965b8ee3a72dba`, full receipts/logs,
 structured axiom checks, source/import snapshots and the verification report
 are retained under `evidence/actual-access-*` and
 `.lake/checkpoints/actual-access/`. The report keeps the complete evaluator
