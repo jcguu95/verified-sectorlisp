@@ -61,7 +61,7 @@ theorem put_char_until_teletype_witness {halt : State → Prop} {count : Nat} {b
     (code : RuntimeCodeLoaded before) (entry : before.ip=151) (nonempty : count≠0)
     (assumption : TeletypeFirmwareAssumption before world)
     (run : BiosExecutionUntil halt count before out world after events) :
-    ∃ (witness : TeletypeFirmwareWitness before world) remaining tailEvents,
+    ∃ (witness : TeletypeFirmwareWitness before world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=witness.firmwareCount+2+remaining ∧ events=.teletype witness.request::tailEvents ∧
       BiosExecutionUntil halt remaining (iretData witness.exited) out witness.after after tailEvents := by
   obtain ⟨callCount,remaining,middle,next,request,tailEvents,countEqual,eventList,call,minimum,tail⟩ :=

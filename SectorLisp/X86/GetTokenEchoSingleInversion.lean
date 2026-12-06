@@ -25,7 +25,7 @@ theorem get_token_trace_echo_single {semantic : AssemblyLisp.EvalState} {count :
     (tableSeparate : finish<(st.regs .sp).toNat-8) (notCr : readByteReg st .al≠BitVec.ofNat 8 13)
     (assumption : TeletypeFirmwareAssumption (putCharRequestState (getTokenEchoCall st)) world)
     (run : BiosExecution count st out world after events) :
-    ∃ (video : TeletypeFirmwareWitness (putCharRequestState (getTokenEchoCall st)) world) remaining tailEvents,
+    ∃ (video : TeletypeFirmwareWitness (putCharRequestState (getTokenEchoCall st)) world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=video.firmwareCount+9+remaining ∧ events=.teletype video.request::tailEvents ∧
       BiosExecution remaining (putCharReturn (iretData video.exited)) out video.after after tailEvents ∧
       GetTokenEchoSinglePost semantic st (putCharReturn (iretData video.exited)) scratch token records finish := by

@@ -26,7 +26,7 @@ theorem get_token_until_echo {semantic : AssemblyLisp.EvalState} {halt : State �
       ∀ (first : TeletypeFirmwareWitness (putCharRequestState (getTokenEchoCall st)) world) (auxiliary : Bool),
       TeletypeFirmwareAssumption (putCharRequestState (putCharLfStart auxiliary first.exited)) first.after)
     (run : BiosExecutionUntil halt count st out world after events) :
-    ∃ (witness : GetTokenEchoFirmwareWitness st world) remaining tailEvents,
+    ∃ (witness : GetTokenEchoFirmwareWitness st world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=witness.count+remaining ∧ events=witness.events++tailEvents ∧
       BiosExecutionUntil halt remaining witness.out out witness.after after tailEvents ∧
       GetTokenEchoPost semantic st witness.out scratch token records finish := by

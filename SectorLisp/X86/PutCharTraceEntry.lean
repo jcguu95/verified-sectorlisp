@@ -26,7 +26,7 @@ theorem put_char_trace_entry_witness {count : Nat} {before out : State} {world a
     (layout : InterruptLayout before) (cs : before.segments .cs=0x7c0)
     (assumption : TeletypeFirmwareAssumption (putCharRequestState before) world)
     (run : BiosExecution count before out world after events) :
-    ∃ (witness : TeletypeFirmwareWitness (putCharRequestState before) world) remaining tailEvents,
+    ∃ (witness : TeletypeFirmwareWitness (putCharRequestState before) world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=1+(witness.firmwareCount+2+remaining) ∧ events=.teletype witness.request::tailEvents ∧
       BiosExecution remaining (iretData witness.exited) out witness.after after tailEvents ∧
       PutCharBiosPost (putCharRequestState before) (iretData witness.exited) witness.request world witness.after ∧
