@@ -204,6 +204,7 @@ e6c894c24d692e646482a2889d3d993aa4ba2a9ec2dfa677e682f9342b5a277e  .lake/build/li
 399af51308eba2c83a66deace4a3368cfe97bfe3d9483de74cd8a05f7f69d6e8  .lake/build/lib/lean/SectorLisp/X86/GcSymbolBoundary.olean
 2675903ee95f0fb03ff9cba8e4f0c7c295d40b5d071fbcc794c79b6010ee6a6a  .lake/build/lib/lean/SectorLisp/X86/HeapRep.olean
 6613546b5f93ff34b0c4fb11a4397e7e72f40c232bb361ce605a52a83727603b  .lake/build/lib/lean/SectorLisp/X86/HeapRepAudit.olean
+6dda3e8ddf546cdeeb2861f3e631725e9958df824d0914d66c5b71048d82edb3  .lake/build/lib/lean/SectorLisp/X86/InitialSymbols.olean
 18998e08b1a07c98f5693796b485f2e2506510c354ef56f337339925075119aa  .lake/build/lib/lean/SectorLisp/X86/InterruptData.olean
 794481cf40a208e3b19b970dbf5bbec52b740387db195e8226178dc36290d077  .lake/build/lib/lean/SectorLisp/X86/InterruptFrame.olean
 753910ae01e77520d4b6aa925767395fff9e23b26f53cebe0b815b8bd691ac6b  .lake/build/lib/lean/SectorLisp/X86/LoadedCode.olean
