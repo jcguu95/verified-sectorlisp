@@ -63,8 +63,13 @@ theorem get_object_atom_segmented_backward {semantic : AssemblyLisp.EvalState}
     exact get_token_procedure_append_resources assumptions prepared.representation prepared.symbols prepared.code
       prepared.entry room prepared.forward prepared.cs prepared.es prepared.ss prepared.lower prepared.upper
       prepared.fields prepared.tableSeparate prepared.zero scanTail suffixRun tokenPost calledResources
+  have boundary : internCallerBoundary returned = internCallerBoundary before := by
+    funext current
+    unfold internCallerBoundary
+    rw [returnedStack]
   have callerRun : BiosExecutionUntil (internCallerBoundary returned) internCount middle out after final internEvents := by
-    simpa only [internCallerBoundary,returnedStack] using internRun
+    rw [boundary]
+    exact internRun
   obtain ⟨internPost,worldSame,eventSame⟩ := get_object_token_atom_caller_return branch observed notOpening
     ((congrFun returnedSegments .es).trans es) returnedForward returnedZero
     ((congrFun returnedSegments .cs).trans cs) ((congrFun returnedSegments .ss).trans ss)
