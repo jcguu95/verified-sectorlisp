@@ -4,11 +4,14 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-job='machine-gc-staging-r1-v2'
-checkpoint=root/'.lake/checkpoints/machine-gc-staging'
+job=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging-r1-v2'
+prefix=sys.argv[2] if len(sys.argv)>2 else 'machine-gc-staging'
+assert prefix in {'machine-gc-staging','machine-gc-stack'}
+checkpoint=root/('.lake/checkpoints/'+prefix)
 checkpoint.mkdir(parents=True,exist_ok=True)
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(path): return json.loads(path.read_text())
@@ -39,13 +42,13 @@ for source in sorted(sources):
     artifacts.append({'job_id':r['job_id'],'source_path':source,'source_sha256':r['source_sha256'],
                       'path':str(target.relative_to(root)),'sha256':sha(target)})
 bundle=checkpoint/'source.bundle'
-immutable_copy(Path('/tmp/slispprover-recursive.bundle'),bundle)
+if not bundle.exists(): immutable_copy(Path('/tmp/slispprover-recursive.bundle'),bundle)
 heads=subprocess.check_output(['git','bundle','list-heads',str(bundle)],cwd=root,text=True).strip()
 assert heads==main['repo_head']+' HEAD'
 archive={'main_job':job,'artifacts':artifacts,'source_bundle':{'path':str(bundle.relative_to(root)),
          'sha256':sha(bundle),'heads':heads}}
-(root/'evidence/machine-gc-staging-artifact-archive.json').write_text(json.dumps(archive,indent=2)+'\n')
+(root/('evidence/'+prefix+'-artifact-archive.json')).write_text(json.dumps(archive,indent=2)+'\n')
 for name in ['source-pins.sha256','source-and-imports.sha256']:
     data=subprocess.check_output(['git','show',main['repo_head']+':'+name],cwd=root)
-    (root/('evidence/machine-gc-staging-'+name)).write_bytes(data)
+    (root/('evidence/'+prefix+'-'+name)).write_bytes(data)
 print(json.dumps({'archived_artifacts':len(artifacts),'main_job':job,'bundle_head':heads}))
