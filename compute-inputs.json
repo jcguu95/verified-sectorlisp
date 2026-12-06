@@ -222,7 +222,7 @@
     "SectorLisp/X86/GetObjectTokenDispatchBridge.lean": "441fd605afb6638c288565543fbf806264aa30fbc05f465c96a33edb3517c7e7",
     "SectorLisp/X86/GetObjectTokenEntryResources.lean": "ee8510c0f1d741136e80433e126960652f49eac130d688b69c844b8878f52af8",
     "SectorLisp/X86/GetObjectTokenFirstStop.lean": "95970c307e02fb3d0a4308fb5366d861cb5bb1d14210731be92ec957bba02153",
-    "SectorLisp/X86/GetObjectTokenPrelude.lean": "84eac4f7524e99d51bc1ce38149b7ab7802b13606a98bf31e6651758c4861d53",
+    "SectorLisp/X86/GetObjectTokenPrelude.lean": "edc4010517435d1633999c38a41a7cee3a75257268e06e9bd2922a5100b635e0",
     "SectorLisp/X86/GetObjectTokenUntilCall.lean": "ad16bcc97c19efcda60a2b505a3c4f3e450513c18b7356dbd9a32d0b887c0a39",
     "SectorLisp/X86/GetTokenAppendResources.lean": "dccf13c4127cc01db5691b686a06939fd430f22871503d0d258e26acdaa37ab7",
     "SectorLisp/X86/GetTokenCallerDecision.lean": "90c508993ba7fdead867fa28a9cbee3f8b484400d6fb0a1068c43e23c7f4ab88",

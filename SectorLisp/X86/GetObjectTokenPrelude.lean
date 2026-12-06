@@ -102,7 +102,7 @@ theorem get_object_token_call_eval_memory {semantic : AssemblyLisp.EvalState} {s
     apply get_object_token_call_byte_frame entry ss lower upper
     exact Or.inl (by rw [point]; omega)
   refine ⟨heap,?_,((get_object_token_call_registers st).2.1 .bp (by decide)).trans rep.cache⟩
-  apply atomic_fields_frame rep.atomic rep.heap.ds rfl frame
+  apply atomic_fields_frame (after := getObjectTokenCall st) rep.atomic rep.heap.ds rfl frame
   intro symbol car cdr defined
   exact (rep.atomic symbol car cdr defined).2.1
 
