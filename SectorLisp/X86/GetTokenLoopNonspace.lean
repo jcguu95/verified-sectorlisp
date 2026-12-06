@@ -63,13 +63,14 @@ theorem get_token_loop_nonspace_execution {semantic : AssemblyLisp.EvalState} {s
     simpa only [frame.character] using storedPrefix
   have tail := get_token_store_tail_execution dispatch.2.2.1 middleIp (frame.direction.trans forward)
     middleCs middleEs (by omega) false world
+  have storeSegments : (getTokenStore (getTokenLoopSkip st)).segments=(getTokenLoopSkip st).segments := rfl
   have compose : ∀ out : State, GetTokenStoredKeyboardPost (getTokenLoopSkip st) out →
       EvalMemoryRep semantic out ∧ TokenPrefixRep out scratch (token++[readByteReg st .dl]) ∧ out.regs .di=st.regs .di+1 := by
     intro out post
     refine ⟨get_token_store_tail_eval_memory middleRep middleEs middleHigh post,?_,?_⟩
     · refine ⟨storedPrefixDl.bound,storedPrefixDl.nonzero,?_⟩
       intro i inside
-      simpa only [post.memory,post.segments] using storedPrefixDl.bytes i inside
+      simpa only [post.memory,post.segments,storeSegments] using storedPrefixDl.bytes i inside
     · rw [post.destination,frame.registers .di (by decide)]
   have represented := compose _ tail.2.2.2.1
   have run : BiosExecution 6 st (getTokenStoredKeyboard false (getTokenLoopSkip st)) world world [] := by
