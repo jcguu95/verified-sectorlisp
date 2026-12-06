@@ -312,6 +312,7 @@ ea571aeb31bfea0e3fc867804757326a28313b99074161e0b1a0115825407575  .lake/build/li
 e374e6b4b4de886670de4d78f514614a8fef0aa5ce9280f1a88bf7c49dcd1dd0  .lake/build/lib/lean/SectorLisp/X86/ApplyCdr.olean
 a3229592b92ef4e97e9314c1d58cb909c4a3f6dccc2ca983884bee804facb167  .lake/build/lib/lean/SectorLisp/X86/ApplyCons.olean
 06b562ead00a2617725f02c3b7599277d889898ff3ffaf1ecc048b43d7ca2599  .lake/build/lib/lean/SectorLisp/X86/ApplyDispatch.olean
+5074456068bbacb6511d7e5c7ad129dd480698853986a68acddec41eed30605a  .lake/build/lib/lean/SectorLisp/X86/ApplyEq.olean
 f4c906720ff835e9cb09e17ab8516db15900fbfa2104c88b34ff2d96729d6698  .lake/build/lib/lean/SectorLisp/X86/ApplyLambda.olean
 b45c4983fafdb40de8a075cb5ecc9b7e8dc57fd5fbe7576e05b1218b689681bd  .lake/build/lib/lean/SectorLisp/X86/ApplyPrelude.olean
 29db60909db2ecc0ddbbb3eb39c2bb8d7a094afaa5f8b5833c3a0234f79effaa  .lake/build/lib/lean/SectorLisp/X86/ApplyProcedurePost.olean
