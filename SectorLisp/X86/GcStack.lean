@@ -13,11 +13,6 @@ structure StackWordLayout (st : State) (offset : Word) : Prop where
   lower : 512 ≤ offset.toNat
   upper : offset.toNat + 1 < 32768
 
-theorem address_next_toNat {a : Address} (bound : a.toNat + 1 < 1048576) :
-    (a + 1).toNat = a.toNat + 1 := by
-  simp only [BitVec.toNat_add, BitVec.toNat_ofNat]
-  omega
-
 theorem wordApart_symm {a b : Address} (apart : WordApart a b) : WordApart b a :=
   ⟨apart.1.symm, apart.2.2.1.symm, apart.2.1.symm, apart.2.2.2.symm⟩
 
