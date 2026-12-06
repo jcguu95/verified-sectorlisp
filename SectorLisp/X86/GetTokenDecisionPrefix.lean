@@ -9,7 +9,7 @@ set_option maxHeartbeats 24000000
 /-- Complete actual105 decision is a guarded two/four/six-instruction
 prefix ending at88 or118. All earlier interpreter boundaries are checked
 from the pinned comparisons/jumps, rather than assumed as a machine result. -/
-theorem get_token_decision_prefix {before : State}
+theorem get_token_decision_guarded_prefix {before : State}
     (code : RuntimeCodeLoaded before) (entry : before.ip=105) (world : BiosWorld) :
     BiosExecutionPrefix (fun state => state.ip=118) (tokenDecisionCount (readByteReg before .al))
       before (tokenDecisionState before) world world [] ∧
@@ -43,4 +43,4 @@ theorem get_token_decision_prefix {before : State}
 
 end SectorLisp.X86
 
-#print axioms SectorLisp.X86.get_token_decision_prefix
+#print axioms SectorLisp.X86.get_token_decision_guarded_prefix
