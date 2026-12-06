@@ -141,6 +141,7 @@ dcde66b40a516c371f8d592d89b779f8e163a5bb113c1be38190bc6a5cdf8bf3  .lake/build/li
 d640d344326a408a7c48952c8dacc9509f60ead2fbe10264919a33c3fefa52c3  .lake/build/lib/lean/SectorLisp/X86/ForwardBytes.olean
 499f6612b72c56c1e0c13e681516d996ff9e033495e58339071e05b632030ace  .lake/build/lib/lean/SectorLisp/X86/Gc.olean
 a6d1510e15844a544017a4de57cae557aff82ad89bd871d2ffea97b9f0a49b4c  .lake/build/lib/lean/SectorLisp/X86/GcAudit.olean
+f2d7f381d79e8f02ea2efdff4b578889071404d89da45b313d86af21d2646457  .lake/build/lib/lean/SectorLisp/X86/GcContinue.olean
 a1d1c06e95e5d49f93712b67ef6941b508edc0001e96ad26643dc82d1a8008f3  .lake/build/lib/lean/SectorLisp/X86/GcEnter.olean
 8f559f67582c194bb762a74e64dab4402d5f681485c8ebf723b2170a616f2eb3  .lake/build/lib/lean/SectorLisp/X86/GcFrames.olean
 7d4cba4b1c7132f314feae2448d04d13ecc9557d6175cac05d608145e4421b01  .lake/build/lib/lean/SectorLisp/X86/GcMoveBytes.olean
