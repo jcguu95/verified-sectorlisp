@@ -100,3 +100,4 @@ import SectorLisp.X86.Gc
 #print axioms SectorLisp.represents_unique
 #print axioms SectorLisp.write_extends
 #print axioms SectorLisp.represents_mono
+#print axioms SectorLisp.X86.gc_stop_return_word_bounds

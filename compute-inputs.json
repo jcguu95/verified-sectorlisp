@@ -59,8 +59,8 @@
     "SectorLisp/X86/Cons.lean": "a903e38623b4f462501de5a89b011e00da18a383acb90a19d590d559209ad94e",
     "SectorLisp/X86/ConsAudit.lean": "cc68a235cf96e9da16db89de6b914e382200decfc7b260726c34ac3418f2ea03",
     "SectorLisp/X86/Core.lean": "4f25f8bda9d0edc7726c1ec5acde97c897c8912c8db99ff9ad197396d47a2d20",
-    "SectorLisp/X86/Gc.lean": "5d9bc0917e1b4c30b7ab33934a8fefd41412750820837cdc17474b48a3c1a2ed",
-    "SectorLisp/X86/GcAudit.lean": "2555c51b6ce78b45b50aad18983923a85ee4e3d94e5cf40ad2b5f76cbc364ffa",
+    "SectorLisp/X86/Gc.lean": "ebfe10eff922e7dcdc3fe99c5be0141bd4872bbda6fa441407dba0bd44f6fbb9",
+    "SectorLisp/X86/GcAudit.lean": "5e2fad560ed6b98eeac40dbf8a754d31049ebe11edaa78b21d032fa91795425f",
     "SectorLisp/X86/HeapRep.lean": "a2c58b897bb469cb4b252ef5f7a957bf75b43b5e093bde389503cb41211d48ab",
     "SectorLisp/X86/HeapRepAudit.lean": "6faac156e077f652f459d8dce6dd2947492eaea3a810adcf9200b09e8cf1d711",
     "SectorLisp/X86/LoadedCode.lean": "ee4d71eaffea2e31bf17ca4830782d370fc26c94d23d1463d9abbedeb1f20036",
@@ -130,6 +130,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/Binary.olean": "6530464d4616b48531a0b6104279a026ff9eb4d7a7f953f5f8587517ca363487",
     ".lake/build/lib/lean/SectorLisp/X86/Core.olean": "dcde66b40a516c371f8d592d89b779f8e163a5bb113c1be38190bc6a5cdf8bf3",
     ".lake/build/lib/lean/SectorLisp/X86/HeapRep.olean": "2675903ee95f0fb03ff9cba8e4f0c7c295d40b5d071fbcc794c79b6010ee6a6a",
+    ".lake/build/lib/lean/SectorLisp/X86/LoadedCode.olean": "753910ae01e77520d4b6aa925767395fff9e23b26f53cebe0b815b8bd691ac6b",
     ".lake/build/lib/lean/SectorLisp/X86/Memory.olean": "6c3bab9b12cd9f85e22a4405f34bee748d9b29f196c16e740ad7b8c12cd9c155",
     ".lake/build/lib/lean/SectorLisp/X86/State.olean": "f1d6920b9ea99078295e55475859c6b10411d40ff2fe151c1039c113750bba2a",
     ".lake/build/lib/lean/SectorLisp/X86.olean": "18e229114a53aadded794a8eb40c19f23334d31468d89007ca207a90be1aa6f3"
