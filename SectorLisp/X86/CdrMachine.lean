@@ -26,6 +26,7 @@ theorem cdr_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st.ip = 
   | succ actualFirst actualTail =>
     obtain ⟨auxiliary,same⟩ := builtin_site_cases loaded .cdrAdvance entry actualFirst
     have fixed : RuntimeCore.execute auxiliary (builtinSiteInstruction .cdrAdvance) 1 st = cdr1 st := rfl
+    simp only [builtinSiteLength] at same
     rw [fixed] at same
     cases same
     exact tail.2.2 _ actualTail
@@ -56,6 +57,7 @@ theorem cdr_execution {semantic : AssemblyLisp.EvalState} {st : State} {pointer 
   have words := assembly_fetch_words rep cell
   have frame := car_result (cdr1 st)
   have valueWord : (cdrRun st).regs .ax = encodePtr cdr := by
+    unfold cdrRun
     rw [frame.1]
     change loadWord st .ds (st.regs .di+stringDelta st 2) = encodePtr cdr
     simp only [stringDelta,forward,if_false]
