@@ -54,7 +54,8 @@ CopyRegion, RecursiveGC, RecursiveExample, Mirror, RightGC, RightExample,
 GcTrace, MixedGC, GcBounds, MixedExample, GcPolicy, GcInt32, GcFinite,
 EvalHeap, HeapCompact, GcBoundary, GcBoundaryExample, LogicalGc, LispSemantics,
 LispBasic, LogicalProperties, EvalInvariant, WordMemory, WordProcedures,
-WordBasic, WordRefinement, WordExample, then SectorLisp.lean.
+WordBasic, WordRefinement, WordExample, AtomBounds, EvalAtoms, HeapTreeBounds,
+GcHeapBudget, WordAtoms, then SectorLisp.lean.
 The launcher verifies source pins and only the imported artifacts
 required for the selected source, so this order also works for a fresh checkout. Use a new job ID for changed inputs. Collect status,
 log and receipt using `python3 scripts/retired-run-helper UNIQUE_ID` on the Mac; this
@@ -75,7 +76,9 @@ The [evaluator heap foundation](docs/evaluator-heap.md) restores a complete heap
 after collection and preserves caller roots. The [heap-aware Lisp model](docs/lisp-evaluator-invariants.md)
 has checked evaluator invariants, and the [signed-word evaluator](docs/word-evaluator.md)
 refines its finite executions with exact result identities and object I/O events.
-Per-program resource budgets, symbols/character I/O and fixed 8086 refinement remain open.
+The [atom and pre-call resource layer](docs/evaluator-resources.md) records
+bounded atoms and conservative heap-derived GC budgets. Per-program allocation
+and recursion budgets, symbols/character I/O and fixed 8086 refinement remain open.
 
 The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
 in-memory proof edits and diagnostics in one remote server process. Submit

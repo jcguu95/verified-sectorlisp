@@ -50,7 +50,7 @@ theorem policy_collect_from_heap_budget (choose : OrderPolicy)
   have closed := heapOrdered_oldClosed valid.ordered mark
   obtain ⟨out, events, peak, next, exec, checked, ints, safeCx, safeRoot, ram,
       frames, scratchCx, lower, upper, encodedTree⟩ :=
-    policy_gc_finite choose matched.2 closed order valid.fresh tree
+    policy_gc_finite choose (fuel := fuel) matched.2 closed order valid.fresh tree
       (by have := budget.fuel; omega) capacity fit frameBytes availableBytes stack
   obtain ⟨heap', next', root', count, collected, rootEq, cxEq, nextEq, layout,
       valid', live', tree', agree, countBound⟩ :=
@@ -84,7 +84,8 @@ theorem policy_collect_from_heap_budget (choose : OrderPolicy)
     rw [matched.1]
     exact layout
   · omega
-  · omega
+  · change next' ≤ 8192
+    omega
 
 end SectorLisp.Word
 
