@@ -6,7 +6,7 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 1000000
 
-private theorem word_zero_eq : (BitVec.ofNat 16 0 : Word) = 0 := by decide
+private theorem word_two_eq : (2 : Word) = BitVec.ofNat 16 2 := by decide
 
 /-- Cell/field indices agree with consecutive physical byte offsets. -/
 theorem gc_cell_byte_offset {base i : Nat} (bound : base + i < 8192)
@@ -142,13 +142,13 @@ theorem machineHeap_of_gc_forward_move {st out : State} {h : Heap} {mark base co
         rw [ds, heap.ds, memory]
         have moved := gc_forward_move_old_field count st.memory mark base order capacity a old 0 (by decide)
         have original : read16 st.memory (physical 0x7c0 (encodeCell a + BitVec.ofNat 16 0)) = encodePtr p := by
-          simpa only [word_zero_eq, BitVec.add_zero, loadWord, heap.ds] using fields.1
-        simpa only [word_zero_eq, BitVec.add_zero] using moved.trans original
+          simpa only [BitVec.add_zero, loadWord, heap.ds] using fields.1
+        simpa only [BitVec.add_zero] using moved.trans original
       · change read16 out.memory (physical (out.segments .ds) (encodeCell a + 2)) = _
-        rw [ds, heap.ds, memory]
+        rw [ds, heap.ds, memory, word_two_eq]
         have moved := gc_forward_move_old_field count st.memory mark base order capacity a old 2 (by decide)
         have original : read16 st.memory (physical 0x7c0 (encodeCell a + BitVec.ofNat 16 2)) = encodePtr q := by
-          simpa only [loadWord, heap.ds] using fields.2
+          simpa only [loadWord, heap.ds, word_two_eq] using fields.2
         exact moved.trans original
     · have fields : MachineCell st (encodeCell (base + i)) (encodeGcPtr mark base u) (encodeGcPtr mark base v) := by
         simpa only [if_neg (show ¬ base + i < base by omega)] using heap.encoded (base + i) u v source
@@ -158,14 +158,14 @@ theorem machineHeap_of_gc_forward_move {st out : State} {h : Heap} {mark base co
         have moved := gc_forward_move_field count st.memory mark base order capacity i inside 0 (by decide)
         have original : read16 st.memory (physical 0x7c0 (encodeCell (base + i) + BitVec.ofNat 16 0)) =
             encodePtr (mapPtr (C.renumber mark base) u) := by
-          simpa only [word_zero_eq, BitVec.add_zero, loadWord, heap.ds, encodeGcPtr] using fields.1
-        simpa only [word_zero_eq, BitVec.add_zero] using moved.trans original
+          simpa only [BitVec.add_zero, loadWord, heap.ds, encodeGcPtr] using fields.1
+        simpa only [BitVec.add_zero] using moved.trans original
       · change read16 out.memory (physical (out.segments .ds) (encodeCell (mark + i) + 2)) = _
-        rw [ds, heap.ds, memory]
+        rw [ds, heap.ds, memory, word_two_eq]
         have moved := gc_forward_move_field count st.memory mark base order capacity i inside 2 (by decide)
         have original : read16 st.memory (physical 0x7c0 (encodeCell (base + i) + BitVec.ofNat 16 2)) =
             encodePtr (mapPtr (C.renumber mark base) v) := by
-          simpa only [loadWord, heap.ds, encodeGcPtr] using fields.2
+          simpa only [loadWord, heap.ds, encodeGcPtr, word_two_eq] using fields.2
         exact moved.trans original
 
 end SectorLisp.X86
