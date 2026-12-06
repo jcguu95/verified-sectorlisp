@@ -55,7 +55,7 @@ theorem pairlis_nonempty_dispatch_ip {st : State} (entry : st.ip = 344)
     (pairlisDispatch auxiliary st).ip = 348 := by
   have zero : (pairlisTest auxiliary st).flags.zero = false := by
     cases flag : (pairlisTest auxiliary st).flags.zero with
-    | false => exact flag
+    | false => rfl
     | true => exact False.elim (nonzero ((pairlis_test_zero auxiliary st).mp flag))
   rw [pairlis_dispatch_ip auxiliary entry,zero]
   rfl
