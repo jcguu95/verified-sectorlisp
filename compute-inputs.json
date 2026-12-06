@@ -280,7 +280,7 @@
     "SectorLisp/X86/GetTokenLoopAppendPrefix.lean": "08d32ffbb04354ef7a211243464bbade807ae01abc1a94510ffb79ad2f2854fb",
     "SectorLisp/X86/GetTokenLoopDispatch.lean": "256ecf98f279894e0fee2ea98eda9d1a62f645b9d247a6fc7bb4436c59ce001b",
     "SectorLisp/X86/GetTokenLoopDispatchPrefix.lean": "89e651e09a9ecb394b0784d06a67943f2748c44f15fdc6b5f3fd89dd800ec040",
-    "SectorLisp/X86/GetTokenLoopLowerFrame.lean": "9a327f88754f347e338d299a47b5bdd318ea9e2d7c9765f97c6832dd487c24bd",
+    "SectorLisp/X86/GetTokenLoopLowerFrame.lean": "c566bf646791b6f7dc3cfd42521d9e7f4e50d7f9d6843cc5955b5208cbeef70a",
     "SectorLisp/X86/GetTokenLoopNonspace.lean": "0af4e23e43c9fb9363b4fea7bb6135408e00ce9f0c7b7c7c82b87671383694da",
     "SectorLisp/X86/GetTokenLoopPrefix.lean": "eda82fde00b4159e7cf01158546891fccbd86a59579e9ffa23d10aca925aec76",
     "SectorLisp/X86/GetTokenLoopResources.lean": "30c008e02fcb35fd2c80945445378bb51a9a3641683234364a6061bb7cec7b7f",

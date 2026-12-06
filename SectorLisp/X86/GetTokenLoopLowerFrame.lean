@@ -17,8 +17,8 @@ theorem get_token_loop_lower_frame {semantic : AssemblyLisp.EvalState} {before :
     (tokenLoopPrefixState auxiliary before).memory point=before.memory point := by
   by_cases space : (readByteReg before .dl).toNat≤32
   · simp only [tokenLoopPrefixState,if_pos space]
-    change before.memory point=before.memory point
-    rfl
+    have run := get_token_loop_space_execution ready.representation ready.prefix ready.code entry space auxiliary world
+    exact congrFun run.2.2.2.2.2.1.memory point
   · have dispatch := get_token_loop_dispatch_execution ready.code entry world
     have frame := dispatch.2.2.2.1
     have target : (physical ((getTokenLoopSkip before).segments .es) ((getTokenLoopSkip before).regs .di)).toNat=
