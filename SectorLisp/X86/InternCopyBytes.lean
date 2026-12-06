@@ -73,11 +73,10 @@ theorem intern_copy_symbol_name {st : State} {scratch finish : Nat} {token : Lis
       (physical 0x7c0 (BitVec.ofNat 16 finish)) (physical 0x7c0 (BitVec.ofNat 16 scratch))
       (by rw [destinationAddress,sourceAddress]; omega)
       (by rw [destinationAddress]; omega) (by rw [sourceAddress]; omega) i (by omega)
-    rw [internCopy,execute_repMovsb]
-    change (repMovsbData st).memory (physical ((repMovsbData st).segments .ds) (BitVec.ofNat 16 (finish+i))) = _
-    rw [repMovsbData_segments,ds]
-    change (internCopy st).memory (physical 0x7c0 (BitVec.ofNat 16 (finish+i))) =
-      st.memory (physical 0x7c0 (BitVec.ofNat 16 (scratch+i)))
+    have segments : (internCopy st).segments = st.segments := by
+      rw [internCopy,execute_repMovsb]
+      exact repMovsbData_segments st
+    rw [segments,ds]
     rw [intern_copy_memory source destination count forward ds es sourceEnd destinationEnd,
       intern_copy_physical_offset (by omega : finish+i < 65536),
       intern_copy_physical_offset (by omega : scratch+i < 65536)]
@@ -96,11 +95,17 @@ theorem intern_copy_byte_frame {st : State} {scratch finish length : Nat}
     {point : Address} (outside : point.toNat < 31744+finish ∨ 31744+finish+length+1 ≤ point.toNat) :
     (internCopy st).memory point = st.memory point := by
   rw [intern_copy_memory source destination count forward ds es sourceEnd destinationEnd]
+  have destinationAddress : (physical 0x7c0 (BitVec.ofNat 16 finish)).toNat = 31744+finish := by
+    rw [physical_boot_toNat]
+    simp only [BitVec.toNat_ofNat]
+    omega
   apply forwardCopyBytes_frame
   intro i inside equal
   have number := congrArg BitVec.toNat equal
-  simp only [BitVec.toNat_add,BitVec.toNat_ofNat] at number
-  rw [physical_boot_toNat] at number
+  simp only [BitVec.toNat_add,BitVec.toNat_ofNat,destinationAddress] at number
+  have small : i < 1048576 := by omega
+  have total : 31744+finish+i < 1048576 := by omega
+  rw [Nat.mod_eq_of_lt small,Nat.mod_eq_of_lt total] at number
   rcases outside with below | above <;> omega
 
 /-- REP219 does not write the next empty record. Therefore its original zero
