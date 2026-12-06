@@ -117,15 +117,16 @@ theorem collect_events_checked {mark : Nat} {st st' : State} {x result : Int} {m
     have moveUpper : frontier mark ≤ 16384 := by unfold frontier; omega
     have moveInts := moveRun_events32 moved moveOrder moveLower moveUpper values
     have moveRam := moveRun_ram moved moveOrder moveLower moveUpper
+    have castTwo : ((2 : Nat) : Int) = 2 := by decide
     have finals := move_frontiers (2 * count) out.memory (frontier mark) st.cx
     rw [← matched.1, ← input] at checked
     refine ⟨out, events, moveEvents, count, peak, move (2 * count) out.memory (frontier mark) st.cx,
       gc, checked, counter, rfl, moved, rfl, ?_, ?_, events32_append (checked_gc_events checked) moveInts, ?_⟩
     · change frontier mark - 2 * (count : Int) = (move (2 * count) out.memory (frontier mark) st.cx).a
       rw [finals.1]
-      simp only [Int.natCast_mul]
+      simp only [Int.natCast_mul, castTwo]
     · rw [finals.2, counter]
-      simp only [Int.natCast_mul]
+      simp only [Int.natCast_mul, castTwo]
     · intro event member
       rcases List.mem_append.mp member with fromGc | fromMove
       · exact ram event fromGc

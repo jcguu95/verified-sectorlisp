@@ -59,3 +59,21 @@ end SectorLisp.Word.Metered
 #print axioms SectorLisp.Word.Metered.prefix_frontier_bound
 #print axioms SectorLisp.Word.Metered.budget_seq_right
 #print axioms SectorLisp.Word.Metered.run_counters_int32
+
+namespace SectorLisp.C
+
+/-- Every loop counter A/B and the fixed C threshold fit signed int throughout
+all predecrements. The actual counted MoveRun is already tied to the C guard. -/
+theorem move_controls32 {n : Nat} {a b : Int} (order : b ≤ a)
+    (lower : -16384 ≤ b - n) (upper : a ≤ 16384) :
+    Int32Safe (b - n) ∧ ∀ i : Nat, i ≤ n → Int32Safe (a - i) ∧ Int32Safe (b - i) := by
+  refine ⟨?_, ?_⟩
+  · unfold Int32Safe
+    constructor <;> omega
+  · intro i hi
+    unfold Int32Safe
+    constructor <;> constructor <;> omega
+
+end SectorLisp.C
+
+#print axioms SectorLisp.C.move_controls32
