@@ -62,10 +62,10 @@ theorem intern_ordered_search_caller_return {base original : State} {scratch sta
     have parsed : offset=start ∧ initialSymbolChain (start+name.length+1) rest finish=true := by
       simpa only [initialSymbolChain,Bool.and_eq_true,beq_iff_eq] using scan.chain
     have represented := scan.names offset name (by simp)
+    intro current out count world after events frame entry destination run
     by_cases equal : name=token
     · have chosen : offset=result := by simpa only [firstInitialName,if_pos equal,Option.some.injEq] using found
       subst name
-      intro current out count world after events frame entry destination run
       have input := intern_search_caller_input frame saved counter es forward zero stack
       obtain ⟨actualCost,post,worldSame,eventSame⟩ := intern_candidate_matched_caller_return
         (intern_search_token tokenRep frame) (intern_search_name represented.1 frame) represented.2
@@ -78,7 +78,6 @@ theorem intern_ordered_search_caller_return {base original : State} {scratch sta
         refine ⟨parsed.2,?_,scan.terminal,scan.bounded⟩
         intro symbol spelling member
         exact scan.names symbol spelling (List.mem_cons_of_mem _ member)
-      intro current out count world after events frame entry destination run
       have input := intern_search_caller_input frame saved counter es forward zero stack
       obtain ⟨matchedBytes,next,remaining,prefixBound,cursorBound,actualCost,actualPrefix,tail,rejectPost⟩ :=
         intern_candidate_rejected_caller_prefix (intern_search_token tokenRep frame)
