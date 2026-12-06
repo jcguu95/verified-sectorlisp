@@ -6,6 +6,8 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
 
+private theorem evlis_prep_word_two : (2 : Word) = BitVec.ofNat 16 2 := by decide
+
 /-- Actual Evlis nonempty setup after TEST/JZ: save the original tail,
 read the head after that PUSH, then CALL Eval. No callee result is assumed. -/
 def evlisPrep1 (st : State) := execute (.push (.memory ⟨some .bx,some .di,0,.ds⟩)) 2 st
@@ -61,20 +63,21 @@ theorem evlis_prep_execution {st : State} {heap : Heap} {next : Nat}
     rw [secondStack]
     exact word_decrement_toNat (st.regs .sp) 2 (by omega)
   have callLayout : StackWordLayout (evlisPrep2 st) ((evlisPrep2 st).regs .sp-2) :=
-    stack_decrement_layout cs ss 2 (by rw [stackNat]; omega) (by rw [stackNat]; omega)
+    stack_decrement_layout (st := evlisPrep2 st) cs ss 2
+      (by rw [stackNat]; omega) (by rw [stackNat]; omega)
   have finalHeap := pairlis_call_heap secondHeap callLayout (BitVec.ofNat 16 175) 3
   have finalCode := call_runtime_loaded secondCode callLayout (BitVec.ofNat 16 175) 3
   have ips := evlis_prep_ips entry
   have first : FullCore.step st = some (evlisPrep1 st) := by
-    apply FullCore.runtime_step_window loaded 227 2 entry (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.push (.memory ⟨some .bx,some .di,0,.ds⟩))) (length := 2) loaded 227 2 entry (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have second : FullCore.step (evlisPrep1 st) = some (evlisPrep2 st) := by
-    apply FullCore.runtime_step_window firstCode 229 2 ips.1 (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.mov (.reg .ax) (.memory ⟨some .di,none,0,.ds⟩))) (length := 2) firstCode 229 2 ips.1 (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have third : FullCore.step (evlisPrep2 st) = some (evlisPrep3 st) := by
-    apply FullCore.runtime_step_window secondCode 231 3 ips.2.1 (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.callRelative (BitVec.ofNat 16 175))) (length := 3) secondCode 231 3 ips.2.1 (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have trace : FullCore.Steps 3 st (evlisPrep3 st) := .succ first (.succ second (.succ third (.zero _)))
@@ -95,7 +98,9 @@ theorem evlis_prep_byte_frame {st : State} (entry : st.ip = 227) (ss : st.segmen
     {address : Address} (outside : address.toNat < 31744+((st.regs .sp).toNat-4) ∨
       31744+(st.regs .sp).toNat ≤ address.toNat) : (evlisPrep3 st).memory address = st.memory address := by
   have firstOffset := word_decrement_toNat (st.regs .sp) 2 (by omega)
+  rw [← evlis_prep_word_two] at firstOffset
   have secondOffset := word_decrement_toNat (st.regs .sp-2) 2 (by rw [firstOffset]; omega)
+  rw [← evlis_prep_word_two] at secondOffset
   have first : (physical (st.segments .ss) (st.regs .sp-2)).toNat = 31744+((st.regs .sp).toNat-2) := by
     rw [ss,physical_boot_toNat,firstOffset]
   have second : (physical (st.segments .ss) (st.regs .sp-2-2)).toNat = 31744+((st.regs .sp).toNat-4) := by
