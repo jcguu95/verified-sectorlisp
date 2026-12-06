@@ -94,13 +94,13 @@ theorem gc_enter_car {st : State} {h : Heap} {mark base next : Nat}
   have stage2 : StagedHeap (gcEnter2 st) h mark base next :=
     stagedHeap_frame heap (congrFun seg2 .ds) (gc_enter2_memory test) (congrFun regs2 .cx)
   have stack2 : StackWordLayout (gcEnter2 st) ((gcEnter2 st).regs .sp - 2) := by
-    apply stack_decrement_layout
+    apply stack_decrement_layout (d := 2)
     · rw [seg2]; exact resources.cs
     · rw [seg2]; exact resources.ss
     · rw [regs2]; have := resources.lower; omega
     · rw [regs2]; exact resources.upper
-  have stage3 := push_stagedHeap stage2 stack2 (.memory ⟨some .bx, some .di, 0, .ds⟩) 2
-  have code3 := push_loaded code2 stack2 (.memory ⟨some .bx, some .di, 0, .ds⟩) 2
+  have stage3 : StagedHeap (gcEnter3 st) h mark base next := push_stagedHeap stage2 stack2 (.memory ⟨some .bx, some .di, 0, .ds⟩) 2
+  have code3 : CodeLoaded (gcEnter3 st) := push_loaded code2 stack2 (.memory ⟨some .bx, some .di, 0, .ds⟩) 2
   have regs3 : (gcEnter3 st).regs .di = encodeCell a := by
     change (gcEnter2 st).regs .di = encodeCell a
     rw [regs2]; exact root
@@ -108,22 +108,24 @@ theorem gc_enter_car {st : State} {h : Heap} {mark base next : Nat}
     simpa only [if_pos inSource] using stage3.encoded a p q source
   have car4 : (gcEnter4 st).regs .di = encodePtr p := by
     change loadWord (gcEnter3 st) .ds ((gcEnter3 st).regs .di + 0 + 0) = encodePtr p
-    simpa only [regs3, BitVec.add_zero] using fields3.1
+    simpa [regs3] using fields3.1
   have stage4 : StagedHeap (gcEnter4 st) h mark base next :=
     stagedHeap_frame stage3 rfl rfl rfl
   have code4 : CodeLoaded (gcEnter4 st) := codeLoaded_setReg (codeLoaded_setIp code3 _) _ _
   have sp4 : (gcEnter4 st).regs .sp = st.regs .sp - 2 := by
     change (gcEnter2 st).regs .sp - 2 = st.regs .sp - 2
     rw [regs2]
+  have spNat : (st.regs .sp - 2).toNat = (st.regs .sp).toNat - 2 := by
+    simpa using word_decrement_toNat (st.regs .sp) 2 (by have := resources.lower; omega)
   have stack4 : StackWordLayout (gcEnter4 st) ((gcEnter4 st).regs .sp - 2) := by
-    apply stack_decrement_layout
+    apply stack_decrement_layout (d := 2)
     · change (gcEnter2 st).segments .cs = 0x7c0
       rw [seg2]; exact resources.cs
     · change (gcEnter2 st).segments .ss = 0x7c0
       rw [seg2]; exact resources.ss
-    · rw [sp4, word_decrement_toNat (st.regs .sp) 2 (by have := resources.lower; omega)]
+    · rw [sp4, spNat]
       have := resources.lower; omega
-    · rw [sp4, word_decrement_toNat (st.regs .sp) 2 (by have := resources.lower; omega)]
+    · rw [sp4, spNat]
       have := resources.upper; omega
   have stage5 := call_stagedHeap stage4 stack4 (BitVec.ofNat 16 0xfff5) 3
   have code5 := call_loaded code4 stack4 (BitVec.ofNat 16 0xfff5) 3
@@ -139,7 +141,7 @@ theorem gc_enter_car {st : State} {h : Heap} {mark base next : Nat}
     apply BitVec.eq_of_toNat_eq
     have bound : (st.regs .sp).toNat < 65536 := (st.regs .sp).isLt
     have lower := resources.lower
-    simp only [BitVec.toNat_sub, BitVec.toNat_ofNat]
+    simp [BitVec.toNat_sub]
     omega
 
 end SectorLisp.X86
