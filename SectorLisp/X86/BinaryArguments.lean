@@ -15,14 +15,31 @@ structure BinaryArgumentFrame (before out : State) : Prop where
   registers : ∀ reg, reg ≠ .ax → reg ≠ .si → out.regs reg = before.regs reg
   flags : out.flags = before.flags
 
+private theorem binary_ip_frame (st : State) (target : Word) : BinaryArgumentFrame st (setIp st target) :=
+  ⟨rfl,rfl,by intro reg ax si; rfl,rfl⟩
+private theorem binary_si_frame (st : State) (value target : Word) : BinaryArgumentFrame st (setReg (setIp st target) .si value) := by
+  refine ⟨rfl,rfl,?_,rfl⟩
+  intro reg ax si
+  simp [setReg,setIp,si]
+private theorem binary_lod_frame (st : State) (target : Word) : BinaryArgumentFrame st (setIp (lodswData st) target) := by
+  refine ⟨rfl,rfl,?_,rfl⟩
+  intro reg ax si
+  cases reg <;> simp_all [lodswData,setReg,setIp]
+private theorem binary_branch_frame (st : State) (condition : Condition) (offset : Word) (length : Nat) :
+    BinaryArgumentFrame st (execute (.branch condition offset) length st) := by
+  simp only [execute]
+  split <;> exact binary_ip_frame st _
+
 /-- MOV276/LODSW278/JE279 retain CMP's actual flags and all memory. -/
 theorem binary_arguments_frame (st : State) : BinaryArgumentFrame st (binaryArgs3 st) := by
-  unfold binaryArgs3 binaryArgs2 binaryArgs1
-  simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  split <;> refine ⟨rfl,rfl,?_,rfl⟩
-  all_goals
-    intro reg apartAx apartSi
-    cases reg <;> simp_all [writeOperand,setReg,setIp,lodswData]
+  have first : BinaryArgumentFrame st (binaryArgs1 st) := binary_si_frame _ _ _
+  have second : BinaryArgumentFrame (binaryArgs1 st) (binaryArgs2 st) := binary_lod_frame _ _
+  have third : BinaryArgumentFrame (binaryArgs2 st) (binaryArgs3 st) := binary_branch_frame _ _ _ _
+  exact ⟨third.memory.trans (second.memory.trans first.memory),
+    third.segments.trans (second.segments.trans first.segments),
+    by intro reg ax si; exact (third.registers reg ax si).trans
+      ((second.registers reg ax si).trans (first.registers reg ax si)),
+    third.flags.trans (second.flags.trans first.flags)⟩
 
 private theorem binary_arguments_ips {st : State} (entry : st.ip = 276) :
     (binaryArgs1 st).ip = 278 ∧ (binaryArgs2 st).ip = 279 ∧
@@ -36,8 +53,9 @@ private theorem binary_arguments_ips {st : State} (entry : st.ip = 276) :
   unfold binaryArgs3
   simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds]
   have zero : (binaryArgs2 st).flags.zero = st.flags.zero := rfl
-  rw [zero,second]
-  cases st.flags.zero <;> decide
+  simp only [zero,setIp]
+  rw [second]
+  by_cases flag : st.flags.zero = true <;> simp [flag,setIp] <;> decide
 
 private theorem binary_arguments_exact {st out : State} (loaded : RuntimeCodeLoaded st) (site : BuiltinSite)
     (entry : st.ip = BitVec.ofNat 16 (builtinSiteOffset site))
@@ -96,11 +114,14 @@ theorem binary_arguments_execution {semantic : AssemblyLisp.EvalState} {st : Sta
     ArchitectureCore.Steps 3 st (binaryArgs3 st) ∧ BinaryArgumentEntryPost semantic st (binaryArgs3 st) p q ∧
     (∀ actual, ArchitectureCore.Steps 3 st actual → BinaryArgumentEntryPost semantic st actual p q) := by
   have frame := binary_arguments_frame st
-  have readonly : EvalCellFrame st (binaryArgs3 st) :=
-    ⟨frame.memory,frame.segments,(fun reg apartAx apartSi _ => frame.registers reg apartAx apartSi),
-      congrArg (fun flags => flags.direction) frame.flags,congrArg (fun flags => flags.interrupt) frame.flags,
-      congrArg (fun flags => flags.trap) frame.flags⟩
-  have repOut := eval_readonly_memory rep readonly
+  have repOut : EvalMemoryRep semantic (binaryArgs3 st) := by
+    refine ⟨?_,?_,(frame.registers .bp (by decide) (by decide)).trans rep.cache⟩
+    · refine ⟨(congrFun frame.segments .ds).trans rep.heap.ds,rep.heap.capacity,
+        (frame.registers .cx (by decide) (by decide)).trans rep.heap.frontier,rep.heap.domain,rep.heap.children,?_⟩
+      intro address car cdr found
+      simpa [MachineCell,loadWord,frame.memory,frame.segments] using rep.heap.encoded address car cdr found
+    · intro symbol car cdr found
+      simpa [MachineCell,loadWord,frame.memory,frame.segments] using rep.atomic symbol car cdr found
   have codeOut : RuntimeCodeLoaded (binaryArgs3 st) := by
     intro i bounded
     simpa [frame.memory,frame.segments] using code i bounded
@@ -110,7 +131,7 @@ theorem binary_arguments_execution {semantic : AssemblyLisp.EvalState} {st : Sta
     have loaded : (binaryArgs1 st).regs .si = loadWord st .ds (st.regs .bx+st.regs .si) := by
       simp [binaryArgs1,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,readOperand,writeOperand,effectiveOffset,setReg,setIp]
     rw [loaded,bx,argumentsWord]
-    simpa [add_comm] using firstWords.2.2
+    simpa [BitVec.add_comm] using firstWords.2.2
   have qWord : (binaryArgs3 st).regs .ax = encodePtr q := by
     have loaded : (binaryArgs3 st).regs .ax = loadWord st .ds ((binaryArgs1 st).regs .si) := by
       unfold binaryArgs3 binaryArgs2
