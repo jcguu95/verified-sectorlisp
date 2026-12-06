@@ -732,6 +732,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenProcedureCorrespondence.olean": "d5d53d7c6836551185ccded782493ab3c4962bdb1693f59635c8be4c8f467734",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenProcedureFirstStopForward.olean": "ac3a7f6b602d8191577ba8323af9f7b50cd2dffd1a6f567dc8ad6185614903d5",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenProcedureLowerFrame.olean": "9ead2182888c463d7656e2aa19fda5bf2612688e2c69b98f7a2ef390bf2ce5e1",
+    ".lake/build/lib/lean/SectorLisp/X86/GetTokenProcedureReturnLowerFrame.olean": "8051969483e969226058b61233694dc16061fc0a1ac25d5fec5684d4dcf1961d",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenProcedureScanBackward.olean": "c1a15a74ec34e4a148df0c0e288d47016556afe436f1f2dee50240846f1473a6",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenReturn.olean": "76c948fcbb9ef2971959ff495b5c53a731bdc4a1732e899f7cd2c70f4c2f83f3",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenScanBackward.olean": "4ef0b7e4b0a884aed8148c28273a677cf50119a9eeeed70738000e555c959fdd",
