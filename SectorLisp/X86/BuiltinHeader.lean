@@ -28,7 +28,7 @@ private theorem header_compare_frame (st : State) (left right : Word) (target : 
 
 private theorem header_branch_frame (st : State) (condition : Condition) (offset : Word) (length : Nat) :
     BuiltinHeaderFrame st (execute (.branch condition offset) length st) := by
-  unfold execute
+  simp only [execute]
   split <;> exact header_ip_frame st _
 
 private theorem header_di_frame (st : State) (value target : Word) :
@@ -69,7 +69,6 @@ theorem builtin_header_ips {st : State} {symbol : Nat}
     change decide ((st.regs .ax).toNat < (BitVec.ofNat 16 50).toNat) = _
     rw [word]
     simp only [encodePtr,BitVec.toNat_ofNat,Nat.mod_eq_of_lt symbolBound]
-    rfl
   have zero : (builtinHeader1 st).flags.zero = decide (symbol=50) := by
     change ((st.regs .ax-BitVec.ofNat 16 50) == 0) = _
     by_cases equal : symbol=50
@@ -108,7 +107,7 @@ theorem builtin_header_ips {st : State} {symbol : Nat}
   unfold builtinHeader4
   simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,thirdZero]
   rw [thirdIp]
-  by_cases equal : symbol=50 <;> simp [equal,setIp]
+  by_cases equal : symbol=50 <;> simp [equal,setIp] <;> decide
 
 private theorem builtin_header_site_exact {st out : State} (code : RuntimeCodeLoaded st) (site : BuiltinSite)
     (entry : st.ip = BitVec.ofNat 16 (builtinSiteOffset site))
@@ -186,11 +185,13 @@ theorem builtin_header_execution {semantic : AssemblyLisp.EvalState} {st : State
     have loaded : (builtinHeader4 st).regs .di = loadWord st .ds (st.regs .si) := by
       have branchRegisters (source : State) (condition : Condition) (offset : Word) (length : Nat) :
           (execute (.branch condition offset) length source).regs = source.regs := by
-        unfold execute
+        simp only [execute]
         split <;> rfl
       have regs2 : (builtinHeader2 st).regs = st.regs := branchRegisters _ _ _ _
-      have memory2 := (builtin_site_memory_frame .resolve false (builtinHeader1 st)).1
-      have segments2 := (builtin_site_memory_frame .resolve false (builtinHeader1 st)).2
+      have memory2 : (builtinHeader2 st).memory = st.memory :=
+        (builtin_site_memory_frame .resolve false (builtinHeader1 st)).1
+      have segments2 : (builtinHeader2 st).segments = st.segments :=
+        (builtin_site_memory_frame .resolve false (builtinHeader1 st)).2
       have regs4 : (builtinHeader4 st).regs = (builtinHeader3 st).regs := branchRegisters _ _ _ _
       rw [regs4]
       simp only [builtinHeader3,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
