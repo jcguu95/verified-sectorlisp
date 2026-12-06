@@ -169,6 +169,7 @@ e6621c4743e91ce7d2fb1cd7bfcf6538fcb09e63910b235b1cd8a03459a61be2  .lake/build/li
 a6d8e510f12615545e30d86db01bfd40cbe274221eddd5a340cb9c657075a012  .lake/build/lib/lean/SectorLisp/WordProcedures.olean
 9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701  .lake/build/lib/lean/SectorLisp/WordRefinement.olean
 19eda9c86757cde21d6d0cead159c402e24ba55733559d168d1c1ee3ed2ebced  .lake/build/lib/lean/SectorLisp/X86/ArchitectureCore.olean
+6ba698362d9c2db8e0e159eb87a468e5947b0a85463bac82199f14b233de5a19  .lake/build/lib/lean/SectorLisp/X86/AssemblyRep.olean
 6530464d4616b48531a0b6104279a026ff9eb4d7a7f953f5f8587517ca363487  .lake/build/lib/lean/SectorLisp/X86/Binary.olean
 51d716655d9071294a85a0bb64f360f56558afac64db655864b80915957262f7  .lake/build/lib/lean/SectorLisp/X86/BiosEnvironment.olean
 34e548b3e910d530184ad94eeacf3f2ab0052ab0b042cd4965fbe6b270b66a1f  .lake/build/lib/lean/SectorLisp/X86/BiosReturn.olean
