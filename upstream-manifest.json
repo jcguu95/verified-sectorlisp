@@ -6,6 +6,8 @@
     "sectorlisp.S": "c0f94ea29b69f50edc17af7e98df5905e3ad3c87e80ee14c48501dcc1f1525a1",
     "bestline.h": "7672468d9dedb1baa72f72bd3fdb4d8d2e377ac59c87a82cb36ff724beddfd07",
     "bestline.c": "928e423ff285ebf2cb0f460587637f9d018e82a5c0187e4e5222faa2b0fd0911",
-    "lisp.lisp": "397faeee13cdf2f951d6c5a8508c723bba8c16d25bc1660e48bf9873ac3fceb7"
+    "lisp.lisp": "397faeee13cdf2f951d6c5a8508c723bba8c16d25bc1660e48bf9873ac3fceb7",
+    "Makefile": "faccda370cd7d4bff3a1da15ebcf259502ddeafb25795200a4875802be7886a6",
+    "sectorlisp.lds": "2cfb22998e76efe93d6e1592ca1a329b84c8597f4adbb5adca816287999aaf96"
   }
 }
