@@ -14,7 +14,7 @@ theorem intern_save_eval_memory {semantic : AssemblyLisp.EvalState} {st : State}
       symbol+3 < (st.regs .sp).toNat-2) : EvalMemoryRep semantic (internSave st) := by
   have layout : StackWordLayout st (st.regs .sp-2) := stack_decrement_layout cs ss 2 (by omega) upper
   refine ⟨pairlis_push_heap rep.heap layout (.reg .cx) 1,?_,rep.cache⟩
-  apply atomic_fields_frame rep.atomic rep.heap.ds rfl
+  apply atomic_fields_frame (after := internSave st) rep.atomic rep.heap.ds rfl
   · intro symbol car cdr found distance inside
     have symbolBound := (rep.atomic symbol car cdr found).1
     have below := atomicBelow symbol car cdr found
