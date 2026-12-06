@@ -54,4 +54,9 @@ ARCHIVES = {
     'machine-gc-frames-r1-v4':'machine-gc-frames-artifact-archive.json',
     'machine-runtime-gc-r1-v1':'machine-runtime-gc-artifact-archive.json',
     'machine-forward-bytes-r1-v3':'machine-forward-bytes-artifact-archive.json',
+    'machine-gc-move-bytes-r1-v2':'machine-gc-move-bytes-artifact-archive.json',
+    'machine-gc-continue-r1-v2':'machine-gc-continue-artifact-archive.json',
+    'machine-gc-finish-r1-v2':'machine-gc-finish-artifact-archive.json',
+    'machine-byte-alu-r1-v1':'machine-byte-alu-artifact-archive.json',
+    'machine-gc-footprint-r1-v2':'machine-gc-footprint-artifact-archive.json',
 }
