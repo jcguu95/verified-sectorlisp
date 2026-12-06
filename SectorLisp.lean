@@ -29,6 +29,11 @@ import SectorLisp.WordProcedures
 import SectorLisp.WordBasic
 import SectorLisp.WordRefinement
 import SectorLisp.WordExample
+import SectorLisp.AtomBounds
+import SectorLisp.EvalAtoms
+import SectorLisp.HeapTreeBounds
+import SectorLisp.GcHeapBudget
+import SectorLisp.WordAtoms
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -131,3 +136,22 @@ import SectorLisp.WordExample
 #print axioms SectorLisp.Word.example_eval_runs
 #print axioms SectorLisp.Word.example_lisp_correspondence
 #print axioms SectorLisp.Word.example_exact_result
+
+#print axioms SectorLisp.heapAtoms_tree
+#print axioms SectorLisp.logical_gc_atoms
+#print axioms SectorLisp.heapCollect_atoms
+#print axioms SectorLisp.Lisp.buildTree_atoms
+#print axioms SectorLisp.Lisp.assoc_atoms
+#print axioms SectorLisp.Lisp.pairlis_atoms
+#print axioms SectorLisp.Lisp.eval_atoms
+#print axioms SectorLisp.Lisp.evlis_atoms
+#print axioms SectorLisp.Lisp.evcon_atoms
+#print axioms SectorLisp.Lisp.apply_atoms
+#print axioms SectorLisp.heap_tree_bounds
+#print axioms SectorLisp.live_tree_resource_bound
+#print axioms SectorLisp.Word.policy_collect_from_heap_budget
+#print axioms SectorLisp.Word.bounded_result
+#print axioms SectorLisp.Word.eval_bounded
+#print axioms SectorLisp.Word.evlis_bounded
+#print axioms SectorLisp.Word.evcon_bounded
+#print axioms SectorLisp.Word.apply_bounded
