@@ -20,15 +20,18 @@ def evalQuoteTail (st : State) := car2 (evalQuoteBranch st)
 theorem eval_quote_branch_frame (st : State) : EvalReadOnly st (evalQuoteBranch st) := by
   unfold evalQuoteBranch
   simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  by_cases branch : conditionHolds st.flags .equal = true
+  · simp only [if_pos branch]
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  · simp only [if_neg branch]
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem eval_quote_branch_ip {st : State} (entry : st.ip = 422) (zero : st.flags.zero = true) :
     (evalQuoteBranch st).ip = 385 := by
   unfold evalQuoteBranch
   simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute,conditionHolds,zero,setIp]
-  rw [entry]
-  decide
+  simp [entry]
 
 /-- The actual JE422 transfers to Car385; the MOV/RET suffix consumes the
 real argument pointer and the original return word, preserving all RAM. -/
