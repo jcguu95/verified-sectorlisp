@@ -17,10 +17,10 @@ def evalPrintEqLogicalAllocated :=
 and retains the four original ordered cells. This uses the existing compact
 heap operation, not an assumed collection result. -/
 theorem eval_print_eq_logical_compact :
-    compactHeap evalPrintEqLogicalAllocated.heap 4 5 0=evalPrintEqFixtureHeap := by
+    C.compactHeap evalPrintEqLogicalAllocated.heap 4 5 0=evalPrintEqFixtureHeap := by
   funext address
   by_cases old : address < 4
-  · simp only [compactHeap,if_pos old]
+  · simp only [C.compactHeap,if_pos old]
     change write evalPrintEqFixtureHeap 4 (.atom 47,.atom 0) address=evalPrintEqFixtureHeap address
     simp only [write,if_neg (Nat.ne_of_lt old)]
   · have empty : evalPrintEqFixtureHeap address=none := by
@@ -30,7 +30,7 @@ theorem eval_print_eq_logical_compact :
         rcases pair with ⟨car,cdr⟩
         have bound := eval_print_eq_fixture_heap_bound found
         omega
-    simp only [compactHeap,Nat.add_zero,if_neg old]
+    simp only [C.compactHeap,Nat.add_zero,if_neg old]
     exact empty.symm
 
 theorem eval_print_eq_logical_collection :
@@ -39,7 +39,7 @@ theorem eval_print_eq_logical_collection :
   have raw := C.HeapCollect.run (mark := 4) (h := evalPrintEqLogicalAllocated.heap) (base := 5)
     (LogicalGc.atom (src := evalPrintEqLogicalAllocated.heap) (mark := 4) evalPrintEqLogicalAllocated.heap 5 0)
   change C.HeapCollect 4 evalPrintEqLogicalAllocated.heap 5 (.atom 0)
-    (compactHeap evalPrintEqLogicalAllocated.heap 4 5 0) 4 (.atom 0) at raw
+    (C.compactHeap evalPrintEqLogicalAllocated.heap 4 5 0) 4 (.atom 0) at raw
   rw [eval_print_eq_logical_compact] at raw
   exact raw
 
@@ -53,8 +53,9 @@ theorem eval_print_eq_logical_nil (cfg : Lisp.Builtins)
   have quoted : Lisp.Eval cfg evalPrintEqFixtureSemantic.data (.cell 1) (.atom 0)
       evalPrintEqFixtureSemantic.data (.atom 47) [] := by
     apply Lisp.Eval.quoted (args := .cell 0) (rest := .atom 0)
-    · simpa only [quoteTag] using
-        (show Lisp.fetch evalPrintEqFixtureHeap (.cell 1)=some (.atom 12,.cell 0) from rfl)
+    · change Lisp.fetch evalPrintEqFixtureHeap (.cell 1)=some (.atom cfg.quoteTag,.cell 0)
+      rw [quoteTag]
+      rfl
     · rfl
   have sequenced : Lisp.Evlis cfg evalPrintEqFixtureSemantic.data (.cell 2) (.atom 0)
       evalPrintEqLogicalAllocated (.cell 4) [] :=
