@@ -48,7 +48,7 @@ private theorem token_space_ips {st : State} (entry : st.ip=86)
         simp only [BitVec.toNat_ofNat]
         omega
       rw [equal]
-      decide
+      simp [byteAluFlags,byteAluResult]
   refine ⟨first,second,third,?_⟩
   change execute (.branch .belowOrEqual (BitVec.ofNat 16 2)) 2 (getTokenSpace st)=_
   simp only [execute,below]
@@ -83,7 +83,7 @@ theorem get_token_space_prefix_execution {st : State} (code : RuntimeCodeLoaded 
       rfl
     all_goals simp [getTokenKeyboardPrefix,getTokenSiteInstruction,RuntimeCore.execute,LogicCore.execute,
       skipped,getTokenSpace,getTokenLook,getTokenEnter,SectorLisp.X86.execute,FullCore.execute,
-      byteMoveData,readByteLocation,RuntimeCore.readByteSource,writeByteReg,byteRegWord,byteRegHigh,
+      byteMoveData,writeByteLocation,readByteLocation,RuntimeCore.readByteSource,writeByteReg,byteRegWord,byteRegHigh,
       byteAluData,byteAluFlags,byteAluResult,wordXorData,wordLogicFlags,setReg,setFlags,setIp,readOperand,writeOperand]
   have outCode : ∀ choice, RuntimeCodeLoaded (getTokenKeyboardPrefix choice st) := by
     intro choice i inside
@@ -102,29 +102,34 @@ theorem get_token_space_prefix_execution {st : State} (code : RuntimeCodeLoaded 
   | succ first tail =>
     obtain ⟨firstAux,firstEqual⟩ := get_token_site_actual code .enter entry first
     have firstFixed : RuntimeCore.execute firstAux (getTokenSiteInstruction .enter) 2 st=getTokenEnter st := rfl
+    simp only [getTokenSiteLength] at firstEqual
     rw [firstFixed] at firstEqual
     cases firstEqual
     cases tail with
     | succ second rest =>
       obtain ⟨secondAux,secondEqual⟩ := get_token_site_actual firstCode .look ips.1 second
       have secondFixed : RuntimeCore.execute secondAux (getTokenSiteInstruction .look) 2 (getTokenEnter st)=getTokenLook st := rfl
+      simp only [getTokenSiteLength] at secondEqual
       rw [secondFixed] at secondEqual
       cases secondEqual
       cases rest with
       | succ third remaining =>
         obtain ⟨thirdAux,thirdEqual⟩ := get_token_site_actual secondCode .space ips.2.1 third
         have thirdFixed : RuntimeCore.execute thirdAux (getTokenSiteInstruction .space) 2 (getTokenLook st)=getTokenSpace st := rfl
+        simp only [getTokenSiteLength] at thirdEqual
         rw [thirdFixed] at thirdEqual
         cases thirdEqual
         cases remaining with
         | succ fourth last =>
           obtain ⟨fourthAux,fourthEqual⟩ := get_token_site_actual thirdCode .skip ips.2.2.1 fourth
           have fourthFixed : RuntimeCore.execute fourthAux (getTokenSiteInstruction .skip) 2 (getTokenSpace st)=getTokenSkip st := rfl
+          simp only [getTokenSiteLength] at fourthEqual
           rw [fourthFixed] at fourthEqual
           cases fourthEqual
           cases last with
           | succ fifth final =>
             obtain ⟨choice,same⟩ := get_token_site_actual fourthCode .zero fourthIp fifth
+            simp only [getTokenSiteLength] at same
             cases final
             refine ⟨choice,same,?_,?_,?_⟩
             all_goals rw [same]
