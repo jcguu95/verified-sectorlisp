@@ -71,6 +71,11 @@ private theorem candidate_compare_actual_registers {st out : State}
 def internCandidateJump (st : State) :=
   RuntimeCore.execute false (.jumpRelative (BitVec.ofNat 16 65514)) 2 st
 
+private theorem candidate_jump_data_frame (st : State) :
+    (internCandidateJump st).regs = st.regs ∧ (internCandidateJump st).memory = st.memory ∧
+    (internCandidateJump st).segments = st.segments ∧ (internCandidateJump st).flags = st.flags :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
 /-- The actual short JMP217 returns to the candidate loop at197, preserving
 the entire data state. Every admitted architectural step is the same jump. -/
 theorem intern_candidate_jump_execution {st : State} (loaded : RuntimeCodeLoaded st)
@@ -189,15 +194,21 @@ theorem intern_candidate_skip_execution {st : State} {scratch symbol : Nat}
           rw [scannedPost.memory,scannedPost.segments]
           exact preparedCode
         have jump := intern_candidate_jump_execution scanCode scannedPost.entry world
-        refine ⟨jump.2.2.1,nextDestination,?_,?_,scannedPost.memory.trans preparedMemory,
-          scannedPost.segments.trans preparedSegments,
-          scannedPost.direction.trans (preparedPost.direction.trans comparedPost.direction),?_,?_⟩
-        · exact (scannedPost.registers .ax (by decide)).trans preparedPost.ax
+        have jumpFrame := candidate_jump_data_frame scanned
+        refine ⟨jump.2.2.1,(congrFun jumpFrame.1 .di).trans nextDestination,?_,?_,
+          jumpFrame.2.1.trans (scannedPost.memory.trans preparedMemory),
+          jumpFrame.2.2.1.trans (scannedPost.segments.trans preparedSegments),
+          (congrArg (fun flags => flags.direction) jumpFrame.2.2.2).trans
+            (scannedPost.direction.trans (preparedPost.direction.trans comparedPost.direction)),?_,?_⟩
+        · exact (congrFun jumpFrame.1 .ax).trans ((scannedPost.registers .ax (by decide)).trans preparedPost.ax)
         · intro reg notDi notAx notSi notCx
-          exact (scannedPost.registers reg notDi).trans ((preparedPost.registers reg notDi notAx).trans
-            (candidate_compare_actual_registers loaded entry compareTrace reg notSi notDi notCx))
-        · exact scannedPost.interrupt.trans (preparedPost.interrupt.trans comparedPost.interrupt)
-        · exact scannedPost.trap.trans (preparedPost.trap.trans comparedPost.trap)
+          exact (congrFun jumpFrame.1 reg).trans ((scannedPost.registers reg notDi).trans
+            ((preparedPost.registers reg notDi notAx).trans
+              (candidate_compare_actual_registers loaded entry compareTrace reg notSi notDi notCx)))
+        · exact (congrArg (fun flags => flags.interrupt) jumpFrame.2.2.2).trans
+            (scannedPost.interrupt.trans (preparedPost.interrupt.trans comparedPost.interrupt))
+        · exact (congrArg (fun flags => flags.trap) jumpFrame.2.2.2).trans
+            (scannedPost.trap.trans (preparedPost.trap.trans comparedPost.trap))
       obtain ⟨scanned,scanRun,scanBios,scanPost,nextDestination,scanAll⟩ := scan
       have scanCode : RuntimeCodeLoaded scanned := by
         unfold RuntimeCodeLoaded
