@@ -112,3 +112,34 @@ by `evidence/machine-cons-artifact-archive.json`. Source/import snapshots, scope
 verification and the full evidence report are retained in `evidence/machine-cons-*`.
 All 60 selected successful Lean jobs pass source/artifact/log verification.
 Failed development attempts are retained and excluded from accepted proofs.
+
+## Lisp heap representation checkpoint
+
+`X86/HeapRep` uses the existing `SectorLisp.Ptr`, `Heap`, `write` and
+`Represents`, with atom offsets below 0x8000 and cell index a encoded as
+0x8000+4*a. `MachineHeap` relates every allocated cell's byte fields, the actual
+CX frontier, bounded child pointers and heap domain. It preserves cell identity
+and sharing; symbol-string validity and unallocated bytes remain separate.
+
+`cons_machineHeap` derives the representation of `write h next (p,q)` at the
+new frontier from the real Cons stores, proving all old field words unchanged.
+`cons_refines_lisp` combines actual loaded-code execution with that heap
+extension, encoded returned pointer, original return IP and the existing tree
+representation proof. `encodePtr_injective` proves raw EQ identity preservation.
+`gc_unsigned_test` relates unsigned encoded-pointer comparison to Lisp atom/old
+cell classification; execution of CMP/JB and recursive GC remains open.
+
+The accepted jobs `machine-heap-rep-r1-v2` and
+`machine-heap-rep-audit-r1-v1` contain 85 axiom dependency records, using only
+the allowed standard axioms. The audit input commit is
+`131e640e96a9a71fbade162d9e9460b3cff56f04`. Nine immutable artifacts, including
+the reused GC module and instruction/Cons imports, and its source bundle are
+bound by `evidence/machine-heap-artifact-archive.json`. Check with
+`python3 scripts/verify-machine-heap-evidence.py`. The GC/evaluator, symbol/I/O,
+BIOS and architecture audit scope remain incomplete.
+
+An Intel October 1979 8086 Family Users Manual scan (9800722-03) is retained
+under `.lake/references/intel8086/`, with URL and hashes in
+`evidence/intel-8086-manual.json`. Selected address, transfer, comparison and
+conditional-jump pages were visually checked against the embedded OCR.
+This reference review is not a complete architecture audit or a hardware proof.
