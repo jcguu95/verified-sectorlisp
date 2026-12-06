@@ -29,7 +29,7 @@ theorem eq_tail_word_result (firstAuxiliary lastAuxiliary : Bool) (st : State) :
   · rw [if_neg same]
     have zero : (eqTail1 firstAuxiliary st).flags.zero = false := by
       cases flag : (eqTail1 firstAuxiliary st).flags.zero with
-      | false => exact flag
+      | false => rfl
       | true => exact False.elim (same ((eq_tail_zero firstAuxiliary st).mp flag))
     unfold eqTail4 eqTail3
     simp only [zero,Bool.not_false,if_true]
