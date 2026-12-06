@@ -37,7 +37,7 @@ theorem gc_move_prep_direction (st : State) :
     (gcMovePrep4 st).flags.direction = st.flags.direction := by
   simp [gcMovePrep4, gcMovePrep3, gcMovePrep2, gcMovePrep1,
     execute, byteAluData, byteAluFlags, aluFlags, setFlags,
-    writeByteReg, setReg, setIp]
+    writeByteReg, writeOperand, readOperand, setReg, setIp]
 
 /-- Byte stores are absent from this phase, so executable-prefix preservation
 follows from actual unchanged memory/CS. All four fetched windows are fixed. -/
