@@ -47,14 +47,14 @@ theorem get_token_store_prefix {st : State} {scratch : Nat} {token : List Byte}
       have frame := get_token_store_byte_frame apart
       have copied : (getTokenStore st).memory (physical ((getTokenStore st).segments .ds) (BitVec.ofNat 16 (scratch+i)))=token[i] :=
         frame.trans (rep.bytes i old)
-      simpa only [List.getElem_append,if_pos old] using copied
+      simpa [List.getElem_append,old] using copied
     · have last : i=token.length := by omega
       subst i
       have wrote : (getTokenStore st).memory (physical ((getTokenStore st).segments .ds) (BitVec.ofNat 16 (scratch+token.length)))=readByteReg st .al := by
         change (storeByte st.memory (physical (st.segments .es) (st.regs .di)) (readByteReg st .al))
           (physical (st.segments .ds) (BitVec.ofNat 16 (scratch+token.length)))=_
         rw [destination,ds,es]
-        simp only [storeByte,if_pos rfl]
+        simp [storeByte]
       simpa [List.getElem_append] using wrote
 
 /-- Adding an independently proved real terminating byte converts the
