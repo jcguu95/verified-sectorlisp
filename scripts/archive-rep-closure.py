@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Retain one clean remote host result and its exact input/dependency provenance."""
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+job = sys.argv[1]
+def digest(data): return hashlib.sha256(data).hexdigest()
+def gitfile(head, path):
+    return subprocess.check_output(['git', 'show', head + ':' + path], cwd=root)
+def read(path): return json.loads(path.read_text())
+receipt = read(root / ('evidence/' + job + '-receipt.json'))
+assert receipt['state'] == 'succeeded' and receipt['exit_code'] == 0
+assert receipt['worktree_status_sha256'] == digest(b'')
+head = receipt['repo_head']
+manifest_bytes = gitfile(head, 'compute-inputs.json')
+assert digest(manifest_bytes) == receipt['input_manifest_sha256']
+pins = json.loads(manifest_bytes)['sources_and_imported_artifacts']
+source = gitfile(head, receipt['source_path'])
+assert digest(source) == receipt['source_sha256'] == pins[receipt['source_path']]
+log_path = root / ('evidence/' + job + '-log.log')
+log = log_path.read_text()
+assert digest(log_path.read_bytes()) == receipt['output_sha256']
+assert 'error:' not in log and 'sorryAx' not in log
+assert not re.search(r'\b(sorry|admit|axiom)\b', source.decode())
+declarations = {}
+for name, detail in re.findall(r"'([^']+)' (depends on axioms: \[[^\]]*\]|does not depend on any axioms)", log):
+    match = re.search(r'\[([^\]]*)\]', detail)
+    axioms = match[1].split(', ') if match and match[1] else []
+    assert set(axioms) <= {'propext', 'Classical.choice', 'Quot.sound'}
+    declarations[name] = axioms
+requested = re.findall(r'^#print axioms ([\w.]+)', source.decode(), re.M)
+assert set(requested) <= declarations.keys()
+seen = set()
+def visit(path):
+    if path in seen: return
+    seen.add(path)
+    for name in re.findall(r'^import (SectorLisp[^\s]+)', gitfile(head, path).decode(), re.M):
+        visit(name.replace('.', '/') + '.lean')
+visit(receipt['source_path'])
+all_receipts = [read(p) for p in (root / 'evidence').glob('*-receipt.json')]
+imports = []
+for path in sorted(seen - {receipt['source_path']}):
+    artifact = '.lake/build/lib/lean/' + path.removesuffix('.lean') + '.olean'
+    source_sha = digest(gitfile(head, path))
+    assert pins[path] == source_sha and artifact in pins
+    candidates = [r for r in all_receipts if r.get('state') == 'succeeded'
+                  and r.get('exit_code') == 0 and r.get('source_path') == path
+                  and r.get('source_sha256') == source_sha
+                  and r.get('artifact_sha256') == pins[artifact]]
+    assert candidates, path
+    selected = max(candidates, key=lambda r: (r['finished_at_utc'], r['job_id']))
+    imports.append({'source_path': path, 'source_sha256': source_sha,
+                    'artifact_sha256': pins[artifact], 'job_id': selected['job_id'],
+                    'receipt_repo_head': selected['repo_head'],
+                    'receipt_worktree_status_sha256': selected['worktree_status_sha256']})
+checkpoint = root / '.lake/checkpoints/rep-closure' / job
+checkpoint.mkdir(parents=True, exist_ok=True)
+def retain(path, data):
+    if path.exists(): assert path.read_bytes() == data, path
+    else: path.write_bytes(data)
+artifact_bytes = (root / receipt['artifact_path']).read_bytes()
+assert digest(artifact_bytes) == receipt['artifact_sha256']
+retain(checkpoint / (job + '-' + Path(receipt['artifact_path']).name), artifact_bytes)
+bundle = Path('/tmp/slispprover-recursive.bundle').read_bytes()
+assert subprocess.check_output(['git', 'bundle', 'list-heads', '/tmp/slispprover-recursive.bundle'], cwd=root, text=True).strip() == head + ' HEAD'
+retain(checkpoint / 'source.bundle', bundle)
+retain(checkpoint / 'compute-inputs.json', manifest_bytes)
+retain(checkpoint / 'source-and-imports.sha256', gitfile(head, 'source-and-imports.sha256'))
+record = {'job_id': job, 'repo_head': head, 'source_path': receipt['source_path'],
+          'source_sha256': receipt['source_sha256'], 'artifact_sha256': receipt['artifact_sha256'],
+          'input_manifest_sha256': receipt['input_manifest_sha256'],
+          'source_bundle_sha256': digest(bundle), 'checkpoint': str(checkpoint.relative_to(root)),
+          'imports': imports, 'axiom_declarations': declarations,
+          'clean_committed_main_source': True,
+          'all_imports_fresh_clean': all(r['job_id'].startswith('machine-rep-closure-')
+               and r['receipt_worktree_status_sha256'] == digest(b'') for r in imports),
+          'recursive_gc_machine_refinement_verified': False,
+          'evaluator_machine_refinement_verified': False, 'binary_verified': False}
+record_path = root / ('evidence/' + job + '-archive.json')
+retain(record_path, (json.dumps(record, indent=2) + '\n').encode())
+print(json.dumps({'job_id': job, 'declarations': len(declarations),
+                  'imports': len(imports), 'all_imports_fresh_clean': record['all_imports_fresh_clean']}))
