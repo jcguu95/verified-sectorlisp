@@ -315,6 +315,7 @@ f5d24d07d17d328ce7f912c9ef94888321327f495751a67943af11bb0a8ebf3c  .lake/build/li
 130a70a0ef9200d365ad19f45d49d32c9e87ac40eefc98256ea8f84af082beea  .lake/build/lib/lean/SectorLisp/X86/CoreControlFlags.olean
 a37212097d3ba53f02b1cdf1c25a26dfb6f0d702b0f8420c8dfc5e1fa67796b0  .lake/build/lib/lean/SectorLisp/X86/EvCadrMachine.olean
 36be4eac21e8e307e9312969d13d17143b119f1e10a9c9ca31b3e16d1d3e5cfb  .lake/build/lib/lean/SectorLisp/X86/EvCadrRefinement.olean
+6b799d8f01315b4d6d9f907ae87176dac69ade5c711efb00fcb1157d1d71eeaa  .lake/build/lib/lean/SectorLisp/X86/EvalApplicationCalls.olean
 6ccdc0d5755158f410b3def3975bdd95efdecebaefc2ddf7387582d44f004024  .lake/build/lib/lean/SectorLisp/X86/EvalApplicationFrames.olean
 af030d3c397c5b79f6d4f14cbe8111ef70c4a572a75a6cee9fb0663b8375e530  .lake/build/lib/lean/SectorLisp/X86/EvalApplicationPrelude.olean
 3753e7e20a09ec8744362c4f0c26c7b8e77eff54dcd7917d123fae2de4a56e92  .lake/build/lib/lean/SectorLisp/X86/EvalApplyBridge.olean
