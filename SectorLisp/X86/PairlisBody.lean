@@ -5,6 +5,8 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 24000000
 
+private theorem pairlis_body_word_two : (2 : Word) = BitVec.ofNat 16 2 := by decide
+
 private theorem pairlis_body_append {n m : Nat} {st middle out : State}
     (first : ArchitectureCore.Steps n st middle) (second : ArchitectureCore.Steps m middle out) :
     ArchitectureCore.Steps (n+m) st out := by
@@ -135,7 +137,7 @@ theorem pairlis_body_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have tail := pairlis_tail_steps secondPost.code secondPost.returned
   have tailResult := pairlis_tail_result (pairlisSecond (pairlisFirst st))
   have offsetBound : (st.regs .sp-2).toNat+1 < 32768 := by
-    rw [word_decrement_toNat (st.regs .sp) 2 (by omega)]
+    rw [pairlis_body_word_two,word_decrement_toNat (st.regs .sp) 2 (by omega)]
     omega
   have saved : loadWord (pairlisSecond (pairlisFirst st)) .ss
       ((pairlisSecond (pairlisFirst st)).regs .sp) = encodePtr ps := by
@@ -147,7 +149,8 @@ theorem pairlis_body_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have firstArgument : (pairlisFirst st).regs .di = encodePtr q :=
     (cons6_regs (pairlisPrep5 st) .di).trans firstWords.1
   have stack : (pairlisBody st).regs .sp = st.regs .sp := by
-    rw [tailResult.2.2.2.2.2.1,secondPost.stack,firstPost.stack,pairlis_body_sub_add]
+    unfold pairlisBody
+    rw [tailResult.2.2.2.2.2.1,secondPost.stack,firstPost.stack,pairlis_body_word_two,pairlis_body_sub_add]
   have post : PairlisBodyPost semantic st (pairlisBody st) p q ps qs environment := by
     refine ⟨pairlis_tail_eval_memory secondPost.representation,tail.2.2,tail.2.1,
       tailResult.2.2.1.trans saved,
