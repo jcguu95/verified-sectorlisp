@@ -31,7 +31,7 @@ theorem get_token_until_keyboard_witness {halt : State → Prop} {count : Nat} {
     (code : RuntimeCodeLoaded before) (entry : before.ip=98) (nonempty : count≠0)
     (assumption : KeyboardFirmwareAssumption before world)
     (run : BiosExecutionUntil halt count before out world after events) :
-    ∃ (witness : KeyboardFirmwareWitness before world) remaining tailEvents,
+    ∃ (witness : KeyboardFirmwareWitness before world) (remaining : Nat) (tailEvents : List BiosEvent),
       count=witness.firmwareCount+2+remaining ∧ events=.keyboard witness.key::tailEvents ∧
       BiosExecutionUntil halt remaining (iretData witness.exited) out witness.after after tailEvents := by
   have decoded := ArchitectureCore.runtime_decode_window code 98 2 entry (by decide) (by decide)
