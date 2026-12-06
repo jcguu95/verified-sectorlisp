@@ -36,27 +36,79 @@ private theorem atom_tail_ips {st : State} (firstAuxiliary lastAuxiliary : Bool)
     unfold atomTail2
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds]
     rw [first]
-    cases (atomTail1 firstAuxiliary st).flags.sign <;> decide
+    by_cases flag : (atomTail1 firstAuxiliary st).flags.sign = true <;> simp [flag,setIp] <;> decide
   refine ⟨first,second,?_⟩
   unfold atomTail3
   cases flag : (atomTail1 firstAuxiliary st).flags.sign <;>
     simp only [Bool.false_eq_true,if_false,if_true,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,setIp]
-  all_goals (rw [second,flag] <;> decide)
+  all_goals (simp [second,flag,setIp,wordXorData,byteMoveData])
+
+private structure AtomPrefixFrame (before out : State) : Prop where
+  memory : out.memory = before.memory
+  segments : out.segments = before.segments
+  registers : ∀ reg, reg ≠ .ax → out.regs reg = before.regs reg
+  direction : out.flags.direction = before.flags.direction
+  interrupt : out.flags.interrupt = before.flags.interrupt
+  trap : out.flags.trap = before.flags.trap
+
+private theorem atom_prefix_trans {a b c : State} (first : AtomPrefixFrame a b) (second : AtomPrefixFrame b c) :
+    AtomPrefixFrame a c :=
+  ⟨second.memory.trans first.memory,second.segments.trans first.segments,
+    (fun reg ax => (second.registers reg ax).trans (first.registers reg ax)),
+    second.direction.trans first.direction,second.interrupt.trans first.interrupt,second.trap.trans first.trap⟩
+
+private theorem atom_ip_frame (st : State) (target : Word) : AtomPrefixFrame st (setIp st target) :=
+  ⟨rfl,rfl,by intro reg ax; rfl,rfl,rfl,rfl⟩
+private theorem atom_test_frame (st : State) (left right : Word) (aux : Bool) (target : Word) :
+    AtomPrefixFrame st (setIp (wordTestData st left right aux) target) :=
+  ⟨rfl,rfl,by intro reg ax; rfl,rfl,rfl,rfl⟩
+private theorem atom_branch_frame (st : State) (condition : Condition) (offset : Word) (length : Nat) :
+    AtomPrefixFrame st (execute (.branch condition offset) length st) := by
+  simp only [execute]
+  split <;> exact atom_ip_frame st _
+private theorem atom_xor_frame (st : State) (value : Word) (aux : Bool) (target : Word) :
+    AtomPrefixFrame st (setIp (wordXorData st .ax value aux) target) := by
+  refine ⟨rfl,rfl,?_,rfl,rfl,rfl⟩
+  intro reg ax
+  simp [wordXorData,setFlags,setReg,setIp,ax]
+private theorem atom_byte_frame (st : State) (value : Byte) (target : Word) :
+    AtomPrefixFrame st (byteMoveData (setIp st target) (.reg .al) value) := by
+  refine ⟨rfl,rfl,?_,rfl,rfl,rfl⟩
+  intro reg ax
+  cases reg <;> simp_all [byteMoveData,writeByteLocation,writeByteReg,byteRegWord,byteRegHigh,setReg,setIp]
+private theorem atom_ret_frame (st : State) : BuiltinReturnFrame st (execute .ret 1 st) := by
+  refine ⟨rfl,rfl,rfl,rfl,?_,rfl,rfl,rfl⟩
+  intro reg ax sp
+  simp [execute,setReg,setIp,sp]
 
 /-- Actual RET/frame for both four-instruction branches. XOR may choose a
 new AF independently of the preceding TEST. -/
 theorem atom_tail_frame (firstAuxiliary lastAuxiliary : Bool) (st : State) :
     BuiltinReturnFrame st (atomTail4 firstAuxiliary lastAuxiliary st) := by
-  unfold atomTail4 atomTail3
-  cases flag : (atomTail1 firstAuxiliary st).flags.sign <;>
-    simp only [Bool.false_eq_true,if_false,if_true]
-  all_goals
-    unfold atomTail2 atomTail1
-    simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> refine ⟨rfl,rfl,rfl,rfl,?_,rfl,rfl,rfl⟩
-  all_goals
-    intro reg apartAx apartSp
-    cases reg <;> simp_all [setReg,setFlags,setIp,byteMoveData,writeByteLocation,writeByteReg,byteRegWord,byteRegHigh,wordXorData,wordTestData]
+  have first : AtomPrefixFrame st (atomTail1 firstAuxiliary st) := atom_test_frame _ _ _ _ _
+  have second : AtomPrefixFrame (atomTail1 firstAuxiliary st) (atomTail2 firstAuxiliary st) := atom_branch_frame _ _ _ _
+  have third : AtomPrefixFrame (atomTail2 firstAuxiliary st) (atomTail3 firstAuxiliary lastAuxiliary st) := by
+    unfold atomTail3
+    by_cases flag : (atomTail1 firstAuxiliary st).flags.sign = true
+    · simp only [if_pos flag]
+      exact atom_xor_frame _ _ _ _
+    · simp only [if_neg flag]
+      exact atom_byte_frame _ _ _
+  have preserved := atom_prefix_trans (atom_prefix_trans first second) third
+  have returned : BuiltinReturnFrame (atomTail3 firstAuxiliary lastAuxiliary st) (atomTail4 firstAuxiliary lastAuxiliary st) := by
+    unfold atomTail4
+    by_cases flag : (atomTail1 firstAuxiliary st).flags.sign = true
+    · simp only [if_pos flag]
+      exact atom_ret_frame _
+    · simp only [if_neg flag]
+      exact atom_ret_frame _
+  refine ⟨?_,?_,returned.memory.trans preserved.memory,returned.segments.trans preserved.segments,
+    (fun reg ax sp => (returned.registers reg ax sp).trans (preserved.registers reg ax)),
+    returned.direction.trans preserved.direction,returned.interrupt.trans preserved.interrupt,returned.trap.trans preserved.trap⟩
+  · rw [returned.returned]
+    unfold loadWord
+    rw [preserved.memory,preserved.segments,preserved.registers .sp (by decide)]
+  · rw [returned.stack,preserved.registers .sp (by decide)]
 
 private theorem atom_tail_site_exact {st out : State} (loaded : RuntimeCodeLoaded st) (site : BuiltinSite)
     (entry : st.ip = BitVec.ofNat 16 (builtinSiteOffset site))
@@ -74,14 +126,14 @@ theorem atom_tail_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st
   have branchFrame := builtin_site_memory_frame .truthBranch false (atomTail1 firstAuxiliary st)
   have secondCode : RuntimeCodeLoaded (atomTail2 firstAuxiliary st) := by
     intro i bound
-    simpa [branchFrame.1,branchFrame.2] using firstCode i bound
+    simpa only [atomTail2,branchFrame.1,branchFrame.2] using firstCode i bound
   have ips := atom_tail_ips firstAuxiliary lastAuxiliary entry
   have lift : ∀ {before : State}, RuntimeCodeLoaded before → ∀ site : BuiltinSite,
       before.ip = BitVec.ofNat 16 (builtinSiteOffset site) → ∀ auxiliary,
       ArchitectureCore.Step before (RuntimeCore.execute auxiliary (builtinSiteInstruction site) (builtinSiteLength site) before) := by
     intro before code site ip auxiliary
     exact ArchitectureCore.base_step_lift ⟨auxiliary,builtin_site_step code site ip auxiliary⟩
-  cases flag : (atomTail1 firstAuxiliary st).flags.sign
+  cases flag : (atomTail1 firstAuxiliary st).flags.sign with
   | false =>
     have secondIp : (atomTail2 firstAuxiliary st).ip = 285 := by simpa [flag] using ips.2.1
     have thirdIp : (atomTail3 firstAuxiliary lastAuxiliary st).ip = 287 := by simpa [flag] using ips.2.2
@@ -124,8 +176,8 @@ theorem atom_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry
       have branchFrame := builtin_site_memory_frame .truthBranch false (atomTail1 firstAuxiliary st)
       have secondCode : RuntimeCodeLoaded (atomTail2 firstAuxiliary st) := by
         intro i bound
-        simpa [branchFrame.1,branchFrame.2] using firstCode i bound
-      cases flag : (atomTail1 firstAuxiliary st).flags.sign
+        simpa only [atomTail2,branchFrame.1,branchFrame.2] using firstCode i bound
+      cases flag : (atomTail1 firstAuxiliary st).flags.sign with
       | false =>
         have secondIp : (atomTail2 firstAuxiliary st).ip = 285 := by simpa [flag] using ips.2.1
         cases tail with
