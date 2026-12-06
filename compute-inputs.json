@@ -293,7 +293,7 @@
     "SectorLisp/X86/PrintHeader.lean": "3df4b93e29cedb4b8f9ece3666247cea09394ceec2b40c5bf8ba46394c88a11f",
     "SectorLisp/X86/PutCharBiosCall.lean": "c65227b9b3ecd6b0ace72029cb27816d4a3e4b146ef87cf531346720a65d7aa3",
     "SectorLisp/X86/PutCharBiosFrames.lean": "1e861af256057c5be88da98c5d2fb23c077d1a8cdc1a55f4d6877fbaee28d609",
-    "SectorLisp/X86/PutCharCr.lean": "19cad67949bfea1302a8ab5b1a471318c0b686873adbb4fec0c61511cc51c516",
+    "SectorLisp/X86/PutCharCr.lean": "b04bb0d09e4650ab0b7bc58b41c85432818b3f33b0a2a08ffe528abd18ba884d",
     "SectorLisp/X86/PutCharCrPrefix.lean": "dac119145c8caac46a58f1c64e01796318ac6f6fb9d760cb07db9f04e47113ab",
     "SectorLisp/X86/PutCharDispatch.lean": "4b61ba8c448370178be9222d6e5e77b2edeacdbd9f04c7975cdc96eaff560a4b",
     "SectorLisp/X86/PutCharEntry.lean": "dd5228a70012406d5449bedb175fe57734061ebd81ffee3ee34ee26e0c7b4c26",

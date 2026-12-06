@@ -82,21 +82,21 @@ theorem put_char_cr_execution {st exitedOne exitedTwo : State} {imageOne imageTw
     unfold teletypeRequest
     congr 1
     · exact prefixPost.character
-    · unfold readByteReg
+    · simp only [readByteReg,byteRegWord,byteRegHigh,ite_true,ite_false]
       rw [prefixPost.registers .bx (by decide)]
-    · unfold readByteReg
+    · simp only [readByteReg,byteRegWord,byteRegHigh,ite_true,ite_false]
       rw [prefixPost.registers .bx (by decide)]
   have oldCaller : loadWord (putCharLfStart auxiliary exitedOne) .ss ((putCharLfStart auxiliary exitedOne).regs .sp)=
       loadWord st .ss (st.regs .sp) := by
     rw [prefixPost.stack]
     exact prefixPost.callerWords (st.regs .sp) (by omega) layout.upper
   have bytes : ∀ point : Address, PutCharBootProtected st point → (putCharReturn (iretData exitedTwo)).memory point=st.memory point := by
-    intro point protected
+    intro point protection
     have transported : PutCharBootProtected (putCharLfStart auxiliary exitedOne) point := by
       unfold PutCharBootProtected
       rw [prefixPost.stack]
-      exact protected
-    exact (secondPost.bytes point transported).trans (prefixPost.bytes point protected)
+      exact protection
+    exact (secondPost.bytes point transported).trans (prefixPost.bytes point protection)
   have post : PutCharCrPost st (putCharReturn (iretData exitedTwo)) (putCharLfStart auxiliary exitedOne) crRequest lfRequest world after :=
     ⟨prefixPost.request,lfRequestCorrect,secondPost.queue.trans prefixPost.queue,
       by rw [secondPost.teletype,prefixPost.teletype]; simp only [List.append_assoc,List.cons_append,List.nil_append],
