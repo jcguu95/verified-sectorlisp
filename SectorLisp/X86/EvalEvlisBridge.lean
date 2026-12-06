@@ -6,6 +6,10 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 20000000
 
+private theorem application_bridge_decrement (value : Word) (lower : 2 ≤ value.toNat) :
+    (value-2).toNat = value.toNat-2 :=
+  word_decrement_toNat value 2 lower
+
 private theorem application_sub_add (word : Word) : word-2+2=word := by
   apply BitVec.eq_of_toNat_eq
   have bound := word.isLt
@@ -63,10 +67,10 @@ theorem eval_application_evlis_return_bridge {input output : AssemblyLisp.EvalSt
     (entry : before.ip = 429) (ss : before.segments .ss = 0x7c0)
     (lower : 520 ≤ (before.regs .sp).toNat) (upper : (before.regs .sp).toNat+1 < 32768) :
     EvalApplicationEvlisReturnPost input output before out function values environment := by
-  have first := word_decrement_toNat (before.regs .sp) 2 (by omega)
-  have second := word_decrement_toNat (before.regs .sp-2) 2 (by rw [first]; omega)
-  have third := word_decrement_toNat (before.regs .sp-2-2) 2 (by rw [second,first]; omega)
-  have fourth := word_decrement_toNat (before.regs .sp-2-2-2) 2 (by rw [third,second,first]; omega)
+  have first := application_bridge_decrement (before.regs .sp) (by omega)
+  have second := application_bridge_decrement (before.regs .sp-2) (by rw [first]; omega)
+  have third := application_bridge_decrement (before.regs .sp-2-2) (by rw [second,first]; omega)
+  have fourth := application_bridge_decrement (before.regs .sp-2-2-2) (by rw [third,second,first]; omega)
   have calledNat : ((evalApplicationPrep4 before).regs .sp).toNat = (before.regs .sp).toNat-8 := by
     rw [setup.stack,fourth,third,second,first]
     omega
@@ -113,9 +117,9 @@ theorem eval_application_evlis_to_apply {input output : AssemblyLisp.EvalState} 
       (∀ actual, ArchitectureCore.Steps 3 returned actual →
         EvalApplyPre output returned actual function values environment input.data.next) := by
   have post := eval_application_evlis_return_bridge setup callee environmentWord entry ss lower upper
-  have first := word_decrement_toNat (before.regs .sp) 2 (by omega)
-  have second := word_decrement_toNat (before.regs .sp-2) 2 (by rw [first]; omega)
-  have third := word_decrement_toNat (before.regs .sp-2-2) 2 (by rw [second,first]; omega)
+  have first := application_bridge_decrement (before.regs .sp) (by omega)
+  have second := application_bridge_decrement (before.regs .sp-2) (by rw [first]; omega)
+  have third := application_bridge_decrement (before.regs .sp-2-2) (by rw [second,first]; omega)
   have returnedNat : (returned.regs .sp).toNat = (before.regs .sp).toNat-6 := by
     rw [post.stack,third,second,first]
     omega
