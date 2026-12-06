@@ -320,7 +320,7 @@
     "SectorLisp/X86/TokenScanBounds.lean": "73f8a15d194e4c021f51dec3b16b250f6e3203b9f138767edcd6f7707d710db6",
     "SectorLisp/X86/TokenScanControl.lean": "bdfcb5c8d5cce71573cfd751f1a004c8c0600736a70b2d908ac875a31d279b0d",
     "SectorLisp/X86/TokenScanFirmware.lean": "8fcda0ea3928f874fe1b3b1b74b5f795a40f3c1f8dfbf6b25f479ba9d96970fa",
-    "SectorLisp/X86/TokenScanSemantics.lean": "9b27068c3830ff55e83d2113d31d32c2c5e64c9a76976c1983e7ba26c4e9cafe",
+    "SectorLisp/X86/TokenScanSemantics.lean": "7ee2fa2e8e0b9ba359de8086499eb5979f73c4c3027f8cbacddeedea3aaae69a",
     "SectorLisp/X86.lean": "4af03df977dc13ce2894453a401c2e07bb2ee8f26289b9d18ecc45c1d4d21eaf",
     "SectorLisp.lean": "9e3a8d58cd13c41f4aa40a5d4f5ecdfc521a89b48c8f39d7fda65325be409afd",
     "upstream/Makefile": "faccda370cd7d4bff3a1da15ebcf259502ddeafb25795200a4875802be7886a6",
