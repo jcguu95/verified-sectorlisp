@@ -201,7 +201,7 @@
     "SectorLisp/X86/GetObjectFrames.lean": "5b8e9cc144101846121e369f7d0f6291593aa28cca36ad0dbe5ecf08f3e6aa73",
     "SectorLisp/X86/GetTokenDecision.lean": "4999eaffeb5f55b2260f7786c31a55bace70729debe5c98656fb4e990b2fbc43",
     "SectorLisp/X86/GetTokenDecisionFrames.lean": "8e0d435cd9eae6e4d7475cfc5b70b370ac043fe485dc2839cdbd246ba137b437",
-    "SectorLisp/X86/GetTokenEchoCr.lean": "73a664f445254bdcda097f2f80d9adbb79ede9b92f2b305ccf75e58e36054e57",
+    "SectorLisp/X86/GetTokenEchoCr.lean": "76f8334c8cefa537ce337a2468e562e21be309cd9c426f6d2bc7772ab56eef32",
     "SectorLisp/X86/GetTokenEchoFrames.lean": "6654a247e54b043d9d00c1579365092b91574bce71eee7d76fae638bcde9eb06",
     "SectorLisp/X86/GetTokenEchoPost.lean": "1a71f8955279dd460e71c4eac53efa046e09fde8803800f5ce485cb01a3fe908",
     "SectorLisp/X86/GetTokenEchoPrelude.lean": "79a1ced39e9954a425a4d89d324ec18edf7d89dfaf1ad667edb8290ba5dda6d5",
