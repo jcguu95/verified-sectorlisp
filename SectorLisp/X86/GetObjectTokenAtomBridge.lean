@@ -18,6 +18,7 @@ theorem get_object_token_branch_indices {semantic : AssemblyLisp.EvalState}
     result.token.length+1<65536 ∧ (middle.regs .sp).toNat≤32768+4*semantic.data.next := by
   have frontier : (middle.regs .cx).toNat=32768+4*semantic.data.next := by
     rw [branch.representation.heap.frontier,encodeCell_toNat branch.representation.heap.capacity]
+    rfl
   have destination : (middle.regs .di).toNat=32768+4*semantic.data.next+result.token.length := by
     rw [branch.destination]
     simp only [BitVec.toNat_ofNat]
