@@ -14,7 +14,7 @@ theorem eval_print_eq_quoted_unique {output : Lisp.State} {result : Ptr} {events
   cases run with
   | quoted first second =>
     change some (Ptr.atom 12,Ptr.cell 0)=some (_,_) at first
-    rcases Prod.mk.inj (Option.some.inj first) with ⟨rfl,rfl⟩
+    rcases Prod.mk.inj (Option.some.inj first) with ⟨_,rfl⟩
     change some (Ptr.atom 47,Ptr.atom 0)=some (_,_) at second
     rcases Prod.mk.inj (Option.some.inj second) with ⟨rfl,rfl⟩
     exact ⟨rfl,rfl,rfl⟩
