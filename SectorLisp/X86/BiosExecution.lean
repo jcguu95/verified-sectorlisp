@@ -1,4 +1,5 @@
 import SectorLisp.X86.BiosEnvironment
+import SectorLisp.X86.ArchitectureCore
 
 namespace SectorLisp.X86
 
@@ -66,9 +67,9 @@ def observeBiosEvents : BiosWorld → List BiosEvent → Option BiosWorld
 theorem bios_service_observed {entered exited : State} {world after : BiosWorld} {event : BiosEvent}
     (service : BiosService entered exited world after event) : observeBiosEvent world event=some after := by
   cases service with
-  | keyboard world key remaining available function result =>
+  | keyboard key remaining available function result =>
     simp [observeBiosEvent,available]
-  | teletype world function => rfl
+  | teletype function => rfl
 
 theorem bios_machine_call_observed {count : Nat} {before out : State} {world after : BiosWorld}
     {event : BiosEvent} (call : BiosMachineCall count before out world after event) :
