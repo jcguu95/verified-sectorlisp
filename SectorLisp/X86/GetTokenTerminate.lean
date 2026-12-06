@@ -48,6 +48,7 @@ theorem get_token_terminate_execution {st : State} (code : RuntimeCodeLoaded st)
   | succ first final =>
     obtain ⟨auxiliary,same⟩ := get_token_site_actual code .terminate entry first
     have fixed : RuntimeCore.execute auxiliary (getTokenSiteInstruction .terminate) 2 st=getTokenTerminate st := rfl
+    simp only [getTokenSiteLength] at same
     rw [fixed] at same
     cases final
     refine ⟨same,?_,?_⟩
@@ -67,6 +68,7 @@ theorem get_token_terminate_token {st : State} {scratch : Nat} {token : List Byt
     (rep : TokenPrefixRep st scratch token) (destination : st.regs .di=BitVec.ofNat 16 (scratch+token.length))
     (ds : st.segments .ds=0x7c0) (zero : readByteReg st .bh=0) :
     ScratchTokenRep (getTokenTerminate st) scratch token := by
+  have bound := rep.bound
   refine ⟨rep.bound,rep.nonzero,?_,?_⟩
   · intro i inside
     have point : (physical (st.segments .ds) (BitVec.ofNat 16 (scratch+i))).toNat=31744+scratch+i := by
@@ -85,7 +87,7 @@ theorem get_token_terminate_token {st : State} {scratch : Nat} {token : List Byt
     exact (get_token_terminate_byte_frame apart).trans (rep.bytes i inside)
   · change (getTokenTerminate st).memory (physical (st.segments .ds) (BitVec.ofNat 16 (scratch+token.length)))=0
     rw [get_token_terminate_memory,destination,zero]
-    simp only [storeByte,if_pos rfl]
+    simp [storeByte]
 
 end SectorLisp.X86
 
