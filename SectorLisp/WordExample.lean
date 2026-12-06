@@ -73,13 +73,20 @@ theorem example_eval_runs : Eval Lisp.cBuiltins exampleState (-14) 0 exampleOutp
       exampleScratch [.read (-20) 4, .read (-19) 0, .write (-21) 0, .write (-22) 4] 2 := by
     have car : exampleResult.memory (-20) = 4 := by example_words
     have cdr : exampleResult.memory (-19) = 0 := by example_words
-    apply GcRun.carFirst (by change (-20 : Int) < -14; decide)
-    · rw [car]
+    have cp : GcRun 7 (frontier 7 - exampleResult.cx) exampleResult.memory exampleResult.cx
+        (exampleResult.memory (-20)) ⟨exampleResult.memory, exampleResult.cx, 4⟩ [] 1 := by
+      rw [car]
       exact .done _ _ _ (by change (-14 : Int) ≤ 4; decide)
-    · change GcRun 7 (frontier 7 - exampleResult.cx) exampleResult.memory exampleResult.cx
-        (exampleResult.memory (-19)) _ _ 1
+    have cq : GcRun 7 (frontier 7 - exampleResult.cx) exampleResult.memory exampleResult.cx
+        (exampleResult.memory (-20 + 1)) ⟨exampleResult.memory, exampleResult.cx, 0⟩ [] 1 := by
+      change GcRun 7 (frontier 7 - exampleResult.cx) exampleResult.memory exampleResult.cx
+        (exampleResult.memory (-19)) _ [] 1
       rw [cdr]
       exact .done _ _ _ (by change (-14 : Int) ≤ 0; decide)
+    have copied := GcRun.carFirst (x := -20) (by change (-20 : Int) < -14; decide) cp cq
+    simpa [exampleScratch, consAccess, car, cdr, exampleResult, exampleArguments, exampleTail,
+      exampleState, exampleState6, exampleState5, exampleState4, exampleState3,
+      exampleState2, exampleState1, exampleState0, alloc, wordCons] using copied
   have collected : Collect 7 exampleResult (-20) exampleOutput (-16) :=
     .run (count := 1) gc (by rfl)
   exact .application (fn := 41) (args := -12) (values := -18) (result := -20) (mark := 7)
