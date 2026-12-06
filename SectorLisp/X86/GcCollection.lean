@@ -51,10 +51,10 @@ theorem gc_move_heap_byte_frame {st : State} {h : Heap} {mark base count : Nat}
   have destinationBound : (prep.regs .di).toNat+(prep.regs .cx).toNat < 65536 := by
     rw [destinationNat,countNat]; omega
   have apart : ∀ i, i < (prep.regs .cx).toNat →
-      p ≠ physical (prep.segments .es) (prep.regs .di)+BitVec.ofNat 20 i := by
+      p ≠ physical 0x7c0 (prep.regs .di)+BitVec.ofNat 20 i := by
     intro i inside equal
     have number := congrArg BitVec.toNat equal
-    rw [prepEs,prepDi] at number
+    rw [prepDi] at number
     simp only [BitVec.toNat_add,BitVec.toNat_ofNat] at number
     rw [physical_boot_toNat,encodeCell_toNat (by omega)] at number
     rw [countNat] at inside
@@ -131,7 +131,7 @@ theorem gc_collection_lisp_refines {src : Heap} {mark base : Nat} {p : Ptr} {v :
     (stack : 512 + 4 * (v.depth+1) ≤ (st.regs .sp).toNat)
     (stackUpper : (st.regs .sp).toNat + 5 < 32768)
     (capacity : base + v.cells < 8192) :
-    ∃ r out steps,
+    ∃ (r : CopyResult) (out : State) (steps : Nat),
       copy src mark (v.depth+1) src base p = some r ∧
       Steps steps st out ∧
       C.HeapCollect mark src base p (C.compactHeap r.heap mark base (r.next-base))
@@ -256,7 +256,8 @@ theorem gc_collection_lisp_refines {src : Heap} {mark base : Nat} {p : Ptr} {v :
   · intro reg ax cx dx di si sp
     have afterBody := post.registers reg ax di sp cx
     have afterCall : called.regs reg = st.regs reg := by
-      cases reg <;> simp_all [gc_call_regs]
+      change (gcCall4 st).regs reg = st.regs reg
+      cases reg <;> simp only [gc_call_regs] <;> contradiction
     exact (gc_move_register_frame body reg cx dx di si sp).trans (afterBody.trans afterCall)
 
 /-- A valid initial Lisp heap yields a valid final Lisp heap as well as the
@@ -274,7 +275,7 @@ theorem gc_collection_valid_lisp_refines {src : Heap} {mark base : Nat} {p : Ptr
     (stack : 512 + 4 * (v.depth+1) ≤ (st.regs .sp).toNat)
     (stackUpper : (st.regs .sp).toNat + 5 < 32768)
     (capacity : base + v.cells < 8192) :
-    ∃ r out steps,
+    ∃ (r : CopyResult) (out : State) (steps : Nat),
       Steps steps st out ∧
       MachineHeap out (C.compactHeap r.heap mark base (r.next-base)) (mark+(r.next-base)) ∧
       HeapInvariant (C.compactHeap r.heap mark base (r.next-base)) (mark+(r.next-base)) ∧
