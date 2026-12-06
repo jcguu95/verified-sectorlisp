@@ -154,7 +154,7 @@ theorem assoc_loop_refines {heap : Heap} {next : Nat} {key environment result : 
       pre.keyBound pre.keyWord pre.environmentWord pre.bx pre.es pre.forward
     have zero : (assoc3 st).flags.zero = false := by
       cases flag : (assoc3 st).flags.zero with
-      | false => exact flag
+      | false => rfl
       | true => exact False.elim (different (comparison.2.2.2.mp flag))
     have frame := assoc_loop_frame st
     have nextIp : (assoc4 st).ip = 376 := by
