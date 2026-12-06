@@ -11,7 +11,7 @@ structure GetTokenIterationPost (semantic : AssemblyLisp.EvalState) (before out 
     (records : List (Nat × List Byte)) (finish : Nat) : Prop where
   entry : out.ip=tokenDecisionTarget (readByteReg before .dl) (normalizeEchoByte key.ascii)
   representation : EvalMemoryRep (keyboardEchoState semantic key) out
-  prefix : TokenPrefixRep out scratch (appendTokenByte (readByteReg before .dl) token)
+  «prefix» : TokenPrefixRep out scratch (appendTokenByte (readByteReg before .dl) token)
   symbols : SymbolScanRep out 0 records finish
   code : RuntimeCodeLoaded out
   queue : world.keys=key::after.keys
