@@ -45,10 +45,10 @@ theorem eval_nil_post {semantic : AssemblyLisp.EvalState} {st : State}
   have returned := eval_atom_ret_result (evalAtomZero auxiliary st)
   have result : (evalAtomNil auxiliary st).regs .ax = encodePtr (.atom 0) := by
     have word := returned.1.trans ((congrFun frame.registers .ax).trans nil)
-    simpa [encodePtr] using word
+    simpa [evalAtomNil,encodePtr] using word
   have post : AssocPost (evalAtomZero auxiliary st) (evalAtomNil auxiliary st)
       semantic.data.heap semantic.data.next (.atom 0) :=
-    ⟨eval_ret_heap prefixRep.heap,result,by decide,returned.2.1,returned.2.2.1,
+    ⟨eval_ret_heap prefixRep.heap,result,(by change (0 : Nat) < 32768; decide),returned.2.1,returned.2.2.1,
       returned.2.2.2.1,returned.2.2.2.2.1,
       (fun reg _ _ _ apartSp => returned.2.2.2.2.2.2.2.2 reg apartSp),
       returned.2.2.2.2.2.1,returned.2.2.2.2.2.2.1,returned.2.2.2.2.2.2.2.1⟩
@@ -108,7 +108,7 @@ theorem eval_symbol_execution (effects : AssemblyLisp.PrimitiveEffects)
     (es : st.segments .es = st.segments .ds) (forward : st.flags.direction = false)
     (cs : st.segments .cs = 0x7c0) (ss : st.segments .ss = 0x7c0)
     (stackLower : 512 ≤ (st.regs .sp).toNat) (stackUpper : (st.regs .sp).toNat+1 < 32768) :
-    ∀ auxiliary, ∃ (out : State) (count : Nat), ArchitectureCore.Steps (3+count) st out ∧
+    ∀ auxiliary : Bool, ∃ (out : State) (count : Nat), ArchitectureCore.Steps (3+count) st out ∧
       EvalMemoryRep semantic out ∧ AssocPost st out semantic.data.heap semantic.data.next result ∧
       AssemblyLisp.Eval effects semantic (.atom symbol) environment semantic result [] := by
   intro auxiliary
