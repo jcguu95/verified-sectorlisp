@@ -68,6 +68,7 @@ theorem assoc_reads (st : State) :
     (assoc2 st).memory = st.memory ∧ (assoc2 st).segments = st.segments ∧
     (assoc2 st).flags = st.flags := by
   assoc_read_simp
+  rfl
 
 private theorem lookup_machine_cell {st : State} {heap : Heap} {next : Nat}
     (represented : MachineHeap st heap next) {pointer car cdr : Ptr}
@@ -155,7 +156,13 @@ theorem assoc_loop_ip {st : State} (entry : st.ip = 376) :
   unfold assoc4
   simp only [assocSiteInstruction,FullCore.execute,SectorLisp.X86.execute,conditionHolds]
   rw [scanIp]
-  cases (assoc3 st).flags.zero <;> decide
+  by_cases zero : (assoc3 st).flags.zero = true
+  · rw [zero]
+    decide
+  · have falseZero : (assoc3 st).flags.zero = false := by
+      exact Bool.eq_false_of_not_eq_true zero
+    rw [falseZero]
+    decide
 
 /-- Fetch and execute all four real loop instructions. Its branch state is
 derived by the SCAS operation, not supplied as a successful-step premise. -/
@@ -199,7 +206,10 @@ theorem assoc_finish_result (st : State) :
     (assocFinish3 st).flags.interrupt = st.flags.interrupt ∧
     (assocFinish3 st).flags.trap = st.flags.trap ∧
     (∀ reg, reg ≠ .ax → reg ≠ .sp → (assocFinish3 st).regs reg = st.regs reg) := by
-  refine ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,?_⟩
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  all_goals try { simp [assocFinish1,assocFinish2,assocFinish3,assocSiteInstruction,
+    FullCore.execute,SectorLisp.X86.execute,readOperand,writeOperand,effectiveOffset,
+    setReg,setFlags,setIp,byteAluData,loadWord] }
   intro reg apartAx apartSp
   cases reg <;> simp_all [assocFinish1,assocFinish2,assocFinish3,assocSiteInstruction,
     FullCore.execute,SectorLisp.X86.execute,readOperand,writeOperand,effectiveOffset,
