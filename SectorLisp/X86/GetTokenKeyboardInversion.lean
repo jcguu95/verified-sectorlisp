@@ -5,6 +5,7 @@ namespace SectorLisp.X86
 
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
+set_option autoImplicit false
 
 /-- Independent ABI condition for every actual terminating keyboard handler
 path at this input state. It speaks only about INT/firmware/IRET/service data,
@@ -15,7 +16,7 @@ structure KeyboardFirmwareAssumption (before : State) (world : BiosWorld) : Prop
     FlagsImage before.flags image →
     ArchitectureCore.Steps firmwareCount (interruptData before (BitVec.ofNat 8 22) 2 image) exited →
     ArchitectureCore.decode (fetch exited)=some (.iret,1) →
-    BiosService (interruptData before (BitVec.ofNat 8 22) 2 image) exited world next (.keyboard key) →
+    BiosService (interruptData before (BitVec.ofNat 8 22) 2 image) exited world after (.keyboard key) →
     KeyboardFirmwareFrame before exited image
 
 /-- Reconstruct the finite firmware witness from the actual raw call.
