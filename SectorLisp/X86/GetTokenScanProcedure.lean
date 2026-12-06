@@ -24,7 +24,7 @@ theorem get_token_scan_return_forward {semantic : AssemblyLisp.EvalState} {befor
       0<result.token.length ∧ keys[result.consumed-1]?=some result.cache := by
   obtain ⟨count,stopped,after,events,steps,bios,scan⟩ := get_token_scan_forward supply ready input entry observed
   have zeroStopped : readByteReg stopped .bh=0 := by
-    unfold readByteReg
+    simp only [readByteReg,byteRegWord,byteRegHigh,ite_true]
     rw [scan.registers .bx (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     exact zero
   have suffix := get_token_scan_finish_execution scan zeroStopped
