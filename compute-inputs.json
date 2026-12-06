@@ -269,6 +269,7 @@
     ".lake/build/lib/lean/SectorLisp/WordMove.olean": "9030e8209cf4876181ede060af2423b9116713c8cd04e904e724475b41bd2ed2",
     ".lake/build/lib/lean/SectorLisp/WordProcedures.olean": "a6d8e510f12615545e30d86db01bfd40cbe274221eddd5a340cb9c657075a012",
     ".lake/build/lib/lean/SectorLisp/WordRefinement.olean": "9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701",
+    ".lake/build/lib/lean/SectorLisp/X86/ApplyBodyEntry.olean": "a921a38a3782356026e134e77167c457b312e3fbbe4fe2128944ff94b42671a0",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyDispatch.olean": "06b562ead00a2617725f02c3b7599277d889898ff3ffaf1ecc048b43d7ca2599",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyLambda.olean": "f4c906720ff835e9cb09e17ab8516db15900fbfa2104c88b34ff2d96729d6698",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyPrelude.olean": "b45c4983fafdb40de8a075cb5ecc9b7e8dc57fd5fbe7576e05b1218b689681bd",
