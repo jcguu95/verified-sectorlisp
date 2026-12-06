@@ -37,7 +37,10 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'machine-bytes-r1-v1', 'machine-state-r1-v1', 'machine-core-r1-v1',
              'machine-core-audit-r1-v1', 'machine-memory-r1-v2',
              'machine-loaded-code-r1-v3', 'machine-cons-r1-v2', 'machine-cons-audit-r1-v1',
-             'machine-heap-rep-r1-v2', 'machine-heap-rep-audit-r1-v1']:
+             'machine-heap-rep-r1-v2', 'machine-heap-rep-audit-r1-v1',
+             'machine-gc-core-r1-v1', 'machine-gc-loaded-r1-v1',
+             'machine-gc-cons-r1-v1', 'machine-gc-heap-r1-v1',
+             'machine-gc-stop-r1-v3', 'machine-gc-audit-r1-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     if name in ARCHIVES:
@@ -82,6 +85,10 @@ verify_axiom_audit('machine-cons-axiom-audit.json', {
     'machine-cons-r1-v2', 'machine-cons-audit-r1-v1'})
 verify_axiom_audit('machine-heap-axiom-audit.json', {
     'machine-heap-rep-r1-v2', 'machine-heap-rep-audit-r1-v1'})
+verify_axiom_audit('machine-gc-axiom-audit.json', {
+    'machine-gc-core-r1-v1', 'machine-gc-loaded-r1-v1',
+    'machine-gc-cons-r1-v1', 'machine-gc-heap-r1-v1',
+    'machine-gc-stop-r1-v3', 'machine-gc-audit-r1-v1'})
 verify_axiom_audit('gc-policy-int32-axiom-audit.json', {
     'gc-policy-r1-v2', 'gc-int32-r1-v1', 'gc-finite-r1-v2', 'gc-finite-audit-r1-v1'})
 verify_axiom_audit('eval-heap-axiom-audit.json', {
@@ -246,6 +253,12 @@ report = {'isolated_recovery_verified': True, 'interactive_wordmove_proof_verifi
           'machine_cons_fields_return_and_frame_kernel_checked': True,
           'machine_four_byte_heap_representation_defined': True,
           'machine_cons_lisp_alloc_refinement_verified': True,
+          'machine_gc_body_opcode_rules_kernel_checked': True,
+          'machine_gc_atom_old_cell_four_steps_kernel_checked': True,
+          'machine_gc_branch_derived_from_lisp_encoding': True,
+          'machine_gc_return_word_bounds_kernel_checked': True,
+          'machine_recursive_gc_refinement_verified': False,
+          'machine_forward_byte_move_refinement_verified': False,
           'machine_architectural_specification_audited': False,
           'machine_instruction_subset_complete': False, 'machine_cons_refinement_verified': True,
           'local_lean_execution': False, 'binary_verified': False}

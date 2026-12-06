@@ -144,11 +144,36 @@ under `.lake/references/intel8086/`, with URL and hashes in
 conditional-jump pages were visually checked against the embedded OCR.
 This reference review is not a complete architecture audit or a hardware proof.
 
-The next instruction work extends the same CPU decoder/step with the fixed GC
-path's CMP/JB, memory PUSH and arithmetic. Arithmetic updates flags: the current
-unconditional `execute_flags`/`step_flags`/`steps_flags` lemmas are valid only for
-the initial transfer/stack subset. Their scope must be restricted when the
-instruction model grows, while Cons can prove flags directly from its six
-transfer actions. Preserve these immutable checkpoint artifacts/source bundles
-when recompiling dependent modules; do not leave a flags-preservation claim for
-all extended instructions or add a semantic shortcut for GC.
+## GC instruction and stopping-path checkpoint
+
+The same CPU decoder and step now include the actual GC body's word CMP,
+unsigned conditional branches, memory PUSH and ADD/SUB. Arithmetic explicitly
+updates CF/PF/AF/ZF/SF/OF and preserves DF/IF/TF. Flag-preservation lemmas now
+require a preserving instruction; Cons proves its unchanged flags directly.
+No unconditional flags claim remains for the extended instruction set.
+
+`gc_old_refines_lisp` derives the CMP/JB decision from `gc_unsigned_test`,
+then follows four instructions fetched from the fixed loaded binary:
+CMP DI,DX at 304, JB at 306, XCHG AX,DI at 249 and RET at 250.
+For a bounded atom or cell below the mark, it returns the encoded original
+pointer, preserves the complete heap and memory and reads the original return
+word. Its explicit CS/SS and stack contract derives offset and physical
+return-word bounds. It does not assume the desired GC postcondition.
+
+Six accepted jobs recheck Core, LoadedCode, Cons and HeapRep and check Gc and
+GcAudit. Their logs contain 175 declaration dependency records, including the
+101-record aggregate audit, with only propext, Classical.choice and Quot.sound.
+The audit input is `733f8b9a2270b54b7e39724eaa41076d94f4229d`.
+Ten immutable imported/checked artifacts and that source bundle are bound by
+`evidence/machine-gc-artifact-archive.json`. Artifact names include job IDs to
+avoid the GC.olean/X86/Gc.olean collision on case-insensitive filesystems.
+Run `python3 scripts/verify-machine-gc-evidence.py`; the global verifier checks
+68 selected successful Lean jobs. Failed stopping-path proof elaboration
+attempts v1/v2 remain recorded and are excluded from accepted proofs.
+
+Earlier machine audits are checked against their archived source commits and
+artifacts; the current GC audit is checked against current source hashes.
+Recursive copying, staged pointer representation, forward REP MOVSB compaction,
+whole-GC resources, the actual evaluator and symbol/I/O/BIOS conditions remain
+open. Architectural review is still incomplete. This is a stopping-path theorem
+in the modeled CPU, not a proof of the complete binary or real hardware.
