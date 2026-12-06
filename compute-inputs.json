@@ -345,6 +345,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/CarMachine.olean": "db462827f27dba66474dac411423ec9d7df91ede8091db49915cac37e43bcced",
     ".lake/build/lib/lean/SectorLisp/X86/CdrBranch.olean": "3b97a44d19d1b67ed19d16fb8da511ff07516352bf049931a2ba76768cfd1c5a",
     ".lake/build/lib/lean/SectorLisp/X86/CdrMachine.olean": "3128946d1553b617bb216eda7981ede4011489522a9b11f1e09cdec9742499d2",
+    ".lake/build/lib/lean/SectorLisp/X86/CdrProcedurePost.olean": "0aca8e292905ba426aab214cda9b24e4d1599f44023de5e4a545a94ed2dc5ce5",
     ".lake/build/lib/lean/SectorLisp/X86/Cons.olean": "f5d24d07d17d328ce7f912c9ef94888321327f495751a67943af11bb0a8ebf3c",
     ".lake/build/lib/lean/SectorLisp/X86/ConsAudit.olean": "9cfdccd3202987e0da5ffca1104d1fd22c3a5add2671fc81cf722be21531ef10",
     ".lake/build/lib/lean/SectorLisp/X86/Core.olean": "00f68515319fec353dd5e666c5d1e10d57077fcc81341b34a8666c9961bea534",
