@@ -146,7 +146,7 @@
     "SectorLisp/X86/EvconProcedure.lean": "07c1580e2726434b6b65a1514b7db4caeb25bfd40145572e65bd37a7307a03b2",
     "SectorLisp/X86/EvconProcedureCompose.lean": "65a087257b56d1a903991bf208b84a7bddb01779da2fcdb41e86fada26188c80",
     "SectorLisp/X86/EvconReturn.lean": "d77346604b510c7ecffb19eb3d2d501ab10f4ac2b4b29a22e20fa7ec16ef5b05",
-    "SectorLisp/X86/EvconSelected.lean": "f2911d72b8bec43580ba8908db67224bf6dabddce2d84726a8f9e7ba7468d612",
+    "SectorLisp/X86/EvconSelected.lean": "3bff87c94fc1e564f225010c7ca13ecfb93622d50e352db01601bac6cd0fe483",
     "SectorLisp/X86/EvconSkip.lean": "c5381a61b05eccf0da8ab688dc96d5d115b7c232727317abccc770897f52e341",
     "SectorLisp/X86/EvlisCons.lean": "089e9cf49ca23b18d121a16938447354f7daca77ea90575dd58632c192868a0a",
     "SectorLisp/X86/EvlisDispatchFrames.lean": "77d1ea2074692b889a4eaecf34481730af3ad1b4d11a93ebc30bb5eabcda7136",
