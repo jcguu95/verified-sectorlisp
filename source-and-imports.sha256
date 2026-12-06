@@ -150,6 +150,7 @@ b120d4985943b2b909723a3246aa812e5a15575f8c82d8212c4d8f92f5e90579  .lake/build/li
 ed84045e4f875e9807eedbb7ad789782e0b5f038328cc9673a630149dba10e73  .lake/build/lib/lean/SectorLisp/X86/GcFootprint.olean
 8f559f67582c194bb762a74e64dab4402d5f681485c8ebf723b2170a616f2eb3  .lake/build/lib/lean/SectorLisp/X86/GcFrames.olean
 7d4cba4b1c7132f314feae2448d04d13ecc9557d6175cac05d608145e4421b01  .lake/build/lib/lean/SectorLisp/X86/GcMoveBytes.olean
+07f92cf19df8018888b0f6b17b34a8655c9159d1cd70c35bf7b5a00f37cd82ad  .lake/build/lib/lean/SectorLisp/X86/GcRecursionFrames.olean
 11f99afe358bb564368f2af4245b0466e57a4ec59e2114f713e1afb72abe42dd  .lake/build/lib/lean/SectorLisp/X86/GcStack.olean
 301ef79e6d67b8167cff40c45d5c33a37bcb40e67c0947910b654e9734dd5ba8  .lake/build/lib/lean/SectorLisp/X86/GcStaging.olean
 2675903ee95f0fb03ff9cba8e4f0c7c295d40b5d071fbcc794c79b6010ee6a6a  .lake/build/lib/lean/SectorLisp/X86/HeapRep.olean
