@@ -142,7 +142,7 @@ a6d8e510f12615545e30d86db01bfd40cbe274221eddd5a340cb9c657075a012  .lake/build/li
 9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701  .lake/build/lib/lean/SectorLisp/WordRefinement.olean
 6530464d4616b48531a0b6104279a026ff9eb4d7a7f953f5f8587517ca363487  .lake/build/lib/lean/SectorLisp/X86/Binary.olean
 3b73c33407040e654f72817292bff1eb0a36e16d06b6621d338be921fdaeed34  .lake/build/lib/lean/SectorLisp/X86/ByteAlu.olean
-ec9e0a565c5fec30dcba722cd354ca8f45454e7d12134a813ad0aef0724aceea  .lake/build/lib/lean/SectorLisp/X86/Cons.olean
+f5d24d07d17d328ce7f912c9ef94888321327f495751a67943af11bb0a8ebf3c  .lake/build/lib/lean/SectorLisp/X86/Cons.olean
 00f68515319fec353dd5e666c5d1e10d57077fcc81341b34a8666c9961bea534  .lake/build/lib/lean/SectorLisp/X86/Core.olean
 d640d344326a408a7c48952c8dacc9509f60ead2fbe10264919a33c3fefa52c3  .lake/build/lib/lean/SectorLisp/X86/ForwardBytes.olean
 499f6612b72c56c1e0c13e681516d996ff9e033495e58339071e05b632030ace  .lake/build/lib/lean/SectorLisp/X86/Gc.olean
