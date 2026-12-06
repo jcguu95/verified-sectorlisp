@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "sources_and_imported_artifacts": {
+    "SectorLisp/AccessAllocChecks.lean": "baa03897c3ccb0dfbd4fd20bdd6e7e2dbccc8c478d5700d459676f1959f1b21f",
     "SectorLisp/AccessChecks.lean": "c836b2367a0f062062924ed2f80e5237bde62c36fa831309be0659182abebb99",
     "SectorLisp/AccessHelpers.lean": "15ee4fceed5977db3595d22f29d209293f4b55f5e86752b3cdc1841b71c2f677",
     "SectorLisp/AccessRun.lean": "f2bdbac7efea907ea1c5210ec754116fcd93d805bd83c25baac804576bc270c4",
@@ -61,6 +62,7 @@
     "upstream/lisp.lisp": "397faeee13cdf2f951d6c5a8508c723bba8c16d25bc1660e48bf9873ac3fceb7",
     "upstream/sectorlisp.S": "c0f94ea29b69f50edc17af7e98df5905e3ad3c87e80ee14c48501dcc1f1525a1",
     ".lake/build/lib/lean/SectorLisp/AccessHelpers.olean": "695b31eeabfc6404e0a9238cd52e9c11ab9459e14a74d53258b99b4de2f5737a",
+    ".lake/build/lib/lean/SectorLisp/AccessRun.olean": "7d5c01507bbaeb08cb1499d0ec4bb90f1e2caa5179a2c382c118e514fcc2de58",
     ".lake/build/lib/lean/SectorLisp/AllocationMeter.olean": "2889cb5929a80faf5217828ff09bc807f271b8172e3aa9db75c51b6849712685",
     ".lake/build/lib/lean/SectorLisp/AtomBounds.olean": "9f37969c45191bded05b310e671f775e89087233305b4864f15aaace73802079",
     ".lake/build/lib/lean/SectorLisp/Copy.olean": "ab2a44a9cfcc36641a07c7af79bb57e587768cea89eea5f71e1a88c473a8c02b",
