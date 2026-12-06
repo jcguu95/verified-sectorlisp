@@ -140,7 +140,7 @@
     "SectorLisp/X86/EvalQuoteTail.lean": "18fd66c898e18dee03329e6c459352d76dfd4be56c7a471b81789abd9b41d1c9",
     "SectorLisp/X86/EvalTailFrame.lean": "e2c4548be6d67d5240e5c6c61f235698deec81cc8d3eba70dadbc155cac937fa",
     "SectorLisp/X86/EvconBranches.lean": "e1bc2ec26c0d817de08eb0782e5ec1972e3abe4ad19bcd3239e6ff49e053560e",
-    "SectorLisp/X86/EvconFrames.lean": "008b48099fe5897c58f159408e0fd7d5c3276655949c8e83bc2df5e73893160c",
+    "SectorLisp/X86/EvconFrames.lean": "d31ec66319764cc3d60c13640f6ae9b9b20de21d4eb40451177779b30113d3ef",
     "SectorLisp/X86/EvconPredicateBridge.lean": "aa5ed4508948dacf3772d6fe3560b9e4abecb241b9339941bb51de24e1ac4967",
     "SectorLisp/X86/EvconPrelude.lean": "9076949b5f4dcfb19d772ec28f5d733615a45cf94abfb692fb3044b128649357",
     "SectorLisp/X86/EvconProcedure.lean": "07c1580e2726434b6b65a1514b7db4caeb25bfd40145572e65bd37a7307a03b2",
