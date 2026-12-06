@@ -283,6 +283,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EvalPrintEqFixtureData.olean": "bb5f05baf651394b85f1ff85dec53e18defe2d89c22c706f7200f68233d05ad8",
     ".lake/build/lib/lean/SectorLisp/X86/EvalPrintEqFixtureDirect.olean": "64e552ab9ee92692baed1d310647c2c9bcba9a914c856a18de6dd52b2207688a",
     ".lake/build/lib/lean/SectorLisp/X86/EvalPrintEqLogicalMismatch.olean": "f11dc03fca8db96af9dce04bf85eb0b1a45efda70dea44f3263f01b7c6df2008",
+    ".lake/build/lib/lean/SectorLisp/X86/EvalPrintEqLogicalUnique.olean": "4d60bf5c26e8f9fbf40f62c33def5d549b89410644f5b3e48bbcd9326dc5a3d0",
     ".lake/build/lib/lean/SectorLisp/X86/FixedRuntimeSites.olean": "1bc0feaefbfd8bed9853c00de075173e159bc7bc74ae743d14f4d5101d349679",
     ".lake/build/lib/lean/SectorLisp/X86/ForwardBytes.olean": "d640d344326a408a7c48952c8dacc9509f60ead2fbe10264919a33c3fefa52c3",
     ".lake/build/lib/lean/SectorLisp/X86/FullCore.olean": "32d8e02a182a61223a64dc21e5c045ce973fbf3c0dd9e82b2044a1e0bbd51869",
