@@ -22,10 +22,20 @@ def carBranchSite : CarBranchSite → BuiltinSite
   | .carCompare => .carCompare
   | .carBranch => .carBranch
 
+private theorem car_ip_frame (st : State) (target : Word) : PairlisControlFrame st (setIp st target) :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+private theorem car_compare_frame (st : State) (value : Byte) (target : Word) :
+    PairlisControlFrame st (byteAluData (setIp st target) .cmp .al value) := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+private theorem car_branch_data_frame (st : State) (condition : Condition) (offset : Word) (length : Nat) :
+    PairlisControlFrame st (execute (.branch condition offset) length st) := by
+  simp only [execute]
+  split <;> exact car_ip_frame st _
+
 private theorem car_branch_site_frame (site : CarBranchSite) (st : State) :
     PairlisControlFrame st (RuntimeCore.execute false (builtinSiteInstruction (carBranchSite site)) 2 st) := by
-  cases site <;> simp only [carBranchSite,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  all_goals first | exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩ | (split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩)
+  cases site <;> first | exact car_compare_frame st _ _ | exact car_branch_data_frame st _ _ _
 
 def carBranch1 (st : State) := RuntimeCore.execute false (builtinSiteInstruction .printCompare) 2 st
 
@@ -83,27 +93,27 @@ theorem car_branch_ips {st : State} (word : st.regs .ax = 34) (entry : st.ip = 2
   have ip1 : (carBranch1 st).ip = 262 := by
     unfold carBranch1
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [entry] <;> decide
+    rw [entry] <;> simp [byteAluData,setIp] <;> decide
   have ip2 : (carBranch2 st).ip = 264 := by
     unfold carBranch2
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero1,setIp]
-    rw [ip1] <;> decide
+    rw [ip1] <;> simp [byteAluData,setIp] <;> decide
   have ip3 : (carBranch3 st).ip = 266 := by
     unfold carBranch3
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [ip2] <;> decide
+    rw [ip2] <;> simp [byteAluData,setIp] <;> decide
   have ip4 : (carBranch4 st).ip = 268 := by
     unfold carBranch4
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero3,setIp]
-    rw [ip3] <;> decide
+    rw [ip3] <;> simp [byteAluData,setIp] <;> decide
   have ip5 : (carBranch5 st).ip = 270 := by
     unfold carBranch5
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [ip4] <;> decide
+    rw [ip4] <;> simp [byteAluData,setIp] <;> decide
   have ip6 : (carBranch6 st).ip = 385 := by
     unfold carBranch6
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero5,setIp]
-    rw [ip5] <;> decide
+    rw [ip5] <;> simp [byteAluData,setIp] <;> decide
   exact ⟨ip1,ip2,ip3,ip4,ip5,ip6⟩
 
 /-- The six comparisons/branches retain all registers, actual caller bytes
