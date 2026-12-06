@@ -15,6 +15,8 @@ def digest(path):
 
 pins = {str(p.relative_to(root)): digest(p) for p in sources}
 (root / 'source-pins.sha256').write_text(''.join(f'{h}  {p}\n' for p, h in pins.items()))
+# Load immutable receipts once; each artifact uses the same provenance set.
+receipts = [json.loads(p.read_text()) for p in (root / 'evidence').glob('*-receipt.json')]
 for artifact in sorted((root / '.lake/build/lib/lean/SectorLisp').rglob('*.olean')):
     # Only use artifacts whose successful receipt binds the current source.
     rel = str(artifact.relative_to(root))
@@ -22,7 +24,6 @@ for artifact in sorted((root / '.lake/build/lib/lean/SectorLisp').rglob('*.olean
     if source not in pins:
         continue
     artifact_hash = digest(artifact)
-    receipts = [json.loads(p.read_text()) for p in (root / 'evidence').glob('*-receipt.json')]
     if any(r.get('state') == 'succeeded' and r.get('source_path') == source
            and r.get('source_sha256') == pins[source]
            and r.get('artifact_sha256') == artifact_hash for r in receipts):
