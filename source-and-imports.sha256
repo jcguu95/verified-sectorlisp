@@ -239,6 +239,7 @@ f1f5fb62e33ef880d57a4574cfa65382ce89005c83fddd49ec697e7d20e47842  .lake/build/li
 47c9e4afbcf28072b36e838cbf1a1877c9aa9e247b0a5940b2c461005528ceb3  .lake/build/lib/lean/SectorLisp/MixedExample.olean
 b2bf674e13a2493a4366b1d47c1d7b24eb768252ed702d21d133c287d22a9dfc  .lake/build/lib/lean/SectorLisp/MixedGC.olean
 da17741146e40c00b2df3c558bc769dbb5caeb443a38503e5c7c7d538f67bbbd  .lake/build/lib/lean/SectorLisp/MoveEvents.olean
+b1db99c151820035641ffd988e26d6886c576aabddf4c4586ba11e5bcc99af5d  .lake/build/lib/lean/SectorLisp/PairlisBudget.olean
 314a5df857c3f33b30d7302af6e20dcc3572907c7001fb6c3b83dfc3509791c9  .lake/build/lib/lean/SectorLisp/RecursiveExample.olean
 416107fd236b282080b77b43a3941b5b486d7191707596b0d783ecf547a62b0d  .lake/build/lib/lean/SectorLisp/RecursiveGC.olean
 eabb33f5575bfa9331d6c4da6111eb244972122ab7d146afba22d7d5032471a3  .lake/build/lib/lean/SectorLisp/Resources.olean
