@@ -74,6 +74,7 @@ b9e79b4160fc2c69aada2c367a1d679dca896776f812f57917f3c9b6c3a04d4f  .lake/build/li
 789384a8ed1dd16eb739e9930bfea6dd573b405707c1b246f99145caf7e72748  .lake/build/lib/lean/SectorLisp/RightGC.olean
 b39a0da9d94759d8d3aedb10507d52b65da5f44da0b85dd479625dfdbef850e1  .lake/build/lib/lean/SectorLisp/Staging.olean
 4e107dbf17e1503feb7fba2a5ac3de0d4310ecea04aa391217ab5174535c34c2  .lake/build/lib/lean/SectorLisp/StagingExample.olean
+2ad685f34ecba3a10d46945adede5df15fd3761c892433bca196d29d55bc7430  .lake/build/lib/lean/SectorLisp/WordAtoms.olean
 a3911e8a42b1862c5d849f59d7b2ca2268d2c1ceac2716423542b103ab2ce1f2  .lake/build/lib/lean/SectorLisp/WordBasic.olean
 e6621c4743e91ce7d2fb1cd7bfcf6538fcb09e63910b235b1cd8a03459a61be2  .lake/build/lib/lean/SectorLisp/WordExample.olean
 8a5bc38d028deea2c2b5bc9655d08a04d93b3eeb6a74d26dc0aeef1bae3bf8ab  .lake/build/lib/lean/SectorLisp/WordMemory.olean
