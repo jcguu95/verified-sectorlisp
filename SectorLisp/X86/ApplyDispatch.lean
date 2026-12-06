@@ -58,10 +58,14 @@ theorem apply_test_flags (auxiliary : Bool) (st : State) :
 
 theorem apply_dispatch_frame (auxiliary : Bool) (st : State) :
     PairlisControlFrame st (applyDispatch auxiliary st) := by
-  unfold applyDispatch applyTest
+  unfold applyDispatch
   simp only [applyDispatchSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute]
-  split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  by_cases branch : conditionHolds (applyTest auxiliary st).flags .notSign = true
+  · simp only [if_pos branch]
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  · simp only [if_neg branch]
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem apply_test_ip {st : State} (auxiliary : Bool) (entry : st.ip = 334) :
     (applyTest auxiliary st).ip = 336 := by
@@ -76,7 +80,7 @@ theorem apply_dispatch_ip {st : State} (auxiliary : Bool) (entry : st.ip = 334) 
   simp only [applyDispatchSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute,conditionHolds]
   rw [apply_test_ip auxiliary entry]
-  cases (applyTest auxiliary st).flags.sign <;> decide
+  by_cases sign : (applyTest auxiliary st).flags.sign = true <;> simp_all [setIp]
 
 theorem apply_dispatch_steps {st : State} (loaded : RuntimeCodeLoaded st)
     (entry : st.ip = 334) (auxiliary : Bool) :
