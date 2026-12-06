@@ -53,7 +53,7 @@ theorem example_input_matches : Matches exampleState exampleHeap := by
 macro "example_words" : tactic => `(tactic| (
   simp [Fields, exampleOutput, exampleScratch, exampleResult, exampleArguments, exampleTail,
     exampleState, exampleState6, exampleState5, exampleState4, exampleState3,
-    exampleState2, exampleState1, exampleState0, alloc, wordCons, store, frontier, move]
+    exampleState2, exampleState1, exampleState0, alloc, wordCons, store, frontier, move, Lisp.cBuiltins]
 ))
 
 theorem example_eval_runs : Eval Lisp.cBuiltins exampleState (-14) 0 exampleOutput (-16) [] := by
@@ -70,7 +70,7 @@ theorem example_eval_runs : Eval Lisp.cBuiltins exampleState (-14) 0 exampleOutp
   have applied : Apply Lisp.cBuiltins exampleArguments 41 (-18) 0 exampleResult (-20) [] :=
     .cons (p := 4) (tail := -16) (q := 0) (rest := 0) (by example_words) (by example_words)
   have gc : GcRun 7 (frontier 7 - exampleResult.cx) exampleResult.memory exampleResult.cx (-20)
-      exampleScratch _ 2 := by
+      exampleScratch [.read (-20) 4, .read (-19) 0, .write (-21) 0, .write (-22) 4] 2 := by
     have car : exampleResult.memory (-20) = 4 := by example_words
     have cdr : exampleResult.memory (-19) = 0 := by example_words
     apply GcRun.carFirst (by change (-20 : Int) < -14; decide)
@@ -101,7 +101,8 @@ theorem example_output_tree :
   have cdr : exampleOutput.memory (-15) = 0 := by example_words
   apply CRepresents.cons (by decide)
   · rw [car]; exact .atom 4
-  · rw [cdr]; exact .atom 0
+  · change CRepresents exampleOutput.memory (exampleOutput.memory (-15)) (.atom 0)
+    rw [cdr]; exact .atom 0
 
 theorem example_exact_result :
     ∃ h', Lisp.Eval Lisp.cBuiltins exampleHeap (.cell 6) (.atom 0) h' (.cell 7) [] ∧
