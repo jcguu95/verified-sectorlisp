@@ -224,7 +224,7 @@ theorem runtime_fixed_action {st out : State} (loaded : RuntimeCodeLoaded st)
   have countBound : fixedSiteLength site ≤ 6 := by
     cases site with
     | base site => cases site <;> decide
-    | interrupt site => decide
+    | interrupt site => cases site <;> decide
   have codeBound : fixedSiteOffset site+fixedSiteLength site ≤ 471 := by
     cases site with
     | base site => cases site <;> decide

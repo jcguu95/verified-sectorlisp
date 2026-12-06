@@ -102,6 +102,7 @@ mutual
       EvalState → Ptr → Ptr → EvalState → Ptr → List X86.BiosEvent → Prop where
     | nil (st environment) : Evlis effects st (.atom 0) environment st (.atom 0) []
     | cons {st st1 st2 arguments expression savedTail environment value values ev1 ev2} :
+        arguments ≠ .atom 0 →
         fetch st arguments = some (expression,savedTail) →
         Eval effects st expression environment st1 value ev1 →
         Evlis effects st1 savedTail environment st2 values ev2 →
