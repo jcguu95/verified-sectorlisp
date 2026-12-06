@@ -14,7 +14,7 @@ def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(name): return json.loads((root/name).read_text())
 allowed={'propext','Classical.choice','Quot.sound'}
 prefix=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging'
-assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes','machine-gc-continue','machine-gc-finish','machine-byte-alu','machine-gc-footprint'}
+assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes','machine-gc-continue','machine-gc-finish','machine-byte-alu','machine-gc-footprint','machine-gc-recursion-frames'}
 archive=read('evidence/'+prefix+'-artifact-archive.json')
 main=read('evidence/'+archive['main_job']+'-receipt.json')
 snapshot_tar=subprocess.check_output(['git','archive',main['repo_head'],'SectorLisp'],cwd=root)
@@ -69,7 +69,7 @@ for a in archive['artifacts']:
     data=snapshot_files[a['source_path']]
     assert hashlib.sha256(data).hexdigest()==a['source_sha256']
 mainRecords=next(r for r in records if r['job_id']==archive['main_job'])['declarations']
-assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':6,'machine-runtime-gc':11,'machine-forward-bytes':16,'machine-gc-move-bytes':5,'machine-gc-continue':10,'machine-gc-finish':8,'machine-byte-alu':13,'machine-gc-footprint':5}[prefix]
+assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':6,'machine-runtime-gc':11,'machine-forward-bytes':16,'machine-gc-move-bytes':5,'machine-gc-continue':10,'machine-gc-finish':8,'machine-byte-alu':13,'machine-gc-footprint':5,'machine-gc-recursion-frames':13}[prefix]
 (root/('evidence/'+prefix+'-axiom-audit.json')).write_text(json.dumps(records,indent=2)+'\n')
 report={'fixed_binary_sha256':sha(root/'machine/sectorlisp.bin'),
 'historical_receipt_import_closure_verified':True,
@@ -165,10 +165,18 @@ elif prefix=='machine-byte-alu':
     'byte_alu_preserves_memory_segments_control_flags':True,
     'byte_alu_opcode_decoder_executor_connected':False,
     'contract':'Shared State byte register halves; exact ADD/SUB/CMP eight-bit result and six defined flags; no TEST/XOR undefined-AF treatment; Core wiring remains required'})
-else:
+elif prefix=='machine-gc-footprint':
     report.update({'word_store_both_sides_byte_frame_kernel_checked':True,
     'stack_store_lower_and_upper_byte_frames_kernel_checked':True,
     'cons_exact_four_byte_interval_frame_kernel_checked':True,
     'contract':'Concrete StackWordLayout/ConsLayout; two-sided half-open physical write intervals; lower symbol bytes protected when symbolEnd<=stackFloor; full recursive footprint remains required'})
+else:
+    report.update({'recursive_postcondition_interface_defined':True,
+    'old_runtime_path_full_postcondition_kernel_checked':True,
+    'gc_phase_two_sided_byte_intervals_kernel_checked':True,
+    'gc_direction_flag_and_environment_frames_kernel_checked':True,
+    'caller_words_reconstructed_from_byte_frames':True,
+    'symbol_and_source_bytes_follow_from_full_postcondition_frame':True,
+    'contract':'Full two-interval GC footprint is a postcondition to be derived by whole recursion; old path and exact car/cdr/finish local intervals checked; full recursive induction not yet proved'})
 (root/('evidence/'+prefix+'-verification.json')).write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

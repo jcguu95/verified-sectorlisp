@@ -44,7 +44,9 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'machine-gc-staging-r1-v2', 'machine-gc-stack-r1-v2',
              'machine-runtime-code-r1-v2', 'machine-gc-enter-r1-v2',
              'machine-gc-frames-r1-v4', 'machine-runtime-gc-r1-v1',
-             'machine-forward-bytes-r1-v3']:
+             'machine-forward-bytes-r1-v3', 'machine-gc-move-bytes-r1-v2',
+             'machine-gc-continue-r1-v2', 'machine-gc-finish-r1-v2',
+             'machine-byte-alu-r1-v1', 'machine-gc-footprint-r1-v2']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     if name in ARCHIVES:
@@ -94,7 +96,8 @@ verify_axiom_audit('machine-gc-axiom-audit.json', {
     'machine-gc-cons-r1-v1', 'machine-gc-heap-r1-v1',
     'machine-gc-stop-r1-v3', 'machine-gc-audit-r1-v1'})
 for prefix in ['machine-gc-staging', 'machine-gc-stack', 'machine-runtime-code',
-               'machine-gc-enter', 'machine-gc-frames', 'machine-runtime-gc', 'machine-forward-bytes']:
+               'machine-gc-enter', 'machine-gc-frames', 'machine-runtime-gc', 'machine-forward-bytes',
+               'machine-gc-move-bytes','machine-gc-continue','machine-gc-finish','machine-byte-alu','machine-gc-footprint']:
     phase_archive = json.loads((root / 'evidence' / (prefix + '-artifact-archive.json')).read_text())
     verify_axiom_audit(prefix + '-axiom-audit.json', {a['job_id'] for a in phase_archive['artifacts']})
 
