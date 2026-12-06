@@ -143,3 +143,12 @@ under `.lake/references/intel8086/`, with URL and hashes in
 `evidence/intel-8086-manual.json`. Selected address, transfer, comparison and
 conditional-jump pages were visually checked against the embedded OCR.
 This reference review is not a complete architecture audit or a hardware proof.
+
+The next instruction work extends the same CPU decoder/step with the fixed GC
+path's CMP/JB, memory PUSH and arithmetic. Arithmetic updates flags: the current
+unconditional `execute_flags`/`step_flags`/`steps_flags` lemmas are valid only for
+the initial transfer/stack subset. Their scope must be restricted when the
+instruction model grows, while Cons can prove flags directly from its six
+transfer actions. Preserve these immutable checkpoint artifacts/source bundles
+when recompiling dependent modules; do not leave a flags-preservation claim for
+all extended instructions or add a semantic shortcut for GC.
