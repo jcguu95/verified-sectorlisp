@@ -35,11 +35,11 @@ theorem scan_token_lexeme {pending : Byte} {token : List Byte}
           by_cases space : pending.toNat≤32
           · simpa only [appendTokenByte,if_pos space] using nameBytes
           · have oldName : 41<pending.toNat := by
-              by_contra bounded
-              have short : pending.toNat≤41 := by omega
-              have stop : tokenDecisionTarget pending (normalizeEchoByte key.ascii)=118 := by
-                simp only [tokenDecisionTarget,if_neg space,if_pos short]
-              exact (by decide : (118 : Word)≠88) (stop.symm.trans keepScanning)
+              by_cases short : pending.toNat≤41
+              · have stop : tokenDecisionTarget pending (normalizeEchoByte key.ascii)=118 := by
+                  simp only [tokenDecisionTarget,if_neg space,if_pos short]
+                exact False.elim ((by decide : (118 : Word)≠88) (stop.symm.trans keepScanning))
+              · omega
             intro byte member
             simp only [appendTokenByte,if_neg space,List.mem_append,List.mem_singleton] at member
             rcases member with old | sameByte
@@ -73,7 +73,7 @@ theorem scan_token_lexeme {pending : Byte} {token : List Byte}
       rw [appendTokenByte,if_neg notSpace]
       by_cases short : pending.toNat≤41
       · apply Or.inl
-        exact ⟨pending,by rw [shortPending short]; rfl,by omega,short⟩
+        exact ⟨pending,by simpa only [shortPending short,List.nil_append],by omega,short⟩
       · apply Or.inr
         refine ⟨by simp only [List.length_append,List.length_singleton]; omega,?_⟩
         intro byte member
