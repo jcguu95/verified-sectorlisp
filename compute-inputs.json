@@ -284,6 +284,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/ApplyPrelude.olean": "b45c4983fafdb40de8a075cb5ecc9b7e8dc57fd5fbe7576e05b1218b689681bd",
     ".lake/build/lib/lean/SectorLisp/X86/ArchitectureCore.olean": "19eda9c86757cde21d6d0cead159c402e24ba55733559d168d1c1ee3ed2ebced",
     ".lake/build/lib/lean/SectorLisp/X86/AssemblyFrame.olean": "6d3fc4c534b05b2c991b6e86f42500692ede7f0f1e9cca55702da5bf9a6166a6",
+    ".lake/build/lib/lean/SectorLisp/X86/AssemblyHeapRep.olean": "1189a81ff2c24608eda6edacbc5b8626d9f523dd387f8297ce502fda04298ff5",
     ".lake/build/lib/lean/SectorLisp/X86/AssemblyRep.olean": "6ba698362d9c2db8e0e159eb87a468e5947b0a85463bac82199f14b233de5a19",
     ".lake/build/lib/lean/SectorLisp/X86/AssocMachine.olean": "0dbbd51d394dbe73ef03c6c6abc421e6f4664b8120912131f839e56555db5694",
     ".lake/build/lib/lean/SectorLisp/X86/AssocRefinement.olean": "72762a99b7426c409f2a2525cd5711238520742036d925a982176cc7ba95ca6f",
