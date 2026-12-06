@@ -121,7 +121,7 @@
     "SectorLisp/X86/EvalAtomDispatch.lean": "f883e818ecab70d339fdaa59b5a042af83df686a4eab6f4a736323d0c17dcd61",
     "SectorLisp/X86/EvalAtomProcedure.lean": "2e8fa673072eaa20fcd519867444251a22f9f82ca1a5e2ae52425a869978d33a",
     "SectorLisp/X86/EvalAtomRefinement.lean": "e1f0b0f0f71aa638eef8f54b2945c57e274e8f3f3df8db4024894fd18b00be8f",
-    "SectorLisp/X86/EvalCellDispatch.lean": "59c1d9ae301f5dc7cde052babf247781f069cdf6ca581e5c401754d87ea17bdf",
+    "SectorLisp/X86/EvalCellDispatch.lean": "2a5ddfb33e93362c34b82585032f41fd89281402a9e05759a4b6288dd8be41a0",
     "SectorLisp/X86/EvalCellHeader.lean": "085add9c63b2d8bac3db12747768c28ef971be54fae0d0e4a11413bb28f9e6cb",
     "SectorLisp/X86/EvalCondDispatch.lean": "6b49ae42ac0fa41b893b3a3ef1eecd1af7b105d7e207bd81fbb613c9a83fe929",
     "SectorLisp/X86/EvalEvlisBridge.lean": "fd02b5f0e148db020d451a50ab4358d9c0798adcda94102bdff628e8a26b5f7e",
