@@ -303,6 +303,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/LogicData.olean": "9abb40a9a403672b065ed6b9b435858c83714f5c4ce4078a648ba2a2e8a25d7c",
     ".lake/build/lib/lean/SectorLisp/X86/Memory.olean": "6c3bab9b12cd9f85e22a4405f34bee748d9b29f196c16e740ad7b8c12cd9c155",
     ".lake/build/lib/lean/SectorLisp/X86/PairlisBody.olean": "c4544e17db58e22253cc8915f6280ea57343b8b89cc525d873f6dae3f3539a34",
+    ".lake/build/lib/lean/SectorLisp/X86/PairlisBytes.olean": "6539fe20e32fafca8e93fba493e52efaaa1619cc74bcc766d1ef5659ae7178ec",
     ".lake/build/lib/lean/SectorLisp/X86/PairlisFirstCons.olean": "8042f3465ba0032df599fee5b612159fe8eda5d79f9a2bb9454213fe29fe6633",
     ".lake/build/lib/lean/SectorLisp/X86/PairlisFrames.olean": "43a2cb7d799aae1b2c78e9c492a5963ad4fe3497924210336fa8f99d930dfc29",
     ".lake/build/lib/lean/SectorLisp/X86/PairlisIteration.olean": "2ee2abf695942b3870b5f35b092a91ee978bcb17b8d55e7b057285a9d2f7d542",
