@@ -1,11 +1,13 @@
 """Check immutable historical machine artifacts against their receipt source commits."""
 import hashlib
+from functools import lru_cache
 import json
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+@lru_cache(maxsize=None)
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -39,4 +41,17 @@ ARCHIVES = {
     'machine-cons-audit-r1-v1':'machine-cons-artifact-archive.json',
     'machine-heap-rep-r1-v2':'machine-heap-artifact-archive.json',
     'machine-heap-rep-audit-r1-v1':'machine-heap-artifact-archive.json',
+    'machine-gc-core-r1-v1':'machine-gc-artifact-archive.json',
+    'machine-gc-loaded-r1-v1':'machine-gc-artifact-archive.json',
+    'machine-gc-cons-r1-v1':'machine-gc-artifact-archive.json',
+    'machine-gc-heap-r1-v1':'machine-gc-artifact-archive.json',
+    'machine-gc-stop-r1-v3':'machine-gc-artifact-archive.json',
+    'machine-gc-audit-r1-v1':'machine-gc-artifact-archive.json',
+    'machine-gc-staging-r1-v2':'machine-gc-staging-artifact-archive.json',
+    'machine-gc-stack-r1-v2':'machine-gc-stack-artifact-archive.json',
+    'machine-runtime-code-r1-v2':'machine-runtime-code-artifact-archive.json',
+    'machine-gc-enter-r1-v2':'machine-gc-enter-artifact-archive.json',
+    'machine-gc-frames-r1-v4':'machine-gc-frames-artifact-archive.json',
+    'machine-runtime-gc-r1-v1':'machine-runtime-gc-artifact-archive.json',
+    'machine-forward-bytes-r1-v3':'machine-forward-bytes-artifact-archive.json',
 }

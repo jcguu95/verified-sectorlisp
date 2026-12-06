@@ -23,9 +23,7 @@ records = []
 for job in jobs:
     r = read('evidence/'+job+'-receipt.json')
     assert r['state']=='succeeded' and r['exit_code']==0
-    assert sha(root/r['source_path'])==r['source_sha256']
-    assert sha(root/r['artifact_path'])==r['artifact_sha256']
-    source_text=(root/r['source_path']).read_text()
+    source_text=verify_historical(r,'machine-gc-artifact-archive.json')
     path = root/('evidence/'+job+'-log.log')
     assert sha(path)==r['output_sha256']
     text = path.read_text()
@@ -46,7 +44,7 @@ assert {a['job_id'] for a in saved['artifacts']}==set(jobs+imports)
 for item in saved['artifacts']:
     r=read('evidence/'+item['job_id']+'-receipt.json')
     assert sha(root/item['path'])==item['sha256']==r['artifact_sha256']
-    assert sha(root/r['source_path'])==r['source_sha256']
+    historical_source(r)
 bundle=saved['source_bundle']
 assert sha(root/bundle['path'])==bundle['sha256']
 assert subprocess.check_output(['git','bundle','list-heads',bundle['path']],cwd=root,text=True).strip()==bundle['heads']
@@ -54,6 +52,7 @@ audit=read('evidence/'+jobs[-1]+'-receipt.json')
 assert bundle['heads']==audit['repo_head']+' HEAD'
 (root/'evidence/machine-gc-axiom-audit.json').write_text(json.dumps(records,indent=2)+'\n')
 report={'fixed_binary_sha256':base['fixed_binary_sha256'],
+    'historical_receipt_artifacts_verified':True,
     'gc_body_opcode_rules_kernel_checked':True,
     'add_sub_cmp_defined_status_flags_modeled':True,
     'flags_preservation_restricted_to_preserving_instructions':True,
