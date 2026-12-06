@@ -5,6 +5,8 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 20000000
 
+private theorem evlis_tail_frame_word_two : (2 : Word) = BitVec.ofNat 16 2 := by decide
+
 /-- Both setup stores retain the complete heap-aware evaluator memory and BP
 cache; the state-indexed MachineHeap is rebuilt at the actual call state. -/
 theorem evlis_tail_prep_eval_memory {semantic : AssemblyLisp.EvalState} {st : State}
@@ -16,7 +18,7 @@ theorem evlis_tail_prep_eval_memory {semantic : AssemblyLisp.EvalState} {st : St
   have execution := evlis_tail_prep_execution rep.heap loaded entry cs ss lower upper
   have frame := evlis_tail_prep_frame st
   refine ⟨execution.2.2.1,?_,frame.2.2.2.2.2.1.trans rep.cache⟩
-  apply atomic_fields_frame rep.atomic rep.heap.ds (congrFun frame.2.2.2.2.2.2.1 .ds) ?_
+  refine atomic_fields_frame (after := evlisTailPrep3 st) rep.atomic rep.heap.ds (congrFun frame.2.2.2.2.2.2.1 .ds) ?_ ?_
   · intro symbol car cdr found distance bounded
     have bound := (rep.atomic symbol car cdr found).1
     have below := atomicBelow symbol car cdr found
@@ -36,6 +38,7 @@ theorem evlis_tail_prep_saved_head {st : State} (entry : st.ip = 234) (ss : st.s
     (lower : 514 ≤ (st.regs .sp).toNat) (upper : (st.regs .sp).toNat+3 < 32768) :
     loadWord (evlisTailPrep3 st) .ss (st.regs .sp) = st.regs .ax := by
   have offset := word_decrement_toNat (st.regs .sp) 2 (by omega)
+  rw [← evlis_tail_frame_word_two] at offset
   have first : (physical (st.segments .ss) (st.regs .sp)).toNat = 31744+(st.regs .sp).toNat := by
     rw [ss,physical_boot_toNat]
   have second : (physical (st.segments .ss) (st.regs .sp-2)).toNat = 31744+((st.regs .sp).toNat-2) := by
