@@ -78,7 +78,7 @@
     "SectorLisp/X86/AssemblyRep.lean": "2a4fc69b01ab7e0cc9aa237f62121b7b6820b6345f19c5a32ea2596a0878d0a8",
     "SectorLisp/X86/AssocMachine.lean": "81140e71c9d0cc70c6567d219d484e57dfd26c7c9b79d0f9f856859fde6f3ccf",
     "SectorLisp/X86/AssocRefinement.lean": "a4f6bb34f0b21e9baf1c382caff6eb568a8453678d5efd7f3092fbb5740c9daf",
-    "SectorLisp/X86/AssocUniformBudget.lean": "813c8557b2f85ff97b95595d987f733d80354c8bdaf2b22f2e7936692708a228",
+    "SectorLisp/X86/AssocUniformBudget.lean": "2be5a5c818b4f168319c887ef4b0bf8f294755506447651fcdf9fed4843cb148",
     "SectorLisp/X86/AtomTailMachine.lean": "4701a963f85828bc92c71794bc78f60d195b387812d58ba1f3c779b3c807c212",
     "SectorLisp/X86/AtomTailRefinement.lean": "e53fdb1724d9672df9f7122043bb681981d354d6075e6b8f7037067410d11dee",
     "SectorLisp/X86/Binary.lean": "9bc635b7055ddc67a50e11879c192181d776be275c9ad3f75adb964ce3e72b53",
