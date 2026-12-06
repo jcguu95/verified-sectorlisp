@@ -183,6 +183,7 @@ theorem evlis_nonempty_procedure_of_callees (effects : AssemblyLisp.PrimitiveEff
     intro zero
     apply nonNil
     apply encodePtr_injective rep.heap.capacity itemsBound nilBound
+    rw [show (0 : Word) = BitVec.ofNat 16 0 from by decide] at zero
     simpa only [encodePtr] using itemsWord.symm.trans zero
   have continuation : ∀ auxiliary : Bool,
       ∃ out : State, ArchitectureCore.Steps (3+(headSteps+(3+(tailSteps+7)))) (evlisDispatch auxiliary before) out ∧
