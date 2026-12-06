@@ -21,7 +21,7 @@ structure TokenLoopPrefixPost (semantic : AssemblyLisp.EvalState) (before out : 
   entry : out.ip=98
   function : out.regs .ax=0
   represented : EvalMemoryRep semantic out
-  prefix : TokenPrefixRep out scratch (appendTokenByte (readByteReg before .dl) token)
+  «prefix» : TokenPrefixRep out scratch (appendTokenByte (readByteReg before .dl) token)
   symbols : SymbolScanRep out 0 records finish
   destination : out.regs .di=BitVec.ofNat 16 (scratch+(appendTokenByte (readByteReg before .dl) token).length)
   savedCharacter : out.regs .si=if (readByteReg before .dl).toNat≤32 then before.regs .si else (getTokenLoopLook before).regs .ax
