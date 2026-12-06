@@ -56,6 +56,7 @@ theorem evcadr_result (st : State) :
     (evCadr3 st).segments = st.segments ∧
     (evCadr3 st).flags = st.flags := by
   evcadr_simp
+  constructor <;> rfl
 
 theorem evcadr_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st.ip = 404) :
     FullCore.Steps 3 st (evCadr3 st) ∧ ArchitectureCore.Steps 3 st (evCadr3 st) ∧
