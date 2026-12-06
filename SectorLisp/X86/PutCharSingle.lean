@@ -7,10 +7,10 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 24000000
 
-structure PutCharSinglePost (before out : State) (request : TeletypeRequest) (world after : BiosWorld) : Prop where
-  request : request=teletypeRequest before
+structure PutCharSinglePost (before out : State) (requestData : TeletypeRequest) (world after : BiosWorld) : Prop where
+  request : requestData=teletypeRequest before
   queue : after.keys=world.keys
-  teletype : after.teletype=world.teletype++[request]
+  teletype : after.teletype=world.teletype++[requestData]
   returned : out.ip=loadWord before .ss (before.regs .sp)
   stack : out.regs .sp=before.regs .sp+2
   accumulator : out.regs .ax=before.regs .dx
@@ -75,9 +75,9 @@ theorem put_char_single_execution {st exited : State} {image : Word} {firmwareCo
       ((congrFun biosPost.registers reg).trans (moved.2.2.2.2.2 reg notAx))
   have bytes : ∀ point : Address, PutCharBootProtected st point →
       (putCharReturn (iretData exited)).memory point=st.memory point := by
-    intro point protected
+    intro point protection
     rw [tailPost.memory]
-    exact biosPost.bytes point protected
+    exact biosPost.bytes point protection
   have post : PutCharSinglePost st (putCharReturn (iretData exited)) request world after :=
     ⟨biosPost.request.trans moved.2.1,biosPost.queue,biosPost.teletype,
       tailPost.returned.trans oldCaller,
