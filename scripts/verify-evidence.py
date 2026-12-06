@@ -233,6 +233,10 @@ report = {'isolated_recovery_verified': True, 'interactive_wordmove_proof_verifi
           'evaluator_semantics_verified': False, 'symbols_io_verified': False,
           'c_compiler_verified': False, 'recursion_stack_verified': False,
           'fixed_8086_binary_pinned': True, 'cons_opcode_decoding_kernel_checked': True,
+          'machine_loaded_code_fetch_kernel_checked': True,
+          'machine_cons_six_steps_kernel_checked': True,
+          'machine_cons_resource_separation_derived': True,
+          'machine_cons_fields_return_and_frame_kernel_checked': True,
           'machine_instruction_subset_complete': False, 'machine_cons_refinement_verified': False,
           'local_lean_execution': False, 'binary_verified': False}
 (root / 'evidence' / 'verification.json').write_text(json.dumps(report, indent=2) + '\n')
