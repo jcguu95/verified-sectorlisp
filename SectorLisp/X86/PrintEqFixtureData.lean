@@ -84,10 +84,15 @@ theorem print_eq_fixture_memory_rep : EvalMemoryRep printEqFixtureSemantic print
     · intro address car cdr found
       have entry := heap_entry found
       rw [entry.2.1,entry.2.2]
-      exact ⟨by decide,by decide⟩
+      constructor
+      · change 47 < 32768
+        decide
+      · change 0 < 32768
+        decide
     · intro address car cdr found
       have entry := heap_entry found
       rw [entry.1,entry.2.1,entry.2.2]
+      unfold MachineCell
       decide
   exact ⟨heap,runtime_nil_atomic_fields (runtimeCode_of_image print_eq_fixture_image) rfl rfl 1,rfl⟩
 
