@@ -83,13 +83,15 @@ theorem intern_token_first_mismatch {st : State} {scratch symbol : Nat}
     exact namesDifferent (intern_token_compared_names_equal token candidate source destination es matching)
   obtain ⟨matchedLength,inside,matching,different⟩ := compare_first_different (tokenName.length+1) st notMatching
   have candidateBound : matchedLength ≤ candidateName.length := by
-    by_contra outside
-    have beforeMismatch : candidateName.length < matchedLength := by omega
-    have tokenInside : candidateName.length < tokenName.length := by omega
-    have atCandidateNul := matching candidateName.length beforeMismatch
-    simp only [source,destination,es,BitVec.ofNat_add_ofNat] at atCandidateNul
-    rw [token.bytes candidateName.length tokenInside,candidate.terminator] at atCandidateNul
-    exact (token.nonzero tokenName[candidateName.length] (List.getElem_mem tokenInside)) atCandidateNul
+    by_cases outside : matchedLength ≤ candidateName.length
+    · exact outside
+    · apply False.elim
+      have beforeMismatch : candidateName.length < matchedLength := by omega
+      have tokenInside : candidateName.length < tokenName.length := by omega
+      have atCandidateNul := matching candidateName.length beforeMismatch
+      simp only [source,destination,es,BitVec.ofNat_add_ofNat] at atCandidateNul
+      rw [token.bytes candidateName.length tokenInside,candidate.terminator] at atCandidateNul
+      exact (token.nonzero tokenName[candidateName.length] (List.getElem_mem tokenInside)) atCandidateNul
   exact ⟨matchedLength,inside,candidateBound,matching,different⟩
 
 /-- Different represented spellings cause the actual REPE207 to stop after
@@ -107,7 +109,7 @@ theorem intern_token_mismatch_execution {st : State} {scratch symbol : Nat}
     (counter : st.regs .cx = BitVec.ofNat 16 (tokenName.length+1))
     (forward : st.flags.direction = false) (loaded : RuntimeCodeLoaded st)
     (entry : st.ip = 207) (world : BiosWorld) :
-    ∃ matchedLength (out : State), matchedLength < tokenName.length+1 ∧ matchedLength ≤ candidateName.length ∧
+    ∃ (matchedLength : Nat) (out : State), matchedLength < tokenName.length+1 ∧ matchedLength ≤ candidateName.length ∧
       ArchitectureCore.Steps 1 st out ∧ BiosExecution 1 st out world world [] ∧
       InternMismatchPost st out matchedLength (tokenName.length+1) ∧
       (∀ actual, ArchitectureCore.Steps 1 st actual →
