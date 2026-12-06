@@ -163,6 +163,7 @@ ad1304aa24e4e3b1e086014c1ddf68c55859d78f714d18c92773489dbb5eee3d  .lake/build/li
 ed84045e4f875e9807eedbb7ad789782e0b5f038328cc9673a630149dba10e73  .lake/build/lib/lean/SectorLisp/X86/GcFootprint.olean
 453b41a371d945480a110c65f2318525fe5b087bc5445672db8ca1fe75f914ef  .lake/build/lib/lean/SectorLisp/X86/GcFrames.olean
 ccf9059f65ed0c78b5421690aa40c645ad96181d8346af35e7a1030075cc6dd0  .lake/build/lib/lean/SectorLisp/X86/GcLispBoundary.olean
+eec4a29a656624b6bc1e7841386e9e155d0b290ee7fed1060ef9b49249708e74  .lake/build/lib/lean/SectorLisp/X86/GcLogicalInvariant.olean
 7d4cba4b1c7132f314feae2448d04d13ecc9557d6175cac05d608145e4421b01  .lake/build/lib/lean/SectorLisp/X86/GcMoveBytes.olean
 316721178da37f2a9a0aeaa5c6e667a0bcf8133aec22dc2fbbbce3be01c234db  .lake/build/lib/lean/SectorLisp/X86/GcMoveSetup.olean
 e6c894c24d692e646482a2889d3d993aa4ba2a9ec2dfa677e682f9342b5a277e  .lake/build/lib/lean/SectorLisp/X86/GcOutsideCompose.olean
