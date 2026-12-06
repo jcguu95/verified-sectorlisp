@@ -12,7 +12,7 @@ def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(name): return json.loads((root/name).read_text())
 allowed={'propext','Classical.choice','Quot.sound'}
 prefix=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging'
-assert prefix in {'machine-gc-staging','machine-gc-stack'}
+assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter'}
 archive=read('evidence/'+prefix+'-artifact-archive.json')
 main=read('evidence/'+archive['main_job']+'-receipt.json')
 def closure(path,seen):
@@ -54,7 +54,7 @@ for a in archive['artifacts']:
     data=subprocess.check_output(['git','show',main['repo_head']+':'+a['source_path']],cwd=root)
     assert hashlib.sha256(data).hexdigest()==a['source_sha256']
 mainRecords=next(r for r in records if r['job_id']==archive['main_job'])['declarations']
-assert len(mainRecords)==(18 if prefix=='machine-gc-staging' else 17)
+assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8}[prefix]
 (root/('evidence/'+prefix+'-axiom-audit.json')).write_text(json.dumps(records,indent=2)+'\n')
 report={'fixed_binary_sha256':sha(root/'machine/sectorlisp.bin'),
 'current_import_closure_verified':True,'archived_artifacts':len(records),
@@ -74,7 +74,7 @@ if prefix=='machine-gc-staging':
     'word_arithmetic_equals_logical_renumbering_kernel_checked':True,
     'adjustment_tail_and_old_return_preserve_staged_heap_kernel_checked':True,
     'contract':'StagedHeap; actual Cons layout and capacity; encoded child pointers allowed in old/scratch region; adjustment starts at IP=324 with scratch AX, base SI, mark DX and loaded fixed code'})
-else:
+elif prefix=='machine-gc-stack':
     report.update({'stack_store_code_and_heap_separation_derived':True,
     'stack_store_preserves_staged_heap_kernel_checked':True,
     'caller_upper_byte_frame_kernel_checked':True,
@@ -82,5 +82,20 @@ else:
     'stack_decrement_no_wrap_kernel_checked':True,
     'actual_push_call_preserve_staged_heap_and_code_kernel_checked':True,
     'contract':'StackWordLayout: boot CS/SS, stack store offset >=512 and offset+1<32768; StagedHeap: boot DS and allocated fields below next<8192; decrement:512+d<=SP and SP+1<32768'})
+elif prefix=='machine-runtime-code':
+    report.update({'executable_prefix_defined':471,
+    'bounded_symbol_byte_store_preserves_prefix_kernel_checked':True,
+    'consumed_fetch_prefix_kernel_checked':True,
+    'decoder_suffix_independence_implies_actual_step_kernel_checked':True,
+    'final_ret468_one_byte_step_kernel_checked':True,
+    'image_symbol_boundary_bytes_kernel_checked':True,
+    'complete_intern_scan_machine_refinement_verified':False,
+    'contract':'RuntimeCodeLoaded fixes offsets <471; consumed count<=6 and offset+count<=471; decoder certificate holds for every suffix; symbol stores use boot CS/DS and offset in [471,32768)'})
+else:
+    report.update({'gc_new_cell_branch_derived_from_encoding':True,
+    'gc_car_call_five_fetched_steps_kernel_checked':True,
+    'gc_car_call_preserves_staged_heap_and_code_kernel_checked':True,
+    'gc_car_call_entry_root_and_stack_kernel_checked':True,
+    'contract':'StagedHeap, fixed code loaded, IP304, source cell in [mark,base), root DI and mark DX encoded, boot CS/SS, BX2,516<=SP and SP+1<32768'})
 (root/('evidence/'+prefix+'-verification.json')).write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

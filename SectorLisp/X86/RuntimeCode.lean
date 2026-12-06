@@ -58,7 +58,7 @@ theorem fetch_runtime_prefix {st : State} (loaded : RuntimeCodeLoaded st)
     (countBound : count ≤ 6) (codeBound : offset + count ≤ 471) :
     (fetch st).take count = (List.range count).map (fun i => binaryByte (offset + i)) := by
   unfold fetch
-  rw [List.take_map, take_range_six count countBound]
+  rw [← List.map_take, take_range_six count countBound]
   apply List.map_congr_left
   intro i member
   have hi := List.mem_range.mp member
@@ -78,9 +78,9 @@ theorem step_runtime_window {st : State} (loaded : RuntimeCodeLoaded st)
       decode ((List.range count).map (fun i => binaryByte (offset + i)) ++ suffix) =
         some (instruction, length)) :
     step st = some (execute instruction length st) := by
-  have prefix := fetch_runtime_prefix loaded offset count ip countBound codeBound
+  have consumed :=  fetch_runtime_prefix loaded offset count ip countBound codeBound
   have window := decoded ((fetch st).drop count)
-  rw [← prefix, List.take_append_drop] at window
+  rw [← consumed, List.take_append_drop] at window
   unfold step
   rw [window]
   rfl
