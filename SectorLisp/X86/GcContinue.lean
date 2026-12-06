@@ -19,14 +19,21 @@ private theorem gc_cdr_window_call :
     decode ((List.range 6).map (fun i => binaryByte (317+i))) =
       some (.callRelative (BitVec.ofNat 16 0xfff0),3) := by decide
 
+private theorem word_add_sub_cancel (x y : Word) : x+y-y=x := by
+  apply BitVec.eq_of_toNat_eq
+  have xb := x.isLt
+  have yb := y.isLt
+  simp only [BitVec.toNat_add, BitVec.toNat_sub]
+  omega
+
 macro "gc_cdr_simp" : tactic => `(tactic| simp [gcCdr1, gcCdr2, gcCdr3,
-  execute, setReg, setIp, storeWord, setMemory, readOperand, BitVec.add_assoc])
+  execute, setReg, setIp, storeWord, setMemory, readOperand, BitVec.add_assoc, word_add_sub_cancel])
 
 /-- Pure endpoint facts. The loaded-code trace is proved separately. -/
 theorem gc_cdr_regs (st : State) (r : Reg) : (gcCdr3 st).regs r =
     match r with
     | .di => loadWord st .ss (st.regs .sp)
-    | .sp => st.regs .sp - 2
+    | .sp => st.regs .sp - BitVec.ofNat 16 2
     | _ => st.regs r := by
   cases r <;> gc_cdr_simp
 
@@ -41,17 +48,19 @@ structure GcCdrResources (st : State) : Prop where
   upper : (st.regs .sp).toNat + 3 < 32768
 
 private theorem gc_cdr_push_layout {st : State} (resources : GcCdrResources st) :
-    StackWordLayout (gcCdr1 st) ((gcCdr1 st).regs .sp - 2) := by
-  have sp : (gcCdr1 st).regs .sp - 2 = st.regs .sp := by gc_cdr_simp
+    StackWordLayout (gcCdr1 st) ((gcCdr1 st).regs .sp - BitVec.ofNat 16 2) := by
+  have sp : (gcCdr1 st).regs .sp - BitVec.ofNat 16 2 = st.regs .sp := by gc_cdr_simp
   rw [sp]
   exact ⟨resources.cs, resources.ss, by have := resources.lower; omega,
     by have := resources.upper; omega⟩
 
 private theorem gc_cdr_call_layout {st : State} (resources : GcCdrResources st) :
-    StackWordLayout (gcCdr2 st) ((gcCdr2 st).regs .sp - 2) := by
+    StackWordLayout (gcCdr2 st) ((gcCdr2 st).regs .sp - BitVec.ofNat 16 2) := by
   have sp : (gcCdr2 st).regs .sp = st.regs .sp := by gc_cdr_simp
   rw [sp]
-  exact stack_decrement_layout resources.cs resources.ss 2 resources.lower (by have := resources.upper; omega)
+  have layout : StackWordLayout st (st.regs .sp - BitVec.ofNat 16 2) :=
+    stack_decrement_layout resources.cs resources.ss 2 resources.lower (by have := resources.upper; omega)
+  exact ⟨layout.cs,layout.ss,layout.lower,layout.upper⟩
 
 /-- Three genuine fetched transitions under the post-READ executable prefix.
 The result's DI is the input saved cdr word; no recursive correctness is assumed. -/
@@ -83,10 +92,9 @@ theorem gc_cdr_runtime {st : State} {h : Heap} {mark base next : Nat}
 theorem gc_cdr_memory (st : State) (entry : st.ip = 315) :
     (gcCdr3 st).memory =
       write16 (write16 st.memory (physical (st.segments .ss) (st.regs .sp)) (st.regs .ax))
-        (physical (st.segments .ss) (st.regs .sp - 2)) 320 := by
+        (physical (st.segments .ss) (st.regs .sp - BitVec.ofNat 16 2)) 320 := by
   gc_cdr_simp
-  rw [entry]
-  rfl
+  rw [entry, show (315 : Word)+BitVec.ofNat 16 5=BitVec.ofNat 16 320 from by decide]
 
 
 /-- The cdr call's return word and the saved mapped car are consequences of
@@ -99,7 +107,7 @@ theorem gc_cdr_saved_words {st : State} (entry : st.ip = 315)
   have upper := resources.upper
   have dec := word_decrement_toNat (st.regs .sp) 2 (by omega)
   have apart : WordApart (physical (st.segments .ss) (st.regs .sp))
-      (physical (st.segments .ss) (st.regs .sp - 2)) := by
+      (physical (st.segments .ss) (st.regs .sp - BitVec.ofNat 16 2)) := by
     apply wordApart_symm
     apply wordApart_of_lt
     · rw [resources.ss, physical_boot_toNat, dec]; omega
@@ -124,7 +132,7 @@ theorem gc_cdr_upper_byte {st : State} (entry : st.ip = 315)
   have dec := word_decrement_toNat (st.regs .sp) 2 (by omega)
   have stack : StackWordLayout st (st.regs .sp) :=
     ⟨resources.cs, resources.ss, by omega, by omega⟩
-  have stackDec : StackWordLayout st (st.regs .sp - 2) :=
+  have stackDec : StackWordLayout st (st.regs .sp - BitVec.ofNat 16 2) :=
     stack_decrement_layout resources.cs resources.ss 2 resources.lower (by omega)
   have first : p ≠ physical (st.segments .ss) (st.regs .sp) := by
     intro eq
@@ -136,12 +144,12 @@ theorem gc_cdr_upper_byte {st : State} (entry : st.ip = 315)
     have n := congrArg BitVec.toNat eq
     rw [address_next_toNat (stack_word_bounds stack).2, resources.ss, physical_boot_toNat] at n
     omega
-  have second : p ≠ physical (st.segments .ss) (st.regs .sp - 2) := by
+  have second : p ≠ physical (st.segments .ss) (st.regs .sp - BitVec.ofNat 16 2) := by
     intro eq
     have n := congrArg BitVec.toNat eq
     rw [resources.ss, physical_boot_toNat, dec] at n
     omega
-  have secondNext : p ≠ physical (st.segments .ss) (st.regs .sp - 2) + 1 := by
+  have secondNext : p ≠ physical (st.segments .ss) (st.regs .sp - BitVec.ofNat 16 2) + 1 := by
     intro eq
     have n := congrArg BitVec.toNat eq
     rw [address_next_toNat (stack_word_bounds stackDec).2, resources.ss, physical_boot_toNat, dec] at n
