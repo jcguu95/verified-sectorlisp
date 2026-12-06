@@ -91,7 +91,7 @@ theorem forwardCopyBytes_byte (count : Nat) (memory : Memory) (destination sourc
         omega
       have frame := forwardCopyBytes_frame n
         (storeByte memory destination (memory source)) (destination + 1) (source + 1) apart
-      simpa only [forwardCopyBytes, address_zero, BitVec.add_zero,
+      simpa only [forwardCopyBytes, BitVec.add_zero,
         storeByte, ite_true] using frame
     | succ j =>
       have apart : (source + 1) + BitVec.ofNat 20 j ≠ destination := by
