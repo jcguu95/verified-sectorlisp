@@ -132,7 +132,7 @@ theorem intern_candidate_skip_execution {st : State} {scratch symbol : Nat}
     (counter : st.regs .cx = BitVec.ofNat 16 (tokenName.length+1))
     (forward : st.flags.direction = false) (loaded : RuntimeCodeLoaded st)
     (entry : st.ip = 207) (world : BiosWorld) :
-    ∃ matchedBytes (out : State), matchedBytes < tokenName.length+1 ∧ matchedBytes ≤ candidateName.length ∧
+    ∃ (matchedBytes : Nat) (out : State), matchedBytes < tokenName.length+1 ∧ matchedBytes ≤ candidateName.length ∧
       ArchitectureCore.Steps (5+2*(candidateName.length-matchedBytes+1)) st out ∧
       BiosExecution (5+2*(candidateName.length-matchedBytes+1)) st out world world [] ∧
       InternCandidateSkipPost st out (symbol+candidateName.length+1) ∧
