@@ -113,7 +113,7 @@
     "SectorLisp/X86/EvCadrRefinement.lean": "b01c520cab3da8477ace96dcaa62d6328ec7a574b103aba815758dd92adae726",
     "SectorLisp/X86/EvalApplicationCalls.lean": "92e6f151f51378d4cd102d48dacb2da2fe2b4671c2f6b286bf164bf47dc9de5a",
     "SectorLisp/X86/EvalApplicationContinuation.lean": "2810754bcc4b094d6a6e34ce50cf13896ec89b9673a01a41b5f9f5d227d235df",
-    "SectorLisp/X86/EvalApplicationDispatch.lean": "df43b6553dfecd3a79e4c8a5a3a0fa09ee33e00bd8301339dd698a3fe6653818",
+    "SectorLisp/X86/EvalApplicationDispatch.lean": "8aeb3dd4240983fd047ec6ff36ff2ea554b41599f22370b655735184673eb0a7",
     "SectorLisp/X86/EvalApplicationEntry.lean": "3faa1496a3dfe8bee28217acf6c7bf2d8bae0cc5417cf48778f68e23b9b5f229",
     "SectorLisp/X86/EvalApplicationFrames.lean": "b40654af223c47f5215c2db5ca224e966f73dd6227f87543dce2654567a4c6c0",
     "SectorLisp/X86/EvalApplicationPrelude.lean": "8a9e53379e27a8fbbf81506e481a2c1a606d68d556409decc5841dbb03fc98b3",
