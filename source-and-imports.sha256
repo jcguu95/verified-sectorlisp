@@ -266,6 +266,7 @@ e6621c4743e91ce7d2fb1cd7bfcf6538fcb09e63910b235b1cd8a03459a61be2  .lake/build/li
 9030e8209cf4876181ede060af2423b9116713c8cd04e904e724475b41bd2ed2  .lake/build/lib/lean/SectorLisp/WordMove.olean
 a6d8e510f12615545e30d86db01bfd40cbe274221eddd5a340cb9c657075a012  .lake/build/lib/lean/SectorLisp/WordProcedures.olean
 9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701  .lake/build/lib/lean/SectorLisp/WordRefinement.olean
+06b562ead00a2617725f02c3b7599277d889898ff3ffaf1ecc048b43d7ca2599  .lake/build/lib/lean/SectorLisp/X86/ApplyDispatch.olean
 f4c906720ff835e9cb09e17ab8516db15900fbfa2104c88b34ff2d96729d6698  .lake/build/lib/lean/SectorLisp/X86/ApplyLambda.olean
 19eda9c86757cde21d6d0cead159c402e24ba55733559d168d1c1ee3ed2ebced  .lake/build/lib/lean/SectorLisp/X86/ArchitectureCore.olean
 6d3fc4c534b05b2c991b6e86f42500692ede7f0f1e9cca55702da5bf9a6166a6  .lake/build/lib/lean/SectorLisp/X86/AssemblyFrame.olean
