@@ -64,23 +64,24 @@ theorem evlis_cons_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have cdr : (evlisConsPop st).regs .ax = encodePtr tailValues := tailWord
   have run := eval_cons_execution popRep popCode popEntry layout room car cdr headBound tailBound
   have popStep : FullCore.step st = some (evlisConsPop st) := by
-    apply FullCore.runtime_step_window loaded 239 1 entry (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.pop .di)) (length := 1) loaded 239 1 entry (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have consTrace := FullCore.core_steps_lift (cons_runtime_steps popCode popEntry (cons_space_of_layout layout))
   have full : FullCore.Steps 7 st (evlisCons st) := .succ popStep consTrace
   have code := (cons_runtime_loaded popCode (cons_space_of_layout layout)).2.2.2.2.2
   have stack : (evlisCons st).regs .sp = st.regs .sp+4 := by
+    change (cons6 (evlisConsPop st)).regs .sp = st.regs .sp+4
     rw [cons6_regs,popStack]
     simp only [show (4 : Word)=2+2 from by decide,add_assoc]
-  have post : EvlisConsPost semantic st (evlisCons st) headValue tailValues :=
-    ⟨run.2.1,code,run.2.2.1,by change semantic.data.next < semantic.data.next+1; omega,
+  have post : EvlisConsPost semantic st (evlisCons st) headValue tailValues := by
+    refine ⟨run.2.1,code,run.2.2.1,by change semantic.data.next < semantic.data.next+1; omega,
       run.2.2.2,stack,cons6_regs (evlisConsPop st) .dx,cons6_regs (evlisConsPop st) .bx,
       rfl,cons_flags (evlisConsPop st),?_,?_⟩
-  · intro offset above bounded
-    exact pairlis_cons_lower_word layout bounded
-  · intro address below
-    simp [AssemblyLisp.alloc,Lisp.alloc,write,Nat.ne_of_lt below]
+    · intro offset above bounded
+      exact pairlis_cons_lower_word layout bounded
+    · intro address below
+      simp [AssemblyLisp.alloc,Lisp.alloc,write,Nat.ne_of_lt below]
   refine ⟨full,ArchitectureCore.base_steps_lift (RuntimeCore.base_steps_lift (LogicCore.base_steps_lift full)),post,?_⟩
   intro actual observed
   rw [ArchitectureCore.full_trace_exact full observed]
