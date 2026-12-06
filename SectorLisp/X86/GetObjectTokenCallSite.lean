@@ -17,7 +17,7 @@ theorem get_object_token_call_step {st : State} (code : RuntimeCodeLoaded st)
     RuntimeCore.stepWithAuxiliary auxiliary st=
       some (RuntimeCore.execute auxiliary getObjectTokenCallInstruction 3 st) := by
   apply RuntimeCore.runtime_step_window code 182 3 entry (by decide) (by decide)
-  exact get_object_token_call_certificate _
+  exact get_object_token_call_certificate
 
 /-- An arbitrary admitted CALL step is inverted from the actual bytes;
 no successful GetToken trace or token result is assumed here. -/
