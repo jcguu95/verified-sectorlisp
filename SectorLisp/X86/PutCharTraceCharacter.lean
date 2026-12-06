@@ -1,4 +1,5 @@
 import SectorLisp.X86.PutCharBiosCall
+import SectorLisp.X86.PutCharEntry
 
 namespace SectorLisp.X86
 
