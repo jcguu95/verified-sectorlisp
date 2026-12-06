@@ -58,6 +58,7 @@
     ".lake/build/lib/lean/SectorLisp/GcBoundaryExample.olean": "37661c5953ec0dfb89b6fc63238a459c91ad4c260695f28f493d6a1b9aeaff3d",
     ".lake/build/lib/lean/SectorLisp/GcBounds.olean": "08f7bca53285b7a32a75b5f0e2bbfe730f3c4ee73002cad9cddcf91dee8cc622",
     ".lake/build/lib/lean/SectorLisp/GcFinite.olean": "0e0dc08351f411711e9bc52e10fe1423babe23dc3743dd48299886edd8b7ea9c",
+    ".lake/build/lib/lean/SectorLisp/GcHeapBudget.olean": "76f119c0271cc6c9203525a11c58443bc0c8cc98637fac6080d98bbddb3bd021",
     ".lake/build/lib/lean/SectorLisp/GcInt32.olean": "5ad10b0e7d79343aafdb8849785404671ecf5b7356663214c809eccd941d05af",
     ".lake/build/lib/lean/SectorLisp/GcPolicy.olean": "79518073ecf74f1db50e25f5b2bf6b4ca0d1f1766747db95140e92e87adc8b66",
     ".lake/build/lib/lean/SectorLisp/GcTrace.olean": "3e3ab2f1cb01cd5aa58c58b4843f00d5e5e3c52d7cb5a758c23123bd758f0efa",
