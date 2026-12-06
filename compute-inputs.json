@@ -716,6 +716,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenLoopAppendPrefix.olean": "3a73348a9c93468679cb0496b5b04c2b339f775d56d6d32f200992f8232955f5",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenLoopDispatch.olean": "3c8af93706ee6ef0def77d40a2395a46e40ca577f893a6620b0c39e52dc459f1",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenLoopDispatchPrefix.olean": "2007e20096e5e6efb5a8eef0624b7673aeadaca8eb77cbf91ca4d774916211b5",
+    ".lake/build/lib/lean/SectorLisp/X86/GetTokenLoopLowerFrame.olean": "2a3a1dbd4da4f17c0d61218395c94ef916a52316b1c7f8d4c7e2aba7a36afc51",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenLoopNonspace.olean": "5272fb5bee92d62f378ecb3d571ff94baceb0a16a511f72e8739dfeb844d3520",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenLoopPrefix.olean": "5854d0fdaa19061b6eeb8ae049d0bcd065c0f85aa3ac053659c6f0f0d6cf8999",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenLoopResources.olean": "e79b8bc6835cb623644895f16f7770ffb036cfd459fec9cad97c588fca6797c0",
