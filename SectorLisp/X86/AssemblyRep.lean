@@ -71,7 +71,8 @@ theorem runtime_nil_atomic_fields {st : State} (loaded : RuntimeCodeLoaded st)
     have exactFields : (Ptr.atom 18766,Ptr.atom 76) = (car,cdr) :=
       Option.some.inj (by simpa [nilAtomicFields] using fields)
     rcases Prod.mk.inj exactFields with ⟨rfl,rfl⟩
-    refine ⟨by decide,⟨by decide,by decide⟩,?_⟩
+    refine ⟨by decide,⟨show 18766 < 32768 from by decide,
+      show 76 < 32768 from by decide⟩,?_⟩
     change loadWord st .ds (BitVec.ofNat 16 0) = BitVec.ofNat 16 18766 ∧
       loadWord st .ds (BitVec.ofNat 16 0+2) = BitVec.ofNat 16 76
     rw [show BitVec.ofNat 16 0+2=BitVec.ofNat 16 2 from by decide]
@@ -100,7 +101,8 @@ theorem assembly_eq_machine_word {next : Nat} (capacity : next < 8192)
   · have different : encodePtr p ≠ encodePtr q := by
       intro words
       exact same (encodePtr_injective capacity pBound qBound words)
-    simp [AssemblyLisp.eqResult,same,different,encodePtr]
+    simp only [AssemblyLisp.eqResult,if_neg same,if_neg different]
+    rfl
 
 end SectorLisp.X86
 
