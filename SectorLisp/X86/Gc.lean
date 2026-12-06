@@ -40,7 +40,9 @@ theorem gc_stop_steps {st : State} (loaded : CodeLoaded st) (entry : st.ip = 304
     rw [ip2]
     rfl
   have l1 : CodeLoaded (gcStop1 st) := loaded
-  have l2 : CodeLoaded (gcStop2 st) := by rw [taken]; exact l1
+  have l2 : CodeLoaded (gcStop2 st) := by
+    rw [taken]
+    exact codeLoaded_setIp l1 _
   have l3 : CodeLoaded (gcStop3 st) := by
     simpa only [CodeLoaded, gcStop3, execute, setReg, setIp] using l2
   have s0 := step_loaded loaded 304 entry (by decide) gc_window_cmp
@@ -64,13 +66,13 @@ theorem gc_stop_memory {st : State}
     (old : (st.regs .di).toNat < (st.regs .dx).toNat) : (gcStop4 st).memory = st.memory := by
   unfold gcStop4 gcStop3
   rw [gcStop2_taken old]
-  simp only [execute, gcStop1, setFlags, setReg, setIp]
+  simp [execute, gcStop1, setFlags, setReg, setIp]
 
 theorem gc_stop_segments {st : State}
     (old : (st.regs .di).toNat < (st.regs .dx).toNat) : (gcStop4 st).segments = st.segments := by
   unfold gcStop4 gcStop3
   rw [gcStop2_taken old]
-  simp only [execute, gcStop1, setFlags, setReg, setIp]
+  simp [execute, gcStop1, setFlags, setReg, setIp]
 
 theorem gc_stop_return {st : State}
     (old : (st.regs .di).toNat < (st.regs .dx).toNat) :

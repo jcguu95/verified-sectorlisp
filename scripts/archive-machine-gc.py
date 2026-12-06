@@ -8,7 +8,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 jobs=['gc-model-v1','machine-bytes-r1-v1','machine-state-r1-v1','machine-memory-r1-v2',
       'machine-gc-core-r1-v1','machine-gc-loaded-r1-v1','machine-gc-cons-r1-v1',
-      'machine-gc-heap-r1-v1','machine-gc-stop-r1-v2','machine-gc-audit-r1-v1']
+      'machine-gc-heap-r1-v1','machine-gc-stop-r1-v3','machine-gc-audit-r1-v1']
 checkpoint=root/'.lake/checkpoints/machine-gc'
 checkpoint.mkdir(parents=True,exist_ok=True)
 def sha(path):
