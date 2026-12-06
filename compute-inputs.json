@@ -224,7 +224,7 @@
     "SectorLisp/X86/GetTokenNonspaceDispatch.lean": "3054b190a5cf56ef69b4ba1ba4642a109976c031580876bed5d6363299f03b2c",
     "SectorLisp/X86/GetTokenNonspacePrefix.lean": "c914078e71cc9e0a72d8a6b8bbd24a2177ad3dcc269e8136c7e6332699917de4",
     "SectorLisp/X86/GetTokenPrefix.lean": "340394a9e1be327230daf8e28f14587f054c040c492e127297972d8ecd809430",
-    "SectorLisp/X86/GetTokenProcedure.lean": "0b017bed4a3214727bc1a55cbb49e961b8fd52444214dbaa113039d8fef5b0cb",
+    "SectorLisp/X86/GetTokenProcedure.lean": "6028fe3a73f1fa51906528c973ed04c103721321936fb5d330b953e2068464bb",
     "SectorLisp/X86/GetTokenReturn.lean": "be8f998cfe32503f7424e4cb59089d290f36f38003c3bfd24e96bf4c2cbb3eff",
     "SectorLisp/X86/GetTokenScanFinish.lean": "8b77dfaa050095522dbd295924fd1c9285770ce7470dd8b1394039a47e6454bd",
     "SectorLisp/X86/GetTokenScanForward.lean": "d95c8ba530b10d1e8e239b841307581673e7471f5b4dca662344e33699f7d835",

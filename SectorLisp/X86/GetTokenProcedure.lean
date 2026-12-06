@@ -32,10 +32,10 @@ theorem get_token_procedure_forward {semantic : AssemblyLisp.EvalState} {before 
   have pre := entered.2.2.2.1
   have ready := get_token_enter_ready rep scan code pre room forward cs es ss lower upper fields tableSeparate
   have pending : readByteReg (getTokenEnter before) .dl=readByteReg before .dl := by
-    unfold readByteReg
+    simp only [readByteReg,byteRegWord,byteRegHigh,ite_false,ite_true]
     rw [pre.registers .dx (by decide)]
   have zeroEntered : readByteReg (getTokenEnter before) .bh=0 := by
-    unfold readByteReg
+    simp only [readByteReg,byteRegWord,byteRegHigh,ite_false,ite_true]
     rw [pre.registers .bx (by decide)]
     exact zero
   have scanObserved : scanToken (readByteReg (getTokenEnter before) .dl) [] world.keys=some result := by
