@@ -52,6 +52,7 @@ theorem token_byte_cmp_above (left right : Byte) (flags : Flags) :
     conditionHolds (byteAluFlags .cmp left right flags) .above=decide (right.toNat<left.toNat) := by
   have below := token_byte_cmp_below left right flags
   change (!((byteAluFlags .cmp left right flags).carry || (byteAluFlags .cmp left right flags).zero))=_
+  change ((byteAluFlags .cmp left right flags).carry || (byteAluFlags .cmp left right flags).zero)=decide (left.toNat≤right.toNat) at below
   rw [below]
   by_cases above : right.toNat<left.toNat
   · have notBelow : ¬left.toNat≤right.toNat := by omega
