@@ -1,0 +1,128 @@
+{
+  "upstream_commit": "162c845c1dc3d0ac445951b6ef5af9f660682143",
+  "partition": 1,
+  "binary_size": 512,
+  "binary_sha256": "0d6ad163e77e89de7d0cc2eaa95136545bb28724165c60f71305a81335ead953",
+  "source_sha256": "c0f94ea29b69f50edc17af7e98df5905e3ad3c87e80ee14c48501dcc1f1525a1",
+  "linker_script_sha256": "2cfb22998e76efe93d6e1592ca1a329b84c8597f4adbb5adca816287999aaf96",
+  "commands": [
+    [
+      "/usr/bin/as",
+      "-g",
+      "-o",
+      "build/machine-fixed/sectorlisp.o",
+      "upstream/sectorlisp.S"
+    ],
+    [
+      "/usr/bin/ld",
+      "-T",
+      "upstream/sectorlisp.lds",
+      "-o",
+      "build/machine-fixed/sectorlisp.bin.dbg",
+      "build/machine-fixed/sectorlisp.o"
+    ],
+    [
+      "/usr/bin/objcopy",
+      "-S",
+      "-O",
+      "binary",
+      "build/machine-fixed/sectorlisp.bin.dbg",
+      "build/machine-fixed/sectorlisp.bin"
+    ]
+  ],
+  "tools": {
+    "as": {
+      "path": "/usr/bin/as",
+      "realpath": "/usr/bin/as",
+      "sha256": "2870525fb59869f6f4c51cae67ffc6124f6635129db00a7d0818b84f7d069c56",
+      "version": "GNU assembler version 2.35.2-72.el9"
+    },
+    "ld": {
+      "path": "/usr/bin/ld",
+      "realpath": "/usr/bin/ld.bfd",
+      "sha256": "ac6bbc7393b95278ffa294cbdf18c65b5003d4e15dc805ce24a8146a8a154c42",
+      "version": "GNU ld version 2.35.2-72.el9"
+    },
+    "objcopy": {
+      "path": "/usr/bin/objcopy",
+      "realpath": "/usr/bin/objcopy",
+      "sha256": "0459bbce1337dfba2b8c7510ab4a47f51baa9a00c4d3c46be6fddfdbb01d9c4a",
+      "version": "GNU objcopy version 2.35.2-72.el9"
+    },
+    "objdump": {
+      "path": "/usr/bin/objdump",
+      "realpath": "/usr/bin/objdump",
+      "sha256": "0a1b558f444ed2bca7fb467dede7416a651bc490b1abc77705ab470d99c527c1",
+      "version": "GNU objdump version 2.35.2-72.el9"
+    },
+    "nm": {
+      "path": "/usr/bin/nm",
+      "realpath": "/usr/bin/nm",
+      "sha256": "b90a7f7a9c52c5c8a0bbac21e8c9f2d025a76e1941f075831d3c12b2fe8ed01c",
+      "version": "GNU nm version 2.35.2-72.el9"
+    }
+  },
+  "repo_head": "57646c97921fdd9ff1f66ea51fff98b6dc5fa371",
+  "files": {
+    "disassembly.txt": "b368298d4b9206760c571ebf3b4aa9c6c46c13981314bef4b27e9b1cca8f3da1",
+    "instruction-sites.json": "5a3b6a86eb184c0f5689ca2d51982827d2f4240b7a8a044d33cbd1f6fe445800",
+    "sectorlisp.bin": "0d6ad163e77e89de7d0cc2eaa95136545bb28724165c60f71305a81335ead953",
+    "sectorlisp.bin.dbg": "d337d45b285c392a3ba8f6dd389044c8e1a07324788ca1a7588d49229f07a83a",
+    "sectorlisp.o": "96d1a11f910e7f1f27cf99e13f39f2ab0665b868756fc729c77a535ba54f7f89",
+    "symbols.txt": "5ac65aceda222e5e254d805be7f78134114a01a969f07c632cb243079403a2c4"
+  },
+  "entrypoints": {
+    "_start": 0,
+    "start": 6,
+    "begin": 55,
+    "main": 67,
+    "Gc": 304,
+    "Eval": 409,
+    "Evlis": 223,
+    "Apply": 334,
+    "Pairlis": 344,
+    "Assoc": 374,
+    "Cons": 240,
+    "Car": 385,
+    "Cdr": 384,
+    "Read": 182,
+    "PrintObject": 170,
+    "Builtin": 251,
+    "Intern": 189,
+    "GetToken": 86,
+    "Evcon": 390
+  },
+  "instruction_sites": 232,
+  "mnemonics": [
+    "add",
+    "call",
+    "cmp",
+    "dec",
+    "inc",
+    "int",
+    "ja",
+    "jb",
+    "jbe",
+    "je",
+    "jmp",
+    "jne",
+    "jns",
+    "js",
+    "lea",
+    "lods",
+    "mov",
+    "nop",
+    "pop",
+    "push",
+    "rep",
+    "repz",
+    "ret",
+    "scas",
+    "stos",
+    "sub",
+    "test",
+    "xchg",
+    "xor"
+  ],
+  "formal_machine_verification": false
+}

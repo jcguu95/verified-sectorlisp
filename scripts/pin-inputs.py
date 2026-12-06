@@ -8,17 +8,17 @@ root = Path(__file__).resolve().parents[1]
 metadata_path = root / 'compute-inputs.json'
 metadata = json.loads(metadata_path.read_text())
 upstream = json.loads((root / 'upstream-manifest.json').read_text())
-sources = sorted([root / 'SectorLisp.lean', *(root / 'SectorLisp').glob('*.lean'),
+sources = sorted([root / 'SectorLisp.lean', *(root / 'SectorLisp').rglob('*.lean'),
                   *(root / 'upstream' / name for name in upstream['files'])])
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 pins = {str(p.relative_to(root)): digest(p) for p in sources}
 (root / 'source-pins.sha256').write_text(''.join(f'{h}  {p}\n' for p, h in pins.items()))
-for artifact in sorted((root / '.lake/build/lib/lean/SectorLisp').glob('*.olean')):
+for artifact in sorted((root / '.lake/build/lib/lean/SectorLisp').rglob('*.olean')):
     # Only use artifacts whose successful receipt binds the current source.
     rel = str(artifact.relative_to(root))
-    source = 'SectorLisp/' + artifact.stem + '.lean'
+    source = 'SectorLisp/' + str(artifact.relative_to(root / '.lake/build/lib/lean/SectorLisp').with_suffix('.lean'))
     if source not in pins:
         continue
     artifact_hash = digest(artifact)
