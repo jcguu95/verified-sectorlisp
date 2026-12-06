@@ -88,7 +88,7 @@ theorem intern_scan_step_execution {st : State} (loaded : RuntimeCodeLoaded st)
       if st.memory (physical (st.segments .es) (st.regs .di)) = 0 then 217 else 214 := by
     change (execute (.branch .notEqual (BitVec.ofNat 16 65533)) 2 (internScan1 st)).ip = _
     rw [scan_branch_ip,firstIp]
-    by_cases nul : st.memory (physical (st.segments .es) (st.regs .di)) = 0
+    by_cases nul : st.memory (physical (st.segments .es) (st.regs .di)) = BitVec.ofNat 8 0
     · have flag := scanZero.mpr nul
       simp [flag,nul]
     · have flag : (internScan1 st).flags.zero = false := by
@@ -98,10 +98,12 @@ theorem intern_scan_step_execution {st : State} (loaded : RuntimeCodeLoaded st)
       simp [flag,nul]
   have post : InternScanStepPost st (internScan2 st) := by
     refine ⟨target,?_,?_,?_,branch.1,branch.2.1,?_,?_,?_⟩
-    · rw [congrFun branch.2.2.1 .di]
+    · unfold internScan2
+      rw [congrFun branch.2.2.1 .di]
       simp [internScan1,FullCore.execute,scasbData,stringDelta,forward,setReg,setFlags,setIp]
     · exact (congrArg (fun flags => flags.zero) branch.2.2.2).symm ▸ scanZero
     · intro reg apart
+      unfold internScan2
       rw [congrFun branch.2.2.1 reg]
       simp [internScan1,FullCore.execute,scasbData,setReg,setFlags,setIp,apart]
     · exact congrArg (fun flags => flags.direction) branch.2.2.2
