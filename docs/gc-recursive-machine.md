@@ -1,6 +1,6 @@
 # Recursive fixed-image GC proof sources
 
-The complete recursive copier and collection proof sources are integrated for remote host kernel checking. Their source integration is recorded in `evidence/gc-recursive-source-integration.json`; that record is a source/import audit, not a successful Lean receipt.
+The complete recursive copier, collection, environment and symbol boundaries passed remote host kernel checks in a fresh 57-module dependency chain. The eight new modules retain 39 printed axiom audits, all limited to propext, Classical.choice and Quot.sound. Each result has a clean committed input snapshot, receipt-bound artifact download and immutable source/artifact checkpoint. `evidence/gc-recursive-source-integration.json` preserves the original pre-check source integration record; successful checks are recorded separately.
 
 `GcRecursiveMachine.gc_machine_copy_refines` uses fuel induction over the deterministic car-first logical copier. Each branch composes the actual five-instruction car-call prefix, a recursively derived child execution, the three-instruction cdr-call prefix, a second child execution, and the eleven-instruction allocation/return suffix. It derives all thirteen `GcPost` fields, including exact heap/root identity, caller return, register/segment/direction preservation, and the complement of both stack and scratch write intervals. Child machine results are induction conclusions.
 
@@ -8,4 +8,6 @@ The complete recursive copier and collection proof sources are integrated for re
 
 `GcEnvironmentBoundary` separately proves the retained environment pointer keeps its identity and Lisp meaning under explicit old-pointer closure. `SymbolRep` and `GcSymbolBoundary` derive name and terminator preservation from the complete collection byte frame, including writable symbol bytes above image offset 512.
 
-Successful receipt-bound checks and immutable artifacts are required before any of these new sources are reported as verified. Even after the GC chain passes, the complete evaluator, BIOS environment, boot entry contract and full fixed-binary theorem remain separate obligations; the overall goal remains active.
+The accepted jobs are `machine-rep-closure-x86-gccallprelude-r1-v2`, `machine-rep-closure-x86-gcoutsidecompose-r1-v1`, `machine-rep-closure-x86-gcrecursivemachine-r1-v2`, `machine-rep-closure-x86-gclogicalinvariant-r1-v1`, `machine-rep-closure-x86-gccollection-r1-v2`, `machine-rep-closure-x86-gcenvironmentboundary-r1-v1`, `machine-rep-closure-x86-symbolrep-r1-v1` and `machine-rep-closure-x86-gcsymbolboundary-r1-v1`. Failed attempts retain their original logs, statuses and receipts.
+
+`scripts/verify-recursive-gc.py` checks the exact successful proof chain and writes `evidence/machine-recursive-gc-verification.json`. These are conditional same-State Core execution theorems under the stated stack, heap, encoding, segment and DF contracts. The complete evaluator, BIOS environment, boot entry contract and full fixed-binary theorem remain separate obligations; the overall goal remains active.
