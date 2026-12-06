@@ -60,7 +60,7 @@ theorem scan_token_lexeme {pending : Byte} {token : List Byte}
               have stop : tokenDecisionTarget pending (normalizeEchoByte key.ascii)=118 := by
                 simp only [tokenDecisionTarget,if_neg space,if_neg oldShort,if_neg noMore]
               exact False.elim ((by decide : (118 : Word)≠88) (stop.symm.trans keepScanning))
-        exact ih appendedNames appendedShort tail
+        exact ih (result := next) appendedNames appendedShort tail
     · rw [scan_token_stop pending token key rest keepScanning] at observed
       have same := Option.some.inj observed
       cases same
