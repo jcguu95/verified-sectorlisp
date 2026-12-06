@@ -24,7 +24,7 @@ def evalGcPaddingLength : EvalGcPaddingSite → Nat
   | _ => 1
 
 def evalGcPaddingInstruction : EvalGcPaddingSite → RuntimeCore.Instruction
-  | .adjustDl => .aluByte .add (.reg .dl) (.location (.reg .dl))
+  | .adjustDl => .base (.base (.core (.aluByte .add .dl (.reg .dl))))
   | _ => .base (.base (.core (.xchgReg .ax .ax)))
 
 /-- Six NOPs and the two real partition bytes ADD DL,DL are fixed-image sites. -/
@@ -63,7 +63,7 @@ theorem eval_gc_padding_action_frame (site : EvalGcPaddingSite) (st : State) :
     intro reg apart
     cases reg <;> simp_all [evalGcPaddingInstruction,evalGcPaddingLength,RuntimeCore.execute,LogicCore.execute,
       FullCore.execute,SectorLisp.X86.execute,byteLocationAluData,readByteLocation,writeByteLocation,writeByteReg,
-      byteRegWord,byteRegHigh,setReg,setIp,setFlags,ite_true,ite_false]
+      byteRegWord,byteRegHigh,setReg,setIp,setFlags,byteAluData,readByteOperand,ite_true,ite_false]
 
 private theorem padding_frame_trans {before middle out : State}
     (first : EvalGcPaddingFrame before middle) (second : EvalGcPaddingFrame middle out) : EvalGcPaddingFrame before out :=
@@ -119,56 +119,63 @@ theorem eval_gc_padding_execution {st : State} (loaded : RuntimeCodeLoaded st) (
       (∀ actual, ArchitectureCore.Steps 7 st actual → actual = evalGcPadding7 st) := by
   have frame1 := eval_gc_padding_action_frame .nop0 st
   have code1 : RuntimeCodeLoaded (evalGcPadding1 st) := by
+    have preserved : EvalGcPaddingFrame st (evalGcPadding1 st) := frame1
     intro j bound
-    simpa [frame1.memory,frame1.segments] using loaded j bound
+    simpa only [preserved.memory,preserved.segments] using loaded j bound
   have ip1 : (evalGcPadding1 st).ip = 441 := by
     change st.ip+1 = _
     rw [entry]
     rfl
   have frame2 := eval_gc_padding_action_frame .nop1 (evalGcPadding1 st)
   have code2 : RuntimeCodeLoaded (evalGcPadding2 st) := by
+    have preserved : EvalGcPaddingFrame (evalGcPadding1 st) (evalGcPadding2 st) := frame2
     intro j bound
-    simpa [frame2.memory,frame2.segments] using code1 j bound
+    simpa only [preserved.memory,preserved.segments] using code1 j bound
   have ip2 : (evalGcPadding2 st).ip = 442 := by
     change (evalGcPadding1 st).ip+1 = _
     rw [ip1]
     rfl
   have frame3 := eval_gc_padding_action_frame .nop2 (evalGcPadding2 st)
   have code3 : RuntimeCodeLoaded (evalGcPadding3 st) := by
+    have preserved : EvalGcPaddingFrame (evalGcPadding2 st) (evalGcPadding3 st) := frame3
     intro j bound
-    simpa [frame3.memory,frame3.segments] using code2 j bound
+    simpa only [preserved.memory,preserved.segments] using code2 j bound
   have ip3 : (evalGcPadding3 st).ip = 443 := by
     change (evalGcPadding2 st).ip+1 = _
     rw [ip2]
     rfl
   have frame4 := eval_gc_padding_action_frame .nop3 (evalGcPadding3 st)
   have code4 : RuntimeCodeLoaded (evalGcPadding4 st) := by
+    have preserved : EvalGcPaddingFrame (evalGcPadding3 st) (evalGcPadding4 st) := frame4
     intro j bound
-    simpa [frame4.memory,frame4.segments] using code3 j bound
+    simpa only [preserved.memory,preserved.segments] using code3 j bound
   have ip4 : (evalGcPadding4 st).ip = 444 := by
     change (evalGcPadding3 st).ip+1 = _
     rw [ip3]
     rfl
   have frame5 := eval_gc_padding_action_frame .nop4 (evalGcPadding4 st)
   have code5 : RuntimeCodeLoaded (evalGcPadding5 st) := by
+    have preserved : EvalGcPaddingFrame (evalGcPadding4 st) (evalGcPadding5 st) := frame5
     intro j bound
-    simpa [frame5.memory,frame5.segments] using code4 j bound
+    simpa only [preserved.memory,preserved.segments] using code4 j bound
   have ip5 : (evalGcPadding5 st).ip = 445 := by
     change (evalGcPadding4 st).ip+1 = _
     rw [ip4]
     rfl
   have frame6 := eval_gc_padding_action_frame .nop5 (evalGcPadding5 st)
   have code6 : RuntimeCodeLoaded (evalGcPadding6 st) := by
+    have preserved : EvalGcPaddingFrame (evalGcPadding5 st) (evalGcPadding6 st) := frame6
     intro j bound
-    simpa [frame6.memory,frame6.segments] using code5 j bound
+    simpa only [preserved.memory,preserved.segments] using code5 j bound
   have ip6 : (evalGcPadding6 st).ip = 446 := by
     change (evalGcPadding5 st).ip+1 = _
     rw [ip5]
     rfl
   have frame7 := eval_gc_padding_action_frame .adjustDl (evalGcPadding6 st)
   have code7 : RuntimeCodeLoaded (evalGcPadding7 st) := by
+    have preserved : EvalGcPaddingFrame (evalGcPadding6 st) (evalGcPadding7 st) := frame7
     intro j bound
-    simpa [frame7.memory,frame7.segments] using code6 j bound
+    simpa only [preserved.memory,preserved.segments] using code6 j bound
   have ip7 : (evalGcPadding7 st).ip = 448 := by
     change (evalGcPadding6 st).ip+2 = _
     rw [ip6]
