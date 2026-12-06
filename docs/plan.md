@@ -80,7 +80,11 @@ are retained separately.
   valid heaps. Mutual induction proves Eval, Evlis, Evcon and Apply preserve
   caller cells and return live pointers; finite tree representation follows.
   See [scope and evidence](lisp-evaluator-invariants.md).
-- Complete the actual word evaluator correspondence. Derive each GC call's
+- **remote host checked:** An independent signed-word evaluator refines all four language
+  procedures, with exact root identity, matching object I/O events, complete
+  output layout and caller-root preservation. Its constructors use current-memory
+  operations and the actual collector/move; see [scope](word-evaluator.md).
+- Derive each GC call's
   finite-resource conditions from its explicit program/input resource budget.
 - Explicitly model supported symbols and I/O; prove pure operations separately
   from environment contracts and do not hide BIOS behavior in a semantic premise.
