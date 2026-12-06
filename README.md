@@ -97,5 +97,8 @@ The active [machine refinement plan](docs/machine-refinement.md) starts from the
 committed [512-byte image](machine/sectorlisp.bin), with source-bound remote host build
 evidence and exact byte certificates. `SectorLisp/X86.lean` audits the initial
 8086 state and Cons instruction decoder. Run `python3 scripts/verify-machine-evidence.py`
-to check the retained evidence without executing Lean. The instruction subset,
-actual Cons/GC/evaluator refinement and environment obligations remain open.
+to check the retained evidence without executing Lean. `X86/ConsAudit` also
+audits conditional six-step Cons execution from the loaded image, four-byte
+fields, code/return preservation and derived resource separation; check it with
+`python3 scripts/verify-machine-cons-evidence.py`. Lisp heap representation,
+the remaining instruction subset, GC/evaluator and environment obligations remain open.

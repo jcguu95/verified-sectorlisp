@@ -14,7 +14,7 @@ def read(path):
     return json.loads((root/path).read_text())
 subprocess.run([sys.executable, str(root/'scripts/verify-machine-evidence.py')], check=True, stdout=subprocess.DEVNULL)
 base = read('evidence/machine-core-verification.json')
-jobs = ['machine-memory-r1-v2', 'machine-loaded-code-r1-v3', 'machine-cons-r1-v1', 'machine-cons-audit-r1-v1']
+jobs = ['machine-memory-r1-v2', 'machine-loaded-code-r1-v3', 'machine-cons-r1-v2', 'machine-cons-audit-r1-v1']
 imports = ['machine-bytes-r1-v1', 'machine-state-r1-v1', 'machine-core-r1-v1']
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 records = []
