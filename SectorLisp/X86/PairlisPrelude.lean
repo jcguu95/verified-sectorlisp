@@ -110,8 +110,10 @@ theorem pairlis_prep_execution {st : State} {heap : Heap} {next : Nat}
   have firstHeap : MachineHeap (pairlisPrep1 st) heap next :=
     pairlis_heap_frame rep rfl rfl rfl
   have firstCode : RuntimeCodeLoaded (pairlisPrep1 st) := loaded
+  have firstSp : (pairlisPrep1 st).regs .sp = st.regs .sp := by pairlis_prep_simp
   have pushLayout : StackWordLayout (pairlisPrep1 st) ((pairlisPrep1 st).regs .sp-2) :=
-    stack_decrement_layout (st := pairlisPrep1 st) cs ss 2 (by omega) upper
+    stack_decrement_layout (st := pairlisPrep1 st) cs ss 2
+      (by rw [firstSp]; omega) (by rw [firstSp]; exact upper)
   have secondHeap := pairlis_push_heap firstHeap pushLayout
     (.memory ⟨some .bx,some .di,0,.ds⟩) 2
   have secondCode := push_runtime_loaded firstCode pushLayout
@@ -210,8 +212,10 @@ theorem pairlis_first_cons_arguments {st : State} {heap : Heap} {next : Nat}
   have argument := pairlis_argument_words rep argumentCell argumentsWord forward
   have firstHeap : MachineHeap (pairlisPrep1 st) heap next :=
     pairlis_heap_frame rep rfl rfl rfl
+  have firstSp : (pairlisPrep1 st).regs .sp = st.regs .sp := by pairlis_prep_simp
   have pushLayout : StackWordLayout (pairlisPrep1 st) ((pairlisPrep1 st).regs .sp-2) :=
-    stack_decrement_layout (st := pairlisPrep1 st) cs ss 2 (by omega) upper
+    stack_decrement_layout (st := pairlisPrep1 st) cs ss 2
+      (by rw [firstSp]; omega) (by rw [firstSp]; exact upper)
   have secondHeap : MachineHeap (pairlisPrep2 st) heap next :=
     pairlis_push_heap firstHeap pushLayout (.memory ⟨some .bx,some .di,0,.ds⟩) 2
   have parameterWords := pairlis_pointer_words secondHeap parameterCell
@@ -224,7 +228,8 @@ theorem pairlis_first_cons_arguments {st : State} {heap : Heap} {next : Nat}
     rw [endpoint,parametersWord]
     exact parameterWords.1
   · have endpoint : (pairlisPrep5 st).regs .si =
-        loadWord (pairlisPrep2 st) .ds ((pairlisArgument st).regs .si) := by pairlis_prep_simp
+        loadWord (pairlisPrep2 st) .ds ((pairlisArgument st).regs .si) := by
+      pairlis_prep_simp <;> rfl
     rw [endpoint,argument.2.1]
     exact argumentWords.2
 
