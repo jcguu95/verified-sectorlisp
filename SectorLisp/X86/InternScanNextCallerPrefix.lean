@@ -36,6 +36,13 @@ theorem intern_candidate_jump_caller_head {count : Nat} {original st out : State
   exact ⟨remaining,equal,bios_prefix_cpu_one active actual world,tail,
     (intern_candidate_jump_execution code entry world).2.2.1⟩
 
+private theorem scan_candidate_jump_frame (st : State) (displacement : Word) :
+    (RuntimeCore.execute false (.jumpRelative displacement) 2 st).regs = st.regs ∧
+    (RuntimeCore.execute false (.jumpRelative displacement) 2 st).memory = st.memory ∧
+    (RuntimeCore.execute false (.jumpRelative displacement) 2 st).segments = st.segments ∧
+    (RuntimeCore.execute false (.jumpRelative displacement) 2 st).flags = st.flags :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
 structure InternCandidateScanPost (before out : State) (length : Nat) : Prop where
   entry : out.ip=197
   destination : out.regs .di=before.regs .di+BitVec.ofNat 16 (length+1)
@@ -72,9 +79,16 @@ theorem intern_candidate_scan_caller_prefix (length : Nat) {count : Nat} {origin
     exact active
   obtain ⟨remaining,jumpCost,jumpPrefix,tail,target⟩ :=
     intern_candidate_jump_caller_head scanCode scanPost.entry scanActive scanTail
-  have post : InternCandidateScanPost st (internCandidateJump scanned) length :=
-    ⟨target,scanPost.destination,scanPost.zero,scanPost.registers,scanPost.memory,
-      scanPost.segments,scanPost.direction,scanPost.interrupt,scanPost.trap⟩
+  have jumpFrame := scan_candidate_jump_frame scanned (BitVec.ofNat 16 65514)
+  have post : InternCandidateScanPost st (internCandidateJump scanned) length := by
+    refine ⟨target,(congrFun jumpFrame.1 .di).trans scanPost.destination,
+      (congrArg (fun flags => flags.zero) jumpFrame.2.2.2).trans scanPost.zero,?_,
+      jumpFrame.2.1.trans scanPost.memory,jumpFrame.2.2.1.trans scanPost.segments,
+      (congrArg (fun flags => flags.direction) jumpFrame.2.2.2).trans scanPost.direction,
+      (congrArg (fun flags => flags.interrupt) jumpFrame.2.2.2).trans scanPost.interrupt,
+      (congrArg (fun flags => flags.trap) jumpFrame.2.2.2).trans scanPost.trap⟩
+    intro reg notDi
+    exact (congrFun jumpFrame.1 reg).trans (scanPost.registers reg notDi)
   refine ⟨internCandidateJump scanned,remaining,by omega,?_,tail,post⟩
   simpa only [List.nil_append] using bios_prefix_append scanPrefix jumpPrefix
 
