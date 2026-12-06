@@ -72,6 +72,7 @@ case "$source_file" in
   SectorLisp/X86/LoadedCode.lean) imports='X86/State X86/Binary X86/Core X86/Memory' ;;
   SectorLisp/X86/Cons.lean) imports='X86/State X86/Binary X86/Core X86/Memory X86/LoadedCode' ;;
   SectorLisp/X86/ConsAudit.lean) imports='X86/State X86/Binary X86/Core X86/Memory X86/LoadedCode X86/Cons' ;;
+  SectorLisp/X86/HeapRep.lean) imports='GC X86/State X86/Binary X86/Core X86/Memory X86/LoadedCode X86/Cons' ;;
   *) imports='GC Copy Resources WordMove Staging StagingExample CopyRegion RecursiveGC RecursiveExample Mirror RightGC RightExample GcTrace MixedGC GcBounds MixedExample GcPolicy GcInt32 GcFinite EvalHeap HeapCompact GcBoundary GcBoundaryExample LogicalGc LispSemantics LispBasic LogicalProperties EvalInvariant WordMemory WordProcedures WordBasic WordRefinement WordExample AtomBounds EvalAtoms HeapTreeBounds GcHeapBudget WordAtoms AllocationMeter MeteredWord WordMeterBounds MeterCoverage MeterExample GcActualBounds MoveEvents WordAccessBounds GcMoveChecks MeterBudgets AccessHelpers AccessRun AccessChecks AccessAllocChecks' ;;
 esac
 for module_name in $imports; do
