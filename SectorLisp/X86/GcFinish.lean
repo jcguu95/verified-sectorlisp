@@ -38,7 +38,7 @@ theorem gc_finish_entry_regs (st : State) (r : Reg) : (gcFinish2 st).regs r =
 theorem Steps.append {n m : Nat} {st middle out : State}
     (first : Steps n st middle) (second : Steps m middle out) : Steps (n+m) st out := by
   induction n generalizing st with
-  | zero => cases first; exact second
+  | zero => cases first; simpa only [Nat.zero_add] using second
   | succ n ih =>
     cases first with
     | succ instruction tail =>
@@ -173,6 +173,7 @@ theorem gc_finish_return {st : State} (entry : st.ip = 320)
   have point : a.toNat = 31744+(st.regs .sp).toNat+2 := by
     rw [show a = physical (st.segments .ss) (st.regs .sp+BitVec.ofNat 16 2) from rfl,
       resources.ss, physical_boot_toNat, offset]
+    omega
   have next : (a+1).toNat = a.toNat+1 := address_next_toNat (by omega)
   have first := gc_finish_upper_byte entry resources layout (p := a) (by omega) (by omega)
   have second := gc_finish_upper_byte entry resources layout (p := a+1) (by omega) (by omega)
