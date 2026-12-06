@@ -116,7 +116,7 @@ theorem intern_nul_scan_execution (count : Nat) (st : State)
     obtain ⟨events,result⟩ := all actual observed
     exact ⟨events,finish _ result⟩
   | succ count ih =>
-    have nonzero : st.memory (physical (st.segments .es) (st.regs .di)) ≠ 0 := by
+    have nonzero : st.memory (physical (st.segments .es) (st.regs .di)) ≠ BitVec.ofNat 8 0 := by
       simpa using bytes.body 0 (by omega)
     have continueScan : ∀ next, InternScanStepPost st next →
         ∃ out, ArchitectureCore.Steps (2*(count+1)) next out ∧
