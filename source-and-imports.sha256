@@ -698,6 +698,7 @@ e0e6b4e3499583b21ac6a81865067715c4fbdf0bdcfd5cc597f84a03c9679ba7  .lake/build/li
 36db9c274b147f2210ad99ca9e715ed185d27881bf68f4f4913b23961f9c9a1d  .lake/build/lib/lean/SectorLisp/X86/PutCharEntry.olean
 ba26b6a46a71c44900e5768c0a4b4f738404f5d44ed56c0175f6d4fde66860e4  .lake/build/lib/lean/SectorLisp/X86/PutCharProcedureFrames.olean
 f291f85957872dbceaa1d2af55e1cad759ac1be4878697b61c84a5551b4ca33a  .lake/build/lib/lean/SectorLisp/X86/PutCharReturn.olean
+b9ea05eceefb91ffcea0b1e16cf44cd1bf3f986b7657f8d26838188bbcfa884b  .lake/build/lib/lean/SectorLisp/X86/PutCharServicePrefix.olean
 b364289245c1417fe5f4e8691badd11219ca7875d00acc1291dad22a4f507a75  .lake/build/lib/lean/SectorLisp/X86/PutCharSingle.olean
 0020a4990a545b84d679ba19ecf61bf5a97b019bc292a07ff19e24f018350d00  .lake/build/lib/lean/SectorLisp/X86/PutCharTokenFrames.olean
 7941315f8037a24c6562e47cf3e5270559b618f8f093688d1972e61f396081c9  .lake/build/lib/lean/SectorLisp/X86/PutCharTraceHeads.olean
