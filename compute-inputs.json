@@ -61,6 +61,7 @@
     "SectorLisp/X86/Core.lean": "4f25f8bda9d0edc7726c1ec5acde97c897c8912c8db99ff9ad197396d47a2d20",
     "SectorLisp/X86/Gc.lean": "9696882f39f97394c2998f21e6bb36be46b250a50d334cb9749b45ce828c5318",
     "SectorLisp/X86/GcAudit.lean": "5e2fad560ed6b98eeac40dbf8a754d31049ebe11edaa78b21d032fa91795425f",
+    "SectorLisp/X86/GcEnter.lean": "b1c8ea78ffcf3cbee90ff9e319c0d4815556e28cdace5ec34392d8ee5c9da689",
     "SectorLisp/X86/GcStack.lean": "04346f2e14102d4c4a48c0e38bdc9ba07579da4807547666b48956901fdb48dc",
     "SectorLisp/X86/GcStaging.lean": "548059d4d73f39d9875af26eb8253398be7702813b4829545c8949656badbfd6",
     "SectorLisp/X86/HeapRep.lean": "a2c58b897bb469cb4b252ef5f7a957bf75b43b5e093bde389503cb41211d48ab",
