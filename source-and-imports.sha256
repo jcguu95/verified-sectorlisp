@@ -681,6 +681,7 @@ be58a78df77498043995bb62dd80178a167b06a2e07f1d00bf45cee6f7371e84  .lake/build/li
 442611ae935192f15db03e99e868ffe266c05464b921fc358c2e0050161e7025  .lake/build/lib/lean/SectorLisp/X86/GetTokenEchoCrUntil.olean
 bda8d45d87e638c6c4f3107e436bceb4758ae07f2e05725e00ded7ae11c2b6a5  .lake/build/lib/lean/SectorLisp/X86/GetTokenEchoFrames.olean
 e0b09c0ca5eeb6aba9f301513d87cf652a05410e7adcf1ef1016ca6aaa4eeae7  .lake/build/lib/lean/SectorLisp/X86/GetTokenEchoInversion.olean
+3b4a1d3fa643bce2adacb4fe70341760633b4ca071c61bee18f3ada65549c3fe  .lake/build/lib/lean/SectorLisp/X86/GetTokenEchoLowerFrame.olean
 662c65161fdd0bb7cc6758d348e7a7d04c464fe3ed1b77b3b93bfa9f7789143d  .lake/build/lib/lean/SectorLisp/X86/GetTokenEchoPost.olean
 0cc59ddb5aa14718f052475f7a269c244257abe71ad167f7f8179ee89077db83  .lake/build/lib/lean/SectorLisp/X86/GetTokenEchoPrefix.olean
 a6e4a922b7f52067485f6b86bd7f00c93117bbdf6b345cf787793737502e532c  .lake/build/lib/lean/SectorLisp/X86/GetTokenEchoPrelude.olean
