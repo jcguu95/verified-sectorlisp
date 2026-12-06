@@ -58,10 +58,15 @@ theorem get_token_echo_single_execution {semantic : AssemblyLisp.EvalState} {st 
     · rw [echoRegs.1,decrement]; omega
     · rw [echoRegs.1,decrement]; omega
   have echoAx : (getTokenEchoCall st).regs .ax=st.regs .ax := echoRegs.2.2.1 .ax (by decide) (by decide)
-  have echoAl : readByteReg (getTokenEchoCall st) .al=readByteReg st .al := by unfold readByteReg; rw [echoAx]
+  have echoAl : readByteReg (getTokenEchoCall st) .al=readByteReg st .al := by
+    change BitVec.ofNat 8 (((getTokenEchoCall st).regs .ax).toNat/1)=_
+    rw [echoAx]
+    rfl
   have echoNotCr : readByteReg (getTokenEchoCall st) .al ≠ BitVec.ofNat 8 13 := by rw [echoAl]; exact notCr
+  have requestLayout : InterruptLayout (putCharRequestState (getTokenEchoCall st)) :=
+    ⟨layout.ss,layout.lower,layout.upper⟩
   have proc := put_char_single_execution echo.2.2.2.1 echo.2.2.2.2.1
-    ((congrFun echoRegs.2.2.2.1 .cs).trans cs) layout echoNotCr valid firmware returned service abi
+    ((congrFun echoRegs.2.2.2.1 .cs).trans cs) requestLayout echoNotCr valid firmware returned service abi
   have post := proc.2.2
   have frame : PutCharProcedureFrame (getTokenEchoCall st) (putCharReturn (iretData exited)) :=
     ⟨post.segments,post.registers,post.direction,post.interrupt,post.trap,post.bytes⟩
