@@ -11,14 +11,15 @@ theorem atom_tail_pointer_sign {st : State} {next : Nat} {pointer : Ptr}
     (capacity : next < 8192) (bound : PtrInHeap next pointer)
     (word : st.regs .di = encodePtr pointer) (auxiliary : Bool) :
     (atomTail1 auxiliary st).flags.sign = (match pointer with | .atom _ => false | .cell _ => true) := by
-  rw [atom_tail_sign,word]
   cases pointer with
   | atom symbol =>
+    rw [atom_tail_sign,word]
     have small : symbol < 65536 := by change symbol<32768 at bound; omega
     simp only [encodePtr,BitVec.toNat_ofNat,Nat.mod_eq_of_lt small]
     have below : ¬ 32768 ≤ symbol := by change symbol<32768 at bound; omega
     simp [below]
   | cell address =>
+    rw [atom_tail_sign,word]
     have small : address < 8192 := by change address<next at bound; omega
     simp only [encodePtr,encodeCell_toNat small]
     have high : 32768 ≤ 32768+4*address := by omega
@@ -32,20 +33,21 @@ theorem atom_tail_result {st : State} {next : Nat} {pointer : Ptr}
     (firstAuxiliary lastAuxiliary : Bool) :
     (atomTail4 firstAuxiliary lastAuxiliary st).regs .ax = encodePtr (AssemblyLisp.atomResult pointer) := by
   have flag := atom_tail_pointer_sign capacity bound pointerWord firstAuxiliary
+  have branchRegisters (source : State) (condition : Condition) (offset : Word) (length : Nat) :
+      (execute (.branch condition offset) length source).regs = source.regs := by
+    simp only [execute]
+    split <;> rfl
+  have registers : (atomTail2 firstAuxiliary st).regs = st.regs := branchRegisters _ _ _ _
   cases pointer with
   | atom symbol =>
-    unfold atomTail4 atomTail3
-    simp only [flag,Bool.false_eq_true,if_false]
-    unfold atomTail2 atomTail1
-    simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> simp [AssemblyLisp.atomResult,AssemblyLisp.truth,encodePtr,byteMoveData,
-      writeByteLocation,writeByteReg,byteRegWord,byteRegHigh,setReg,setFlags,setIp,operatorWord]
+    change (atomTail1 firstAuxiliary st).flags.sign = false at flag
+    simp [atomTail4,atomTail3,flag,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
+      SectorLisp.X86.execute,AssemblyLisp.atomResult,AssemblyLisp.truth,encodePtr,byteMoveData,
+      readByteSource,writeByteLocation,writeByteReg,byteRegWord,byteRegHigh,setReg,setFlags,setIp,registers,operatorWord]
   | cell address =>
-    unfold atomTail4 atomTail3
-    simp only [flag,if_true]
-    unfold atomTail2 atomTail1
-    simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> simp [AssemblyLisp.atomResult,encodePtr,wordXorData,setReg,setFlags,setIp]
+    change (atomTail1 firstAuxiliary st).flags.sign = true at flag
+    simp [atomTail4,atomTail3,flag,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
+      SectorLisp.X86.execute,AssemblyLisp.atomResult,encodePtr,wordXorData,setReg,setFlags,setIp,registers]
 
 /-- ATOM's complete actual tail yields the common Apply post. Its real caller
 return and heap/byte frame are derived from the four decoded instructions. -/
