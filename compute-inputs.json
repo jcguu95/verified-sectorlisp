@@ -488,6 +488,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/InternMismatchPrelude.olean": "63688c5112f62b051c2008f5d190111a035e13c194149b0a0d70fc49199f8603",
     ".lake/build/lib/lean/SectorLisp/X86/InternMissingReturn.olean": "e5f52a3418daaa3cca95e27ee780e94eb86d8016862e0c496e885080735c2271",
     ".lake/build/lib/lean/SectorLisp/X86/InternMissingSearch.olean": "3b3c0f9b225cb223dcee4268db1ff353c8df8864ea892db4e0f852f9b5c059fa",
+    ".lake/build/lib/lean/SectorLisp/X86/InternNewNameLoop.olean": "16b4d5587679a023b70fe48b2a246f45cc6d29f1d3c05ec33d0d3644ff76a4cd",
     ".lake/build/lib/lean/SectorLisp/X86/InternOrderedSearch.olean": "bf7b2f3e9638b78817b96643cddc0657a98ff4421e05d97408e8936a9e38ece4",
     ".lake/build/lib/lean/SectorLisp/X86/InternPreparation.olean": "e45bf9eeaf30c7eb6b090b3aee9fbe196ab62806e953ce06fe2aefd849eea927",
     ".lake/build/lib/lean/SectorLisp/X86/InternPreparationRep.olean": "0970ce7164034c7c841dac38f179dd4e175827cf0d2e88f2db5a0af0b14f7332",
