@@ -67,12 +67,17 @@ theorem get_token_echo_cr_execution {semantic : AssemblyLisp.EvalState} {st exit
     · rw [echoRegs.1,decrement]; omega
     · rw [echoRegs.1,decrement]; omega
   have echoAx : (getTokenEchoCall st).regs .ax=st.regs .ax := echoRegs.2.2.1 .ax (by decide) (by decide)
-  have echoAl : readByteReg (getTokenEchoCall st) .al=readByteReg st .al := by unfold readByteReg; rw [echoAx]
+  have echoAl : readByteReg (getTokenEchoCall st) .al=readByteReg st .al := by
+    change BitVec.ofNat 8 (((getTokenEchoCall st).regs .ax).toNat/1)=_
+    rw [echoAx]
+    rfl
   have echoCr : readByteReg (getTokenEchoCall st) .al=BitVec.ofNat 8 13 := echoAl.trans cr
   have echoCs := (congrFun echoRegs.2.2.2.1 .cs).trans cs
-  have proc := put_char_cr_execution echo.2.2.2.1 echo.2.2.2.2.1 echoCs layout echoCr
+  have requestLayout : InterruptLayout (putCharRequestState (getTokenEchoCall st)) :=
+    ⟨layout.ss,layout.lower,layout.upper⟩
+  have proc := put_char_cr_execution echo.2.2.2.1 echo.2.2.2.2.1 echoCs requestLayout echoCr
     validOne firmwareFirst returnedOne serviceOne abiOne auxiliary validTwo firmwareSecond returnedTwo serviceTwo abiTwo
-  have crPrefix := put_char_cr_prefix_execution echo.2.2.2.1 echo.2.2.2.2.1 echoCs layout echoCr
+  have crPrefix := put_char_cr_prefix_execution echo.2.2.2.1 echo.2.2.2.2.1 echoCs requestLayout echoCr
     validOne firmwareFirst returnedOne serviceOne abiOne auxiliary
   have post := proc.2.2
   have frame : PutCharProcedureFrame (getTokenEchoCall st) (putCharReturn (iretData exitedTwo)) :=
