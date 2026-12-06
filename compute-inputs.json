@@ -705,6 +705,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/PutCharSingle.olean": "b364289245c1417fe5f4e8691badd11219ca7875d00acc1291dad22a4f507a75",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharSuffixPrefix.olean": "b0c9a93fa2630d0391ab95f6e6aa3103bd0ce8454c53ad1e849c869852355a6b",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharTokenFrames.olean": "0020a4990a545b84d679ba19ecf61bf5a97b019bc292a07ff19e24f018350d00",
+    ".lake/build/lib/lean/SectorLisp/X86/PutCharTraceCharacter.olean": "84469d8c3e898e97a7d7a05dae2f50e175721877f3dc8afdc29cab7e91fd2826",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharTraceHeads.olean": "7941315f8037a24c6562e47cf3e5270559b618f8f093688d1972e61f396081c9",
     ".lake/build/lib/lean/SectorLisp/X86/PutLf.olean": "f8195d7e2184c54ba74ef80e1a8a6c5811ade5cdb67439b6fa561fba57c4a94a",
     ".lake/build/lib/lean/SectorLisp/X86/RepMove.olean": "5dba14723fb645797a52418a51133b4fc4bbf5f5b71d92445d67c8873e0a8431",
