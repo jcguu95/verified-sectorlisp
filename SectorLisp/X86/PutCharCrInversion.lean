@@ -19,7 +19,7 @@ theorem put_char_trace_cr {count : Nat} {st out : State} {world after : BiosWorl
     (run : BiosExecution count st out world after events) :
     ∃ (first : TeletypeFirmwareWitness (putCharRequestState st) world) (auxiliary : Bool)
       (second : TeletypeFirmwareWitness (putCharRequestState (putCharLfStart auxiliary first.exited)) first.after)
-      remaining tailEvents,
+      (remaining : Nat) (tailEvents : List BiosEvent),
       count=first.firmwareCount+second.firmwareCount+13+remaining ∧
       events=.teletype first.request::.teletype second.request::tailEvents ∧
       BiosExecution remaining (putCharReturn (iretData second.exited)) out second.after after tailEvents ∧

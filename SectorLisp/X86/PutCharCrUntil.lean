@@ -19,7 +19,7 @@ theorem put_char_until_cr {halt : State → Prop} {count : Nat} {st out : State}
     (run : BiosExecutionUntil halt count st out world after events) :
     ∃ (first : TeletypeFirmwareWitness (putCharRequestState st) world) (auxiliary : Bool)
       (second : TeletypeFirmwareWitness (putCharRequestState (putCharLfStart auxiliary first.exited)) first.after)
-      remaining tailEvents,
+      (remaining : Nat) (tailEvents : List BiosEvent),
       count=first.firmwareCount+second.firmwareCount+13+remaining ∧
       events=.teletype first.request::.teletype second.request::tailEvents ∧
       BiosExecutionUntil halt remaining (putCharReturn (iretData second.exited)) out second.after after tailEvents ∧
