@@ -107,7 +107,7 @@ theorem intern_candidate_tail_execution {st : State} (loaded : RuntimeCodeLoaded
       if st.memory (physical (st.segments .ds) (st.regs .di)) = 0 then 219 else 207 := by
     change (execute (.branch .equal (BitVec.ofNat 16 12)) 2 (internCandidateTail3 st)).ip = _
     rw [candidate_branch_ip,thirdIp]
-    by_cases nul : st.memory (physical (st.segments .ds) (st.regs .di)) = 0
+    by_cases nul : st.memory (physical (st.segments .ds) (st.regs .di)) = BitVec.ofNat 8 0
     · have flag := (candidate_tail_zero zero).mpr nul
       simp [flag,nul]
     · have flag : (internCandidateTail3 st).flags.zero = false := by
