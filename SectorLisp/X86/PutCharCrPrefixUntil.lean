@@ -17,7 +17,7 @@ theorem put_char_until_cr_prefix {halt : State → Prop} {count : Nat} {st out :
     (layout : InterruptLayout st) (cs : st.segments .cs=0x7c0) (cr : readByteReg st .al=BitVec.ofNat 8 13)
     (assumption : TeletypeFirmwareAssumption (putCharRequestState st) world)
     (run : BiosExecutionUntil halt count st out world after events) :
-    ∃ (video : TeletypeFirmwareWitness (putCharRequestState st) world) auxiliary remaining tailEvents,
+    ∃ (video : TeletypeFirmwareWitness (putCharRequestState st) world) (auxiliary : Bool) (remaining : Nat) (tailEvents : List BiosEvent),
       count=video.firmwareCount+6+remaining ∧ events=.teletype video.request::tailEvents ∧
       BiosExecutionUntil halt remaining (putCharLfStart auxiliary video.exited) out video.after after tailEvents ∧
       PutCharCrPrefixPost st (putCharLfStart auxiliary video.exited) video.request world video.after := by
