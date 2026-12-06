@@ -119,6 +119,116 @@ theorem cons_fields {st : State} (space : ConsSpace st) :
 theorem cons_flags {st : State} (loaded : CodeLoaded st) (ip : st.ip = 240) (space : ConsSpace st) :
     (cons6 st).flags = st.flags := steps_flags (cons_steps loaded ip space)
 
+/-- The concrete procedure precondition uses the boot segment and its two
+separate offset ranges. The strict frontier bound leaves the next CX representable. -/
+structure ConsLayout (st : State) : Prop where
+  cs : st.segments .cs = 0x7c0
+  ds : st.segments .ds = 0x7c0
+  ss : st.segments .ss = 0x7c0
+  bx : st.regs .bx = 2
+  heapLower : 32768 ≤ (st.regs .cx).toNat
+  heapUpper : (st.regs .cx).toNat + 4 < 65536
+  stackLower : 512 ≤ (st.regs .sp).toNat
+  stackUpper : (st.regs .sp).toNat + 1 < 32768
+
+theorem address_next_toNat {a : Address} (bound : a.toNat + 1 < 1048576) :
+    (a + 1).toNat = a.toNat + 1 := by
+  simp [BitVec.toNat_add]
+  omega
+
+theorem address_ne_of_toNat_ne {a b : Address} (different : a.toNat ≠ b.toNat) : a ≠ b := by
+  intro equal
+  exact different (congrArg BitVec.toNat equal)
+
+theorem wordApart_of_lt {a b : Address}
+    (aBound : a.toNat + 1 < 1048576) (bBound : b.toNat + 1 < 1048576)
+    (apart : a.toNat + 1 < b.toNat) : WordApart a b := by
+  have an := address_next_toNat aBound
+  have bn := address_next_toNat bBound
+  refine ⟨address_ne_of_toNat_ne ?_, address_ne_of_toNat_ne ?_,
+    address_ne_of_toNat_ne ?_, address_ne_of_toNat_ne ?_⟩ <;> omega
+
+theorem cons_layout_addresses {st : State} (layout : ConsLayout st) :
+    (consFirst st).toNat = 31744 + (st.regs .cx).toNat ∧
+    (consSecond st).toNat = 31744 + (st.regs .cx).toNat + 2 ∧
+    (returnAddress st).toNat = 31744 + (st.regs .sp).toNat := by
+  constructor
+  · simp [consFirst, layout.ds, physical_boot_toNat]
+  constructor
+  · simp [consSecond, layout.ds, layout.bx, physical_boot_toNat, BitVec.toNat_add]
+    have bound := layout.heapUpper
+    omega
+  · simp [returnAddress, layout.ss, physical_boot_toNat]
+
+/-- Code/stack/field separation is a consequence of the concrete offset bounds. -/
+theorem cons_space_of_layout {st : State} (layout : ConsLayout st) : ConsSpace st := by
+  obtain ⟨first, second, stack⟩ := cons_layout_addresses layout
+  have heapLow := layout.heapLower
+  have heapHigh := layout.heapUpper
+  have stackLow := layout.stackLower
+  have stackHigh := layout.stackUpper
+  have fb : (consFirst st).toNat + 1 < 1048576 := by omega
+  have sb : (consSecond st).toNat + 1 < 1048576 := by omega
+  have rb : (returnAddress st).toNat + 1 < 1048576 := by omega
+  have fn := address_next_toNat fb
+  have sn := address_next_toNat sb
+  refine ⟨?_, ?_, wordApart_of_lt rb fb (by omega), wordApart_of_lt rb sb (by omega),
+    wordApart_of_lt fb sb (by omega)⟩
+  · intro i hi
+    have code : (physical (st.segments .cs) (BitVec.ofNat 16 i)).toNat = 31744 + i := by
+      simp [layout.cs, physical_boot_toNat, BitVec.toNat_ofNat]
+      omega
+    exact ⟨address_ne_of_toNat_ne (by omega), address_ne_of_toNat_ne (by omega)⟩
+  · intro i hi
+    have code : (physical (st.segments .cs) (BitVec.ofNat 16 i)).toNat = 31744 + i := by
+      simp [layout.cs, physical_boot_toNat, BitVec.toNat_ofNat]
+      omega
+    exact ⟨address_ne_of_toNat_ne (by omega), address_ne_of_toNat_ne (by omega)⟩
+
+theorem cons_frame {st : State} {p : Address}
+    (first : p ≠ consFirst st) (firstNext : p ≠ consFirst st + 1)
+    (second : p ≠ consSecond st) (secondNext : p ≠ consSecond st + 1) :
+    (cons6 st).memory p = st.memory p := by
+  change (cons5 st).memory p = st.memory p
+  rw [cons5_memory, cons3_memory, write16_frame second secondNext,
+    write16_frame first firstNext]
+
+/-- A four-byte cell in actual segmented byte memory. Its fields contain encoded
+words; interpreting those words as Lisp objects is the representation relation. -/
+def MachineCell (st : State) (pointer car cdr : Word) : Prop :=
+  loadWord st .ds pointer = car ∧ loadWord st .ds (pointer + 2) = cdr
+
+theorem cons_machine_cell {st : State} (layout : ConsLayout st) :
+    MachineCell (cons6 st) (st.regs .cx) (st.regs .di) (st.regs .ax) := by
+  have fields := cons_fields (cons_space_of_layout layout)
+  change read16 (cons6 st).memory (physical (st.segments .ds) (st.regs .cx)) = st.regs .di ∧
+    read16 (cons6 st).memory (physical (st.segments .ds) (st.regs .cx + 2)) = st.regs .ax
+  simpa [consFirst, consSecond, layout.bx, BitVec.add_comm] using fields
+
+theorem cons_frontier {st : State} (layout : ConsLayout st) :
+    ((cons6 st).regs .cx).toNat = (st.regs .cx).toNat + 4 := by
+  rw [cons6_regs]
+  simp [BitVec.toNat_add]
+  have bound := layout.heapUpper
+  omega
+
+/-- Conditional execution of the pinned binary, with safety derived from initial
+resource bounds. This is a procedure theorem, not a complete GC/evaluator result. -/
+theorem cons_machine {st : State} (loaded : CodeLoaded st) (entry : st.ip = 240)
+    (layout : ConsLayout st) :
+    Steps 6 st (cons6 st) ∧ CodeLoaded (cons6 st) ∧
+    MachineCell (cons6 st) (st.regs .cx) (st.regs .di) (st.regs .ax) ∧
+    (cons6 st).regs .ax = st.regs .cx ∧
+    ((cons6 st).regs .cx).toNat = (st.regs .cx).toNat + 4 ∧
+    (cons6 st).regs .sp = st.regs .sp + 2 ∧
+    (cons6 st).ip = loadWord st .ss (st.regs .sp) ∧
+    (cons6 st).flags = st.flags := by
+  have space := cons_space_of_layout layout
+  have run := cons_steps loaded entry space
+  exact ⟨run, (cons_loaded loaded space).2.2.2.2.2,
+    cons_machine_cell layout, cons6_regs st .ax, cons_frontier layout,
+    cons6_regs st .sp, cons_return space, steps_flags run⟩
+
 end SectorLisp.X86
 
 #print axioms SectorLisp.X86.cons2_memory
@@ -130,3 +240,12 @@ end SectorLisp.X86
 #print axioms SectorLisp.X86.cons_return
 #print axioms SectorLisp.X86.cons_fields
 #print axioms SectorLisp.X86.cons_flags
+
+#print axioms SectorLisp.X86.address_next_toNat
+#print axioms SectorLisp.X86.wordApart_of_lt
+#print axioms SectorLisp.X86.cons_layout_addresses
+#print axioms SectorLisp.X86.cons_space_of_layout
+#print axioms SectorLisp.X86.cons_frame
+#print axioms SectorLisp.X86.cons_machine_cell
+#print axioms SectorLisp.X86.cons_frontier
+#print axioms SectorLisp.X86.cons_machine

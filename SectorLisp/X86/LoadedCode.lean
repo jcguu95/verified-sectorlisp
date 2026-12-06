@@ -72,9 +72,9 @@ theorem steps_flags {n : Nat} {st final : State} (run : Steps n st final) : fina
 theorem steps_trans {n m : Nat} {st middle final : State}
     (first : Steps n st middle) (second : Steps m middle final) : Steps (n + m) st final := by
   induction first with
-  | zero => exact second
+  | zero => simpa using second
   | succ stepped remaining ih =>
-    simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using Steps.succ stepped ih
+    simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using Steps.succ stepped (ih second)
 
 /-- Each consumed instruction window is checked against the actual fixed bytes. -/
 theorem cons_window_0 : decode ((List.range 6).map (fun i => binaryByte (240 + i))) =
