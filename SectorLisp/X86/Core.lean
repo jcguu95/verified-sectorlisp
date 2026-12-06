@@ -1,4 +1,5 @@
-import SectorLisp.X86.State
+import SectorLisp.X86.ForwardBytes
+import SectorLisp.X86.ByteAlu
 import SectorLisp.X86.Binary
 
 namespace SectorLisp.X86
@@ -29,6 +30,15 @@ inductive Condition where
   | below | belowOrEqual | above | equal | notEqual | sign | notSign
   deriving DecidableEq, Repr
 
+inductive ByteOperand where
+  | reg (r : ByteReg)
+  | immediate (value : Byte)
+  deriving DecidableEq, Repr
+
+def readByteOperand (st : State) : ByteOperand → Byte
+  | .reg r => readByteReg st r
+  | .immediate value => value
+
 inductive Instruction where
   | xchgReg (a b : Reg)
   | mov (destination source : Operand)
@@ -37,6 +47,8 @@ inductive Instruction where
   | pop (destination : Reg)
   | callRelative (displacement : Word)
   | ret
+  | repMovsb
+  | aluByte (operation : ByteAluOperation) (destination : ByteReg) (source : ByteOperand)
   | alu (operation : AluOperation) (destination source : Operand)
   | branch (condition : Condition) (displacement : Word)
   deriving DecidableEq, Repr
@@ -124,6 +136,10 @@ def decode (bytes : List Nat) : Option (Instruction × Nat) :=
       else none
   | 0xe8 :: lo :: hi :: _ => some (.callRelative (BitVec.ofNat 16 (lo + 256 * hi)), 3)
   | 0xc3 :: _ => some (.ret, 1)
+  | 0xf3 :: 0xa4 :: _ => some (.repMovsb, 2)
+  | 0x00 :: m :: _ => if m < 256 ∧ m / 64 = 3 then
+      some (.aluByte .add (byteRegOfCode m) (.reg (byteRegOfCode (m / 8))), 2) else none
+  | 0x3c :: value :: _ => some (.aluByte .cmp .al (.immediate (BitVec.ofNat 8 value)), 2)
   | op :: displacement :: _ => if (conditionOfOpcode op).isSome then do
       let condition ← conditionOfOpcode op
       pure (.branch condition (signedByte displacement), 2)
@@ -179,7 +195,7 @@ def setFlags (st : State) (flags : Flags) : State := {st with flags := flags}
 
 /-- Whether the architectural instruction leaves flags unchanged. -/
 def PreservesFlags : Instruction → Prop
-  | .alu _ _ _ => False
+  | .alu _ _ _ | .aluByte _ _ _ => False
   | _ => True
 
 /-- The decoded instruction's architectural action. Arithmetic updates its six
@@ -200,6 +216,8 @@ def execute (instruction : Instruction) (length : Nat) (st : State) : State :=
       let pushed := storeWord (setReg next .sp (st.regs .sp - 2)) .ss (st.regs .sp - 2) next.ip
       setIp pushed (next.ip + displacement)
   | .ret => setIp (setReg st .sp (st.regs .sp + 2)) (loadWord st .ss (st.regs .sp))
+  | .repMovsb => repMovsbData next
+  | .aluByte operation destination source => byteAluData next operation destination (readByteOperand st source)
   | .alu operation destination source =>
       let x := readOperand st destination
       let y := readOperand st source
@@ -233,6 +251,8 @@ theorem execute_flags (instruction : Instruction) (length : Nat) (st : State)
   | pop destination => rfl
   | callRelative displacement => rfl
   | ret => rfl
+  | repMovsb => exact repMovsbData_flags _
+  | aluByte operation destination source => exact False.elim safe
   | alu operation destination source => exact False.elim safe
   | branch condition displacement => simp only [execute]; split <;> rfl
 
