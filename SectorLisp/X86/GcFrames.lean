@@ -80,10 +80,10 @@ theorem gc_enter_memory_words {st : State} {h : Heap} {mark base next : Nat}
   have ea : st.regs .bx + st.regs .di = encodeCell a + 2 := by
     rw [resources.bx, root]
     simp [BitVec.add_comm]
-  have cdr2 : loadWord (gcEnter2 st) .ds (encodeCell a + 2) = encodePtr q := by
-    change read16 (gcEnter2 st).memory (physical ((gcEnter2 st).segments .ds) (encodeCell a + 2)) = _
+  have cdr2 : loadWord (gcEnter2 st) .ds (encodeCell a + BitVec.ofNat 16 2) = encodePtr q := by
+    change read16 (gcEnter2 st).memory (physical ((gcEnter2 st).segments .ds) (encodeCell a + BitVec.ofNat 16 2)) = _
     rw [mem2, seg2]
-    exact fields.2
+    simpa using fields.2
   have pushed : (gcEnter3 st).memory =
       write16 st.memory (physical (st.segments .ss) (st.regs .sp - 2)) (encodePtr q) := by
     simp [gcEnter3, execute, readOperand, effectiveOffset, storeWord, setReg, setIp,
