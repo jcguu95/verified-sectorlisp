@@ -31,7 +31,7 @@ theorem get_token_iteration_saved_tail {semantic : AssemblyLisp.EvalState}
   have low : tokenSavedByte out=readByteReg before .dl := by
     unfold tokenSavedByte
     rw [saved]
-    simpa only [readByteReg,byteRegWord,byteRegHigh,ite_false,Nat.div_one] using character
+    simpa [readByteReg,byteRegWord,byteRegHigh] using character
   rw [low,appendTokenByte,if_neg notSpace]
   exact ⟨rfl,by omega⟩
 
@@ -99,8 +99,7 @@ theorem get_token_return_saved_character {semantic : AssemblyLisp.EvalState}
     (saved : ∃ front, result.token=front++[tokenSavedByte stopped]) :
     ∃ front, result.token=front++[readByteReg out .al] := by
   have character : readByteReg out .al=tokenSavedByte stopped := by
-    simp only [readByteReg,byteRegWord,byteRegHigh,ite_false,Nat.div_one,tokenSavedByte]
-    rw [post.character]
+    simp [readByteReg,byteRegWord,byteRegHigh,tokenSavedByte,post.character]
   simpa only [character] using saved
 
 /-- With an empty scanner entry, READ's actual AL40 test agrees exactly
