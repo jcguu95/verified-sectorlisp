@@ -1,0 +1,2152 @@
+{
+  "scope": "conservative static control-flow closure; not a Lean proof",
+  "entrypoints": {
+    "_start": 0,
+    "start": 6,
+    "begin": 55,
+    "main": 67,
+    "Gc": 304,
+    "Eval": 409,
+    "Evlis": 223,
+    "Apply": 334,
+    "Pairlis": 344,
+    "Assoc": 374,
+    "Cons": 240,
+    "Car": 385,
+    "Cdr": 384,
+    "Read": 182,
+    "PrintObject": 170,
+    "Builtin": 251,
+    "Intern": 189,
+    "GetToken": 86,
+    "Evcon": 390
+  },
+  "sites": [
+    {
+      "offset": 0,
+      "length": 1,
+      "bytes": "4e",
+      "instruction": "dec    si",
+      "successors": [
+        1
+      ]
+    },
+    {
+      "offset": 1,
+      "length": 1,
+      "bytes": "49",
+      "instruction": "dec    cx",
+      "successors": [
+        2
+      ]
+    },
+    {
+      "offset": 2,
+      "length": 1,
+      "bytes": "4c",
+      "instruction": "dec    sp",
+      "successors": [
+        3
+      ]
+    },
+    {
+      "offset": 3,
+      "length": 3,
+      "bytes": "005400",
+      "instruction": "add    BYTE PTR [si+0x0],dl",
+      "successors": [
+        6
+      ]
+    },
+    {
+      "offset": 6,
+      "length": 5,
+      "bytes": "ea3700c007",
+      "instruction": "jmp    0x7c0:0x37",
+      "successors": [
+        55
+      ]
+    },
+    {
+      "offset": 55,
+      "length": 3,
+      "bytes": "bc0080",
+      "instruction": "mov    sp,0x8000",
+      "successors": [
+        58
+      ]
+    },
+    {
+      "offset": 58,
+      "length": 1,
+      "bytes": "0e",
+      "instruction": "push   cs",
+      "successors": [
+        59
+      ]
+    },
+    {
+      "offset": 59,
+      "length": 1,
+      "bytes": "1f",
+      "instruction": "pop    ds",
+      "successors": [
+        60
+      ]
+    },
+    {
+      "offset": 60,
+      "length": 1,
+      "bytes": "0e",
+      "instruction": "push   cs",
+      "successors": [
+        61
+      ]
+    },
+    {
+      "offset": 61,
+      "length": 1,
+      "bytes": "07",
+      "instruction": "pop    es",
+      "successors": [
+        62
+      ]
+    },
+    {
+      "offset": 62,
+      "length": 1,
+      "bytes": "0e",
+      "instruction": "push   cs",
+      "successors": [
+        63
+      ]
+    },
+    {
+      "offset": 63,
+      "length": 1,
+      "bytes": "17",
+      "instruction": "pop    ss",
+      "successors": [
+        64
+      ]
+    },
+    {
+      "offset": 64,
+      "length": 3,
+      "bytes": "bb0200",
+      "instruction": "mov    bx,0x2",
+      "successors": [
+        67
+      ]
+    },
+    {
+      "offset": 67,
+      "length": 2,
+      "bytes": "89e1",
+      "instruction": "mov    cx,sp",
+      "successors": [
+        69
+      ]
+    },
+    {
+      "offset": 69,
+      "length": 2,
+      "bytes": "b00d",
+      "instruction": "mov    al,0xd",
+      "successors": [
+        71
+      ]
+    },
+    {
+      "offset": 71,
+      "length": 3,
+      "bytes": "e84b00",
+      "instruction": "call   0x95",
+      "successors": [
+        149,
+        74
+      ]
+    },
+    {
+      "offset": 74,
+      "length": 3,
+      "bytes": "e86900",
+      "instruction": "call   0xb6",
+      "successors": [
+        182,
+        77
+      ]
+    },
+    {
+      "offset": 77,
+      "length": 3,
+      "bytes": "e84901",
+      "instruction": "call   0x199",
+      "successors": [
+        409,
+        80
+      ]
+    },
+    {
+      "offset": 80,
+      "length": 1,
+      "bytes": "96",
+      "instruction": "xchg   si,ax",
+      "successors": [
+        81
+      ]
+    },
+    {
+      "offset": 81,
+      "length": 3,
+      "bytes": "e85600",
+      "instruction": "call   0xaa",
+      "successors": [
+        170,
+        84
+      ]
+    },
+    {
+      "offset": 84,
+      "length": 2,
+      "bytes": "ebed",
+      "instruction": "jmp    0x43",
+      "successors": [
+        67
+      ]
+    },
+    {
+      "offset": 86,
+      "length": 2,
+      "bytes": "89cf",
+      "instruction": "mov    di,cx",
+      "successors": [
+        88
+      ]
+    },
+    {
+      "offset": 88,
+      "length": 2,
+      "bytes": "88d0",
+      "instruction": "mov    al,dl",
+      "successors": [
+        90
+      ]
+    },
+    {
+      "offset": 90,
+      "length": 2,
+      "bytes": "3c20",
+      "instruction": "cmp    al,0x20",
+      "successors": [
+        92
+      ]
+    },
+    {
+      "offset": 92,
+      "length": 2,
+      "bytes": "7602",
+      "instruction": "jbe    0x60",
+      "successors": [
+        96,
+        94
+      ]
+    },
+    {
+      "offset": 94,
+      "length": 1,
+      "bytes": "aa",
+      "instruction": "stos   BYTE PTR es:[di],al",
+      "successors": [
+        95
+      ]
+    },
+    {
+      "offset": 95,
+      "length": 1,
+      "bytes": "96",
+      "instruction": "xchg   si,ax",
+      "successors": [
+        96
+      ]
+    },
+    {
+      "offset": 96,
+      "length": 2,
+      "bytes": "31c0",
+      "instruction": "xor    ax,ax",
+      "successors": [
+        98
+      ]
+    },
+    {
+      "offset": 98,
+      "length": 2,
+      "bytes": "cd16",
+      "instruction": "int    0x16",
+      "successors": [
+        100
+      ]
+    },
+    {
+      "offset": 100,
+      "length": 2,
+      "bytes": "89c5",
+      "instruction": "mov    bp,ax",
+      "successors": [
+        102
+      ]
+    },
+    {
+      "offset": 102,
+      "length": 3,
+      "bytes": "e82c00",
+      "instruction": "call   0x95",
+      "successors": [
+        149,
+        105
+      ]
+    },
+    {
+      "offset": 105,
+      "length": 2,
+      "bytes": "3c20",
+      "instruction": "cmp    al,0x20",
+      "successors": [
+        107
+      ]
+    },
+    {
+      "offset": 107,
+      "length": 2,
+      "bytes": "76eb",
+      "instruction": "jbe    0x58",
+      "successors": [
+        88,
+        109
+      ]
+    },
+    {
+      "offset": 109,
+      "length": 2,
+      "bytes": "3c29",
+      "instruction": "cmp    al,0x29",
+      "successors": [
+        111
+      ]
+    },
+    {
+      "offset": 111,
+      "length": 2,
+      "bytes": "7605",
+      "instruction": "jbe    0x76",
+      "successors": [
+        118,
+        113
+      ]
+    },
+    {
+      "offset": 113,
+      "length": 3,
+      "bytes": "80fa29",
+      "instruction": "cmp    dl,0x29",
+      "successors": [
+        116
+      ]
+    },
+    {
+      "offset": 116,
+      "length": 2,
+      "bytes": "77e2",
+      "instruction": "ja     0x58",
+      "successors": [
+        88,
+        118
+      ]
+    },
+    {
+      "offset": 118,
+      "length": 2,
+      "bytes": "883d",
+      "instruction": "mov    BYTE PTR [di],bh",
+      "successors": [
+        120
+      ]
+    },
+    {
+      "offset": 120,
+      "length": 1,
+      "bytes": "96",
+      "instruction": "xchg   si,ax",
+      "successors": [
+        121
+      ]
+    },
+    {
+      "offset": 121,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 122,
+      "length": 2,
+      "bytes": "b028",
+      "instruction": "mov    al,0x28",
+      "successors": [
+        124
+      ]
+    },
+    {
+      "offset": 124,
+      "length": 2,
+      "bytes": "ff30",
+      "instruction": "push   WORD PTR [bx+si]",
+      "successors": [
+        126
+      ]
+    },
+    {
+      "offset": 126,
+      "length": 2,
+      "bytes": "8b34",
+      "instruction": "mov    si,WORD PTR [si]",
+      "successors": [
+        128
+      ]
+    },
+    {
+      "offset": 128,
+      "length": 3,
+      "bytes": "e82400",
+      "instruction": "call   0xa7",
+      "successors": [
+        167,
+        131
+      ]
+    },
+    {
+      "offset": 131,
+      "length": 2,
+      "bytes": "b020",
+      "instruction": "mov    al,0x20",
+      "successors": [
+        133
+      ]
+    },
+    {
+      "offset": 133,
+      "length": 1,
+      "bytes": "5e",
+      "instruction": "pop    si",
+      "successors": [
+        134
+      ]
+    },
+    {
+      "offset": 134,
+      "length": 2,
+      "bytes": "85f6",
+      "instruction": "test   si,si",
+      "successors": [
+        136
+      ]
+    },
+    {
+      "offset": 136,
+      "length": 2,
+      "bytes": "78f2",
+      "instruction": "js     0x7c",
+      "successors": [
+        124,
+        138
+      ]
+    },
+    {
+      "offset": 138,
+      "length": 2,
+      "bytes": "7405",
+      "instruction": "je     0x91",
+      "successors": [
+        145,
+        140
+      ]
+    },
+    {
+      "offset": 140,
+      "length": 2,
+      "bytes": "b0f9",
+      "instruction": "mov    al,0xf9",
+      "successors": [
+        142
+      ]
+    },
+    {
+      "offset": 142,
+      "length": 3,
+      "bytes": "e81600",
+      "instruction": "call   0xa7",
+      "successors": [
+        167,
+        145
+      ]
+    },
+    {
+      "offset": 145,
+      "length": 2,
+      "bytes": "b02e",
+      "instruction": "mov    al,0x2e",
+      "successors": [
+        147
+      ]
+    },
+    {
+      "offset": 147,
+      "length": 2,
+      "bytes": "3407",
+      "instruction": "xor    al,0x7",
+      "successors": [
+        149
+      ]
+    },
+    {
+      "offset": 149,
+      "length": 2,
+      "bytes": "b40e",
+      "instruction": "mov    ah,0xe",
+      "successors": [
+        151
+      ]
+    },
+    {
+      "offset": 151,
+      "length": 2,
+      "bytes": "cd10",
+      "instruction": "int    0x10",
+      "successors": [
+        153
+      ]
+    },
+    {
+      "offset": 153,
+      "length": 2,
+      "bytes": "3c0d",
+      "instruction": "cmp    al,0xd",
+      "successors": [
+        155
+      ]
+    },
+    {
+      "offset": 155,
+      "length": 2,
+      "bytes": "74f6",
+      "instruction": "je     0x93",
+      "successors": [
+        147,
+        157
+      ]
+    },
+    {
+      "offset": 157,
+      "length": 1,
+      "bytes": "92",
+      "instruction": "xchg   dx,ax",
+      "successors": [
+        158
+      ]
+    },
+    {
+      "offset": 158,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 159,
+      "length": 2,
+      "bytes": "87fe",
+      "instruction": "xchg   si,di",
+      "successors": [
+        161
+      ]
+    },
+    {
+      "offset": 161,
+      "length": 2,
+      "bytes": "85ff",
+      "instruction": "test   di,di",
+      "successors": [
+        163
+      ]
+    },
+    {
+      "offset": 163,
+      "length": 2,
+      "bytes": "7505",
+      "instruction": "jne    0xaa",
+      "successors": [
+        170,
+        165
+      ]
+    },
+    {
+      "offset": 165,
+      "length": 2,
+      "bytes": "b00d",
+      "instruction": "mov    al,0xd",
+      "successors": [
+        167
+      ]
+    },
+    {
+      "offset": 167,
+      "length": 3,
+      "bytes": "e8ebff",
+      "instruction": "call   0x95",
+      "successors": [
+        149,
+        170
+      ]
+    },
+    {
+      "offset": 170,
+      "length": 2,
+      "bytes": "85f6",
+      "instruction": "test   si,si",
+      "successors": [
+        172
+      ]
+    },
+    {
+      "offset": 172,
+      "length": 2,
+      "bytes": "78cc",
+      "instruction": "js     0x7a",
+      "successors": [
+        122,
+        174
+      ]
+    },
+    {
+      "offset": 174,
+      "length": 1,
+      "bytes": "ac",
+      "instruction": "lods   al,BYTE PTR ds:[si]",
+      "successors": [
+        175
+      ]
+    },
+    {
+      "offset": 175,
+      "length": 2,
+      "bytes": "84c0",
+      "instruction": "test   al,al",
+      "successors": [
+        177
+      ]
+    },
+    {
+      "offset": 177,
+      "length": 2,
+      "bytes": "75f4",
+      "instruction": "jne    0xa7",
+      "successors": [
+        167,
+        179
+      ]
+    },
+    {
+      "offset": 179,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 180,
+      "length": 2,
+      "bytes": "89ea",
+      "instruction": "mov    dx,bp",
+      "successors": [
+        182
+      ]
+    },
+    {
+      "offset": 182,
+      "length": 3,
+      "bytes": "e89dff",
+      "instruction": "call   0x56",
+      "successors": [
+        86,
+        185
+      ]
+    },
+    {
+      "offset": 185,
+      "length": 2,
+      "bytes": "3c28",
+      "instruction": "cmp    al,0x28",
+      "successors": [
+        187
+      ]
+    },
+    {
+      "offset": 187,
+      "length": 2,
+      "bytes": "7463",
+      "instruction": "je     0x120",
+      "successors": [
+        288,
+        189
+      ]
+    },
+    {
+      "offset": 189,
+      "length": 1,
+      "bytes": "51",
+      "instruction": "push   cx",
+      "successors": [
+        190
+      ]
+    },
+    {
+      "offset": 190,
+      "length": 2,
+      "bytes": "89fd",
+      "instruction": "mov    bp,di",
+      "successors": [
+        192
+      ]
+    },
+    {
+      "offset": 192,
+      "length": 2,
+      "bytes": "29cd",
+      "instruction": "sub    bp,cx",
+      "successors": [
+        194
+      ]
+    },
+    {
+      "offset": 194,
+      "length": 1,
+      "bytes": "45",
+      "instruction": "inc    bp",
+      "successors": [
+        195
+      ]
+    },
+    {
+      "offset": 195,
+      "length": 2,
+      "bytes": "31ff",
+      "instruction": "xor    di,di",
+      "successors": [
+        197
+      ]
+    },
+    {
+      "offset": 197,
+      "length": 1,
+      "bytes": "5e",
+      "instruction": "pop    si",
+      "successors": [
+        198
+      ]
+    },
+    {
+      "offset": 198,
+      "length": 1,
+      "bytes": "56",
+      "instruction": "push   si",
+      "successors": [
+        199
+      ]
+    },
+    {
+      "offset": 199,
+      "length": 2,
+      "bytes": "89e9",
+      "instruction": "mov    cx,bp",
+      "successors": [
+        201
+      ]
+    },
+    {
+      "offset": 201,
+      "length": 2,
+      "bytes": "89f8",
+      "instruction": "mov    ax,di",
+      "successors": [
+        203
+      ]
+    },
+    {
+      "offset": 203,
+      "length": 2,
+      "bytes": "383d",
+      "instruction": "cmp    BYTE PTR [di],bh",
+      "successors": [
+        205
+      ]
+    },
+    {
+      "offset": 205,
+      "length": 2,
+      "bytes": "740c",
+      "instruction": "je     0xdb",
+      "successors": [
+        219,
+        207
+      ]
+    },
+    {
+      "offset": 207,
+      "length": 2,
+      "bytes": "f3a6",
+      "instruction": "repz cmps BYTE PTR ds:[si],BYTE PTR es:[di]",
+      "successors": [
+        209
+      ]
+    },
+    {
+      "offset": 209,
+      "length": 2,
+      "bytes": "740a",
+      "instruction": "je     0xdd",
+      "successors": [
+        221,
+        211
+      ]
+    },
+    {
+      "offset": 211,
+      "length": 1,
+      "bytes": "4f",
+      "instruction": "dec    di",
+      "successors": [
+        212
+      ]
+    },
+    {
+      "offset": 212,
+      "length": 2,
+      "bytes": "31c0",
+      "instruction": "xor    ax,ax",
+      "successors": [
+        214
+      ]
+    },
+    {
+      "offset": 214,
+      "length": 1,
+      "bytes": "ae",
+      "instruction": "scas   al,BYTE PTR es:[di]",
+      "successors": [
+        215
+      ]
+    },
+    {
+      "offset": 215,
+      "length": 2,
+      "bytes": "75fd",
+      "instruction": "jne    0xd6",
+      "successors": [
+        214,
+        217
+      ]
+    },
+    {
+      "offset": 217,
+      "length": 2,
+      "bytes": "ebea",
+      "instruction": "jmp    0xc5",
+      "successors": [
+        197
+      ]
+    },
+    {
+      "offset": 219,
+      "length": 2,
+      "bytes": "f3a4",
+      "instruction": "rep movs BYTE PTR es:[di],BYTE PTR ds:[si]",
+      "successors": [
+        221
+      ]
+    },
+    {
+      "offset": 221,
+      "length": 1,
+      "bytes": "59",
+      "instruction": "pop    cx",
+      "successors": [
+        222
+      ]
+    },
+    {
+      "offset": 222,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 223,
+      "length": 2,
+      "bytes": "85ff",
+      "instruction": "test   di,di",
+      "successors": [
+        225
+      ]
+    },
+    {
+      "offset": 225,
+      "length": 2,
+      "bytes": "7416",
+      "instruction": "je     0xf9",
+      "successors": [
+        249,
+        227
+      ]
+    },
+    {
+      "offset": 227,
+      "length": 2,
+      "bytes": "ff31",
+      "instruction": "push   WORD PTR [bx+di]",
+      "successors": [
+        229
+      ]
+    },
+    {
+      "offset": 229,
+      "length": 2,
+      "bytes": "8b05",
+      "instruction": "mov    ax,WORD PTR [di]",
+      "successors": [
+        231
+      ]
+    },
+    {
+      "offset": 231,
+      "length": 3,
+      "bytes": "e8af00",
+      "instruction": "call   0x199",
+      "successors": [
+        409,
+        234
+      ]
+    },
+    {
+      "offset": 234,
+      "length": 1,
+      "bytes": "5f",
+      "instruction": "pop    di",
+      "successors": [
+        235
+      ]
+    },
+    {
+      "offset": 235,
+      "length": 1,
+      "bytes": "50",
+      "instruction": "push   ax",
+      "successors": [
+        236
+      ]
+    },
+    {
+      "offset": 236,
+      "length": 3,
+      "bytes": "e8f0ff",
+      "instruction": "call   0xdf",
+      "successors": [
+        223,
+        239
+      ]
+    },
+    {
+      "offset": 239,
+      "length": 1,
+      "bytes": "5f",
+      "instruction": "pop    di",
+      "successors": [
+        240
+      ]
+    },
+    {
+      "offset": 240,
+      "length": 2,
+      "bytes": "87f9",
+      "instruction": "xchg   cx,di",
+      "successors": [
+        242
+      ]
+    },
+    {
+      "offset": 242,
+      "length": 2,
+      "bytes": "890d",
+      "instruction": "mov    WORD PTR [di],cx",
+      "successors": [
+        244
+      ]
+    },
+    {
+      "offset": 244,
+      "length": 2,
+      "bytes": "8901",
+      "instruction": "mov    WORD PTR [bx+di],ax",
+      "successors": [
+        246
+      ]
+    },
+    {
+      "offset": 246,
+      "length": 3,
+      "bytes": "8d4d04",
+      "instruction": "lea    cx,[di+0x4]",
+      "successors": [
+        249
+      ]
+    },
+    {
+      "offset": 249,
+      "length": 1,
+      "bytes": "97",
+      "instruction": "xchg   di,ax",
+      "successors": [
+        250
+      ]
+    },
+    {
+      "offset": 250,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 251,
+      "length": 3,
+      "bytes": "3d3200",
+      "instruction": "cmp    ax,0x32",
+      "successors": [
+        254
+      ]
+    },
+    {
+      "offset": 254,
+      "length": 2,
+      "bytes": "7749",
+      "instruction": "ja     0x149",
+      "successors": [
+        329,
+        256
+      ]
+    },
+    {
+      "offset": 256,
+      "length": 2,
+      "bytes": "8b3c",
+      "instruction": "mov    di,WORD PTR [si]",
+      "successors": [
+        258
+      ]
+    },
+    {
+      "offset": 258,
+      "length": 2,
+      "bytes": "746b",
+      "instruction": "je     0x16f",
+      "successors": [
+        367,
+        260
+      ]
+    },
+    {
+      "offset": 260,
+      "length": 2,
+      "bytes": "3c1c",
+      "instruction": "cmp    al,0x1c",
+      "successors": [
+        262
+      ]
+    },
+    {
+      "offset": 262,
+      "length": 2,
+      "bytes": "7497",
+      "instruction": "je     0x9f",
+      "successors": [
+        159,
+        264
+      ]
+    },
+    {
+      "offset": 264,
+      "length": 2,
+      "bytes": "3c17",
+      "instruction": "cmp    al,0x17",
+      "successors": [
+        266
+      ]
+    },
+    {
+      "offset": 266,
+      "length": 2,
+      "bytes": "74a8",
+      "instruction": "je     0xb4",
+      "successors": [
+        180,
+        268
+      ]
+    },
+    {
+      "offset": 268,
+      "length": 2,
+      "bytes": "3c22",
+      "instruction": "cmp    al,0x22",
+      "successors": [
+        270
+      ]
+    },
+    {
+      "offset": 270,
+      "length": 2,
+      "bytes": "7471",
+      "instruction": "je     0x181",
+      "successors": [
+        385,
+        272
+      ]
+    },
+    {
+      "offset": 272,
+      "length": 2,
+      "bytes": "3c2a",
+      "instruction": "cmp    al,0x2a",
+      "successors": [
+        274
+      ]
+    },
+    {
+      "offset": 274,
+      "length": 2,
+      "bytes": "726c",
+      "instruction": "jb     0x180",
+      "successors": [
+        384,
+        276
+      ]
+    },
+    {
+      "offset": 276,
+      "length": 2,
+      "bytes": "8b30",
+      "instruction": "mov    si,WORD PTR [bx+si]",
+      "successors": [
+        278
+      ]
+    },
+    {
+      "offset": 278,
+      "length": 1,
+      "bytes": "ad",
+      "instruction": "lods   ax,WORD PTR ds:[si]",
+      "successors": [
+        279
+      ]
+    },
+    {
+      "offset": 279,
+      "length": 2,
+      "bytes": "74d7",
+      "instruction": "je     0xf0",
+      "successors": [
+        240,
+        281
+      ]
+    },
+    {
+      "offset": 281,
+      "length": 2,
+      "bytes": "31f8",
+      "instruction": "xor    ax,di",
+      "successors": [
+        283
+      ]
+    },
+    {
+      "offset": 283,
+      "length": 2,
+      "bytes": "7556",
+      "instruction": "jne    0x173",
+      "successors": [
+        371,
+        285
+      ]
+    },
+    {
+      "offset": 285,
+      "length": 2,
+      "bytes": "b004",
+      "instruction": "mov    al,0x4",
+      "successors": [
+        287
+      ]
+    },
+    {
+      "offset": 287,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 288,
+      "length": 3,
+      "bytes": "e833ff",
+      "instruction": "call   0x56",
+      "successors": [
+        86,
+        291
+      ]
+    },
+    {
+      "offset": 291,
+      "length": 2,
+      "bytes": "3c29",
+      "instruction": "cmp    al,0x29",
+      "successors": [
+        293
+      ]
+    },
+    {
+      "offset": 293,
+      "length": 2,
+      "bytes": "744c",
+      "instruction": "je     0x173",
+      "successors": [
+        371,
+        295
+      ]
+    },
+    {
+      "offset": 295,
+      "length": 3,
+      "bytes": "e88fff",
+      "instruction": "call   0xb9",
+      "successors": [
+        185,
+        298
+      ]
+    },
+    {
+      "offset": 298,
+      "length": 1,
+      "bytes": "50",
+      "instruction": "push   ax",
+      "successors": [
+        299
+      ]
+    },
+    {
+      "offset": 299,
+      "length": 3,
+      "bytes": "e8f2ff",
+      "instruction": "call   0x120",
+      "successors": [
+        288,
+        302
+      ]
+    },
+    {
+      "offset": 302,
+      "length": 2,
+      "bytes": "ebbf",
+      "instruction": "jmp    0xef",
+      "successors": [
+        239
+      ]
+    },
+    {
+      "offset": 304,
+      "length": 2,
+      "bytes": "39d7",
+      "instruction": "cmp    di,dx",
+      "successors": [
+        306
+      ]
+    },
+    {
+      "offset": 306,
+      "length": 2,
+      "bytes": "72c5",
+      "instruction": "jb     0xf9",
+      "successors": [
+        249,
+        308
+      ]
+    },
+    {
+      "offset": 308,
+      "length": 2,
+      "bytes": "ff31",
+      "instruction": "push   WORD PTR [bx+di]",
+      "successors": [
+        310
+      ]
+    },
+    {
+      "offset": 310,
+      "length": 2,
+      "bytes": "8b3d",
+      "instruction": "mov    di,WORD PTR [di]",
+      "successors": [
+        312
+      ]
+    },
+    {
+      "offset": 312,
+      "length": 3,
+      "bytes": "e8f5ff",
+      "instruction": "call   0x130",
+      "successors": [
+        304,
+        315
+      ]
+    },
+    {
+      "offset": 315,
+      "length": 1,
+      "bytes": "5f",
+      "instruction": "pop    di",
+      "successors": [
+        316
+      ]
+    },
+    {
+      "offset": 316,
+      "length": 1,
+      "bytes": "50",
+      "instruction": "push   ax",
+      "successors": [
+        317
+      ]
+    },
+    {
+      "offset": 317,
+      "length": 3,
+      "bytes": "e8f0ff",
+      "instruction": "call   0x130",
+      "successors": [
+        304,
+        320
+      ]
+    },
+    {
+      "offset": 320,
+      "length": 1,
+      "bytes": "5f",
+      "instruction": "pop    di",
+      "successors": [
+        321
+      ]
+    },
+    {
+      "offset": 321,
+      "length": 3,
+      "bytes": "e8acff",
+      "instruction": "call   0xf0",
+      "successors": [
+        240,
+        324
+      ]
+    },
+    {
+      "offset": 324,
+      "length": 2,
+      "bytes": "29f0",
+      "instruction": "sub    ax,si",
+      "successors": [
+        326
+      ]
+    },
+    {
+      "offset": 326,
+      "length": 2,
+      "bytes": "01d0",
+      "instruction": "add    ax,dx",
+      "successors": [
+        328
+      ]
+    },
+    {
+      "offset": 328,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 329,
+      "length": 1,
+      "bytes": "56",
+      "instruction": "push   si",
+      "successors": [
+        330
+      ]
+    },
+    {
+      "offset": 330,
+      "length": 3,
+      "bytes": "e82900",
+      "instruction": "call   0x176",
+      "successors": [
+        374,
+        333
+      ]
+    },
+    {
+      "offset": 333,
+      "length": 1,
+      "bytes": "5e",
+      "instruction": "pop    si",
+      "successors": [
+        334
+      ]
+    },
+    {
+      "offset": 334,
+      "length": 2,
+      "bytes": "85c0",
+      "instruction": "test   ax,ax",
+      "successors": [
+        336
+      ]
+    },
+    {
+      "offset": 336,
+      "length": 2,
+      "bytes": "79a9",
+      "instruction": "jns    0xfb",
+      "successors": [
+        251,
+        338
+      ]
+    },
+    {
+      "offset": 338,
+      "length": 1,
+      "bytes": "97",
+      "instruction": "xchg   di,ax",
+      "successors": [
+        339
+      ]
+    },
+    {
+      "offset": 339,
+      "length": 2,
+      "bytes": "8b39",
+      "instruction": "mov    di,WORD PTR [bx+di]",
+      "successors": [
+        341
+      ]
+    },
+    {
+      "offset": 341,
+      "length": 1,
+      "bytes": "57",
+      "instruction": "push   di",
+      "successors": [
+        342
+      ]
+    },
+    {
+      "offset": 342,
+      "length": 2,
+      "bytes": "8b3d",
+      "instruction": "mov    di,WORD PTR [di]",
+      "successors": [
+        344
+      ]
+    },
+    {
+      "offset": 344,
+      "length": 2,
+      "bytes": "85ff",
+      "instruction": "test   di,di",
+      "successors": [
+        346
+      ]
+    },
+    {
+      "offset": 346,
+      "length": 2,
+      "bytes": "7438",
+      "instruction": "je     0x194",
+      "successors": [
+        404,
+        348
+      ]
+    },
+    {
+      "offset": 348,
+      "length": 1,
+      "bytes": "ad",
+      "instruction": "lods   ax,WORD PTR ds:[si]",
+      "successors": [
+        349
+      ]
+    },
+    {
+      "offset": 349,
+      "length": 2,
+      "bytes": "ff31",
+      "instruction": "push   WORD PTR [bx+di]",
+      "successors": [
+        351
+      ]
+    },
+    {
+      "offset": 351,
+      "length": 2,
+      "bytes": "8b3d",
+      "instruction": "mov    di,WORD PTR [di]",
+      "successors": [
+        353
+      ]
+    },
+    {
+      "offset": 353,
+      "length": 2,
+      "bytes": "8b34",
+      "instruction": "mov    si,WORD PTR [si]",
+      "successors": [
+        355
+      ]
+    },
+    {
+      "offset": 355,
+      "length": 3,
+      "bytes": "e88aff",
+      "instruction": "call   0xf0",
+      "successors": [
+        240,
+        358
+      ]
+    },
+    {
+      "offset": 358,
+      "length": 1,
+      "bytes": "97",
+      "instruction": "xchg   di,ax",
+      "successors": [
+        359
+      ]
+    },
+    {
+      "offset": 359,
+      "length": 1,
+      "bytes": "92",
+      "instruction": "xchg   dx,ax",
+      "successors": [
+        360
+      ]
+    },
+    {
+      "offset": 360,
+      "length": 3,
+      "bytes": "e885ff",
+      "instruction": "call   0xf0",
+      "successors": [
+        240,
+        363
+      ]
+    },
+    {
+      "offset": 363,
+      "length": 1,
+      "bytes": "92",
+      "instruction": "xchg   dx,ax",
+      "successors": [
+        364
+      ]
+    },
+    {
+      "offset": 364,
+      "length": 1,
+      "bytes": "5f",
+      "instruction": "pop    di",
+      "successors": [
+        365
+      ]
+    },
+    {
+      "offset": 365,
+      "length": 2,
+      "bytes": "ebe9",
+      "instruction": "jmp    0x158",
+      "successors": [
+        344
+      ]
+    },
+    {
+      "offset": 367,
+      "length": 2,
+      "bytes": "85ff",
+      "instruction": "test   di,di",
+      "successors": [
+        369
+      ]
+    },
+    {
+      "offset": 369,
+      "length": 2,
+      "bytes": "79aa",
+      "instruction": "jns    0x11d",
+      "successors": [
+        285,
+        371
+      ]
+    },
+    {
+      "offset": 371,
+      "length": 2,
+      "bytes": "31c0",
+      "instruction": "xor    ax,ax",
+      "successors": [
+        373
+      ]
+    },
+    {
+      "offset": 373,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 374,
+      "length": 2,
+      "bytes": "89d6",
+      "instruction": "mov    si,dx",
+      "successors": [
+        376
+      ]
+    },
+    {
+      "offset": 376,
+      "length": 2,
+      "bytes": "8b3c",
+      "instruction": "mov    di,WORD PTR [si]",
+      "successors": [
+        378
+      ]
+    },
+    {
+      "offset": 378,
+      "length": 2,
+      "bytes": "8b30",
+      "instruction": "mov    si,WORD PTR [bx+si]",
+      "successors": [
+        380
+      ]
+    },
+    {
+      "offset": 380,
+      "length": 1,
+      "bytes": "af",
+      "instruction": "scas   ax,WORD PTR es:[di]",
+      "successors": [
+        381
+      ]
+    },
+    {
+      "offset": 381,
+      "length": 2,
+      "bytes": "75f9",
+      "instruction": "jne    0x178",
+      "successors": [
+        376,
+        383
+      ]
+    },
+    {
+      "offset": 383,
+      "length": 2,
+      "bytes": "3caf",
+      "instruction": "cmp    al,0xaf",
+      "successors": [
+        385
+      ]
+    },
+    {
+      "offset": 384,
+      "length": 1,
+      "bytes": "af",
+      "instruction": "scas   ax,WORD PTR es:[di]",
+      "successors": [
+        385
+      ]
+    },
+    {
+      "offset": 385,
+      "length": 2,
+      "bytes": "8b05",
+      "instruction": "mov    ax,WORD PTR [di]",
+      "successors": [
+        387
+      ]
+    },
+    {
+      "offset": 387,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    },
+    {
+      "offset": 388,
+      "length": 2,
+      "bytes": "8b39",
+      "instruction": "mov    di,WORD PTR [bx+di]",
+      "successors": [
+        390
+      ]
+    },
+    {
+      "offset": 390,
+      "length": 1,
+      "bytes": "57",
+      "instruction": "push   di",
+      "successors": [
+        391
+      ]
+    },
+    {
+      "offset": 391,
+      "length": 2,
+      "bytes": "8b35",
+      "instruction": "mov    si,WORD PTR [di]",
+      "successors": [
+        393
+      ]
+    },
+    {
+      "offset": 393,
+      "length": 1,
+      "bytes": "ad",
+      "instruction": "lods   ax,WORD PTR ds:[si]",
+      "successors": [
+        394
+      ]
+    },
+    {
+      "offset": 394,
+      "length": 3,
+      "bytes": "e80c00",
+      "instruction": "call   0x199",
+      "successors": [
+        409,
+        397
+      ]
+    },
+    {
+      "offset": 397,
+      "length": 1,
+      "bytes": "5f",
+      "instruction": "pop    di",
+      "successors": [
+        398
+      ]
+    },
+    {
+      "offset": 398,
+      "length": 2,
+      "bytes": "85c0",
+      "instruction": "test   ax,ax",
+      "successors": [
+        400
+      ]
+    },
+    {
+      "offset": 400,
+      "length": 2,
+      "bytes": "74f2",
+      "instruction": "je     0x184",
+      "successors": [
+        388,
+        402
+      ]
+    },
+    {
+      "offset": 402,
+      "length": 2,
+      "bytes": "ff35",
+      "instruction": "push   WORD PTR [di]",
+      "successors": [
+        404
+      ]
+    },
+    {
+      "offset": 404,
+      "length": 1,
+      "bytes": "5f",
+      "instruction": "pop    di",
+      "successors": [
+        405
+      ]
+    },
+    {
+      "offset": 405,
+      "length": 2,
+      "bytes": "8b39",
+      "instruction": "mov    di,WORD PTR [bx+di]",
+      "successors": [
+        407
+      ]
+    },
+    {
+      "offset": 407,
+      "length": 2,
+      "bytes": "8b05",
+      "instruction": "mov    ax,WORD PTR [di]",
+      "successors": [
+        409
+      ]
+    },
+    {
+      "offset": 409,
+      "length": 2,
+      "bytes": "85c0",
+      "instruction": "test   ax,ax",
+      "successors": [
+        411
+      ]
+    },
+    {
+      "offset": 411,
+      "length": 2,
+      "bytes": "7437",
+      "instruction": "je     0x1d4",
+      "successors": [
+        468,
+        413
+      ]
+    },
+    {
+      "offset": 413,
+      "length": 2,
+      "bytes": "79d7",
+      "instruction": "jns    0x176",
+      "successors": [
+        374,
+        415
+      ]
+    },
+    {
+      "offset": 415,
+      "length": 1,
+      "bytes": "96",
+      "instruction": "xchg   si,ax",
+      "successors": [
+        416
+      ]
+    },
+    {
+      "offset": 416,
+      "length": 1,
+      "bytes": "ad",
+      "instruction": "lods   ax,WORD PTR ds:[si]",
+      "successors": [
+        417
+      ]
+    },
+    {
+      "offset": 417,
+      "length": 3,
+      "bytes": "3d0c00",
+      "instruction": "cmp    ax,0xc",
+      "successors": [
+        420
+      ]
+    },
+    {
+      "offset": 420,
+      "length": 2,
+      "bytes": "8b3c",
+      "instruction": "mov    di,WORD PTR [si]",
+      "successors": [
+        422
+      ]
+    },
+    {
+      "offset": 422,
+      "length": 2,
+      "bytes": "74d9",
+      "instruction": "je     0x181",
+      "successors": [
+        385,
+        424
+      ]
+    },
+    {
+      "offset": 424,
+      "length": 3,
+      "bytes": "3d1200",
+      "instruction": "cmp    ax,0x12",
+      "successors": [
+        427
+      ]
+    },
+    {
+      "offset": 427,
+      "length": 2,
+      "bytes": "74d9",
+      "instruction": "je     0x186",
+      "successors": [
+        390,
+        429
+      ]
+    },
+    {
+      "offset": 429,
+      "length": 1,
+      "bytes": "52",
+      "instruction": "push   dx",
+      "successors": [
+        430
+      ]
+    },
+    {
+      "offset": 430,
+      "length": 1,
+      "bytes": "51",
+      "instruction": "push   cx",
+      "successors": [
+        431
+      ]
+    },
+    {
+      "offset": 431,
+      "length": 1,
+      "bytes": "50",
+      "instruction": "push   ax",
+      "successors": [
+        432
+      ]
+    },
+    {
+      "offset": 432,
+      "length": 3,
+      "bytes": "e82cff",
+      "instruction": "call   0xdf",
+      "successors": [
+        223,
+        435
+      ]
+    },
+    {
+      "offset": 435,
+      "length": 1,
+      "bytes": "96",
+      "instruction": "xchg   si,ax",
+      "successors": [
+        436
+      ]
+    },
+    {
+      "offset": 436,
+      "length": 1,
+      "bytes": "58",
+      "instruction": "pop    ax",
+      "successors": [
+        437
+      ]
+    },
+    {
+      "offset": 437,
+      "length": 3,
+      "bytes": "e896ff",
+      "instruction": "call   0x14e",
+      "successors": [
+        334,
+        440
+      ]
+    },
+    {
+      "offset": 440,
+      "length": 1,
+      "bytes": "90",
+      "instruction": "nop",
+      "successors": [
+        441
+      ]
+    },
+    {
+      "offset": 441,
+      "length": 1,
+      "bytes": "90",
+      "instruction": "nop",
+      "successors": [
+        442
+      ]
+    },
+    {
+      "offset": 442,
+      "length": 1,
+      "bytes": "90",
+      "instruction": "nop",
+      "successors": [
+        443
+      ]
+    },
+    {
+      "offset": 443,
+      "length": 1,
+      "bytes": "90",
+      "instruction": "nop",
+      "successors": [
+        444
+      ]
+    },
+    {
+      "offset": 444,
+      "length": 1,
+      "bytes": "90",
+      "instruction": "nop",
+      "successors": [
+        445
+      ]
+    },
+    {
+      "offset": 445,
+      "length": 1,
+      "bytes": "90",
+      "instruction": "nop",
+      "successors": [
+        446
+      ]
+    },
+    {
+      "offset": 446,
+      "length": 2,
+      "bytes": "00d2",
+      "instruction": "add    dl,dl",
+      "successors": [
+        448
+      ]
+    },
+    {
+      "offset": 448,
+      "length": 1,
+      "bytes": "5a",
+      "instruction": "pop    dx",
+      "successors": [
+        449
+      ]
+    },
+    {
+      "offset": 449,
+      "length": 2,
+      "bytes": "89ce",
+      "instruction": "mov    si,cx",
+      "successors": [
+        451
+      ]
+    },
+    {
+      "offset": 451,
+      "length": 1,
+      "bytes": "97",
+      "instruction": "xchg   di,ax",
+      "successors": [
+        452
+      ]
+    },
+    {
+      "offset": 452,
+      "length": 3,
+      "bytes": "e869ff",
+      "instruction": "call   0x130",
+      "successors": [
+        304,
+        455
+      ]
+    },
+    {
+      "offset": 455,
+      "length": 2,
+      "bytes": "89d7",
+      "instruction": "mov    di,dx",
+      "successors": [
+        457
+      ]
+    },
+    {
+      "offset": 457,
+      "length": 2,
+      "bytes": "00d2",
+      "instruction": "add    dl,dl",
+      "successors": [
+        459
+      ]
+    },
+    {
+      "offset": 459,
+      "length": 2,
+      "bytes": "29f1",
+      "instruction": "sub    cx,si",
+      "successors": [
+        461
+      ]
+    },
+    {
+      "offset": 461,
+      "length": 2,
+      "bytes": "3c00",
+      "instruction": "cmp    al,0x0",
+      "successors": [
+        463
+      ]
+    },
+    {
+      "offset": 463,
+      "length": 2,
+      "bytes": "f3a4",
+      "instruction": "rep movs BYTE PTR es:[di],BYTE PTR ds:[si]",
+      "successors": [
+        465
+      ]
+    },
+    {
+      "offset": 465,
+      "length": 2,
+      "bytes": "89f9",
+      "instruction": "mov    cx,di",
+      "successors": [
+        467
+      ]
+    },
+    {
+      "offset": 467,
+      "length": 1,
+      "bytes": "5a",
+      "instruction": "pop    dx",
+      "successors": [
+        468
+      ]
+    },
+    {
+      "offset": 468,
+      "length": 1,
+      "bytes": "c3",
+      "instruction": "ret",
+      "successors": []
+    }
+  ]
+}

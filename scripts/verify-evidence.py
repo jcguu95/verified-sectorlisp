@@ -49,7 +49,7 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
                     'source_sha256': row['source_sha256'],
                     'artifact_sha256': row['artifact_sha256'],
                     'host': row['host'], 'exit_code': row['exit_code']})
-for path in [root / 'SectorLisp.lean', *(root / 'SectorLisp').glob('*.lean')]:
+for path in [root / 'SectorLisp.lean', *(root / 'SectorLisp').rglob('*.lean')]:
     assert not re.search(r'\b(sorry|admit|axiom)\b', path.read_text()), str(path)
 def verify_axiom_audit(filename, expected):
     audit = json.loads((root / 'evidence' / filename).read_text())
