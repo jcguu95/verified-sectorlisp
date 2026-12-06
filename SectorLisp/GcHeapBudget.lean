@@ -19,7 +19,8 @@ theorem policy_collect_from_heap_budget (choose : OrderPolicy)
     (atoms : HeapAtoms 2147483647 h.heap) (live : OldPtr h.next p)
     (root : PtrAtoms 2147483647 p)
     (budget : HeapGcBudget h.next fuel frameBytes availableBytes) :
-    ∃ (out : GcResult) events peak count (h' : Lisp.State) root' v,
+    ∃ (out : GcResult) (events : List Access) (peak count : Nat)
+      (h' : Lisp.State) (root' : Ptr) (v : Value),
       wordGcPolicy choose mark (frontier mark - st.cx) fuel [] st.memory st.cx
         (encodePtr p) = some out ∧
       CheckedGcRun mark (frontier mark - st.cx) st.memory st.cx (encodePtr p)
