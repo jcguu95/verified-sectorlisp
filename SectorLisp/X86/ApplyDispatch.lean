@@ -58,14 +58,18 @@ theorem apply_test_flags (auxiliary : Bool) (st : State) :
 
 theorem apply_dispatch_frame (auxiliary : Bool) (st : State) :
     PairlisControlFrame st (applyDispatch auxiliary st) := by
+  have testFrame : PairlisControlFrame st (applyTest auxiliary st) :=
+    ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
   unfold applyDispatch
   simp only [applyDispatchSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute]
   by_cases branch : conditionHolds (applyTest auxiliary st).flags .notSign = true
   · simp only [if_pos branch]
-    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+    exact ⟨testFrame.memory,testFrame.segments,testFrame.registers,
+      testFrame.direction,testFrame.interrupt,testFrame.trap⟩
   · simp only [if_neg branch]
-    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+    exact ⟨testFrame.memory,testFrame.segments,testFrame.registers,
+      testFrame.direction,testFrame.interrupt,testFrame.trap⟩
 
 theorem apply_test_ip {st : State} (auxiliary : Bool) (entry : st.ip = 334) :
     (applyTest auxiliary st).ip = 336 := by
