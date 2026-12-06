@@ -64,7 +64,7 @@ theorem bios_keyboard_iret_result {entered exited : State} {before after : BiosW
     {key : BiosKey} (service : BiosService entered exited before after (.keyboard key)) :
     (iretData exited).regs .ax = key.word := by
   cases service with
-  | keyboard world key remaining available function result =>
+  | keyboard world remaining available function result =>
     simpa [iretData] using result
 
 /-- The service observation records its actual argument bytes and appends
