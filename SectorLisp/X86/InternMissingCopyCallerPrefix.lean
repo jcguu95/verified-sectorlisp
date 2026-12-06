@@ -62,6 +62,7 @@ theorem intern_missing_copy_caller_prefix {base original : State} {scratch start
     have parsed : offset=start ∧ initialSymbolChain (start+name.length+1) rest finish=true := by
       simpa only [initialSymbolChain,Bool.and_eq_true,beq_iff_eq] using scan.chain
     have represented := scan.names offset name (by simp)
+    intro current out count world after events frame entry destination run
     by_cases equal : name=token
     · simp [firstInitialName,equal] at missing
     · have later : firstInitialName token rest=none := by
@@ -70,7 +71,6 @@ theorem intern_missing_copy_caller_prefix {base original : State} {scratch start
         refine ⟨parsed.2,?_,scan.terminal,scan.bounded⟩
         intro symbol spelling member
         exact scan.names symbol spelling (List.mem_cons_of_mem _ member)
-      intro current out count world after events frame entry destination run
       have input := intern_search_caller_input frame saved counter es forward zero stack
       obtain ⟨matchedBytes,next,remaining,prefixBound,cursorBound,rejectCost,rejectPrefix,tail,rejectPost⟩ :=
         intern_candidate_rejected_caller_prefix (intern_search_token tokenRep frame)
