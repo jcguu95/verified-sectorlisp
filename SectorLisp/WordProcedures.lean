@@ -104,7 +104,9 @@ theorem atom_result (cfg : Lisp.Builtins) (p : Ptr) :
     (if encodePtr p < 0 then 0 else (cfg.truth : Int)) =
       encodePtr (Lisp.atomResult cfg p) := by
   cases p with
-  | atom s => simp [encodePtr, Lisp.atomResult]
+  | atom s =>
+    have nonnegative : ¬ (s : Int) < 0 := by omega
+    simp [encodePtr, Lisp.atomResult, nonnegative]
   | cell a => simp [encodePtr, Lisp.atomResult, cellAddress_negative a]
 
 end SectorLisp.Word
