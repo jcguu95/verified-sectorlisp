@@ -55,7 +55,7 @@ theorem gc_collection_environment_refines {src : Heap} {mark base : Nat}
     (environmentOld : OldPtr mark environment)
     (environmentBound : PtrInHeap base environment)
     (savedEnvironment : loadWord st .ss (st.regs .sp+BitVec.ofNat 16 2) = encodePtr environment) :
-    ∃ r out steps,
+    ∃ (r : CopyResult) (out : State) (steps : Nat),
       Steps steps st out ∧
       MachineHeap out (C.compactHeap r.heap mark base (r.next-base)) (mark+(r.next-base)) ∧
       HeapInvariant (C.compactHeap r.heap mark base (r.next-base)) (mark+(r.next-base)) ∧
