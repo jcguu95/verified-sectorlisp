@@ -177,3 +177,34 @@ Recursive copying, staged pointer representation, forward REP MOVSB compaction,
 whole-GC resources, the actual evaluator and symbol/I/O/BIOS conditions remain
 open. Architectural review is still incomplete. This is a stopping-path theorem
 in the modeled CPU, not a proof of the complete binary or real hardware.
+
+## Staged heap and machine stack checkpoint
+
+`X86/GcStaging` distinguishes original source fields below the scratch base from
+new scratch fields above it: source pointers stay unadjusted, while scratch
+children already encode their eventual compacted addresses. Initialization
+follows from `MachineHeap`; `cons_stagedHeap` proves the real Cons stores preserve
+this relation and all prior fields. The actual SUB AX,SI / ADD AX,DX / RET tail
+at 324/326/328 executes three fetched steps, computes the logical renumbered
+pointer with sixteen-bit arithmetic and preserves the staged heap. Stopping
+calls preserve this relation too. Its 18 dependency records passed remote host in
+`machine-gc-staging-r1-v2`; 22 source-bound imported artifacts and the input
+bundle at `419f9ec33c81807697e93a2b4cd49d8ed53e7384` are archived.
+
+`X86/GcStack` derives code and heap word separation from boot CS/SS/DS,
+512 <= stack-store offset and offset+1 < 0x8000. Stack writes change memory,
+but preserve original and preadjusted heap fields. It proves exact stack-word
+readback, caller byte preservation above a store, and SP decrement without wrap
+from 512+d <= SP. Actual `execute` PUSH and CALL preserve both `StagedHeap` and
+loaded code, including the PUSH SP special case and CALL's saved next IP.
+Its 17 dependency records (including one reused address lemma) passed remote host in
+`machine-gc-stack-r1-v2`; 23 artifacts and input bundle
+`c24b515cf0dc7b0143a05d9f65a51e996476a019` are archived.
+
+Check the two phases without local Lean:
+`python3 scripts/verify-machine-gc-staging-evidence.py` and
+`python3 scripts/verify-machine-gc-staging-evidence.py machine-gc-stack`.
+Both use only the allowed standard axioms; failed v1 development checks remain
+recorded. Recursive call composition, complete caller stack frames, forward
+byte compaction and whole-GC resource bounds remain open. These lemmas do not
+establish the complete GC or evaluator refinement.
