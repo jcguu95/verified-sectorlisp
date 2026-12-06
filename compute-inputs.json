@@ -122,6 +122,7 @@
     ".lake/build/lib/lean/SectorLisp/AccessHelpers.olean": "695b31eeabfc6404e0a9238cd52e9c11ab9459e14a74d53258b99b4de2f5737a",
     ".lake/build/lib/lean/SectorLisp/AccessRun.olean": "7d5c01507bbaeb08cb1499d0ec4bb90f1e2caa5179a2c382c118e514fcc2de58",
     ".lake/build/lib/lean/SectorLisp/AllocationMeter.olean": "2889cb5929a80faf5217828ff09bc807f271b8172e3aa9db75c51b6849712685",
+    ".lake/build/lib/lean/SectorLisp/AsmBinding.olean": "bc2a8d871b37baf7a37deb78be398fd93c9effa68c4bc680c946df937b3d0bec",
     ".lake/build/lib/lean/SectorLisp/AtomBounds.olean": "9f37969c45191bded05b310e671f775e89087233305b4864f15aaace73802079",
     ".lake/build/lib/lean/SectorLisp/Copy.olean": "ab2a44a9cfcc36641a07c7af79bb57e587768cea89eea5f71e1a88c473a8c02b",
     ".lake/build/lib/lean/SectorLisp/CopyRegion.olean": "7b3e27128fded19597fe9b530e4ee9138cd1b550b7fbfd8bec9260daecc89a8f",
