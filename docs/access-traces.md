@@ -38,3 +38,11 @@ All scalar comparison operands and physical recursion frames also need their
 own complete certificate. Symbol/character I/O, compiler/ABI, fixed 16-bit binary,
 segment/flag/boot and BIOS contracts remain open. The C word RAM and 32-bit
 integer bounds are not substitutes for the machine proof.
+
+## Checkpoint at goal change
+
+All four source modules passed on remote host. `access-alloc-checks-r1-v2` is saved
+with its successful receipt and verified downloaded artifact. The planned
+`access-traces-audit-r1-v1` aggregate check and artifact archive were not
+executed before the user paused and replaced the goal. They are not accepted
+evidence. Further work follows the fixed-machine plan.

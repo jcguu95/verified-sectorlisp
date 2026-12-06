@@ -4,6 +4,15 @@ Lean runs only on remote host through `the remote verification setup`. Every acc
 includes source-bound receipts, downloaded artifact hashes and an axiom audit.
 The local Mac holds committed sources and controls remote host; it never runs Lean.
 
+## Active goal: fixed 8086 machine refinement
+
+The user replaced the earlier goal with this order: pin the actual binary,
+model its instruction subset, prove its collector, then prove its evaluator.
+Existing Lisp proofs remain reusable foundations. New work must connect to
+the actual fixed bytes. Whole C-model event/scalar expansion is deferred.
+Machine, stack, symbols, character I/O, BIOS and boot assumptions remain open.
+See [machine plan](machine-refinement.md).
+
 ## Completed foundations
 
 - Tree representation, executable fuel-bounded copying, frame preservation,
@@ -100,7 +109,7 @@ are retained separately.
   and RAM bounds. Trace descending move reads/writes with updated memory, derive
   bounded scratch source words from GC, and check local Field/Cons operands.
   Residual budgets flow through sequential calls; see [access scope](actual-access-bounds.md).
-- **Integrating:** Chronological access traces for all eighteen evaluator rules,
+- **remote host checked:** Chronological access traces for all eighteen evaluator rules,
   unchanged meters, erasure and coverage; helper Assoc/tree/collector and
   BuildTree/both-Pairlis trace safety. See [trace scope](access-traces.md).
 - Connect the whole-program certificate to every individual memory event,
