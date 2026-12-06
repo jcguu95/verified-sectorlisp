@@ -698,6 +698,7 @@ ba26b6a46a71c44900e5768c0a4b4f738404f5d44ed56c0175f6d4fde66860e4  .lake/build/li
 f291f85957872dbceaa1d2af55e1cad759ac1be4878697b61c84a5551b4ca33a  .lake/build/lib/lean/SectorLisp/X86/PutCharReturn.olean
 b364289245c1417fe5f4e8691badd11219ca7875d00acc1291dad22a4f507a75  .lake/build/lib/lean/SectorLisp/X86/PutCharSingle.olean
 0020a4990a545b84d679ba19ecf61bf5a97b019bc292a07ff19e24f018350d00  .lake/build/lib/lean/SectorLisp/X86/PutCharTokenFrames.olean
+7941315f8037a24c6562e47cf3e5270559b618f8f093688d1972e61f396081c9  .lake/build/lib/lean/SectorLisp/X86/PutCharTraceHeads.olean
 f8195d7e2184c54ba74ef80e1a8a6c5811ade5cdb67439b6fa561fba57c4a94a  .lake/build/lib/lean/SectorLisp/X86/PutLf.olean
 5dba14723fb645797a52418a51133b4fc4bbf5f5b71d92445d67c8873e0a8431  .lake/build/lib/lean/SectorLisp/X86/RepMove.olean
 91ddc41d50de9f6ed10a2ed5fc8b8c3b1d60db31e1bb803f23c226a8227029a3  .lake/build/lib/lean/SectorLisp/X86/ResolveAssociation.olean
