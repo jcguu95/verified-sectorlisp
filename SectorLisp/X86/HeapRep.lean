@@ -26,7 +26,6 @@ theorem encodeCell_succ (a : Nat) : encodeCell a + 4 = encodeCell (a + 1) := by
   change BitVec.ofNat 16 (32768 + 4 * a) + BitVec.ofNat 16 4 = _
   rw [BitVec.ofNat_add_ofNat]
   congr 1
-  omega
 
 theorem ptrInHeap_mono {n m : Nat} (order : n ≤ m) {p : Ptr}
     (bound : PtrInHeap n p) : PtrInHeap m p := by
@@ -37,8 +36,32 @@ theorem encodePtr_injective {next : Nat} (capacity : next < 8192) {p q : Ptr}
     (hp : PtrInHeap next p) (hq : PtrInHeap next q)
     (equal : encodePtr p = encodePtr q) : p = q := by
   have words := congrArg BitVec.toNat equal
-  cases p <;> cases q <;>
-    simp_all [PtrInHeap, encodePtr, encodeCell, BitVec.toNat_ofNat] <;> omega
+  cases p with
+  | atom s =>
+    have hs : s < 32768 := hp
+    cases q with
+    | atom t =>
+      have ht : t < 32768 := hq
+      change s % 65536 = t % 65536 at words
+      exact congrArg Ptr.atom (by omega)
+    | cell a =>
+      have ha : a < next := hq
+      simp only [encodePtr, BitVec.toNat_ofNat] at words
+      rw [encodeCell_toNat (by omega)] at words
+      omega
+  | cell a =>
+    have ha : a < next := hp
+    cases q with
+    | atom s =>
+      have hs : s < 32768 := hq
+      simp only [encodePtr, BitVec.toNat_ofNat] at words
+      rw [encodeCell_toNat (by omega)] at words
+      omega
+    | cell b =>
+      have hb : b < next := hq
+      simp only [encodePtr] at words
+      rw [encodeCell_toNat (by omega), encodeCell_toNat (by omega)] at words
+      exact congrArg Ptr.cell (by omega)
 
 /-- Unsigned DI < DX is precisely the atom/old-cell stopping test. -/
 theorem gc_unsigned_test {next mark : Nat} (capacity : next < 8192) (order : mark ≤ next)
@@ -160,7 +183,8 @@ theorem cons_machineHeap {st : State} {h : Heap} {next : Nat}
       obtain ⟨first, second⟩ := heap.encoded a r s hc
       change loadWord (cons6 st) .ds (encodeCell a) = encodePtr r ∧
         loadWord (cons6 st) .ds (encodeCell a + 2) = encodePtr s
-      have carFrame := cons_old_field layout heap.frontier heap.capacity old 0 (by decide)
+      have carFrame : loadWord (cons6 st) .ds (encodeCell a) = loadWord st .ds (encodeCell a) := by
+        simpa using cons_old_field layout heap.frontier heap.capacity old 0 (by decide)
       have cdrFrame := cons_old_field layout heap.frontier heap.capacity old 2 (by decide)
       simpa using And.intro (carFrame.trans first) (cdrFrame.trans second)
 
