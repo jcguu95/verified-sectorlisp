@@ -121,7 +121,8 @@
     ".lake/build/lib/lean/SectorLisp/WordRefinement.olean": "9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701",
     ".lake/build/lib/lean/SectorLisp/X86/Binary.olean": "6530464d4616b48531a0b6104279a026ff9eb4d7a7f953f5f8587517ca363487",
     ".lake/build/lib/lean/SectorLisp/X86/Core.olean": "fb71c6b7791ad65084b1a28b783c9e55ebafbc64b3419e55965fa68cd6737846",
-    ".lake/build/lib/lean/SectorLisp/X86/State.olean": "f1d6920b9ea99078295e55475859c6b10411d40ff2fe151c1039c113750bba2a"
+    ".lake/build/lib/lean/SectorLisp/X86/State.olean": "f1d6920b9ea99078295e55475859c6b10411d40ff2fe151c1039c113750bba2a",
+    ".lake/build/lib/lean/SectorLisp/X86.olean": "18e229114a53aadded794a8eb40c19f23334d31468d89007ca207a90be1aa6f3"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",

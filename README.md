@@ -92,3 +92,10 @@ The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
 in-memory proof edits and diagnostics in one remote server process. Submit
 `/usr/bin/python3.9 scripts/lsp_probe.py` using `remote-runner compute --kind python`;
 this is remote computation even though Python controls the protocol.
+
+The active [machine refinement plan](docs/machine-refinement.md) starts from the
+committed [512-byte image](machine/sectorlisp.bin), with source-bound remote host build
+evidence and exact byte certificates. `SectorLisp/X86.lean` audits the initial
+8086 state and Cons instruction decoder. Run `python3 scripts/verify-machine-evidence.py`
+to check the retained evidence without executing Lean. The instruction subset,
+actual Cons/GC/evaluator refinement and environment obligations remain open.
