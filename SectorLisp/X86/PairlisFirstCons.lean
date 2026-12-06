@@ -9,9 +9,11 @@ private theorem pairlis_full_append {n m : Nat} {st middle out : State}
     (first : FullCore.Steps n st middle) (second : FullCore.Steps m middle out) :
     FullCore.Steps (n+m) st out := by
   induction first with
-  | zero st => exact second
+  | zero st => simpa only [Nat.zero_add] using second
   | succ instruction tail ih =>
-    simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using FullCore.Steps.succ instruction ih
+    simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using FullCore.Steps.succ instruction (ih second)
+
+private theorem pairlis_first_word_two : (2 : Word) = BitVec.ofNat 16 2 := by decide
 
 private theorem pairlis_sub_add_cancel (x y : Word) : x-y+y=x := by
   apply BitVec.eq_of_toNat_eq
@@ -23,8 +25,10 @@ private theorem pairlis_sub_add_cancel (x y : Word) : x-y+y=x := by
 theorem pairlis_prep_stack_nat {st : State} (lower : 4 ≤ (st.regs .sp).toNat) :
     ((pairlisPrep5 st).regs .sp).toNat = (st.regs .sp).toNat-4 := by
   rw [(pairlis_prep_register_frame st).2.1]
+  simp only [pairlis_first_word_two]
   have first := word_decrement_toNat (st.regs .sp) 2 (by omega)
-  have second := word_decrement_toNat (st.regs .sp-2) 2 (by rw [first]; omega)
+  have second := word_decrement_toNat (st.regs .sp-BitVec.ofNat 16 2) 2
+    (by rw [first]; omega)
   rw [second,first]
   omega
 
@@ -126,12 +130,15 @@ theorem pairlis_first_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have saved := pairlis_prep_saved_parameter_tail rep.heap parameterCell parameterWord bx
     entry ss lower upper
   have savedBound : (st.regs .sp-2).toNat+1 < 32768 := by
-    rw [word_decrement_toNat (st.regs .sp) 2 (by omega)]
+    rw [pairlis_first_word_two,word_decrement_toNat (st.regs .sp) 2 (by omega)]
     omega
   have returned : (pairlisFirst st).ip = 358 :=
     consRun.2.2.2.trans (pairlis_first_cons_return entry)
   have stack : (pairlisFirst st).regs .sp = st.regs .sp-2 := by
-    rw [cons6_regs,frame.2.1,pairlis_sub_add_cancel]
+    unfold pairlisFirst
+    rw [cons6_regs,frame.2.1]
+    simp only [pairlis_first_word_two]
+    exact pairlis_sub_add_cancel _ _
   have post : PairlisFirstPost semantic st (pairlisFirst st) p q ps qs :=
     ⟨consRun.2.1,outputCode,returned,consRun.2.2.1,
       (cons6_regs (pairlisPrep5 st) .si).trans words.2.2,stack,
