@@ -76,6 +76,7 @@ theorem evcon_skip_entry {semantic : AssemblyLisp.EvalState} {st : State} {claus
     intro i bound
     simpa [frame.memory,frame.segments] using loaded i bound
   have sourceEntry : (evconReturnDispatch auxiliary st).ip = 388 := by
+    change (evconReturnDispatch auxiliary st).ip = BitVec.ofNat 16 388
     simpa only [if_pos nil] using evcon_return_ip entry auxiliary
   have words := assembly_fetch_words sourceRep current
   have readTail : loadWord (evconReturnDispatch auxiliary st) .ds
