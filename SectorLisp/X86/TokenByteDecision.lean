@@ -43,7 +43,7 @@ theorem token_byte_cmp_below (left right : Byte) (flags : Flags) :
       | false => rfl
       | true =>
         have same := (token_byte_cmp_zero left right flags).mp value
-        exact False.elim (below (by rw [same]))
+        exact False.elim (below (by rw [same]; exact Nat.le_refl _))
     rw [carry,zero]
     rfl
 
@@ -51,7 +51,7 @@ theorem token_byte_cmp_below (left right : Byte) (flags : Flags) :
 theorem token_byte_cmp_above (left right : Byte) (flags : Flags) :
     conditionHolds (byteAluFlags .cmp left right flags) .above=decide (right.toNat<left.toNat) := by
   have below := token_byte_cmp_below left right flags
-  change !((byteAluFlags .cmp left right flags).carry || (byteAluFlags .cmp left right flags).zero)=_
+  change (!((byteAluFlags .cmp left right flags).carry || (byteAluFlags .cmp left right flags).zero))=_
   rw [below]
   by_cases above : right.toNat<left.toNat
   · have notBelow : ¬left.toNat≤right.toNat := by omega
