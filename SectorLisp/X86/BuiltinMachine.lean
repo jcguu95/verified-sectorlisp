@@ -154,6 +154,9 @@ theorem builtin_site_action_fixed (site : BuiltinSite) (auxiliary : Bool) (st : 
       RuntimeCore.execute false (builtinSiteInstruction site) (builtinSiteLength site) st := by
   cases site <;> first | rfl | contradiction
 
+private theorem builtin_ip_memory_frame (st : State) (target : Word) :
+    (setIp st target).memory = st.memory ∧ (setIp st target).segments = st.segments := ⟨rfl,rfl⟩
+
 /-- These sites do not write memory or segments; this includes real RET reads
 and SCASW comparisons against ES, whose status flags may change. -/
 theorem builtin_site_memory_frame (site : BuiltinSite) (auxiliary : Bool) (st : State) :
@@ -162,7 +165,8 @@ theorem builtin_site_memory_frame (site : BuiltinSite) (auxiliary : Bool) (st : 
   cases site <;>
     simp [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
       SectorLisp.X86.execute,writeOperand,setReg,setIp,setFlags,byteAluData,byteMoveData,
-      writeByteLocation,writeByteReg,lodswData,scaswData,wordXorData,wordTestData]
+      writeByteLocation,writeByteReg,lodswData,scaswData,wordXorData,wordTestData] <;>
+    split <;> exact builtin_ip_memory_frame st _
 
 end SectorLisp.X86
 
