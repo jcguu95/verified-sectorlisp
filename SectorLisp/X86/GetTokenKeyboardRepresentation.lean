@@ -18,7 +18,7 @@ theorem get_token_keyboard_ascii {before out : State} {key : BiosKey} {world aft
     (post : GetTokenKeyboardPost before out key world after) : readByteReg out .al=key.ascii := by
   change BitVec.ofNat 8 ((out.regs .ax).toNat/1)=key.ascii
   rw [post.result]
-  exact bios_key_word_low key
+  simpa only [Nat.div_one] using bios_key_word_low key
 
 /-- The real keyboard service preserves all ordered symbol records and its
 terminal empty byte below the actual interrupt save slot. -/

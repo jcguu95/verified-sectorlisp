@@ -212,7 +212,7 @@
     "SectorLisp/X86/GetTokenKeyboardDecision.lean": "b46a6f0611cff810def4889d25f792883458589ac77478d197f5df1c741fa92c",
     "SectorLisp/X86/GetTokenKeyboardEcho.lean": "8d9e55a11219a18855a219bc94505fdeb72e3c708b920df5f4b55ba8afc727fb",
     "SectorLisp/X86/GetTokenKeyboardFrames.lean": "7b542115f4c3a239a5886e2b0a6a5d4935b4c66057b0496c862479a97ca2dc3f",
-    "SectorLisp/X86/GetTokenKeyboardRepresentation.lean": "37127d13048a16f72311067b3b49b49c7a10c934154711d7fe345feb1626c798",
+    "SectorLisp/X86/GetTokenKeyboardRepresentation.lean": "878a0cfb42a24eba4538e27012fa5b6eb032868e9603f99ae613301bab78f39a",
     "SectorLisp/X86/GetTokenLoopDispatch.lean": "256ecf98f279894e0fee2ea98eda9d1a62f645b9d247a6fc7bb4436c59ce001b",
     "SectorLisp/X86/GetTokenLoopNonspace.lean": "0af4e23e43c9fb9363b4fea7bb6135408e00ce9f0c7b7c7c82b87671383694da",
     "SectorLisp/X86/GetTokenLoopPrefix.lean": "eda82fde00b4159e7cf01158546891fccbd86a59579e9ffa23d10aca925aec76",
