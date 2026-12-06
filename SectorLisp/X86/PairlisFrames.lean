@@ -20,12 +20,16 @@ theorem pairlis_prep_memory {st : State} (entry : st.ip = 348) :
   rw [entry]
   rfl
 
+private theorem pairlis_word_two : (2 : Word) = BitVec.ofNat 16 2 := by decide
+
 private theorem pairlis_stack_offsets {st : State}
     (lower : 4 ≤ (st.regs .sp).toNat) :
     (st.regs .sp-2).toNat = (st.regs .sp).toNat-2 ∧
     (st.regs .sp-2-2).toNat = (st.regs .sp).toNat-4 := by
+  simp only [pairlis_word_two]
   have first := word_decrement_toNat (st.regs .sp) 2 (by omega)
-  have second := word_decrement_toNat (st.regs .sp-2) 2 (by rw [first]; omega)
+  have second := word_decrement_toNat (st.regs .sp-BitVec.ofNat 16 2) 2
+    (by rw [first]; omega)
   refine ⟨first,?_⟩
   rw [second,first]
   omega
@@ -82,6 +86,7 @@ theorem pairlis_prep_saved_tail_word {st : State} (entry : st.ip = 348)
   unfold loadWord
   rw [(pairlis_prep_register_frame st).2.2.2.2.2.2.1,pairlis_prep_memory entry]
   rw [read16_frame apart.1 apart.2.1 apart.2.2.1 apart.2.2.2,write16_at]
+  rfl
 
 /-- Every defined atomic field lies below the explicit stack floor. No token
 length restriction or arbitrary zero-filled RAM premise is introduced. -/
