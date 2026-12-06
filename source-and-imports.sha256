@@ -196,6 +196,7 @@ e6c894c24d692e646482a2889d3d993aa4ba2a9ec2dfa677e682f9342b5a277e  .lake/build/li
 2675903ee95f0fb03ff9cba8e4f0c7c295d40b5d071fbcc794c79b6010ee6a6a  .lake/build/lib/lean/SectorLisp/X86/HeapRep.olean
 6613546b5f93ff34b0c4fb11a4397e7e72f40c232bb361ce605a52a83727603b  .lake/build/lib/lean/SectorLisp/X86/HeapRepAudit.olean
 753910ae01e77520d4b6aa925767395fff9e23b26f53cebe0b815b8bd691ac6b  .lake/build/lib/lean/SectorLisp/X86/LoadedCode.olean
+6ac85ca4488f644e3e9cf929281ed5d8e9a12591327dd16fe3b588d14d5ec1b0  .lake/build/lib/lean/SectorLisp/X86/LogicCore.olean
 9abb40a9a403672b065ed6b9b435858c83714f5c4ce4078a648ba2a2e8a25d7c  .lake/build/lib/lean/SectorLisp/X86/LogicData.olean
 6c3bab9b12cd9f85e22a4405f34bee748d9b29f196c16e740ad7b8c12cd9c155  .lake/build/lib/lean/SectorLisp/X86/Memory.olean
 5dba14723fb645797a52418a51133b4fc4bbf5f5b71d92445d67c8873e0a8431  .lake/build/lib/lean/SectorLisp/X86/RepMove.olean
