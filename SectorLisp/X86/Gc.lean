@@ -2,7 +2,7 @@ import SectorLisp.X86.HeapRep
 
 namespace SectorLisp.X86
 
-set_option maxRecDepth 4096
+set_option maxRecDepth 16384
 set_option maxHeartbeats 1000000
 
 /-- Actual CMP/JB/RetDi/RET actions on the GC stopping path. -/
@@ -41,7 +41,8 @@ theorem gc_stop_steps {st : State} (loaded : CodeLoaded st) (entry : st.ip = 304
     rfl
   have l1 : CodeLoaded (gcStop1 st) := loaded
   have l2 : CodeLoaded (gcStop2 st) := by rw [taken]; exact l1
-  have l3 : CodeLoaded (gcStop3 st) := l2
+  have l3 : CodeLoaded (gcStop3 st) := by
+    simpa only [CodeLoaded, gcStop3, execute, setReg, setIp] using l2
   have s0 := step_loaded loaded 304 entry (by decide) gc_window_cmp
   have s1 := step_loaded l1 306 ip1 (by decide) gc_window_jb
   have s2 := step_loaded l2 249 ip2 (by decide) cons_window_4
@@ -63,13 +64,13 @@ theorem gc_stop_memory {st : State}
     (old : (st.regs .di).toNat < (st.regs .dx).toNat) : (gcStop4 st).memory = st.memory := by
   unfold gcStop4 gcStop3
   rw [gcStop2_taken old]
-  rfl
+  simp only [execute, gcStop1, setFlags, setReg, setIp]
 
 theorem gc_stop_segments {st : State}
     (old : (st.regs .di).toNat < (st.regs .dx).toNat) : (gcStop4 st).segments = st.segments := by
   unfold gcStop4 gcStop3
   rw [gcStop2_taken old]
-  rfl
+  simp only [execute, gcStop1, setFlags, setReg, setIp]
 
 theorem gc_stop_return {st : State}
     (old : (st.regs .di).toNat < (st.regs .dx).toNat) :
