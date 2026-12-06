@@ -31,13 +31,31 @@ def evalCond2 (st : State) := RuntimeCore.execute false (evalCellSiteInstruction
 def evalCond3 (st : State) := RuntimeCore.execute false (evalCellSiteInstruction .condBranch) 2 (evalCond2 st)
 def evalCondRun (auxiliary : Bool) (st : State) := evalCond3 (evalCell4 (evalCellDispatch auxiliary st))
 
+private theorem cond_set_ip_frame (st : State) (nextIp : Word) : EvalReadOnly st (setIp st nextIp) :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+private theorem cond_first_frame (st : State) : EvalReadOnly st (evalCond1 st) := by
+  unfold evalCond1
+  simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
+    SectorLisp.X86.execute]
+  split <;> exact cond_set_ip_frame st _
+
 /-- Both branches and the immediate CMP retain every register and memory
 byte. Only CMP's defined status flags change. -/
 theorem eval_cond_tail_frame (st : State) : EvalReadOnly st (evalCond3 st) := by
-  unfold evalCond3 evalCond2 evalCond1
-  simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
-    SectorLisp.X86.execute]
-  split <;> split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  have first := cond_first_frame st
+  have compare : EvalReadOnly (evalCond1 st) (evalCond2 st) := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  have last : EvalReadOnly (evalCond2 st) (evalCond3 st) := by
+    unfold evalCond3
+    simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
+      SectorLisp.X86.execute]
+    split <;> exact cond_set_ip_frame (evalCond2 st) _
+  exact ⟨last.memory.trans (compare.memory.trans first.memory),
+    last.segments.trans (compare.segments.trans first.segments),
+    last.registers.trans (compare.registers.trans first.registers),
+    last.direction.trans (compare.direction.trans first.direction),
+    last.interrupt.trans (compare.interrupt.trans first.interrupt),
+    last.trap.trans (compare.trap.trans first.trap)⟩
 
 private theorem eval_cond_ips {st : State} (entry : st.ip = 422) (notQuote : st.flags.zero = false)
     (operatorWord : st.regs .ax = BitVec.ofNat 16 18) :
@@ -47,7 +65,7 @@ private theorem eval_cond_ips {st : State} (entry : st.ip = 422) (notQuote : st.
     simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
       SectorLisp.X86.execute,conditionHolds,notQuote,setIp]
     rw [entry]
-    decide
+    simp [setIp]
   have secondIp : (evalCond2 st).ip = 427 := by
     simp only [evalCond2,evalCellSiteInstruction,RuntimeCore.execute,setIp]
     rw [firstIp]
@@ -66,7 +84,7 @@ private theorem eval_cond_ips {st : State} (entry : st.ip = 422) (notQuote : st.
   simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute,conditionHolds,zero,setIp]
   rw [secondIp]
-  decide
+  simp [setIp]
 
 /-- JE422 is untaken, CMP424 compares with18, and JE427 really targets
 Evcon390. All actual three-step suffixes have the same output. -/
@@ -75,14 +93,8 @@ theorem eval_cond_tail_execution {st : State} (loaded : RuntimeCodeLoaded st) (e
     ArchitectureCore.Steps 3 st (evalCond3 st) ∧ (evalCond3 st).ip = 390 ∧
     RuntimeCodeLoaded (evalCond3 st) ∧
     (∀ actual, ArchitectureCore.Steps 3 st actual → actual = evalCond3 st) := by
-  have firstMemory : (evalCond1 st).memory = st.memory := by
-    unfold evalCond1
-    simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> rfl
-  have firstSegments : (evalCond1 st).segments = st.segments := by
-    unfold evalCond1
-    simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> rfl
+  have firstMemory : (evalCond1 st).memory = st.memory := (cond_first_frame st).memory
+  have firstSegments : (evalCond1 st).segments = st.segments := (cond_first_frame st).segments
   have firstCode : RuntimeCodeLoaded (evalCond1 st) := by
     intro i bound
     simpa [firstMemory,firstSegments] using loaded i bound
