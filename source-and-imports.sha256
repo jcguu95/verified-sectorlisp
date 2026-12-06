@@ -747,6 +747,7 @@ e918a1a4ef52ba61c4a96be4031f6b6c61a96bf927d5af2aca24595fc0422659  .lake/build/li
 2675903ee95f0fb03ff9cba8e4f0c7c295d40b5d071fbcc794c79b6010ee6a6a  .lake/build/lib/lean/SectorLisp/X86/HeapRep.olean
 6613546b5f93ff34b0c4fb11a4397e7e72f40c232bb361ce605a52a83727603b  .lake/build/lib/lean/SectorLisp/X86/HeapRepAudit.olean
 6dda3e8ddf546cdeeb2861f3e631725e9958df824d0914d66c5b71048d82edb3  .lake/build/lib/lean/SectorLisp/X86/InitialSymbols.olean
+efedb8bbfcfa61b06f27a628078b2c98b54c1ab81628ed9cdf2aceb0a230a83e  .lake/build/lib/lean/SectorLisp/X86/InternCallerGuards.olean
 57ac357d42277f673a9d039cad2ce3c3784c8e3358782d0470e994a1cb7b544a  .lake/build/lib/lean/SectorLisp/X86/InternCandidate.olean
 14c15db76aa6640ffe50b0223bdab10313bc9ba818640553028b99015d45326d  .lake/build/lib/lean/SectorLisp/X86/InternCandidatePrelude.olean
 59682c504ff9224936cf104a97eadc8402603a2e4e61db1b157b987884de32d8  .lake/build/lib/lean/SectorLisp/X86/InternCandidateRejectFixed.olean
