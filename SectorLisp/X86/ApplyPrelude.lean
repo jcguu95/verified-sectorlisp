@@ -41,12 +41,12 @@ theorem apply_anonymous_caller_word {st : State} (ss : st.segments .ss = 0x7c0)
     first,second,frame.memory]
 
 structure ApplyAnonymousPost (semantic : AssemblyLisp.EvalState) (before out : State)
-    (functionTail parameters : Ptr) (names : SymbolNames) (symbolEnd : Nat) : Prop where
+    (functionTail parametersPtr : Ptr) (names : SymbolNames) (symbolEnd : Nat) : Prop where
   representation : EvalMemoryRep semantic out
   code : RuntimeCodeLoaded out
   entry : out.ip = 344
-  parameters : out.regs .di = encodePtr parameters
-  parametersBound : PtrInHeap semantic.data.next parameters
+  parameters : out.regs .di = encodePtr parametersPtr
+  parametersBound : PtrInHeap semantic.data.next parametersPtr
   savedTail : loadWord out .ss (out.regs .sp) = encodePtr functionTail
   stack : out.regs .sp = before.regs .sp-2
   arguments : out.regs .si = before.regs .si
@@ -112,11 +112,13 @@ theorem apply_anonymous_execution {semantic : AssemblyLisp.EvalState} {st : Stat
     ?_,post.arguments.trans (congrFun frame.registers .si),post.environment.trans (congrFun frame.registers .dx),
     post.bx.trans (congrFun frame.registers .bx),post.segments.trans frame.segments,
     ?_,?_,?_,namesPost,?_,?_⟩
-  · rw [post.stack,frame.registers]
+  · unfold applyAnonymousPrefix
+    rw [post.stack,frame.registers]
   · exact (congrArg (fun flags => flags.direction) post.flags).trans frame.direction
   · exact (congrArg (fun flags => flags.interrupt) post.flags).trans frame.interrupt
   · exact (congrArg (fun flags => flags.trap) post.flags).trans frame.trap
-  · rw [post.stack,frame.registers,word_decrement_toNat (st.regs .sp) 2 (by omega)]
+  · unfold applyAnonymousPrefix
+    rw [post.stack,frame.registers,apply_prelude_word_two,word_decrement_toNat (st.regs .sp) 2 (by omega)]
     omega
   · intro offset above bounded
     exact apply_anonymous_caller_word ss lower upper auxiliary above bounded
