@@ -13,16 +13,18 @@ private theorem evlis_nil_append {n m : Nat} {before middle out : State}
     (first : ArchitectureCore.Steps n before middle) (second : ArchitectureCore.Steps m middle out) :
     ArchitectureCore.Steps (n+m) before out := by
   induction first with
-  | zero initial => exact second
-  | succ action tail ih => simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using ArchitectureCore.Steps.succ action ih
+  | zero initial => simpa only [Nat.zero_add] using second
+  | succ action tail ih => simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using ArchitectureCore.Steps.succ action (ih second)
 
 private theorem evlis_nil_split {n m : Nat} {before out : State}
     (run : ArchitectureCore.Steps (n+m) before out) :
     ∃ middle, ArchitectureCore.Steps n before middle ∧ ArchitectureCore.Steps m middle out := by
   induction n generalizing before with
-  | zero => exact ⟨before,.zero _,run⟩
+  | zero => exact ⟨before,.zero _,by simpa only [Nat.zero_add] using run⟩
   | succ n ih =>
-    cases run with
+    have normalized : ArchitectureCore.Steps ((n+m)+1) before out := by
+      simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using run
+    cases normalized with
     | succ first tail =>
       obtain ⟨middle,prefixRun,suffixRun⟩ := ih tail
       exact ⟨middle,.succ first prefixRun,suffixRun⟩
@@ -40,7 +42,7 @@ theorem evlis_nil_suffix {st : State} (loaded : RuntimeCodeLoaded st) (entry : s
     rw [evlis_dispatch_ip auxiliary entry,(evlis_test_zero auxiliary st).mpr nil]
     rfl
   have first : FullCore.step (evlisDispatch auxiliary st) = some (evlisNil1 auxiliary st) := by
-    apply FullCore.runtime_step_window code 249 1 target (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.xchgReg .ax .di)) (length := 1) code 249 1 target (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have secondCode : RuntimeCodeLoaded (evlisNil1 auxiliary st) := code
@@ -49,7 +51,7 @@ theorem evlis_nil_suffix {st : State} (loaded : RuntimeCodeLoaded st) (entry : s
     rw [target]
     rfl
   have second : FullCore.step (evlisNil1 auxiliary st) = some (evlisNil2 auxiliary st) := by
-    apply FullCore.runtime_step_window secondCode 250 1 secondIp (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core .ret) (length := 1) secondCode 250 1 secondIp (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   exact .succ first (.succ second (.zero _))
@@ -80,7 +82,7 @@ theorem evlis_nil_procedure_post {semantic : AssemblyLisp.EvalState} {st : State
   have post : AssocPost st (evlisNil2 auxiliary st) semantic.data.heap semantic.data.next (.atom 0) := by
     refine ⟨outputRep.heap,?_,by change 0 < 32768; decide,?_,?_,memory,segments,?_,?_,?_,?_⟩
     · simp [evlisNil2,evlisNil1,SectorLisp.X86.execute,setReg,setIp,frame.registers,nil,encodePtr]
-    · simp [evlisNil2,evlisNil1,SectorLisp.X86.execute,setReg,setIp,frame.registers,frame.memory,frame.segments]
+    · simp [evlisNil2,evlisNil1,SectorLisp.X86.execute,setReg,setIp,frame.registers,frame.memory,frame.segments,loadWord]
     · simp [evlisNil2,evlisNil1,SectorLisp.X86.execute,setReg,setIp,frame.registers]
     · intro reg notAx notDi notSi notSp
       simp [evlisNil2,evlisNil1,SectorLisp.X86.execute,setReg,setIp,frame.registers,notAx,notDi,notSp]
