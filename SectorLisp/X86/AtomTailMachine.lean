@@ -72,7 +72,7 @@ private theorem atom_xor_frame (st : State) (value : Word) (aux : Bool) (target 
   intro reg ax
   simp [wordXorData,setFlags,setReg,setIp,ax]
 private theorem atom_byte_frame (st : State) (value : Byte) (target : Word) :
-    AtomPrefixFrame st (byteMoveData (setIp st target) (.reg .al) value) := by
+    AtomPrefixFrame st (setIp (byteMoveData st (.reg .al) value) target) := by
   refine ⟨rfl,rfl,?_,rfl,rfl,rfl⟩
   intro reg ax
   cases reg <;> simp_all [byteMoveData,writeByteLocation,writeByteReg,byteRegWord,byteRegHigh,setReg,setIp]
@@ -124,6 +124,7 @@ theorem atom_tail_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st
     (firstAuxiliary lastAuxiliary : Bool) : ArchitectureCore.Steps 4 st (atomTail4 firstAuxiliary lastAuxiliary st) := by
   have firstCode : RuntimeCodeLoaded (atomTail1 firstAuxiliary st) := loaded
   have branchFrame := builtin_site_memory_frame .truthBranch false (atomTail1 firstAuxiliary st)
+  simp only [builtinSiteLength] at branchFrame
   have secondCode : RuntimeCodeLoaded (atomTail2 firstAuxiliary st) := by
     intro i bound
     simpa only [atomTail2,branchFrame.1,branchFrame.2] using firstCode i bound
@@ -138,26 +139,30 @@ theorem atom_tail_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st
     have secondIp : (atomTail2 firstAuxiliary st).ip = 285 := by simpa [flag] using ips.2.1
     have thirdIp : (atomTail3 firstAuxiliary lastAuxiliary st).ip = 287 := by simpa [flag] using ips.2.2
     have thirdFrame := builtin_site_memory_frame .truth lastAuxiliary (atomTail2 firstAuxiliary st)
+    simp only [builtinSiteLength] at thirdFrame
     have thirdCode : RuntimeCodeLoaded (atomTail3 firstAuxiliary lastAuxiliary st) := by
       intro i bound
       simpa [atomTail3,flag,thirdFrame.1,thirdFrame.2] using secondCode i bound
-    simpa only [atomTail4,atomTail3,flag,Bool.false_eq_true,if_false,if_true] using
-      ArchitectureCore.Steps.succ (lift loaded .atomTest entry firstAuxiliary)
-        (ArchitectureCore.Steps.succ (lift firstCode .truthBranch ips.1 false)
-          (ArchitectureCore.Steps.succ (lift secondCode .truth secondIp lastAuxiliary)
-            (ArchitectureCore.Steps.succ (lift thirdCode .truthReturn thirdIp false) (ArchitectureCore.Steps.zero _))))
+    have thirdStep : ArchitectureCore.Step (atomTail2 firstAuxiliary st) (atomTail3 firstAuxiliary lastAuxiliary st) := by
+      simpa only [atomTail3,flag,Bool.false_eq_true,if_false,if_true] using lift secondCode .truth secondIp lastAuxiliary
+    have fourthStep : ArchitectureCore.Step (atomTail3 firstAuxiliary lastAuxiliary st) (atomTail4 firstAuxiliary lastAuxiliary st) := by
+      simpa only [atomTail4,flag,Bool.false_eq_true,if_false,if_true] using lift thirdCode .truthReturn thirdIp false
+    exact .succ (lift loaded .atomTest entry firstAuxiliary)
+      (.succ (lift firstCode .truthBranch ips.1 false) (.succ thirdStep (.succ fourthStep (.zero _))))
   | true =>
     have secondIp : (atomTail2 firstAuxiliary st).ip = 371 := by simpa [flag] using ips.2.1
     have thirdIp : (atomTail3 firstAuxiliary lastAuxiliary st).ip = 373 := by simpa [flag] using ips.2.2
     have thirdFrame := builtin_site_memory_frame .falseValue lastAuxiliary (atomTail2 firstAuxiliary st)
+    simp only [builtinSiteLength] at thirdFrame
     have thirdCode : RuntimeCodeLoaded (atomTail3 firstAuxiliary lastAuxiliary st) := by
       intro i bound
       simpa [atomTail3,flag,thirdFrame.1,thirdFrame.2] using secondCode i bound
-    simpa only [atomTail4,atomTail3,flag,Bool.false_eq_true,if_false,if_true] using
-      ArchitectureCore.Steps.succ (lift loaded .atomTest entry firstAuxiliary)
-        (ArchitectureCore.Steps.succ (lift firstCode .truthBranch ips.1 false)
-          (ArchitectureCore.Steps.succ (lift secondCode .falseValue secondIp lastAuxiliary)
-            (ArchitectureCore.Steps.succ (lift thirdCode .falseReturn thirdIp false) (ArchitectureCore.Steps.zero _))))
+    have thirdStep : ArchitectureCore.Step (atomTail2 firstAuxiliary st) (atomTail3 firstAuxiliary lastAuxiliary st) := by
+      simpa only [atomTail3,flag,Bool.false_eq_true,if_false,if_true] using lift secondCode .falseValue secondIp lastAuxiliary
+    have fourthStep : ArchitectureCore.Step (atomTail3 firstAuxiliary lastAuxiliary st) (atomTail4 firstAuxiliary lastAuxiliary st) := by
+      simpa only [atomTail4,flag,Bool.false_eq_true,if_false,if_true] using lift thirdCode .falseReturn thirdIp false
+    exact .succ (lift loaded .atomTest entry firstAuxiliary)
+      (.succ (lift firstCode .truthBranch ips.1 false) (.succ thirdStep (.succ fourthStep (.zero _))))
 
 /-- An observed TEST and observed XOR retain their independently chosen AF.
 The truth MOV ignores its action's auxiliary parameter. -/
@@ -174,6 +179,7 @@ theorem atom_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry
       have same := atom_tail_site_exact firstCode .truthBranch ips.1 (by decide) (by decide) (by decide) second
       cases same
       have branchFrame := builtin_site_memory_frame .truthBranch false (atomTail1 firstAuxiliary st)
+      simp only [builtinSiteLength] at branchFrame
       have secondCode : RuntimeCodeLoaded (atomTail2 firstAuxiliary st) := by
         intro i bound
         simpa only [atomTail2,branchFrame.1,branchFrame.2] using firstCode i bound
@@ -186,6 +192,7 @@ theorem atom_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry
           have thirdSame : _ = atomTail3 firstAuxiliary lastAuxiliary st := by simpa [atomTail3,flag] using same
           cases thirdSame
           have thirdFrame := builtin_site_memory_frame .truth lastAuxiliary (atomTail2 firstAuxiliary st)
+          simp only [builtinSiteLength] at thirdFrame
           have thirdCode : RuntimeCodeLoaded (atomTail3 firstAuxiliary lastAuxiliary st) := by
             intro i bound
             simpa [atomTail3,flag,thirdFrame.1,thirdFrame.2] using secondCode i bound
@@ -204,6 +211,7 @@ theorem atom_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry
           have thirdSame : _ = atomTail3 firstAuxiliary lastAuxiliary st := by simpa [atomTail3,flag] using same
           cases thirdSame
           have thirdFrame := builtin_site_memory_frame .falseValue lastAuxiliary (atomTail2 firstAuxiliary st)
+          simp only [builtinSiteLength] at thirdFrame
           have thirdCode : RuntimeCodeLoaded (atomTail3 firstAuxiliary lastAuxiliary st) := by
             intro i bound
             simpa [atomTail3,flag,thirdFrame.1,thirdFrame.2] using secondCode i bound
