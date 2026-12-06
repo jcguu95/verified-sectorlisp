@@ -51,9 +51,11 @@ theorem get_token_store_tail_execution {st : State} (code : RuntimeCodeLoaded st
     all_goals simp [getTokenStoredKeyboard,getTokenExchange,getTokenStore,getTokenSiteInstruction,
       RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,
       wordXorData,wordLogicFlags,stosbData,stringDelta,forward,setReg,setMemory,setFlags,setIp]
+    intro reg notAx notSi notDi
+    simp [notAx,notSi,notDi]
   have outCode : ∀ choice, RuntimeCodeLoaded (getTokenStoredKeyboard choice st) := by
     intro choice i inside
-    simpa only [(post choice).memory,(post choice).segments] using storeCode i inside
+    simpa only [(post choice).memory,(post choice).segments,storePost.segments] using storeCode i inside
   have runtime : ∀ choice, RuntimeCore.Steps 3 st (getTokenStoredKeyboard choice st) := by
     intro choice
     exact .succ ⟨false,get_token_site_step code .store entry false⟩
@@ -66,17 +68,20 @@ theorem get_token_store_tail_execution {st : State} (code : RuntimeCodeLoaded st
   | succ first rest =>
     obtain ⟨firstAux,firstEqual⟩ := get_token_site_actual code .store entry first
     have firstFixed : RuntimeCore.execute firstAux (getTokenSiteInstruction .store) 1 st=getTokenStore st := rfl
+    simp only [getTokenSiteLength] at firstEqual
     rw [firstFixed] at firstEqual
     cases firstEqual
     cases rest with
     | succ second last =>
       obtain ⟨secondAux,secondEqual⟩ := get_token_site_actual storeCode .exchange storePost.entry second
       have secondFixed : RuntimeCore.execute secondAux (getTokenSiteInstruction .exchange) 1 (getTokenStore st)=getTokenExchange st := rfl
+      simp only [getTokenSiteLength] at secondEqual
       rw [secondFixed] at secondEqual
       cases secondEqual
       cases last with
       | succ third final =>
         obtain ⟨choice,same⟩ := get_token_site_actual exchangeCode .zero exchangeIp third
+        simp only [getTokenSiteLength] at same
         cases final
         refine ⟨choice,same,?_,?_,?_⟩
         all_goals rw [same]
@@ -91,14 +96,15 @@ theorem get_token_store_tail_eval_memory {semantic : AssemblyLisp.EvalState} {be
     (scratch : 32768+4*semantic.data.next ≤ (before.regs .di).toNat)
     (post : GetTokenStoredKeyboardPost before out) : EvalMemoryRep semantic out := by
   have stored := get_token_store_eval_memory rep es scratch
+  have storeSegments : (getTokenStore before).segments = before.segments := rfl
   refine ⟨?_,?_,(post.registers .bp (by decide) (by decide) (by decide)).trans rep.cache⟩
   · refine ⟨(congrFun post.segments .ds).trans rep.heap.ds,rep.heap.capacity,
       (post.registers .cx (by decide) (by decide) (by decide)).trans rep.heap.frontier,
       rep.heap.domain,rep.heap.children,?_⟩
     intro address car cdr defined
-    simpa only [MachineCell,loadWord,post.memory,post.segments] using stored.heap.encoded address car cdr defined
+    simpa only [MachineCell,loadWord,post.memory,post.segments,storeSegments] using stored.heap.encoded address car cdr defined
   · intro symbol car cdr defined
-    simpa only [MachineCell,loadWord,post.memory,post.segments] using stored.atomic symbol car cdr defined
+    simpa only [MachineCell,loadWord,post.memory,post.segments,storeSegments] using stored.atomic symbol car cdr defined
 
 end SectorLisp.X86
 
