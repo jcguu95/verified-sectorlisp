@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Verify the current staging proof against source-bound remote host evidence; no Lean."""
+"""Verify immutable receipt-bound GC proof closures; never execute Lean."""
 import hashlib
+import io
+import tarfile
 import json
 import re
 import subprocess
@@ -12,25 +14,36 @@ def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(name): return json.loads((root/name).read_text())
 allowed={'propext','Classical.choice','Quot.sound'}
 prefix=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging'
-assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes'}
+assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes'}
 archive=read('evidence/'+prefix+'-artifact-archive.json')
 main=read('evidence/'+archive['main_job']+'-receipt.json')
+snapshot_tar=subprocess.check_output(['git','archive',main['repo_head'],'SectorLisp'],cwd=root)
+with tarfile.open(fileobj=io.BytesIO(snapshot_tar)) as source_archive:
+    snapshot_files={m.name:source_archive.extractfile(m).read()
+                    for m in source_archive.getmembers() if m.isfile() and m.name.endswith('.lean')}
+def snapshot_source(path):
+    return snapshot_files[path].decode()
+
 def closure(path,seen):
     if path in seen:return
     seen.add(path)
-    for name in re.findall(r'^import (SectorLisp[^\s]+)',(root/path).read_text(),re.M):
+    for name in re.findall(r'^import (SectorLisp[^\s]+)',snapshot_source(path),re.M):
         closure(name.replace('.','/')+'.lean',seen)
 sources=set()
 closure(main['source_path'],sources)
 assert sources=={a['source_path'] for a in archive['artifacts']}
 records=[]
+current_closure=True
 for a in archive['artifacts']:
     r=read('evidence/'+a['job_id']+'-receipt.json')
     assert r['state']=='succeeded' and r['exit_code']==0
     assert r['source_path']==a['source_path']
-    assert sha(root/r['source_path'])==a['source_sha256']==r['source_sha256']
+    source_text=snapshot_source(r['source_path'])
+    assert hashlib.sha256(snapshot_source(r['source_path']).encode()).hexdigest()==a['source_sha256']==r['source_sha256']
+    current_closure=current_closure and sha(root/r['source_path'])==r['source_sha256']
+
     assert sha(root/a['path'])==a['sha256']==r['artifact_sha256']
-    assert sha(root/r['artifact_path'])==r['artifact_sha256']
+    current_closure=current_closure and sha(root/r['artifact_path'])==r['artifact_sha256']
     text=(root/('evidence/'+a['job_id']+'-log.log')).read_text()
     assert sha(root/('evidence/'+a['job_id']+'-log.log'))==r['output_sha256']
     assert 'sorryAx' not in text and 'error:' not in text
@@ -40,10 +53,12 @@ for a in archive['artifacts']:
         names=ns[0].split(', ') if ns else []
         assert set(names)<=allowed
         declarations.append({'theorem':theorem,'axioms':names})
-    requested=re.findall(r'^#print axioms ([\w.]+)',(root/r['source_path']).read_text(),re.M)
+    requested=re.findall(r'^#print axioms ([\w.]+)',source_text,re.M)
     assert set(requested)<={d['theorem'] for d in declarations},a['job_id']
-    assert not re.search(r'\b(sorry|admit|axiom)\b',(root/r['source_path']).read_text())
+    assert not re.search(r'\b(sorry|admit|axiom)\b',source_text)
     records.append({'job_id':a['job_id'],'receipt_repo_head':r['repo_head'],
+        'retained_source_snapshot_repo_head':main['repo_head'],
+        'receipt_worktree_status_sha256':r['worktree_status_sha256'],
         'source_sha256':r['source_sha256'],'artifact_sha256':r['artifact_sha256'],
         'log_sha256':r['output_sha256'],'declarations':declarations})
 b=archive['source_bundle']
@@ -51,13 +66,16 @@ assert sha(root/b['path'])==b['sha256']
 assert subprocess.check_output(['git','bundle','list-heads',b['path']],cwd=root,text=True).strip()==b['heads']
 assert b['heads']==main['repo_head']+' HEAD'
 for a in archive['artifacts']:
-    data=subprocess.check_output(['git','show',main['repo_head']+':'+a['source_path']],cwd=root)
+    data=snapshot_files[a['source_path']]
     assert hashlib.sha256(data).hexdigest()==a['source_sha256']
 mainRecords=next(r for r in records if r['job_id']==archive['main_job'])['declarations']
-assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':6,'machine-runtime-gc':11,'machine-forward-bytes':16}[prefix]
+assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':6,'machine-runtime-gc':11,'machine-forward-bytes':16,'machine-gc-move-bytes':5}[prefix]
 (root/('evidence/'+prefix+'-axiom-audit.json')).write_text(json.dumps(records,indent=2)+'\n')
 report={'fixed_binary_sha256':sha(root/'machine/sectorlisp.bin'),
-'current_import_closure_verified':True,'archived_artifacts':len(records),
+'historical_receipt_import_closure_verified':True,
+'current_import_closure_verified':current_closure,
+'artifact_source_binding':'immutable committed main-receipt source bundle; exact source SHA matches each import receipt, including early receipts with uncommitted worktrees',
+'active_artifact_use_requires_rechecking_changed_dependency_closure':True,'archived_artifacts':len(records),
 'main_job':archive['main_job'],'main_axiom_declaration_records':len(mainRecords),
 'recursive_gc_machine_refinement_verified':False,
 'forward_byte_move_machine_refinement_verified':False,
@@ -113,7 +131,7 @@ elif prefix=='machine-runtime-gc':
     'gc_new_cell_car_call_five_runtime_steps_kernel_checked':True,
     'runtime_prefix_preserved_by_actual_heap_stack_writes':True,
     'contract':'RuntimeCodeLoaded fixes only offsets<471; same concrete ConsSpace/StagedHeap/stack resources as the retained strong-image checkpoints; symbol tail is unconstrained'})
-else:
+elif prefix=='machine-forward-bytes':
     report.update({'forward_byte_copy_overlap_snapshot_kernel_checked':True,
     'forward_byte_copy_destination_frame_kernel_checked':True,
     'architectural_rep_data_loop_matches_forward_byte_copy':True,
@@ -121,5 +139,12 @@ else:
     'rep_data_loop_word_copy_and_byte_frame_kernel_checked':True,
     'movsb_rep_opcode_decoder_executor_connected':False,
     'contract':'Shared CPU State/20-bit byte RAM; DF=false, boot DS/ES, SI+CX<65536 and DI+CX<65536; DI<=SI for input-snapshot copying; instruction IP advancement/opcode wiring still required'})
+else:
+    report.update({'scratch_fields_forward_byte_move_kernel_checked':True,
+    'retained_old_fields_byte_frame_kernel_checked':True,
+    'staged_heap_to_compacted_machine_heap_kernel_checked':True,
+    'copy_geometry_accepts_overlap':True,
+    'movsb_rep_opcode_decoder_executor_connected':False,
+    'contract':'StagedHeap at base+count; mark<=base; capacity<8192; OldClosed retained old cells; actual forwardCopyBytes memory equality plus DS preservation and CX frontier update'})
 (root/('evidence/'+prefix+'-verification.json')).write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
