@@ -111,7 +111,7 @@ theorem apply_pure_derivation_refines {effects : AssemblyLisp.PrimitiveEffects}
         simpa only [pureApplyInstructionCount,tag] using observed
       exact apply_eq_actual_post rep first second tag operatorWord argumentsWord bx code entry upper trace
   | cons tag first second =>
-    obtain ⟨out,run,post,logical,allActual⟩ := apply_cons_procedure_refines effects rep first second tag
+    obtain ⟨out,run,post,logical,allActual⟩ := apply_cons_procedure_refines (environment := environment) effects rep first second tag
       operatorWord argumentsWord room bx cs ss lower upper code entry
     refine ⟨out,?_,post,?_⟩
     · simpa only [pureApplyInstructionCount,tag] using run
