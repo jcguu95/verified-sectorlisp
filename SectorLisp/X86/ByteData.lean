@@ -47,7 +47,7 @@ theorem readByteLocation_write_same (st : State) (location : ByteLocation) (valu
     readByteLocation (writeByteLocation st location value) location = value := by
   cases location with
   | reg register => exact readByteReg_write_same _ _ _
-  | memory address => simp [readByteLocation,writeByteLocation,setMemory,storeByte]
+  | memory address => simp [readByteLocation,writeByteLocation,setMemory,storeByte,effectiveOffset]
 
 theorem byteMoveData_flags (st : State) (location : ByteLocation) (value : Byte) :
     (byteMoveData st location value).flags = st.flags := by
