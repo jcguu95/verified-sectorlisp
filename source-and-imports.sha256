@@ -72,6 +72,7 @@ c21f4e7109fd778855103567b155baefb90be91b29455b5ee47a8973f07768d7  .lake/build/li
 5b765e6b2e1669b6ec0a39ef0f05f91ab9a2e9be1808035d6dbff2f9f3bef9a0  .lake/build/lib/lean/SectorLisp/LogicalGc.olean
 505e68bc29f605fda4c4abc014a00272ddd58c7eb8019e8c79d549c31930c0dc  .lake/build/lib/lean/SectorLisp/LogicalProperties.olean
 bd2c312503acdbf8b7932bf6f999e0cc5b61903dce52dabe87d7d12ec1f74669  .lake/build/lib/lean/SectorLisp/MeterCoverage.olean
+aa579256546c9b54326ab77220c87e2b9f2af135e45e0e759598f12a1ae0e531  .lake/build/lib/lean/SectorLisp/MeterExample.olean
 240a9f4d05c3acd91780a3d5d8440cfafaf51c381dfa52ba3519e8fd41d5efac  .lake/build/lib/lean/SectorLisp/MeteredWord.olean
 f1f5fb62e33ef880d57a4574cfa65382ce89005c83fddd49ec697e7d20e47842  .lake/build/lib/lean/SectorLisp/Mirror.olean
 47c9e4afbcf28072b36e838cbf1a1877c9aa9e247b0a5940b2c461005528ceb3  .lake/build/lib/lean/SectorLisp/MixedExample.olean
