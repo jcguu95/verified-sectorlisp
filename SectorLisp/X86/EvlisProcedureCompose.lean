@@ -43,7 +43,7 @@ theorem evlis_nonempty_procedure_post {input middle final : AssemblyLisp.EvalSta
     rw [consPost.returned,remainderStack,evlis_compose_sub_add]
     exact remainderWord.trans originalWord
   have stack : out.regs .sp = before.regs .sp+2 := by
-    rw [consPost.stack,remainderStack,show (4 : Word)=2+2 from by decide,← add_assoc,evlis_compose_sub_add]
+    rw [consPost.stack,remainderStack,show (4 : Word)=2+2 from by decide,← BitVec.add_assoc,evlis_compose_sub_add]
   refine ⟨consPost.representation,consPost.code,consPost.resultWord,consPost.resultBound,returned,stack,
     consPost.environment.trans (remainderPost.environment.trans headPost.environment),
     consPost.bx.trans (remainderPost.bx.trans headPost.bx),
