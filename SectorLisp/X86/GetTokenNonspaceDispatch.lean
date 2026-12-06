@@ -33,8 +33,8 @@ theorem get_token_nonspace_dispatch_execution {st : State} (code : RuntimeCodeLo
     rw [readByteReg_write_same]
     rfl
   have below : conditionHolds (getTokenSpace st).flags .belowOrEqual=false := by
-    change (byteAluFlags .cmp (readByteReg (getTokenLook st) .al) (BitVec.ofNat 8 32) (getTokenLook st).flags).carry ||
-      (byteAluFlags .cmp (readByteReg (getTokenLook st) .al) (BitVec.ofNat 8 32) (getTokenLook st).flags).zero=false
+    change ((byteAluFlags .cmp (readByteReg (getTokenLook st) .al) (BitVec.ofNat 8 32) (getTokenLook st).flags).carry ||
+      (byteAluFlags .cmp (readByteReg (getTokenLook st) .al) (BitVec.ofNat 8 32) (getTokenLook st).flags).zero)=false
     rw [character]
     have bound := (readByteReg st .dl).isLt
     have carry : (byteAluFlags .cmp (readByteReg st .dl) (BitVec.ofNat 8 32) (getTokenLook st).flags).carry=false := by
@@ -56,6 +56,7 @@ theorem get_token_nonspace_dispatch_execution {st : State} (code : RuntimeCodeLo
     change execute (.branch .belowOrEqual (BitVec.ofNat 16 2)) 2 (getTokenSpace st)=_
     simp only [execute,below]
     rw [thirdIp]
+    simp [setIp]
   have firstCode : RuntimeCodeLoaded (getTokenEnter st) := code
   have secondCode : RuntimeCodeLoaded (getTokenLook st) := firstCode
   have thirdCode : RuntimeCodeLoaded (getTokenSpace st) := secondCode
@@ -66,8 +67,10 @@ theorem get_token_nonspace_dispatch_execution {st : State} (code : RuntimeCodeLo
       exact character
     all_goals simp [skipped,getTokenSpace,getTokenLook,getTokenEnter,getTokenSiteInstruction,
       RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,byteMoveData,
-      readByteLocation,RuntimeCore.readByteSource,writeByteReg,byteRegWord,byteRegHigh,
+      writeByteLocation,readByteLocation,RuntimeCore.readByteSource,writeByteReg,byteRegWord,byteRegHigh,
       byteAluData,byteAluFlags,byteAluResult,setReg,setFlags,setIp,readOperand,writeOperand]
+    intro reg notAx notDi
+    simp [notAx,notDi]
   have runtime : RuntimeCore.Steps 4 st (getTokenSkip st) :=
     .succ ⟨false,get_token_site_step code .enter entry false⟩
       (.succ ⟨false,get_token_site_step firstCode .look firstIp false⟩
@@ -81,24 +84,28 @@ theorem get_token_nonspace_dispatch_execution {st : State} (code : RuntimeCodeLo
     | succ first tail =>
       obtain ⟨firstAux,firstEqual⟩ := get_token_site_actual code .enter entry first
       have fixed : RuntimeCore.execute firstAux (getTokenSiteInstruction .enter) 2 st=getTokenEnter st := rfl
+      simp only [getTokenSiteLength] at firstEqual
       rw [fixed] at firstEqual
       cases firstEqual
       cases tail with
       | succ second rest =>
         obtain ⟨secondAux,secondEqual⟩ := get_token_site_actual firstCode .look firstIp second
         have fixed : RuntimeCore.execute secondAux (getTokenSiteInstruction .look) 2 (getTokenEnter st)=getTokenLook st := rfl
+        simp only [getTokenSiteLength] at secondEqual
         rw [fixed] at secondEqual
         cases secondEqual
         cases rest with
         | succ third last =>
           obtain ⟨thirdAux,thirdEqual⟩ := get_token_site_actual secondCode .space secondIp third
           have fixed : RuntimeCore.execute thirdAux (getTokenSiteInstruction .space) 2 (getTokenLook st)=getTokenSpace st := rfl
+          simp only [getTokenSiteLength] at thirdEqual
           rw [fixed] at thirdEqual
           cases thirdEqual
           cases last with
           | succ fourth final =>
             obtain ⟨fourthAux,fourthEqual⟩ := get_token_site_actual thirdCode .skip thirdIp fourth
             have fixed : RuntimeCore.execute fourthAux (getTokenSiteInstruction .skip) 2 (getTokenSpace st)=getTokenSkip st := rfl
+            simp only [getTokenSiteLength] at fourthEqual
             rw [fixed] at fourthEqual
             cases final
             exact fourthEqual
