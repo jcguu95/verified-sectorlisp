@@ -12,11 +12,28 @@ theorem gc_enter_reg_frame {st : State}
     (gcEnter5 st).regs r = st.regs r := by
   have regs := gc_enter2_regs test
   cases r <;> simp_all [gcEnter5, gcEnter4, gcEnter3, execute, setReg, setIp,
-    storeWord, writeOperand, readOperand]
+    storeWord, setMemory, writeOperand, readOperand]
 
 theorem gc_enter_segment_frame {st : State}
     (test : ¬ (st.regs .di).toNat < (st.regs .dx).toNat) :
     (gcEnter5 st).segments = st.segments := gc_enter2_segments test
+
+/-- The decremented call stack pointer is a pure endpoint fact, independent of
+any loaded-code premise. The lower bound excludes subtraction wrap. -/
+theorem gc_enter_sp {st : State}
+    (test : ¬ (st.regs .di).toNat < (st.regs .dx).toNat)
+    (lower : 4 ≤ (st.regs .sp).toNat) :
+    (gcEnter5 st).regs .sp = st.regs .sp - 4 := by
+  have regs2 := gc_enter2_regs test
+  have sp4 : (gcEnter4 st).regs .sp = st.regs .sp - 2 := by
+    change (gcEnter2 st).regs .sp - 2 = st.regs .sp - 2
+    rw [regs2]
+  change (gcEnter4 st).regs .sp - 2 = st.regs .sp - 4
+  rw [sp4]
+  apply BitVec.eq_of_toNat_eq
+  have bound : (st.regs .sp).toNat < 65536 := (st.regs .sp).isLt
+  simp [BitVec.toNat_sub]
+  omega
 
 /-- Distinct two-byte stack words follow from the actual decremented offsets. -/
 theorem stack_decrements_apart {st : State} (resources : GcFrameResources st)
@@ -41,7 +58,7 @@ theorem stack_decrements_apart {st : State} (resources : GcFrameResources st)
 /-- Both writes in the prefix are exposed, with values derived from source
 fields and the actual CALL next IP. No saved-word correctness is assumed. -/
 theorem gc_enter_memory_words {st : State} {h : Heap} {mark base next : Nat}
-    (heap : StagedHeap st h mark base next) (loaded : CodeLoaded st) (entry : st.ip = 304)
+    (heap : StagedHeap st h mark base next) (entry : st.ip = 304)
     (resources : GcFrameResources st) {a : Nat} {p q : Ptr}
     (source : h a = some (p,q)) (inSource : a < base) (newCell : mark ≤ a)
     (root : st.regs .di = encodeCell a) (dx : st.regs .dx = encodeCell mark) :
@@ -63,10 +80,14 @@ theorem gc_enter_memory_words {st : State} {h : Heap} {mark base next : Nat}
   have ea : st.regs .bx + st.regs .di = encodeCell a + 2 := by
     rw [resources.bx, root]
     simp [BitVec.add_comm]
+  have cdr2 : loadWord (gcEnter2 st) .ds (encodeCell a + 2) = encodePtr q := by
+    change read16 (gcEnter2 st).memory (physical ((gcEnter2 st).segments .ds) (encodeCell a + 2)) = _
+    rw [mem2, seg2]
+    exact fields.2
   have pushed : (gcEnter3 st).memory =
       write16 st.memory (physical (st.segments .ss) (st.regs .sp - 2)) (encodePtr q) := by
     simp [gcEnter3, execute, readOperand, effectiveOffset, storeWord, setReg, setIp,
-      regs2, seg2, mem2, ea, fields.2]
+      setMemory, regs2, seg2, mem2, ea, cdr2]
   have ip2 : (gcEnter2 st).ip = 308 := by
     rw [gcEnter2_not_taken test]
     change st.ip + 2 + 2 = 308
@@ -74,7 +95,7 @@ theorem gc_enter_memory_words {st : State} {h : Heap} {mark base next : Nat}
   have ip4 : (gcEnter4 st).ip = 312 := by
     change (gcEnter2 st).ip + 2 + 2 = 312
     rw [ip2]; rfl
-  obtain ⟨_,_,_,_,_,sp5⟩ := gc_enter_car heap loaded entry resources source inSource newCell root dx
+  have sp5 := gc_enter_sp test (by have := resources.lower; omega)
   change (gcEnter4 st).regs .sp - 2 = st.regs .sp - 4 at sp5
   change write16 (gcEnter4 st).memory
     (physical ((gcEnter4 st).segments .ss) ((gcEnter4 st).regs .sp - 2))
@@ -88,7 +109,7 @@ theorem gc_enter_memory_words {st : State} {h : Heap} {mark base next : Nat}
 /-- CALL installed the recursive car return address 315; the preceding cdr
 save and the caller's own return word survive the two real writes. -/
 theorem gc_enter_saved_words {st : State} {h : Heap} {mark base next : Nat}
-    (heap : StagedHeap st h mark base next) (loaded : CodeLoaded st) (entry : st.ip = 304)
+    (heap : StagedHeap st h mark base next) (entry : st.ip = 304)
     (resources : GcFrameResources st) {a : Nat} {p q : Ptr}
     (source : h a = some (p,q)) (inSource : a < base) (newCell : mark ≤ a)
     (root : st.regs .di = encodeCell a) (dx : st.regs .dx = encodeCell mark) :
@@ -104,8 +125,8 @@ theorem gc_enter_saved_words {st : State} {h : Heap} {mark base next : Nat}
     omega
   have ss : (gcEnter5 st).segments .ss = st.segments .ss :=
     congrFun (gc_enter_segment_frame test) .ss
-  have memory := gc_enter_memory_words heap loaded entry resources source inSource newCell root dx
-  obtain ⟨_,_,_,_,_,sp⟩ := gc_enter_car heap loaded entry resources source inSource newCell root dx
+  have memory := gc_enter_memory_words heap entry resources source inSource newCell root dx
+  have sp := gc_enter_sp test (by have := resources.lower; omega)
   have apart24 : WordApart (physical (st.segments .ss) (st.regs .sp - 2))
       (physical (st.segments .ss) (st.regs .sp - 4)) := by
     simpa using stack_decrements_apart resources 2 4 (by decide) resources.lower
@@ -124,6 +145,7 @@ theorem gc_enter_saved_words {st : State} {h : Heap} {mark base next : Nat}
     exact write16_at _ _ _
   · rw [read16_frame apart04.1 apart04.2.1 apart04.2.2.1 apart04.2.2.2,
       read16_frame apart02.1 apart02.2.1 apart02.2.2.1 apart02.2.2.2]
+    rfl
 
 end SectorLisp.X86
 
@@ -132,3 +154,5 @@ end SectorLisp.X86
 #print axioms SectorLisp.X86.stack_decrements_apart
 #print axioms SectorLisp.X86.gc_enter_memory_words
 #print axioms SectorLisp.X86.gc_enter_saved_words
+
+#print axioms SectorLisp.X86.gc_enter_sp
