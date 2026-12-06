@@ -52,9 +52,10 @@ flags. Original-8086 PUSH SP's decremented-value behavior is explicit.
 
 This is a partial instruction model. Memory PUSH, byte operations, arithmetic
 and its flags, branches, strings/REP, segment transfers, far jump and interrupts
-still need their own semantics. Architectural specification review, loaded-code
-preservation, supported word-boundary conditions and the actual Cons execution
-and Lisp representation theorem remain open. A decoder certificate does not
+still need their own semantics. Architectural specification review and the full Lisp representation theorem
+remain open. The conditional Cons checkpoint below establishes loaded-code
+preservation and execution under explicit word-boundary/resource conditions.
+A decoder certificate alone does not
 establish procedure correctness or real hardware correctness.
 
 `machine-bytes-r1-v1`, `machine-state-r1-v1`, `machine-core-r1-v1` and
@@ -67,3 +68,37 @@ artifacts and a source bundle at audit input commit
 snapshots, scoped verification and milestone hashes are saved in
 `evidence/machine-core-*`. The report explicitly leaves full instruction,
 Cons/GC/evaluator and environment verification false.
+
+## Conditional machine Cons checkpoint
+
+`X86/Memory` proves exact little-endian write/read and byte/word frame lemmas,
+including distinct consecutive 20-bit bus addresses. `X86/LoadedCode` relates
+CS memory to the fixed 512-byte image and derives fetched instruction windows,
+step composition and flags preservation. `X86/Cons` follows the six actual
+instructions from IP 240 through RET. Later code bytes are proved preserved by
+the actual stores, rather than assumed independently at each step.
+
+The input contract fixes CS=DS=SS=0x7c0 and BX=2, requires the initial binary
+bytes loaded, 0x8000 <= CX, CX+4 < 0x10000, 512 <= SP and SP+1 < 0x8000.
+All inequalities are natural-number offset inequalities. They imply code,
+return-word and output-field separation and exclude frontier/address wrap for
+this procedure. The strictly representable next frontier excludes allocating
+through CX=0xfffc. The theorem does not assume allocation safety as its own
+precondition: `cons_space_of_layout` derives the required byte inequalities.
+
+`cons_machine` proves six CPU steps, preserved code, a four-byte cell at the
+old CX with car=old DI and cdr=old AX, AX=old CX, CX increased by four without
+wrap, SP increased by two, the original stack return IP and unchanged flags.
+`cons6_regs` gives every register value; `cons_frame` preserves each memory byte
+outside the four written bytes. These are atomic steps in the modeled CPU;
+architectural specification review and asynchronous environment transitions
+are still separate obligations.
+
+`MachineCell` relates actual bytes to two encoded words. It does not yet relate
+those words and the complete heap to `SectorLisp.Ptr`/Lisp values. This checkpoint
+does not prove GC, evaluator, symbol/I/O/BIOS correctness or full binary
+correctness. The next bridge connects the existing heap semantics to upward
+four-byte pointers, then proves the unsigned GC branch and recursive machine
+path. `X86/ConsAudit` audits the complete current instruction/Cons dependency
+closure; `scripts/verify-machine-cons-evidence.py` checks its receipts, logs,
+artifacts, source bundle and stated scope without executing Lean locally.

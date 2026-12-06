@@ -34,7 +34,8 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'gc-move-checks-r1-v2', 'meter-budgets-r1-v2', 'access-helpers-r1-v2',
              'access-run-r1-v1', 'access-checks-r1-v1', 'access-alloc-checks-r1-v2',
              'machine-bytes-r1-v1', 'machine-state-r1-v1', 'machine-core-r1-v1',
-             'machine-core-audit-r1-v1']:
+             'machine-core-audit-r1-v1', 'machine-memory-r1-v2',
+             'machine-loaded-code-r1-v3', 'machine-cons-r1-v2', 'machine-cons-audit-r1-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
@@ -71,6 +72,9 @@ def verify_axiom_audit(filename, expected):
         assert declarations and declarations == row['declarations']
         assert all(set(d['axioms']) <= allowed for d in declarations)
 
+verify_axiom_audit('machine-cons-axiom-audit.json', {
+    'machine-memory-r1-v2', 'machine-loaded-code-r1-v3',
+    'machine-cons-r1-v2', 'machine-cons-audit-r1-v1'})
 verify_axiom_audit('gc-policy-int32-axiom-audit.json', {
     'gc-policy-r1-v2', 'gc-int32-r1-v1', 'gc-finite-r1-v2', 'gc-finite-audit-r1-v1'})
 verify_axiom_audit('eval-heap-axiom-audit.json', {
