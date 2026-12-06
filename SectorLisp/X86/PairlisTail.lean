@@ -28,6 +28,7 @@ theorem pairlis_tail_result (st : State) :
     (pairlisTail3 st).segments = st.segments ∧
     (pairlisTail3 st).flags = st.flags := by
   pairlis_tail_simp
+  rfl
 
 private theorem pairlis_tail_ips {st : State} (entry : st.ip = 363) :
     (pairlisTail1 st).ip = 364 ∧ (pairlisTail2 st).ip = 365 ∧ (pairlisTail3 st).ip = 344 := by
@@ -42,7 +43,11 @@ theorem pairlis_tail_steps {st : State} (loaded : RuntimeCodeLoaded st)
       (pairlisTail3 st).ip = 344 ∧ RuntimeCodeLoaded (pairlisTail3 st) := by
   have firstCode : RuntimeCodeLoaded (pairlisTail1 st) := loaded
   have secondCode : RuntimeCodeLoaded (pairlisTail2 st) := firstCode
-  have finalCode : RuntimeCodeLoaded (pairlisTail3 st) := secondCode
+  have result := pairlis_tail_result st
+  have finalCode : RuntimeCodeLoaded (pairlisTail3 st) := by
+    unfold RuntimeCodeLoaded
+    rw [result.2.2.2.2.2.2.2.2.1,result.2.2.2.2.2.2.2.2.2.1]
+    exact loaded
   have ips := pairlis_tail_ips entry
   exact ⟨.succ (pairlis_site_architecture_step loaded .newEnvironment entry false)
     (.succ (pairlis_site_architecture_step firstCode .restoreTail ips.1 false)
