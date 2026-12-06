@@ -14,7 +14,7 @@ at118 for the actual terminator and RET. -/
 structure TokenLoopReady (semantic : AssemblyLisp.EvalState) (st : State)
     (scratch : Nat) (token : List Byte) (records : List (Nat × List Byte)) (finish allowance : Nat) : Prop where
   representation : EvalMemoryRep semantic st
-  prefix : TokenPrefixRep st scratch token
+  «prefix» : TokenPrefixRep st scratch token
   symbols : SymbolScanRep st 0 records finish
   code : RuntimeCodeLoaded st
   scratchHigh : 32768≤scratch
