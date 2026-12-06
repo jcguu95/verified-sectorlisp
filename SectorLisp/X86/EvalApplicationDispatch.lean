@@ -30,7 +30,7 @@ private theorem application_dispatch_split {n m : Nat} {st out : State}
 theorem eval_subtract_beq_zero_false {word constant : Word} (different : word ≠ constant) :
     ((word-constant) == 0) = false := by
   cases flag : ((word-constant) == 0) with
-  | false => exact flag
+  | false => rfl
   | true =>
     have zero : word-constant=0 := beq_iff_eq.mp flag
     have number := congrArg BitVec.toNat zero
@@ -48,7 +48,7 @@ private theorem application_dispatch_ips {st : State} (entry : st.ip = 422) (not
     simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
       SectorLisp.X86.execute,conditionHolds,notQuote,setIp]
     rw [entry]
-    decide
+    simp [setIp]
   have secondIp : (evalCond2 st).ip = 427 := by
     simp only [evalCond2,evalCellSiteInstruction,RuntimeCore.execute,setIp]
     rw [firstIp]
@@ -66,7 +66,7 @@ private theorem application_dispatch_ips {st : State} (entry : st.ip = 422) (not
   simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute,conditionHolds,zero,setIp]
   rw [secondIp]
-  decide
+  simp [setIp]
 
 /-- JE422 is untaken, CMP424 compares with18, and JE427 falls through
 to general application429. All actual three-step suffixes have the same output. -/
@@ -75,14 +75,15 @@ theorem eval_application_branch_tail_execution {st : State} (loaded : RuntimeCod
     ArchitectureCore.Steps 3 st (evalCond3 st) ∧ (evalCond3 st).ip = 429 ∧
     RuntimeCodeLoaded (evalCond3 st) ∧
     (∀ actual, ArchitectureCore.Steps 3 st actual → actual = evalCond3 st) := by
-  have firstMemory : (evalCond1 st).memory = st.memory := by
+  have genericFrame : ∀ target : Word, EvalReadOnly st (setIp st target) := by
+    intro target
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  have firstFrame : EvalReadOnly st (evalCond1 st) := by
     unfold evalCond1
     simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> rfl
-  have firstSegments : (evalCond1 st).segments = st.segments := by
-    unfold evalCond1
-    simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> rfl
+    split <;> exact genericFrame _
+  have firstMemory := firstFrame.memory
+  have firstSegments := firstFrame.segments
   have firstCode : RuntimeCodeLoaded (evalCond1 st) := by
     intro i bound
     simpa [firstMemory,firstSegments] using loaded i bound
