@@ -530,6 +530,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenEchoPost.olean": "662c65161fdd0bb7cc6758d348e7a7d04c464fe3ed1b77b3b93bfa9f7789143d",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenEchoPrelude.olean": "a6e4a922b7f52067485f6b86bd7f00c93117bbdf6b345cf787793737502e532c",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenEchoSingle.olean": "499621309691818b6a2c77919dba98dcfa75d3d7e46f0c2de5b622d2e780bc4f",
+    ".lake/build/lib/lean/SectorLisp/X86/GetTokenEchoWitness.olean": "1ed8a86daa22719dedb99978ef233c0ec8accaa041ed4c3eae4d2450783e0ef6",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenKeyboardCall.olean": "b77c697097cef2175b53fb806ab76ac6680c78a03fc32f9fe1219164d6d32f91",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenKeyboardFrames.olean": "69278ee073f8c03e30dff318559a10b617e8c13f4e675662ffecbd00292c0cbc",
     ".lake/build/lib/lean/SectorLisp/X86/GetTokenKeyboardRepresentation.olean": "3aa6d9b40c831a35d559e0bcd0f6b166428ecb4c4c22dd069fa37cf5c4ed158a",
