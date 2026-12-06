@@ -18,9 +18,11 @@ private theorem padding_tail_split {n m : Nat} {before out : State}
     (run : ArchitectureCore.Steps (n+m) before out) :
     ∃ middle, ArchitectureCore.Steps n before middle ∧ ArchitectureCore.Steps m middle out := by
   induction n generalizing before with
-  | zero => exact ⟨before,.zero _,run⟩
+  | zero => exact ⟨before,.zero _,by simpa only [Nat.zero_add] using run⟩
   | succ n ih =>
-    cases run with
+    have normalized : ArchitectureCore.Steps ((n+m)+1) before out := by
+      simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using run
+    cases normalized with
     | succ first tail =>
       obtain ⟨middle,prefixRun,suffixRun⟩ := ih tail
       exact ⟨middle,.succ first prefixRun,suffixRun⟩
@@ -78,7 +80,7 @@ theorem eval_gc_tail_execution {semantic : AssemblyLisp.EvalState} {st : State}
         out.regs reg = st.regs reg) ∧
       (∀ actual, ArchitectureCore.Steps (7+steps) st actual → actual = out) := by
   have frame := eval_gc_padding_frame st
-  have prefix := eval_gc_padding_execution loaded entry
+  have paddingRun := eval_gc_padding_execution loaded entry
   have preparedRep := eval_gc_padding_eval_memory rep
   have preparedCode : RuntimeCodeLoaded (evalGcPadding7 st) := by
     intro i inside
@@ -88,7 +90,7 @@ theorem eval_gc_tail_execution {semantic : AssemblyLisp.EvalState} {st : State}
     simpa [loadWord,frame.memory,frame.segments,preparedStack] using savedMark
   obtain ⟨r,out,steps,trace,outputHeap,outputValid,resultBound,result,tree,logical,agree,
     returned,environment,stackResult,outside,segments,direction,registers⟩ :=
-    gc_collection_valid_lisp_refines preparedRep.heap valid value order preparedCode prefix.2.1
+    gc_collection_valid_lisp_refines preparedRep.heap valid value order preparedCode paddingRun.2.1
       ((congrFun frame.segments .cs).trans cs) ((congrFun frame.segments .ss).trans ss)
       ((congrFun frame.segments .es).trans es) ((frame.registers .bx (by decide)).trans bx)
       (frame.direction.trans forward) ((frame.registers .ax (by decide)).trans root) bound preparedMark
@@ -111,14 +113,14 @@ theorem eval_gc_tail_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have allEnvironment : out.regs .dx = loadWord st .ss (st.regs .sp+BitVec.ofNat 16 2) := by
     simpa [loadWord,frame.memory,frame.segments,preparedStack] using environment
   have allStack : out.regs .sp = st.regs .sp+6 := by rw [stackResult,preparedStack]
-  refine ⟨r,out,steps,padding_tail_append prefix.1 (ArchitectureCore.core_steps_lift trace),represented,outCode,
+  refine ⟨r,out,steps,padding_tail_append paddingRun.1 (ArchitectureCore.core_steps_lift trace),represented,outCode,
     outputValid,resultBound,result,tree,logical,agree,allReturned,allEnvironment,allStack,byteFrame,allSegments,
     direction.trans frame.direction,controlFlags.2.1.trans frame.interrupt,controlFlags.2.2.trans frame.trap,?_,?_⟩
   · intro reg notAx notCx notDx notDi notSi notSp
     exact (registers reg notAx notCx notDx notDi notSi notSp).trans (frame.registers reg notDx)
   · intro actual observed
     obtain ⟨middle,prefixRun,suffixRun⟩ := padding_tail_split (n := 7) (m := steps) observed
-    have same := prefix.2.2.2 middle prefixRun
+    have same := paddingRun.2.2.2 middle prefixRun
     cases same
     exact ArchitectureCore.core_trace_exact trace suffixRun
 
