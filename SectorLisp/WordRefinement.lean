@@ -19,7 +19,7 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
     rw [input] at fields
     obtain ⟨tag, arguments, found, tagEq, argsEq, liveTag, liveArgs⟩ :=
       fields_decode matched valid liveE fields
-    have tagIs : tag = .atom $cfg.quoteTag := encodePtr_injective tagEq.symm
+    have tagIs : tag = .atom ($cfg).quoteTag := encodePtr_injective tagEq.symm
     subst tag
     rw [argsEq] at argsFields
     obtain ⟨p, tail, foundArgs, rootEq, tailEq, liveP, liveTail⟩ :=
@@ -37,7 +37,7 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
     rw [input] at fields
     obtain ⟨tag, arguments, found, tagEq, argsEq, liveTag, liveArgs⟩ :=
       fields_decode matched valid liveE fields
-    have tagIs : tag = .atom $cfg.condTag := encodePtr_injective tagEq.symm
+    have tagIs : tag = .atom ($cfg).condTag := encodePtr_injective tagEq.symm
     subst tag
     obtain ⟨h1, p, evaluated, matched1, rootEq⟩ :=
       conditionalIH h arguments environment matched valid argsEq envEq liveArgs liveEnv
@@ -58,9 +58,9 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
     rw [input] at fields
     obtain ⟨function, args', found, fnEq, argsEq, liveFn, liveArgs⟩ :=
       fields_decode matched valid liveE fields
-    have notQuote' : function ≠ .atom $cfg.quoteTag := by
+    have notQuote' : function ≠ .atom ($cfg).quoteTag := by
       intro same; apply notQuote; rw [fnEq, same]; rfl
-    have notCond' : function ≠ .atom $cfg.condTag := by
+    have notCond' : function ≠ .atom ($cfg).condTag := by
       intro same; apply notCond; rw [fnEq, same]; rfl
     obtain ⟨h1, values', evaluated, matched1, valuesEq⟩ :=
       argumentsIH h args' environment matched valid argsEq envEq liveArgs liveEnv
@@ -176,9 +176,9 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
     have nonnegative : 0 ≤ encodePtr function := by rw [← fnEq]; omega
     obtain ⟨symbol, atomEq⟩ := encode_nonnegative.mp nonnegative
     subst function
-    have above' : $cfg.resolveAbove < symbol := by
+    have above' : ($cfg).resolveAbove < symbol := by
       rw [fnEq] at above
-      change ($cfg.resolveAbove : Int) < (symbol : Int) at above
+      change (($cfg).resolveAbove : Int) < (symbol : Int) at above
       omega
     obtain ⟨h1, function', resolved', matched1, resolvedEq⟩ :=
       resolvedIH h (.atom symbol) environment matched valid fnEq envEq liveFn liveEnv
@@ -190,7 +190,7 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
   next =>
     intro st args env p tail q rest fields tailFields
       h function arguments environment matched valid fnEq argsEq envEq liveFn liveArgs liveEnv
-    have builtin : function = .atom $cfg.eqTag := encodePtr_injective fnEq.symm
+    have builtin : function = .atom ($cfg).eqTag := encodePtr_injective fnEq.symm
     subst function
     rw [argsEq] at fields
     obtain ⟨p', tail', found, pEq, tailEq, liveP, liveTail⟩ := fields_decode matched valid liveArgs fields
@@ -202,7 +202,7 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
   next =>
     intro st args env p tail q rest fields tailFields
       h function arguments environment matched valid fnEq argsEq envEq liveFn liveArgs liveEnv
-    have builtin : function = .atom $cfg.consTag := encodePtr_injective fnEq.symm
+    have builtin : function = .atom ($cfg).consTag := encodePtr_injective fnEq.symm
     subst function
     rw [argsEq] at fields
     obtain ⟨p', tail', found, pEq, tailEq, liveP, liveTail⟩ := fields_decode matched valid liveArgs fields
@@ -215,7 +215,7 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
   next =>
     intro st args env p rest fields
       h function arguments environment matched valid fnEq argsEq envEq liveFn liveArgs liveEnv
-    have builtin : function = .atom $cfg.atomTag := encodePtr_injective fnEq.symm
+    have builtin : function = .atom ($cfg).atomTag := encodePtr_injective fnEq.symm
     subst function
     rw [argsEq] at fields
     obtain ⟨p', rest', found, pEq, restEq, liveP, liveRest⟩ := fields_decode matched valid liveArgs fields
@@ -225,7 +225,7 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
   next =>
     intro st args env p rest x y fields objectFields
       h function arguments environment matched valid fnEq argsEq envEq liveFn liveArgs liveEnv
-    have builtin : function = .atom $cfg.carTag := encodePtr_injective fnEq.symm
+    have builtin : function = .atom ($cfg).carTag := encodePtr_injective fnEq.symm
     subst function
     rw [argsEq] at fields
     obtain ⟨p', rest', found, pEq, restEq, liveP, liveRest⟩ := fields_decode matched valid liveArgs fields
@@ -235,7 +235,7 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
   next =>
     intro st args env p rest x y fields objectFields
       h function arguments environment matched valid fnEq argsEq envEq liveFn liveArgs liveEnv
-    have builtin : function = .atom $cfg.cdrTag := encodePtr_injective fnEq.symm
+    have builtin : function = .atom ($cfg).cdrTag := encodePtr_injective fnEq.symm
     subst function
     rw [argsEq] at fields
     obtain ⟨p', rest', found, pEq, restEq, liveP, liveRest⟩ := fields_decode matched valid liveArgs fields
@@ -245,14 +245,14 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
   next =>
     intro st st1 args env value result readable built
       h function arguments environment matched valid fnEq argsEq envEq liveFn liveArgs liveEnv
-    have builtin : function = .atom $cfg.readTag := encodePtr_injective fnEq.symm
+    have builtin : function = .atom ($cfg).readTag := encodePtr_injective fnEq.symm
     subst function
     obtain ⟨h1, p, built', matched1, rootEq⟩ := buildTree_refines built h matched valid
     exact ⟨h1, p, .readObject readable built', matched1, rootEq⟩
   next =>
     intro st args env p rest value fields tree
       h function arguments environment matched valid fnEq argsEq envEq liveFn liveArgs liveEnv
-    have builtin : function = .atom $cfg.printTag := encodePtr_injective fnEq.symm
+    have builtin : function = .atom ($cfg).printTag := encodePtr_injective fnEq.symm
     subst function
     rw [argsEq] at fields
     obtain ⟨p', rest', found, pEq, restEq, liveP, liveRest⟩ := fields_decode matched valid liveArgs fields
@@ -260,7 +260,7 @@ macro "word_refinement_branches " cfg:ident : tactic => `(tactic| (
     exact ⟨h, .atom 0, .printObject found (tree_decode matched valid liveP tree), matched, rfl⟩
   next =>
     intro st env h function arguments environment matched valid fnEq argsEq envEq liveFn liveArgs liveEnv
-    have builtin : function = .atom $cfg.printTag := encodePtr_injective fnEq.symm
+    have builtin : function = .atom ($cfg).printTag := encodePtr_injective fnEq.symm
     have nil : arguments = .atom 0 := encode_zero.mp argsEq.symm
     subst function
     subst arguments
