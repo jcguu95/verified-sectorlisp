@@ -318,6 +318,7 @@ b45c4983fafdb40de8a075cb5ecc9b7e8dc57fd5fbe7576e05b1218b689681bd  .lake/build/li
 72762a99b7426c409f2a2525cd5711238520742036d925a982176cc7ba95ca6f  .lake/build/lib/lean/SectorLisp/X86/AssocRefinement.olean
 1a0167a0ac48d60bd92cda3618dffc89dd70e4b9c200beccc9d3e7fcad8bfa45  .lake/build/lib/lean/SectorLisp/X86/AssocUniformBudget.olean
 6530464d4616b48531a0b6104279a026ff9eb4d7a7f953f5f8587517ca363487  .lake/build/lib/lean/SectorLisp/X86/Binary.olean
+9ba7bb800e3e09cadc9b648b59011a32de0a4992778ed5cb6bb789c89cca14d3  .lake/build/lib/lean/SectorLisp/X86/BinaryBuiltinBranch.olean
 51d716655d9071294a85a0bb64f360f56558afac64db655864b80915957262f7  .lake/build/lib/lean/SectorLisp/X86/BiosEnvironment.olean
 23b884655333f22c88c881fcabcf89486cdafceb8b59233b67301b64141ed37a  .lake/build/lib/lean/SectorLisp/X86/BiosExecution.olean
 34e548b3e910d530184ad94eeacf3f2ab0052ab0b042cd4965fbe6b270b66a1f  .lake/build/lib/lean/SectorLisp/X86/BiosReturn.olean
