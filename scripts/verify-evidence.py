@@ -30,7 +30,8 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'eval-atoms-r1-v1', 'heap-tree-bounds-r1-v2', 'gc-heap-budget-r1-v3',
              'word-atoms-r1-v1', 'allocation-meter-r1-v1', 'metered-word-r1-v1',
              'word-meter-bounds-r1-v1', 'meter-coverage-r1-v1', 'meter-example-r1-v1',
-             'allocation-meter-audit-r1-v1']:
+             'gc-actual-bounds-r1-v1', 'move-events-r1-v2', 'word-access-bounds-r1-v2',
+             'gc-move-checks-r1-v2', 'meter-budgets-r1-v1', 'actual-access-audit-r1-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
@@ -111,6 +112,18 @@ meter_bundle = meter_archive['source_bundle']
 assert sha(root / meter_bundle['path']) == meter_bundle['sha256']
 assert subprocess.check_output(['git', 'bundle', 'list-heads', meter_bundle['path']], cwd=root,
                                text=True).strip() == meter_bundle['heads']
+access_jobs = {'gc-actual-bounds-r1-v1', 'move-events-r1-v2', 'word-access-bounds-r1-v2',
+               'gc-move-checks-r1-v2', 'meter-budgets-r1-v1', 'actual-access-audit-r1-v1'}
+verify_axiom_audit('actual-access-axiom-audit.json', access_jobs)
+access_archive = json.loads((root / 'evidence/actual-access-artifact-archive.json').read_text())
+assert {r['job_id'] for r in access_archive['artifacts']} == access_jobs
+for row in access_archive['artifacts']:
+    receipt = json.loads((root / 'evidence' / (row['job_id'] + '-receipt.json')).read_text())
+    assert sha(root / row['path']) == row['sha256'] == receipt['artifact_sha256']
+access_bundle = access_archive['source_bundle']
+assert sha(root / access_bundle['path']) == access_bundle['sha256']
+assert subprocess.check_output(['git', 'bundle', 'list-heads', access_bundle['path']], cwd=root,
+                               text=True).strip() == access_bundle['heads']
 new_archive = json.loads((root / 'evidence/lisp-eval-artifact-archive.json').read_text())
 assert {r['job_id'] for r in new_archive['artifacts']} == {
     'logical-gc-r1-v1', 'lisp-semantics-r1-v2', 'lisp-basic-r1-v1',
@@ -201,6 +214,11 @@ report = {'isolated_recovery_verified': True, 'interactive_wordmove_proof_verifi
           'heap_frontier_tree_bounds_verified': True,
           'heap_derived_gc_totality_budget_verified': True,
           'gc_move_ram_bounds_verified': True,
+          'gc_actual_scratch_integer_bounds_verified': True,
+          'traced_move_values_verified': True,
+          'derived_gc_move_event_bounds_verified': True,
+          'live_word_field_cons_checks_verified': True,
+          'residual_evaluator_budget_verified': True,
           'whole_evaluator_resource_budget_verified': False,
           'metered_word_erasure_verified': True,
           'metered_word_coverage_verified': True,
