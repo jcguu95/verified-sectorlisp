@@ -70,7 +70,7 @@ theorem evcon_return_frame (auxiliary : Bool) (st : State) : EvconReturnFrame st
     · exact congrFun tested.registers .di
     · exact congrFun tested.registers .sp
     · intro reg apartDi apartSp
-      change (evconPredicateTest auxiliary st).regs reg = st.regs reg
+      change (evalAtomTest auxiliary (evconRestore st)).regs reg = st.regs reg
       rw [congrFun tested.registers reg]
       simp [evconRestore,evconReturnSiteInstruction,RuntimeCore.execute,LogicCore.execute,
         FullCore.execute,SectorLisp.X86.execute,setReg,setIp,apartDi,apartSp]
@@ -110,7 +110,9 @@ theorem evcon_return_ip {st : State} (entry : st.ip = 397) (auxiliary : Bool) :
       cases flag : (evconPredicateTest auxiliary st).flags.zero with
       | false => rfl
       | true => exact False.elim (zero ((evcon_return_zero auxiliary st).mp flag))
-    simp [nonzero,zero,setIp]
+    have canonicalZero : ¬ st.regs .ax = BitVec.ofNat 16 0 := by
+      simpa only [show (0 : Word) = BitVec.ofNat 16 0 from by decide] using zero
+    simp [nonzero,canonicalZero,setIp]
 
 theorem evcon_return_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st.ip = 397) (auxiliary : Bool) :
     ArchitectureCore.Steps 3 st (evconReturnDispatch auxiliary st) := by
