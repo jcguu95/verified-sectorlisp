@@ -12,6 +12,7 @@ theorem intern_caller_same_stack_active {original st : State}
   intro stopped
   change st.regs .sp=original.regs .sp+2 at stopped
   rw [stack] at stopped
+  change original.regs .sp=original.regs .sp+BitVec.ofNat 16 2 at stopped
   have number := congrArg BitVec.toNat stopped
   have bound := (original.regs .sp).isLt
   simp only [BitVec.toNat_add,BitVec.toNat_ofNat] at number
@@ -22,6 +23,7 @@ theorem intern_caller_saved_stack_active {original st : State}
   intro stopped
   change st.regs .sp=original.regs .sp+2 at stopped
   rw [stack] at stopped
+  change original.regs .sp-BitVec.ofNat 16 2=original.regs .sp+BitVec.ofNat 16 2 at stopped
   have number := congrArg BitVec.toNat stopped
   have bound := (original.regs .sp).isLt
   simp only [BitVec.toNat_add,BitVec.toNat_sub,BitVec.toNat_ofNat] at number
