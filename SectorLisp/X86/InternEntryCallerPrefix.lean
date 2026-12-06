@@ -82,7 +82,8 @@ theorem intern_entry_caller_prefix {count : Nat} {semantic : AssemblyLisp.EvalSt
   let prepared := internPreparation4 auxiliary (internSave st)
   have typed := intern_preparation_eval_memory savePost.representation prepPost
   change EvalMemoryRep (internPreparedState semantic st) prepared at typed
-  have countNat := intern_preparation_count prepPost savePost.scratchStart savePost.scratchFinish countBound
+  have countNat : (prepared.regs .bp).toNat=token.length+1 :=
+    intern_preparation_count prepPost savePost.scratchStart savePost.scratchFinish countBound
   have counter : prepared.regs .bp=BitVec.ofNat 16 (token.length+1) := by
     apply BitVec.eq_of_toNat_eq
     simp only [countNat,BitVec.toNat_ofNat]
