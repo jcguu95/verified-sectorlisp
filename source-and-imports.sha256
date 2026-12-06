@@ -627,4 +627,5 @@ df00cf8121e2737fc6148d6e9f72bc717ec5d221126d5f35886017c4e3615b43  .lake/build/li
 b2c360cc579751e8cacbce1fff1d4404f44a6acef5f96026efad8ee9a41312ad  .lake/build/lib/lean/SectorLisp/X86/SymbolRep.olean
 a3ae29c94e77bf675b3acb3a2d3fc303a82dfb208cd9454ec53edfd224d05547  .lake/build/lib/lean/SectorLisp/X86/SymbolScanRep.olean
 5e99505b818ff1c7d7fb1be53cf04e47fa77e50685378793dbaf4151fcc20655  .lake/build/lib/lean/SectorLisp/X86/TokenByteDecision.olean
+7c0d95110034721b639543d7e594cba0df81ecc24a6a172295056962ccf1d947  .lake/build/lib/lean/SectorLisp/X86/TokenScanSemantics.olean
 18e229114a53aadded794a8eb40c19f23334d31468d89007ca207a90be1aa6f3  .lake/build/lib/lean/SectorLisp/X86.olean
