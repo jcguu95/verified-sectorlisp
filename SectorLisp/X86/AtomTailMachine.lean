@@ -144,9 +144,9 @@ theorem atom_tail_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st
       intro i bound
       simpa [atomTail3,flag,thirdFrame.1,thirdFrame.2] using secondCode i bound
     have thirdStep : ArchitectureCore.Step (atomTail2 firstAuxiliary st) (atomTail3 firstAuxiliary lastAuxiliary st) := by
-      simpa only [atomTail3,flag,Bool.false_eq_true,if_false,if_true] using lift secondCode .truth secondIp lastAuxiliary
+      simpa only [atomTail3,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using lift secondCode .truth secondIp lastAuxiliary
     have fourthStep : ArchitectureCore.Step (atomTail3 firstAuxiliary lastAuxiliary st) (atomTail4 firstAuxiliary lastAuxiliary st) := by
-      simpa only [atomTail4,flag,Bool.false_eq_true,if_false,if_true] using lift thirdCode .truthReturn thirdIp false
+      simpa only [atomTail4,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using lift thirdCode .truthReturn thirdIp false
     exact .succ (lift loaded .atomTest entry firstAuxiliary)
       (.succ (lift firstCode .truthBranch ips.1 false) (.succ thirdStep (.succ fourthStep (.zero _))))
   | true =>
@@ -158,9 +158,9 @@ theorem atom_tail_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st
       intro i bound
       simpa [atomTail3,flag,thirdFrame.1,thirdFrame.2] using secondCode i bound
     have thirdStep : ArchitectureCore.Step (atomTail2 firstAuxiliary st) (atomTail3 firstAuxiliary lastAuxiliary st) := by
-      simpa only [atomTail3,flag,Bool.false_eq_true,if_false,if_true] using lift secondCode .falseValue secondIp lastAuxiliary
+      simpa only [atomTail3,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using lift secondCode .falseValue secondIp lastAuxiliary
     have fourthStep : ArchitectureCore.Step (atomTail3 firstAuxiliary lastAuxiliary st) (atomTail4 firstAuxiliary lastAuxiliary st) := by
-      simpa only [atomTail4,flag,Bool.false_eq_true,if_false,if_true] using lift thirdCode .falseReturn thirdIp false
+      simpa only [atomTail4,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using lift thirdCode .falseReturn thirdIp false
     exact .succ (lift loaded .atomTest entry firstAuxiliary)
       (.succ (lift firstCode .truthBranch ips.1 false) (.succ thirdStep (.succ fourthStep (.zero _))))
 
@@ -189,7 +189,9 @@ theorem atom_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry
         cases tail with
         | succ third tail =>
           obtain ⟨lastAuxiliary,same⟩ := builtin_site_cases secondCode .truth secondIp third
-          have thirdSame : _ = atomTail3 firstAuxiliary lastAuxiliary st := by simpa [atomTail3,flag] using same
+          have thirdSame := same.trans (show RuntimeCore.execute lastAuxiliary (builtinSiteInstruction .truth)
+              (builtinSiteLength .truth) (atomTail2 firstAuxiliary st) = atomTail3 firstAuxiliary lastAuxiliary st from by
+            simp only [atomTail3,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength])
           cases thirdSame
           have thirdFrame := builtin_site_memory_frame .truth lastAuxiliary (atomTail2 firstAuxiliary st)
           simp only [builtinSiteLength] at thirdFrame
@@ -208,7 +210,9 @@ theorem atom_tail_actual {st out : State} (loaded : RuntimeCodeLoaded st) (entry
         cases tail with
         | succ third tail =>
           obtain ⟨lastAuxiliary,same⟩ := builtin_site_cases secondCode .falseValue secondIp third
-          have thirdSame : _ = atomTail3 firstAuxiliary lastAuxiliary st := by simpa [atomTail3,flag] using same
+          have thirdSame := same.trans (show RuntimeCore.execute lastAuxiliary (builtinSiteInstruction .falseValue)
+              (builtinSiteLength .falseValue) (atomTail2 firstAuxiliary st) = atomTail3 firstAuxiliary lastAuxiliary st from by
+            simp only [atomTail3,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength])
           cases thirdSame
           have thirdFrame := builtin_site_memory_frame .falseValue lastAuxiliary (atomTail2 firstAuxiliary st)
           simp only [builtinSiteLength] at thirdFrame
