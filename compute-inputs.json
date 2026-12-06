@@ -184,6 +184,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeCode.olean": "5612e67b86754b6e985bfaba52cdb04aebfa1d1015c644ece44f7e2ef5bbb24a",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeGc.olean": "c64142cbf370a9f2a0b9f263d6b902bb4c82e2d65bb04471a5a0675609835207",
     ".lake/build/lib/lean/SectorLisp/X86/State.olean": "f1d6920b9ea99078295e55475859c6b10411d40ff2fe151c1039c113750bba2a",
+    ".lake/build/lib/lean/SectorLisp/X86/SymbolRep.olean": "b2c360cc579751e8cacbce1fff1d4404f44a6acef5f96026efad8ee9a41312ad",
     ".lake/build/lib/lean/SectorLisp/X86.olean": "18e229114a53aadded794a8eb40c19f23334d31468d89007ca207a90be1aa6f3"
   },
   "lean_version": "4.35.0-rc3",
