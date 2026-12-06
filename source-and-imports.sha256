@@ -526,6 +526,7 @@ a6e4a922b7f52067485f6b86bd7f00c93117bbdf6b345cf787793737502e532c  .lake/build/li
 b77c697097cef2175b53fb806ab76ac6680c78a03fc32f9fe1219164d6d32f91  .lake/build/lib/lean/SectorLisp/X86/GetTokenKeyboardCall.olean
 69278ee073f8c03e30dff318559a10b617e8c13f4e675662ffecbd00292c0cbc  .lake/build/lib/lean/SectorLisp/X86/GetTokenKeyboardFrames.olean
 3c8af93706ee6ef0def77d40a2395a46e40ca577f893a6620b0c39e52dc459f1  .lake/build/lib/lean/SectorLisp/X86/GetTokenLoopDispatch.olean
+5272fb5bee92d62f378ecb3d571ff94baceb0a16a511f72e8739dfeb844d3520  .lake/build/lib/lean/SectorLisp/X86/GetTokenLoopNonspace.olean
 7fc90661a276af8f8b2ca550296e581da1c83b732ec05820aad4a01410df2794  .lake/build/lib/lean/SectorLisp/X86/GetTokenLoopSpace.olean
 1dc492d2556409efebdd0b5f09badc83343a1440b5c7880a431a38aa6ef685b8  .lake/build/lib/lean/SectorLisp/X86/GetTokenLoopStoreFrames.olean
 5f6a06472e93fb9904e3b89dbc98a035d1ca8345d3599439083aef5858ccdc4c  .lake/build/lib/lean/SectorLisp/X86/GetTokenNonspaceDispatch.olean
