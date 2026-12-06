@@ -5,6 +5,13 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 24000000
 
+private theorem apply_body_sub_add (x y : Word) : x-y+y=x := by
+  apply BitVec.eq_of_toNat_eq
+  have xb := x.isLt
+  have yb := y.isLt
+  simp only [BitVec.toNat_add,BitVec.toNat_sub]
+  omega
+
 private theorem apply_body_append {n m : Nat} {st middle out : State}
     (first : ArchitectureCore.Steps n st middle) (second : ArchitectureCore.Steps m middle out) :
     ArchitectureCore.Steps (n+m) st out := by
@@ -41,7 +48,7 @@ theorem apply_body_entry_contract {semantic : AssemblyLisp.EvalState} {before ou
     ?_,bodyPost.bx.trans (bindings.bx.trans sourcePrefix.bx),
     bodyPost.segments.trans (bindings.segments.trans sourcePrefix.segments),?_,?_,?_,symbols,?_⟩
   · rw [bodyPost.stack,bindings.stack,sourcePrefix.stack]
-    simp
+    exact apply_body_sub_add _ _
   · exact (congrArg (fun flags => flags.direction) bodyPost.flags).trans
       (bindings.direction.trans sourcePrefix.direction)
   · exact (congrArg (fun flags => flags.interrupt) bodyPost.flags).trans
