@@ -12,7 +12,7 @@ def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(name): return json.loads((root/name).read_text())
 allowed={'propext','Classical.choice','Quot.sound'}
 prefix=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging'
-assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter'}
+assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames'}
 archive=read('evidence/'+prefix+'-artifact-archive.json')
 main=read('evidence/'+archive['main_job']+'-receipt.json')
 def closure(path,seen):
@@ -54,7 +54,7 @@ for a in archive['artifacts']:
     data=subprocess.check_output(['git','show',main['repo_head']+':'+a['source_path']],cwd=root)
     assert hashlib.sha256(data).hexdigest()==a['source_sha256']
 mainRecords=next(r for r in records if r['job_id']==archive['main_job'])['declarations']
-assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8}[prefix]
+assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':5}[prefix]
 (root/('evidence/'+prefix+'-axiom-audit.json')).write_text(json.dumps(records,indent=2)+'\n')
 report={'fixed_binary_sha256':sha(root/'machine/sectorlisp.bin'),
 'current_import_closure_verified':True,'archived_artifacts':len(records),
@@ -91,11 +91,19 @@ elif prefix=='machine-runtime-code':
     'image_symbol_boundary_bytes_kernel_checked':True,
     'complete_intern_scan_machine_refinement_verified':False,
     'contract':'RuntimeCodeLoaded fixes offsets <471; consumed count<=6 and offset+count<=471; decoder certificate holds for every suffix; symbol stores use boot CS/DS and offset in [471,32768)'})
-else:
+elif prefix=='machine-gc-enter':
     report.update({'gc_new_cell_branch_derived_from_encoding':True,
     'gc_car_call_five_fetched_steps_kernel_checked':True,
     'gc_car_call_preserves_staged_heap_and_code_kernel_checked':True,
     'gc_car_call_entry_root_and_stack_kernel_checked':True,
     'contract':'StagedHeap, fixed code loaded, IP304, source cell in [mark,base), root DI and mark DX encoded, boot CS/SS, BX2,516<=SP and SP+1<32768'})
+else:
+    report.update({'gc_car_call_register_segment_frames_kernel_checked':True,
+    'stack_word_separation_from_decrements_kernel_checked':True,
+    'gc_car_call_exact_two_word_writes_kernel_checked':True,
+    'gc_child_return_word_315_kernel_checked':True,
+    'gc_saved_cdr_word_kernel_checked':True,
+    'gc_parent_return_word_preservation_kernel_checked':True,
+    'contract':'Same new-cell car-call contract as GcEnter; saved words derive from actual PUSH/CALL writes and bounded stack offsets'})
 (root/('evidence/'+prefix+'-verification.json')).write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
