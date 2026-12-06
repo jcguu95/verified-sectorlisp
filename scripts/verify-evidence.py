@@ -31,7 +31,7 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'word-atoms-r1-v1', 'allocation-meter-r1-v1', 'metered-word-r1-v1',
              'word-meter-bounds-r1-v1', 'meter-coverage-r1-v1', 'meter-example-r1-v1',
              'gc-actual-bounds-r1-v1', 'move-events-r1-v2', 'word-access-bounds-r1-v2',
-             'gc-move-checks-r1-v2', 'meter-budgets-r1-v1', 'actual-access-audit-r1-v1']:
+             'gc-move-checks-r1-v2', 'meter-budgets-r1-v2', 'actual-access-audit-r1-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
@@ -113,7 +113,7 @@ assert sha(root / meter_bundle['path']) == meter_bundle['sha256']
 assert subprocess.check_output(['git', 'bundle', 'list-heads', meter_bundle['path']], cwd=root,
                                text=True).strip() == meter_bundle['heads']
 access_jobs = {'gc-actual-bounds-r1-v1', 'move-events-r1-v2', 'word-access-bounds-r1-v2',
-               'gc-move-checks-r1-v2', 'meter-budgets-r1-v1', 'actual-access-audit-r1-v1'}
+               'gc-move-checks-r1-v2', 'meter-budgets-r1-v2', 'actual-access-audit-r1-v1'}
 verify_axiom_audit('actual-access-axiom-audit.json', access_jobs)
 access_archive = json.loads((root / 'evidence/actual-access-artifact-archive.json').read_text())
 assert {r['job_id'] for r in access_archive['artifacts']} == access_jobs
