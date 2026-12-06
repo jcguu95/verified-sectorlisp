@@ -34,7 +34,8 @@ theorem sourceValues32_step {n : Nat} {m : Memory} {a b : Int}
   have value := values (i + 1) (by omega)
   have address : (b - 1) - (i + 1 : Nat) = b - (i + 1 + 1 : Nat) := by omega
   have untouched : (b - 1) - (i + 1 : Nat) ≠ a - 1 := by omega
-  simp only [store, if_neg untouched, address]
+  simp only [store]
+  rw [if_neg untouched, address]
   exact value
 
 /-- Bounds on the actual events, including overlapping source/destination
