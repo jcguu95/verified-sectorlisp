@@ -19,16 +19,38 @@ structure BuiltinHeaderFrame (before out : State) : Prop where
   interrupt : out.flags.interrupt = before.flags.interrupt
   trap : out.flags.trap = before.flags.trap
 
+private theorem header_ip_frame (st : State) (target : Word) : BuiltinHeaderFrame st (setIp st target) :=
+  ⟨rfl,rfl,by intro reg apart; rfl,rfl,rfl,rfl⟩
+
+private theorem header_compare_frame (st : State) (left right : Word) (target : Word) :
+    BuiltinHeaderFrame st (setIp (setFlags st (aluFlags .cmp left right st.flags)) target) :=
+  ⟨rfl,rfl,by intro reg apart; rfl,rfl,rfl,rfl⟩
+
+private theorem header_branch_frame (st : State) (condition : Condition) (offset : Word) (length : Nat) :
+    BuiltinHeaderFrame st (execute (.branch condition offset) length st) := by
+  unfold execute
+  split <;> exact header_ip_frame st _
+
+private theorem header_di_frame (st : State) (value target : Word) :
+    BuiltinHeaderFrame st (setReg (setIp st target) .di value) := by
+  refine ⟨rfl,rfl,?_,rfl,rfl,rfl⟩
+  intro reg apart
+  simp [setReg,setIp,apart]
+
 /-- The unconditional first-argument read changes DI only; neither CMP nor
 branches restore old status flags. DF/IF/TF and all caller bytes survive. -/
 theorem builtin_header_frame (st : State) : BuiltinHeaderFrame st (builtinHeader4 st) := by
-  unfold builtinHeader4 builtinHeader3 builtinHeader2 builtinHeader1
-  simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  split <;> split <;>
-    refine ⟨rfl,rfl,?_,rfl,rfl,rfl⟩
-  all_goals
-    intro reg apart
-    cases reg <;> simp_all [writeOperand,setReg,setIp,setFlags]
+  have first : BuiltinHeaderFrame st (builtinHeader1 st) := header_compare_frame st _ _ _
+  have second : BuiltinHeaderFrame (builtinHeader1 st) (builtinHeader2 st) := header_branch_frame _ _ _ _
+  have third : BuiltinHeaderFrame (builtinHeader2 st) (builtinHeader3 st) := header_di_frame _ _ _
+  have last : BuiltinHeaderFrame (builtinHeader3 st) (builtinHeader4 st) := header_branch_frame _ _ _ _
+  exact ⟨last.memory.trans (third.memory.trans (second.memory.trans first.memory)),
+    last.segments.trans (third.segments.trans (second.segments.trans first.segments)),
+    by intro reg apart; exact (last.registers reg apart).trans ((third.registers reg apart).trans
+      ((second.registers reg apart).trans (first.registers reg apart))),
+    last.direction.trans (third.direction.trans (second.direction.trans first.direction)),
+    last.interrupt.trans (third.interrupt.trans (second.interrupt.trans first.interrupt)),
+    last.trap.trans (third.trap.trans (second.trap.trans first.trap))⟩
 
 private theorem builtin_header_code {before out : State} (code : RuntimeCodeLoaded before)
     (memory : out.memory = before.memory) (segments : out.segments = before.segments) : RuntimeCodeLoaded out := by
@@ -52,8 +74,7 @@ theorem builtin_header_ips {st : State} {symbol : Nat}
     change ((st.regs .ax-BitVec.ofNat 16 50) == 0) = _
     by_cases equal : symbol=50
     · subst symbol
-      rw [word]
-      decide
+      simp [word,encodePtr]
     · have different : st.regs .ax ≠ BitVec.ofNat 16 50 := by
         intro same
         have number := congrArg BitVec.toNat same
@@ -74,7 +95,7 @@ theorem builtin_header_ips {st : State} {symbol : Nat}
     unfold builtinHeader2
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,above]
     rw [firstIp]
-    decide
+    simp [setIp]
   have thirdIp : (builtinHeader3 st).ip = 258 := by
     simp only [builtinHeader3,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,writeOperand,setReg,setIp]
     rw [secondIp]
@@ -87,7 +108,7 @@ theorem builtin_header_ips {st : State} {symbol : Nat}
   unfold builtinHeader4
   simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,thirdZero]
   rw [thirdIp]
-  by_cases equal : symbol=50 <;> simp [equal] <;> decide
+  by_cases equal : symbol=50 <;> simp [equal,setIp]
 
 private theorem builtin_header_site_exact {st out : State} (code : RuntimeCodeLoaded st) (site : BuiltinSite)
     (entry : st.ip = BitVec.ofNat 16 (builtinSiteOffset site))
@@ -153,7 +174,7 @@ theorem builtin_header_execution {semantic : AssemblyLisp.EvalState} {st : State
   have frame := builtin_header_frame st
   have outputRep : EvalMemoryRep semantic (builtinHeader4 st) := by
     refine ⟨?_,?_,(frame.registers .bp (by decide)).trans rep.cache⟩
-    · exact ⟨(congrFun frame.segments .ds).trans rep.heap.ds,rep.heap.capacity,
+    · refine ⟨(congrFun frame.segments .ds).trans rep.heap.ds,rep.heap.capacity,
         (frame.registers .cx (by decide)).trans rep.heap.frontier,rep.heap.domain,rep.heap.children,?_⟩
       intro address car cdr found
       simpa [MachineCell,loadWord,frame.memory,frame.segments] using rep.heap.encoded address car cdr found
@@ -163,9 +184,18 @@ theorem builtin_header_execution {semantic : AssemblyLisp.EvalState} {st : State
   have words := assembly_fetch_words rep cell
   have valueWord : (builtinHeader4 st).regs .di = encodePtr first := by
     have loaded : (builtinHeader4 st).regs .di = loadWord st .ds (st.regs .si) := by
-      unfold builtinHeader4 builtinHeader3 builtinHeader2 builtinHeader1
-      simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-      split <;> split <;> simp [writeOperand,readOperand,effectiveOffset,setReg,setIp,setFlags,loadWord]
+      have branchRegisters (source : State) (condition : Condition) (offset : Word) (length : Nat) :
+          (execute (.branch condition offset) length source).regs = source.regs := by
+        unfold execute
+        split <;> rfl
+      have regs2 : (builtinHeader2 st).regs = st.regs := branchRegisters _ _ _ _
+      have memory2 := (builtin_site_memory_frame .resolve false (builtinHeader1 st)).1
+      have segments2 := (builtin_site_memory_frame .resolve false (builtinHeader1 st)).2
+      have regs4 : (builtinHeader4 st).regs = (builtinHeader3 st).regs := branchRegisters _ _ _ _
+      rw [regs4]
+      simp only [builtinHeader3,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
+        SectorLisp.X86.execute,writeOperand,readOperand,effectiveOffset,setReg,setIp]
+      simp [loadWord,regs2,memory2,segments2,builtinHeader1,RuntimeCore.execute,builtinSiteInstruction,setIp,setFlags]
     rw [loaded,argumentWord]
     exact words.2.1
   have trace := builtin_header_steps word bounded code entry

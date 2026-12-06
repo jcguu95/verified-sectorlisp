@@ -91,7 +91,7 @@
     "SectorLisp/X86/BiosReturn.lean": "5a37791d5935dd8aa0f261b8efd7ada8516a20bc432becab3193c0566efde7b5",
     "SectorLisp/X86/BuiltinApplyFrame.lean": "f9f23cfd1451e15a700788106c2df81d002e8869ec7cdde818f639f5fdf693fa",
     "SectorLisp/X86/BuiltinControlFrame.lean": "b20e88b57432a9599043d0f8a0441e764cd2d1ac70298bc6f048eac71205b7c1",
-    "SectorLisp/X86/BuiltinHeader.lean": "8cd66caa43749e55b1704fc7af954a6a2a0db67c7febdb3d1950255e30d85008",
+    "SectorLisp/X86/BuiltinHeader.lean": "b97cf6e7bb693af99fe878454abf29d54c7ad4c73048140bee7a5b3b0b7e02cc",
     "SectorLisp/X86/BuiltinMachine.lean": "5ebfb60234ac664d6a94c4590ef5f33adce5f00342af2d9545fab22b6856d9f8",
     "SectorLisp/X86/BuiltinReturnPost.lean": "2ebe26aa644e5a4bfa7b2e805bd979c1a9759984973a0733037fcb91eddfca39",
     "SectorLisp/X86/ByteAlu.lean": "26d1ad11d409f3ca61b912dc59aaee6e02c8ceacf56b5950a572245004b46b2e",
