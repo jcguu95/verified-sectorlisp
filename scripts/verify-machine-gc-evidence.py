@@ -46,7 +46,7 @@ assert {a['job_id'] for a in saved['artifacts']}==set(jobs+imports)
 for item in saved['artifacts']:
     r=read('evidence/'+item['job_id']+'-receipt.json')
     assert sha(root/item['path'])==item['sha256']==r['artifact_sha256']
-    historical_source(r)
+    assert sha(root/r['source_path'])==r['source_sha256']
 bundle=saved['source_bundle']
 assert sha(root/bundle['path'])==bundle['sha256']
 assert subprocess.check_output(['git','bundle','list-heads',bundle['path']],cwd=root,text=True).strip()==bundle['heads']

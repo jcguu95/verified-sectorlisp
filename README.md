@@ -103,4 +103,12 @@ fields, code/return preservation and derived resource separation; check it with
 `python3 scripts/verify-machine-cons-evidence.py`. `X86/HeapRep` now connects
 four-byte cells to the existing Lisp heap and proves conditional Cons allocation
 and value refinement; check with `python3 scripts/verify-machine-heap-evidence.py`.
-The remaining instruction subset, GC/evaluator and environment obligations remain open.
+The GC body now has checked CMP/JB, memory PUSH and ADD/SUB decoding and defined
+status-flag updates in the same CPU model. `X86/Gc` proves the atom/old-cell
+branch executes four fetched instructions, returns the encoded original pointer
+and preserves the heap and memory under explicit return-stack bounds.
+`X86/GcAudit` checks the current dependency closure; run
+`python3 scripts/verify-machine-gc-evidence.py` for its archived evidence.
+Earlier machine audits describe their immutable source revisions. Recursive GC,
+forward byte compaction, the remaining instruction subset, evaluator and
+environment obligations remain open.

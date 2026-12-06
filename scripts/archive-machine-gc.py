@@ -24,7 +24,8 @@ for job in jobs:
     assert r['state']=='succeeded' and r['exit_code']==0
     source=root/r['artifact_path']
     assert sha(source)==r['artifact_sha256']
-    target=checkpoint/Path(r['artifact_path']).name
+    # GC.olean and X86/Gc.olean collide on a case-insensitive filesystem.
+    target=checkpoint/(job+'-'+Path(r['artifact_path']).name)
     immutable_copy(source,target)
     artifacts.append({'job_id':job,'path':str(target.relative_to(root)),
                       'sha256':sha(target)})
