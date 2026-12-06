@@ -45,6 +45,7 @@ c0f94ea29b69f50edc17af7e98df5905e3ad3c87e80ee14c48501dcc1f1525a1  upstream/secto
 9f37969c45191bded05b310e671f775e89087233305b4864f15aaace73802079  .lake/build/lib/lean/SectorLisp/AtomBounds.olean
 ab2a44a9cfcc36641a07c7af79bb57e587768cea89eea5f71e1a88c473a8c02b  .lake/build/lib/lean/SectorLisp/Copy.olean
 7b3e27128fded19597fe9b530e4ee9138cd1b550b7fbfd8bec9260daecc89a8f  .lake/build/lib/lean/SectorLisp/CopyRegion.olean
+f28c201b5465ece56096521bea24dc18315f94019f77a8fe2720ee24bd07a1d0  .lake/build/lib/lean/SectorLisp/EvalAtoms.olean
 cf1b412857a7ca1f9e108b933e6c96350e69b7631a342d7a34c9bfab95eeb8be  .lake/build/lib/lean/SectorLisp/EvalHeap.olean
 a644b454c3a528fe2f7c2d09af33d605fa8f282ecc08293ecff5ae1590a9a8f7  .lake/build/lib/lean/SectorLisp/EvalInvariant.olean
 59f2f13e49fba77f4760fb3f8cff053e66cf39fd61b23eecf4f3e7158c750bb3  .lake/build/lib/lean/SectorLisp/GC.olean
