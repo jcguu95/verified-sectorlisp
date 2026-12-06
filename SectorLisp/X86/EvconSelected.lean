@@ -36,7 +36,8 @@ theorem evcon_selected_push_byte_frame {st : State} (ss : st.segments .ss = 0x7c
     {address : Address} (outside : address.toNat < 31744+((st.regs .sp).toNat-2) ∨
       31744+(st.regs .sp).toNat ≤ address.toNat) :
     (evconSelectedPush st).memory address = st.memory address := by
-  have offset := word_decrement_toNat (st.regs .sp) 2 (by omega)
+  have offset : (st.regs .sp-2).toNat = (st.regs .sp).toNat-2 :=
+    word_decrement_toNat (st.regs .sp) 2 (by omega)
   have point : (physical (st.segments .ss) (st.regs .sp-2)).toNat = 31744+((st.regs .sp).toNat-2) := by
     rw [ss,physical_boot_toNat,offset]
   rw [evcon_selected_push_memory]
@@ -53,7 +54,7 @@ theorem evcon_selected_push_eval_memory {semantic : AssemblyLisp.EvalState} {st 
       symbol+3 < (st.regs .sp).toNat-2) : EvalMemoryRep semantic (evconSelectedPush st) := by
   have layout : StackWordLayout st (st.regs .sp-2) := stack_decrement_layout cs ss 2 (by omega) upper
   refine ⟨pairlis_push_heap rep.heap layout (.memory ⟨some .di,none,0,.ds⟩) 2,?_,rep.cache⟩
-  apply atomic_fields_frame rep.atomic rep.heap.ds rfl ?_
+  refine atomic_fields_frame (after := evconSelectedPush st) rep.atomic rep.heap.ds rfl ?_ ?_
   · intro symbol car cdr found distance bounded
     have bound := (rep.atomic symbol car cdr found).1
     have below := atomicBelow symbol car cdr found
@@ -69,17 +70,19 @@ theorem evcon_selected_push_eval_memory {semantic : AssemblyLisp.EvalState} {st 
 theorem evcon_selected_saved_word (st : State) :
     loadWord (evconSelectedPush st) .ss ((evconSelectedPush st).regs .sp) =
       loadWord st .ds (st.regs .di) := by
-  change read16 (write16 st.memory (physical (st.segments .ss) (st.regs .sp-2))
-    (loadWord st .ds (st.regs .di))) (physical (st.segments .ss) (st.regs .sp-2)) = _
+  have stack : (evconSelectedPush st).regs .sp = st.regs .sp-2 := rfl
+  have segments : (evconSelectedPush st).segments = st.segments := rfl
+  unfold loadWord
+  rw [segments,stack,evcon_selected_push_memory]
   exact write16_at _ _ _
 
 structure EvconSelectedPost (semantic : AssemblyLisp.EvalState) (before out : State)
-    (currentClause bodyTail body : Ptr) : Prop where
+    (currentClause bodyTail bodyPtr : Ptr) : Prop where
   representation : EvalMemoryRep semantic out
   code : RuntimeCodeLoaded out
   entry : out.ip = 409
-  body : out.regs .ax = encodePtr body
-  bodyBound : PtrInHeap semantic.data.next body
+  body : out.regs .ax = encodePtr bodyPtr
+  bodyBound : PtrInHeap semantic.data.next bodyPtr
   bodyTail : out.regs .di = encodePtr bodyTail
   stack : out.regs .sp = before.regs .sp
   environment : out.regs .dx = before.regs .dx
@@ -125,10 +128,12 @@ theorem evcon_selected_execution {semantic : AssemblyLisp.EvalState} {st : State
     refine ⟨suffixPost.representation,suffixPost.code,suffixPost.entry,suffixPost.expression,
       suffixPost.expressionBound,suffixPost.bodyTail,?_,suffixPost.environment,suffixPost.bx,
       suffixPost.segments,suffixPost.flags,?_⟩
-    · rw [suffixPost.stack]
+    · unfold evconSelectedBody
+      rw [suffixPost.stack]
       change st.regs .sp-2+2 = st.regs .sp
       exact selected_sub_add _ _
-    · rw [suffixPost.memory,evcon_selected_push_memory,readClause]
+    · unfold evconSelectedBody
+      rw [suffixPost.memory,evcon_selected_push_memory,readClause]
   refine ⟨selected_append first suffix.1,post,?_⟩
   intro actual observed
   cases observed with
