@@ -67,7 +67,7 @@ theorem scan_token_consumed {pending : Byte} {accumulated : List Byte} {keys : L
     · rw [scan_token_stop pending accumulated key rest keepScanning] at observed
       have same := Option.some.inj observed
       cases same
-      exact ⟨by decide,by simp,by simp⟩
+      exact ⟨by change 1≤1; decide,by simp,by simp⟩
 
 end SectorLisp.X86
 
