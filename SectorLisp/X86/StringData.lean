@@ -154,10 +154,14 @@ theorem repeCmpsbLoop_frame (count : Nat) (st : State) :
   induction count generalizing st with
   | zero => exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
   | succ count ih =>
-    unfold repeCmpsbLoop
-    split
-    · exact ih _
-    · exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+    let compared := setReg (cmpsbData st) .cx (st.regs .cx-1)
+    have action : repeCmpsbLoop (count+1) st =
+        if compared.flags.zero then repeCmpsbLoop count compared else compared := rfl
+    by_cases equal : compared.flags.zero = true
+    · simp only [action, if_pos equal]
+      exact ih compared
+    · simp only [action, if_neg equal]
+      exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 end SectorLisp.X86
 
