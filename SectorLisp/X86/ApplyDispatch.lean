@@ -58,8 +58,10 @@ theorem apply_test_flags (auxiliary : Bool) (st : State) :
 
 theorem apply_dispatch_frame (auxiliary : Bool) (st : State) :
     PairlisControlFrame st (applyDispatch auxiliary st) := by
+  have evaluated := eval_atom_test_frame auxiliary st
   have testFrame : PairlisControlFrame st (applyTest auxiliary st) :=
-    ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+    ⟨evaluated.memory,evaluated.segments,evaluated.registers,
+      evaluated.direction,evaluated.interrupt,evaluated.trap⟩
   unfold applyDispatch
   simp only [applyDispatchSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute]
