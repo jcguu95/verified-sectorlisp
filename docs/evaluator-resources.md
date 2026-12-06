@@ -49,3 +49,18 @@ the final heap. Lisp may diverge; finite execution refinement is partial correct
 Actual compiler and 8086 stack frames are still unverified. `frameBytes` remains
 an explicit ABI parameter. Character-level READ/PRINT, interning, symbol capacity,
 protected memory and BIOS/boot contracts remain separate open obligations.
+
+## Accepted remote host evidence
+
+The five modules passed as `atom-bounds-r1-v1`, `eval-atoms-r1-v1`,
+`heap-tree-bounds-r1-v2`, `gc-heap-budget-r1-v3` and `word-atoms-r1-v1`.
+`eval-resources-audit-r1-v1` checked all 116 selected project declarations.
+The six full logs contain 132 declaration dependency records, all restricted
+to Lean's standard `propext`, `Classical.choice` and `Quot.sound` dependencies.
+Earlier failed attempts are retained separately and are not accepted artifacts.
+
+Every accepted artifact was pulled from remote host with receipt-hash verification.
+`evidence/eval-resources-artifact-archive.json` binds immutable artifact copies
+and a source bundle at the integrated audit input commit. Source/import pins,
+the successful receipts, full logs, structured dependency audit and the current
+verification report are snapshotted under `evidence/eval-resources-*`.
