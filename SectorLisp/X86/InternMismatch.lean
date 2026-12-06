@@ -30,21 +30,21 @@ private theorem mismatch_counter {st : State} {count : Nat}
   simp only [BitVec.toNat_ofNat]
   omega
 
-/-- Matching prefix bytes and the actual first differing pair determine
+/-- Matching matchedLength bytes and the actual first differing pair determine
 REPE's stop. The differing comparison is executed and consumes one count;
 neither a desired ZF nor a machine output is an input assumption. -/
-theorem repe_cmpsb_mismatch_loop (prefix count : Nat) (st : State)
-    (inside : prefix < count) (bounded : count < 65536)
+theorem repe_cmpsb_mismatch_loop (matchedLength count : Nat) (st : State)
+    (inside : matchedLength < count) (bounded : count < 65536)
     (forward : st.flags.direction = false)
     (counter : st.regs .cx = BitVec.ofNat 16 count)
-    (matching : CompareBytesEqual st prefix)
-    (different : st.memory (physical (st.segments .ds) (st.regs .si+BitVec.ofNat 16 prefix)) ≠
-      st.memory (physical (st.segments .es) (st.regs .di+BitVec.ofNat 16 prefix))) :
-    (repeCmpsbLoop count st).regs .cx = BitVec.ofNat 16 (count-(prefix+1)) ∧
-    (repeCmpsbLoop count st).regs .si = st.regs .si+BitVec.ofNat 16 (prefix+1) ∧
-    (repeCmpsbLoop count st).regs .di = st.regs .di+BitVec.ofNat 16 (prefix+1) ∧
+    (matching : CompareBytesEqual st matchedLength)
+    (different : st.memory (physical (st.segments .ds) (st.regs .si+BitVec.ofNat 16 matchedLength)) ≠
+      st.memory (physical (st.segments .es) (st.regs .di+BitVec.ofNat 16 matchedLength))) :
+    (repeCmpsbLoop count st).regs .cx = BitVec.ofNat 16 (count-(matchedLength+1)) ∧
+    (repeCmpsbLoop count st).regs .si = st.regs .si+BitVec.ofNat 16 (matchedLength+1) ∧
+    (repeCmpsbLoop count st).regs .di = st.regs .di+BitVec.ofNat 16 (matchedLength+1) ∧
     (repeCmpsbLoop count st).flags.zero = false := by
-  induction prefix generalizing count st with
+  induction matchedLength generalizing count st with
   | zero =>
     cases count with
     | zero => omega
@@ -65,7 +65,7 @@ theorem repe_cmpsb_mismatch_loop (prefix count : Nat) (st : State)
         simpa using mismatch_counter bounded counter
       · simp [compared,cmpsbData,stringDelta,forward,setReg,setFlags]
       · simp [compared,cmpsbData,stringDelta,forward,setReg,setFlags]
-  | succ prefix ih =>
+  | succ matchedLength ih =>
     cases count with
     | zero => omega
     | succ count =>
@@ -80,17 +80,17 @@ theorem repe_cmpsb_mismatch_loop (prefix count : Nat) (st : State)
         simp [compared,cmpsbData,stringDelta,forward,setReg,setFlags]
       have nextDi : compared.regs .di = st.regs .di+1 := by
         simp [compared,cmpsbData,stringDelta,forward,setReg,setFlags]
-      have nextMatching : CompareBytesEqual compared prefix := by
+      have nextMatching : CompareBytesEqual compared matchedLength := by
         intro i bound
         change st.memory (physical (st.segments .ds) (compared.regs .si+BitVec.ofNat 16 i)) =
           st.memory (physical (st.segments .es) (compared.regs .di+BitVec.ofNat 16 i))
         rw [nextSi,nextDi,← mismatch_word_succ,← mismatch_word_succ]
         exact matching (i+1) (by omega)
       have nextDifferent : compared.memory
-          (physical (compared.segments .ds) (compared.regs .si+BitVec.ofNat 16 prefix)) ≠
-          compared.memory (physical (compared.segments .es) (compared.regs .di+BitVec.ofNat 16 prefix)) := by
-        change st.memory (physical (st.segments .ds) (compared.regs .si+BitVec.ofNat 16 prefix)) ≠
-          st.memory (physical (st.segments .es) (compared.regs .di+BitVec.ofNat 16 prefix))
+          (physical (compared.segments .ds) (compared.regs .si+BitVec.ofNat 16 matchedLength)) ≠
+          compared.memory (physical (compared.segments .es) (compared.regs .di+BitVec.ofNat 16 matchedLength)) := by
+        change st.memory (physical (st.segments .ds) (compared.regs .si+BitVec.ofNat 16 matchedLength)) ≠
+          st.memory (physical (st.segments .es) (compared.regs .di+BitVec.ofNat 16 matchedLength))
         rw [nextSi,nextDi,← mismatch_word_succ,← mismatch_word_succ]
         exact different
       have rest := ih count compared (by omega) (by omega) nextForward nextCounter nextMatching nextDifferent
@@ -105,11 +105,11 @@ theorem repe_cmpsb_mismatch_loop (prefix count : Nat) (st : State)
       · rw [rest.2.1,nextSi,← mismatch_word_succ]
       · rw [rest.2.2.1,nextDi,← mismatch_word_succ]
 
-structure InternMismatchPost (before out : State) (prefix count : Nat) : Prop where
+structure InternMismatchPost (before out : State) (matchedLength count : Nat) : Prop where
   entry : out.ip = 209
-  remaining : out.regs .cx = BitVec.ofNat 16 (count-(prefix+1))
-  source : out.regs .si = before.regs .si+BitVec.ofNat 16 (prefix+1)
-  destination : out.regs .di = before.regs .di+BitVec.ofNat 16 (prefix+1)
+  remaining : out.regs .cx = BitVec.ofNat 16 (count-(matchedLength+1))
+  source : out.regs .si = before.regs .si+BitVec.ofNat 16 (matchedLength+1)
+  destination : out.regs .di = before.regs .di+BitVec.ofNat 16 (matchedLength+1)
   different : out.flags.zero = false
   memory : out.memory = before.memory
   segments : out.segments = before.segments
@@ -121,27 +121,27 @@ structure InternMismatchPost (before out : State) (prefix count : Nat) : Prop wh
 byte. Its actual indices/count and false JE condition hold for every admitted
 one-instruction trace, with no BIOS events. The following JE/DEC/XOR, suffix
 NUL scan and ordered first-match Intern loop still require composition. -/
-theorem intern_compare_mismatch_execution {st : State} {prefix count : Nat}
+theorem intern_compare_mismatch_execution {st : State} {matchedLength count : Nat}
     (loaded : RuntimeCodeLoaded st) (entry : st.ip = 207)
-    (inside : prefix < count) (bounded : count < 65536)
+    (inside : matchedLength < count) (bounded : count < 65536)
     (forward : st.flags.direction = false) (counter : st.regs .cx = BitVec.ofNat 16 count)
-    (matching : CompareBytesEqual st prefix)
-    (different : st.memory (physical (st.segments .ds) (st.regs .si+BitVec.ofNat 16 prefix)) ≠
-      st.memory (physical (st.segments .es) (st.regs .di+BitVec.ofNat 16 prefix))) (world : BiosWorld) :
+    (matching : CompareBytesEqual st matchedLength)
+    (different : st.memory (physical (st.segments .ds) (st.regs .si+BitVec.ofNat 16 matchedLength)) ≠
+      st.memory (physical (st.segments .es) (st.regs .di+BitVec.ofNat 16 matchedLength))) (world : BiosWorld) :
     ∃ out : State, ArchitectureCore.Steps 1 st out ∧ BiosExecution 1 st out world world [] ∧
-      InternMismatchPost st out prefix count ∧
+      InternMismatchPost st out matchedLength count ∧
       (∀ actual, ArchitectureCore.Steps 1 st actual →
-        BiosExecution 1 st actual world world [] ∧ InternMismatchPost st actual prefix count) := by
+        BiosExecution 1 st actual world world [] ∧ InternMismatchPost st actual matchedLength count) := by
   have cxNat : (st.regs .cx).toNat = count := by
     rw [counter]
     simp only [BitVec.toNat_ofNat]
     omega
-  have data := repe_cmpsb_mismatch_loop prefix count st inside bounded forward counter matching different
+  have data := repe_cmpsb_mismatch_loop matchedLength count st inside bounded forward counter matching different
   have frame := repeCmpsbLoop_frame count st
   let out := FullCore.execute .repeCmpsb 2 st
   have output : out = setIp (repeCmpsbLoop count st) (st.ip+BitVec.ofNat 16 2) := by
     simp only [out,FullCore.execute,repeCmpsbData,cxNat]
-  have post : InternMismatchPost st out prefix count := by
+  have post : InternMismatchPost st out matchedLength count := by
     rw [output]
     refine ⟨?_,data.1,data.2.1,data.2.2.1,?_,frame.1,frame.2.1,
       frame.2.2.2.1,frame.2.2.2.2.1,frame.2.2.2.2.2⟩
