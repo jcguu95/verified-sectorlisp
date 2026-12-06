@@ -91,7 +91,7 @@ are retained separately.
 - **remote host checked:** A heap-derived pre-call budget supplies collector totality,
   checked integer operands, every GC/move RAM access, full layout and caller roots.
   See [precise resource scope](evaluator-resources.md).
-- **Integrating:** Instrument all word evaluator rules with cumulative allocation
+- **remote host checked:** Instrument all word evaluator rules with cumulative allocation
   charges and recorded counters, including temporary GC scratch, both Pairlis
   orders, Assoc and object BuildTree. Check erasure and coverage against the
   existing word relations and derive every recorded frontier from one initial

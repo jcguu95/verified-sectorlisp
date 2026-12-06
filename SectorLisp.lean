@@ -34,6 +34,11 @@ import SectorLisp.EvalAtoms
 import SectorLisp.HeapTreeBounds
 import SectorLisp.GcHeapBudget
 import SectorLisp.WordAtoms
+import SectorLisp.AllocationMeter
+import SectorLisp.MeteredWord
+import SectorLisp.WordMeterBounds
+import SectorLisp.MeterCoverage
+import SectorLisp.MeterExample
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -155,3 +160,32 @@ import SectorLisp.WordAtoms
 #print axioms SectorLisp.Word.evlis_bounded
 #print axioms SectorLisp.Word.evcon_bounded
 #print axioms SectorLisp.Word.apply_bounded
+
+#print axioms SectorLisp.Word.Metered.within_seq
+#print axioms SectorLisp.Word.Metered.within_collect
+#print axioms SectorLisp.Word.Metered.within_ram
+#print axioms SectorLisp.Word.Metered.buildTree_erases
+#print axioms SectorLisp.Word.Metered.assoc_erases
+#print axioms SectorLisp.Word.Metered.pairlis_erases
+#print axioms SectorLisp.Word.Metered.collect_erases
+#print axioms SectorLisp.Word.Metered.run_erases
+#print axioms SectorLisp.Word.Metered.run_restores
+#print axioms SectorLisp.Word.Metered.buildTree_within
+#print axioms SectorLisp.Word.Metered.pairlis_within
+#print axioms SectorLisp.Word.Metered.collect_within
+#print axioms SectorLisp.Word.Metered.run_within
+#print axioms SectorLisp.Word.Metered.run_frontiers_ram
+#print axioms SectorLisp.Word.Metered.buildTree_covered
+#print axioms SectorLisp.Word.Metered.assoc_covered
+#print axioms SectorLisp.Word.Metered.pairlis_covered
+#print axioms SectorLisp.Word.Metered.collect_covered
+#print axioms SectorLisp.Word.Metered.eval_covered
+#print axioms SectorLisp.Word.Metered.evlis_covered
+#print axioms SectorLisp.Word.Metered.evcon_covered
+#print axioms SectorLisp.Word.Metered.apply_covered
+#print axioms SectorLisp.Word.Metered.executes_covered
+
+#print axioms SectorLisp.Word.Metered.example_metered
+#print axioms SectorLisp.Word.Metered.example_charge
+#print axioms SectorLisp.Word.Metered.example_recorded_frontiers
+#print axioms SectorLisp.Word.Metered.example_erased_eval
