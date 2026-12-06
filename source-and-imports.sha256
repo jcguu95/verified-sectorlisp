@@ -321,6 +321,7 @@ f11dc03fca8db96af9dce04bf85eb0b1a45efda70dea44f3263f01b7c6df2008  .lake/build/li
 7569d940f4863f75c8f808fa67e4d184f0ea714cc9aa65f844214754eebf194a  .lake/build/lib/lean/SectorLisp/X86/EvalQuoteTail.olean
 fbe943cb5124c054cb32cb2aa87944022b5773a83d5641f00e587f9de2b4f0c3  .lake/build/lib/lean/SectorLisp/X86/EvalTailFrame.olean
 24805d4f369e3b36223f3b8b24b5c82f33a23e7e032cb5f5f789c477f5ff5450  .lake/build/lib/lean/SectorLisp/X86/EvlisCons.olean
+72318f7f68952f958493c114d49b3edbfae0195266ffdb4829e3551354443492  .lake/build/lib/lean/SectorLisp/X86/EvlisDispatchFrames.olean
 e591a39e8202eec526d22cacb7376411bd754bd648f494fdbdf66f6079937d9a  .lake/build/lib/lean/SectorLisp/X86/EvlisFrames.olean
 73d6ee9403b73d6a54adb25e2389831f7d758247d1260c906755c5937e117143  .lake/build/lib/lean/SectorLisp/X86/EvlisHeadBridge.olean
 ec1488d30a2ac9991e6551a73f5a8cd75d14f7f85b9ba457cd143f8e9b0418fb  .lake/build/lib/lean/SectorLisp/X86/EvlisMachine.olean
