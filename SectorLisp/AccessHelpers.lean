@@ -137,7 +137,7 @@ theorem collect_covered {mark st x st' result meter}
     (run : Metered.Collect mark st x st' result meter) :
     ∃ accesses, Collect mark st x st' result meter accesses := by
   cases run with
-  | @run st x out gcEvents peak count gc counter =>
+  | @run out gcEvents peak count gc counter =>
     obtain ⟨moveEvents, moved⟩ := moveRun_exists (2 * count) out.memory (frontier mark) st.cx
     exact ⟨_, .run gc counter moved⟩
 
