@@ -10,12 +10,12 @@ set_option maxHeartbeats 24000000
 
 def putCharLfStart (auxiliary : Bool) (exited : State) := putLfState auxiliary (putCharDispatch (iretData exited))
 
-structure PutCharCrPrefixPost (before out : State) (request : TeletypeRequest) (world after : BiosWorld) : Prop where
+structure PutCharCrPrefixPost (before out : State) (requestData : TeletypeRequest) (world after : BiosWorld) : Prop where
   entry : out.ip=149
   character : readByteReg out .al=BitVec.ofNat 8 10
-  request : request=teletypeRequest before
+  request : requestData=teletypeRequest before
   queue : after.keys=world.keys
-  teletype : after.teletype=world.teletype++[request]
+  teletype : after.teletype=world.teletype++[requestData]
   code : RuntimeCodeLoaded out
   stack : out.regs .sp=before.regs .sp
   segments : out.segments=before.segments
@@ -88,7 +88,7 @@ theorem put_char_cr_prefix_execution {st exited : State} {image : Word} {firmwar
       lfFrame.2.2.2.1.trans (dispatchPost.direction.trans (biosPost.direction.trans (congrArg (fun f => f.direction) moved.2.2.2.2.1))),
       lfFrame.2.2.2.2.1.trans (dispatchPost.interrupt.trans (biosPost.interrupt.trans (congrArg (fun f => f.interrupt) moved.2.2.2.2.1))),
       lfFrame.2.2.2.2.2.1.trans (dispatchPost.trap.trans (biosPost.trap.trans (congrArg (fun f => f.trap) moved.2.2.2.2.1))),
-      by intro point protected; rw [memory]; exact biosPost.bytes point protected,callerWords⟩
+      by intro point protection; rw [memory]; exact biosPost.bytes point protection,callerWords⟩
   exact ⟨bios_execution_steps run,run,post⟩
 
 end SectorLisp.X86
