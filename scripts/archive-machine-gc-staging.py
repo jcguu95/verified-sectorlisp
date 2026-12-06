@@ -10,7 +10,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 job=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging-r1-v2'
 prefix=sys.argv[2] if len(sys.argv)>2 else 'machine-gc-staging'
-assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes'}
+assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes','machine-gc-continue','machine-gc-finish','machine-byte-alu'}
 checkpoint=root/('.lake/checkpoints/'+prefix)
 checkpoint.mkdir(parents=True,exist_ok=True)
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()

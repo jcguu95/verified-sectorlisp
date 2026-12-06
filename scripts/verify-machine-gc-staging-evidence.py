@@ -14,7 +14,7 @@ def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(name): return json.loads((root/name).read_text())
 allowed={'propext','Classical.choice','Quot.sound'}
 prefix=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging'
-assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes'}
+assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes','machine-gc-continue','machine-gc-finish','machine-byte-alu'}
 archive=read('evidence/'+prefix+'-artifact-archive.json')
 main=read('evidence/'+archive['main_job']+'-receipt.json')
 snapshot_tar=subprocess.check_output(['git','archive',main['repo_head'],'SectorLisp'],cwd=root)
@@ -69,7 +69,7 @@ for a in archive['artifacts']:
     data=snapshot_files[a['source_path']]
     assert hashlib.sha256(data).hexdigest()==a['source_sha256']
 mainRecords=next(r for r in records if r['job_id']==archive['main_job'])['declarations']
-assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':6,'machine-runtime-gc':11,'machine-forward-bytes':16,'machine-gc-move-bytes':5}[prefix]
+assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':6,'machine-runtime-gc':11,'machine-forward-bytes':16,'machine-gc-move-bytes':5,'machine-gc-continue':10,'machine-gc-finish':8,'machine-byte-alu':13}[prefix]
 (root/('evidence/'+prefix+'-axiom-audit.json')).write_text(json.dumps(records,indent=2)+'\n')
 report={'fixed_binary_sha256':sha(root/'machine/sectorlisp.bin'),
 'historical_receipt_import_closure_verified':True,
@@ -139,12 +139,31 @@ elif prefix=='machine-forward-bytes':
     'rep_data_loop_word_copy_and_byte_frame_kernel_checked':True,
     'movsb_rep_opcode_decoder_executor_connected':False,
     'contract':'Shared CPU State/20-bit byte RAM; DF=false, boot DS/ES, SI+CX<65536 and DI+CX<65536; DI<=SI for input-snapshot copying; instruction IP advancement/opcode wiring still required'})
-else:
+elif prefix=='machine-gc-move-bytes':
     report.update({'scratch_fields_forward_byte_move_kernel_checked':True,
     'retained_old_fields_byte_frame_kernel_checked':True,
     'staged_heap_to_compacted_machine_heap_kernel_checked':True,
     'copy_geometry_accepts_overlap':True,
     'movsb_rep_opcode_decoder_executor_connected':False,
     'contract':'StagedHeap at base+count; mark<=base; capacity<8192; OldClosed retained old cells; actual forwardCopyBytes memory equality plus DS preservation and CX frontier update'})
+elif prefix=='machine-gc-continue':
+    report.update({'cdr_call_three_fetched_steps_kernel_checked':True,
+    'cdr_call_saved_car_and_return320_derived':True,
+    'cdr_call_caller_byte_frame_kernel_checked':True,
+    'logical_copy_source_prefix_frame_kernel_checked':True,
+    'staged_all_address_freshness_and_region_closure_kernel_checked':True,
+    'contract':'Runtime471; IP315; Stage; CS/SS boot;514<=SP and SP+3<32768; current saved-cdr word is POP input, its recursive preservation remains a whole-recursion obligation'})
+elif prefix=='machine-gc-finish':
+    report.update({'finish_eleven_fetched_steps_kernel_checked':True,
+    'finish_actual_cons_allocates_staged_logical_pair':True,
+    'finish_ax_adjustment_equals_logical_renumbering':True,
+    'finish_caller_byte_and_return_word_frames_derived':True,
+    'contract':'Runtime471; IP320; Stage; bounded saved mapped-car word/AX-cdr from child results; one scratch cell room; explicit stack resources and SI/base DX/mark'})
+else:
+    report.update({'byte_register_half_read_write_kernel_checked':True,
+    'byte_add_sub_cmp_defined_status_flags_kernel_checked':True,
+    'byte_alu_preserves_memory_segments_control_flags':True,
+    'byte_alu_opcode_decoder_executor_connected':False,
+    'contract':'Shared State byte register halves; exact ADD/SUB/CMP eight-bit result and six defined flags; no TEST/XOR undefined-AF treatment; Core wiring remains required'})
 (root/('evidence/'+prefix+'-verification.json')).write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
