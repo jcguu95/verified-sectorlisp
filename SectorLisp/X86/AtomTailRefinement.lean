@@ -13,12 +13,14 @@ theorem atom_tail_pointer_sign {st : State} {next : Nat} {pointer : Ptr}
     (atomTail1 auxiliary st).flags.sign = (match pointer with | .atom _ => false | .cell _ => true) := by
   cases pointer with
   | atom symbol =>
+    change (atomTail1 auxiliary st).flags.sign = false
     rw [atom_tail_sign,word]
     have small : symbol < 65536 := by change symbol<32768 at bound; omega
     simp only [encodePtr,BitVec.toNat_ofNat,Nat.mod_eq_of_lt small]
     have below : ¬ 32768 ≤ symbol := by change symbol<32768 at bound; omega
     simp [below]
   | cell address =>
+    change (atomTail1 auxiliary st).flags.sign = true
     rw [atom_tail_sign,word]
     have small : address < 8192 := by change address<next at bound; omega
     simp only [encodePtr,encodeCell_toNat small]
@@ -43,7 +45,7 @@ theorem atom_tail_result {st : State} {next : Nat} {pointer : Ptr}
     change (atomTail1 firstAuxiliary st).flags.sign = false at flag
     simp [atomTail4,atomTail3,flag,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
       SectorLisp.X86.execute,AssemblyLisp.atomResult,AssemblyLisp.truth,encodePtr,byteMoveData,
-      readByteSource,writeByteLocation,writeByteReg,byteRegWord,byteRegHigh,setReg,setFlags,setIp,registers,operatorWord]
+      RuntimeCore.readByteSource,writeByteLocation,writeByteReg,byteRegWord,byteRegHigh,setReg,setFlags,setIp,registers,operatorWord] <;> decide
   | cell address =>
     change (atomTail1 firstAuxiliary st).flags.sign = true at flag
     simp [atomTail4,atomTail3,flag,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
