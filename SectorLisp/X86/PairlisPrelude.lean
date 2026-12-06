@@ -111,7 +111,7 @@ theorem pairlis_prep_execution {st : State} {heap : Heap} {next : Nat}
     pairlis_heap_frame rep rfl rfl rfl
   have firstCode : RuntimeCodeLoaded (pairlisPrep1 st) := loaded
   have pushLayout : StackWordLayout (pairlisPrep1 st) ((pairlisPrep1 st).regs .sp-2) :=
-    stack_decrement_layout cs ss 2 (by omega) upper
+    stack_decrement_layout (st := pairlisPrep1 st) cs ss 2 (by omega) upper
   have secondHeap := pairlis_push_heap firstHeap pushLayout
     (.memory ⟨some .bx,some .di,0,.ds⟩) 2
   have secondCode := push_runtime_loaded firstCode pushLayout
@@ -127,27 +127,32 @@ theorem pairlis_prep_execution {st : State} {heap : Heap} {next : Nat}
     rw [sp]
     exact word_decrement_toNat (st.regs .sp) 2 (by omega)
   have callLayout : StackWordLayout (pairlisPrep4 st) ((pairlisPrep4 st).regs .sp-2) :=
-    stack_decrement_layout cs ss 2 (by rw [decremented]; omega) (by rw [decremented]; omega)
+    stack_decrement_layout (st := pairlisPrep4 st) cs ss 2
+      (by rw [decremented]; omega) (by rw [decremented]; omega)
   have fifthHeap := pairlis_call_heap fourthHeap callLayout (BitVec.ofNat 16 65418) 3
   have fifthCode := call_runtime_loaded fourthCode callLayout (BitVec.ofNat 16 65418) 3
   have firstStep : FullCore.step st = some (pairlisPrep1 st) := by
-    apply FullCore.runtime_step_window loaded 348 1 entry (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .lodsw) (length := 1) loaded 348 1 entry (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have secondStep : FullCore.step (pairlisPrep1 st) = some (pairlisPrep2 st) := by
-    apply FullCore.runtime_step_window firstCode 349 2 ips.1 (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.push (.memory ⟨some .bx,some .di,0,.ds⟩)))
+      (length := 2) firstCode 349 2 ips.1 (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have thirdStep : FullCore.step (pairlisPrep2 st) = some (pairlisPrep3 st) := by
-    apply FullCore.runtime_step_window secondCode 351 2 ips.2.1 (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.mov (.reg .di) (.memory ⟨some .di,none,0,.ds⟩)))
+      (length := 2) secondCode 351 2 ips.2.1 (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have fourthStep : FullCore.step (pairlisPrep3 st) = some (pairlisPrep4 st) := by
-    apply FullCore.runtime_step_window thirdCode 353 2 ips.2.2.1 (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.mov (.reg .si) (.memory ⟨some .si,none,0,.ds⟩)))
+      (length := 2) thirdCode 353 2 ips.2.2.1 (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have fifthStep : FullCore.step (pairlisPrep4 st) = some (pairlisPrep5 st) := by
-    apply FullCore.runtime_step_window fourthCode 355 3 ips.2.2.2.1 (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.callRelative (BitVec.ofNat 16 65418)))
+      (length := 3) fourthCode 355 3 ips.2.2.2.1 (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   exact ⟨.succ firstStep (.succ secondStep (.succ thirdStep
@@ -206,7 +211,7 @@ theorem pairlis_first_cons_arguments {st : State} {heap : Heap} {next : Nat}
   have firstHeap : MachineHeap (pairlisPrep1 st) heap next :=
     pairlis_heap_frame rep rfl rfl rfl
   have pushLayout : StackWordLayout (pairlisPrep1 st) ((pairlisPrep1 st).regs .sp-2) :=
-    stack_decrement_layout cs ss 2 (by omega) upper
+    stack_decrement_layout (st := pairlisPrep1 st) cs ss 2 (by omega) upper
   have secondHeap : MachineHeap (pairlisPrep2 st) heap next :=
     pairlis_push_heap firstHeap pushLayout (.memory ⟨some .bx,some .di,0,.ds⟩) 2
   have parameterWords := pairlis_pointer_words secondHeap parameterCell
@@ -214,11 +219,13 @@ theorem pairlis_first_cons_arguments {st : State} {heap : Heap} {next : Nat}
   refine ⟨?_,?_,?_⟩
   · change (pairlisArgument st).regs .ax = encodePtr q
     exact argument.1
-  · change loadWord (pairlisPrep2 st) .ds (st.regs .di) = encodePtr p
-    rw [parametersWord]
+  · have endpoint : (pairlisPrep5 st).regs .di =
+        loadWord (pairlisPrep2 st) .ds (st.regs .di) := by pairlis_prep_simp
+    rw [endpoint,parametersWord]
     exact parameterWords.1
-  · change loadWord (pairlisPrep2 st) .ds ((pairlisArgument st).regs .si) = encodePtr qs
-    rw [argument.2.1]
+  · have endpoint : (pairlisPrep5 st).regs .si =
+        loadWord (pairlisPrep2 st) .ds ((pairlisArgument st).regs .si) := by pairlis_prep_simp
+    rw [endpoint,argument.2.1]
     exact argumentWords.2
 
 end SectorLisp.X86
