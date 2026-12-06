@@ -89,6 +89,7 @@ theorem pairlis_second_cons_execution {semantic : AssemblyLisp.EvalState} {st : 
   have code := (cons_runtime_loaded prep.2.2.2.1 (cons_space_of_layout layout)).2.2.2.2.2
   have returned := consRun.2.2.2.trans (pairlis_second_cons_return entry)
   have stack : (pairlisSecond st).regs .sp = st.regs .sp := by
+    unfold pairlisSecond
     rw [cons6_regs,frame.2.2.2.2.2.1,pairlis_second_sub_add]
   have post : PairlisSecondPost semantic st (pairlisSecond st) binding environment := by
     refine ⟨consRun.2.1,code,returned,consRun.2.2.1,
