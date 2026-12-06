@@ -63,7 +63,7 @@ theorem get_token_loop_prefix_execution {semantic : AssemblyLisp.EvalState} {bef
       · simpa only [appendTokenByte,if_pos space] using run.2.2.2.2.1
       · simpa only [appendTokenByte,if_pos space] using (post.registers .di (by decide)).trans destination
       · simpa only [if_pos space] using post.registers .si (by decide)
-      · unfold readByteReg
+      · simp only [readByteReg,byteRegWord,byteRegHigh,ite_true,ite_false]
         rw [post.registers .dx (by decide)]
       · intro reg notAx notSi notDi
         exact post.registers reg notAx
@@ -107,7 +107,7 @@ theorem get_token_loop_prefix_execution {semantic : AssemblyLisp.EvalState} {bef
         rw [BitVec.ofNat_add_ofNat]
         simp only [Nat.add_assoc]
       · simpa only [if_neg space] using actualPost.savedCharacter.trans frame.accumulator
-      · unfold readByteReg
+      · simp only [readByteReg,byteRegWord,byteRegHigh,ite_true,ite_false]
         rw [actualPost.registers .dx (by decide) (by decide) (by decide),frame.registers .dx (by decide)]
       · intro reg notAx notSi notDi
         exact (actualPost.registers reg notAx notSi notDi).trans (frame.registers reg notAx)
