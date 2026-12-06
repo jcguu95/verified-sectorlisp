@@ -44,7 +44,9 @@ theorem get_token_until_iteration {semantic : AssemblyLisp.EvalState} {halt : St
   have full := get_token_iteration_execution auxiliary keyboard echo ready.representation ready.prefix ready.symbols
     ready.scratchHigh ready.destination (token_loop_ready_room ready) ready.heapSeparate ready.code entry ready.forward
     ready.cs ready.es ready.ss ready.lower ready.upper ready.atomicSeparate ready.tableSeparate
-  exact ⟨⟨auxiliary,keyboard,echo⟩,remaining,tailEvents,by omega,eventEqual,tail,full.2.2⟩
+  exact ⟨⟨auxiliary,keyboard,echo⟩,remaining,tailEvents,by
+    change count=tokenLoopPrefixCount (readByteReg before .dl)+(keyboard.firmwareCount+2+echo.count+tokenDecisionCount (readByteReg before .dl))+remaining
+    omega,eventEqual,tail,full.2.2⟩
 
 end SectorLisp.X86
 
