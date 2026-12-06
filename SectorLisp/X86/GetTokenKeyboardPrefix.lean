@@ -59,7 +59,7 @@ theorem get_token_keyboard_decision_prefix {semantic : AssemblyLisp.EvalState} {
       GetTokenKeyboardDecisionPost semantic before (tokenDecisionState echo.out) keyboard.key world echo.after scratch token records finish := by
   have echoed := get_token_keyboard_echo_prefix keyboard echo rep prefixRep scanRep high code entry cs ss lower upper fields tableSeparate
   have post := echoed.2
-  have decision := get_token_decision_prefix post.code post.entry echo.after
+  have decision := get_token_decision_guarded_prefix post.code post.entry echo.after
   have countSame : tokenDecisionCount (readByteReg echo.out .al)=tokenDecisionCount (readByteReg before .dl) :=
     congrArg tokenDecisionCount post.oldCharacter
   have decisionPrefix : BiosExecutionPrefix (fun state => state.ip=118) (tokenDecisionCount (readByteReg before .dl))
