@@ -151,7 +151,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/ForwardBytes.olean": "d640d344326a408a7c48952c8dacc9509f60ead2fbe10264919a33c3fefa52c3",
     ".lake/build/lib/lean/SectorLisp/X86/Gc.olean": "203b07b42eb0b7a4d79915debb9cc4375a7236f05ba09d0f2fc90f1d084f21df",
     ".lake/build/lib/lean/SectorLisp/X86/GcAudit.olean": "a6d1510e15844a544017a4de57cae557aff82ad89bd871d2ffea97b9f0a49b4c",
-    ".lake/build/lib/lean/SectorLisp/X86/GcContinue.olean": "f2d7f381d79e8f02ea2efdff4b578889071404d89da45b313d86af21d2646457",
+    ".lake/build/lib/lean/SectorLisp/X86/GcContinue.olean": "22725eb7c8ab362325e9a4442e7207574819f87693650cd22d21944267903a80",
     ".lake/build/lib/lean/SectorLisp/X86/GcEnter.olean": "ad1304aa24e4e3b1e086014c1ddf68c55859d78f714d18c92773489dbb5eee3d",
     ".lake/build/lib/lean/SectorLisp/X86/GcFinish.olean": "b120d4985943b2b909723a3246aa812e5a15575f8c82d8212c4d8f92f5e90579",
     ".lake/build/lib/lean/SectorLisp/X86/GcFootprint.olean": "ed84045e4f875e9807eedbb7ad789782e0b5f038328cc9673a630149dba10e73",
