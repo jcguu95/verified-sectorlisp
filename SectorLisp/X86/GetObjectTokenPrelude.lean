@@ -27,7 +27,7 @@ theorem get_object_token_call_memory {st : State} (entry : st.ip=182) :
 
 /-- The actual182 CALL reaches86 and preserves heap/code under its own
 bounded two-byte save interval. The unique result of every admitted one-step
-trace is obtained from the byte certificate, not a calling-convention axiom. -/
+trace is obtained from the byte certificate, not a calling-convention assumption. -/
 theorem get_object_token_prelude_execution {st : State} {heap : Heap} {next : Nat}
     (rep : MachineHeap st heap next) (code : RuntimeCodeLoaded st) (entry : st.ip=182)
     (cs : st.segments .cs=0x7c0) (ss : st.segments .ss=0x7c0)
