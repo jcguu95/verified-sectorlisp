@@ -330,6 +330,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EvalCondProcedure.olean": "1dfdcd3caa34b10b6b915e987c6b246243d7a3d8941a8b13099d5d70ddc05461",
     ".lake/build/lib/lean/SectorLisp/X86/EvalEvlisBridge.olean": "99173a5b3c4ed8dd94da85daebb3bcc121f8fae7c1467eac79e02b2b2cb213d3",
     ".lake/build/lib/lean/SectorLisp/X86/EvalGcPadding.olean": "623836876fb0c79f5ae095d045e30da6d31e472c16005f40bf10a5830ea36387",
+    ".lake/build/lib/lean/SectorLisp/X86/EvalGcTail.olean": "88542069968960fc4a003f01f46580e65d6c4b58506882376666a97f5a9acd89",
     ".lake/build/lib/lean/SectorLisp/X86/EvalNilWorld.olean": "5ee4a9ab8a4def7c61c1865c74a334b0d8c3ed334765763307fe986b1e1e635e",
     ".lake/build/lib/lean/SectorLisp/X86/EvalPrintEqBiosExecution.olean": "d65e4d523e54b154e0445e66f8662984c0c1e1c9b251b8ae83baa5f7fd3c1ca4",
     ".lake/build/lib/lean/SectorLisp/X86/EvalPrintEqCounterexample.olean": "f5c3ae57a49c07220c36a3684152de853e2c446c3f834ea206671c5a07097c23",
