@@ -38,7 +38,10 @@ sequencing/lowering has not been verified.
 
 Memory and arithmetic here are mathematical integers. Per-program sufficient
 RAM, integer and stack conditions remain to be connected to the evaluator,
-beyond the already checked GC conditions. Input/output events are object-level
+beyond the already checked GC conditions. The [resource layer](evaluator-resources.md)
+now preserves atom bounds and derives finite trees from each output frontier;
+a pre-call GC budget does not yet establish a whole-program budget.
+Input/output events are object-level
 observations: the model does not prove tokenization, interning, symbol strings,
 character rendering, bestline or BIOS implementations. The fixed assembly
 profile still needs its own NIL, COND, Pairlis and builtin-offset treatment.

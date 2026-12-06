@@ -1,6 +1,8 @@
 # Remaining evaluator correspondence
 
-This is a design and source-obligation record, not an accepted evaluator proof.
+This records remaining source and environment obligations. The checked
+heap-aware and signed-word partial-correctness proofs are documented separately
+in [word correspondence](word-evaluator.md) and [resources](evaluator-resources.md).
 The upstream commit remains 162c845c1dc3d0ac445951b6ef5af9f660682143.
 
 ## Language state and observations
@@ -32,7 +34,8 @@ preservation or the final representation/layout as a premise.
 - Eval handles symbols, QUOTE, COND and application, including the implementation's
   collection boundary. Every nested call must preserve older caller roots and
   return a live pointer in a valid heap. The existing heap/GC boundary theorems
-  supply those operations; an induction over the actual evaluator remains needed.
+  supply those operations. Mutual induction over the heap-aware and signed-word
+  evaluator relations is now checked; compiled-source and binary lowering remain open.
 
 Lisp programs may diverge. The target theorem must cover successful finite
 executions with an explicit sufficient resource budget, and relate their traces

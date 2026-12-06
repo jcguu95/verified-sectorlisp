@@ -84,8 +84,15 @@ are retained separately.
   procedures, with exact root identity, matching object I/O events, complete
   output layout and caller-root preservation. Its constructors use current-memory
   operations and the actual collector/move; see [scope](word-evaluator.md).
-- Derive each GC call's
-  finite-resource conditions from its explicit program/input resource budget.
+- **remote host checked:** Atom bounds are preserved by logical GC, compaction, BuildTree,
+  Assoc, both Pairlis orders and all four Lisp/signed-word evaluator procedures.
+  Every live tree has depth at most the heap frontier n and fewer than 2^n
+  unfolded cons cells. READ atom bounds and the truth-code bound are explicit.
+- **remote host checked:** A heap-derived pre-call budget supplies collector totality,
+  checked integer operands, every GC/move RAM access, full layout and caller roots.
+  See [precise resource scope](evaluator-resources.md).
+- Derive a whole-program allocation and recursion certificate covering every
+  intermediate state and nested GC, including Assoc, Pairlis and reader frames.
 - Explicitly model supported symbols and I/O; prove pure operations separately
   from environment contracts and do not hide BIOS behavior in a semantic premise.
 - Complete C sequencing and symbol-table obligations before claiming compiled-C
