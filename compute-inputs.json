@@ -13,7 +13,7 @@
     "SectorLisp/GcBoundaryExample.lean": "82aed206daf259bfedf2624e8a3fb3cb8332358861d33771d77d0d20c7dda5eb",
     "SectorLisp/GcBounds.lean": "dc789c23e05a7b604e7f0f346656e10e29398d98dd9ccbf62e31722259a614f8",
     "SectorLisp/GcFinite.lean": "44cd3f80b103c5e811ceaa16407f95fada965b125ec4ac712a16d6bca1af9658",
-    "SectorLisp/GcHeapBudget.lean": "c026f0c1aedfe6696234bceb000d7e452dcd6fa0d65b2446750bda00a15fd9af",
+    "SectorLisp/GcHeapBudget.lean": "bd4c017c52c01bf674375d571aa69989263d0c17ec64d5f5bc188cbb8f0ca6e2",
     "SectorLisp/GcInt32.lean": "b5180a5a121c520737e685215d90f5f75366699621674a454666ed90dd4ffd61",
     "SectorLisp/GcPolicy.lean": "83a494005638ad653a5f4c4d09ec4548658133ed74a9e85e0dd8f3b064e2edcc",
     "SectorLisp/GcTrace.lean": "7f32e9e0688233d1a2650e04be90fcdb42ed261161ca91cd4a280ab1c95988f6",
