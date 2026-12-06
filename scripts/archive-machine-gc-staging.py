@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Archive checked staging proof/import artifacts; never run Lean locally."""
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+root=Path(__file__).resolve().parents[1]
+job='machine-gc-staging-r1-v2'
+checkpoint=root/'.lake/checkpoints/machine-gc-staging'
+checkpoint.mkdir(parents=True,exist_ok=True)
+def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+def read(path): return json.loads(path.read_text())
+def immutable_copy(source,target):
+    if target.exists(): assert sha(target)==sha(source),str(target)
+    else: target.write_bytes(source.read_bytes())
+def closure(path,seen):
+    if path in seen: return
+    seen.add(path)
+    for name in re.findall(r'^import (SectorLisp[^\s]+)',(root/path).read_text(),re.M):
+        closure(name.replace('.','/')+'.lean',seen)
+main=read(root/('evidence/'+job+'-receipt.json'))
+assert main['state']=='succeeded' and main['exit_code']==0
+sources=set()
+closure(main['source_path'],sources)
+receipts=[read(p) for p in (root/'evidence').glob('*-receipt.json')]
+artifacts=[]
+for source in sorted(sources):
+    path=root/('.lake/build/lib/lean/'+source.removesuffix('.lean')+'.olean')
+    matches=[r for r in receipts if r.get('state')=='succeeded' and r.get('exit_code')==0
+             and r.get('source_path')==source and r.get('source_sha256')==sha(root/source)
+             and r.get('artifact_sha256')==sha(path)]
+    assert matches,source
+    if source==main['source_path']: r=main
+    else: r=sorted(matches,key=lambda r:r['job_id'])[-1]
+    target=checkpoint/(r['job_id']+'-'+path.name)
+    immutable_copy(path,target)
+    artifacts.append({'job_id':r['job_id'],'source_path':source,'source_sha256':r['source_sha256'],
+                      'path':str(target.relative_to(root)),'sha256':sha(target)})
+bundle=checkpoint/'source.bundle'
+immutable_copy(Path('/tmp/slispprover-recursive.bundle'),bundle)
+heads=subprocess.check_output(['git','bundle','list-heads',str(bundle)],cwd=root,text=True).strip()
+assert heads==main['repo_head']+' HEAD'
+archive={'main_job':job,'artifacts':artifacts,'source_bundle':{'path':str(bundle.relative_to(root)),
+         'sha256':sha(bundle),'heads':heads}}
+(root/'evidence/machine-gc-staging-artifact-archive.json').write_text(json.dumps(archive,indent=2)+'\n')
+for name in ['source-pins.sha256','source-and-imports.sha256']:
+    data=subprocess.check_output(['git','show',main['repo_head']+':'+name],cwd=root)
+    (root/('evidence/machine-gc-staging-'+name)).write_bytes(data)
+print(json.dumps({'archived_artifacts':len(artifacts),'main_job':job,'bundle_head':heads}))

@@ -144,7 +144,8 @@ theorem cons_stagedHeap {st : State} {h : Heap} {mark base next : Nat}
       have old := heap.domain a u v hc
       have carFrame : loadWord (cons6 st) .ds (encodeCell a) = loadWord st .ds (encodeCell a) := by
         simpa using cons_old_field layout heap.frontier heap.capacity old 0 (by decide)
-      have cdrFrame := cons_old_field layout heap.frontier heap.capacity old 2 (by decide)
+      have cdrFrame : loadWord (cons6 st) .ds (encodeCell a + 2) = loadWord st .ds (encodeCell a + 2) := by
+        simpa using cons_old_field layout heap.frontier heap.capacity old 2 (by decide)
       have fields := heap.encoded a u v hc
       simpa only [MachineCell, carFrame, cdrFrame] using fields
 
@@ -236,7 +237,7 @@ theorem gc_old_staged {st : State} {h : Heap} {mark base next : Nat}
   refine ⟨gc_stop_steps loaded entry test,
     stagedHeap_frame heap (congrFun (gc_stop_segments test) .ds)
       (gc_stop_memory test) (gc_stop_registers test .cx), ?_⟩
-  rw [gc_stop_registers, root, encodeGcPtr_old old]
+  rw [gc_stop_registers test .ax, root, encodeGcPtr_old old]
 
 end SectorLisp.X86
 
