@@ -19,9 +19,11 @@ private theorem evlis_dispatch_split {n m : Nat} {before out : State}
     (run : ArchitectureCore.Steps (n+m) before out) :
     ∃ middle, ArchitectureCore.Steps n before middle ∧ ArchitectureCore.Steps m middle out := by
   induction n generalizing before with
-  | zero => exact ⟨before,.zero _,run⟩
+  | zero => exact ⟨before,.zero _,by simpa only [Nat.zero_add] using run⟩
   | succ n ih =>
-    cases run with
+    have normalized : ArchitectureCore.Steps ((n+m)+1) before out := by
+      simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using run
+    cases normalized with
     | succ first tail =>
       obtain ⟨middle,prefixRun,suffixRun⟩ := ih tail
       exact ⟨middle,.succ first prefixRun,suffixRun⟩
@@ -76,7 +78,8 @@ theorem evlis_nonempty_setup {semantic : AssemblyLisp.EvalState} {st : State} {i
   have nonzero : st.regs .di ≠ 0 := by
     intro zero
     apply nonNil
-    apply encodePtr_injective rep.heap.capacity itemsBound (show PtrInHeap semantic.data.next (.atom 0) from by decide)
+    apply encodePtr_injective rep.heap.capacity itemsBound (show PtrInHeap semantic.data.next (.atom 0) from by change (0 : Nat) < 32768; decide)
+    rw [show (0 : Word) = BitVec.ofNat 16 0 from by decide] at zero
     simpa only [encodePtr] using itemsWord.symm.trans zero
   have continuation : ∀ auxiliary, ArchitectureCore.Steps 3 (evlisDispatch auxiliary st)
       (evlisPrep3 (evlisDispatch auxiliary st)) ∧
@@ -88,7 +91,7 @@ theorem evlis_nonempty_setup {semantic : AssemblyLisp.EvalState} {st : State} {i
     have transfer := evlis_dispatch_tail_frame rep loaded auxiliary
     have zeroFalse : (evlisTest auxiliary st).flags.zero = false := by
       cases flag : (evlisTest auxiliary st).flags.zero with
-      | false => exact flag
+      | false => rfl
       | true => exact False.elim (nonzero ((evlis_test_zero auxiliary st).mp flag))
     have target : (evlisDispatch auxiliary st).ip = 227 := by
       rw [evlis_dispatch_ip auxiliary entry,zeroFalse]
