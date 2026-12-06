@@ -81,8 +81,8 @@ theorem get_token_keyboard_call_execution {before exited : State} {image : Word}
       exact cpuReturn.2.1
     · exact (cpuReturn.2.2.2.2.2.1 segment cs).trans (abi.segments segment cs)
   have bytes : ∀ point : Address, KeyboardBootProtected before point → (iretData exited).memory point=before.memory point := by
-    intro point protected
-    exact (abi.bytes point protected).trans (interrupt_byte_frame layout (BitVec.ofNat 8 22) 2 image protected.2.2)
+    intro point protection
+    exact (abi.bytes point protection).trans (interrupt_byte_frame layout (BitVec.ofNat 8 22) 2 image protection.2.2)
   have flags := cpuReturn.2.2.2.1
   have post : GetTokenKeyboardPost before (iretData exited) key world after :=
     ⟨by rw [cpuReturn.1,entry]; rfl,keyResult,worldPost.1,worldPost.2,cpuReturn.2.2.1,registers,segments,
