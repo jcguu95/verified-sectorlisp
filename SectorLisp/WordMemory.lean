@@ -61,13 +61,14 @@ theorem alloc_matches {st : State} {h : Lisp.State} (matchState : Matches st h)
     (p q : Ptr) : Matches (alloc st (encodePtr p) (encodePtr q)) (Lisp.alloc h p q) ∧
       st.cx - 2 = encodePtr (.cell h.next) := by
   have cons := wordCons_frontier st.memory 0 0 h.next (encodePtr p) (encodePtr q)
-  simp only [frontier, Int.natCast_zero, mul_zero, neg_zero, sub_self, add_zero] at cons
+  simp only [Int.sub_self, Int.add_zero] at cons
   constructor
   · unfold Matches alloc
     rw [matchState.1, cons]
     exact ⟨rfl, sourceLayout_cons matchState.2 p q⟩
   · rw [matchState.1]
-    unfold frontier encodePtr cellAddress
+    change frontier h.next - 2 = cellAddress h.next
+    unfold frontier cellAddress
     omega
 
 theorem tree_encode {m : Memory} {h : Heap} (layout : SourceLayout m h)
@@ -83,20 +84,26 @@ theorem tree_encode {m : Memory} {h : Heap} (layout : SourceLayout m h)
 theorem tree_decode {st : State} {h : Lisp.State} (matchState : Matches st h)
     (valid : Lisp.Valid h) {p v} (live : OldPtr h.next p)
     (tree : CRepresents st.memory (encodePtr p) v) : Represents h.heap p v := by
+  generalize encoded : encodePtr p = word at tree
   induction tree generalizing p with
   | atom s =>
-    have eq : p = .atom s := encodePtr_injective (by assumption)
+    have eq : p = .atom s := encodePtr_injective encoded
     subst p
     exact .atom s
   | @cons a x y negative hp hq ihp ihq =>
-    obtain ⟨u, v, found, eqp, eqq, livep, liveq⟩ := fields_decode matchState valid live
-      ⟨negative, rfl, rfl⟩
-    exact .cons found (ihp livep) (ihq liveq)
+    cases p with
+    | atom s => have positive : 0 ≤ (s : Int) := by omega
+                change (s : Int) = a at encoded
+                omega
+    | cell b =>
+      obtain ⟨u, v, found, eqp, eqq, livep, liveq⟩ := fields_decode matchState valid live
+        (by rw [encoded]; exact ⟨negative, rfl, rfl⟩)
+      exact .cons found (ihp livep eqp.symm) (ihq liveq eqq.symm)
 
 /-- Gc plus its actual descending two-word move. The count is justified by
 the final allocation counter, not by a representation postcondition. -/
 inductive Collect (mark : Nat) : State → Int → State → Int → Prop where
-  | run {st x out events peak count} :
+  | run {st x out events peak} {count : Nat} :
       GcRun mark (frontier mark - st.cx) st.memory st.cx x out events peak →
       out.cx = st.cx - 2 * (count : Int) →
       Collect mark st x
@@ -111,7 +118,7 @@ theorem collect_refines {mark : Nat} {st st' : State} {x result : Int}
       Matches st' h' ∧ result = encodePtr root' ∧ Lisp.Valid h' ∧
       OldPtr h'.next root' ∧ OldAgree h.heap h'.heap mark := by
   cases run with
-  | @run st x out events peak count gc counter =>
+  | @run out events peak count gc counter =>
     obtain ⟨v, tree⟩ := heapInvariant_represents valid live
     rw [matchState.1, input] at gc
     obtain ⟨h', next', root', count', collected, rootEq, cxEq, nextEq,
