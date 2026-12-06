@@ -26,10 +26,20 @@ def cdrBranchSite : CdrBranchSite → BuiltinSite
   | .consCompare => .consCompare
   | .cdrBranch => .cdrBranch
 
+private theorem cdr_ip_frame (st : State) (target : Word) : PairlisControlFrame st (setIp st target) :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+private theorem cdr_compare_frame (st : State) (value : Byte) (target : Word) :
+    PairlisControlFrame st (byteAluData (setIp st target) .cmp .al value) := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+private theorem cdr_branch_data_frame (st : State) (condition : Condition) (offset : Word) (length : Nat) :
+    PairlisControlFrame st (execute (.branch condition offset) length st) := by
+  simp only [execute]
+  split <;> exact cdr_ip_frame st _
+
 private theorem cdr_branch_site_frame (site : CdrBranchSite) (st : State) :
     PairlisControlFrame st (RuntimeCore.execute false (builtinSiteInstruction (cdrBranchSite site)) 2 st) := by
-  cases site <;> simp only [cdrBranchSite,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  all_goals first | exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩ | (split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩)
+  cases site <;> first | exact cdr_compare_frame st _ _ | exact cdr_branch_data_frame st _ _ _
 
 def cdrBranch1 (st : State) := RuntimeCore.execute false (builtinSiteInstruction .printCompare) 2 st
 
@@ -75,7 +85,7 @@ private theorem cdr_branch_frame8 (st : State) : PairlisControlFrame st (cdrBran
 theorem builtin_byte_subtract_zero_false {word constant : Byte} (different : word ≠ constant) :
     ((word-constant) == 0) = false := by
   cases flag : ((word-constant) == 0) with
-  | false => exact flag
+  | false => rfl
   | true =>
     have zero : word-constant=0 := beq_iff_eq.mp flag
     have number := congrArg BitVec.toNat zero
@@ -138,35 +148,35 @@ theorem cdr_branch_ips {st : State} {symbol : Nat} (word : st.regs .ax = encodeP
   have ip1 : (cdrBranch1 st).ip = 262 := by
     unfold cdrBranch1
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [entry] <;> decide
+    rw [entry] <;> simp [byteAluData,setIp] <;> decide
   have ip2 : (cdrBranch2 st).ip = 264 := by
     unfold cdrBranch2
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero1,setIp]
-    rw [ip1] <;> decide
+    rw [ip1] <;> simp [byteAluData,setIp] <;> decide
   have ip3 : (cdrBranch3 st).ip = 266 := by
     unfold cdrBranch3
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [ip2] <;> decide
+    rw [ip2] <;> simp [byteAluData,setIp] <;> decide
   have ip4 : (cdrBranch4 st).ip = 268 := by
     unfold cdrBranch4
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero3,setIp]
-    rw [ip3] <;> decide
+    rw [ip3] <;> simp [byteAluData,setIp] <;> decide
   have ip5 : (cdrBranch5 st).ip = 270 := by
     unfold cdrBranch5
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [ip4] <;> decide
+    rw [ip4] <;> simp [byteAluData,setIp] <;> decide
   have ip6 : (cdrBranch6 st).ip = 272 := by
     unfold cdrBranch6
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero5,setIp]
-    rw [ip5] <;> decide
+    rw [ip5] <;> simp [byteAluData,setIp] <;> decide
   have ip7 : (cdrBranch7 st).ip = 274 := by
     unfold cdrBranch7
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [ip6] <;> decide
+    rw [ip6] <;> simp [byteAluData,setIp] <;> decide
   have ip8 : (cdrBranch8 st).ip = 384 := by
     unfold cdrBranch8
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,carry7,setIp]
-    rw [ip7] <;> decide
+    rw [ip7] <;> simp [byteAluData,setIp] <;> decide
   exact ⟨ip1,ip2,ip3,ip4,ip5,ip6,ip7,ip8⟩
 
 /-- The eight comparisons/branches retain all registers, actual caller bytes
