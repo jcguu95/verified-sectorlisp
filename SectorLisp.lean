@@ -44,6 +44,10 @@ import SectorLisp.MoveEvents
 import SectorLisp.WordAccessBounds
 import SectorLisp.GcMoveChecks
 import SectorLisp.MeterBudgets
+import SectorLisp.AccessHelpers
+import SectorLisp.AccessRun
+import SectorLisp.AccessChecks
+import SectorLisp.AccessAllocChecks
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -218,3 +222,30 @@ import SectorLisp.MeterBudgets
 #print axioms SectorLisp.Word.Metered.budget_seq_right
 #print axioms SectorLisp.Word.Metered.run_counters_int32
 #print axioms SectorLisp.C.move_controls32
+
+#print axioms SectorLisp.Word.Traced.buildTree_erases
+#print axioms SectorLisp.Word.Traced.assoc_erases
+#print axioms SectorLisp.Word.Traced.pairlis_erases
+#print axioms SectorLisp.Word.Traced.readTree_erases
+#print axioms SectorLisp.Word.Traced.collect_erases
+#print axioms SectorLisp.Word.Traced.buildTree_covered
+#print axioms SectorLisp.Word.Traced.assoc_covered
+#print axioms SectorLisp.Word.Traced.pairlis_covered
+#print axioms SectorLisp.Word.Traced.readTree_covered
+#print axioms SectorLisp.Word.Traced.collect_covered
+
+#print axioms SectorLisp.Word.Traced.run_erases
+#print axioms SectorLisp.Word.Traced.run_covered
+#print axioms SectorLisp.Word.Traced.executes_covered
+
+#print axioms SectorLisp.Word.Traced.safe_append
+#print axioms SectorLisp.Word.Traced.fields_safe
+#print axioms SectorLisp.Word.Traced.assoc_safe
+#print axioms SectorLisp.Word.Traced.readTree_safe
+#print axioms SectorLisp.Word.Traced.collect_safe
+
+#print axioms SectorLisp.Word.Traced.cons_safe
+#print axioms SectorLisp.Word.Traced.buildTree_restores
+#print axioms SectorLisp.Word.Traced.pairlis_restores
+#print axioms SectorLisp.Word.Traced.buildTree_safe
+#print axioms SectorLisp.Word.Traced.pairlis_safe

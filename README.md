@@ -83,6 +83,8 @@ bounded atoms and conservative heap-derived GC budgets. The [allocation meter](d
 records cumulative whole-run charges, including scratch, and bounds every
 recorded frontier. The [actual access layer](docs/actual-access-bounds.md)
 connects collector/move events and local Field/Cons checks to these bounds.
+The [traced evaluator](docs/access-traces.md) retains every rule and adds checked
+helper read/write traces while preserving each execution's allocation meter.
 Complete evaluator event/scalar and recursion budget lowering,
 symbols/character I/O and fixed 8086 refinement remain open.
 

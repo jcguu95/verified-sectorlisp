@@ -100,6 +100,9 @@ are retained separately.
   and RAM bounds. Trace descending move reads/writes with updated memory, derive
   bounded scratch source words from GC, and check local Field/Cons operands.
   Residual budgets flow through sequential calls; see [access scope](actual-access-bounds.md).
+- **Integrating:** Chronological access traces for all eighteen evaluator rules,
+  unchanged meters, erasure and coverage; helper Assoc/tree/collector and
+  BuildTree/both-Pairlis trace safety. See [trace scope](access-traces.md).
 - Connect the whole-program certificate to every individual memory event,
   scalar operand and recursion frame, including character reader/printer and
   symbol operations. Lower the resulting trace to the fixed machine model.
