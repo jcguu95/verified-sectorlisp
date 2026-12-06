@@ -82,10 +82,10 @@ theorem resolve_builtin_dispatch_execution {st : State} {symbol : Nat}
     RuntimeCodeLoaded (builtinHeader2 st) ∧
     (∀ actual, ArchitectureCore.Steps 2 st actual → actual = builtinHeader2 st) := by
   have ips := resolve_builtin_dispatch_ips word above bounded entry
-  have memory := builtin_site_memory_frame .limit false st
+  have memory : PairlisControlFrame st (builtinHeader1 st) := resolve_compare_frame st _ _ _
   have code1 : RuntimeCodeLoaded (builtinHeader1 st) := by
     intro i inside
-    simpa [memory.1,memory.2] using code i inside
+    simpa [memory.memory,memory.segments] using code i inside
   have frame := resolve_builtin_control_frame st
   have finalCode : RuntimeCodeLoaded (builtinHeader2 st) := by
     intro i inside
