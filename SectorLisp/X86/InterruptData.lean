@@ -25,6 +25,7 @@ def encodeFlags (flags : Flags) : Word :=
     512*flags.interrupt.toNat + 256*flags.trap.toNat)
 
 theorem flags_encode_decode (flags : Flags) : FlagsImage flags (encodeFlags flags) := by
+  unfold FlagsImage
   cases flags with
   | mk carry parity auxiliary zero sign overflow direction interrupt trap =>
     cases carry <;> cases parity <;> cases auxiliary <;> cases zero <;>
