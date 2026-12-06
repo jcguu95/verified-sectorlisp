@@ -327,6 +327,7 @@ fbe943cb5124c054cb32cb2aa87944022b5773a83d5641f00e587f9de2b4f0c3  .lake/build/li
 9ae5fceffa2e938aa13f956481c6000fd791d5ce77db4dc0f26b675da5439d7e  .lake/build/lib/lean/SectorLisp/X86/EvconFrames.olean
 2fc4ecc710571d4ed8a99111c1bdba5b4386e749f697d2879e5907d1b83fa3f2  .lake/build/lib/lean/SectorLisp/X86/EvconPredicateBridge.olean
 78adb5f8d06d98c85c15899fbfa2d6e9dd01aa7bdb183385d37a3e8b91aa8f61  .lake/build/lib/lean/SectorLisp/X86/EvconPrelude.olean
+27f8697734a5ce7380e474ed2eabfa72dc9af1628ea150845203d0b5fdeaab54  .lake/build/lib/lean/SectorLisp/X86/EvconProcedureCompose.olean
 40e6a147b6de48d64048c92e314bfabed63001c054a343559fbc557a3e437f13  .lake/build/lib/lean/SectorLisp/X86/EvconReturn.olean
 98e3e1f895d216511e7a3db691aec75c085da68af2e56c1c4ebb3dbeebd22680  .lake/build/lib/lean/SectorLisp/X86/EvconSelected.olean
 f5766f4189d0e31e99dd5b4ad1a4cb97340b51bf1b66563b867d1c21e0a4a0bb  .lake/build/lib/lean/SectorLisp/X86/EvconSkip.olean
