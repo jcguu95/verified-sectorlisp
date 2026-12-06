@@ -149,7 +149,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/ConsAudit.olean": "9cfdccd3202987e0da5ffca1104d1fd22c3a5add2671fc81cf722be21531ef10",
     ".lake/build/lib/lean/SectorLisp/X86/Core.olean": "00f68515319fec353dd5e666c5d1e10d57077fcc81341b34a8666c9961bea534",
     ".lake/build/lib/lean/SectorLisp/X86/ForwardBytes.olean": "d640d344326a408a7c48952c8dacc9509f60ead2fbe10264919a33c3fefa52c3",
-    ".lake/build/lib/lean/SectorLisp/X86/Gc.olean": "499f6612b72c56c1e0c13e681516d996ff9e033495e58339071e05b632030ace",
+    ".lake/build/lib/lean/SectorLisp/X86/Gc.olean": "203b07b42eb0b7a4d79915debb9cc4375a7236f05ba09d0f2fc90f1d084f21df",
     ".lake/build/lib/lean/SectorLisp/X86/GcAudit.olean": "a6d1510e15844a544017a4de57cae557aff82ad89bd871d2ffea97b9f0a49b4c",
     ".lake/build/lib/lean/SectorLisp/X86/GcContinue.olean": "f2d7f381d79e8f02ea2efdff4b578889071404d89da45b313d86af21d2646457",
     ".lake/build/lib/lean/SectorLisp/X86/GcEnter.olean": "a1d1c06e95e5d49f93712b67ef6941b508edc0001e96ad26643dc82d1a8008f3",
