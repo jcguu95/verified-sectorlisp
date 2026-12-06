@@ -120,6 +120,7 @@
     ".lake/build/lib/lean/SectorLisp/WordProcedures.olean": "a6d8e510f12615545e30d86db01bfd40cbe274221eddd5a340cb9c657075a012",
     ".lake/build/lib/lean/SectorLisp/WordRefinement.olean": "9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701",
     ".lake/build/lib/lean/SectorLisp/X86/Binary.olean": "6530464d4616b48531a0b6104279a026ff9eb4d7a7f953f5f8587517ca363487",
+    ".lake/build/lib/lean/SectorLisp/X86/Core.olean": "fb71c6b7791ad65084b1a28b783c9e55ebafbc64b3419e55965fa68cd6737846",
     ".lake/build/lib/lean/SectorLisp/X86/State.olean": "f1d6920b9ea99078295e55475859c6b10411d40ff2fe151c1039c113750bba2a"
   },
   "lean_version": "4.35.0-rc3",

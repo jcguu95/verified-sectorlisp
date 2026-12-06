@@ -28,3 +28,31 @@ proof. Overlapping instructions, including Assoc/Cdr, need separate decoding.
 All Lean calculations run only on remote host. Accepted proofs must have no sorry/admit
 or added unproved axioms. Save source-bound receipts, artifact hashes, dependency
 checks and commits; do not mark the goal complete from a build or partial bridge.
+
+## Fixed-byte and core instruction checkpoint
+
+The remote host build `machine-build-r1-v1` produced the unchanged partition-enabled
+512-byte image, SHA-256
+`0d6ad163e77e89de7d0cc2eaa95136545bb28724165c60f71305a81335ead953`.
+The committed image is `machine/sectorlisp.bin`. GNU binutils 2.35.2-72.el9
+commands and executable hashes, source/linker hashes, symbols and conservative
+entry decoding are recorded in `machine/build-manifest.json` and the remote host log.
+The build receipt binds its output log; that log binds the archive/hash because
+Python jobs do not have a compiler-artifact field. The pulled archive is checked
+against that logged SHA and retained in `.lake/checkpoints/machine-build/`.
+
+`X86/Binary` contains the exact byte list and checks its size, byte range, boot
+prefix/signature and actual Cons/GC/Eval/Assoc/Cdr slices. `X86/State` defines
+16-bit registers/segments, 20-bit physical addresses, byte memory, little-endian
+word transfers and flags. `X86/Core` supplies ModR/M register/effective-address
+decoding and actions for register XCHG, word MOV, LEA, register PUSH/POP,
+relative CALL and RET. It checks the six actual Cons instructions at offsets
+240, 242, 244, 246, 249 and 250, and their currently modeled actions preserve
+flags. Original-8086 PUSH SP's decremented-value behavior is explicit.
+
+This is a partial instruction model. Memory PUSH, byte operations, arithmetic
+and its flags, branches, strings/REP, segment transfers, far jump and interrupts
+still need their own semantics. Architectural specification review, loaded-code
+preservation, supported word-boundary conditions and the actual Cons execution
+and Lisp representation theorem remain open. A decoder certificate does not
+establish procedure correctness or real hardware correctness.
