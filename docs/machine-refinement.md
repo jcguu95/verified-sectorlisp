@@ -56,3 +56,14 @@ still need their own semantics. Architectural specification review, loaded-code
 preservation, supported word-boundary conditions and the actual Cons execution
 and Lisp representation theorem remain open. A decoder certificate does not
 establish procedure correctness or real hardware correctness.
+
+`machine-bytes-r1-v1`, `machine-state-r1-v1`, `machine-core-r1-v1` and
+`machine-core-audit-r1-v1` all passed on remote host. Their four logs contain 44
+declaration dependency records: only standard `propext` is used; the byte
+facts and flag-preservation definitions have no axiom dependencies. Immutable
+artifacts and a source bundle at audit input commit
+`1cf969daccabe82853932ef638549b17ad8590d8` are bound by
+`evidence/machine-core-artifact-archive.json`. Receipts, logs, source/import
+snapshots, scoped verification and milestone hashes are saved in
+`evidence/machine-core-*`. The report explicitly leaves full instruction,
+Cons/GC/evaluator and environment verification false.

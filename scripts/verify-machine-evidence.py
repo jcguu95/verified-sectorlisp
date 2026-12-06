@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -70,6 +71,14 @@ for job in jobs:
     records.append({'job_id':job,'receipt_repo_head':r['repo_head'],'source_sha256':r['source_sha256'],
                     'artifact_sha256':r['artifact_sha256'],'log_sha256':r['output_sha256'],
                     'declarations':dependencies})
+saved=read('evidence/machine-core-artifact-archive.json')
+assert {r['job_id'] for r in saved['artifacts']}==set(jobs)
+for item in saved['artifacts']:
+    r=read('evidence/'+item['job_id']+'-receipt.json')
+    assert sha(root/item['path'])==item['sha256']==r['artifact_sha256']
+bundle=saved['source_bundle']
+assert sha(root/bundle['path'])==bundle['sha256']
+assert subprocess.check_output(['git','bundle','list-heads',bundle['path']],cwd=root,text=True).strip()==bundle['heads']
 for path in [root/'SectorLisp/X86.lean',*(root/'SectorLisp/X86').glob('*.lean')]:
     assert not re.search(r'\b(sorry|admit|axiom)\b',path.read_text()),path
 (root/'evidence/machine-core-axiom-audit.json').write_text(json.dumps(records,indent=2)+'\n')

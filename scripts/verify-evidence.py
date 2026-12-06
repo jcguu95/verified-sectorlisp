@@ -32,7 +32,9 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'word-meter-bounds-r1-v1', 'meter-coverage-r1-v1', 'meter-example-r1-v1',
              'gc-actual-bounds-r1-v1', 'move-events-r1-v2', 'word-access-bounds-r1-v2',
              'gc-move-checks-r1-v2', 'meter-budgets-r1-v2', 'access-helpers-r1-v2',
-             'access-run-r1-v1', 'access-checks-r1-v1', 'access-alloc-checks-r1-v2']:
+             'access-run-r1-v1', 'access-checks-r1-v1', 'access-alloc-checks-r1-v2',
+             'machine-bytes-r1-v1', 'machine-state-r1-v1', 'machine-core-r1-v1',
+             'machine-core-audit-r1-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
@@ -226,6 +228,8 @@ report = {'isolated_recovery_verified': True, 'interactive_wordmove_proof_verifi
           'cumulative_evaluator_frontier_bounds_verified': True,
           'evaluator_semantics_verified': False, 'symbols_io_verified': False,
           'c_compiler_verified': False, 'recursion_stack_verified': False,
+          'fixed_8086_binary_pinned': True, 'cons_opcode_decoding_kernel_checked': True,
+          'machine_instruction_subset_complete': False, 'machine_cons_refinement_verified': False,
           'local_lean_execution': False, 'binary_verified': False}
 (root / 'evidence' / 'verification.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report, indent=2))
