@@ -39,6 +39,11 @@ import SectorLisp.MeteredWord
 import SectorLisp.WordMeterBounds
 import SectorLisp.MeterCoverage
 import SectorLisp.MeterExample
+import SectorLisp.GcActualBounds
+import SectorLisp.MoveEvents
+import SectorLisp.WordAccessBounds
+import SectorLisp.GcMoveChecks
+import SectorLisp.MeterBudgets
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -189,3 +194,27 @@ import SectorLisp.MeterExample
 #print axioms SectorLisp.Word.Metered.example_charge
 #print axioms SectorLisp.Word.Metered.example_recorded_frontiers
 #print axioms SectorLisp.Word.Metered.example_erased_eval
+
+#print axioms SectorLisp.C.input32_actual
+#print axioms SectorLisp.C.gc_run_input_capacity
+#print axioms SectorLisp.C.checked_gc_actual
+#print axioms SectorLisp.C.gc_int32_actual
+#print axioms SectorLisp.C.gc_ram_actual
+#print axioms SectorLisp.C.moveRun_output
+#print axioms SectorLisp.C.moveRun_exists
+#print axioms SectorLisp.C.sourceValues32_step
+#print axioms SectorLisp.C.moveRun_ram
+#print axioms SectorLisp.C.moveRun_events32
+#print axioms SectorLisp.C.moveRun_loop
+#print axioms SectorLisp.Word.live_ptr_int32
+#print axioms SectorLisp.Word.fields_checked
+#print axioms SectorLisp.Word.cons_checked
+#print axioms SectorLisp.C.allowed_ptr_int32
+#print axioms SectorLisp.C.staged_values32
+#print axioms SectorLisp.C.gc_scratch_values32
+#print axioms SectorLisp.Word.Metered.collect_events_checked
+#print axioms SectorLisp.Word.Metered.budget_current
+#print axioms SectorLisp.Word.Metered.prefix_frontier_bound
+#print axioms SectorLisp.Word.Metered.budget_seq_right
+#print axioms SectorLisp.Word.Metered.run_counters_int32
+#print axioms SectorLisp.C.move_controls32
