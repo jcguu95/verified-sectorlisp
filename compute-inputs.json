@@ -218,7 +218,7 @@
     "SectorLisp/X86/InternMissingSearch.lean": "a4e451e8b7390498764a94eeba3c54f874997ffeb5f660f6ee58e6047f2063d1",
     "SectorLisp/X86/InternNewNameLoop.lean": "b00779674f56d6124be2d31195f623772d32a3b0f737fc8dcf3882557e72a67b",
     "SectorLisp/X86/InternNewNameProcedure.lean": "4174ee3e343134461ac7b0cd0ae4d5b50cda0516eab552a12489c7b789d222ce",
-    "SectorLisp/X86/InternOrderedSearch.lean": "2a2daff52aab7708f2c0cd4577ffdb9dbfae2c65a9a7a169c6b567640f82be26",
+    "SectorLisp/X86/InternOrderedSearch.lean": "db11e4d2f062bb6955c0c6b32fc965bc9247d7eb0d555a46f685ad8c0c630824",
     "SectorLisp/X86/InternPreparation.lean": "112eebe334edb97144b682dfedca9c68b78a2730399bd5a82b071c28fe497de4",
     "SectorLisp/X86/InternPreparationRep.lean": "aeede51124c4ab00951f82b7e9de46b4cf6f00b9eeb9fc2997d53486784b82fa",
     "SectorLisp/X86/InternProcedure.lean": "01424320bd67ad38525948ac27e96f2f7632b287bbf6a3b307a343f58963e536",

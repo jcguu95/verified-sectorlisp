@@ -100,16 +100,20 @@ theorem intern_ordered_search_uniform {base : State} {scratch start finish resul
       have source : byteInput.regs .si = BitVec.ofNat 16 scratch := by simp [byteInput,setReg]
       have destination : byteInput.regs .di = BitVec.ofNat 16 offset := by simp [byteInput,setReg]
       have inputEs : byteInput.segments .es = byteInput.segments .ds := es
+      have inputToken : ScratchTokenRep byteInput scratch token :=
+        ⟨tokenRep.bound,tokenRep.nonzero,tokenRep.bytes,tokenRep.terminator⟩
+      have inputName : SymbolName byteInput offset name :=
+        ⟨represented.1.1,represented.1.2.1,represented.1.2.2.1,represented.1.2.2.2⟩
       obtain ⟨matchedBytes,inside,cursorBound,matching,different⟩ := intern_token_first_mismatch
-        (st := byteInput) tokenRep represented.1 source destination inputEs (Ne.symm equal)
+        (st := byteInput) inputToken inputName source destination inputEs (Ne.symm equal)
       have prefixBytes : ∀ i, i < matchedBytes →
           base.memory (physical (base.segments .ds) (BitVec.ofNat 16 (scratch+i))) =
             base.memory (physical (base.segments .ds) (BitVec.ofNat 16 (offset+i))) := by
         intro i bounded
-        simpa only [source,destination,inputEs,BitVec.ofNat_add_ofNat] using matching i bounded
+        simpa only [source,destination,inputEs,BitVec.ofNat_add_ofNat,byteInput,setReg] using matching i bounded
       have differentBytes : base.memory (physical (base.segments .ds) (BitVec.ofNat 16 (scratch+matchedBytes))) ≠
           base.memory (physical (base.segments .ds) (BitVec.ofNat 16 (offset+matchedBytes))) := by
-        simpa only [source,destination,inputEs,BitVec.ofNat_add_ofNat] using different
+        simpa only [source,destination,inputEs,BitVec.ofNat_add_ofNat,byteInput,setReg] using different
       let rejectedSteps := 11+2*(name.length-matchedBytes+1)
       refine ⟨rejectedSteps+tailSteps,?_⟩
       intro current frame entry currentDestination
