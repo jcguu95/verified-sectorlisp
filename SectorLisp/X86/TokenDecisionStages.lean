@@ -90,7 +90,8 @@ theorem token_stage_execution (stage : TokenDecisionStage) {st : State}
     cases stage <;> rfl
   have branchLength : getTokenSiteLength (tokenStageBranchSite stage)=2 := by cases stage <;> rfl
   have runtime : RuntimeCore.Steps 2 st (tokenStageJump stage st) :=
-    .succ ⟨false,get_token_site_step code (tokenStageCompareSite stage) entry false⟩
+    .succ (next := tokenStageCompare stage st)
+      ⟨false,by simpa only [compareFixed false] using get_token_site_step code (tokenStageCompareSite stage) entry false⟩
       (.succ ⟨false,by rw [← branchFixed false]; simpa only [branchLength] using get_token_site_step compareCode (tokenStageBranchSite stage) compareIp false⟩ (.zero _))
   have bios := bios_execution_base_steps runtime world
   have branchFrame := token_stage_branch_frame (tokenStageCompare stage st) (tokenStageCondition stage) (tokenStageDisplacement stage)
