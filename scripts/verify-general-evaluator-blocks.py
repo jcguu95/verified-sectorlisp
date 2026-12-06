@@ -6,10 +6,10 @@ root=Path(__file__).resolve().parents[1]
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 closure_path=root/'evidence/machine-rep-closure-verification.json'
 closure=json.loads(closure_path.read_text())
-assert closure['fresh_clean_job_count']>=133
+assert closure['fresh_clean_job_count']>=135
 assert closure['current_import_closure_verified'] and closure['historical_receipt_import_closure_verified']
 records={a['source_path']:a for a in (json.loads(p.read_text()) for p in (root/'evidence').glob('machine-rep-closure-*-archive.json'))}
-expected={'X86/ApplyLambda': 9, 'X86/AssocMachine': 13, 'X86/AssocRefinement': 6, 'X86/EvalAtomDispatch': 19, 'X86/ApplyDispatch': 10, 'X86/ApplyPrelude': 3, 'X86/ApplyBodyEntry': 2, 'AssemblyHeapInvariant': 6, 'AssemblyEvalInvariant': 6, 'X86/AssemblyHeapRep': 11, 'AssemblyAtomInvariant': 9, 'AssemblyWorldInvariant': 5, 'X86/EvalCellDispatch': 5, 'X86/EvalCellHeader': 11, 'X86/CarMachine': 4, 'X86/EvalQuoteTail': 4, 'X86/EvalQuoteRefinement': 3, 'X86/EvalProcedurePost': 3, 'X86/ApplyProcedurePost': 3, 'X86/ApplyAnonymousProcedure': 1, 'X86/EvalAtomRefinement': 6, 'X86/AssocUniformBudget': 9}
+expected={'X86/ApplyLambda': 9, 'X86/AssocMachine': 13, 'X86/AssocRefinement': 6, 'X86/EvalAtomDispatch': 19, 'X86/ApplyDispatch': 10, 'X86/ApplyPrelude': 3, 'X86/ApplyBodyEntry': 2, 'AssemblyHeapInvariant': 6, 'AssemblyEvalInvariant': 6, 'X86/AssemblyHeapRep': 11, 'AssemblyAtomInvariant': 9, 'AssemblyWorldInvariant': 5, 'X86/EvalCellDispatch': 5, 'X86/EvalCellHeader': 11, 'X86/CarMachine': 4, 'X86/EvalQuoteTail': 4, 'X86/EvalQuoteRefinement': 3, 'X86/EvalProcedurePost': 3, 'X86/ApplyProcedurePost': 3, 'X86/ApplyAnonymousProcedure': 1, 'X86/EvalAtomRefinement': 6, 'X86/AssocUniformBudget': 9, 'X86/RuntimeWorldBridge': 3, 'X86/EvalNilWorld': 3}
 proofs=[]
 for module,count in expected.items():
  path='SectorLisp/'+module+'.lean';a=records[path]
@@ -27,7 +27,7 @@ report={'scope':'General finite lookup and NIL/symbol/QUOTE machine base cases, 
  'symbol_uniform_budget_verified':'4*misses+11 for all admitted TEST AF choices and all actual traces of that budget',
  'actual_anonymous_apply_body_entry_verified':True,'anonymous_return_composition_requires_true_recursive_body_machine_ih':True,
  'structural_mutual_heap_atom_world_invariants_verified_under_explicit_primitive_laws':True,
- 'primitive_heap_atom_world_laws_discharged':False,
+ 'primitive_heap_atom_world_laws_discharged':False,'nil_actual_cpu_world_logical_return_coupled_verified':True,'ordinary_runtime_world_bridge_requires_actual_prefix_decode_coverage':True,
  'logical_liveness_atom_code_symbol_layout_capacity_are_distinct':True,
  'retained_lisp_print_nil_rule_unchanged':True,'general_mutual_evaluator_machine_refinement_verified':False,
  'general_io_world_trace_conformance_verified':False,'boot_reader_reachability_verified':False,
