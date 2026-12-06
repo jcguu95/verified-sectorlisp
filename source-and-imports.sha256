@@ -642,6 +642,7 @@ d21cf1c80f0716183e024e27182d7ac006be7a61b71dd6e406e40b5fffca0020  .lake/build/li
 abfa83f9ec61ca86e45cb0a25cad24c64de36648d20daec47a4d1f3a5a16780c  .lake/build/lib/lean/SectorLisp/X86/GetTokenTerminateSymbols.olean
 da7684fd39d1973dccaaa9663f9d3da9422b16fccb340a8bae78f083d514f460  .lake/build/lib/lean/SectorLisp/X86/GetTokenTraceDispatch.olean
 ef70e32196c8abbb7af67114c2dbbb57a1e69b6ba7017710795c58c9e92465c8  .lake/build/lib/lean/SectorLisp/X86/GetTokenTraceHeads.olean
+e918a1a4ef52ba61c4a96be4031f6b6c61a96bf927d5af2aca24595fc0422659  .lake/build/lib/lean/SectorLisp/X86/GetTokenUntilDispatch.olean
 5a009a962edcd02193e5107a5a866bab44b4c3050c95e66d0853155cbdd7f947  .lake/build/lib/lean/SectorLisp/X86/GetTokenUntilHeads.olean
 2675903ee95f0fb03ff9cba8e4f0c7c295d40b5d071fbcc794c79b6010ee6a6a  .lake/build/lib/lean/SectorLisp/X86/HeapRep.olean
 6613546b5f93ff34b0c4fb11a4397e7e72f40c232bb361ce605a52a83727603b  .lake/build/lib/lean/SectorLisp/X86/HeapRepAudit.olean
