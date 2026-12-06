@@ -60,8 +60,10 @@ theorem evcon_predicate_return_bridge {input output : AssemblyLisp.EvalState} {b
     (entry : before.ip = 390) (ss : before.segments .ss = 0x7c0)
     (lower : 516 ≤ (before.regs .sp).toNat) (upper : (before.regs .sp).toNat+1 < 32768) :
     EvconPredicateReturnPost input output before out clauses predicate := by
-  have firstNat := word_decrement_toNat (before.regs .sp) 2 (by omega)
-  have secondNat := word_decrement_toNat (before.regs .sp-2) 2 (by rw [firstNat]; omega)
+  have firstNat : (before.regs .sp-2).toNat = (before.regs .sp).toNat-2 :=
+    word_decrement_toNat (before.regs .sp) 2 (by omega)
+  have secondNat : (before.regs .sp-2-2).toNat = (before.regs .sp-2).toNat-2 :=
+    word_decrement_toNat (before.regs .sp-2) 2 (by rw [firstNat]; omega)
   have calledNat : ((evconPrep4 before).regs .sp).toNat = (before.regs .sp).toNat-4 := by
     rw [setup.stack,secondNat,firstNat]
     omega
@@ -97,7 +99,9 @@ theorem evcon_predicate_nil_skip {input output : AssemblyLisp.EvalState} {before
     ∃ out : State, ArchitectureCore.Steps 4 returned out ∧ EvconSkipPost output returned out tail ∧
       (∀ actual, ArchitectureCore.Steps 4 returned actual → EvconSkipPost output returned actual tail) := by
   have post := evcon_predicate_return_bridge setup callee entry ss lower upper
-  have nil : returned.regs .ax = 0 := by simpa only [encodePtr] using post.result
+  have nil : returned.regs .ax = 0 := by
+    change returned.regs .ax = BitVec.ofNat 16 0
+    simpa only [encodePtr] using post.result
   have run := evcon_skip_entry post.representation current post.savedClauses nil post.code post.entry
     (post.bx.trans bx) false
   exact ⟨evconSkipped false returned,run.1,run.2.1,
