@@ -156,6 +156,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/GcFinish.olean": "0654620254def20c1d8c67750ba8e21985e4e5506727584fff50eba0f9b2b4ce",
     ".lake/build/lib/lean/SectorLisp/X86/GcFootprint.olean": "ed84045e4f875e9807eedbb7ad789782e0b5f038328cc9673a630149dba10e73",
     ".lake/build/lib/lean/SectorLisp/X86/GcFrames.olean": "453b41a371d945480a110c65f2318525fe5b087bc5445672db8ca1fe75f914ef",
+    ".lake/build/lib/lean/SectorLisp/X86/GcLispBoundary.olean": "ccf9059f65ed0c78b5421690aa40c645ad96181d8346af35e7a1030075cc6dd0",
     ".lake/build/lib/lean/SectorLisp/X86/GcMoveBytes.olean": "7d4cba4b1c7132f314feae2448d04d13ecc9557d6175cac05d608145e4421b01",
     ".lake/build/lib/lean/SectorLisp/X86/GcMoveSetup.olean": "316721178da37f2a9a0aeaa5c6e667a0bcf8133aec22dc2fbbbce3be01c234db",
     ".lake/build/lib/lean/SectorLisp/X86/GcRecursionFrames.olean": "5dd1921010ebca8265296fd7343962a621f146ba35eca779c87074082e257ea5",
