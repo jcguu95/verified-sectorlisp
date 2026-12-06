@@ -29,11 +29,6 @@ theorem put_char_request_frame (st : State) :
   have request : teletypeRequest (putCharRequestState st)=teletypeRequest st := by
     unfold teletypeRequest
     congr 1
-    · exact low
-    · change BitVec.ofNat 8 (((putCharRequestState st).regs .bx).toNat/256)=_
-      rw [regs .bx (by decide)]
-    · change BitVec.ofNat 8 (((putCharRequestState st).regs .bx).toNat/1)=_
-      rw [regs .bx (by decide)]
   exact ⟨high,request,rfl,rfl,rfl,regs⟩
 
 /-- Fixed-image byte B4 0E reaches the actual INT10 site151. Every
@@ -67,8 +62,8 @@ comes from the actual preceding MOV. Actual firmware execution is separate. -/
 theorem put_char_interrupt_request {st : State} (code : RuntimeCodeLoaded st) (entry : st.ip=149) :
     ArchitectureCore.decode (fetch (putCharRequestState st))=some (.interrupt (BitVec.ofNat 8 16),2) ∧
       readByteReg (putCharRequestState st) .ah=BitVec.ofNat 8 14 := by
-  have at : (putCharRequestState st).ip=151 := by change st.ip+2=151; rw [entry]; rfl
-  have consumed := fetch_runtime_prefix (st := putCharRequestState st) code 151 2 at (by decide) (by decide)
+  have atIp : (putCharRequestState st).ip=151 := by change st.ip+2=151; rw [entry]; rfl
+  have consumed := fetch_runtime_prefix (st := putCharRequestState st) code 151 2 atIp (by decide) (by decide)
   have certificate : ∀ suffix : List Nat,
       ArchitectureCore.decode ((List.range 2).map (fun i => binaryByte (151+i))++suffix)=
         some (.interrupt (BitVec.ofNat 8 16),2) := by
