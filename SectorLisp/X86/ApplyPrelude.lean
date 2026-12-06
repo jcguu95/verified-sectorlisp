@@ -5,6 +5,8 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
 
+private theorem apply_prelude_word_two : (2 : Word) = BitVec.ofNat 16 2 := by decide
+
 private theorem apply_append {n m : Nat} {st middle out : State}
     (first : ArchitectureCore.Steps n st middle) (second : ArchitectureCore.Steps m middle out) :
     ArchitectureCore.Steps (n+m) st out := by
