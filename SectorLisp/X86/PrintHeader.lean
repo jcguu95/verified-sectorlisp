@@ -20,7 +20,6 @@ theorem runtime_nil_car_word {st : State} (loaded : RuntimeCodeLoaded st)
       physical 0x7c0 (BitVec.ofNat 16 1) := by decide
   unfold loadWord read16
   rw [ds,next,low,high]
-  rfl
 
 /-- Under boot DS, that pointer's subsequent byte read is physical 0xc54e. -/
 theorem empty_print_boot_address :

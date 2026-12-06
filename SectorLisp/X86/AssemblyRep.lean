@@ -55,7 +55,6 @@ theorem runtime_nil_cdr_word {st : State} (loaded : RuntimeCodeLoaded st)
       physical 0x7c0 (BitVec.ofNat 16 3) := by decide
   unfold loadWord read16
   rw [ds,next,low,high]
-  rfl
 
 def nilAtomicFields (symbol : Nat) : Option Cell :=
   if symbol=0 then some (.atom 18766,.atom 76) else none
