@@ -471,6 +471,7 @@ e6c894c24d692e646482a2889d3d993aa4ba2a9ec2dfa677e682f9342b5a277e  .lake/build/li
 14c15db76aa6640ffe50b0223bdab10313bc9ba818640553028b99015d45326d  .lake/build/lib/lean/SectorLisp/X86/InternCandidatePrelude.olean
 0b1eb2088f03fe6b30eb77e73623940db68d61fa79fe26003c001bca34d235bb  .lake/build/lib/lean/SectorLisp/X86/InternCandidateReload.olean
 72f88aab0875394a850e9dcefac6c51f1427fa0fecab8c34ffb83b7b6faa2023  .lake/build/lib/lean/SectorLisp/X86/InternCandidateSkip.olean
+9609bd85ea34bf4225968385dc07a47547bb5e34585f905a0bba0f6b2789a3c4  .lake/build/lib/lean/SectorLisp/X86/InternCandidateSkipBudget.olean
 67d68b72be38578fc8e74d780ffc4175ea53a258ad1996bd24706a72781c31b7  .lake/build/lib/lean/SectorLisp/X86/InternCompare.olean
 50d0e781f9a761cf0944b2ed41d73373d4c14866e824565a12d513a163a872c2  .lake/build/lib/lean/SectorLisp/X86/InternCopyBytes.olean
 ccac73ac0bdf3f7b58d01becc023ba9a1dfb9a0d344380dea7d7f5dda1509d6b  .lake/build/lib/lean/SectorLisp/X86/InternCopyTable.olean
