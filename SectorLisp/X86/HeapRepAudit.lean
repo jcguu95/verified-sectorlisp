@@ -32,7 +32,6 @@ import SectorLisp.X86.HeapRep
 #print axioms SectorLisp.X86.fetch_loaded
 #print axioms SectorLisp.X86.step_loaded
 #print axioms SectorLisp.X86.step_flags
-#print axioms SectorLisp.X86.steps_flags
 #print axioms SectorLisp.X86.steps_trans
 #print axioms SectorLisp.X86.cons_window_0
 #print axioms SectorLisp.X86.cons_window_1

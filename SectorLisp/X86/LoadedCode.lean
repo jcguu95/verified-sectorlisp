@@ -55,19 +55,12 @@ theorem step_loaded {st : State} (loaded : CodeLoaded st) (offset : Nat)
   rw [fetch_loaded loaded offset ip bound, decoded]
   rfl
 
-theorem step_flags {st next : State} (stepped : step st = some next) : next.flags = st.flags := by
-  cases decoded : decode (fetch st) with
-  | none => simp [step, decoded] at stepped
-  | some pair =>
-    rcases pair with ⟨instruction, length⟩
-    simp [step, decoded] at stepped
-    subst next
-    exact execute_flags instruction length st
-
-theorem steps_flags {n : Nat} {st final : State} (run : Steps n st final) : final.flags = st.flags := by
-  induction run with
-  | zero st => rfl
-  | succ stepped remaining ih => exact ih.trans (step_flags stepped)
+theorem step_flags {st next : State} {instruction : Instruction} {length : Nat}
+    (decoded : decode (fetch st) = some (instruction, length))
+    (safe : PreservesFlags instruction) (stepped : step st = some next) : next.flags = st.flags := by
+  simp [step, decoded] at stepped
+  subst next
+  exact execute_flags instruction length st safe
 
 theorem steps_trans {n m : Nat} {st middle final : State}
     (first : Steps n st middle) (second : Steps m middle final) : Steps (n + m) st final := by
@@ -101,7 +94,6 @@ end SectorLisp.X86
 #print axioms SectorLisp.X86.fetch_loaded
 #print axioms SectorLisp.X86.step_loaded
 #print axioms SectorLisp.X86.step_flags
-#print axioms SectorLisp.X86.steps_flags
 #print axioms SectorLisp.X86.steps_trans
 #print axioms SectorLisp.X86.cons_window_0
 #print axioms SectorLisp.X86.cons_window_1

@@ -21,6 +21,14 @@ inductive Operand where
   | memory (ea : EffectiveAddress)
   deriving DecidableEq, Repr
 
+inductive AluOperation where
+  | add | sub | cmp
+  deriving DecidableEq, Repr
+
+inductive Condition where
+  | below | belowOrEqual | above | equal | notEqual | sign | notSign
+  deriving DecidableEq, Repr
+
 inductive Instruction where
   | xchgReg (a b : Reg)
   | mov (destination source : Operand)
@@ -29,6 +37,8 @@ inductive Instruction where
   | pop (destination : Reg)
   | callRelative (displacement : Word)
   | ret
+  | alu (operation : AluOperation) (destination source : Operand)
+  | branch (condition : Condition) (displacement : Word)
   deriving DecidableEq, Repr
 
 def effectiveOffset (st : State) (ea : EffectiveAddress) : Word :=
@@ -74,7 +84,18 @@ def decodeRM (modrm : Nat) (tail : List Nat) : Option (Operand × Nat) :=
       | _ => none
   | _ => some (.reg (regOfCode modrm), 0)
 
-/-- Decoder subset used first for the actual Cons and stack/call machinery.
+def decodeWordAlu (operation : AluOperation) (direction : Bool)
+    (modrm : Nat) (tail : List Nat) : Option (Instruction × Nat) := do
+  let (rm, extra) ← decodeRM modrm tail
+  let reg := Operand.reg (regOfCode (modrm / 8))
+  pure (.alu operation (if direction then reg else rm) (if direction then rm else reg), 2 + extra)
+
+def conditionOfOpcode : Nat → Option Condition
+  | 0x72 => some .below | 0x76 => some .belowOrEqual | 0x77 => some .above
+  | 0x74 => some .equal | 0x75 => some .notEqual
+  | 0x78 => some .sign | 0x79 => some .notSign | _ => none
+
+/-- Decoder for the actual Cons/GC transfer, stack, arithmetic and branch forms.
 Other opcodes remain unsupported until their own semantics are supplied. -/
 def decode (bytes : List Nat) : Option (Instruction × Nat) :=
   match bytes with
@@ -91,16 +112,78 @@ def decode (bytes : List Nat) : Option (Instruction × Nat) :=
       match source with
       | .memory ea => pure (.lea (regOfCode (m / 8)) ea, 2 + extra)
       | .reg _ => none
+  | 0x39 :: m :: tail => decodeWordAlu .cmp false m tail
+  | 0x3b :: m :: tail => decodeWordAlu .cmp true m tail
+  | 0x29 :: m :: tail => decodeWordAlu .sub false m tail
+  | 0x2b :: m :: tail => decodeWordAlu .sub true m tail
+  | 0x01 :: m :: tail => decodeWordAlu .add false m tail
+  | 0x03 :: m :: tail => decodeWordAlu .add true m tail
+  | 0xff :: m :: tail => if m / 8 % 8 = 6 then do
+      let (source, extra) ← decodeRM m tail
+      pure (.push source, 2 + extra)
+      else none
   | 0xe8 :: lo :: hi :: _ => some (.callRelative (BitVec.ofNat 16 (lo + 256 * hi)), 3)
   | 0xc3 :: _ => some (.ret, 1)
+  | op :: displacement :: _ => if (conditionOfOpcode op).isSome then do
+      let condition ← conditionOfOpcode op
+      pure (.branch condition (signedByte displacement), 2)
+      else if 0x90 ≤ op ∧ op ≤ 0x97 then some (.xchgReg .ax (regOfCode op), 1)
+      else if 0x50 ≤ op ∧ op ≤ 0x57 then some (.push (.reg (regOfCode op)), 1)
+      else if 0x58 ≤ op ∧ op ≤ 0x5f then some (.pop (regOfCode op), 1)
+      else none
   | op :: _ => if 0x90 ≤ op ∧ op ≤ 0x97 then some (.xchgReg .ax (regOfCode op), 1)
       else if 0x50 ≤ op ∧ op ≤ 0x57 then some (.push (.reg (regOfCode op)), 1)
       else if 0x58 ≤ op ∧ op ≤ 0x5f then some (.pop (regOfCode op), 1)
       else none
   | [] => none
 
-/-- The decoded instruction's architectural action. All currently supported
-instructions preserve flags. PUSH SP uses the original 8086 decremented value. -/
+def conditionHolds (flags : Flags) : Condition → Bool
+  | .below => flags.carry
+  | .belowOrEqual => flags.carry || flags.zero
+  | .above => !(flags.carry || flags.zero)
+  | .equal => flags.zero
+  | .notEqual => !flags.zero
+  | .sign => flags.sign
+  | .notSign => !flags.sign
+
+def aluResult (operation : AluOperation) (x y : Word) : Word :=
+  match operation with
+  | .add => x + y
+  | .sub | .cmp => x - y
+
+/-- PF is even parity of the result's low eight bits. -/
+def evenParity (value : Word) : Bool :=
+  ((List.range 8).filter (fun i => value.toNat / 2^i % 2 == 1)).length % 2 == 0
+
+/-- Defined flags for 16-bit ADD/SUB/CMP; no undefined flag is assigned a value. -/
+def aluFlags (operation : AluOperation) (x y : Word) (old : Flags) : Flags :=
+  let result := aluResult operation x y
+  let sx := decide (32768 ≤ x.toNat)
+  let sy := decide (32768 ≤ y.toNat)
+  let sr := decide (32768 ≤ result.toNat)
+  {old with
+    carry := match operation with
+      | .add => decide (65536 ≤ x.toNat + y.toNat)
+      | .sub | .cmp => decide (x.toNat < y.toNat)
+    parity := evenParity result
+    auxiliary := match operation with
+      | .add => decide (16 ≤ x.toNat % 16 + y.toNat % 16)
+      | .sub | .cmp => decide (x.toNat % 16 < y.toNat % 16)
+    zero := result == 0
+    sign := sr
+    overflow := match operation with
+      | .add => (sx == sy) && (sr != sx)
+      | .sub | .cmp => (sx != sy) && (sr != sx)}
+
+def setFlags (st : State) (flags : Flags) : State := {st with flags := flags}
+
+/-- Whether the architectural instruction leaves flags unchanged. -/
+def PreservesFlags : Instruction → Prop
+  | .alu _ _ _ => False
+  | _ => True
+
+/-- The decoded instruction's architectural action. Arithmetic updates its six
+status flags. PUSH SP uses the original 8086 decremented value. -/
 def execute (instruction : Instruction) (length : Nat) (st : State) : State :=
   let next := setIp st (st.ip + BitVec.ofNat 16 length)
   match instruction with
@@ -117,6 +200,14 @@ def execute (instruction : Instruction) (length : Nat) (st : State) : State :=
       let pushed := storeWord (setReg next .sp (st.regs .sp - 2)) .ss (st.regs .sp - 2) next.ip
       setIp pushed (next.ip + displacement)
   | .ret => setIp (setReg st .sp (st.regs .sp + 2)) (loadWord st .ss (st.regs .sp))
+  | .alu operation destination source =>
+      let x := readOperand st destination
+      let y := readOperand st source
+      let changed := if operation = .cmp then next
+        else writeOperand next destination (aluResult operation x y)
+      setFlags changed (aluFlags operation x y st.flags)
+  | .branch condition displacement =>
+      if conditionHolds st.flags condition then setIp next (next.ip + displacement) else next
 
 /-- Instruction fetch uses CS:IP; decoder reads only the bytes it consumes.
 Read-ahead is a mathematical lookup and not an added hardware memory event. -/
@@ -131,7 +222,8 @@ inductive Steps : Nat → State → State → Prop where
   | zero (st) : Steps 0 st st
   | succ {n st next final} : step st = some next → Steps n next final → Steps (n + 1) st final
 
-theorem execute_flags (instruction : Instruction) (length : Nat) (st : State) :
+theorem execute_flags (instruction : Instruction) (length : Nat) (st : State)
+    (safe : PreservesFlags instruction) :
     (execute instruction length st).flags = st.flags := by
   cases instruction with
   | mov destination source => cases destination <;> rfl
@@ -141,6 +233,23 @@ theorem execute_flags (instruction : Instruction) (length : Nat) (st : State) :
   | pop destination => rfl
   | callRelative displacement => rfl
   | ret => rfl
+  | alu operation destination source => exact False.elim safe
+  | branch condition displacement => simp only [execute]; split <;> rfl
+
+theorem cmp_carry (x y : Word) (flags : Flags) :
+    (aluFlags .cmp x y flags).carry = true ↔ x.toNat < y.toNat := by
+  simp [aluFlags]
+
+theorem cmp_registers (st : State) (destination source : Operand) (length : Nat) :
+    (execute (.alu .cmp destination source) length st).regs = st.regs := rfl
+
+theorem cmp_memory (st : State) (destination source : Operand) (length : Nat) :
+    (execute (.alu .cmp destination source) length st).memory = st.memory := rfl
+
+theorem alu_control_flags (operation : AluOperation) (x y : Word) (flags : Flags) :
+    (aluFlags operation x y flags).direction = flags.direction ∧
+    (aluFlags operation x y flags).interrupt = flags.interrupt ∧
+    (aluFlags operation x y flags).trap = flags.trap := ⟨rfl, rfl, rfl⟩
 
 theorem cons_decode_0 : decode (Binary.bytes.drop 240) = some (.xchgReg .di .cx, 2) := by decide
 
@@ -157,6 +266,21 @@ theorem cons_decode_4 : decode (Binary.bytes.drop 249) = some (.xchgReg .ax .di,
 
 theorem cons_decode_5 : decode (Binary.bytes.drop 250) = some (.ret, 1) := by decide
 
+/-- Exact decoded windows from the fixed GC machine bytes, including overlap-safe fetching. -/
+theorem gc_decode_cmp : decode (Binary.bytes.drop 304) = some (.alu .cmp (.reg .di) (.reg .dx), 2) := by decide
+theorem gc_decode_jb : decode (Binary.bytes.drop 306) = some (.branch .below (signedByte 0xc5), 2) := by decide
+theorem gc_decode_push_cdr : decode (Binary.bytes.drop 308) = some (.push (.memory ⟨some .bx, some .di, 0, .ds⟩), 2) := by decide
+theorem gc_decode_car : decode (Binary.bytes.drop 310) = some (.mov (.reg .di) (.memory ⟨some .di, none, 0, .ds⟩), 2) := by decide
+theorem gc_decode_call_car : decode (Binary.bytes.drop 312) = some (.callRelative (BitVec.ofNat 16 0xfff5), 3) := by decide
+theorem gc_decode_pop_cdr : decode (Binary.bytes.drop 315) = some (.pop .di, 1) := by decide
+theorem gc_decode_push_car : decode (Binary.bytes.drop 316) = some (.push (.reg .ax), 1) := by decide
+theorem gc_decode_call_cdr : decode (Binary.bytes.drop 317) = some (.callRelative (BitVec.ofNat 16 0xfff0), 3) := by decide
+theorem gc_decode_pop_car : decode (Binary.bytes.drop 320) = some (.pop .di, 1) := by decide
+theorem gc_decode_cons : decode (Binary.bytes.drop 321) = some (.callRelative (BitVec.ofNat 16 0xffac), 3) := by decide
+theorem gc_decode_sub : decode (Binary.bytes.drop 324) = some (.alu .sub (.reg .ax) (.reg .si), 2) := by decide
+theorem gc_decode_add : decode (Binary.bytes.drop 326) = some (.alu .add (.reg .ax) (.reg .dx), 2) := by decide
+theorem gc_decode_ret : decode (Binary.bytes.drop 328) = some (.ret, 1) := by decide
+
 end SectorLisp.X86
 
 #print axioms SectorLisp.X86.execute_flags
@@ -166,3 +290,21 @@ end SectorLisp.X86
 #print axioms SectorLisp.X86.cons_decode_3
 #print axioms SectorLisp.X86.cons_decode_4
 #print axioms SectorLisp.X86.cons_decode_5
+
+#print axioms SectorLisp.X86.cmp_carry
+#print axioms SectorLisp.X86.cmp_registers
+#print axioms SectorLisp.X86.cmp_memory
+#print axioms SectorLisp.X86.alu_control_flags
+#print axioms SectorLisp.X86.gc_decode_cmp
+#print axioms SectorLisp.X86.gc_decode_jb
+#print axioms SectorLisp.X86.gc_decode_push_cdr
+#print axioms SectorLisp.X86.gc_decode_car
+#print axioms SectorLisp.X86.gc_decode_call_car
+#print axioms SectorLisp.X86.gc_decode_pop_cdr
+#print axioms SectorLisp.X86.gc_decode_push_car
+#print axioms SectorLisp.X86.gc_decode_call_cdr
+#print axioms SectorLisp.X86.gc_decode_pop_car
+#print axioms SectorLisp.X86.gc_decode_cons
+#print axioms SectorLisp.X86.gc_decode_sub
+#print axioms SectorLisp.X86.gc_decode_add
+#print axioms SectorLisp.X86.gc_decode_ret
