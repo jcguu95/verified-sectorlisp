@@ -63,12 +63,24 @@ structure EvconReturnFrame (before after : State) : Prop where
   trap : after.flags.trap = before.flags.trap
 
 theorem evcon_return_frame (auxiliary : Bool) (st : State) : EvconReturnFrame st (evconReturnDispatch auxiliary st) := by
-  unfold evconReturnDispatch evconPredicateTest evconRestore
+  have tested := eval_atom_test_frame auxiliary (evconRestore st)
+  have generic : ∀ target : Word, EvconReturnFrame st (setIp (evconPredicateTest auxiliary st) target) := by
+    intro target
+    refine ⟨tested.memory,tested.segments,?_,?_,?_,tested.direction,tested.interrupt,tested.trap⟩
+    · exact congrFun tested.registers .di
+    · exact congrFun tested.registers .sp
+    · intro reg apartDi apartSp
+      change (evconPredicateTest auxiliary st).regs reg = st.regs reg
+      rw [congrFun tested.registers reg]
+      simp [evconRestore,evconReturnSiteInstruction,RuntimeCore.execute,LogicCore.execute,
+        FullCore.execute,SectorLisp.X86.execute,setReg,setIp,apartDi,apartSp]
+  unfold evconReturnDispatch
   simp only [evconReturnSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  split <;> refine ⟨rfl,rfl,rfl,rfl,?_,rfl,rfl,rfl⟩
-  all_goals
-    intro reg apartDi apartSp
-    cases reg <;> simp_all [setReg,setIp]
+  by_cases branch : conditionHolds (evconPredicateTest auxiliary st).flags .equal = true
+  · simp only [if_pos branch]
+    exact generic _
+  · simp only [if_neg branch]
+    exact generic _
 
 /-- The real POP reads the saved clauses word; it does not affect TEST's AX.
 ZF is defined solely by the actual predicate result, for either TEST AF. -/
@@ -76,7 +88,7 @@ theorem evcon_return_zero (auxiliary : Bool) (st : State) :
     ((evconPredicateTest auxiliary st).flags.zero = true ↔ st.regs .ax = 0) := by
   have flags := eval_atom_test_flags auxiliary (evconRestore st)
   have ax : (evconRestore st).regs .ax = st.regs .ax := rfl
-  simpa only [ax] using flags.1
+  simpa only [evalAtomTest,evalAtomSiteInstruction,evalAtomSiteLength,evconPredicateTest,evconReturnSiteInstruction,ax] using flags.1
 
 private theorem evcon_return_ips {st : State} (entry : st.ip = 397) (auxiliary : Bool) :
     (evconRestore st).ip = 398 ∧ (evconPredicateTest auxiliary st).ip = 400 := by
@@ -93,14 +105,12 @@ theorem evcon_return_ip {st : State} (entry : st.ip = 397) (auxiliary : Bool) :
     SectorLisp.X86.execute,conditionHolds]
   rw [(evcon_return_ips entry auxiliary).2]
   by_cases zero : st.regs .ax = 0
-  · rw [(evcon_return_zero auxiliary st).mpr zero]
-    simp only [zero,if_true] <;> decide
+  · simp [(evcon_return_zero auxiliary st).mpr zero,zero,setIp]
   · have nonzero : (evconPredicateTest auxiliary st).flags.zero = false := by
       cases flag : (evconPredicateTest auxiliary st).flags.zero with
-      | false => exact flag
+      | false => rfl
       | true => exact False.elim (zero ((evcon_return_zero auxiliary st).mp flag))
-    rw [nonzero]
-    simp only [zero,if_false] <;> decide
+    simp [nonzero,zero,setIp]
 
 theorem evcon_return_steps {st : State} (loaded : RuntimeCodeLoaded st) (entry : st.ip = 397) (auxiliary : Bool) :
     ArchitectureCore.Steps 3 st (evconReturnDispatch auxiliary st) := by
