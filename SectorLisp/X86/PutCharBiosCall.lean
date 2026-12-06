@@ -27,11 +27,11 @@ structure PutCharFirmwareFrame (before exited : State) (image : Word) : Prop whe
   bytes : ∀ point : Address, PutCharBootProtected before point →
     exited.memory point=(interruptData before (BitVec.ofNat 8 16) 2 image).memory point
 
-structure PutCharBiosPost (before out : State) (request : TeletypeRequest) (world after : BiosWorld) : Prop where
+structure PutCharBiosPost (before out : State) (requestData : TeletypeRequest) (world after : BiosWorld) : Prop where
   entry : out.ip=153
-  request : request=teletypeRequest before
+  request : requestData=teletypeRequest before
   queue : after.keys=world.keys
-  teletype : after.teletype=world.teletype++[request]
+  teletype : after.teletype=world.teletype++[requestData]
   stack : out.regs .sp=before.regs .sp
   registers : out.regs=before.regs
   segments : out.segments=before.segments
@@ -66,12 +66,6 @@ theorem put_char_bios_call_execution {before exited : State} {image : Word} {fir
   have requestFrame : teletypeRequest (interruptData before (BitVec.ofNat 8 16) 2 image)=teletypeRequest before := by
     unfold teletypeRequest
     congr 1
-    · change BitVec.ofNat 8 (((interruptData before (BitVec.ofNat 8 16) 2 image).regs .ax).toNat/1)=_
-      rw [interruptData_register_frame before _ 2 image .ax (by decide)]
-    · change BitVec.ofNat 8 (((interruptData before (BitVec.ofNat 8 16) 2 image).regs .bx).toNat/256)=_
-      rw [interruptData_register_frame before _ 2 image .bx (by decide)]
-    · change BitVec.ofNat 8 (((interruptData before (BitVec.ofNat 8 16) 2 image).regs .bx).toNat/1)=_
-      rw [interruptData_register_frame before _ 2 image .bx (by decide)]
   have registers : (iretData exited).regs=before.regs := by
     funext reg
     by_cases stack : reg=.sp
@@ -86,8 +80,8 @@ theorem put_char_bios_call_execution {before exited : State} {image : Word} {fir
       exact cpuReturn.2.1
     · exact (cpuReturn.2.2.2.2.2.1 segment cs).trans (abi.segments segment cs)
   have bytes : ∀ point : Address, PutCharBootProtected before point → (iretData exited).memory point=before.memory point := by
-    intro point protected
-    exact (abi.bytes point protected).trans (interrupt_byte_frame layout (BitVec.ofNat 8 16) 2 image protected.2.2)
+    intro point protection
+    exact (abi.bytes point protection).trans (interrupt_byte_frame layout (BitVec.ofNat 8 16) 2 image protection.2.2)
   have flags := cpuReturn.2.2.2.1
   have post : PutCharBiosPost before (iretData exited) request world after :=
     ⟨by rw [cpuReturn.1,entry]; rfl,observation.1.trans requestFrame,observation.2.1,observation.2.2,cpuReturn.2.2.1,registers,segments,
