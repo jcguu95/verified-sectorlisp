@@ -414,6 +414,7 @@ bcc2250b795b087bc968615f47628f8e3fa6af3b24ab631b28175cdd0f6016b0  .lake/build/li
 433327f092869fa9cb2fda9e33b7249dc18a8383037ecaf60378ea15fb656b7e  .lake/build/lib/lean/SectorLisp/X86/BinaryBuiltinEntry.olean
 51d716655d9071294a85a0bb64f360f56558afac64db655864b80915957262f7  .lake/build/lib/lean/SectorLisp/X86/BiosEnvironment.olean
 23b884655333f22c88c881fcabcf89486cdafceb8b59233b67301b64141ed37a  .lake/build/lib/lean/SectorLisp/X86/BiosExecution.olean
+b0d996e97af5c5e3f0186b42ed87e82cfdb55f990132c3f0b43973e1f311a700  .lake/build/lib/lean/SectorLisp/X86/BiosFirmwareWitness.olean
 34e548b3e910d530184ad94eeacf3f2ab0052ab0b042cd4965fbe6b270b66a1f  .lake/build/lib/lean/SectorLisp/X86/BiosReturn.olean
 fd9314c3eab470bd46c9932c8ab56cf53eba80d461707e3dcfa323e52cc7c787  .lake/build/lib/lean/SectorLisp/X86/BuiltinApplyFrame.olean
 197f25f36ffb778dc6be5da87f789570db673a1a317d0ff218eecff002851d93  .lake/build/lib/lean/SectorLisp/X86/BuiltinControlFrame.olean
