@@ -146,7 +146,7 @@ theorem eval_atom_zero_ip {st : State} (auxiliary : Bool) (entry : st.ip = 409) 
   simp only [evalAtomSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute,conditionHolds]
   rw [eval_atom_test_ip auxiliary entry]
-  cases (evalAtomTest auxiliary st).flags.zero <;> decide
+  by_cases zero : (evalAtomTest auxiliary st).flags.zero = true <;> simp_all [setIp]
 
 theorem eval_atom_symbol_ip {st : State} (auxiliary : Bool) (entry : st.ip = 409)
     (nonzero : (evalAtomTest auxiliary st).flags.zero = false)
@@ -164,7 +164,7 @@ theorem eval_atom_symbol_ip {st : State} (auxiliary : Bool) (entry : st.ip = 409
   simp only [evalAtomSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute,conditionHolds,sign]
   rw [zeroIp]
-  decide
+  simp [setIp]
 
 theorem eval_readonly_memory {semantic : AssemblyLisp.EvalState} {before after : State}
     (rep : EvalMemoryRep semantic before) (frame : EvalReadOnly before after) : EvalMemoryRep semantic after := by
@@ -250,7 +250,7 @@ theorem eval_atom_symbol_steps {st : State} (loaded : RuntimeCodeLoaded st)
   have testIp := eval_atom_test_ip auxiliary entry
   have zero : (evalAtomTest auxiliary st).flags.zero = false := by
     cases flag : (evalAtomTest auxiliary st).flags.zero with
-    | false => exact flag
+    | false => rfl
     | true => exact False.elim (nonzero ((eval_atom_test_flags auxiliary st).1.mp flag))
   have secondIp : (evalAtomZero auxiliary st).ip = 413 := by
     rw [eval_atom_zero_ip auxiliary entry,zero]
@@ -284,7 +284,7 @@ theorem eval_atom_symbol_actual {st out : State} (loaded : RuntimeCodeLoaded st)
       cases equalSecond
       have zero : (evalAtomTest auxiliary st).flags.zero = false := by
         cases flag : (evalAtomTest auxiliary st).flags.zero with
-        | false => exact flag
+        | false => rfl
         | true => exact False.elim (nonzero ((eval_atom_test_flags auxiliary st).1.mp flag))
       have secondIp : (evalAtomZero auxiliary st).ip = 413 := by
         rw [eval_atom_zero_ip auxiliary entry,zero]
