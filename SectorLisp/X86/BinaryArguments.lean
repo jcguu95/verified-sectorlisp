@@ -37,8 +37,7 @@ theorem binary_arguments_frame (st : State) : BinaryArgumentFrame st (binaryArgs
   have third : BinaryArgumentFrame (binaryArgs2 st) (binaryArgs3 st) := binary_branch_frame _ _ _ _
   exact ⟨third.memory.trans (second.memory.trans first.memory),
     third.segments.trans (second.segments.trans first.segments),
-    by intro reg ax si; exact (third.registers reg ax si).trans
-      ((second.registers reg ax si).trans (first.registers reg ax si)),
+    (fun reg ax si => (third.registers reg ax si).trans ((second.registers reg ax si).trans (first.registers reg ax si))),
     third.flags.trans (second.flags.trans first.flags)⟩
 
 private theorem binary_arguments_ips {st : State} (entry : st.ip = 276) :
@@ -134,9 +133,16 @@ theorem binary_arguments_execution {semantic : AssemblyLisp.EvalState} {st : Sta
     simpa [BitVec.add_comm] using firstWords.2.2
   have qWord : (binaryArgs3 st).regs .ax = encodePtr q := by
     have loaded : (binaryArgs3 st).regs .ax = loadWord st .ds ((binaryArgs1 st).regs .si) := by
-      unfold binaryArgs3 binaryArgs2
-      simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-      split <;> rfl
+      have branchRegs (source : State) (condition : Condition) (offset : Word) (length : Nat) :
+          (execute (.branch condition offset) length source).regs = source.regs := by
+        simp only [execute]
+        split <;> rfl
+      have regs3 : (binaryArgs3 st).regs = (binaryArgs2 st).regs := branchRegs _ _ _ _
+      have memory1 : (binaryArgs1 st).memory = st.memory := rfl
+      have segments1 : (binaryArgs1 st).segments = st.segments := rfl
+      rw [regs3]
+      simp [binaryArgs2,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
+        lodswData,setReg,setIp,loadWord,memory1,segments1]
     rw [loaded,tailWord]
     exact secondWords.2.1
   have post : BinaryArgumentEntryPost semantic st (binaryArgs3 st) p q :=
