@@ -31,7 +31,7 @@ theorem get_token_trace_keyboard_echo {semantic : AssemblyLisp.EvalState} {count
       TeletypeFirmwareAssumption (putCharRequestState (putCharLfStart auxiliary first.exited)) first.after)
     (run : BiosExecution count st out world after events) :
     ∃ (keyboard : KeyboardFirmwareWitness st world)
-      (echo : GetTokenEchoFirmwareWitness (iretData keyboard.exited) keyboard.after) remaining tailEvents,
+      (echo : GetTokenEchoFirmwareWitness (iretData keyboard.exited) keyboard.after) (remaining : Nat) (tailEvents : List BiosEvent),
       count=keyboard.firmwareCount+2+echo.count+remaining ∧
       events=(.keyboard keyboard.key::echo.events)++tailEvents ∧
       BiosExecution remaining echo.out out echo.after after tailEvents ∧

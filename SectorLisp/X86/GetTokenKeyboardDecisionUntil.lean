@@ -31,7 +31,7 @@ theorem get_token_until_keyboard_decision {semantic : AssemblyLisp.EvalState} {h
       TeletypeFirmwareAssumption (putCharRequestState (putCharLfStart auxiliary first.exited)) first.after)
     (run : BiosExecutionUntil halt count st out world after events) :
     ∃ (keyboard : KeyboardFirmwareWitness st world)
-      (echo : GetTokenEchoFirmwareWitness (iretData keyboard.exited) keyboard.after) remaining tailEvents,
+      (echo : GetTokenEchoFirmwareWitness (iretData keyboard.exited) keyboard.after) (remaining : Nat) (tailEvents : List BiosEvent),
       count=keyboard.firmwareCount+2+echo.count+tokenDecisionCount (readByteReg st .dl)+remaining ∧
       events=(.keyboard keyboard.key::echo.events)++tailEvents ∧
       BiosExecutionUntil halt remaining (tokenDecisionState echo.out) out echo.after after tailEvents ∧
