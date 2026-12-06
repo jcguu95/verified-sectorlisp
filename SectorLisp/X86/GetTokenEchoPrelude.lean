@@ -46,7 +46,7 @@ theorem get_token_echo_prelude_execution {st : State} {heap : Heap} {next : Nat}
   have cacheCode : RuntimeCodeLoaded (getTokenCache st) := code
   have cacheIp : (getTokenCache st).ip=102 := by change st.ip+2=102; rw [entry]; rfl
   have layout : StackWordLayout (getTokenCache st) ((getTokenCache st).regs .sp-2) :=
-    stack_decrement_layout (st := getTokenCache st) cs ss 2 (by omega) upper
+    stack_decrement_layout (st := getTokenCache st) cs ss 2 (by change 512+2 ≤ (st.regs .sp).toNat; omega) upper
   have calledHeap := pairlis_call_heap cacheHeap layout (BitVec.ofNat 16 44) 3
   have calledCode := call_runtime_loaded cacheCode layout (BitVec.ofNat 16 44) 3
   have calledIp : (getTokenEchoCall st).ip=149 := by
