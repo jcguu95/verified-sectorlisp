@@ -1,0 +1,9 @@
+# GetToken and serviced PutChar proof blocks
+
+Twenty-three modules contain 54 sealed remote host kernel audits for the actual GetToken prefixes, byte append, NUL-store and return suffix, keyboard boundary, echo preparation, and non-CR PutChar procedure. `scripts/verify-token-bios-blocks.py` binds their current sources and imported artifacts to clean receipts and immutable archives. The full current provenance closure contains 270 fresh modules; no local Lean execution is used.
+
+The GetToken proofs cover the actual whitespace five-instruction and nonspace seven-instruction entry prefixes, STOSB at94, NUL store at118, XCHG at120 and RET at121. Actual writes preserve allocated heap fields, atomic bytes, code, token bytes, ordered symbol records and caller words under the stated bounds. SI stores the last appended character; it is updated after each STOSB. The terminal XCHG restores that character, rather than an assumed first character.
+
+The keyboard boundary uses decoded INT98, an actual finite firmware trace, a decoded IRET, BiosService and an independent register/control/protected-memory ABI. Echo preparation derives the real saved return105 word and BP cache from the actual key word. The teletype boundary follows the same explicit firmware and ABI requirements. The complete non-CR PutChar149 path returns to the original caller in firmwareCount+7 steps with its actual event and full frame. XOR AL,7 at147 is separately verified to transform CR13 to LF10 with every undefined AF choice.
+
+The finite GetToken loop, complete CR echo, list reading, full READ/PRINT, the general evaluator mutual machine theorem, boot reachability and physical BIOS/hardware conformance remain open. Firmware witnesses and ABI requirements are explicit environment obligations. The original Lisp PRINT NIL rule and the verified initialized-model mismatch remain unchanged.
