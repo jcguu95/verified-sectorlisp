@@ -21,7 +21,8 @@ theorem evcon_selected_caller_word {semantic : AssemblyLisp.EvalState} {before o
     (upper : (before.regs .sp).toNat+1 < 32768) {offset : Word}
     (above : (before.regs .sp).toNat ≤ offset.toNat) (bounded : offset.toNat+1 < 32768) :
     loadWord out .ss offset = loadWord before .ss offset := by
-  have decremented := word_decrement_toNat (before.regs .sp) 2 (by omega)
+  have decremented : (before.regs .sp-2).toNat = (before.regs .sp).toNat-2 :=
+    word_decrement_toNat (before.regs .sp) 2 (by omega)
   have storePoint : (physical (before.segments .ss) (before.regs .sp-2)).toNat =
       31744+((before.regs .sp).toNat-2) := by rw [ss,physical_boot_toNat,decremented]
   have point : (physical (before.segments .ss) offset).toNat = 31744+offset.toNat := by rw [ss,physical_boot_toNat]
