@@ -20,7 +20,7 @@ theorem write16_at (m : Memory) (a : Address) (v : Word) :
 
 theorem write16_frame {m : Memory} {a p : Address} {v : Word}
     (first : p ≠ a) (second : p ≠ a + 1) : (write16 m a v) p = m p := by
-  simp [write16, storeByte, first, second]
+  simp only [write16, storeByte, if_neg second, if_neg first]
 
 theorem read16_frame {m : Memory} {a p : Address} {v : Word}
     (first : p ≠ a) (second : p ≠ a + 1)
