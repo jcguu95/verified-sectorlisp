@@ -81,7 +81,7 @@ theorem put_char_cr_prefix_execution {st exited : State} {image : Word} {firmwar
     unfold loadWord
     rw [memory,segments]
     have frame := put_char_bios_caller_word layout biosPost above bound
-    simpa only [loadWord,biosPost.segments] using frame
+    simpa only [loadWord,biosPost.segments,moved.2.2.1,moved.2.2.2.1] using frame
   have post : PutCharCrPrefixPost st (putCharLfStart auxiliary exited) request world after :=
     ⟨lf.2.2.1,(put_lf_character auxiliary lfCr).1,biosPost.request.trans moved.2.1,
       biosPost.queue,biosPost.teletype,lf.2.2.2,registers .sp (by decide),segments,registers,
