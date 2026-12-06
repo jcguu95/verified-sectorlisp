@@ -24,6 +24,11 @@ import SectorLisp.LispSemantics
 import SectorLisp.LispBasic
 import SectorLisp.LogicalProperties
 import SectorLisp.EvalInvariant
+import SectorLisp.WordMemory
+import SectorLisp.WordProcedures
+import SectorLisp.WordBasic
+import SectorLisp.WordRefinement
+import SectorLisp.WordExample
 
 #print axioms SectorLisp.collect_preserves
 #print axioms SectorLisp.collect_frame
@@ -107,3 +112,22 @@ import SectorLisp.EvalInvariant
 #print axioms SectorLisp.Lisp.evcon_valid
 #print axioms SectorLisp.Lisp.apply_valid
 #print axioms SectorLisp.Lisp.eval_result_represents
+
+#print axioms SectorLisp.Word.fields_decode
+#print axioms SectorLisp.Word.alloc_matches
+#print axioms SectorLisp.Word.tree_encode
+#print axioms SectorLisp.Word.tree_decode
+#print axioms SectorLisp.Word.collect_refines
+#print axioms SectorLisp.Word.eq_result
+#print axioms SectorLisp.Word.atom_result
+#print axioms SectorLisp.Word.buildTree_refines
+#print axioms SectorLisp.Word.assoc_refines
+#print axioms SectorLisp.Word.pairlis_refines
+#print axioms SectorLisp.Word.eval_refines
+#print axioms SectorLisp.Word.evlis_refines
+#print axioms SectorLisp.Word.evcon_refines
+#print axioms SectorLisp.Word.apply_refines
+#print axioms SectorLisp.Word.eval_correspondence
+#print axioms SectorLisp.Word.example_eval_runs
+#print axioms SectorLisp.Word.example_lisp_correspondence
+#print axioms SectorLisp.Word.example_exact_result
