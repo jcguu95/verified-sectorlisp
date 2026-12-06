@@ -5,6 +5,8 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
 
+private theorem apply_lambda_word_two : (2 : Word) = BitVec.ofNat 16 2 := by decide
+
 /-- Four real instructions after Apply's cons branch: move the function to
 DI, read its tail, save that tail on the actual stack, and fetch parameters. -/
 inductive ApplyLambdaSite where
@@ -60,6 +62,7 @@ theorem apply_lambda_frame (st : State) :
     (applyLambda4 st).regs .di = loadWord (applyLambda4 st) .ds
       (loadWord st .ds (st.regs .bx+st.regs .ax)) := by
   apply_lambda_simp
+  constructor <;> rfl
 
 private theorem apply_lambda_heap_frame {before after : State} {heap : Heap} {next : Nat}
     (rep : MachineHeap before heap next) (memory : after.memory = before.memory)
@@ -84,8 +87,10 @@ theorem apply_lambda_execution {st : State} {heap : Heap} {next : Nat}
   have secondHeap : MachineHeap (applyLambda2 st) heap next := apply_lambda_heap_frame firstHeap rfl rfl rfl
   have firstCode : RuntimeCodeLoaded (applyLambda1 st) := loaded
   have secondCode : RuntimeCodeLoaded (applyLambda2 st) := firstCode
+  have secondSp : (applyLambda2 st).regs .sp = st.regs .sp := by apply_lambda_simp
   have layout : StackWordLayout (applyLambda2 st) ((applyLambda2 st).regs .sp-2) :=
-    stack_decrement_layout cs ss 2 (by omega) upper
+    stack_decrement_layout (st := applyLambda2 st) cs ss 2
+      (by rw [secondSp]; omega) (by rw [secondSp]; exact upper)
   have thirdHeap := pairlis_push_heap secondHeap layout (.reg .di) 1
   have thirdCode := push_runtime_loaded secondCode layout (.reg .di) 1
   have finalHeap : MachineHeap (applyLambda4 st) heap next := apply_lambda_heap_frame thirdHeap rfl rfl rfl
@@ -110,7 +115,7 @@ theorem apply_lambda_byte_frame {st : State} (ss : st.segments .ss = 0x7c0)
     (applyLambda4 st).memory address = st.memory address := by
   have offset := word_decrement_toNat (st.regs .sp) 2 (by omega)
   have point : (physical (st.segments .ss) (st.regs .sp-2)).toNat =
-      31744+((st.regs .sp).toNat-2) := by rw [ss,physical_boot_toNat,offset]
+      31744+((st.regs .sp).toNat-2) := by rw [ss,physical_boot_toNat,apply_lambda_word_two,offset]
   rw [(apply_lambda_frame st).2.2.2.2.2.2.2.2.1]
   exact write16_interval_frame
     (address := physical (st.segments .ss) (st.regs .sp-2))
@@ -126,7 +131,7 @@ theorem apply_lambda_eval_memory {semantic : AssemblyLisp.EvalState} {st : State
   have execution := apply_lambda_execution rep.heap loaded entry cs ss lower upper
   have frame := apply_lambda_frame st
   refine ⟨execution.2.2.1,?_,frame.2.2.2.2.2.1.trans rep.cache⟩
-  apply atomic_fields_frame rep.atomic rep.heap.ds (congrFun frame.2.2.2.2.2.2.1 .ds) ?_
+  apply atomic_fields_frame rep.atomic rep.heap.ds (congrFun frame.2.2.2.2.2.2.1 .ds)
   · intro symbol car cdr defined distance bound
     have symbolBound := (rep.atomic symbol car cdr defined).1
     have below := atomicBelow symbol car cdr defined
@@ -147,14 +152,15 @@ theorem apply_lambda_saved_tail (st : State) :
   unfold loadWord
   rw [(apply_lambda_frame st).1,(apply_lambda_frame st).2.2.2.2.2.2.1,
     (apply_lambda_frame st).2.2.2.2.2.2.2.2.1,write16_at]
+  rfl
 
 structure ApplyLambdaPost (semantic : AssemblyLisp.EvalState) (before out : State)
-    (functionTail parameters : Ptr) : Prop where
+    (functionTail parametersPtr : Ptr) : Prop where
   representation : EvalMemoryRep semantic out
   code : RuntimeCodeLoaded out
   entry : out.ip = 344
-  parameters : out.regs .di = encodePtr parameters
-  parametersBound : PtrInHeap semantic.data.next parameters
+  parameters : out.regs .di = encodePtr parametersPtr
+  parametersBound : PtrInHeap semantic.data.next parametersPtr
   savedTail : loadWord out .ss (out.regs .sp) = encodePtr functionTail
   stack : out.regs .sp = before.regs .sp-2
   arguments : out.regs .si = before.regs .si
