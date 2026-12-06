@@ -83,9 +83,9 @@ theorem gc_call_runtime {st : State} {h : Heap} {mark base next : Nat}
 /-- The actual CALL's input return word is 455, as needed by recursive RET. -/
 theorem gc_call_return_word {st : State} (entry : st.ip = 448) :
     loadWord (gcCall4 st) .ss ((gcCall4 st).regs .sp) = 455 := by
-  rw [gc_call_regs, gc_call_segments]
-  change read16 (gcCall4 st).memory (physical (st.segments .ss) (st.regs .sp)) = 455
-  rw [gc_call_memory st entry]
+  rw [gc_call_regs]
+  change read16 (gcCall4 st).memory (physical ((gcCall4 st).segments .ss) (st.regs .sp)) = 455
+  rw [gc_call_segments, gc_call_memory st entry]
   exact write16_at _ _ _
 
 /-- CALL's two actual byte stores preserve every caller word above the saved
