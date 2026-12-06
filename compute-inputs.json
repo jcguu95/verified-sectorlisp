@@ -318,7 +318,7 @@
     "SectorLisp/X86/TokenByteDecision.lean": "bf138c8eba86270e037407bf4263b3cb853a03279e1e2681d10eaec1f8589be0",
     "SectorLisp/X86/TokenDecisionStages.lean": "dfabb7cc60b66793d99ad151899e65c4b2de762b74c9392e7aff7443543d1cd8",
     "SectorLisp/X86/TokenScanBounds.lean": "73f8a15d194e4c021f51dec3b16b250f6e3203b9f138767edcd6f7707d710db6",
-    "SectorLisp/X86/TokenScanControl.lean": "bdfcb5c8d5cce71573cfd751f1a004c8c0600736a70b2d908ac875a31d279b0d",
+    "SectorLisp/X86/TokenScanControl.lean": "2a1d5dfc94aecc6b6245de7b05e0783459edbb047a5daff815861f4d44a2ed01",
     "SectorLisp/X86/TokenScanFirmware.lean": "8fcda0ea3928f874fe1b3b1b74b5f795a40f3c1f8dfbf6b25f479ba9d96970fa",
     "SectorLisp/X86/TokenScanSemantics.lean": "7ee2fa2e8e0b9ba359de8086499eb5979f73c4c3027f8cbacddeedea3aaae69a",
     "SectorLisp/X86.lean": "4af03df977dc13ce2894453a401c2e07bb2ee8f26289b9d18ecc45c1d4d21eaf",
