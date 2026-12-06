@@ -58,7 +58,7 @@ theorem get_token_scan_finish_execution {semantic : AssemblyLisp.EvalState} {bef
     rw [post.returned,scan.stack]
     exact scan.caller (before.regs .sp) (Nat.le_refl _) beforeBound
   have pending : readByteReg (getTokenReturn stopped) .dl=result.pending := by
-    unfold readByteReg
+    simp only [readByteReg,byteRegWord,byteRegHigh,ite_false]
     rw [post.registers .dx (by decide) (by decide) (by decide)]
     exact scan.pending
   have fullPost : GetTokenScanReturnPost semantic before stopped (getTokenReturn stopped) after scratch records finish result :=
