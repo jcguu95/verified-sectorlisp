@@ -125,7 +125,7 @@ theorem intern_compare_matching_execution {st : State} {count : Nat}
     · change st.ip+BitVec.ofNat 16 2=209
       rw [entry]
       rfl
-    · simpa [Nat.ne_of_gt positive] using data.2.2.2
+    · simpa [setIp,Nat.ne_of_gt positive] using data.2.2.2
   have instruction : FullCore.step st = some out := FullCore.runtime_string_site loaded .internCompare entry
   have fullTrace : FullCore.Steps 1 st out := .succ instruction (.zero _)
   have cpuTrace := RuntimeCore.base_steps_lift (LogicCore.base_steps_lift fullTrace)
