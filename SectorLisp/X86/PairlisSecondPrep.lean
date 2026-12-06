@@ -5,6 +5,8 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 12000000
 
+private theorem pairlis_second_word_two : (2 : Word) = BitVec.ofNat 16 2 := by decide
+
 /-- Exchange the newly allocated binding into DI, move the old environment
 into AX, and save the actual second Cons return IP in the stack word. -/
 def pairlisSecond1 (st : State) := execute (.xchgReg .ax .di) 1 st
@@ -53,8 +55,10 @@ theorem pairlis_second_execution {st : State} {heap : Heap} {next : Nat}
       firstHeap.children,firstHeap.encoded⟩
   have firstCode : RuntimeCodeLoaded (pairlisSecond1 st) := loaded
   have secondCode : RuntimeCodeLoaded (pairlisSecond2 st) := firstCode
+  have secondSp : (pairlisSecond2 st).regs .sp = st.regs .sp := by pairlis_second_simp
   have layout : StackWordLayout (pairlisSecond2 st) ((pairlisSecond2 st).regs .sp-2) :=
-    stack_decrement_layout cs ss 2 lower upper
+    stack_decrement_layout (st := pairlisSecond2 st) cs ss 2
+      (by rw [secondSp]; exact lower) (by rw [secondSp]; exact upper)
   have thirdHeap := pairlis_call_heap secondHeap layout (BitVec.ofNat 16 65413) 3
   have thirdCode := call_runtime_loaded secondCode layout (BitVec.ofNat 16 65413) 3
   have firstIp : (pairlisSecond1 st).ip = 359 := by
@@ -70,15 +74,15 @@ theorem pairlis_second_execution {st : State} {heap : Heap} {next : Nat}
     rw [entry]
     rfl
   have firstStep : FullCore.step st = some (pairlisSecond1 st) := by
-    apply FullCore.runtime_step_window loaded 358 1 entry (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.xchgReg .ax .di)) (length := 1) loaded 358 1 entry (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have secondStep : FullCore.step (pairlisSecond1 st) = some (pairlisSecond2 st) := by
-    apply FullCore.runtime_step_window firstCode 359 1 firstIp (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.xchgReg .ax .dx)) (length := 1) firstCode 359 1 firstIp (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have thirdStep : FullCore.step (pairlisSecond2 st) = some (pairlisSecond3 st) := by
-    apply FullCore.runtime_step_window secondCode 360 3 secondIp (by decide) (by decide)
+    apply FullCore.runtime_step_window (instruction := .core (.callRelative (BitVec.ofNat 16 65413))) (length := 3) secondCode 360 3 secondIp (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
   have full : FullCore.Steps 3 st (pairlisSecond3 st) :=
@@ -97,7 +101,7 @@ theorem pairlis_second_byte_frame {st : State} (entry : st.ip = 358)
     (pairlisSecond3 st).memory p = st.memory p := by
   have point : (physical (st.segments .ss) (st.regs .sp-2)).toNat =
       31744+((st.regs .sp).toNat-2) := by
-    rw [ss,physical_boot_toNat,word_decrement_toNat (st.regs .sp) 2 (by omega)]
+    rw [ss,physical_boot_toNat,pairlis_second_word_two,word_decrement_toNat (st.regs .sp) 2 (by omega)]
   rw [pairlis_second_memory entry]
   exact write16_interval_frame (lower := 31744+((st.regs .sp).toNat-2))
     (upper := 31744+(st.regs .sp).toNat)

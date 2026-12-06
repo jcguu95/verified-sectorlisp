@@ -12,8 +12,8 @@ private theorem evlis_dispatch_append {n m : Nat} {before middle out : State}
     (first : ArchitectureCore.Steps n before middle) (second : ArchitectureCore.Steps m middle out) :
     ArchitectureCore.Steps (n+m) before out := by
   induction first with
-  | zero st => exact second
-  | succ action tail ih => simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using ArchitectureCore.Steps.succ action ih
+  | zero st => simpa only [Nat.zero_add] using second
+  | succ action tail ih => simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using ArchitectureCore.Steps.succ action (ih second)
 
 private theorem evlis_dispatch_split {n m : Nat} {before out : State}
     (run : ArchitectureCore.Steps (n+m) before out) :

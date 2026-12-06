@@ -42,9 +42,9 @@ private theorem assoc_full_append {n m : Nat} {st middle out : State}
     (first : FullCore.Steps n st middle) (second : FullCore.Steps m middle out) :
     FullCore.Steps (n+m) st out := by
   induction first with
-  | zero st => exact second
+  | zero st => simpa only [Nat.zero_add] using second
   | succ instruction tail ih =>
-    simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using FullCore.Steps.succ instruction ih
+    simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using FullCore.Steps.succ instruction (ih second)
 
 private theorem assoc_heap_frame {before after : State} {heap : Heap} {next : Nat}
     (represented : MachineHeap before heap next)
