@@ -78,7 +78,7 @@
     "SectorLisp/X86/HeapRepAudit.lean": "6faac156e077f652f459d8dce6dd2947492eaea3a810adcf9200b09e8cf1d711",
     "SectorLisp/X86/LoadedCode.lean": "ee4d71eaffea2e31bf17ca4830782d370fc26c94d23d1463d9abbedeb1f20036",
     "SectorLisp/X86/Memory.lean": "872e07eb7c7a0cfb157d2374c0fcd0bde9e01da02500c30cf3f863a7b468dafb",
-    "SectorLisp/X86/RepMove.lean": "ecb12c85c6f38ace5ec935a71b6ac70e86a5e3134bd151ac941dae066a9859ca",
+    "SectorLisp/X86/RepMove.lean": "4ff0aeff6a650ab21ae3c12993e38a1c259bfc47ddd90c90cd87983e2507c9de",
     "SectorLisp/X86/RuntimeCode.lean": "9036e5dfea12885c23327553ad83783b82bb2c8d2020f84cb585fac18d6e728b",
     "SectorLisp/X86/RuntimeGc.lean": "8725404aa01b7536dacbe53ad6d4331479c6bd7b7c08fe02343202b851dfc533",
     "SectorLisp/X86/State.lean": "b0b63d9d1e7eb19a63089383b8a3739588b23b6328165e708b7ed4c332e7cf2b",

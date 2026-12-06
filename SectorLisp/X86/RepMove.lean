@@ -167,7 +167,7 @@ theorem gc_move_runtime_steps {st : State} (loaded : RuntimeCodeLoaded st) (entr
     rfl
   exact .succ (gc_rep_runtime_step loaded entry)
     (.succ (step_runtime_loaded code1 465 ip1 (by decide) (by decide))
-      (.succ (step_runtime_window code2 467 1 ip2 (by decide) (by decide) (by intro suffix; rfl))
+      (.succ (step_runtime_window code2 467 1 ip2 (by decide) (by decide) (by intro suffix; cases suffix <;> rfl))
         (.succ (runtime_final_ret_step code3 ip3) (.zero _))))
 
 
