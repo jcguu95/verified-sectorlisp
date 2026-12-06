@@ -10,9 +10,9 @@ private theorem selected_append {n m : Nat} {st middle out : State}
     (first : ArchitectureCore.Steps n st middle) (second : ArchitectureCore.Steps m middle out) :
     ArchitectureCore.Steps (n+m) st out := by
   induction first with
-  | zero st => exact second
+  | zero st => simpa only [Nat.zero_add] using second
   | succ instruction tail ih =>
-    simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using ArchitectureCore.Steps.succ instruction ih
+    simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using ArchitectureCore.Steps.succ instruction (ih second)
 
 private theorem selected_sub_add (x y : Word) : x-y+y=x := by
   apply BitVec.eq_of_toNat_eq
