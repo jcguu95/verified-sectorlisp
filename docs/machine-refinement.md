@@ -102,3 +102,13 @@ four-byte pointers, then proves the unsigned GC branch and recursive machine
 path. `X86/ConsAudit` audits the complete current instruction/Cons dependency
 closure; `scripts/verify-machine-cons-evidence.py` checks its receipts, logs,
 artifacts, source bundle and stated scope without executing Lean locally.
+
+The accepted new jobs are `machine-memory-r1-v2`, `machine-loaded-code-r1-v3`,
+`machine-cons-r1-v2` and `machine-cons-audit-r1-v1`. Their four logs contain 92
+declaration dependency records, using only `propext` and `Quot.sound`. The audit
+input commit is `abf097f6fde3803b5403c0eeb88a6d92a1314c4b`. Seven immutable
+artifacts, including the instruction imports, and its source bundle are bound
+by `evidence/machine-cons-artifact-archive.json`. Source/import snapshots, scoped
+verification and the full evidence report are retained in `evidence/machine-cons-*`.
+All 60 selected successful Lean jobs pass source/artifact/log verification.
+Failed development attempts are retained and excluded from accepted proofs.
