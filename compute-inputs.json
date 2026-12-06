@@ -642,6 +642,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/TokenByteDecision.olean": "5e99505b818ff1c7d7fb1be53cf04e47fa77e50685378793dbaf4151fcc20655",
     ".lake/build/lib/lean/SectorLisp/X86/TokenDecisionStages.olean": "a62dd4e20703c5d35cc9f66f00e223fb06dea469ade52f23647e4b5666894942",
     ".lake/build/lib/lean/SectorLisp/X86/TokenScanBounds.olean": "8185feee889c8917e3e42ac953953fd795da540c97ab8df912a9f2f9254072ad",
+    ".lake/build/lib/lean/SectorLisp/X86/TokenScanFirmware.olean": "367b9defb0ab864d52c168270efca31c3327603c2948bd4105079520ea5c7636",
     ".lake/build/lib/lean/SectorLisp/X86/TokenScanSemantics.olean": "7c0d95110034721b639543d7e594cba0df81ecc24a6a172295056962ccf1d947",
     ".lake/build/lib/lean/SectorLisp/X86.olean": "18e229114a53aadded794a8eb40c19f23334d31468d89007ca207a90be1aa6f3"
   },
