@@ -654,6 +654,7 @@ ef70e32196c8abbb7af67114c2dbbb57a1e69b6ba7017710795c58c9e92465c8  .lake/build/li
 f726fbcccc37889aa749d7d6bded5937e76369313fc5f938eb31d12896069107  .lake/build/lib/lean/SectorLisp/X86/GetTokenTracePrefix.olean
 e918a1a4ef52ba61c4a96be4031f6b6c61a96bf927d5af2aca24595fc0422659  .lake/build/lib/lean/SectorLisp/X86/GetTokenUntilDispatch.olean
 5a009a962edcd02193e5107a5a866bab44b4c3050c95e66d0853155cbdd7f947  .lake/build/lib/lean/SectorLisp/X86/GetTokenUntilHeads.olean
+5ffaf0353315e0ebcf25db9a406324c3891b723d81ccf117faf0c3a78f35e8cb  .lake/build/lib/lean/SectorLisp/X86/GetTokenUntilPrefix.olean
 2675903ee95f0fb03ff9cba8e4f0c7c295d40b5d071fbcc794c79b6010ee6a6a  .lake/build/lib/lean/SectorLisp/X86/HeapRep.olean
 6613546b5f93ff34b0c4fb11a4397e7e72f40c232bb361ce605a52a83727603b  .lake/build/lib/lean/SectorLisp/X86/HeapRepAudit.olean
 6dda3e8ddf546cdeeb2861f3e631725e9958df824d0914d66c5b71048d82edb3  .lake/build/lib/lean/SectorLisp/X86/InitialSymbols.olean
