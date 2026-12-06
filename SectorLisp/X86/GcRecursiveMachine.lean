@@ -247,7 +247,13 @@ theorem gc_machine_copy_refines {src : Heap} {mark base fuel : Nat}
                   have inCdr := cdrPost.registers reg ax di sp cx
                   have inCar := carPost.registers reg ax di sp cx
                   have inEnter := gc_enter_reg_frame test reg di sp
-                  cases reg <;> simp_all [gc_finish_regs, gc_cdr_regs]
+                  have finishFrame : out.regs reg = afterCdr.regs reg := by
+                    change (gcFinish11 afterCdr).regs reg = afterCdr.regs reg
+                    cases reg <;> simp only [gc_finish_regs] <;> contradiction
+                  have continueFrame : childCdr.regs reg = afterCar.regs reg := by
+                    change (gcCdr3 afterCar).regs reg = afterCar.regs reg
+                    cases reg <;> simp only [gc_cdr_regs] <;> contradiction
+                  exact finishFrame.trans (inCdr.trans (continueFrame.trans (inCar.trans inEnter)))
                 · have finishSegments : out.segments = afterCdr.segments := rfl
                   exact finishSegments.trans (cdrPost.segments.trans
                     ((gc_cdr_segments afterCar).trans (carPost.segments.trans (gc_enter_segment_frame test))))
