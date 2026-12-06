@@ -38,8 +38,13 @@ theorem get_object_token_atom_caller_return {semantic : AssemblyLisp.EvalState}
     simp at length
   have actualZero : readByteReg middle .bh=0 := by
     simpa only [readByteReg,branch.frame.registers] using zero
+  have boundary : internCallerBoundary middle = internCallerBoundary returned := by
+    funext current
+    unfold internCallerBoundary
+    rw [branch.frame.registers]
   have actualRun : BiosExecutionUntil (internCallerBoundary middle) count middle out world after events := by
-    simpa only [internCallerBoundary,branch.frame.registers] using run
+    rw [boundary]
+    exact run
   obtain ⟨post,worldSame,eventSame⟩ := intern_procedure_caller_return branch.representation branch.token branch.symbols
     nonempty indices.1 indices.2.1 indices.2.2.1 branch.code entry
     (by simpa only [branch.frame.segments] using es) (branch.frame.direction.trans forward) actualZero
