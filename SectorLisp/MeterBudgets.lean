@@ -30,7 +30,7 @@ theorem prefix_frontier_bound {st st1 : State} {h h1 : Lisp.State} {meter : Mete
 theorem budget_seq_right {st st1 : State} {h h1 : Lisp.State} {a b : Meter}
     (matched : Matches st h) (matched1 : Matches st1 h1) (within : Within st.cx a st1.cx)
     (budget : Budget h (seq a b)) : Budget h1 b := by
-  have prefix := prefix_frontier_bound matched matched1 within
+  have priorFrontier :=  prefix_frontier_bound matched matched1 within
   change h.next + (a.allocations + b.allocations) ≤ 8192 at budget
   unfold Budget
   omega
