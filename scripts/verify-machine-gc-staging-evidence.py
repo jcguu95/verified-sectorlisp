@@ -54,7 +54,7 @@ for a in archive['artifacts']:
     data=subprocess.check_output(['git','show',main['repo_head']+':'+a['source_path']],cwd=root)
     assert hashlib.sha256(data).hexdigest()==a['source_sha256']
 mainRecords=next(r for r in records if r['job_id']==archive['main_job'])['declarations']
-assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':5}[prefix]
+assert len(mainRecords)=={'machine-gc-staging':18,'machine-gc-stack':17,'machine-runtime-code':8,'machine-gc-enter':8,'machine-gc-frames':6}[prefix]
 (root/('evidence/'+prefix+'-axiom-audit.json')).write_text(json.dumps(records,indent=2)+'\n')
 report={'fixed_binary_sha256':sha(root/'machine/sectorlisp.bin'),
 'current_import_closure_verified':True,'archived_artifacts':len(records),
