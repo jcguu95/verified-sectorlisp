@@ -71,9 +71,11 @@ private theorem candidate_compare_actual_registers {st out : State}
 def internCandidateJump (st : State) :=
   RuntimeCore.execute false (.jumpRelative (BitVec.ofNat 16 65514)) 2 st
 
-private theorem candidate_jump_data_frame (st : State) :
-    (internCandidateJump st).regs = st.regs ∧ (internCandidateJump st).memory = st.memory ∧
-    (internCandidateJump st).segments = st.segments ∧ (internCandidateJump st).flags = st.flags :=
+private theorem candidate_jump_data_frame (st : State) (displacement : Word) :
+    (RuntimeCore.execute false (.jumpRelative displacement) 2 st).regs = st.regs ∧
+    (RuntimeCore.execute false (.jumpRelative displacement) 2 st).memory = st.memory ∧
+    (RuntimeCore.execute false (.jumpRelative displacement) 2 st).segments = st.segments ∧
+    (RuntimeCore.execute false (.jumpRelative displacement) 2 st).flags = st.flags :=
   ⟨rfl,rfl,rfl,rfl⟩
 
 /-- The actual short JMP217 returns to the candidate loop at197, preserving
@@ -194,7 +196,7 @@ theorem intern_candidate_skip_execution {st : State} {scratch symbol : Nat}
           rw [scannedPost.memory,scannedPost.segments]
           exact preparedCode
         have jump := intern_candidate_jump_execution scanCode scannedPost.entry world
-        have jumpFrame := candidate_jump_data_frame scanned
+        have jumpFrame := candidate_jump_data_frame scanned (BitVec.ofNat 16 65514)
         refine ⟨jump.2.2.1,(congrFun jumpFrame.1 .di).trans nextDestination,?_,?_,
           jumpFrame.2.1.trans (scannedPost.memory.trans preparedMemory),
           jumpFrame.2.2.1.trans (scannedPost.segments.trans preparedSegments),
