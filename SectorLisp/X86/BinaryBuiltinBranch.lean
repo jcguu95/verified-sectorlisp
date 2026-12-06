@@ -5,10 +5,20 @@ namespace SectorLisp.X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
 
+private theorem binary_ip_frame (st : State) (target : Word) : PairlisControlFrame st (setIp st target) :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+private theorem binary_compare_frame (st : State) (value : Byte) (target : Word) :
+    PairlisControlFrame st (byteAluData (setIp st target) .cmp .al value) := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+private theorem binary_branch_data_frame (st : State) (condition : Condition) (offset : Word) (length : Nat) :
+    PairlisControlFrame st (execute (.branch condition offset) length st) := by
+  simp only [execute]
+  split <;> exact binary_ip_frame st _
+
 private theorem binary_builtin_site_frame (site : CdrBranchSite) (st : State) :
     PairlisControlFrame st (RuntimeCore.execute false (builtinSiteInstruction (cdrBranchSite site)) 2 st) := by
-  cases site <;> simp only [cdrBranchSite,builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  all_goals first | exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩ | (split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩)
+  cases site <;> first | exact binary_compare_frame st _ _ | exact binary_branch_data_frame st _ _ _
 
 private theorem binary_builtin_frame1 (st : State) : PairlisControlFrame st (cdrBranch1 st) :=
   binary_builtin_site_frame .printCompare st
@@ -91,35 +101,35 @@ theorem binary_builtin_ips {st : State} {symbol : Nat} (word : st.regs .ax = enc
   have ip1 : (cdrBranch1 st).ip = 262 := by
     unfold cdrBranch1
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [entry] <;> decide
+    rw [entry] <;> simp [byteAluData,setIp] <;> decide
   have ip2 : (cdrBranch2 st).ip = 264 := by
     unfold cdrBranch2
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero1,setIp]
-    rw [ip1] <;> decide
+    rw [ip1] <;> simp [byteAluData,setIp] <;> decide
   have ip3 : (cdrBranch3 st).ip = 266 := by
     unfold cdrBranch3
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [ip2] <;> decide
+    rw [ip2] <;> simp [byteAluData,setIp] <;> decide
   have ip4 : (cdrBranch4 st).ip = 268 := by
     unfold cdrBranch4
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero3,setIp]
-    rw [ip3] <;> decide
+    rw [ip3] <;> simp [byteAluData,setIp] <;> decide
   have ip5 : (cdrBranch5 st).ip = 270 := by
     unfold cdrBranch5
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [ip4] <;> decide
+    rw [ip4] <;> simp [byteAluData,setIp] <;> decide
   have ip6 : (cdrBranch6 st).ip = 272 := by
     unfold cdrBranch6
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,zero5,setIp]
-    rw [ip5] <;> decide
+    rw [ip5] <;> simp [byteAluData,setIp] <;> decide
   have ip7 : (cdrBranch7 st).ip = 274 := by
     unfold cdrBranch7
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,setIp]
-    rw [ip6] <;> decide
+    rw [ip6] <;> simp [byteAluData,setIp] <;> decide
   have ip8 : (cdrBranch8 st).ip = 276 := by
     unfold cdrBranch8
     simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute,conditionHolds,carry7,setIp]
-    rw [ip7] <;> decide
+    rw [ip7] <;> simp [byteAluData,setIp] <;> decide
   exact ⟨ip1,ip2,ip3,ip4,ip5,ip6,ip7,ip8⟩
 
 /-- The eight comparisons/branches retain all registers, actual caller bytes
