@@ -50,11 +50,12 @@ theorem get_token_loop_dispatch_execution {st : State} (code : RuntimeCodeLoaded
     rw [compareIp]
     by_cases space : (readByteReg st .dl).toNat≤32 <;> simp [space,setIp]
   have branchFrame := token_loop_branch_frame (getTokenLoopSpace st) (BitVec.ofNat 16 2)
+  have branchRegisters : (getTokenLoopSkip st).regs=(getTokenLoopLook st).regs := branchFrame.2.2.1
   have lookRegisters : ∀ reg, reg ≠ .ax → (getTokenLoopLook st).regs reg=st.regs reg := by
     intro reg apart
     exact writeByteReg_other_word st .al _ reg apart
   have post : GetTokenLoopDispatchPost st (getTokenLoopSkip st) :=
-    ⟨target,by unfold readByteReg; rw [branchFrame.2.2.1]; exact character,
+    ⟨target,by unfold readByteReg; rw [branchRegisters]; exact character,
       congrFun branchFrame.2.2.1 .ax,branchFrame.1,branchFrame.2.1,
       (fun reg apart => (congrFun branchFrame.2.2.1 reg).trans (lookRegisters reg apart)),
       congrArg (fun flags => flags.direction) branchFrame.2.2.2,
@@ -76,18 +77,21 @@ theorem get_token_loop_dispatch_execution {st : State} (code : RuntimeCodeLoaded
     | succ first tail =>
       obtain ⟨firstAux,same⟩ := get_token_site_actual code .look entry first
       have fixed : RuntimeCore.execute firstAux (getTokenSiteInstruction .look) 2 st=getTokenLoopLook st := rfl
+      simp only [getTokenSiteLength] at same
       rw [fixed] at same
       cases same
       cases tail with
       | succ second rest =>
         obtain ⟨secondAux,same⟩ := get_token_site_actual lookCode .space lookIp second
         have fixed : RuntimeCore.execute secondAux (getTokenSiteInstruction .space) 2 (getTokenLoopLook st)=getTokenLoopSpace st := rfl
+        simp only [getTokenSiteLength] at same
         rw [fixed] at same
         cases same
         cases rest with
         | succ third final =>
           obtain ⟨thirdAux,same⟩ := get_token_site_actual compareCode .skip compareIp third
           have fixed : RuntimeCore.execute thirdAux (getTokenSiteInstruction .skip) 2 (getTokenLoopSpace st)=getTokenLoopSkip st := rfl
+          simp only [getTokenSiteLength] at same
           rw [fixed] at same
           cases final
           exact same
