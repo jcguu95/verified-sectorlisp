@@ -153,10 +153,10 @@ theorem print_eq_direct_services :
   constructor
   · have first := BiosService.teletype (entered := printEqDirectFirstEntered)
       (exited := printEqDirectFirstEntered) printEqFixtureWorld (by decide)
-    simpa only [print_eq_direct_requests.1,printEqFixtureWorld,printEqDirectWorld1] using first
+    simpa only [print_eq_direct_requests.1,printEqFixtureWorld,printEqDirectWorld1,List.nil_append,List.cons_append] using first
   · have second := BiosService.teletype (entered := printEqDirectSecondEntered)
       (exited := printEqDirectSecondEntered) printEqDirectWorld1 (by decide)
-    simpa only [print_eq_direct_requests.2,printEqDirectWorld1,printEqDirectWorld2] using second
+    simpa only [print_eq_direct_requests.2,printEqDirectWorld1,printEqDirectWorld2,List.nil_append,List.cons_append] using second
 
 /-- Both explicit unchanged service bodies have their real next opcode
 IRET at the initialized vector target. The full trace proves those IRET
