@@ -110,7 +110,7 @@ theorem intern_nul_scan_caller_prefix (length : Nat) {count : Nat} {original st 
         post.segments,post.direction,post.interrupt,post.trap⟩
     exact ⟨internScan2 st,remaining,by omega,observedPrefix,tail,result⟩
   | succ length ih =>
-    have nonzero : st.memory (physical (st.segments .es) (st.regs .di))≠0 := by
+    have nonzero : st.memory (physical (st.segments .es) (st.regs .di))≠BitVec.ofNat 8 0 := by
       simpa using bytes.body 0 (by omega)
     obtain ⟨remaining,equal,observedPrefix,tail,post⟩ := intern_scan_caller_step code entry forward zero active run
     have nextCode : RuntimeCodeLoaded (internScan2 st) := by
