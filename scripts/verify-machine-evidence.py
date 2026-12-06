@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from machine_evidence import verify_historical
 
 root = Path(__file__).resolve().parents[1]
 def sha(path):
@@ -56,8 +57,7 @@ records=[]
 for job in jobs:
     r=read('evidence/'+job+'-receipt.json')
     assert r['state']=='succeeded' and r['exit_code']==0
-    assert sha(root/r['source_path'])==r['source_sha256']
-    assert sha(root/r['artifact_path'])==r['artifact_sha256']
+    verify_historical(r, 'machine-core-artifact-archive.json')
     path=root/('evidence/'+job+'-log.log')
     assert sha(path)==r['output_sha256']
     assert 'sorryAx' not in path.read_text()

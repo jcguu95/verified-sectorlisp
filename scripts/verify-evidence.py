@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from machine_evidence import verify_historical, ARCHIVES
 
 root = Path(__file__).resolve().parents[1]
 def sha(path):
@@ -39,9 +40,12 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'machine-heap-rep-r1-v2', 'machine-heap-rep-audit-r1-v1']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
-    assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
-    artifact = root / row['artifact_path']
-    assert sha(artifact) == row['artifact_sha256'], name + ' artifact'
+    if name in ARCHIVES:
+        verify_historical(row, ARCHIVES[name])
+    else:
+        assert sha(root / row['source_path']) == row['source_sha256'], name + ' source'
+        artifact = root / row['artifact_path']
+        assert sha(artifact) == row['artifact_sha256'], name + ' artifact'
     log = root / 'evidence' / (name + '-log.log')
     assert sha(log) == row['output_sha256'], name + ' log'
     text = log.read_text()

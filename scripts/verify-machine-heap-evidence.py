@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from machine_evidence import verify_historical, historical_source
 
 root = Path(__file__).resolve().parents[1]
 def sha(path):
@@ -22,8 +23,7 @@ records = []
 for job in jobs:
     r = read('evidence/'+job+'-receipt.json')
     assert r['state']=='succeeded' and r['exit_code']==0
-    assert sha(root/r['source_path'])==r['source_sha256']
-    assert sha(root/r['artifact_path'])==r['artifact_sha256']
+    source_text = verify_historical(r, 'machine-heap-artifact-archive.json')
     path = root/('evidence/'+job+'-log.log')
     assert sha(path)==r['output_sha256']
     text = path.read_text()
@@ -34,7 +34,7 @@ for job in jobs:
         axioms=groups[0].split(', ') if groups else []
         assert set(axioms)<=allowed
         declarations.append({'theorem':theorem,'axioms':axioms})
-    requested=re.findall(r'^#print axioms (\S+)$',(root/r['source_path']).read_text(),re.M)
+    requested=re.findall(r'^#print axioms (\S+)$',source_text,re.M)
     assert requested==[d['theorem'] for d in declarations] and requested
     records.append({'job_id':job,'receipt_repo_head':r['repo_head'],
         'source_sha256':r['source_sha256'],'artifact_sha256':r['artifact_sha256'],
@@ -44,7 +44,7 @@ assert {a['job_id'] for a in saved['artifacts']}==set(jobs+imports)
 for item in saved['artifacts']:
     r=read('evidence/'+item['job_id']+'-receipt.json')
     assert sha(root/item['path'])==item['sha256']==r['artifact_sha256']
-    assert sha(root/r['source_path'])==r['source_sha256']
+    historical_source(r)
 bundle=saved['source_bundle']
 assert sha(root/bundle['path'])==bundle['sha256']
 assert subprocess.check_output(['git','bundle','list-heads',bundle['path']],cwd=root,text=True).strip()==bundle['heads']
