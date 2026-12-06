@@ -10,7 +10,8 @@ private theorem evcon_first_byte_frame {st : State} (ss : st.segments .ss = 0x7c
     {address : Address} (outside : address.toNat < 31744+((st.regs .sp).toNat-4) ∨
       31744+(st.regs .sp).toNat ≤ address.toNat) :
     (evconPrep1 st).memory address = st.memory address := by
-  have offset := word_decrement_toNat (st.regs .sp) 2 (by omega)
+  have offset : (st.regs .sp-2).toNat = (st.regs .sp).toNat-2 :=
+    word_decrement_toNat (st.regs .sp) 2 (by omega)
   have point : (physical (st.segments .ss) (st.regs .sp-2)).toNat = 31744+((st.regs .sp).toNat-2) := by
     rw [ss,physical_boot_toNat,offset]
   change write16 st.memory (physical (st.segments .ss) (st.regs .sp-2)) (st.regs .di) address = st.memory address
@@ -27,7 +28,7 @@ theorem evcon_push_eval_memory {semantic : AssemblyLisp.EvalState} {st : State}
       symbol+3 < (st.regs .sp).toNat-4) : EvalMemoryRep semantic (evconPrep1 st) := by
   have layout : StackWordLayout st (st.regs .sp-2) := stack_decrement_layout cs ss 2 (by omega) upper
   refine ⟨pairlis_push_heap rep.heap layout (.reg .di) 1,?_,rep.cache⟩
-  apply atomic_fields_frame rep.atomic rep.heap.ds rfl ?_
+  refine atomic_fields_frame (after := evconPrep1 st) rep.atomic rep.heap.ds rfl ?_ ?_
   · intro symbol car cdr found distance bounded
     have bound := (rep.atomic symbol car cdr found).1
     have below := atomicBelow symbol car cdr found
@@ -52,7 +53,7 @@ theorem evcon_prep_eval_memory {semantic : AssemblyLisp.EvalState} {st : State}
   have execution := evcon_prep_execution rep.heap loaded entry cs ss lower upper
   have frame := evcon_prep_frame st
   refine ⟨execution.2.2.1,?_,frame.2.2.2.2.2.1.trans rep.cache⟩
-  apply atomic_fields_frame rep.atomic rep.heap.ds (congrFun frame.2.2.2.2.2.2.1 .ds) ?_
+  refine atomic_fields_frame (after := evconPrep4 st) rep.atomic rep.heap.ds (congrFun frame.2.2.2.2.2.2.1 .ds) ?_ ?_
   · intro symbol car cdr found distance bounded
     have bound := (rep.atomic symbol car cdr found).1
     have below := atomicBelow symbol car cdr found
@@ -71,8 +72,10 @@ identity is the original DI value, independently of what predicate Eval does. -/
 theorem evcon_prep_saved_clauses {st : State} (entry : st.ip = 390) (ss : st.segments .ss = 0x7c0)
     (lower : 516 ≤ (st.regs .sp).toNat) (upper : (st.regs .sp).toNat+1 < 32768) :
     loadWord (evconPrep4 st) .ss (st.regs .sp-2) = st.regs .di := by
-  have firstOffset := word_decrement_toNat (st.regs .sp) 2 (by omega)
-  have secondOffset := word_decrement_toNat (st.regs .sp-2) 2 (by rw [firstOffset]; omega)
+  have firstOffset : (st.regs .sp-2).toNat = (st.regs .sp).toNat-2 :=
+    word_decrement_toNat (st.regs .sp) 2 (by omega)
+  have secondOffset : (st.regs .sp-2-2).toNat = (st.regs .sp-2).toNat-2 :=
+    word_decrement_toNat (st.regs .sp-2) 2 (by rw [firstOffset]; omega)
   have first : (physical (st.segments .ss) (st.regs .sp-2)).toNat = 31744+((st.regs .sp).toNat-2) := by
     rw [ss,physical_boot_toNat,firstOffset]
   have second : (physical (st.segments .ss) (st.regs .sp-2-2)).toNat = 31744+((st.regs .sp).toNat-4) := by
@@ -92,16 +95,16 @@ theorem evcon_prep_predicate_read (st : State) :
     (evconPrep4 st).regs .ax = loadWord (evconPrep1 st) .ds
       (loadWord (evconPrep1 st) .ds (st.regs .di)) := by
   simp [evconPrep2,evconPrep3,evconPrep4,FullCore.execute,SectorLisp.X86.execute,lodswData,
-    readOperand,writeOperand,effectiveOffset,setReg,setIp]
+    readOperand,writeOperand,effectiveOffset,setReg,setIp,storeWord,setMemory,loadWord,evconPrep1]
 
-structure EvconPredicatePre (semantic : AssemblyLisp.EvalState) (before out : State) (clauses test : Ptr) : Prop where
+structure EvconPredicatePre (semantic : AssemblyLisp.EvalState) (before out : State) (clausesPtr test : Ptr) : Prop where
   representation : EvalMemoryRep semantic out
   code : RuntimeCodeLoaded out
   entry : out.ip = 409
   predicate : out.regs .ax = encodePtr test
   predicateBound : PtrInHeap semantic.data.next test
-  clauses : out.regs .di = encodePtr clauses
-  savedClauses : loadWord out .ss (before.regs .sp-2) = encodePtr clauses
+  clauses : out.regs .di = encodePtr clausesPtr
+  savedClauses : loadWord out .ss (before.regs .sp-2) = encodePtr clausesPtr
   returnWord : loadWord out .ss (out.regs .sp) = 397
   stack : out.regs .sp = before.regs .sp-2-2
   environment : out.regs .dx = before.regs .dx
