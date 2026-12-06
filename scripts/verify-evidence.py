@@ -40,7 +40,8 @@ for name in ['gc-model-v1', 'executable-copy-v1', 'copy-resources-v2', 'c-word-m
              'machine-heap-rep-r1-v2', 'machine-heap-rep-audit-r1-v1',
              'machine-gc-core-r1-v1', 'machine-gc-loaded-r1-v1',
              'machine-gc-cons-r1-v1', 'machine-gc-heap-r1-v1',
-             'machine-gc-stop-r1-v3', 'machine-gc-audit-r1-v1']:
+             'machine-gc-stop-r1-v3', 'machine-gc-audit-r1-v1',
+             'machine-gc-staging-r1-v2', 'machine-gc-stack-r1-v2']:
     row = json.loads((root / 'evidence' / (name + '-receipt.json')).read_text())
     assert row['state'] == 'succeeded' and row['exit_code'] == 0, name
     if name in ARCHIVES:
@@ -89,6 +90,10 @@ verify_axiom_audit('machine-gc-axiom-audit.json', {
     'machine-gc-core-r1-v1', 'machine-gc-loaded-r1-v1',
     'machine-gc-cons-r1-v1', 'machine-gc-heap-r1-v1',
     'machine-gc-stop-r1-v3', 'machine-gc-audit-r1-v1'})
+for prefix in ['machine-gc-staging', 'machine-gc-stack']:
+    phase_archive = json.loads((root / 'evidence' / (prefix + '-artifact-archive.json')).read_text())
+    verify_axiom_audit(prefix + '-axiom-audit.json', {a['job_id'] for a in phase_archive['artifacts']})
+
 verify_axiom_audit('gc-policy-int32-axiom-audit.json', {
     'gc-policy-r1-v2', 'gc-int32-r1-v1', 'gc-finite-r1-v2', 'gc-finite-audit-r1-v1'})
 verify_axiom_audit('eval-heap-axiom-audit.json', {
@@ -257,6 +262,10 @@ report = {'isolated_recovery_verified': True, 'interactive_wordmove_proof_verifi
           'machine_gc_atom_old_cell_four_steps_kernel_checked': True,
           'machine_gc_branch_derived_from_lisp_encoding': True,
           'machine_gc_return_word_bounds_kernel_checked': True,
+          'machine_staged_gc_heap_cons_refinement_verified': True,
+          'machine_gc_adjustment_tail_three_steps_kernel_checked': True,
+          'machine_gc_stack_store_heap_code_frames_derived': True,
+          'machine_gc_push_call_heap_code_preservation_kernel_checked': True,
           'machine_recursive_gc_refinement_verified': False,
           'machine_forward_byte_move_refinement_verified': False,
           'machine_architectural_specification_audited': False,

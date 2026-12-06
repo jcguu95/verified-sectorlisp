@@ -112,3 +112,10 @@ and preserves the heap and memory under explicit return-stack bounds.
 Earlier machine audits describe their immutable source revisions. Recursive GC,
 forward byte compaction, the remaining instruction subset, evaluator and
 environment obligations remain open.
+
+`X86/GcStaging` now preserves source/scratch pointer formats through actual Cons
+and proves the fetched SUB/ADD/RET adjustment tail. `X86/GcStack` derives stack
+store separation and heap/code frames for actual PUSH/CALL. Their retained
+evidence is checked by `scripts/verify-machine-gc-staging-evidence.py` (default
+staging phase; pass `machine-gc-stack` for stack proofs). Recursive composition,
+forward byte compaction and complete GC/evaluator refinement remain open.
