@@ -146,7 +146,8 @@ theorem print_head_resources {context : PrintContext} {semantic : AssemblyLisp.E
       have old := original.2
       omega
   have sameAl : readByteReg (printListHeadCall before) .al=readByteReg before .al := by
-    unfold readByteReg
+    change BitVec.ofNat 8 (((printListHeadCall before).regs .ax).toNat/1)=
+      BitVec.ofNat 8 ((before.regs .ax).toNat/1)
     rw [registers.2.2.1 .ax (by decide) (by decide)]
   have pair : printRegistersOf middle=putCharacter (printRegistersOf before) (readByteReg before .al) := by
     rw [separator.pair,sameAl]
