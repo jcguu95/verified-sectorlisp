@@ -1224,6 +1224,7 @@ b0e2c4801e8449eb7af8557114c8168fadf99de782263c6a68997e57a66ae911  .lake/build/li
 efa2a99008d9ea71857bf1583cf4c17b154301d6991eea4be2f1629e4de54661  .lake/build/lib/lean/SectorLisp/X86/PrintAtomProcedure.olean
 6c5bf65cfafce4d6581e121a0daf7c6694c9135b75c4cf5c318818830dbaa1ff  .lake/build/lib/lean/SectorLisp/X86/PrintAtomReturn.olean
 9050f38e80e34eb244d2b4b8f578cbe060b9c4130cdc46c9862798af1347b0d7  .lake/build/lib/lean/SectorLisp/X86/PrintAtomSites.olean
+fe9c6e79bdf39efaa2f22d29ab22d855438cf5566073f272a204c9bb8322013b  .lake/build/lib/lean/SectorLisp/X86/PrintBuiltinEntryBios.olean
 1c22bede6d858df8a53a04e46a03f9352af6f7d25c14b6f57efc6cb6a1a42536  .lake/build/lib/lean/SectorLisp/X86/PrintCellEntry.olean
 0ecdc3de90ffc576fa38b52f9ff4195e90db3b6b553a811046f8e503eab8e239  .lake/build/lib/lean/SectorLisp/X86/PrintCharacterBios.olean
 c0ab3588e22c983d20bdc3d23a172eb2ed4a86164e798296571d636a8bd84069  .lake/build/lib/lean/SectorLisp/X86/PrintCharacterResources.olean
