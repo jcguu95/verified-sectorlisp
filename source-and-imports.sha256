@@ -1035,6 +1035,7 @@ a62dd4e20703c5d35cc9f66f00e223fb06dea469ade52f23647e4b5666894942  .lake/build/li
 4d05e1308b9ef3f862f072cfffa9fbd4f7c0aef5bb718394514c11f80ec13d06  .lake/build/lib/lean/SectorLisp/X86/TokenIterationEvents.olean
 8185feee889c8917e3e42ac953953fd795da540c97ab8df912a9f2f9254072ad  .lake/build/lib/lean/SectorLisp/X86/TokenScanBounds.olean
 576fe8a19a857cbed4cebc55364dffe776f732d85689e19b91e838b8735f6e09  .lake/build/lib/lean/SectorLisp/X86/TokenScanControl.olean
+37e0a10fe9703caeccbd58b48bd90337ac88d7dabbc4464b16a4d428a7c3494e  .lake/build/lib/lean/SectorLisp/X86/TokenScanDelimiter.olean
 469bbbbd8c06c41b75b6d5a323c1e88d1447b78931ded8f6e049ad6f75f42bb3  .lake/build/lib/lean/SectorLisp/X86/TokenScanEvents.olean
 367b9defb0ab864d52c168270efca31c3327603c2948bd4105079520ea5c7636  .lake/build/lib/lean/SectorLisp/X86/TokenScanFirmware.olean
 decef00a6fd67dd25b59a946b21e67f6dbc0f6cd39659984e09f3ee044a659fe  .lake/build/lib/lean/SectorLisp/X86/TokenScanLexeme.olean
