@@ -90,6 +90,7 @@ theorem apply_print_observed_first_return (environment : PrintFirmwareAssumption
       PrintRegisters.mk (BitVec.ofNat 16 28) (encodePtr callerEnvironment) := by
     unfold printRegistersOf
     rw [entryPost.registers .ax (by decide),entryPost.registers .dx (by decide),operatorWord,environmentWord]
+    exact congrArg (fun ax => PrintRegisters.mk ax (encodePtr callerEnvironment)) (by decide)
   have printerObserved : BiosExecutionUntil
       (fun current => ((printBuiltinEntry auxiliary before).regs .sp).toNat<(current.regs .sp).toNat)
       remaining (printBuiltinEntry auxiliary before) out semantic.world after events := by
