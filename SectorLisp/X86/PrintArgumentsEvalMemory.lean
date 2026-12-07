@@ -104,7 +104,9 @@ theorem print_arguments_apply_post {context : PrintContext} {reserve : Nat}
     (resultWord : registers.ax=encodePtr result) (resultBound : PtrInHeap semantic.data.next result) :
     ApplyProcedurePost semantic (printedState semantic requests) before out result := by
   have represented := print_arguments_eval_memory rep post upper fields
-  refine ⟨represented,post.code,(congrArg PrintRegisters.ax post.pair).trans resultWord,
+  have printedRep : EvalMemoryRep (printedState semantic requests) out :=
+    ⟨represented.heap,represented.atomic,represented.cache⟩
+  refine ⟨printedRep,post.code,(congrArg PrintRegisters.ax post.pair).trans resultWord,
     resultBound,post.returned,post.stack,
     post.registers .bx (by decide) (by decide) (by decide) (by decide) (by decide),
     post.segments,post.direction,post.interrupt,post.trap,?_,Nat.le_refl _,?_⟩
