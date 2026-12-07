@@ -84,8 +84,9 @@ theorem print_head_observed_segment (environment : PrintFirmwareAssumptions)
   have childEndpoint : (middle.regs .sp).toNat<(finalOut.regs .sp).toNat := by
     have stopped := bios_until_stopped afterSeparator
     have beyond : ceiling<(finalOut.regs .sp).toNat := by
-      by_contra within
-      exact excluded finalOut (by omega) stopped
+      by_cases within : (finalOut.regs .sp).toNat≤ceiling
+      · exact False.elim (excluded finalOut within stopped)
+      · omega
     omega
   obtain ⟨childCount,remaining,headState,headWorld,childEvents,tailEvents,
     childCost,childPartition,childRun,childGuarded,remainder⟩ := bios_until_first_cut
@@ -102,6 +103,7 @@ theorem print_head_observed_segment (environment : PrintFirmwareAssumptions)
     lower resources.upper source resources.bx headMinimum prefixSound separator childSound childPost
   have sameAl : readByteReg (printListHeadCall before) .al=readByteReg before .al := by
     unfold readByteReg
+    simp only [byteRegWord,byteRegHigh]
     rw [headFrame.2.2.1 .ax (by decide) (by decide)]
   have headEventsSound : separatorEvents++childEvents=
       (characterRequests context (readByteReg before .al)++headRequests).map BiosEvent.teletype := by
