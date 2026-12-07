@@ -835,6 +835,7 @@ b0d996e97af5c5e3f0186b42ed87e82cfdb55f990132c3f0b43973e1f311a700  .lake/build/li
 fd9314c3eab470bd46c9932c8ab56cf53eba80d461707e3dcfa323e52cc7c787  .lake/build/lib/lean/SectorLisp/X86/BuiltinApplyFrame.olean
 197f25f36ffb778dc6be5da87f789570db673a1a317d0ff218eecff002851d93  .lake/build/lib/lean/SectorLisp/X86/BuiltinControlFrame.olean
 857b831bc530e89f9e09b72ab7192e542c664c03ba546ead6f7a266cd45c4a9e  .lake/build/lib/lean/SectorLisp/X86/BuiltinHeader.olean
+6ff5add58e4347bb5804412f884c792009adb4f87b4c6a464203edbeb8c130ca  .lake/build/lib/lean/SectorLisp/X86/BuiltinHeaderObserved.olean
 e03b27a779e1d13b60001a77705f0fe4db14120c2cbdf7c29ee120e883592ba9  .lake/build/lib/lean/SectorLisp/X86/BuiltinMachine.olean
 a516af871cb730ab18d44600ce0b3b25b4a94e62118b475f1a21774e71e7642a  .lake/build/lib/lean/SectorLisp/X86/BuiltinReturnPost.olean
 d481746f0ce29c53812559ba4b3b726336997582be74e29766bf9bb4d39a6dfc  .lake/build/lib/lean/SectorLisp/X86/BuiltinRuntime.olean
