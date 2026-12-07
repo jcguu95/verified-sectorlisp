@@ -772,6 +772,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/GcSymbolBoundary.olean": "399af51308eba2c83a66deace4a3368cfe97bfe3d9483de74cd8a05f7f69d6e8",
     ".lake/build/lib/lean/SectorLisp/X86/GetListSites.olean": "e45c3a42a2d818edfed80106bd1926c1ad3e519bd2ac9642fa8dd2aefb84dbe3",
     ".lake/build/lib/lean/SectorLisp/X86/GetListTokenCallSite.olean": "7c2f4e97ee3996e407354a17722c91195df5a6433148882b8fee759ec01417b4",
+    ".lake/build/lib/lean/SectorLisp/X86/GetListTokenEntryResources.olean": "c622848b6dba8fcef1b8c4d6cfbbc7210c2f7bf4bb49089eef077247f358bb32",
     ".lake/build/lib/lean/SectorLisp/X86/GetListTokenPrelude.olean": "ad208fb5131451656caff7fdb11ba17a32a1752bac97f2b3f55e435a7bb81969",
     ".lake/build/lib/lean/SectorLisp/X86/GetObjectAtomForward.olean": "df5c2c41a01acc1d530cebae93df5b9fb919d97e0ea90c199d91a20f3c2ca32f",
     ".lake/build/lib/lean/SectorLisp/X86/GetObjectAtomProcedure.olean": "8d3195d4b90bf47e5d71cb3d6441ea275fcc4019b3d42c46c52f7181d27b9666",
