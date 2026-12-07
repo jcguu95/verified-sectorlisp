@@ -554,6 +554,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionInversion.olean": "a539d1ed4b0616d00f1ec217c883da184f6a00fc5bbe385661d036c2613c7954",
     ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionPrefix.olean": "51d9873e592dd879c8f5ffaf61add04e08277b4122fce2394e06c9eebf4c5373",
     ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionUntil.olean": "5ac8aa25e0a354c5746259c6360bbab7c007214d527377860bb4b8d15ee1b7a1",
+    ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionUntilCut.olean": "3b0d07e0a775cd3c2ca9a05cc38d4191cde230b941b3737a0d399efc3ec7a612",
     ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionUntilInversion.olean": "f9c9bc58df0f34f264b600b3780837739b6d55c96418d19948956923923bdc08",
     ".lake/build/lib/lean/SectorLisp/X86/BiosFirmwarePrefix.olean": "7138f0ba9cb64d09d217d629721c9c3a655e346330188cd4097db0ef24e93920",
     ".lake/build/lib/lean/SectorLisp/X86/BiosFirmwareWitness.olean": "b0d996e97af5c5e3f0186b42ed87e82cfdb55f990132c3f0b43973e1f311a700",
