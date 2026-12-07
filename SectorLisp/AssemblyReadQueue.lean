@@ -29,7 +29,7 @@ theorem reader_queue_frame_trans {st middle out : ReaderState}
 theorem reader_queue_frame_scan {context : ReaderContext} {st : ReaderState} {result : X86.TokenScanResult}
     (observed : X86.scanToken st.pending [] st.eval.world.keys=some result) :
     ReaderQueueFrame st (scanState context st result) := by
-  have progress := scan_state_queue observed
+  have progress := scan_state_queue (context := context) observed
   exact ⟨result.consumed,progress.2.1,progress.2.2⟩
 
 macro "reader_queue_branches" : tactic => `(tactic| (
