@@ -1,3 +1,4 @@
+import SectorLisp.X86.BiosExecutionPrefix
 import SectorLisp.X86.GetTokenReturn
 import SectorLisp.X86.GetTokenUntilHeads
 import SectorLisp.X86.InternCallerGuards
