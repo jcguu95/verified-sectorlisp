@@ -27,7 +27,7 @@ theorem reader_resources_scan {context : ReaderContext} {initial finalState : Re
     (observed : X86.scanToken initial.pending [] initial.eval.world.keys=some result)
     (resources : ReaderResources initial finalState sp budget) (smaller : continuationBudget≤budget) :
     ReaderResources (scanState context initial result) finalState sp continuationBudget := by
-  have queue := reader_queue_length (reader_queue_frame_scan observed)
+  have queue := reader_queue_length (reader_queue_frame_scan (context := context) observed)
   have scratch : ReaderScratchBudget (scanState context initial result) finalState := by
     have bound := resources.scratch
     unfold ReaderScratchBudget at bound ⊢
@@ -55,7 +55,7 @@ theorem reader_resources_list_children {context : ReaderContext}
   have headHeap := read_object_heap_frame headSemantic
   have tailHeap := read_list_heap_frame tailSemantic
   have allocatedHeap := reader_heap_frame_alloc tailState head tail
-  have headToFinal := tailHeap.1.trans allocatedHeap.1
+  have headToFinal := Nat.le_trans tailHeap.1 allocatedHeap.1
   have names := read_list_name_frame tailSemantic
   have headToFinalNames : headState.finish≤(allocState tailState head tail).finish := names.1
   have headQueue := reader_queue_length (read_object_queue_frame headSemantic)
