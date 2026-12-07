@@ -34,7 +34,7 @@ theorem print_arguments_machine_forward (environment : PrintFirmwareEnvironment)
     have rawNonzero : before.regs .si ≠ 0 := by
       intro zero
       have same : encodePtr arguments=encodePtr (.atom 0) := marker.symm.trans zero
-      exact nonzero (encodePtr_injective resources.heap.capacity argumentsBound (by decide) same)
+      exact nonzero (encodePtr_injective resources.heap.capacity argumentsBound (by change 0 < 32768; decide) same)
     exact print_arguments_nonempty_execution environment object resources entry rawNonzero source firstBound pair auxiliary
 
 /-- Every old finite argument-printer derivation has a budget realizing
