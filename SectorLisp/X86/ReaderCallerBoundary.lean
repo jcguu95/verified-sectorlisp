@@ -24,7 +24,7 @@ theorem reader_caller_boundary_strict {original : State}
     omega
   · intro current stack
     rw [stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (original.regs .sp).toNat < ((original.regs .sp).toNat + 2) % 65536
     omega
 
 /-- The old exact-word boundary satisfies the same operational properties.
@@ -37,7 +37,7 @@ theorem reader_caller_boundary_exact {original : State}
   · intro current bounded stopped
     change current.regs .sp=original.regs .sp+2 at stopped
     rw [stopped] at bounded
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat] at bounded
+    change ((original.regs .sp).toNat + 2) % 65536 ≤ (original.regs .sp).toNat at bounded
     omega
   · intro current stack
     exact stack
@@ -47,7 +47,7 @@ with the operational properties. No caller outcome is assumed. -/
 theorem reader_caller_boundary_same_active {original current : State} {halt : State → Prop}
     (boundary : ReaderCallerBoundary original halt)
     (stack : current.regs .sp=original.regs .sp) : ¬halt current :=
-  boundary.active current (by rw [stack])
+  boundary.active current (by rw [stack]; exact Nat.le_refl _)
 
 /-- Actual non-wrapping CALL/saved-stack frames below the original SP give
 activity. Offset and non-wrapping facts remain duties of decoded prefixes. -/
