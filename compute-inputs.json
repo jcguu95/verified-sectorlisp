@@ -1222,6 +1222,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/ReadBuiltinEntryBios.olean": "c571c097db26eed7b6bf3a129581316c9b7c7c42a9107757db43650fa97def0d",
     ".lake/build/lib/lean/SectorLisp/X86/ReadMachineWholePrefix.olean": "4408edfb8ea7f76175ad0e84e2a439b7fee468f2459238961cd7365fd488b275",
     ".lake/build/lib/lean/SectorLisp/X86/ReaderCallSpareBytes.olean": "6a1702a5a0d1e1c4bb782e1e63f1fd855087ae6d3d57b69f41bc3f08b601c9d8",
+    ".lake/build/lib/lean/SectorLisp/X86/ReaderCallerBoundary.olean": "3120c2a81d6c859a3fe6c88e145d6f4be018ed7ee556767e7a3e6b8c4d3f4e87",
     ".lake/build/lib/lean/SectorLisp/X86/ReaderListObservedGoal.olean": "a21146affddb81dba189d4e84e7fd128aa27f3e17f69b866ec3fd4f3d045dd60",
     ".lake/build/lib/lean/SectorLisp/X86/ReaderMachineConsBranch.olean": "5c08f5ccb7b9770e2f7b777b0972692861f35be4aa36b552fdce06fa5fa15fa1",
     ".lake/build/lib/lean/SectorLisp/X86/ReaderMachineEnvironment.olean": "6dacce40f6c533a1db6097a20590b67e36f621263b3bc307e6a99576f48061e8",
