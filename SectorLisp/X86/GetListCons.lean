@@ -8,7 +8,7 @@ set_option maxHeartbeats 32000000
 
 /-- The pinned302 JMP enters shared xCons239. Its following POP/Cons
 instructions are the same already-proved physical allocation procedure. -/
-def getListJoin (st : State) := setIp st (st.ip+2+BitVec.ofNat 16 65471)
+def getListJoin (st : State) := setIp st (st.ip+BitVec.ofNat 16 2+BitVec.ofNat 16 65471)
 
 private theorem get_list_join_execute (auxiliary : Bool) (st : State) :
     RuntimeCore.execute auxiliary (getListSiteInstruction .join) 2 st=getListJoin st := by
@@ -22,8 +22,10 @@ abbrev GetListConsPost (semantic : AssemblyLisp.EvalState) (before out : State) 
 
 private theorem get_list_join_rep {semantic : AssemblyLisp.EvalState} {st : State}
     (rep : EvalMemoryRep semantic st) : EvalMemoryRep semantic (getListJoin st) := by
-  refine ⟨?_,rep.atomic,rep.cache⟩
-  exact ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,rep.heap.encoded⟩
+  constructor
+  · exact ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,rep.heap.encoded⟩
+  · exact rep.atomic
+  · exact rep.cache
 
 private theorem get_list_cons_post_transport {semantic : AssemblyLisp.EvalState} {before out : State}
     {headValue tailValues : Ptr} (post : EvlisConsPost semantic (getListJoin before) out headValue tailValues) :
@@ -46,9 +48,10 @@ theorem get_list_cons_execution {semantic : AssemblyLisp.EvalState} {st : State}
       GetListConsPost semantic st (getListCons st) headValue tailValues ∧
       (∀ actual, ArchitectureCore.Steps 8 st actual → GetListConsPost semantic st actual headValue tailValues) := by
   have joinedRep := get_list_join_rep rep
-  have joinedCode : RuntimeCodeLoaded (getListJoin st) := code
+  have joinedCode : RuntimeCodeLoaded (getListJoin st) := by
+    simpa only [RuntimeCodeLoaded,getListJoin,setIp] using code
   have joinedEntry : (getListJoin st).ip=239 := by
-    change st.ip+2+BitVec.ofNat 16 65471=239
+    change st.ip+BitVec.ofNat 16 2+BitVec.ofNat 16 65471=239
     rw [entry]
     decide
   have suffix := evlis_cons_execution joinedRep savedHead tailWord headBound tailBound joinedCode joinedEntry
