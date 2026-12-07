@@ -1,4 +1,5 @@
 import SectorLisp.X86.RuntimeCallEntry
+import SectorLisp.X86.AssemblyHeapRep
 import SectorLisp.AssemblyConcreteHeapInvariant
 import SectorLisp.AssemblyConcreteNames
 import SectorLisp.AssemblyConcreteAtomicFrame
