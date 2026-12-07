@@ -11,7 +11,7 @@ private theorem bios_core_instruction_decode {st expected : State}
   have recognized := RuntimeCore.core_step_all_choices original false
   cases decoded : RuntimeCore.decode (fetch st) with
   | none => simp [RuntimeCore.stepWithAuxiliary,decoded] at recognized
-  | some pair => exact ⟨pair.1,pair.2,decoded⟩
+  | some pair => exact ⟨pair.1,pair.2,rfl⟩
 
 /-- Every raw observed prefix of a proved original-Core trace, at any count
 up to the trace length, is silent and remains on that exact trace. CPU
