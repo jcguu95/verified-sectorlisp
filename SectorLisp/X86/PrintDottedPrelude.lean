@@ -24,7 +24,7 @@ theorem print_dotted_registers (before : State) :
   refine ⟨rfl,rfl,?_,rfl,rfl⟩
   intro reg notAx notSp
   simp [printDottedCall,printDottedMove,printListSiteInstruction,RuntimeCore.execute,
-    execute,byteMoveData,writeByteLocation,readByteSource,writeByteReg,byteRegWord,
+    execute,byteMoveData,writeByteLocation,writeByteReg,byteRegWord,
     byteRegHigh,setReg,setIp,storeWord,setMemory,notAx,notSp]
 
 theorem print_dotted_character (before : State) :
@@ -115,7 +115,7 @@ theorem print_dotted_prelude_execution {before : State} {heap : Heap} {next : Na
     · intro address car cdr cell
       exact rep.encoded address car cdr cell
   have layout : StackWordLayout (printDottedMove before) ((printDottedMove before).regs .sp-2) :=
-    stack_decrement_layout cs ss 2 lower upper
+    stack_decrement_layout (st := printDottedMove before) cs ss 2 lower upper
   have callCode : RuntimeCodeLoaded (printDottedCall before) :=
     call_runtime_loaded moveCode layout (BitVec.ofNat 16 22) 3
   have callHeap : MachineHeap (printDottedCall before) heap next :=
