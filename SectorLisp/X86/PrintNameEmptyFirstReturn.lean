@@ -31,7 +31,7 @@ private theorem print_name_empty_post_at {context : PrintContext} {before : Stat
   have byteTrace := print_atom_byte_execution code entry direction auxiliary world
   have post := byteTrace.2.2
   have retIp : (printAtomByte auxiliary before).ip=179 := by
-    simpa only [nul,if_pos rfl] using post.entry
+    simpa only [nul,ite_true] using post.entry
   have retRun : BiosExecution 1 (printAtomByte auxiliary before)
       (execute .ret 1 (printAtomByte auxiliary before)) world world [] :=
     (print_atom_site_execution post.code .ret retIp false world).2
@@ -57,6 +57,7 @@ private theorem print_name_empty_post_at {context : PrintContext} {before : Stat
       nameRegisters [] (printRegistersOf before) := by
     change PrintRegisters.mk _ _=PrintRegisters.mk _ _
     rw [ax,dx]
+    rfl
   have bx : (execute .ret 1 (printAtomByte auxiliary before)).regs .bx=before.regs .bx :=
     (name_return_register _ .bx (by decide)).trans (post.registers .bx (by decide) (by decide))
   have registers : ∀ reg, reg ≠ .ax → reg ≠ .dx → reg ≠ .si → reg ≠ .sp →
@@ -99,7 +100,7 @@ theorem print_name_empty_observed_first_return {context : PrintContext} {before 
     rw [source]
     simpa using represented.terminator
   have retIp : (printAtomByte auxiliary before).ip=179 := by
-    simpa only [nul,if_pos rfl] using post.entry
+    simpa only [nul,ite_true] using post.entry
   have prefixSp : (printAtomByte auxiliary before).regs .sp=before.regs .sp :=
     post.registers .sp (by decide) (by decide)
   obtain ⟨retAuxiliary,remaining,retCost,retTail⟩ :=
@@ -112,7 +113,7 @@ theorem print_name_empty_observed_first_return {context : PrintContext} {before 
     rw [prefixSp]
   have crossed : (before.regs .sp).toNat<((execute .ret 1 (printAtomByte auxiliary before)).regs .sp).toNat := by
     rw [actualSp]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat+2)%65536
     omega
   obtain ⟨remainingZero,sameOut,sameAfter,eventsEmpty⟩ := bios_until_at_stop retTail crossed
   cases sameOut
