@@ -1138,6 +1138,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/PrintListSites.olean": "52f0955444b6b3263b8f0216e6bd043244def1a7a51323be9124b55f77d83663",
     ".lake/build/lib/lean/SectorLisp/X86/PrintListTailDispatch.olean": "b4d3a01f724f2d87b5ef2ff362026cde0236002560493d385d267d26917604d4",
     ".lake/build/lib/lean/SectorLisp/X86/PrintListTailTyped.olean": "0292ca3881ae78eb5e1ad228c118c90f4a65c883f5c2737e64bf8010f95b9714",
+    ".lake/build/lib/lean/SectorLisp/X86/PrintMachineForward.olean": "771eee07c40e5aeb1aad2c90b883a854213e3a916ee451702eb18efb06b2a4c4",
     ".lake/build/lib/lean/SectorLisp/X86/PrintMachineGoals.olean": "29f9e32688bb178a92dd2a52ed7e3e6ecb4e04d0202be428f01e15c4e9a5b230",
     ".lake/build/lib/lean/SectorLisp/X86/PrintMachineResources.olean": "091024bd20ede59afe9c4926c11e0974dcb95f3aff7cd4058ab712992c870a8c",
     ".lake/build/lib/lean/SectorLisp/X86/PrintNameFrames.olean": "dea65b11ab764af61dc4efacf4a49cb0d40e858d50024381569c5e85b5b68fbc",
