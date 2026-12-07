@@ -28,13 +28,13 @@ structure PrintArgumentsReturnPost (printContext : PrintContext) (reserve : Nat)
   queue : after.keys=world.keys
   teletype : after.teletype=world.teletype++requests
 
-/-- Compose a completed character prefix and a proved object return.
-The prefix preserves the caller word above SP and the entire object budget. -/
+/-- Compose a completed character characterPost and a proved object return.
+The characterPost preserves the caller word above SP and the entire object budget. -/
 theorem print_character_object_return {context : PrintContext} {reserve : Nat}
     {registers : PrintRegisters} {requests : List TeletypeRequest} {before middle out : State}
     {world between after : BiosWorld} (ss : before.segments .ss=0x7c0)
     (upper : (before.regs .sp).toNat+1<32768) (minimum : 8≤reserve)
-    (prefix : PrintPutCharacterPost context before middle world between)
+    (characterPost : PrintPutCharacterPost context before middle world between)
     (object : PrintReturnPost context reserve registers requests middle out between after) :
     PrintReturnPost context reserve registers
       (characterRequests context (readByteReg before .al)++requests) before out world after := by
@@ -44,29 +44,29 @@ theorem print_character_object_return {context : PrintContext} {reserve : Nat}
     have next : (physical (before.segments .ss) (before.regs .sp)+1).toNat=
         31744+(before.regs .sp).toNat+1 := by
       rw [address_next_toNat (by rw [point]; omega),point]
-    have first := prefix.bytes (physical (before.segments .ss) (before.regs .sp))
+    have first := characterPost.bytes (physical (before.segments .ss) (before.regs .sp))
       ⟨by rw [point]; omega,by rw [point]; omega,Or.inr (by rw [point])⟩
-    have second := prefix.bytes (physical (before.segments .ss) (before.regs .sp)+1)
+    have second := characterPost.bytes (physical (before.segments .ss) (before.regs .sp)+1)
       ⟨by rw [next]; omega,by rw [next]; omega,Or.inr (by rw [next]; omega)⟩
     unfold loadWord read16
-    rw [prefix.stack,prefix.segments,first,second]
-  refine ⟨object.returned.trans caller,by rw [object.stack,prefix.stack],object.pair,
-    object.context,object.code,object.segments.trans prefix.segments,
-    object.direction.trans prefix.direction,object.interrupt.trans prefix.interrupt,
-    object.trap.trans prefix.trap,
+    rw [characterPost.stack,characterPost.segments,first,second]
+  refine ⟨object.returned.trans caller,by rw [object.stack,characterPost.stack],object.pair,
+    object.context,object.code,object.segments.trans characterPost.segments,
+    object.direction.trans characterPost.direction,object.interrupt.trans characterPost.interrupt,
+    object.trap.trans characterPost.trap,
     (fun reg notAx notDx notSi notSp => (object.registers reg notAx notDx notSi notSp).trans
-      (prefix.registers reg notAx notDx notSp)),?_,object.queue.trans prefix.queue,?_⟩
+      (characterPost.registers reg notAx notDx notSp)),?_,object.queue.trans characterPost.queue,?_⟩
   · intro point protected
     have middleProtected : PrintBootProtected reserve middle point := by
       unfold PrintBootProtected
-      rw [prefix.stack]
+      rw [characterPost.stack]
       exact protected
     have prefixProtected : PrintNameBootProtected before point := by
       rcases protected with ⟨boot,bound,left | right⟩
       · exact ⟨boot,bound,Or.inl (by omega)⟩
       · exact ⟨boot,bound,Or.inr right⟩
-    exact (object.bytes point middleProtected).trans (prefix.bytes point prefixProtected)
-  · rw [object.teletype,prefix.teletype,List.append_assoc]
+    exact (object.bytes point middleProtected).trans (characterPost.bytes point prefixProtected)
+  · rw [object.teletype,characterPost.teletype,List.append_assoc]
 
 /-- Lift the real CR-call return across XCHG/TEST/JNE/MOV entry. The exact
 new DI is retained instead of asserting preservation of the old DI. -/
