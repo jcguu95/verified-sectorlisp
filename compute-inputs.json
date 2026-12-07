@@ -571,6 +571,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/BinaryBuiltinEntry.olean": "433327f092869fa9cb2fda9e33b7249dc18a8383037ecaf60378ea15fb656b7e",
     ".lake/build/lib/lean/SectorLisp/X86/BiosEnvironment.olean": "51d716655d9071294a85a0bb64f360f56558afac64db655864b80915957262f7",
     ".lake/build/lib/lean/SectorLisp/X86/BiosExecution.olean": "23b884655333f22c88c881fcabcf89486cdafceb8b59233b67301b64141ed37a",
+    ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionFirstStop.olean": "b253d809d11b922cb46719ecc6e4dc8eb739d59bf1a89c5b81bc770a80962c3a",
     ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionInversion.olean": "a539d1ed4b0616d00f1ec217c883da184f6a00fc5bbe385661d036c2613c7954",
     ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionPrefix.olean": "51d9873e592dd879c8f5ffaf61add04e08277b4122fce2394e06c9eebf4c5373",
     ".lake/build/lib/lean/SectorLisp/X86/BiosExecutionUntil.olean": "5ac8aa25e0a354c5746259c6360bbab7c007214d527377860bb4b8d15ee1b7a1",
