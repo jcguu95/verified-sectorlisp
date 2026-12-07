@@ -24,7 +24,7 @@ theorem print_list_head_registers (before : State) :
     (printListHeadCall before).segments=before.segments ∧
     (printListHeadCall before).flags=before.flags := by
   refine ⟨rfl,?_,?_,rfl,rfl⟩
-  · simp [printListHeadCall,printListLoadHead,execute,readOperand,effectiveOffset,
+  · simp [printListHeadCall,printListLoadHead,printListSaveTail,execute,readOperand,writeOperand,effectiveOffset,
       setIp,setReg,storeWord,setMemory]
   · intro reg notSi notSp
     simp [printListHeadCall,printListLoadHead,printListSaveTail,execute,
@@ -36,12 +36,8 @@ theorem print_list_head_memory {before : State} (entry : before.ip=124) :
       write16 (write16 before.memory (physical (before.segments .ss) (before.regs .sp-2))
         (loadWord before .ds (before.regs .bx+before.regs .si)))
         (physical (before.segments .ss) (before.regs .sp-2-2)) 131 := by
-  simp only [printListHeadCall,printListLoadHead,printListSaveTail,execute,
-    readOperand,writeOperand,effectiveOffset,setIp,setReg,storeWord,setMemory,
-    Option.map_some,Option.map_none,Option.getD_some,Option.getD_none]
-  simp only [ite_true,ite_false,BitVec.add_zero]
-  rw [entry]
-  rfl
+  simp [printListHeadCall,printListLoadHead,printListSaveTail,execute,
+    readOperand,writeOperand,effectiveOffset,setIp,setReg,storeWord,setMemory,entry]
 
 private theorem list_head_stack_offsets {before : State} (lower : 4≤(before.regs .sp).toNat) :
     (before.regs .sp-2).toNat=(before.regs .sp).toNat-2 ∧
@@ -145,7 +141,7 @@ theorem print_list_head_prelude_execution {before : State} {heap : Heap} {next a
     rw [pushIp]
     rfl
   have callLayout : StackWordLayout (printListLoadHead before) ((printListLoadHead before).regs .sp-2) :=
-    stack_decrement_layout cs ss 2
+    stack_decrement_layout (before := printListLoadHead before) cs ss 2
       (by change 514≤(before.regs .sp-2).toNat; rw [offsets.1]; omega)
       (by change (before.regs .sp-2).toNat+1<32768; rw [offsets.1]; omega)
   have loadHeap := list_load_head_heap pushHeap
