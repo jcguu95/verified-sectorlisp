@@ -29,16 +29,23 @@ theorem get_list_cons_caller_return {semantic : AssemblyLisp.EvalState}
   obtain ⟨auxiliary,n1,cost0,tail0⟩ := get_list_until_cpu_head code .join entry
     (intern_caller_run_nonempty active run) run
   have fixed : RuntimeCore.execute auxiliary (getListSiteInstruction .join)
-      (getListSiteLength .join) st=getListJoin st := rfl
+      (getListSiteLength .join) st=getListJoin st := by
+    have displacement : signedByte 191=BitVec.ofNat 16 65471 := by decide
+    simp only [getListSiteInstruction,getListSiteLength,RuntimeCore.execute,displacement,getListJoin]
   rw [fixed] at tail0
-  have joinedCode : RuntimeCodeLoaded (getListJoin st) := code
+  have joinedCode : RuntimeCodeLoaded (getListJoin st) := by
+    simpa only [RuntimeCodeLoaded,getListJoin,setIp] using code
   have joinedEntry : (getListJoin st).ip=239 := by
-    change st.ip+2+signedByte 191=239
+    change st.ip+BitVec.ofNat 16 2+BitVec.ofNat 16 65471=239
     rw [entry]
-    rfl
+    decide
   have joinedRep : EvalMemoryRep semantic (getListJoin st) := by
-    refine ⟨?_,rep.atomic,rep.cache⟩
-    exact ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,rep.heap.encoded⟩
+    constructor
+    · refine ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,?_⟩
+      intro address car cdr found
+      simpa only [MachineCell,loadWord,getListJoin,setIp] using rep.heap.encoded address car cdr found
+    · simpa only [AtomicFieldsRep,MachineCell,loadWord,getListJoin,setIp] using rep.atomic
+    · exact rep.cache
   have joinedStack : (getListJoin st).regs .sp=original.regs .sp-2 := stack
   have popStep : FullCore.step (getListJoin st)=some (evlisConsPop (getListJoin st)) := by
     apply FullCore.runtime_step_window (instruction := .core (.pop .di)) (length := 1)
