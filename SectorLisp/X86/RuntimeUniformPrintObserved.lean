@@ -33,7 +33,9 @@ theorem apply_uniform_runtime_print_observed_first_return (firmware : PrintFirmw
     apply_runtime_print_spare_observed_first_return firmware certificate fits fetched parent.argumentsBound
       parent.representation parent.code parent.cs parent.ss parent.direction parent.bx
       (runtime_call_print_context parent.toRuntimeCallPre) parent.room.lower parent.room.upper floor parent.room.atomic
-      (by simpa only [encodePtr] using parent.functionWord) parent.argumentsWord parent.environmentWord parent.entry observed
+      (by
+        have encoded : before.regs .ax=BitVec.ofNat 16 28 := by simpa only [encodePtr] using parent.functionWord
+        exact encoded.trans (by decide)) parent.argumentsWord parent.environmentWord parent.entry observed
   exact ⟨post,rep,eventSound,worldEq,cpu,bios,frame,
     AssemblyConcrete.Apply.print (by decide) fetched (print_effect_stack_erases certificate)⟩
 
@@ -69,7 +71,9 @@ theorem apply_uniform_runtime_print_first_return_refines (firmware : PrintObserv
     apply_runtime_print_spare_first_return_refines firmware certificate fits fetched parent.argumentsBound
       parent.representation parent.code parent.cs parent.ss parent.direction parent.bx
       (runtime_call_print_context parent.toRuntimeCallPre) parent.room.lower parent.room.upper floor parent.room.atomic
-      (by simpa only [encodePtr] using parent.functionWord) parent.argumentsWord parent.environmentWord parent.entry
+      (by
+        have encoded : before.regs .ax=BitVec.ofNat 16 28 := by simpa only [encodePtr] using parent.functionWord
+        exact encoded.trans (by decide)) parent.argumentsWord parent.environmentWord parent.entry
   have meaning : AssemblyConcrete.Apply readerContext ⟨0,2⟩ semantic (.atom 28) arguments environment
       output result events :=
     AssemblyConcrete.Apply.print (by decide) fetched (print_effect_stack_erases certificate)

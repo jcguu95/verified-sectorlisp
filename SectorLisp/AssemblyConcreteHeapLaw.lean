@@ -24,6 +24,7 @@ theorem read_effect_heap_invariant {context : AssemblyReader.ReaderContext}
     obtain ⟨outputValid,kept,live⟩ := AssemblyReader.read_heap_invariant read valid
     refine ⟨outputValid,kept,live,?_⟩
     intro symbol car cdr defined
+    simp only [readerOutput] at defined
     rw [(AssemblyReader.read_heap_frame read).2.2] at defined
     exact below symbol car cdr defined
 
