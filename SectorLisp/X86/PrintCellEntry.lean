@@ -52,7 +52,7 @@ theorem print_cell_entry_execution {before : State} {address : Nat} (code : Runt
   have pointer := print_pointer_dispatch_execution code entry auxiliary world
   have moved := print_list_site_execution pointer.2.1 .open listIp false world
   have run : BiosExecution 3 before (printCellListEntry auxiliary before) world world [] := by
-    simpa only [printCellListEntry,List.nil_append] using bios_execution_append pointer.1 moved.2
+    simpa only [printCellListEntry,printListSiteLength,List.nil_append] using bios_execution_append pointer.1 moved.2
   have target : (printCellListEntry auxiliary before).ip=124 := by
     change (printPointerDispatch auxiliary before).ip+2=124
     rw [listIp]
