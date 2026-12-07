@@ -74,7 +74,6 @@ theorem intern_reader_spare_resource_execution {reader : AssemblyReader.ReaderSt
     omega
   have start : (st.regs .cx).toNat=32768+4*reader.eval.data.next := by
     rw [rep.evaluation.heap.frontier,encodeCell_toNat rep.evaluation.heap.capacity]
-    rfl
   have countBound : token.length+1<65536 := by omega
   have appendResources : firstInitialName token reader.records=none →
       InternAppendResources reader.eval st (32768+4*reader.eval.data.next) reader.finish token := by
