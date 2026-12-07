@@ -1128,6 +1128,7 @@ b0c9a93fa2630d0391ab95f6e6aa3103bd0ce8454c53ad1e849c869852355a6b  .lake/build/li
 534dab35064e64199bdd063bd43b6520bd63a09aed145c568d40dc097ea46a49  .lake/build/lib/lean/SectorLisp/X86/PutCharUntilHeads.olean
 56fcac87006fac5f4dc27c01606496457e22b711f558b51a69d45c84709ef43f  .lake/build/lib/lean/SectorLisp/X86/PutCharUntilTail.olean
 f8195d7e2184c54ba74ef80e1a8a6c5811ade5cdb67439b6fa561fba57c4a94a  .lake/build/lib/lean/SectorLisp/X86/PutLf.olean
+4408edfb8ea7f76175ad0e84e2a439b7fee468f2459238961cd7365fd488b275  .lake/build/lib/lean/SectorLisp/X86/ReadMachineWholePrefix.olean
 6a1702a5a0d1e1c4bb782e1e63f1fd855087ae6d3d57b69f41bc3f08b601c9d8  .lake/build/lib/lean/SectorLisp/X86/ReaderCallSpareBytes.olean
 6dacce40f6c533a1db6097a20590b67e36f621263b3bc307e6a99576f48061e8  .lake/build/lib/lean/SectorLisp/X86/ReaderMachineEnvironment.olean
 94fc0002fd9361e6719e901a66862f61cb38d6db2620e284e340719c38d484b0  .lake/build/lib/lean/SectorLisp/X86/ReaderMachineLeaves.olean
