@@ -101,6 +101,7 @@ theorem print_name_head_observed_segment {context : PrintContext} {before finalO
   have nextIp := print_pointer_dispatch_ip pointerAuxiliary returnIp sourceBound
   have calledAl : readByteReg (printAtomCall (printAtomByte byteAuxiliary before)) .al=byte := by
     unfold readByteReg
+    simp only [byteRegWord,byteRegHigh]
     rw [callRegisters.2.1 .ax (by decide)]
     exact bytePost.character.trans head
   have pairCall : printRegistersOf callOut=putCharacter (printRegistersOf before) byte := by
