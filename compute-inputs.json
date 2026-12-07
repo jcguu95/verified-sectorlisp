@@ -810,6 +810,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/ApplyProcedurePost.olean": "29db60909db2ecc0ddbbb3eb39c2bb8d7a094afaa5f8b5833c3a0234f79effaa",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyPure.olean": "da95fbf17e32503109c62241a1ae458208bb6d905de1778b7253e29dc5b4c7cc",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyReadBios.olean": "cabc522d4546a62b7d45959efcf0bcd268da357daadd2ffd7aa75934a39c129f",
+    ".lake/build/lib/lean/SectorLisp/X86/ApplyRuntimeReadSpareBios.olean": "eb321efa8a06484429f176fc904cbf61f82af1479a44260f4cd9dd0c5d3f874b",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyRuntimeReadStackBios.olean": "e92991550a0d63a32a4ca4f277a8607368b0b7bbef34d9d5bd3d50be8ee77a8f",
     ".lake/build/lib/lean/SectorLisp/X86/ArchitectureCore.olean": "19eda9c86757cde21d6d0cead159c402e24ba55733559d168d1c1ee3ed2ebced",
     ".lake/build/lib/lean/SectorLisp/X86/AssemblyFrame.olean": "6d3fc4c534b05b2c991b6e86f42500692ede7f0f1e9cca55702da5bf9a6166a6",
