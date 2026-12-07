@@ -12,7 +12,7 @@ private theorem core_first_stop_decode {st expected : State}
   have recognized := RuntimeCore.core_step_all_choices original false
   cases decoded : RuntimeCore.decode (fetch st) with
   | none => simp [RuntimeCore.stepWithAuxiliary,decoded] at recognized
-  | some pair => exact ⟨pair.1,pair.2,decoded⟩
+  | some pair => exact ⟨pair.1,pair.2,rfl⟩
 
 /-- At an active interpreter boundary, a complete first-stop execution cannot
 have zero instruction count. This uses its actual stopped endpoint and raw
