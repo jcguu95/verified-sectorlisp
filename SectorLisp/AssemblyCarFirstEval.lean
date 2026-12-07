@@ -5,7 +5,7 @@ namespace SectorLisp.AssemblyLisp.CarFirst
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
 
-/-- The existing fixed-assembly semantic rules with one explicit selection:
+/- The existing fixed-assembly semantic rules with one explicit selection:
 ordinary application uses the executable car-first collection profile. All
 field reads, saved tails, primitive interfaces and exact I/O events are kept.
 This is a semantic certificate; there are no machine or resource premises. -/
