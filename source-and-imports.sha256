@@ -838,6 +838,7 @@ f9e6199d483b071d5b8960441284b65d31eda537fd394a1a658588204c8561c8  .lake/build/li
 d699e7bcb063f2181fee6d978dde6720e70d33e0948cd6c58b7cb49eba412d69  .lake/build/lib/lean/SectorLisp/X86/GetListNilReturn.olean
 8691491a1f988eb43f3edad2d6d8b4b408071868c1361181bea4e2b08c6ce882  .lake/build/lib/lean/SectorLisp/X86/GetListObjectCallSite.olean
 2f7bff7173645881c18e8e18c07cea32448dbdd80846d745e59eb813b8b6114c  .lake/build/lib/lean/SectorLisp/X86/GetListObjectPrelude.olean
+22a5be5c9c4fceeb9230815a1fb6ef546708351ddf2a4ecfd644363960cc3d3b  .lake/build/lib/lean/SectorLisp/X86/GetListReaderPrefix.olean
 5487dab7c3607d2f675cb40c1a0a685f4bb710bfe9cc81fa5ccb4be3b167a7b9  .lake/build/lib/lean/SectorLisp/X86/GetListScanEvents.olean
 e45c3a42a2d818edfed80106bd1926c1ad3e519bd2ac9642fa8dd2aefb84dbe3  .lake/build/lib/lean/SectorLisp/X86/GetListSites.olean
 1be5e28190f66af405d457afa364f07ed39d321a99eaeb3da24160214a7b7e45  .lake/build/lib/lean/SectorLisp/X86/GetListTailPrelude.olean
