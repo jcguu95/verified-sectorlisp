@@ -45,7 +45,7 @@ theorem print_character_object_return {context : PrintContext} {reserve : Nat}
         31744+(before.regs .sp).toNat+1 := by
       rw [address_next_toNat (by rw [point]; omega),point]
     have first := characterPost.bytes (physical (before.segments .ss) (before.regs .sp))
-      ⟨by rw [point]; omega,by rw [point]; omega,Or.inr (by rw [point])⟩
+      ⟨by rw [point]; omega,by rw [point]; omega,Or.inr (by rw [point]; omega)⟩
     have second := characterPost.bytes (physical (before.segments .ss) (before.regs .sp)+1)
       ⟨by rw [next]; omega,by rw [next]; omega,Or.inr (by rw [next]; omega)⟩
     unfold loadWord read16
@@ -56,13 +56,13 @@ theorem print_character_object_return {context : PrintContext} {reserve : Nat}
     object.trap.trans characterPost.trap,
     (fun reg notAx notDx notSi notSp => (object.registers reg notAx notDx notSi notSp).trans
       (characterPost.registers reg notAx notDx notSp)),?_,object.queue.trans characterPost.queue,?_⟩
-  · intro point protected
+  · intro point protection
     have middleProtected : PrintBootProtected reserve middle point := by
       unfold PrintBootProtected
       rw [characterPost.stack]
-      exact protected
+      exact protection
     have prefixProtected : PrintNameBootProtected before point := by
-      rcases protected with ⟨boot,bound,left | right⟩
+      rcases protection with ⟨boot,bound,left | right⟩
       · exact ⟨boot,bound,Or.inl (by omega)⟩
       · exact ⟨boot,bound,Or.inr right⟩
     exact (object.bytes point middleProtected).trans (characterPost.bytes point prefixProtected)
