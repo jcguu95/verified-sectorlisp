@@ -69,6 +69,7 @@ theorem get_list_tail_prep_execution {st : State} {heap : Heap} {next : Nat}
       obtain ⟨secondAux,secondSame⟩ := get_list_site_actual savedCode .tailCall ips.1 second
       have fixed : RuntimeCore.execute secondAux (getListSiteInstruction .tailCall) 3 (getListSaveHead st)=getListTailCall st := rfl
       simp only [getListSiteLength] at secondSame
+      change _=RuntimeCore.execute secondAux (getListSiteInstruction .tailCall) 3 (getListSaveHead st) at secondSame
       rw [fixed] at secondSame
       cases final
       exact secondSame
@@ -94,8 +95,10 @@ theorem get_list_tail_prep_return {st : State} (entry : st.ip=298) :
 theorem get_list_tail_prep_stack_nat {st : State} (lower : 4≤(st.regs .sp).toNat) :
     ((getListTailCall st).regs .sp).toNat=(st.regs .sp).toNat-4 := by
   rw [(get_list_tail_prep_registers st).1]
-  have first := word_decrement_toNat (st.regs .sp) 2 (by omega)
-  have second := word_decrement_toNat (st.regs .sp-2) 2 (by rw [first]; omega)
+  have first : (st.regs .sp-2).toNat=(st.regs .sp).toNat-2 :=
+    word_decrement_toNat (st.regs .sp) 2 (by omega)
+  have second : (st.regs .sp-2-2).toNat=(st.regs .sp-2).toNat-2 :=
+    word_decrement_toNat (st.regs .sp-2) 2 (by rw [first]; omega)
   rw [second,first]
   omega
 
