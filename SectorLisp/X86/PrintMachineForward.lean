@@ -26,13 +26,13 @@ macro "print_machine_forward_branches" environment:term : tactic => `(tactic| (
     simpa only [initial] using post
   next =>
     intro address registers outRegisters requests reserve list listIH before world resources entry source bounded initial
-    have prefix := print_cell_entry_resources resources entry bounded source false world
-    have entryPost := prefix.2.2.1
-    have dx := prefix.2.2.2.2.2.trans (congrArg PrintRegisters.dx initial)
+    have prefixRun := print_cell_entry_resources resources entry bounded source false world
+    have entryPost := prefixRun.2.2.1
+    have dx := prefixRun.2.2.2.2.2.trans (congrArg PrintRegisters.dx initial)
     obtain ⟨count,out,after,bios,post,heap⟩ := listIH (printCellListEntry false before) world
-      prefix.2.2.2.1 entryPost.entry prefix.2.2.2.2.1 bounded entryPost.marker dx
+      prefixRun.2.2.2.1 entryPost.entry prefixRun.2.2.2.2.1 bounded entryPost.marker dx
     have run : BiosExecution (3+count) before out world after (requests.map BiosEvent.teletype) := by
-      simpa only [List.nil_append] using bios_execution_append prefix.2.1 bios
+      simpa only [List.nil_append] using bios_execution_append prefixRun.2.1 bios
     exact ⟨3+count,out,after,run,print_cell_list_return entryPost post,heap⟩
   next =>
     intro address head marker registers middle headRequests headReserve fetched printed printedIH

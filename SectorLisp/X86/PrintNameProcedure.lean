@@ -48,15 +48,15 @@ theorem print_name_empty_execution {context : PrintContext} {before : State} {wo
   have nul : before.memory (physical (before.segments .ds) (before.regs .si))=0 := by
     rw [source]
     simpa using represented.terminator
-  have prefix := print_atom_byte_execution code entry direction auxiliary world
-  have post := prefix.2.2
+  have prefixRun := print_atom_byte_execution code entry direction auxiliary world
+  have post := prefixRun.2.2
   have retIp : (printAtomByte auxiliary before).ip=179 := by
     simpa only [nul,if_pos rfl] using post.entry
   have retRun : BiosExecution 1 (printAtomByte auxiliary before)
       (execute .ret 1 (printAtomByte auxiliary before)) world world [] :=
     (print_atom_site_execution post.code .ret retIp false world).2
   have run : BiosExecution 4 before (execute .ret 1 (printAtomByte auxiliary before)) world world [] := by
-    simpa only [List.nil_append] using bios_execution_append prefix.2.1 retRun
+    simpa only [List.nil_append] using bios_execution_append prefixRun.2.1 retRun
   have stackBefore : (printAtomByte auxiliary before).regs .sp=before.regs .sp :=
     post.registers .sp (by decide) (by decide)
   have returned : (execute .ret 1 (printAtomByte auxiliary before)).ip=

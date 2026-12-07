@@ -61,12 +61,12 @@ theorem print_list_dotted_completion (environment : PrintFirmwareEnvironment)
       dottedResources.cs dottedResources.ss dottedResources.direction dottedLower dottedResources.upper
       dottedResources.context dottedName.1 dispatch.2.2.2.2.2.2 separate
       firmwareAuxiliary byteAuxiliary pointerAuxiliary closeAuxiliary
-  have prefix : BiosExecution (headCount+5) origin (printListTailState tailAuxiliary middle (.atom offset)) world between
+  have prefixRun : BiosExecution (headCount+5) origin (printListTailState tailAuxiliary middle (.atom offset)) world between
       ((characterRequests context (readByteReg origin .al)++headRequests).map BiosEvent.teletype) := by
     simpa only [printListTailCount,List.append_nil] using bios_execution_append headRun dispatch.2.1
   have run : BiosExecution ((headCount+5)+dottedCount) origin out world after
       ((dottedListRequests context (readByteReg origin .al) headRequests name).map BiosEvent.teletype) := by
-    simpa only [dottedListRequests,List.map_append,List.append_assoc] using bios_execution_append prefix dottedBios
+    simpa only [dottedListRequests,List.map_append,List.append_assoc] using bios_execution_append prefixRun dottedBios
   have bytes : ∀ point, PrintBootProtected parentReserve origin point → out.memory point=origin.memory point := by
     intro point protection
     have dottedProtected : PrintDottedBootProtected (printListTailState tailAuxiliary middle (.atom offset)) point := by

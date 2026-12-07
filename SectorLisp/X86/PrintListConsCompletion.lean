@@ -69,12 +69,12 @@ theorem print_list_cons_completion {context : PrintContext} {semantic : Assembly
   have dispatch := print_tail_resources_execution resources head headHeap tailBound headMinimum headBudget auxiliary
   have post := dispatch.2.2.2.1
   have stack := dispatch.2.2.2.2.2.1
-  have prefix : BiosExecution (headCount+4) origin (printListTailState auxiliary middle (.cell tailAddress)) world between
+  have prefixRun : BiosExecution (headCount+4) origin (printListTailState auxiliary middle (.cell tailAddress)) world between
       ((characterRequests context (readByteReg origin .al)++headRequests).map BiosEvent.teletype) := by
     simpa only [printListTailCount,List.append_nil] using bios_execution_append headRun dispatch.2.1
   have run : BiosExecution ((headCount+4)+tailCount) origin out world after
       ((consListRequests context (readByteReg origin .al) headRequests tailRequests).map BiosEvent.teletype) := by
-    simpa only [consListRequests,List.map_append,List.append_assoc] using bios_execution_append prefix tailRun
+    simpa only [consListRequests,List.map_append,List.append_assoc] using bios_execution_append prefixRun tailRun
   have bytes : ∀ point, PrintBootProtected parentReserve origin point → out.memory point=origin.memory point := by
     intro point protection
     have tailProtected : PrintBootProtected tailReserve (printListTailState auxiliary middle (.cell tailAddress)) point := by
