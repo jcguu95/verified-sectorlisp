@@ -102,8 +102,8 @@ theorem gc_collection_spare_bytes {before out : State} {frontier limit mark fina
     (floor : limit+1≤(before.regs .sp).toNat-4*depth) : ReaderSpareBytes out frontier limit := by
   apply reader_spare_byte_frame spare segments
   intro offset above below
-  have protected := gc_collection_frame_symbol_byte frame segments ds floor (offset := offset) (by omega)
-  simpa only [segments] using protected
+  have preservedByte := gc_collection_frame_symbol_byte frame segments ds floor (offset := offset) (by omega)
+  simpa only [segments] using preservedByte
 
 theorem runtime_collection_spare_rep {semantic : RuntimeEvalState} {before out : State}
     {heap : Heap} {next mark finalNext depth limit : Nat}
