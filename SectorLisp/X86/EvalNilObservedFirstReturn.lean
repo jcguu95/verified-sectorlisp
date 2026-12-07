@@ -69,7 +69,7 @@ theorem eval_nil_observed_first_return {count : Nat} {before actual : State}
     exact returned.2.2.1.trans (congrArg (fun word : Word => word+2) (congrFun branchFrame.registers .sp))
   have crossed : (before.regs .sp).toNat<((evalAtomNil auxiliary before).regs .sp).toNat := by
     rw [sp]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat+2)%65536
     have noWrap : (before.regs .sp).toNat+2<65536 := by omega
     rw [Nat.mod_eq_of_lt noWrap]
     omega

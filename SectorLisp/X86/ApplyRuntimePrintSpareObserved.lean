@@ -96,10 +96,11 @@ theorem apply_runtime_print_spare_first_return_refines (firmware : PrintObserved
       contextRep lower upper limitFloor fields operatorWord argumentsWord environmentWord entry
   have crossed : (before.regs .sp).toNat<(fullOut.regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat<((before.regs .sp).toNat+2)%65536
     omega
   obtain ⟨count,out,after,actualEvents,countBound,first,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists fullBios crossed
+    bios_execution_first_stop_exists
+      (halt := fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) fullBios crossed
   obtain ⟨post,represented,eventSound,worldEq,cpu,bios,frame⟩ :=
     apply_runtime_print_spare_observed_first_return firmware.preservation certificate fits cell argumentsBound rep code
       cs ss direction bx contextRep lower upper limitFloor fields operatorWord argumentsWord environmentWord entry first

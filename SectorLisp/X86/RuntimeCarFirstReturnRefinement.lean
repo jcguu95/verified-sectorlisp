@@ -59,11 +59,16 @@ theorem runtime_apply_car_first_return {semantic : RuntimeEvalState} {limit rese
     parent.functionWord parent.argumentsWord parent.code parent.entry parent.room.upper false).2
   have crossed : (before.regs .sp).toNat<((applyCarRun false before).regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat <
+      ((before.regs .sp).toNat + 2) % 65536
     have upper := parent.room.upper
+    have noWrap : (before.regs .sp).toNat + 2 < 65536 := by omega
+    rw [Nat.mod_eq_of_lt noWrap]
     omega
   obtain ⟨count,actual,after,events,countBound,firstTrace,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists fullBios crossed
+    bios_execution_first_stop_exists
+      (halt := fun current => (before.regs .sp).toNat < (current.regs .sp).toNat)
+      fullBios crossed
   obtain ⟨auxiliary,countSame,stateSame,worldSame,eventsEmpty,cpu,bios⟩ :=
     apply_car_observed_first_return parent.functionWord parent.code parent.entry parent.room.upper firstTrace
   obtain ⟨post,rep,eventSound,worldSound,actualCpu,actualBios⟩ :=

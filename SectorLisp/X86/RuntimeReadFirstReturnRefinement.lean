@@ -132,11 +132,16 @@ theorem runtime_apply_read_first_return_of_uniform_reader (firmware : ReaderFirm
     apply_uniform_runtime_read_bios (printContext := ⟨0,2⟩) firmware parent certificate allowanceFits fetched requirements
   have crossed : (before.regs .sp).toNat<(out.regs .sp).toNat := by
     rw [completePost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat <
+      ((before.regs .sp).toNat + 2) % 65536
     have upper := parent.room.upper
+    have noWrap : (before.regs .sp).toNat + 2 < 65536 := by omega
+    rw [Nat.mod_eq_of_lt noWrap]
     omega
   obtain ⟨count,actual,next,actualEvents,countBound,first,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists completeBios crossed
+    bios_execution_first_stop_exists
+      (halt := fun current => (before.regs .sp).toNat < (current.regs .sp).toNat)
+      completeBios crossed
   obtain ⟨post,spare,eventSound,worldSound,cpu,bios⟩ :=
     runtime_apply_read_observed_goal_of_uniform_reader certificate fits fetched requirements readerObserved
       before parent invariant count actual next actualEvents first
