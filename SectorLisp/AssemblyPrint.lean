@@ -134,7 +134,9 @@ theorem put_character_return (registers : PrintRegisters) (byte : Byte) :
 independently of both incoming raw registers. -/
 theorem name_eq_return (registers : PrintRegisters) :
     (nameRegisters [BitVec.ofNat 8 69,BitVec.ofNat 8 81] registers).ax=
-      BitVec.ofNat 16 0x0e00 := rfl
+      BitVec.ofNat 16 0x0e00 := by
+  simp only [nameRegisters,putCharacter,replaceLow]
+  decide
 
 theorem name_eq_not_nil (registers : PrintRegisters) :
     (nameRegisters [BitVec.ofNat 8 69,BitVec.ofNat 8 81] registers).ax ≠ encodePtr (.atom 0) := by
