@@ -21,7 +21,7 @@ private theorem observed_read_code {before out : State} (code : RuntimeCodeLoade
 
 private theorem observed_read_branch_frame (before : State) (condition : Condition) (offset : Word) :
     PairlisControlFrame before (execute (.branch condition offset) 2 before) := by
-  unfold execute
+  simp only [execute]
   split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 private theorem observed_read_tail_frame (before : State) : PairlisControlFrame before (carBranch4 before) := by
@@ -39,9 +39,9 @@ private theorem observed_read_tail_ips {st : State} (word : st.regs .ax = 23) (e
     simp only [readByteReg,byteRegWord,byteRegHigh,word]
     decide
   have registers : (carBranch2 st).regs = st.regs := by
-    unfold carBranch2
-    simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> rfl
+    have compared : PairlisControlFrame st (carBranch1 st) := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+    have branched := observed_read_branch_frame (carBranch1 st) .equal (signedByte 151)
+    exact branched.registers.trans compared.registers
   have zero3 : (carBranch3 st).flags.zero = true := by
     change ((readByteReg (carBranch2 st) .al-BitVec.ofNat 8 23) == 0) = true
     simp only [readByteReg,byteRegWord,byteRegHigh,registers,word]
@@ -151,10 +151,12 @@ theorem runtime_read_bounded_until_entry {halt : State → Prop}
     apply_builtin_bounded_until_header (symbol := 23) parent.functionWord (by decide)
       parent.code parent.entry bounded excluded observed
   have headerWord : (builtinHeader4 (applyDispatch auxiliary before)).regs .ax=23 := by
-    simpa only [encodePtr] using (headerFrame.registers .ax (by decide)).trans
-      ((congrFun dispatchFrame.registers .ax).trans parent.functionWord)
+    exact ((headerFrame.registers .ax (by decide)).trans
+      ((congrFun dispatchFrame.registers .ax).trans parent.functionWord)).trans (by decide)
   have headerIp : (builtinHeader4 (applyDispatch auxiliary before)).ip=260 := by
-    simpa only [if_neg (show (23 : Nat) ≠ 50 from by decide)] using headerTarget
+    have target := headerTarget
+    simp only [if_neg (show (23 : Nat) ≠ 50 from by decide)] at target
+    exact target.trans (by decide)
   have headerStack : (builtinHeader4 (applyDispatch auxiliary before)).regs .sp=before.regs .sp :=
     (headerFrame.registers .sp (by decide)).trans (congrFun dispatchFrame.registers .sp)
   obtain ⟨prepareCount,tailCost,prepareUntil,prepareCode,tailFrame,prepareIp⟩ :=
@@ -166,7 +168,7 @@ theorem runtime_read_bounded_until_entry {halt : State → Prop}
     (excluded _ (by simpa only [prepareStack] using bounded)) prepareUntil
   let child := readBuiltinPrepare (carBranch4 (builtinHeader4 (applyDispatch auxiliary before)))
   have typed := apply_read_entry_bios (runtime_rep_read_input parent.representation.runtime)
-    fetched (by simpa only [encodePtr] using parent.functionWord) parent.argumentsWord parent.code parent.entry auxiliary
+    fetched (parent.functionWord.trans (by decide)) parent.argumentsWord parent.code parent.entry auxiliary
   have post : ReadBuiltinEntryPost (readerInput semantic) before child first := typed.2
   have pre : ReaderMachineEntry (readerInput semantic) child semantic.eval.world 182 :=
     ⟨post.representation,post.code,post.entry,post.frame.direction.trans parent.direction,
