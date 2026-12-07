@@ -27,7 +27,7 @@ theorem print_arguments_site_step {before : State} (code : RuntimeCodeLoaded bef
     RuntimeCore.stepWithAuxiliary auxiliary before=
       some (RuntimeCore.execute auxiliary (printArgumentsSiteInstruction site) 2 before) := by
   apply RuntimeCore.runtime_step_window code (printArgumentsSiteOffset site) 2 entry
-    (by cases site <;> decide) (by decide)
+    (by cases site <;> decide) (by cases site <;> decide)
   exact print_arguments_site_certificate site
 
 theorem print_arguments_site_actual {before out : State} (code : RuntimeCodeLoaded before)
@@ -35,7 +35,7 @@ theorem print_arguments_site_actual {before out : State} (code : RuntimeCodeLoad
     (actual : ArchitectureCore.Step before out) :
     ∃ auxiliary, out=RuntimeCore.execute auxiliary (printArgumentsSiteInstruction site) 2 before := by
   have consumed := fetch_runtime_prefix code (printArgumentsSiteOffset site) 2 entry
-    (by cases site <;> decide) (by decide)
+    (by cases site <;> decide) (by cases site <;> decide)
   have decoded := print_arguments_site_certificate site ((fetch before).drop 2)
   rw [←consumed,List.take_append_drop] at decoded
   obtain ⟨auxiliary,transition⟩ := ArchitectureCore.base_step_restrict decoded actual
