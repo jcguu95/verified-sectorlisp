@@ -32,9 +32,13 @@ private theorem get_list_join_rep {semantic : AssemblyLisp.EvalState} {st : Stat
 private theorem get_list_cons_post_transport {semantic : AssemblyLisp.EvalState} {before out : State}
     {headValue tailValues : Ptr} (post : EvlisConsPost semantic (getListJoin before) out headValue tailValues) :
     GetListConsPost semantic before out headValue tailValues := by
-  refine ⟨post.representation,post.code,post.resultWord,post.resultBound,?_,post.stack,
-    post.environment,post.bx,post.segments,post.flags,?_,post.oldHeap⟩
+  refine ⟨post.representation,post.code,post.resultWord,post.resultBound,?_,?_,?_,?_,?_,?_,?_,post.oldHeap⟩
   · simpa only [loadWord,getListJoin,setIp] using post.returned
+  · simpa only [getListJoin,setIp] using post.stack
+  · simpa only [getListJoin,setIp] using post.environment
+  · simpa only [getListJoin,setIp] using post.bx
+  · simpa only [getListJoin,setIp] using post.segments
+  · simpa only [getListJoin,setIp] using post.flags
   · simpa only [loadWord,getListJoin,setIp] using post.callerWords
 
 /-- Actual302 JMP plus shared POP/Cons takes eight CPU instructions.
@@ -63,6 +67,7 @@ theorem get_list_cons_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have suffix := evlis_cons_execution joinedRep joinedHead tailWord headBound tailBound joinedCode joinedEntry
     room bx cs ss lower upper
   have first := get_list_site_step code .join entry false
+  simp only [getListSiteLength] at first
   rw [get_list_join_execute] at first
   have runtime : RuntimeCore.Steps 8 st (getListCons st) :=
     .succ ⟨false,first⟩
