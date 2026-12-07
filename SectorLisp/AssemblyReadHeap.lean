@@ -24,7 +24,7 @@ theorem reader_heap_frame_identity {st out : ReaderState}
 theorem reader_heap_frame_trans {st middle out : ReaderState}
     (first : ReaderHeapFrame st middle) (second : ReaderHeapFrame middle out) :
     ReaderHeapFrame st out := by
-  refine ⟨first.1.trans second.1,?_,second.2.2.trans first.2.2⟩
+  refine ⟨Nat.le_trans first.1 second.1,?_,second.2.2.trans first.2.2⟩
   intro address below
   exact (second.2.1 address (Nat.lt_of_lt_of_le below first.1)).trans (first.2.1 address below)
 
