@@ -149,9 +149,9 @@ theorem list_stack_budget_bounds (headBudget tailBudget : Nat) :
       2+headBudget≤listStackBudget headBudget tailBudget ∧
       4+tailBudget≤listStackBudget headBudget tailBudget := by
   exact ⟨Nat.le_max_left localStackAllowance (max (2+headBudget) (4+tailBudget)),
-    (Nat.le_max_left (2+headBudget) (4+tailBudget)).trans
+    Nat.le_trans (Nat.le_max_left (2+headBudget) (4+tailBudget))
       (Nat.le_max_right localStackAllowance (max (2+headBudget) (4+tailBudget))),
-    (Nat.le_max_right (2+headBudget) (4+tailBudget)).trans
+    Nat.le_trans (Nat.le_max_right (2+headBudget) (4+tailBudget))
       (Nat.le_max_right localStackAllowance (max (2+headBudget) (4+tailBudget)))⟩
 
 macro "reader_stack_local_branches" : tactic => `(tactic| (
