@@ -101,29 +101,29 @@ theorem print_list_close_execution {context : PrintContext} {before : State} {wo
         ((characterRequests context (BitVec.ofNat 8 41)).map BiosEvent.teletype) ∧
       PrintListClosePost context before out world after := by
   have start := print_list_close_prefix_execution code entry auxiliary world
-  have prefix := start.2.2
+  have prefixRun := start.2.2
   have prefixStack : (printListClosePrefix auxiliary before).regs .sp=before.regs .sp :=
-    prefix.registers .sp (by decide)
+    prefixRun.registers .sp (by decide)
   have requestFrame := put_char_request_frame (printListClosePrefix auxiliary before)
   have requestStack : (putCharRequestState (printListClosePrefix auxiliary before)).regs .sp=before.regs .sp :=
     (requestFrame.2.2.2.2.2 .sp (by decide)).trans prefixStack
   have requestSS : (putCharRequestState (printListClosePrefix auxiliary before)).segments .ss=0x7c0 :=
-    ((congrFun requestFrame.2.2.2.1 .ss).trans (congrFun prefix.segments .ss)).trans ss
+    ((congrFun requestFrame.2.2.2.1 .ss).trans (congrFun prefixRun.segments .ss)).trans ss
   have layout : InterruptLayout (putCharRequestState (printListClosePrefix auxiliary before)) :=
     ⟨requestSS,by rw [requestStack]; exact lower,by rw [requestStack]; exact upper⟩
   have notCr : readByteReg (printListClosePrefix auxiliary before) .al ≠ BitVec.ofNat 8 13 := by
-    rw [prefix.character]
+    rw [prefixRun.character]
     decide
   have prefixCS : (printListClosePrefix auxiliary before).segments .cs=0x7c0 :=
-    (congrFun prefix.segments .cs).trans cs
-  have actual := put_char_single_execution prefix.code prefix.entry prefixCS layout notCr
+    (congrFun prefixRun.segments .cs).trans cs
+  have actual := put_char_single_execution prefixRun.code prefixRun.entry prefixCS layout notCr
     video.valid video.firmware video.returned video.service video.abi
-  have prefixContext := close_context rep (prefix.registers .bx (by decide))
+  have prefixContext := close_context rep (prefixRun.registers .bx (by decide))
   have charPost := print_character_single_post prefixContext notCr actual.2.2
   have requestEq : video.request=⟨BitVec.ofNat 8 41,context.page,context.color⟩ := by
     rw [actual.2.2.request]
     unfold teletypeRequest
-    rw [prefix.character,prefixContext.page,prefixContext.color]
+    rw [prefixRun.character,prefixContext.page,prefixContext.color]
   have closingRun : BiosExecution (video.firmwareCount+7) (printListClosePrefix auxiliary before)
       (putCharReturn (iretData video.exited)) world video.after
       ((characterRequests context (BitVec.ofNat 8 41)).map BiosEvent.teletype) := by
@@ -136,18 +136,18 @@ theorem print_list_close_execution {context : PrintContext} {before : State} {wo
   have returned : (putCharReturn (iretData video.exited)).ip=loadWord before .ss (before.regs .sp) := by
     rw [charPost.returned]
     unfold loadWord
-    rw [prefix.memory,prefix.segments,prefixStack]
+    rw [prefixRun.memory,prefixRun.segments,prefixStack]
   have stack : (putCharReturn (iretData video.exited)).regs .sp=before.regs .sp+2 := by
     rw [charPost.stack,prefixStack]
   have pair : printRegistersOf (putCharReturn (iretData video.exited))=
       putCharacter (printRegistersOf before) (BitVec.ofNat 8 41) := by
-    rw [charPost.pair,prefix.character]
+    rw [charPost.pair,prefixRun.character]
     unfold putCharacter printRegistersOf
-    rw [prefix.registers .dx (by decide)]
+    rw [prefixRun.registers .dx (by decide)]
   have registers : ∀ reg, reg ≠ .ax → reg ≠ .dx → reg ≠ .sp →
       (putCharReturn (iretData video.exited)).regs reg=before.regs reg := by
     intro reg notAx notDx notSp
-    exact (charPost.registers reg notAx notDx notSp).trans (prefix.registers reg notAx)
+    exact (charPost.registers reg notAx notDx notSp).trans (prefixRun.registers reg notAx)
   have bytes : ∀ point, PutCharBootProtected before point →
       (putCharReturn (iretData video.exited)).memory point=before.memory point := by
     intro point protection
@@ -155,13 +155,13 @@ theorem print_list_close_execution {context : PrintContext} {before : State} {wo
       unfold PutCharBootProtected
       rw [prefixStack]
       exact protection
-    exact (charPost.bytes point shifted).trans (congrFun prefix.memory point)
+    exact (charPost.bytes point shifted).trans (congrFun prefixRun.memory point)
   have output : video.after.teletype=world.teletype++characterRequests context (BitVec.ofNat 8 41) := by
-    rw [charPost.teletype,prefix.character]
+    rw [charPost.teletype,prefixRun.character]
   have post : PrintListClosePost context before (putCharReturn (iretData video.exited)) world video.after :=
-    ⟨returned,stack,pair,charPost.context,charPost.code,charPost.segments.trans prefix.segments,registers,
-      charPost.direction.trans prefix.direction,charPost.interrupt.trans prefix.interrupt,
-      charPost.trap.trans prefix.trap,bytes,charPost.queue,output⟩
+    ⟨returned,stack,pair,charPost.context,charPost.code,charPost.segments.trans prefixRun.segments,registers,
+      charPost.direction.trans prefixRun.direction,charPost.interrupt.trans prefixRun.interrupt,
+      charPost.trap.trans prefixRun.trap,bytes,charPost.queue,output⟩
   exact ⟨putCharReturn (iretData video.exited),video.after,bios_execution_steps run,run,post⟩
 
 end SectorLisp.X86

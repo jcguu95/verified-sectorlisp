@@ -50,12 +50,12 @@ theorem print_list_nil_completion (environment : PrintFirmwareEnvironment)
   obtain ⟨closeCount,out,after,closeCpu,closeBios,close⟩ :=
     print_firmware_close_execution environment (world := between) closingResources.code closingEntry
       closingResources.cs closingResources.ss closingLower closingResources.upper closingResources.context closeAuxiliary
-  have prefix : BiosExecution (headCount+5) origin (printListTailState tailAuxiliary middle (.atom 0))
+  have prefixRun : BiosExecution (headCount+5) origin (printListTailState tailAuxiliary middle (.atom 0))
       world between ((characterRequests context (readByteReg origin .al)++headRequests).map BiosEvent.teletype) := by
     simpa only [printListTailCount,List.append_nil] using bios_execution_append headRun dispatch.2.1
   have run : BiosExecution ((headCount+5)+closeCount) origin out world after
       ((properListRequests context (readByteReg origin .al) headRequests).map BiosEvent.teletype) := by
-    simpa only [properListRequests,List.map_append,List.append_assoc] using bios_execution_append prefix closeBios
+    simpa only [properListRequests,List.map_append,List.append_assoc] using bios_execution_append prefixRun closeBios
   have bytes : ∀ point, PrintBootProtected parentReserve origin point → out.memory point=origin.memory point := by
     intro point protection
     have closeProtected : PutCharBootProtected (printListTailState tailAuxiliary middle (.atom 0)) point := by

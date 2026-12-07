@@ -145,7 +145,7 @@ private theorem list_tail_sign_post (auxiliary : Bool) (before : State) :
   exact ⟨frame.memory,frame.segments,source,stack,ax,character,registers,direction,interrupt,trap⟩
 
 /-- MOV AL32 / POP SI / TEST SI / JS are four actual event-free steps.
-This prefix alone already completes the cons-tail branch. -/
+This prefixRun alone already completes the cons-tail branch. -/
 theorem print_list_tail_sign_execution {before : State} (code : RuntimeCodeLoaded before)
     (entry : before.ip=131) (auxiliary : Bool) (world : BiosWorld) :
     ArchitectureCore.Steps 4 before (printListTailSign auxiliary before) ∧
@@ -182,16 +182,16 @@ theorem print_list_tail_empty_execution {before : State} (code : RuntimeCodeLoad
     PrintListTailPost before (printListTailEmpty auxiliary before) ∧
     (printListTailEmpty auxiliary before).ip=
       if loadWord before .ss (before.regs .sp)=0 then 145 else 140 := by
-  have prefix := print_list_tail_sign_execution code entry auxiliary world
+  have prefixRun := print_list_tail_sign_execution code entry auxiliary world
   have frame := list_tail_branch_frame (printListTailSign auxiliary before) .equal (BitVec.ofNat 16 5)
   have signIp : (printListTailSign auxiliary before).ip=138 := by
     simpa only [if_neg (show ¬32768≤(loadWord before .ss (before.regs .sp)).toNat from by omega)] using
       print_list_tail_sign_ip auxiliary entry
   have last : BiosExecution 1 (printListTailSign auxiliary before) (printListTailEmpty auxiliary before) world world [] :=
-    (print_list_site_execution prefix.2.2.1 .empty signIp false world).2
+    (print_list_site_execution prefixRun.2.2.1 .empty signIp false world).2
   have run : BiosExecution 5 before (printListTailEmpty auxiliary before) world world [] := by
-    simpa only [List.nil_append] using bios_execution_append prefix.2.1 last
-  have old := prefix.2.2.2
+    simpa only [List.nil_append] using bios_execution_append prefixRun.2.1 last
+  have old := prefixRun.2.2.2
   have post : PrintListTailPost before (printListTailEmpty auxiliary before) :=
     ⟨frame.memory.trans old.memory,frame.segments.trans old.segments,
       (congrFun frame.registers .si).trans old.source,(congrFun frame.registers .sp).trans old.stack,
