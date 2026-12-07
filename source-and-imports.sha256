@@ -726,6 +726,7 @@ a3229592b92ef4e97e9314c1d58cb909c4a3f6dccc2ca983884bee804facb167  .lake/build/li
 06b562ead00a2617725f02c3b7599277d889898ff3ffaf1ecc048b43d7ca2599  .lake/build/lib/lean/SectorLisp/X86/ApplyDispatch.olean
 5074456068bbacb6511d7e5c7ad129dd480698853986a68acddec41eed30605a  .lake/build/lib/lean/SectorLisp/X86/ApplyEq.olean
 f4c906720ff835e9cb09e17ab8516db15900fbfa2104c88b34ff2d96729d6698  .lake/build/lib/lean/SectorLisp/X86/ApplyLambda.olean
+2dacf3440a84548178d68752115b815d883a0f1cb297e51fce6f28688af2d35f  .lake/build/lib/lean/SectorLisp/X86/ApplyNamedBios.olean
 0c301bd2da91647e1352cf04ce8c5fdf3f12bc559a07fea437f83ba396be1414  .lake/build/lib/lean/SectorLisp/X86/ApplyNamedProcedure.olean
 b45c4983fafdb40de8a075cb5ecc9b7e8dc57fd5fbe7576e05b1218b689681bd  .lake/build/lib/lean/SectorLisp/X86/ApplyPrelude.olean
 29db60909db2ecc0ddbbb3eb39c2bb8d7a094afaa5f8b5833c3a0234f79effaa  .lake/build/lib/lean/SectorLisp/X86/ApplyProcedurePost.olean
