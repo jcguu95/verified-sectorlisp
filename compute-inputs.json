@@ -270,7 +270,7 @@
     "SectorLisp/X86/GetObjectAtomProcedureCorrespondence.lean": "9d3ab39057d323d30a401b5343052142c68d111dc1fd868cf24b08fd3613061e",
     "SectorLisp/X86/GetObjectAtomReaderBackward.lean": "85e46e66caf89de9593335825cb35338d8a07d8f9b624fc26e14075bb73b0d16",
     "SectorLisp/X86/GetObjectAtomReaderForward.lean": "ef6642785db981dd035a72c700c1df7439f6d97de49498c097a5af2c191bd67b",
-    "SectorLisp/X86/GetObjectAtomResourceBase.lean": "8499ce709cc1a99a6820f2fa65166322a69a2a31980e9d16f45a4ab5689063ae",
+    "SectorLisp/X86/GetObjectAtomResourceBase.lean": "152f5080b04a8659920e00aed8a0ba4a76e1de7689874b6c92d26f8e28285c00",
     "SectorLisp/X86/GetObjectAtomSegmentedBackward.lean": "1e40a1ee6fa2ffbd0372776f56d6f5d9b2d6a3e6f2442fe3f3f15eb7fb0c7ac1",
     "SectorLisp/X86/GetObjectAtomSpareExecution.lean": "6c64c3a8b081945eebb2a6267c2fac9b910abf72e67ea186144cc69b12204b5c",
     "SectorLisp/X86/GetObjectAtomState.lean": "5ee1763d1da53eb5fe73ef87f1cbf56e58acc2e6b1d26c29b91b3a9798ad1eb5",
