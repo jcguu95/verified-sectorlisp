@@ -1243,6 +1243,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/PrintBuiltinEntryBios.olean": "fe9c6e79bdf39efaa2f22d29ab22d855438cf5566073f272a204c9bb8322013b",
     ".lake/build/lib/lean/SectorLisp/X86/PrintBuiltinObservedEntry.olean": "fdebd854bab094fbf79ee1cc877688cfedade5f96cb492ac9f3c4f1e46a3dd33",
     ".lake/build/lib/lean/SectorLisp/X86/PrintCellEntry.olean": "1c22bede6d858df8a53a04e46a03f9352af6f7d25c14b6f57efc6cb6a1a42536",
+    ".lake/build/lib/lean/SectorLisp/X86/PrintCellObserved.olean": "95edf686fe313ec40949c4423ec8615eb6e57e5f29542173fb898effd3fa87b4",
     ".lake/build/lib/lean/SectorLisp/X86/PrintCharacterBios.olean": "0ecdc3de90ffc576fa38b52f9ff4195e90db3b6b553a811046f8e503eab8e239",
     ".lake/build/lib/lean/SectorLisp/X86/PrintCharacterFirstReturn.olean": "98302ea7b7f30a3d3739b3d49ee4028eb2e94eb9e7c59e133c1bc38ee5df2f7a",
     ".lake/build/lib/lean/SectorLisp/X86/PrintCharacterResources.olean": "c0ab3588e22c983d20bdc3d23a172eb2ed4a86164e798296571d636a8bd84069",
