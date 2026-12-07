@@ -718,6 +718,7 @@
     ".lake/build/lib/lean/SectorLisp/AssemblyCarFirstErasure.olean": "c30dbe374c38d8b462646784145bf0c7a07a024017fe6c46d43ac37bb70bbda7",
     ".lake/build/lib/lean/SectorLisp/AssemblyCarFirstEval.olean": "6925d2ef1cd62742c4cab3032eaad9c66a60a85a34c27a4257014b8947dd55c7",
     ".lake/build/lib/lean/SectorLisp/AssemblyCarFirstGc.olean": "3fc1a019582eb1a464f7c3c62c59e0d045f7390d6f32e38440d00ad8bd50ecfe",
+    ".lake/build/lib/lean/SectorLisp/AssemblyCarFirstInvariant.olean": "9d9ccb030ad7c9f63a5ffde7b84e2210cd6d6764325f66943827e03ed47ce3f9",
     ".lake/build/lib/lean/SectorLisp/AssemblyConcreteAtomicFrame.olean": "7a477e2a108227f9872b1159108a84ecb47ddd57c3845f5e43e5ab5df3a25ec9",
     ".lake/build/lib/lean/SectorLisp/AssemblyConcreteEffectProjection.olean": "d128d400c3bd67705bf611639bc2db22df28417993cbb407da8eb6b2aa55cfe6",
     ".lake/build/lib/lean/SectorLisp/AssemblyConcreteEval.olean": "b0fae404e35a143497a4e860df59f8d02adde35b29009e1a320858d41a6ccdc9",

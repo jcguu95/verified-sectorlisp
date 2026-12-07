@@ -32,7 +32,7 @@ assert not re.search(r'\b(sorry|admit|axiom)\b', source.decode())
 declarations = {}
 for name, detail in re.findall(r"'([^']+)' (depends on axioms: \[[^\]]*\]|does not depend on any axioms)", log):
     match = re.search(r'\[([^\]]*)\]', detail)
-    axioms = match[1].split(', ') if match and match[1] else []
+    axioms = [item.strip() for item in match[1].split(',')] if match and match[1] else []
     assert set(axioms) <= {'propext', 'Classical.choice', 'Quot.sound'}
     declarations[name] = axioms
 requested = re.findall(r'^#print axioms ([\w.]+)', source.decode(), re.M)
