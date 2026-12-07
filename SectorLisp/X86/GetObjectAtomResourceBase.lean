@@ -32,6 +32,7 @@ theorem reader_append_resources_of_budget {reader : AssemblyReader.ReaderState}
   have table := resources.table
   change (internName token reader.records reader.finish).finish<(before.regs .sp).toNat-budget at table
   rw [intern_name_new missing] at table
+  change reader.finish+token.length+1<(before.regs .sp).toNat-budget at table
   have upper := resources.stackUpper
   exact ⟨sourceRoom,by omega,memory.codeSeparate,by omega,by omega,memory.fields,memory.empty⟩
 
