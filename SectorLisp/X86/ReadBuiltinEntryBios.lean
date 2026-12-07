@@ -33,9 +33,10 @@ private theorem read_builtin_tail_ips {st : State} (word : st.regs .ax = 23) (en
     simp only [readByteReg,byteRegWord,byteRegHigh,word]
     decide
   have registers : (carBranch2 st).regs = st.regs := by
-    unfold carBranch2
-    simp only [builtinSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> rfl
+    have compared : PairlisControlFrame st (carBranch1 st) := read_builtin_compare_frame _ _ _
+    have branched : PairlisControlFrame (carBranch1 st) (carBranch2 st) :=
+      read_builtin_branch_frame _ _ _ _
+    exact branched.registers.trans compared.registers
   have zero3 : (carBranch3 st).flags.zero = true := by
     change ((readByteReg (carBranch2 st) .al-BitVec.ofNat 8 23) == 0) = true
     simp only [readByteReg,byteRegWord,byteRegHigh,registers,word]
@@ -119,8 +120,9 @@ private theorem read_builtin_prepare_certificate (suffix : List Nat) :
 theorem read_builtin_prepare_runtime {st : State} (code : RuntimeCodeLoaded st) (entry : st.ip = 180) :
     RuntimeCore.Step st (readBuiltinPrepare st) := by
   refine ⟨false,?_⟩
-  apply RuntimeCore.runtime_step_window code 180 2 entry (by decide) (by decide)
-  exact read_builtin_prepare_certificate
+  exact RuntimeCore.runtime_step_window code 180 2 entry (by decide) (by decide)
+    (instruction := .base (.base (.core (.mov (.reg .dx) (.reg .bp))))) (length := 2)
+    read_builtin_prepare_certificate false
 
 private theorem read_builtin_prepare_eval_memory {semantic : AssemblyLisp.EvalState} {st : State}
     (rep : EvalMemoryRep semantic st) : EvalMemoryRep semantic (readBuiltinPrepare st) := by
@@ -189,15 +191,17 @@ theorem apply_read_entry_bios {reader : AssemblyReader.ReaderState} {st : State}
       rw [memory,segments]
     · intro address old
       rfl
+  have outMemory : out.memory = st.memory := memory
+  have outSegments : out.segments = st.segments := segments
   have symbols : SymbolScanRep out 0 reader.records reader.finish := by
     refine ⟨rep.symbols.chain,?_,?_,rep.symbols.bounded⟩
     · intro offset name member
       have named := rep.symbols.names offset name member
       refine ⟨⟨named.1.bound,named.1.nonzero,?_,?_⟩,named.2⟩
       · intro i inside
-        simpa [memory,segments] using named.1.bytes i inside
-      · simpa [memory,segments] using named.1.terminator
-    · simpa [memory,segments] using rep.symbols.terminal
+        simpa only [outMemory,outSegments] using named.1.bytes i inside
+      · simpa only [outMemory,outSegments] using named.1.terminator
+    · simpa only [outMemory,outSegments] using rep.symbols.terminal
   have dx : out.regs .dx = (carBranch4 (builtinHeader4 (applyDispatch auxiliary st))).regs .bp := by
     simp [out,readBuiltinPrepare,execute,readOperand,writeOperand,setReg,setIp]
   have bp : (carBranch4 (builtinHeader4 (applyDispatch auxiliary st))).regs .bp = reader.eval.cache :=

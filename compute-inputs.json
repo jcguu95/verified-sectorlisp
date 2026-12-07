@@ -580,7 +580,7 @@
     "SectorLisp/X86/PutCharUntilHeads.lean": "bc51f19c394c692c5465160f3aeadd1d5111ca0906b8acc51330b27f6883c926",
     "SectorLisp/X86/PutCharUntilTail.lean": "009142f34d540b359236de71878ff9c91672531715f1717b047b73d39ae0a0e0",
     "SectorLisp/X86/PutLf.lean": "628c231fcd3856286ede0d53f43e4acf71c309a1832a950802cb0e4705292d29",
-    "SectorLisp/X86/ReadBuiltinEntryBios.lean": "1a9d52946c24729be039c48bd3063193bb337080cdb03fc867a33a038a46895f",
+    "SectorLisp/X86/ReadBuiltinEntryBios.lean": "b3814be76598c4f58e582a0b1fa30b67f130d027c775f7be5b93506be1962446",
     "SectorLisp/X86/ReadMachineWholePrefix.lean": "54da3b2402d5d8a11a57fb5eda641f19cbb0e583e419b15c34839542f6aecdc8",
     "SectorLisp/X86/ReaderCallSpareBytes.lean": "7a7283cfc21c186d10a3f032b52d600ce3a45e45ad6f4006ab8a628e379f1ebc",
     "SectorLisp/X86/ReaderCallerBoundary.lean": "3eec97edc1e454222589a6f6e8d5badf101d03a87cb6f07785fbd8f22fd5eec0",
