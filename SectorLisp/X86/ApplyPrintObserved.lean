@@ -140,11 +140,12 @@ theorem apply_print_first_return_refines (environment : PrintObservedFirmwareEnv
       environmentWord entry fields resultWord resultBound false
   have crossed : (before.regs .sp).toNat<(fullOut.regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat+2)%65536
     have upper := resources.upper
     omega
   obtain ⟨count,out,after,events,countBound,first,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists fullBios crossed
+    bios_execution_first_stop_exists
+      (halt := fun current : State => (before.regs .sp).toNat < (current.regs .sp).toNat) fullBios crossed
   obtain ⟨post,complete,eventSound,worldEq,cpu,bios⟩ :=
     apply_print_observed_first_return environment.preservation meaning rep resources cell argumentsBound
       operatorWord argumentsWord environmentWord entry fields resultWord resultBound first
