@@ -1027,6 +1027,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/PutCharUntilHeads.olean": "534dab35064e64199bdd063bd43b6520bd63a09aed145c568d40dc097ea46a49",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharUntilTail.olean": "56fcac87006fac5f4dc27c01606496457e22b711f558b51a69d45c84709ef43f",
     ".lake/build/lib/lean/SectorLisp/X86/PutLf.olean": "f8195d7e2184c54ba74ef80e1a8a6c5811ade5cdb67439b6fa561fba57c4a94a",
+    ".lake/build/lib/lean/SectorLisp/X86/ReaderMachineEnvironment.olean": "6dacce40f6c533a1db6097a20590b67e36f621263b3bc307e6a99576f48061e8",
     ".lake/build/lib/lean/SectorLisp/X86/ReaderProcedurePost.olean": "e1c1c09861ff882376731ea9b2ebb25db857fb316edee5e9fd788a76d423c738",
     ".lake/build/lib/lean/SectorLisp/X86/ReaderReturnPost.olean": "0d931a8224c4b7471be5544673b33967e05b130209af4e21af9d2edb95072616",
     ".lake/build/lib/lean/SectorLisp/X86/RepMove.olean": "5dba14723fb645797a52418a51133b4fc4bbf5f5b71d92445d67c8873e0a8431",
