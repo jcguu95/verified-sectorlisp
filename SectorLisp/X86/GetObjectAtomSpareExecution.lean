@@ -67,7 +67,7 @@ theorem get_object_atom_spare_resource_execution {context : AssemblyReader.Reade
       ReaderSpareBytes out (AssemblyReader.internState reader token).finish limit := by
   have dispatch := get_object_dispatch_execution code entry world
   have frame := dispatch.2.2.2.1
-  have notByte : ¬readByteReg st .al=40 := fun actual => notOpening (classification.mp actual)
+  have notByte : ¬readByteReg st .al=BitVec.ofNat 8 40 := fun actual => notOpening (classification.mp actual)
   have internEntry : (getObjectDispatch st).ip=189 := by simpa only [if_neg notByte] using frame.entry
   have actualResources : AssemblyReader.ReaderResources reader (AssemblyReader.internState reader token)
       ((getObjectDispatch st).regs .sp).toNat budget := by simpa only [frame.registers] using resources
