@@ -46,7 +46,8 @@ BIOS word; pending stores its normalized ASCII. Neither is the output token. -/
 def scanState (context : ReaderContext) (st : ReaderState)
     (result : TokenScanResult) : ReaderState :=
   {st with
-    eval := {st.eval with cache := result.cache.word,
+    eval := {st.eval with
+      cache := result.cache.word
       world := ⟨result.remaining,st.eval.world.teletype ++ scanRequests context st result⟩}
     pending := result.pending}
 
@@ -111,7 +112,7 @@ theorem scan_state_queue {context : ReaderContext} {st : ReaderState}
     1 ≤ result.consumed ∧ result.consumed ≤ st.eval.world.keys.length ∧
       (scanState context st result).eval.world.keys =
         st.eval.world.keys.drop result.consumed := by
-  exact scan_token_consumed observed
+  simpa only [scanState] using scan_token_consumed observed
 
 theorem scan_state_frame (context : ReaderContext) (st : ReaderState)
     (result : TokenScanResult) :
