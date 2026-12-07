@@ -63,7 +63,8 @@ theorem get_list_reader_prepared_prefix_forward {reader : AssemblyReader.ReaderS
   have branch := dispatch.2.2.1
   have middleRep : AssemblyReaderRep (AssemblyReader.scanState (tokenReaderContext before) reader result)
       (getListDispatch (getTokenReturn stopped)) after :=
-    ⟨branch.representation,branch.symbols,branch.pending,represented.environment⟩
+    ⟨get_list_dispatch_eval_memory represented.evaluation branch.frame,
+      branch.symbols,branch.pending,represented.environment⟩
   have caller : ∀ offset : Word, (before.regs .sp).toNat≤offset.toNat → offset.toNat+1<32768 →
       loadWord (getListDispatch (getTokenReturn stopped)) .ss offset=loadWord before .ss offset := by
     intro offset above bounded
