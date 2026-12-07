@@ -15,7 +15,7 @@
     "SectorLisp/AssemblyRead.lean": "04433086fc079bed6aa419b736f6fc2a5cf82d3ce38e1671b831f784135d5eef",
     "SectorLisp/AssemblyReadHeap.lean": "27a7bd31e80e4d4355299ebc30e45f9c8bebfc22ed36500c3341485f259053f0",
     "SectorLisp/AssemblyReadNames.lean": "95a3800b7112c32725dece23a86e4b1428f8b634fd7914060e91816e2aa64e25",
-    "SectorLisp/AssemblyReadQueue.lean": "ce490c6a2ec78eb3909e7e07a8a02b39833df655540b146065e95735384ad975",
+    "SectorLisp/AssemblyReadQueue.lean": "725e2c8732a1b318526da62b61037e114681ae66b2eb87903d00b58e24f9ca3d",
     "SectorLisp/AssemblyReadResources.lean": "ccdad1edd4dbaf005550f3d572b23ad2980cd79ec7a344dd30e4fdec687080c9",
     "SectorLisp/AssemblyReadScratchBudget.lean": "e8d7028106209dcae2dbce250bc0e20a58a0a7b740f97b71e08927e828dd782d",
     "SectorLisp/AssemblyReadStack.lean": "fb565888620b3fba2ab06839ef2f9c4f58964965665c3dd4360be54c584d9e98",
