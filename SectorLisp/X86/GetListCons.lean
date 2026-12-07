@@ -8,7 +8,7 @@ set_option maxHeartbeats 32000000
 
 /-- The pinned302 JMP enters shared xCons239. Its following POP/Cons
 instructions are the same already-proved physical allocation procedure. -/
-def getListJoin (st : State) := RuntimeCore.execute false (getListSiteInstruction .join) 2 st
+def getListJoin (st : State) := setIp st (st.ip+2+signedByte 191)
 
 def getListCons (st : State) := evlisCons (getListJoin st)
 
@@ -45,7 +45,7 @@ theorem get_list_cons_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have joinedEntry : (getListJoin st).ip=239 := by
     change st.ip+2+signedByte 191=239
     rw [entry]
-    rfl
+    decide
   have suffix := evlis_cons_execution joinedRep savedHead tailWord headBound tailBound joinedCode joinedEntry
     room bx cs ss lower upper
   have runtime : RuntimeCore.Steps 8 st (getListCons st) :=
