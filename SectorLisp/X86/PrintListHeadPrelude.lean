@@ -141,7 +141,7 @@ theorem print_list_head_prelude_execution {before : State} {heap : Heap} {next a
     rw [pushIp]
     rfl
   have callLayout : StackWordLayout (printListLoadHead before) ((printListLoadHead before).regs .sp-2) :=
-    stack_decrement_layout (before := printListLoadHead before) cs ss 2
+    stack_decrement_layout (st := printListLoadHead before) cs ss 2
       (by change 514≤(before.regs .sp-2).toNat; rw [offsets.1]; omega)
       (by change (before.regs .sp-2).toNat+1<32768; rw [offsets.1]; omega)
   have loadHeap := list_load_head_heap pushHeap
