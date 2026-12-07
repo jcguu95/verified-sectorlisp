@@ -65,8 +65,8 @@ theorem print_effect_stack_erases {context : PrintContext}
     (certificate : PrintEffectStack context st arguments first environment out result events reserve) :
     PrintEffect context st arguments first environment out result events := by
   cases certificate with
-  | @realized st arguments first environment registers requests result reserve printed resultWord resultBound =>
-    exact PrintEffect.realized ⟨registers,requests,print_arguments_budget_erases printed,
+  | realized printed resultWord resultBound =>
+    exact PrintEffect.realized ⟨_,_,print_arguments_budget_erases printed,
       resultWord,resultBound,rfl,rfl⟩
 
 theorem print_effect_has_stack {context : PrintContext}
@@ -74,10 +74,10 @@ theorem print_effect_has_stack {context : PrintContext}
     (effect : PrintEffect context st arguments first environment out result events) :
     ∃ reserve, PrintEffectStack context st arguments first environment out result events reserve := by
   cases effect with
-  | @realized st logicalOutput arguments first environment result events meaning =>
+  | realized meaning =>
     obtain ⟨registers,requests,printed,resultWord,resultBound,outputEq,eventsEq⟩ := meaning
-    subst logicalOutput
-    subst events
+    cases outputEq
+    cases eventsEq
     obtain ⟨reserve,budget⟩ := print_arguments_has_budget printed
     exact ⟨reserve,PrintEffectStack.realized budget resultWord resultBound⟩
 

@@ -66,38 +66,38 @@ theorem print_list_close_observed_first_return (environment : PrintFirmwareAssum
       ¬((before.regs .sp).toNat<(current.regs .sp).toNat) := by
     intro current bounded stopped
     omega
-  obtain ⟨auxiliary,characterCount,prefixCost,tail,prefix,prefixCpu,prefixBios⟩ :=
+  obtain ⟨auxiliary,characterCount,prefixCost,tail,closeFrame,prefixCpu,prefixBios⟩ :=
     print_list_bounded_until_close_prefix code entry (Nat.le_refl _) excluded observed
   have prefixStack : (printListClosePrefix auxiliary before).regs .sp=before.regs .sp :=
-    prefix.registers .sp (by decide)
+    closeFrame.registers .sp (by decide)
   have prefixCS : (printListClosePrefix auxiliary before).segments .cs=0x7c0 :=
-    (congrFun prefix.segments .cs).trans cs
+    (congrFun closeFrame.segments .cs).trans cs
   have prefixSS : (printListClosePrefix auxiliary before).segments .ss=0x7c0 :=
-    (congrFun prefix.segments .ss).trans ss
+    (congrFun closeFrame.segments .ss).trans ss
   have layout : InterruptLayout (printListClosePrefix auxiliary before) :=
     ⟨prefixSS,by rw [prefixStack]; exact lower,by rw [prefixStack]; exact upper⟩
-  have prefixContext := close_context rep (prefix.registers .bx (by decide))
+  have prefixContext := close_context rep (closeFrame.registers .bx (by decide))
   have characterRun : BiosExecutionUntil
       (fun current => ((printListClosePrefix auxiliary before).regs .sp).toNat<(current.regs .sp).toNat)
       characterCount (printListClosePrefix auxiliary before) out world after events := by
     simpa only [prefixStack] using tail
   obtain ⟨firmware,characterCost,eventSound,charPost,charCpu,charBios,observation⟩ :=
-    print_character_observed_first_return environment prefix.code prefix.entry layout prefixCS prefixContext characterRun
+    print_character_observed_first_return environment closeFrame.code closeFrame.entry layout prefixCS prefixContext characterRun
   have returned : out.ip=loadWord before .ss (before.regs .sp) := by
     rw [charPost.returned]
     unfold loadWord
-    rw [prefix.memory,prefix.segments,prefixStack]
+    rw [closeFrame.memory,closeFrame.segments,prefixStack]
   have stack : out.regs .sp=before.regs .sp+2 := by
     rw [charPost.stack,prefixStack]
   have pair : printRegistersOf out=
       putCharacter (printRegistersOf before) (BitVec.ofNat 8 41) := by
-    rw [charPost.pair,prefix.character]
+    rw [charPost.pair,closeFrame.character]
     unfold putCharacter printRegistersOf
-    rw [prefix.registers .dx (by decide)]
+    rw [closeFrame.registers .dx (by decide)]
   have registers : ∀ reg, reg ≠ .ax → reg ≠ .dx → reg ≠ .sp →
       out.regs reg=before.regs reg := by
     intro reg notAx notDx notSp
-    exact (charPost.registers reg notAx notDx notSp).trans (prefix.registers reg notAx)
+    exact (charPost.registers reg notAx notDx notSp).trans (closeFrame.registers reg notAx)
   have bytes : ∀ point, PutCharBootProtected before point →
       out.memory point=before.memory point := by
     intro point protection
@@ -105,15 +105,15 @@ theorem print_list_close_observed_first_return (environment : PrintFirmwareAssum
       unfold PutCharBootProtected
       rw [prefixStack]
       exact protection
-    exact (charPost.bytes point shifted).trans (congrFun prefix.memory point)
+    exact (charPost.bytes point shifted).trans (congrFun closeFrame.memory point)
   have output : after.teletype=world.teletype++characterRequests context (BitVec.ofNat 8 41) := by
-    rw [charPost.teletype,prefix.character]
+    rw [charPost.teletype,closeFrame.character]
   have post : PrintListClosePost context before out world after :=
-    ⟨returned,stack,pair,charPost.context,charPost.code,charPost.segments.trans prefix.segments,registers,
-      charPost.direction.trans prefix.direction,charPost.interrupt.trans prefix.interrupt,
-      charPost.trap.trans prefix.trap,bytes,charPost.queue,output⟩
+    ⟨returned,stack,pair,charPost.context,charPost.code,charPost.segments.trans closeFrame.segments,registers,
+      charPost.direction.trans closeFrame.direction,charPost.interrupt.trans closeFrame.interrupt,
+      charPost.trap.trans closeFrame.trap,bytes,charPost.queue,output⟩
   have eventsSound : events=(characterRequests context (BitVec.ofNat 8 41)).map BiosEvent.teletype := by
-    simpa only [prefix.character] using eventSound
+    simpa only [closeFrame.character] using eventSound
   exact ⟨post,eventsSound,bios_until_steps observed,bios_until_raw observed⟩
 
 end SectorLisp.X86
