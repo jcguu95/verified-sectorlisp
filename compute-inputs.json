@@ -584,6 +584,7 @@
     ".lake/build/lib/lean/SectorLisp/AssemblyPrint.olean": "4e38f5d5c37cbd23b2fe5c25f1386963d48359d223454bfb7213c4a1cb2f14b9",
     ".lake/build/lib/lean/SectorLisp/AssemblyRead.olean": "1027265a51f3e974a4b509b3f70f49f400b46a33e4d6510fa0e05c2191bc9b5e",
     ".lake/build/lib/lean/SectorLisp/AssemblyReadNames.olean": "15fe5e758bc3e2942d80c62b2fdbd347e8a5fdaded5534033a09cb83555d1a52",
+    ".lake/build/lib/lean/SectorLisp/AssemblyReadQueue.olean": "01d64e593ff6a9b0154be3b863f280dc183ff3ca132382ebbb7e9d3b60c96197",
     ".lake/build/lib/lean/SectorLisp/AssemblyReadStack.olean": "d63c2f717726ff13d55b4e73e89b67b5fdec13162bf8c4bc41a0306aa9d7f638",
     ".lake/build/lib/lean/SectorLisp/AssemblyReadWorld.olean": "fc8fc01a8a1a39cd505a65491da364e997d39f8b0c99977371afc55c19e53fda",
     ".lake/build/lib/lean/SectorLisp/AssemblyWorldInvariant.olean": "ca6b88c99d826fcc334e22a5c0fb6b09667baeee7d0594b5633783773f87a243",
