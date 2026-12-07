@@ -19,7 +19,7 @@ theorem print_arguments_until_cpu_head {halt : State → Prop} {count : Nat} {be
         (RuntimeCore.execute auxiliary (printArgumentsSiteInstruction site) 2 before)
         out world after events := by
   have consumed := fetch_runtime_prefix code (printArgumentsSiteOffset site) 2
-    entry (by cases site <;> decide) (by decide)
+    entry (by cases site <;> decide) (by cases site <;> decide)
   have decoded := print_arguments_site_certificate site ((fetch before).drop 2)
   rw [←consumed,List.take_append_drop] at decoded
   obtain ⟨remaining,middle,cost,guard,first,tail⟩ :=
