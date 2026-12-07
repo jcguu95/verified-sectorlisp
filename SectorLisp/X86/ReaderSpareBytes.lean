@@ -21,7 +21,7 @@ interval. Later machine proofs must separately establish preservation. -/
 theorem reader_spare_bytes_restrict {st : State} {frontier next limit : Nat}
     (spare : ReaderSpareBytes st frontier limit) (monotone : frontier≤next) (within : next≤limit) :
     ReaderSpareBytes st next limit :=
-  ⟨within,spare.bounded,fun offset above below => spare.bytes offset (monotone.trans above) below⟩
+  ⟨within,spare.bounded,fun offset above below => spare.bytes offset (Nat.le_trans monotone above) below⟩
 
 /-- Spare interval RAM supplies the particular next-empty byte required for
 this missing name. Code/atomic separation remains independently explicit. -/
@@ -87,8 +87,12 @@ theorem get_list_cons_spare_bytes {semantic : AssemblyLisp.EvalState} {st : Stat
     (lower : 512≤(st.regs .sp).toNat) (upper : (st.regs .sp).toNat+3<32768) :
     ReaderSpareBytes (getListCons st) frontier limit := by
   have joinedRep : EvalMemoryRep semantic (getListJoin st) := by
-    refine ⟨?_,rep.atomic,rep.cache⟩
-    exact ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,rep.heap.encoded⟩
+    constructor
+    · refine ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,?_⟩
+      intro address car cdr found
+      simpa only [MachineCell,loadWord,getListJoin,setIp] using rep.heap.encoded address car cdr found
+    · simpa only [AtomicFieldsRep,MachineCell,loadWord,getListJoin,setIp] using rep.atomic
+    · exact rep.cache
   have popRep := evlis_cons_pop_rep joinedRep
   have stackNat : ((evlisConsPop (getListJoin st)).regs .sp).toNat=(st.regs .sp).toNat+2 := by
     change (st.regs .sp+2).toNat=(st.regs .sp).toNat+2
@@ -97,8 +101,9 @@ theorem get_list_cons_spare_bytes {semantic : AssemblyLisp.EvalState} {st : Stat
     omega
   have layout := machineHeap_cons_layout popRep.heap room cs ss bx
     (by rw [stackNat]; omega) (by rw [stackNat]; omega)
-  have popSpare : ReaderSpareBytes (evlisConsPop (getListJoin st)) frontier limit :=
-    ⟨spare.ordered,spare.bounded,spare.bytes⟩
+  have popSpare : ReaderSpareBytes (evlisConsPop (getListJoin st)) frontier limit := by
+    refine ⟨spare.ordered,spare.bounded,?_⟩
+    simpa only [evlisConsPop,execute,setReg,setIp,getListJoin] using spare.bytes
   exact cons_spare_bytes popSpare layout
 
 end SectorLisp.X86
