@@ -12,7 +12,7 @@ theorem get_object_internal_depth_active {original st : State} {depth : Nat}
     (bounded : depth<65534) (stack : st.regs .sp=original.regs .sp-BitVec.ofNat 16 depth) :
     ¬internCallerBoundary original st := by
   intro stopped
-  change st.regs .sp=original.regs .sp+2 at stopped
+  change st.regs .sp=original.regs .sp+BitVec.ofNat 16 2 at stopped
   rw [stack] at stopped
   have number := congrArg BitVec.toNat stopped
   have bound := (original.regs .sp).isLt
