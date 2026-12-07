@@ -1103,6 +1103,7 @@ b0e2c4801e8449eb7af8557114c8168fadf99de782263c6a68997e57a66ae911  .lake/build/li
 81c87c0cc000fccf2528992e99ce9fac2cb8f7420f1c89308a670925d393b4e1  .lake/build/lib/lean/SectorLisp/X86/PrintEqFixtureData.olean
 7aa9ee35a9e07f50f06a64b7f4e5e690901e6f2fd31eaa67d5d9d31283cf82cd  .lake/build/lib/lean/SectorLisp/X86/PrintEqFixtureDirect.olean
 30198d1193fa73eced139dad8f615592acc267b61388c09ddbaa58d18e2ea674  .lake/build/lib/lean/SectorLisp/X86/PrintHeader.olean
+676b68cce5b289d627b70c6000668d560cc7fc764dea3cdef3c604a521a148a3  .lake/build/lib/lean/SectorLisp/X86/PrintListHeadPrelude.olean
 52f0955444b6b3263b8f0216e6bd043244def1a7a51323be9124b55f77d83663  .lake/build/lib/lean/SectorLisp/X86/PrintListSites.olean
 001ae70b6cc2860b05ee47a35a6d9fcd6524ab3ce9c35468b6ea439380ea1488  .lake/build/lib/lean/SectorLisp/X86/PutCharBiosCall.olean
 e0e6b4e3499583b21ac6a81865067715c4fbdf0bdcfd5cc597f84a03c9679ba7  .lake/build/lib/lean/SectorLisp/X86/PutCharBiosFrames.olean
