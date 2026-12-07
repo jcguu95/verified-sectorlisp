@@ -67,7 +67,8 @@ theorem get_list_nil_whole_resource_execution {reader output : AssemblyReader.Re
   obtain ⟨count,middle,after,steps,bios,pre,classification,destination,nonempty,preserved,continuation,sourceRoom⟩ :=
     get_list_reader_spare_budget_prefix certificate whole.resources spare whole.names.limitFloor observed
       supply assumptions rep code entry forward cs es ss zero
-  have nilEntry : middle.ip=371 := by simpa only [if_pos closing] using pre.entry
+  have closingByte : result.token=[(41 : Byte)] := closing
+  have nilEntry : middle.ip=371 := by simpa only [if_pos closingByte] using pre.entry
   have nil := get_list_nil_reader_spare_return pre.representation preserved pre.code nilEntry false
   have machine : BiosExecution (count+2) before (getListNilReturn false middle) world after
       (AssemblyReader.scanEvents (tokenReaderContext before) reader result) := by
