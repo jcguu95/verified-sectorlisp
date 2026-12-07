@@ -58,9 +58,8 @@ theorem apply_read_bios_from_reader {reader output : AssemblyReader.ReaderState}
     ⟨entryPost.representation,entryPost.code,entryPost.entry,entryPost.frame.direction.trans forward,
       (congrFun entryPost.frame.segments .cs).trans cs,(congrFun entryPost.frame.segments .es).trans es,
       (congrFun entryPost.frame.segments .ss).trans ss,entryPost.frame.bx.trans bx⟩
-  have realization := read_stack_machine_forward environment certificate
   obtain ⟨readerSteps,out,after,architecture,bios,readerPost,remainingSpare⟩ :=
-    realization entryWhole entrySpare pre
+    read_stack_machine_forward environment certificate entryWhole entrySpare pre
   have semantics := AssemblyReader.read_stack_semantics certificate
   have calleePost := reader_read_apply_post semantics readerPost
   have world : after = output.eval.world := readerPost.representation.environment.symm
