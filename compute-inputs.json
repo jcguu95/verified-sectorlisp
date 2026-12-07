@@ -593,7 +593,7 @@
     "SectorLisp/X86/PrintNameEmptyFirstReturn.lean": "4b8020cbc9c37c5e406d9c7a19c23feaa9124ebfae02e73c8ec3f955fe2dbe3c",
     "SectorLisp/X86/PrintNameFrames.lean": "56f05e2ba86a08972bf8ef6ae73b58f63fa64bc07f3165e223226c28a08ff9d9",
     "SectorLisp/X86/PrintNameHead.lean": "ac6b5fb1688dad5cf7937def386fa044ebb61b121dc9fb2b0f90106e4ef9c30e",
-    "SectorLisp/X86/PrintNameHeadObserved.lean": "9ddd18abd5d4dd82debe1d300b6ea4a2d75d453aba1b2e6cab201846893a74cb",
+    "SectorLisp/X86/PrintNameHeadObserved.lean": "7556d693f87b67cc42e7071a71a45ee066414c39f7dc171fde22f98f32fbd14d",
     "SectorLisp/X86/PrintNameHeapFrame.lean": "7d55f57bed32072db2af19ddd6e5d22bf094b8376d42741f89cdcf850c47b401",
     "SectorLisp/X86/PrintNameObservedFirstReturn.lean": "3d7fae0ab817b2584a3218ec232d73a064d7cb316c7dbd65df7dac0d95dec82a",
     "SectorLisp/X86/PrintNameProcedure.lean": "d60f726d275dcdb699010679fe30a973a71a057e83ae8c7e79a4ccfca7ec0989",
