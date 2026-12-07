@@ -37,8 +37,9 @@ theorem get_object_list_reader_entry {reader : AssemblyReader.ReaderState} {befo
       (getObjectDispatch before).ip=288 ∧ GetObjectDispatchPost before (getObjectDispatch before) := by
   have actual := get_object_dispatch_execution code entry world
   have frame := actual.2.2.2.1
+  have openingCanonical : readByteReg before .al=BitVec.ofNat 8 40 := opening
   have target : (getObjectDispatch before).ip=288 := by
-    simpa only [if_pos opening] using frame.entry
+    simpa only [if_pos openingCanonical] using frame.entry
   exact ⟨actual.1,actual.2.1,actual.2.2.1,get_object_dispatch_reader_rep rep frame,target,frame⟩
 
 end SectorLisp.X86
