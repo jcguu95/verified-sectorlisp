@@ -721,6 +721,7 @@
     ".lake/build/lib/lean/SectorLisp/AssemblyConcreteEffectProjection.olean": "d128d400c3bd67705bf611639bc2db22df28417993cbb407da8eb6b2aa55cfe6",
     ".lake/build/lib/lean/SectorLisp/AssemblyConcreteEval.olean": "b0fae404e35a143497a4e860df59f8d02adde35b29009e1a320858d41a6ccdc9",
     ".lake/build/lib/lean/SectorLisp/AssemblyConcreteNames.olean": "5c01e6090c85db80aac1e0f1b2dbe14c6e8b14fc6cde617da0f93b8c2c132f8e",
+    ".lake/build/lib/lean/SectorLisp/AssemblyConcretePrimitiveStack.olean": "9c2230ca6102ef865e67038a44ea7d54317278da8db9d559f1207d8b941813b0",
     ".lake/build/lib/lean/SectorLisp/AssemblyConcretePrimitiveState.olean": "171050a59faefea18ab5a9e952872c669adc0edfa6c375a448ef6b2227540774",
     ".lake/build/lib/lean/SectorLisp/AssemblyConcreteStackBudget.olean": "f4a769cddc0ecf672406908f0d80717923468cc65b857f890cb3dfe12587cb3a",
     ".lake/build/lib/lean/SectorLisp/AssemblyConcreteStackProjection.olean": "b7e792f5e9a3f851feae3a7f926ee3c47a867a215b57663c4e6e145ad2ecc6e9",
