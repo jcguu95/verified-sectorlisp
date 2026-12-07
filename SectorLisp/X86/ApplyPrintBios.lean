@@ -46,26 +46,26 @@ theorem apply_print_bios (environment : PrintFirmwareEnvironment)
       BiosExecution count before out semantic.world after (requests.map BiosEvent.teletype) ∧
       ApplyProcedurePost semantic (printedState semantic requests) before out result ∧
       after.keys=semantic.world.keys ∧ after.teletype=(printedState semantic requests).world.teletype := by
-  have prefix := apply_print_entry_bios rep cell operatorWord argumentsWord resources.code entry auxiliary semantic.world
-  have prepared := print_builtin_entry_resources resources prefix.2
+  have entryTrace := apply_print_entry_bios rep cell operatorWord argumentsWord resources.code entry auxiliary semantic.world
+  have prepared := print_builtin_entry_resources resources entryTrace.2
   have marker : (printBuiltinEntry auxiliary before).regs .si=encodePtr arguments :=
-    (prefix.2.registers .si (by decide)).trans argumentsWord
+    (entryTrace.2.registers .si (by decide)).trans argumentsWord
   have pair : printRegistersOf (printBuiltinEntry auxiliary before)=
       PrintRegisters.mk (BitVec.ofNat 16 28) (encodePtr callerEnvironment) := by
     unfold printRegistersOf
-    rw [prefix.2.registers .ax (by decide),prefix.2.registers .dx (by decide),operatorWord,environmentWord]
+    rw [entryTrace.2.registers .ax (by decide),entryTrace.2.registers .dx (by decide),operatorWord,environmentWord]
   obtain ⟨count,out,after,cpu,bios,post,heap⟩ := print_arguments_machine_forward environment meaning prepared
-    prefix.2.entry marker prefix.2.firstWord argumentsBound prefix.2.firstBound pair auxiliary
+    entryTrace.2.entry marker entryTrace.2.firstWord argumentsBound entryTrace.2.firstBound pair auxiliary
   have entryFields : ∀ symbol car cdr, semantic.atomicFields symbol=some (car,cdr) →
       symbol+3<((printBuiltinEntry auxiliary before).regs .sp).toNat-reserve := by
     intro symbol car cdr defined
-    rw [prefix.2.registers .sp (by decide)]
+    rw [entryTrace.2.registers .sp (by decide)]
     exact fields symbol car cdr defined
-  have callee := print_arguments_apply_post prefix.2.representation post prepared.ss prepared.upper
+  have callee := print_arguments_apply_post entryTrace.2.representation post prepared.ss prepared.upper
     entryFields resultWord resultBound
-  have complete := apply_tail_apply_post_compose (print_builtin_entry_tail_frame prefix.2) callee resources.upper
+  have complete := apply_tail_apply_post_compose (print_builtin_entry_tail_frame entryTrace.2) callee resources.upper
   have run : BiosExecution (8+count) before out semantic.world after (requests.map BiosEvent.teletype) := by
-    simpa only [List.nil_append] using bios_execution_append prefix.1 bios
+    simpa only [List.nil_append] using bios_execution_append entryTrace.1 bios
   exact ⟨8+count,out,after,run,complete,post.queue,post.teletype⟩
 
 end SectorLisp.X86

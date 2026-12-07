@@ -46,34 +46,34 @@ theorem apply_runtime_print_spare_bios (firmware : PrintFirmwareEnvironment)
       omega
     have resources := runtime_rep_print_resources rep.runtime code cs ss direction bx contextRep
       actualLower upper (Nat.le_of_lt actualSeparate)
-    have prefix := apply_print_entry_bios rep.runtime.evaluation cell operatorWord argumentsWord code entry false semantic.eval.world
-    have entryRep := runtime_spare_readonly_rep rep prefix.2.representation prefix.2.memory prefix.2.segments
-    have prepared := print_builtin_entry_resources resources prefix.2
+    have entryTrace := apply_print_entry_bios rep.runtime.evaluation cell operatorWord argumentsWord code entry false semantic.eval.world
+    have entryRep := runtime_spare_readonly_rep rep entryTrace.2.representation entryTrace.2.memory entryTrace.2.segments
+    have prepared := print_builtin_entry_resources resources entryTrace.2
     have marker : (printBuiltinEntry false before).regs .si=encodePtr arguments :=
-      (prefix.2.registers .si (by decide)).trans argumentsWord
+      (entryTrace.2.registers .si (by decide)).trans argumentsWord
     have pair : printRegistersOf (printBuiltinEntry false before)=
         PrintRegisters.mk (BitVec.ofNat 16 28) (encodePtr callerEnvironment) := by
       unfold printRegistersOf
-      rw [prefix.2.registers .ax (by decide),prefix.2.registers .dx (by decide),operatorWord,environmentWord]
+      rw [entryTrace.2.registers .ax (by decide),entryTrace.2.registers .dx (by decide),operatorWord,environmentWord]
     obtain ⟨count,out,after,cpu,bios,post,heap⟩ := print_arguments_machine_forward firmware budget prepared
-      prefix.2.entry marker prefix.2.firstWord argumentsBound prefix.2.firstBound pair false
+      entryTrace.2.entry marker entryTrace.2.firstWord argumentsBound entryTrace.2.firstBound pair false
     have entryFields : ∀ symbol car cdr, semantic.eval.atomicFields symbol=some (car,cdr) →
         symbol+3<((printBuiltinEntry false before).regs .sp).toNat-reserve := by
       intro symbol car cdr defined
-      rw [prefix.2.registers .sp (by decide)]
+      rw [entryTrace.2.registers .sp (by decide)]
       exact actualFields symbol car cdr defined
     have entrySeparate : semantic.finish<((printBuiltinEntry false before).regs .sp).toNat-reserve := by
-      rw [prefix.2.registers .sp (by decide)]
+      rw [entryTrace.2.registers .sp (by decide)]
       exact actualSeparate
     have entryLimit : limit<((printBuiltinEntry false before).regs .sp).toNat-reserve := by
-      rw [prefix.2.registers .sp (by decide)]
+      rw [entryTrace.2.registers .sp (by decide)]
       omega
     have represented := runtime_print_spare_rep entryRep post prepared.upper entryFields entryLimit
-    have callee := print_arguments_apply_post prefix.2.representation post prepared.ss prepared.upper
+    have callee := print_arguments_apply_post entryTrace.2.representation post prepared.ss prepared.upper
       entryFields resultWord resultBound
-    have complete := apply_tail_apply_post_compose (print_builtin_entry_tail_frame prefix.2) callee upper
+    have complete := apply_tail_apply_post_compose (print_builtin_entry_tail_frame entryTrace.2) callee upper
     have run : BiosExecution (8+count) before out semantic.eval.world after (requests.map BiosEvent.teletype) := by
-      simpa only [List.nil_append] using bios_execution_append prefix.1 bios
+      simpa only [List.nil_append] using bios_execution_append entryTrace.1 bios
     have worldEq : after=(printedState semantic.eval requests).world := by
       have queue := post.queue
       have teletype := post.teletype
