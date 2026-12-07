@@ -1245,6 +1245,7 @@ c64142cbf370a9f2a0b9f263d6b902bb4c82e2d65bb04471a5a0675609835207  .lake/build/li
 7ce176322b09dd929a57a872949e04f314e77bde370a81666d457e71d10706e6  .lake/build/lib/lean/SectorLisp/X86/RuntimePrintRep.olean
 93c9860f7507251b3c0eb03c35c86b8ee61cd2416e09945e845c75d18be56343  .lake/build/lib/lean/SectorLisp/X86/RuntimePureFrames.olean
 9e9b223caed86e8726b4147182efa314d36f67787a418274ee6d6c174349fbc5  .lake/build/lib/lean/SectorLisp/X86/RuntimeSpareRep.olean
+b3b96c0c195995e77705f612db02d9631b86fee1c73d62080eb563458d436df1  .lake/build/lib/lean/SectorLisp/X86/RuntimeStackRoom.olean
 bedd2c728e440843f38035a094307e05872a46fcad9446dabd0512b2a1cfcb3d  .lake/build/lib/lean/SectorLisp/X86/RuntimeWorldBridge.olean
 f1d6920b9ea99078295e55475859c6b10411d40ff2fe151c1039c113750bba2a  .lake/build/lib/lean/SectorLisp/X86/State.olean
 df00cf8121e2737fc6148d6e9f72bc717ec5d221126d5f35886017c4e3615b43  .lake/build/lib/lean/SectorLisp/X86/StringData.olean
