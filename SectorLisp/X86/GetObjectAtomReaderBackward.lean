@@ -27,7 +27,7 @@ theorem reader_atom_derivation {context : AssemblyReader.ReaderContext}
     have positive := scan_token_nonempty observed
     simp only [empty,List.length_nil] at positive
     exact Nat.lt_irrefl 0 positive
-  simpa only [List.append_nil] using
+  simpa only [readerAtomState,readerAtomValue,AssemblyReader.scanState,List.append_nil] using
     (AssemblyReader.Read.token (context := context) (st := reader) (result := result) observed
       (AssemblyReader.ReadObject.atom (context := context)
         (st := AssemblyReader.scanState context reader result) (token := result.token) notOpening nonempty))
