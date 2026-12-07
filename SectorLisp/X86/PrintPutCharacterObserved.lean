@@ -69,8 +69,9 @@ theorem print_put_character_observed_segment {halt : State → Prop} {ceiling co
   have endpoint : ((printAtomCall before).regs .sp).toNat<(out.regs .sp).toNat := by
     have stopped := bios_until_stopped afterCall
     have beyond : ceiling<(out.regs .sp).toNat := by
-      by_contra within
-      exact excluded out (by omega) stopped
+      by_cases within : (out.regs .sp).toNat≤ceiling
+      · exact False.elim (excluded out within stopped)
+      · omega
     rw [registers.1,decrement]
     omega
   obtain ⟨characterCount,remaining,stopped,next,characterEvents,tailEvents,cutCost,eventPartition,
