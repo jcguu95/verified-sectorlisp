@@ -21,7 +21,7 @@ theorem reader_name_frame_trans {st middle out : ReaderState}
     (first : ReaderNameFrame st middle) (second : ReaderNameFrame middle out) : ReaderNameFrame st out := by
   obtain ⟨firstAdded,firstRecords⟩ := first.2
   obtain ⟨secondAdded,secondRecords⟩ := second.2
-  refine ⟨first.1.trans second.1,⟨firstAdded++secondAdded,?_⟩⟩
+  refine ⟨Nat.le_trans first.1 second.1,⟨firstAdded++secondAdded,?_⟩⟩
   rw [secondRecords,firstRecords,List.append_assoc]
 
 /-- Existing names preserve the table/frontier; a missing spelling appends
