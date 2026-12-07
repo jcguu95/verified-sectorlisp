@@ -775,6 +775,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/GetListCallerTokenBranch.olean": "859297720d45fdd6dc100d67f94297aed9a9421cb74a4869b6f80dbbf30e9d04",
     ".lake/build/lib/lean/SectorLisp/X86/GetListCallerTokenReturn.olean": "fc4551508e396d0da349da38738439cbeb38b0391a2b6950d0079df2502bb3bf",
     ".lake/build/lib/lean/SectorLisp/X86/GetListDispatch.olean": "68f37e376bb99914fcf593feb0eab736e88dbbcfa645e034131fb6fdc8de7708",
+    ".lake/build/lib/lean/SectorLisp/X86/GetListNilReturn.olean": "d699e7bcb063f2181fee6d978dde6720e70d33e0948cd6c58b7cb49eba412d69",
     ".lake/build/lib/lean/SectorLisp/X86/GetListScanEvents.olean": "5487dab7c3607d2f675cb40c1a0a685f4bb710bfe9cc81fa5ccb4be3b167a7b9",
     ".lake/build/lib/lean/SectorLisp/X86/GetListSites.olean": "e45c3a42a2d818edfed80106bd1926c1ad3e519bd2ac9642fa8dd2aefb84dbe3",
     ".lake/build/lib/lean/SectorLisp/X86/GetListTokenBackward.olean": "cd599c4491e88541aeab477110b36359243337ac25c16968e694851874f91578",
