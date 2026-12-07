@@ -804,6 +804,7 @@ f4c906720ff835e9cb09e17ab8516db15900fbfa2104c88b34ff2d96729d6698  .lake/build/li
 2dacf3440a84548178d68752115b815d883a0f1cb297e51fce6f28688af2d35f  .lake/build/lib/lean/SectorLisp/X86/ApplyNamedBios.olean
 0c301bd2da91647e1352cf04ce8c5fdf3f12bc559a07fea437f83ba396be1414  .lake/build/lib/lean/SectorLisp/X86/ApplyNamedProcedure.olean
 b45c4983fafdb40de8a075cb5ecc9b7e8dc57fd5fbe7576e05b1218b689681bd  .lake/build/lib/lean/SectorLisp/X86/ApplyPrelude.olean
+13af5bc884eaf7cdef6e54593c243d5bdd4ef7dfe3e1fb401d48b9b7efb35e3e  .lake/build/lib/lean/SectorLisp/X86/ApplyPrintBios.olean
 29db60909db2ecc0ddbbb3eb39c2bb8d7a094afaa5f8b5833c3a0234f79effaa  .lake/build/lib/lean/SectorLisp/X86/ApplyProcedurePost.olean
 da95fbf17e32503109c62241a1ae458208bb6d905de1778b7253e29dc5b4c7cc  .lake/build/lib/lean/SectorLisp/X86/ApplyPure.olean
 cabc522d4546a62b7d45959efcf0bcd268da357daadd2ffd7aa75934a39c129f  .lake/build/lib/lean/SectorLisp/X86/ApplyReadBios.olean
