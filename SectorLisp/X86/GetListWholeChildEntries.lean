@@ -43,7 +43,7 @@ theorem get_list_whole_head_entry {context : AssemblyReader.ReaderContext}
     have bound := whole.resources.fields symbol car cdr defined
     omega
   have tableSeparate : input.finish<(before.regs .sp).toNat-2 := by
-    have initialWithin := headNames.1.trans tailNames.1
+    have initialWithin := Nat.le_trans headNames.1 tailNames.1
     omega
   have actual := get_list_object_reader_entry rep tokenRep code entry (by omega) cs ss lower
     whole.resources.stackUpper fields tableSeparate
