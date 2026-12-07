@@ -28,7 +28,7 @@ theorem bios_until_first_cut {halt cut : State → Prop} {count : Nat} {st out :
   | @cpu n before entered finish initial final observations active step tail ih =>
     intro endpoint
     by_cases current : cut before
-    · exact ⟨0,n+1,before,initial,[],observations,rfl,rfl,.done current,.zero _ _,.cpu active step tail⟩
+    · exact ⟨0,n+1,before,initial,[],observations,by omega,rfl,.done current,.zero _ _,.cpu active step tail⟩
     · obtain ⟨prefixCount,remaining,middle,next,prefixEvents,tailEvents,cost,eventOrder,first,guarded,last⟩ := ih endpoint
       refine ⟨prefixCount+1,remaining,middle,next,prefixEvents,tailEvents,?_,eventOrder,
         .cpu current step first,.cpu active step guarded,last⟩
@@ -36,7 +36,7 @@ theorem bios_until_first_cut {halt cut : State → Prop} {count : Nat} {st out :
   | @service n serviceCount before entered finish initial nextWorld final event observations active call tail ih =>
     intro endpoint
     by_cases current : cut before
-    · exact ⟨0,serviceCount+n,before,initial,[],event::observations,rfl,rfl,.done current,.zero _ _,
+    · exact ⟨0,serviceCount+n,before,initial,[],event::observations,by omega,rfl,.done current,.zero _ _,
         .service active call tail⟩
     · obtain ⟨prefixCount,remaining,middle,next,prefixEvents,tailEvents,cost,eventOrder,first,guarded,last⟩ := ih endpoint
       refine ⟨serviceCount+prefixCount,remaining,middle,next,event::prefixEvents,tailEvents,?_,?_,
