@@ -836,6 +836,7 @@ f56a979102c144e81c6cbff8b8ff6e94bbe211fa584685d8d724352d03122208  .lake/build/li
 44cdbe7b7e444881acfb5375d4c171f214148673808cb213160af4d92b798ec9  .lake/build/lib/lean/SectorLisp/X86/GetListEmptyReaderBackward.olean
 f9e6199d483b071d5b8960441284b65d31eda537fd394a1a658588204c8561c8  .lake/build/lib/lean/SectorLisp/X86/GetListEmptySegmentedBackward.olean
 d699e7bcb063f2181fee6d978dde6720e70d33e0948cd6c58b7cb49eba412d69  .lake/build/lib/lean/SectorLisp/X86/GetListNilReturn.olean
+8691491a1f988eb43f3edad2d6d8b4b408071868c1361181bea4e2b08c6ce882  .lake/build/lib/lean/SectorLisp/X86/GetListObjectCallSite.olean
 5487dab7c3607d2f675cb40c1a0a685f4bb710bfe9cc81fa5ccb4be3b167a7b9  .lake/build/lib/lean/SectorLisp/X86/GetListScanEvents.olean
 e45c3a42a2d818edfed80106bd1926c1ad3e519bd2ac9642fa8dd2aefb84dbe3  .lake/build/lib/lean/SectorLisp/X86/GetListSites.olean
 cd599c4491e88541aeab477110b36359243337ac25c16968e694851874f91578  .lake/build/lib/lean/SectorLisp/X86/GetListTokenBackward.olean
