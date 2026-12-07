@@ -8,7 +8,12 @@ set_option maxHeartbeats 32000000
 
 /-- The pinned302 JMP enters shared xCons239. Its following POP/Cons
 instructions are the same already-proved physical allocation procedure. -/
-def getListJoin (st : State) := setIp st (st.ip+2+signedByte 191)
+def getListJoin (st : State) := setIp st (st.ip+2+BitVec.ofNat 16 65471)
+
+private theorem get_list_join_execute (auxiliary : Bool) (st : State) :
+    RuntimeCore.execute auxiliary (getListSiteInstruction .join) 2 st=getListJoin st := by
+  have displacement : signedByte 191=BitVec.ofNat 16 65471 := by decide
+  simp only [getListSiteInstruction,RuntimeCore.execute,displacement,getListJoin]
 
 def getListCons (st : State) := evlisCons (getListJoin st)
 
@@ -43,13 +48,15 @@ theorem get_list_cons_execution {semantic : AssemblyLisp.EvalState} {st : State}
   have joinedRep := get_list_join_rep rep
   have joinedCode : RuntimeCodeLoaded (getListJoin st) := code
   have joinedEntry : (getListJoin st).ip=239 := by
-    change st.ip+2+signedByte 191=239
+    change st.ip+2+BitVec.ofNat 16 65471=239
     rw [entry]
     decide
   have suffix := evlis_cons_execution joinedRep savedHead tailWord headBound tailBound joinedCode joinedEntry
     room bx cs ss lower upper
+  have first := get_list_site_step code .join entry false
+  rw [get_list_join_execute] at first
   have runtime : RuntimeCore.Steps 8 st (getListCons st) :=
-    .succ ⟨false,get_list_site_step code .join entry false⟩
+    .succ ⟨false,first⟩
       (RuntimeCore.base_steps_lift (LogicCore.base_steps_lift suffix.1))
   have bios := bios_execution_base_steps runtime world
   have post := get_list_cons_post_transport suffix.2.2.1
@@ -58,7 +65,7 @@ theorem get_list_cons_execution {semantic : AssemblyLisp.EvalState} {st : State}
   cases observed with
   | succ first rest =>
     obtain ⟨auxiliary,same⟩ := get_list_site_actual code .join entry first
-    have fixed : RuntimeCore.execute auxiliary (getListSiteInstruction .join) 2 st=getListJoin st := rfl
+    have fixed : RuntimeCore.execute auxiliary (getListSiteInstruction .join) 2 st=getListJoin st := get_list_join_execute auxiliary st
     simp only [getListSiteLength] at same
     rw [fixed] at same
     cases same
