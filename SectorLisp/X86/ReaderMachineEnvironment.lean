@@ -36,12 +36,12 @@ structure ReaderMachineEntry (reader : AssemblyReader.ReaderState) (st : State)
 /-- Prepared GetObject entry facts produced by the actual scanner. Source
 room and the last-token-byte classification are explicit; no branch is chosen. -/
 structure ReaderObjectMachineEntry (reader : AssemblyReader.ReaderState) (st : State)
-    (world : BiosWorld) (token : List Byte) : Prop where
+    (world : BiosWorld) (tokenBytes : List Byte) : Prop where
   machine : ReaderMachineEntry reader st world 185
-  token : ScratchTokenRep st (32768+4*reader.eval.data.next) token
-  destination : (st.regs .di).toNat=32768+4*reader.eval.data.next+token.length
-  classification : readByteReg st .al=40 ↔ token=[40]
-  sourceRoom : 32768+4*reader.eval.data.next+token.length+1<65536
+  token : ScratchTokenRep st (32768+4*reader.eval.data.next) tokenBytes
+  destination : (st.regs .di).toNat=32768+4*reader.eval.data.next+tokenBytes.length
+  classification : readByteReg st .al=40 ↔ tokenBytes=[40]
+  sourceRoom : 32768+4*reader.eval.data.next+tokenBytes.length+1<65536
 
 theorem token_reader_context_of_bx {st : State} (bx : st.regs .bx=2) :
     tokenReaderContext st=readerMachineContext := by
