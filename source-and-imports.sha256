@@ -1264,6 +1264,7 @@ b4d3a01f724f2d87b5ef2ff362026cde0236002560493d385d267d26917604d4  .lake/build/li
 771eee07c40e5aeb1aad2c90b883a854213e3a916ee451702eb18efb06b2a4c4  .lake/build/lib/lean/SectorLisp/X86/PrintMachineForward.olean
 29f9e32688bb178a92dd2a52ed7e3e6ecb4e04d0202be428f01e15c4e9a5b230  .lake/build/lib/lean/SectorLisp/X86/PrintMachineGoals.olean
 091024bd20ede59afe9c4926c11e0974dcb95f3aff7cd4058ab712992c870a8c  .lake/build/lib/lean/SectorLisp/X86/PrintMachineResources.olean
+2206853c097474040b4522bd339b74b1e96e8759a2c5dc388559eb3a728c0f98  .lake/build/lib/lean/SectorLisp/X86/PrintNameEmptyFirstReturn.olean
 dea65b11ab764af61dc4efacf4a49cb0d40e858d50024381569c5e85b5b68fbc  .lake/build/lib/lean/SectorLisp/X86/PrintNameFrames.olean
 833c2dfae005cd7a2488884a55ccba0ad7d7cdbb2dae269c3c568092910634e0  .lake/build/lib/lean/SectorLisp/X86/PrintNameHead.olean
 2780da58c8caa55026eb393ace4928ea2a2950f79aa6224d577dcfa30939d9e0  .lake/build/lib/lean/SectorLisp/X86/PrintNameHeapFrame.olean
