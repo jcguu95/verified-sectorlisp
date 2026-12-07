@@ -52,7 +52,8 @@ theorem runtime_print_return_rep {context : PrintContext} {semantic : RuntimeEva
       symbol+3<(before.regs .sp).toNat-reserve)
     (separate : semantic.finish<(before.regs .sp).toNat-reserve) :
     RuntimeEvalRep (runtimePrinted semantic requests) out := by
-  exact ⟨print_arguments_eval_memory rep.evaluation post upper fields,
+  have evaluated := print_arguments_eval_memory rep.evaluation post upper fields
+  exact ⟨⟨evaluated.heap,evaluated.atomic,evaluated.cache⟩,
     print_arguments_symbol_scan_frame rep.symbols rep.evaluation.heap.ds post separate⟩
 
 end SectorLisp.X86
