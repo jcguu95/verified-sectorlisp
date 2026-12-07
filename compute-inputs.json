@@ -12,7 +12,7 @@
     "SectorLisp/AssemblyEvalInvariant.lean": "df8055dcab38d9889b28fa9081140e57cd5e1d87e6996182ae3251854af46adc",
     "SectorLisp/AssemblyHeapInvariant.lean": "fd44b02321aa4fde61c137c3bd19e5dd8a977a1390d6359c560ec5253155dbc5",
     "SectorLisp/AssemblyRead.lean": "04433086fc079bed6aa419b736f6fc2a5cf82d3ce38e1671b831f784135d5eef",
-    "SectorLisp/AssemblyReadWorld.lean": "ce795ebbbe4a5c5a60ceb616698e35a72ace716543346a06da46177368f714a4",
+    "SectorLisp/AssemblyReadWorld.lean": "17b3d7f6aca40bc5a48d76906805c62b13acff0fc6c1751e3c4338fd8ff4fb13",
     "SectorLisp/AssemblyWorldInvariant.lean": "06f644f47147845a27c0664050753f4fd0a04c4c36307e345510680074d2e9e6",
     "SectorLisp/AtomBounds.lean": "b7bc244de92784d6c42a9900d2f827eab8b6db20efe819903d9c32437140aec0",
     "SectorLisp/Copy.lean": "e4d5c21549916de81ac9f8f7bfdbd72c82013eecef006cb350dc26baf37b917b",

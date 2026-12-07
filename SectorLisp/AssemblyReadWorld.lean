@@ -26,7 +26,8 @@ theorem key_events_observed {context : ReaderContext} {world : BiosWorld}
     {key : BiosKey} {remaining : List BiosKey}
     (available : world.keys = key :: remaining) :
     observeBiosEvents world (keyEvents context key) =
-      some {world with keys := remaining,
+      some {world with
+        keys := remaining
         teletype := world.teletype ++ keyRequests context key} := by
   simpa [keyEvents,observeBiosEvents,observeBiosEvent,available] using
     teletype_requests_observed {world with keys := remaining} (keyRequests context key)
