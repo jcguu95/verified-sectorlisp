@@ -1,8 +1,11 @@
 import SectorLisp.X86.AssemblyFrame
 import SectorLisp.X86.GetListSites
 import SectorLisp.X86.BiosExecution
+import SectorLisp.X86.BiosExecutionPrefix
 
 namespace SectorLisp.X86
+
+set_option autoImplicit false
 
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
