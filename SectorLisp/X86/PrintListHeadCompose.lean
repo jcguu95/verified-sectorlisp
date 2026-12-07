@@ -53,7 +53,8 @@ theorem print_list_head_execution_compose {context : PrintContext} {reserve : Na
     (by omega) upper source bx world
   have headRegisters := print_list_head_registers before
   have sameAl : readByteReg (printListHeadCall before) .al=readByteReg before .al := by
-    unfold readByteReg
+    change BitVec.ofNat 8 (((printListHeadCall before).regs .ax).toNat/1)=
+      BitVec.ofNat 8 ((before.regs .ax).toNat/1)
     rw [headRegisters.2.2.1 .ax (by decide) (by decide)]
   have prefixBios : BiosExecution (3+prefixCount) before middle world between
       ((characterRequests context (readByteReg before .al)).map BiosEvent.teletype) := by
