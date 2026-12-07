@@ -1235,6 +1235,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/PrintAtomCallFrames.olean": "73bbcf0689d1d74dcb0a6108eb67712c9b728b70008454f4467936fd76b37cd4",
     ".lake/build/lib/lean/SectorLisp/X86/PrintAtomCallObservedSegment.olean": "0c42b43e0d2582006989219f0395bb34c148c9ecf5a1cdffa43b6cdcd951d9db",
     ".lake/build/lib/lean/SectorLisp/X86/PrintAtomDispatch.olean": "39ae6b055ae58b8d48f63320ef1d51eac98c6f9e7eacc35cbbf431403dde572d",
+    ".lake/build/lib/lean/SectorLisp/X86/PrintAtomObservedFirstReturn.olean": "ceb754231485e95c726b1ad2abd05d4300a1a5d3590b135b09f25d83204274c5",
     ".lake/build/lib/lean/SectorLisp/X86/PrintAtomProcedure.olean": "efa2a99008d9ea71857bf1583cf4c17b154301d6991eea4be2f1629e4de54661",
     ".lake/build/lib/lean/SectorLisp/X86/PrintAtomReturn.olean": "6c5bf65cfafce4d6581e121a0daf7c6694c9135b75c4cf5c318818830dbaa1ff",
     ".lake/build/lib/lean/SectorLisp/X86/PrintAtomSites.olean": "9050f38e80e34eb244d2b4b8f578cbe060b9c4130cdc46c9862798af1347b0d7",
