@@ -32,14 +32,18 @@ private theorem print_byte_control_frame (auxiliary : Bool) (before : State) :
   unfold printByteDispatch
   by_cases branch : conditionHolds (printByteTest auxiliary before).flags .notEqual=true
   all_goals simp only [execute,branch,ite_true,ite_false]
-  all_goals exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  all_goals constructor
+  all_goals simp only [printByteTest,printAtomSiteInstruction,RuntimeCore.execute,LogicCore.execute,
+    setIp,byteTestData,setFlags,byteLogicFlags]
 
 private theorem print_pointer_control_frame (auxiliary : Bool) (before : State) :
     PrintAtomControlFrame before (printPointerDispatch auxiliary before) := by
   unfold printPointerDispatch
   by_cases branch : conditionHolds (printPointerTest auxiliary before).flags .sign=true
   all_goals simp only [execute,branch,ite_true,ite_false]
-  all_goals exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  all_goals constructor
+  all_goals simp only [printPointerTest,printAtomSiteInstruction,RuntimeCore.execute,LogicCore.execute,
+    setIp,wordTestData,setFlags,wordLogicFlags]
 
 /-- Actual TEST AL,AL defines ZF from the loaded byte for either AF choice. -/
 theorem print_byte_test_zero (auxiliary : Bool) (before : State) :
