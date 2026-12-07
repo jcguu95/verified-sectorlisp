@@ -792,6 +792,7 @@ a6d8e510f12615545e30d86db01bfd40cbe274221eddd5a340cb9c657075a012  .lake/build/li
 79f6307db6dd0c0f1e8fddcda270317f22d2bed11beb3f18d120e8f8dd3047ee  .lake/build/lib/lean/SectorLisp/X86/ApplyAnonymousProcedure.olean
 cefb57d03e4283368ae5fec5eb7f7d9b921df6d32a89442b8e9abbf6bb4bef2f  .lake/build/lib/lean/SectorLisp/X86/ApplyAtom.olean
 a921a38a3782356026e134e77167c457b312e3fbbe4fe2128944ff94b42671a0  .lake/build/lib/lean/SectorLisp/X86/ApplyBodyEntry.olean
+c3b59c74e978049fa771c093546148bdf30387971d59b43b0bc7aa99a8e08371  .lake/build/lib/lean/SectorLisp/X86/ApplyBuiltinUntilEntry.olean
 ea571aeb31bfea0e3fc867804757326a28313b99074161e0b1a0115825407575  .lake/build/lib/lean/SectorLisp/X86/ApplyCar.olean
 e374e6b4b4de886670de4d78f514614a8fef0aa5ce9280f1a88bf7c49dcd1dd0  .lake/build/lib/lean/SectorLisp/X86/ApplyCdr.olean
 a3229592b92ef4e97e9314c1d58cb909c4a3f6dccc2ca983884bee804facb167  .lake/build/lib/lean/SectorLisp/X86/ApplyCons.olean
