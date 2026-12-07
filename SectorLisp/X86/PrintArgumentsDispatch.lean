@@ -31,7 +31,10 @@ private structure PrintArgumentBranchFrame (before out : State) : Prop where
 
 private theorem arguments_branch_frame (before : State) :
     PrintArgumentBranchFrame before (execute (.branch .notEqual (BitVec.ofNat 16 5)) 2 before) := by
-  unfold execute
+  change PrintArgumentBranchFrame before
+    (if conditionHolds before.flags .notEqual then
+      setIp (setIp before (before.ip+2)) (before.ip+2+BitVec.ofNat 16 5)
+    else setIp before (before.ip+2))
   split <;> exact ⟨rfl,rfl,rfl,rfl⟩
 
 /-- TEST DI uses the original argument-list marker after XCHG, not the
@@ -76,6 +79,7 @@ theorem print_arguments_dispatch_execution {before : State} (code : RuntimeCodeL
   have frame := arguments_branch_frame (printArgumentsTest auxiliary before)
   have registers : ∀ reg, reg ≠ .si → reg ≠ .di → (printArgumentsBranch auxiliary before).regs reg=before.regs reg := by
     intro reg notSi notDi
+    change (execute (.branch .notEqual (BitVec.ofNat 16 5)) 2 (printArgumentsTest auxiliary before)).regs reg=before.regs reg
     rw [frame.registers]
     simp [printArgumentsTest,printArgumentsExchange,printArgumentsSiteInstruction,RuntimeCore.execute,
       LogicCore.execute,execute,wordTestData,setFlags,setReg,setIp,notSi,notDi]
