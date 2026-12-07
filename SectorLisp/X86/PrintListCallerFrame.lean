@@ -23,7 +23,7 @@ theorem print_list_tail_caller_word {context : PrintContext} {headReserve : Nat}
       31744+(origin.regs .sp).toNat+1 := by
     rw [address_next_toNat (by rw [point]; omega),point]
   have first := head.bytes (physical (origin.segments .ss) (origin.regs .sp))
-    ⟨by rw [point]; omega,by rw [point]; omega,Or.inr (by simpa only [point])⟩
+    ⟨by rw [point]; omega,by rw [point]; omega,Or.inr (by rw [point]; omega)⟩
   have second := head.bytes (physical (origin.segments .ss) (origin.regs .sp)+1)
     ⟨by rw [next]; omega,by rw [next]; omega,Or.inr (by rw [next]; omega)⟩
   unfold loadWord read16
