@@ -58,7 +58,7 @@ theorem print_list_close_prefix_execution {before : State} (code : RuntimeCodeLo
     intro reg notAx
     simp [printListClosePrefix,printListCloseMove,printListSiteInstruction,RuntimeCore.execute,
       LogicCore.execute,byteXorData,wordLogicFlags,byteLogicFlags,byteMoveData,writeByteLocation,
-      readByteSource,writeByteReg,byteRegWord,byteRegHigh,setFlags,setReg,setIp,notAx]
+      writeByteReg,byteRegWord,byteRegHigh,setFlags,setReg,setIp,notAx]
   have post : PrintListClosePrefixPost before (printListClosePrefix auxiliary before) :=
     ⟨atIp,character,code,rfl,rfl,registers,rfl,rfl,rfl⟩
   exact ⟨ArchitectureCore.base_steps_lift cpu,bios_execution_base_steps cpu world,post⟩
