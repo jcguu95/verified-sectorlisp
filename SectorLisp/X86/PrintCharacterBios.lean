@@ -47,12 +47,12 @@ private theorem print_context_frame {context : PrintContext} {before out : State
 /-- Common semantic and caller frame for PutChar149, including its actual
 RET. This post is derived from existing CPU/BIOS proofs, not supplied by a
 firmware witness. Interpreter byte protection retains the real INT slots. -/
-structure PrintCharacterPost (context : PrintContext) (before out : State)
+structure PrintCharacterPost (printContext : PrintContext) (before out : State)
     (world after : BiosWorld) : Prop where
   pair : printRegistersOf out=putCharacter (printRegistersOf before) (readByteReg before .al)
-  context : PrintContextRep context out
+  context : PrintContextRep printContext out
   queue : after.keys=world.keys
-  teletype : after.teletype=world.teletype++characterRequests context (readByteReg before .al)
+  teletype : after.teletype=world.teletype++characterRequests printContext (readByteReg before .al)
   returned : out.ip=loadWord before .ss (before.regs .sp)
   stack : out.regs .sp=before.regs .sp+2
   code : RuntimeCodeLoaded out
@@ -78,7 +78,7 @@ theorem print_character_single_post {context : PrintContext} {before out : State
         (BitVec.ofNat 16 (0x0e00+(if readByteReg before .al=BitVec.ofNat 8 13 then 10
           else (readByteReg before .al).toNat)))
     rw [if_neg notCr]
-    exact congrArg₂ PrintRegisters.mk post.accumulator dx
+    rw [post.accumulator,dx]
   have requestEq := post.request.trans (print_request_context rep)
   have output : after.teletype=world.teletype++characterRequests context (readByteReg before .al) := by
     rw [post.teletype,requestEq]
@@ -105,7 +105,7 @@ theorem print_character_cr_post {context : PrintContext} {before out lfStart : S
         (BitVec.ofNat 16 (0x0e00+(if readByteReg before .al=BitVec.ofNat 8 13 then 10
           else (readByteReg before .al).toNat)))
     rw [if_pos cr]
-    exact congrArg₂ PrintRegisters.mk post.accumulator dx
+    rw [post.accumulator,dx]
   have firstEq := post.firstRequest.trans (print_request_context rep)
   have secondEq : lfRequest=⟨BitVec.ofNat 8 10,context.page,context.color⟩ := by
     rw [post.secondRequest,print_request_context rep]

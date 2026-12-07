@@ -486,7 +486,7 @@
     "SectorLisp/X86/PairlisSecondPrep.lean": "4c0820d197bcab599026b982b95a3f842d95c7451fcb757a5e356e7805cdb279",
     "SectorLisp/X86/PairlisTail.lean": "98a58569ec977a435d33523e3692a9b8cf699b13c087cefc8abbc46db33845c2",
     "SectorLisp/X86/PrintAtomSites.lean": "9ce248d79028ad1b573c90c1585aadc29af50802dac6b4759eaa78a45aa5fd32",
-    "SectorLisp/X86/PrintCharacterBios.lean": "f304604c6ee3036a283e89058c6c8744b189e33cae6f8b17cfa567c380f4b7f4",
+    "SectorLisp/X86/PrintCharacterBios.lean": "b93dc40ceeb21328f75311036123e30a87eec143de80b9761abee3f8ce936abc",
     "SectorLisp/X86/PrintEqFixedProfileObstruction.lean": "1bd9861bec7232fb690eec999002d6d8170556899a23d3d752fa7d8f526ac8a1",
     "SectorLisp/X86/PrintEqFixtureData.lean": "cf07a4083366d4f349919699c4eb038b24af375f82e4e60ea3f10b0482369218",
     "SectorLisp/X86/PrintEqFixtureDirect.lean": "4a7d44f93419fccdd9294d7b39178f8a5f0a85571b7e19d8240d0a2478233c03",
