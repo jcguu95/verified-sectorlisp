@@ -62,7 +62,7 @@ theorem print_dotted_atom_caller_word {context : PrintContext} {before out : Sta
       31744+(before.regs .sp).toNat+1 := by
     rw [address_next_toNat (by rw [point]; omega),point]
   have first := post.bytes (physical (before.segments .ss) (before.regs .sp))
-    ⟨by rw [point]; omega,by rw [point]; omega,Or.inr (by simpa only [point])⟩
+    ⟨by rw [point]; omega,by rw [point]; omega,Or.inr (by rw [point]; omega)⟩
   have second := post.bytes (physical (before.segments .ss) (before.regs .sp)+1)
     ⟨by rw [next]; omega,by rw [next]; omega,Or.inr (by rw [next]; omega)⟩
   unfold loadWord read16
