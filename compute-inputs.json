@@ -600,7 +600,7 @@
     "SectorLisp/X86/PrintObservedFirmwareEnvironment.lean": "08fadddc09cad5a1fbda9b35564535ebe7c7b82a012e85097b9e8c2a60e6b6d4",
     "SectorLisp/X86/PrintObservedGoals.lean": "a2213dda93dddeeae58bb607cb09dd86283669b022f5229575121c4fcf2f197c",
     "SectorLisp/X86/PrintPutCharacter.lean": "508fb3f600056d47a85b7a2fd7d939752abe3ae71809fa622056d43e73b44e74",
-    "SectorLisp/X86/PrintPutCharacterObserved.lean": "6af9a4636c4bd2aa91edc650680ec1805889b4d4f30d41cd0ab34e571d3054e3",
+    "SectorLisp/X86/PrintPutCharacterObserved.lean": "a46d901324167b80e51e1c51055e71d8d7409a1b43ae9f97ade957d2b1a8138f",
     "SectorLisp/X86/PrintReturnPost.lean": "b4fad0eb14b9e3c4bec7377a7837eaaffa9a4bc1b326aacb8d63c631fce6f0f6",
     "SectorLisp/X86/PrintTailRegisterBridge.lean": "0faca703d0bf260b4124ef37d196ce39a4b6877c5e1afa3cad459c1eaaba829d",
     "SectorLisp/X86/PrintTailResources.lean": "651b0df703d1b6a44c91ac7a2b0fa6cb0d4d091840ea43450e5afc1fbc10a742",

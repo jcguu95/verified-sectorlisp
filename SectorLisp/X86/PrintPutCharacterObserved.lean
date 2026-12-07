@@ -82,6 +82,7 @@ theorem print_put_character_observed_segment {halt : State → Prop} {ceiling co
     print_character_observed_first_return environment calledCode calledIp calledLayout cs calledContext characterRun
   have sameAl : readByteReg (printAtomCall before) .al=readByteReg before .al := by
     unfold readByteReg
+    simp only [byteRegWord,byteRegHigh]
     rw [registers.2.1 .ax (by decide)]
   have requestEvents : characterEvents=(characterRequests context (readByteReg before .al)).map BiosEvent.teletype := by
     simpa only [sameAl] using eventSound
