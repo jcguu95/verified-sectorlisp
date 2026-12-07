@@ -11,8 +11,7 @@ INT changes stack/control state, so its submitted AL/BH/BL equal before's. -/
 theorem teletype_firmware_witness_request {before : State} {world : BiosWorld}
     (witness : TeletypeFirmwareWitness before world) :
     witness.request = teletypeRequest before := by
-  cases witness.service with
-  | teletype function => rfl
+  exact (bios_teletype_observation witness.service).1.trans rfl
 
 /-- MOV BP,AX; CALL; MOV AH,0Eh preserve the actual submitted AL and BX.
 The first request is obtained from BiosService, not an expected output byte. -/
@@ -49,7 +48,7 @@ theorem get_token_echo_witness_events {before : State} {world : BiosWorld}
     have keyNotCr : key.ascii ≠ BitVec.ofNat 8 13 := by
       rw [← character]
       exact notCr
-    change [.teletype video.request] = _
+    change [BiosEvent.teletype video.request] = _
     rw [get_token_echo_firmware_request video]
     simp [AssemblyReader.keyRequests,keyNotCr,teletypeRequest,character]
   | cr isCr first auxiliary second =>
@@ -87,7 +86,7 @@ theorem get_token_echo_witness_events {before : State} {world : BiosWorld}
         (put_char_request_frame (putCharLfStart auxiliary first.exited)).2.1]
       simp only [teletypeRequest,prefixPost.character,page,color]
     have keyCr : key.ascii = BitVec.ofNat 8 13 := character.symm.trans isCr
-    change [.teletype first.request,.teletype second.request] = _
+    change [BiosEvent.teletype first.request,BiosEvent.teletype second.request] = _
     rw [get_token_echo_firmware_request first,secondRequest]
     simp [AssemblyReader.keyRequests,keyCr,teletypeRequest,isCr]
 
