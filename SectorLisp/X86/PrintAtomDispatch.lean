@@ -29,15 +29,17 @@ def printPointerDispatch (auxiliary : Bool) (before : State) : State :=
 
 private theorem print_byte_control_frame (auxiliary : Bool) (before : State) :
     PrintAtomControlFrame before (printByteDispatch auxiliary before) := by
-  unfold printByteDispatch printByteTest
-  simp only [printAtomSiteInstruction,RuntimeCore.execute,LogicCore.execute,execute]
-  split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  unfold printByteDispatch
+  by_cases branch : conditionHolds (printByteTest auxiliary before).flags .notEqual=true
+  all_goals simp only [execute,branch,ite_true,ite_false]
+  all_goals exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 private theorem print_pointer_control_frame (auxiliary : Bool) (before : State) :
     PrintAtomControlFrame before (printPointerDispatch auxiliary before) := by
-  unfold printPointerDispatch printPointerTest
-  simp only [printAtomSiteInstruction,RuntimeCore.execute,LogicCore.execute,execute]
-  split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  unfold printPointerDispatch
+  by_cases branch : conditionHolds (printPointerTest auxiliary before).flags .sign=true
+  all_goals simp only [execute,branch,ite_true,ite_false]
+  all_goals exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 /-- Actual TEST AL,AL defines ZF from the loaded byte for either AF choice. -/
 theorem print_byte_test_zero (auxiliary : Bool) (before : State) :
@@ -174,7 +176,7 @@ theorem print_atom_byte_execution {before : State} (code : RuntimeCodeLoaded bef
     rw [printAtomByte,print_byte_dispatch_ip auxiliary loaded.entry,loaded.character]
   have character : readByteReg (printAtomByte auxiliary before) .al=
       before.memory (physical (before.segments .ds) (before.regs .si)) := by
-    unfold readByteReg
+    change BitVec.ofNat 8 (((printByteDispatch auxiliary (printAtomLoad before)).regs .ax).toNat/1)= _
     rw [frame.registers]
     exact loaded.character
   have post : PrintAtomBytePost before (printAtomByte auxiliary before) :=
