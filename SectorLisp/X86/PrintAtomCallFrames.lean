@@ -175,7 +175,8 @@ theorem print_atom_call_character {context : PrintContext} {before : State} {wor
   have callBios : BiosExecution 1 before (printAtomCall before) world world [] := callRun.2
   have whole := bios_execution_append callBios bios
   have sameAl : readByteReg (printAtomCall before) .al=readByteReg before .al := by
-    unfold readByteReg
+    change BitVec.ofNat 8 (((printAtomCall before).regs .ax).toNat/1)=
+      BitVec.ofNat 8 ((before.regs .ax).toNat/1)
     rw [registers.2.1 .ax (by decide)]
   have run : BiosExecution (1+count) before out world after
       ((characterRequests context (readByteReg before .al)).map BiosEvent.teletype) := by
