@@ -42,7 +42,7 @@ theorem read_list_cons_scratch_budgets {context : ReaderContext}
         (scanState context initial result).eval.world.keys.length+1<65536) ∧
       (32768+4*headState.eval.data.next+headState.eval.world.keys.length+1<65536) ∧
       (32768+4*tailState.eval.data.next+tailState.eval.world.keys.length+1<65536) := by
-  have scanQueue := reader_queue_frame_scan observed
+  have scanQueue := reader_queue_frame_scan (context := context) observed
   have headQueue := read_object_queue_frame headRun
   have tailQueue := read_list_queue_frame tailRun
   have initialHeadQueue := reader_queue_frame_trans scanQueue headQueue
@@ -51,10 +51,10 @@ theorem read_list_cons_scratch_budgets {context : ReaderContext}
   have tailHeap := read_list_heap_frame tailRun
   have allocatedHeap := reader_heap_frame_alloc tailState head tail
   have initialHeap : initial.eval.data.next≤(allocState tailState head tail).eval.data.next :=
-    (headHeap.1.trans tailHeap.1).trans allocatedHeap.1
+    Nat.le_trans (Nat.le_trans headHeap.1 tailHeap.1) allocatedHeap.1
   exact ⟨reader_scratch_budget_between (stage := initial) initialHeap (Nat.le_refl _) budget,
     reader_scratch_budget_between (stage := scanState context initial result) initialHeap (reader_queue_length scanQueue) budget,
-    reader_scratch_budget_between (stage := headState) (tailHeap.1.trans allocatedHeap.1) (reader_queue_length initialHeadQueue) budget,
+    reader_scratch_budget_between (stage := headState) (Nat.le_trans tailHeap.1 allocatedHeap.1) (reader_queue_length initialHeadQueue) budget,
     reader_scratch_budget_between (stage := tailState) allocatedHeap.1 (reader_queue_length initialTailQueue) budget⟩
 
 end SectorLisp.AssemblyReader
