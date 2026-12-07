@@ -61,9 +61,9 @@ theorem reader_whole_resources_list_children {context : ReaderContext}
   have finalWithin : tailState.finish≤limit := whole.names.within
   have room := whole.resources.stackRoom
   have headSpace : ReaderNameSpace input headState (sp-2) headBudget limit :=
-    ⟨whole.names.codeLower,whole.names.fieldsBefore,tailNames.1.trans finalWithin,by omega⟩
+    ⟨whole.names.codeLower,whole.names.fieldsBefore,Nat.le_trans tailNames.1 finalWithin,by omega⟩
   have tailSpace : ReaderNameSpace headState tailState (sp-4) tailBudget limit := by
-    refine ⟨whole.names.codeLower.trans headNames.1,?_,finalWithin,by omega⟩
+    refine ⟨Nat.le_trans whole.names.codeLower headNames.1,?_,finalWithin,by omega⟩
     intro symbol car cdr defined
     rw [headHeap.2.2] at defined
     have before := whole.names.fieldsBefore symbol car cdr defined
