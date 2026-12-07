@@ -1,3 +1,4 @@
+import SectorLisp.X86.BiosExecutionPrefix
 import SectorLisp.X86.GetObjectDispatch
 import SectorLisp.X86.GetTokenSites
 import SectorLisp.X86.BiosExecutionUntilInversion
