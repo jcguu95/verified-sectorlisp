@@ -530,7 +530,7 @@
     "SectorLisp/X86/PrintMachineGoals.lean": "1f3794405c151393cdfb60867b29b4005c9001a31bfb7b6cb8b5909a61a6b6b3",
     "SectorLisp/X86/PrintMachineResources.lean": "005f5ba4e573f777b8b488bdca420cf534390f5470b5be964e320121a9d69d2a",
     "SectorLisp/X86/PrintNameFrames.lean": "56f05e2ba86a08972bf8ef6ae73b58f63fa64bc07f3165e223226c28a08ff9d9",
-    "SectorLisp/X86/PrintNameHead.lean": "3c5f8f600e8b8abb77fc409bc33c2b3f742df2656c8030e854eff28772d7d615",
+    "SectorLisp/X86/PrintNameHead.lean": "ac6b5fb1688dad5cf7937def386fa044ebb61b121dc9fb2b0f90106e4ef9c30e",
     "SectorLisp/X86/PrintNameHeapFrame.lean": "7d55f57bed32072db2af19ddd6e5d22bf094b8376d42741f89cdcf850c47b401",
     "SectorLisp/X86/PrintNameProcedure.lean": "91cf4364cf2e5e404b68dbe34aabc15c7a6c8556fd79e2b5af311b8f9059bcc5",
     "SectorLisp/X86/PrintPutCharacter.lean": "508fb3f600056d47a85b7a2fd7d939752abe3ae71809fa622056d43e73b44e74",

@@ -90,7 +90,7 @@ theorem print_name_head_execution {context : PrintContext} {before : State} {wor
   have frame := pointer.2.2
   have nextIp := print_pointer_dispatch_ip pointerAuxiliary returnIp sourceBound
   have calledAl : readByteReg (printAtomCall (printAtomByte byteAuxiliary before)) .al=byte := by
-    unfold readByteReg
+    change BitVec.ofNat 8 (((printAtomCall (printAtomByte byteAuxiliary before)).regs .ax).toNat/1)=byte
     rw [callRegisters.2.1 .ax (by decide)]
     exact bytePost.character.trans head
   have pairCall : printRegistersOf callOut=putCharacter (printRegistersOf before) byte := by
