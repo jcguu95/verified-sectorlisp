@@ -854,6 +854,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/PutCharBiosCall.olean": "001ae70b6cc2860b05ee47a35a6d9fcd6524ab3ce9c35468b6ea439380ea1488",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharBiosFrames.olean": "e0e6b4e3499583b21ac6a81865067715c4fbdf0bdcfd5cc597f84a03c9679ba7",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharBiosInversion.olean": "2dcdcdea9f0bed7757af918c4696258b6560ebb8e70b363771b983364acdacc2",
+    ".lake/build/lib/lean/SectorLisp/X86/PutCharCallerCr.olean": "29340d8483eb50a289fe7f86d3d95ba3cba0b6cbc067fcf11db80b55406fe643",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharCallerCrPrefix.olean": "01e3d6873fcc33a8512f3c0165003d84ccf83665e9f23b3f11168e09b60a3627",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharCallerEntry.olean": "53fb03e693be241d02378b9f816255aae946a3cfd1b3cb0cb6cc442162fe6e38",
     ".lake/build/lib/lean/SectorLisp/X86/PutCharCallerTail.olean": "468e22c86113f3157c458bf18fd7a4d2cfbe34d4ad951ee572491e94d63cd2bf",
