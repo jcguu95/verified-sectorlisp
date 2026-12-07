@@ -5,7 +5,7 @@ namespace SectorLisp.AssemblyConcrete
 set_option maxRecDepth 16384
 set_option maxHeartbeats 40000000
 
-macro "concrete_eval_projection_branches" readerContext:term printContext:term : tactic => `(tactic| (
+macro "concrete_eval_projection_branches" readerContext:term:max printContext:term:max : tactic => `(tactic| (
   next =>
     intro st environment
     exact AssemblyLisp.CarFirst.Eval.nil st.eval environment
