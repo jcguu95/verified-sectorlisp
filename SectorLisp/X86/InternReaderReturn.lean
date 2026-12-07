@@ -18,7 +18,6 @@ theorem intern_reader_cache {before : State} {scratch : Nat} {token : List Byte}
     omega
   apply BitVec.eq_of_toNat_eq
   simp only [BitVec.toNat_add,difference,show (1 : Word).toNat=1 from by decide,BitVec.toNat_ofNat]
-  omega
 
 /-- Intern's actual full post refines reader internState, including the same
 partial atomic domain, ordered names, pending byte and external world. The
