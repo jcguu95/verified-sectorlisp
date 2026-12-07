@@ -405,7 +405,7 @@
     "SectorLisp/X86/PutCharCallerCr.lean": "6bf800ad6df7d717ee6a4d874ff8ed9ed90b8ed60784600841fbe4b23879f4f1",
     "SectorLisp/X86/PutCharCallerCrPrefix.lean": "1e55f5fe160076d2246a911b9ae2d7f3e296baaa065240205e10ba297e9f3ee8",
     "SectorLisp/X86/PutCharCallerEntry.lean": "3f9d3dc837224c68bdca27167aa91f4264eb8757a63ddc87597d7c11a822635e",
-    "SectorLisp/X86/PutCharCallerTail.lean": "6bc60c9b7a5cec4c7c5569e4728f9bbf414643bc4b1203ca55e9fc7893816c30",
+    "SectorLisp/X86/PutCharCallerTail.lean": "713f677b8f557d3221bf0c8b505c6010b0fba7acd0cb1267b772f99ef339748e",
     "SectorLisp/X86/PutCharCompletePrefix.lean": "37ab79c48b2b0615b4175639793e5376622dd5fffd0f09151217822d48cca49b",
     "SectorLisp/X86/PutCharCr.lean": "b04bb0d09e4650ab0b7bc58b41c85432818b3f33b0a2a08ffe528abd18ba884d",
     "SectorLisp/X86/PutCharCrInversion.lean": "02235140b50c615747fb8b6f445667f186eb602b479353d4e1cde417b1092224",

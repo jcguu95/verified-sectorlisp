@@ -102,6 +102,7 @@ theorem put_char_caller_until_return {depth count : Nat} {original st out : Stat
   have post := returned.2.2.2.1
   have afterStack : (putCharReturn st).regs .sp=original.regs .sp-BitVec.ofNat 16 (depth-2) := by
     rw [post.stack,stack]
+    change original.regs .sp-BitVec.ofNat 16 depth+BitVec.ofNat 16 2=original.regs .sp-BitVec.ofNat 16 (depth-2)
     apply BitVec.eq_of_toNat_eq
     have bound := (original.regs .sp).isLt
     simp only [BitVec.toNat_sub,BitVec.toNat_add,BitVec.toNat_ofNat]
