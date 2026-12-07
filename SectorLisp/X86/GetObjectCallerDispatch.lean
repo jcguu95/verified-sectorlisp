@@ -54,7 +54,7 @@ theorem get_object_caller_until_dispatch {count : Nat} {original st out : State}
   rw [←compareConsumed,List.take_append_drop] at compareDecoded
   have compareStep : ∀ auxiliary, RuntimeCore.stepWithAuxiliary auxiliary st=some (getObjectCompare st) := by
     intro auxiliary
-    apply RuntimeCore.runtime_step_window code 185 2 entry (by decide) (by decide)
+    apply RuntimeCore.runtime_step_window (instruction := .base (.base (.core (.aluByte .cmp .al (.immediate (BitVec.ofNat 8 40)))))) (length := 2) code 185 2 entry (by decide) (by decide)
     exact read_compare_certificate
   have active := intern_caller_same_stack_active stack
   obtain ⟨firstCount,firstCost,first,firstTail⟩ := read_caller_cpu_tail compareDecoded compareStep active run
@@ -70,7 +70,7 @@ theorem get_object_caller_until_dispatch {count : Nat} {original st out : State}
   rw [←branchConsumed,List.take_append_drop] at branchDecoded
   have branchStep : ∀ auxiliary, RuntimeCore.stepWithAuxiliary auxiliary (getObjectCompare st)=some (getObjectDispatch st) := by
     intro auxiliary
-    apply RuntimeCore.runtime_step_window compareCode 187 2 compareEntry (by decide) (by decide)
+    apply RuntimeCore.runtime_step_window (instruction := .base (.base (.core (.branch .equal (BitVec.ofNat 16 99))))) (length := 2) compareCode 187 2 compareEntry (by decide) (by decide)
     exact read_branch_certificate
   obtain ⟨remaining,secondCost,second,tail⟩ := read_caller_cpu_tail branchDecoded branchStep compareActive firstTail
   have guarded : BiosExecutionPrefix (internCallerBoundary original) 2 st (getObjectDispatch st) world world [] := by
