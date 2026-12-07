@@ -23,15 +23,19 @@ abbrev GetListConsPost (semantic : AssemblyLisp.EvalState) (before out : State) 
 private theorem get_list_join_rep {semantic : AssemblyLisp.EvalState} {st : State}
     (rep : EvalMemoryRep semantic st) : EvalMemoryRep semantic (getListJoin st) := by
   constructor
-  · exact ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,rep.heap.encoded⟩
-  · exact rep.atomic
+  · refine ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,?_⟩
+    intro address car cdr found
+    simpa only [MachineCell,loadWord,getListJoin,setIp] using rep.heap.encoded address car cdr found
+  · simpa only [AtomicFieldsRep,MachineCell,loadWord,getListJoin,setIp] using rep.atomic
   · exact rep.cache
 
 private theorem get_list_cons_post_transport {semantic : AssemblyLisp.EvalState} {before out : State}
     {headValue tailValues : Ptr} (post : EvlisConsPost semantic (getListJoin before) out headValue tailValues) :
     GetListConsPost semantic before out headValue tailValues := by
-  exact ⟨post.representation,post.code,post.resultWord,post.resultBound,post.returned,post.stack,
-    post.environment,post.bx,post.segments,post.flags,post.callerWords,post.oldHeap⟩
+  refine ⟨post.representation,post.code,post.resultWord,post.resultBound,?_,post.stack,
+    post.environment,post.bx,post.segments,post.flags,?_,post.oldHeap⟩
+  · simpa only [loadWord,getListJoin,setIp] using post.returned
+  · simpa only [loadWord,getListJoin,setIp] using post.callerWords
 
 /-- Actual302 JMP plus shared POP/Cons takes eight CPU instructions.
 Saved head pointer identity and recursive tail pointer identity determine
@@ -54,7 +58,9 @@ theorem get_list_cons_execution {semantic : AssemblyLisp.EvalState} {st : State}
     change st.ip+BitVec.ofNat 16 2+BitVec.ofNat 16 65471=239
     rw [entry]
     decide
-  have suffix := evlis_cons_execution joinedRep savedHead tailWord headBound tailBound joinedCode joinedEntry
+  have joinedHead : loadWord (getListJoin st) .ss ((getListJoin st).regs .sp)=encodePtr headValue := by
+    simpa only [loadWord,getListJoin,setIp] using savedHead
+  have suffix := evlis_cons_execution joinedRep joinedHead tailWord headBound tailBound joinedCode joinedEntry
     room bx cs ss lower upper
   have first := get_list_site_step code .join entry false
   rw [get_list_join_execute] at first
