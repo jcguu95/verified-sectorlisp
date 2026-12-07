@@ -35,12 +35,11 @@ theorem get_object_prepared_atom_reader {context : AssemblyReader.ReaderContext}
         (.atom (internName token reader.records reader.finish).symbol) := by
   have dispatch := get_object_dispatch_execution code entry world
   have frame := dispatch.2.2.2.1
-  have notByte : ¬readByteReg before .al=40 := fun actual => notOpening (classification.mp actual)
+  have notByte : readByteReg before .al ≠ BitVec.ofNat 8 40 := fun actual => notOpening (classification.mp actual)
   have internEntry : (getObjectDispatch before).ip=189 := by
     simpa only [if_neg notByte] using frame.entry
   have start : (before.regs .cx).toNat=32768+4*reader.eval.data.next := by
     rw [rep.evaluation.heap.frontier,encodeCell_toNat rep.evaluation.heap.capacity]
-    rfl
   have countBound : token.length+1<65536 := by
     have bound := tokenRep.bound
     omega
