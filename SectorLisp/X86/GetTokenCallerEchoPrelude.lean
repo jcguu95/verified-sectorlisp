@@ -50,6 +50,7 @@ theorem get_token_caller_until_echo_prelude {semantic : AssemblyLisp.EvalState}
   have symbols := get_token_echo_symbol_scan scanRep entry rep.heap.ds ss (by omega) upper (by omega)
   have echoStack : (getTokenEchoCall st).regs .sp=original.regs .sp-4 := by
     rw [(get_token_echo_registers st).1,stack]
+    change original.regs .sp-BitVec.ofNat 16 2-BitVec.ofNat 16 2=original.regs .sp-BitVec.ofNat 16 4
     apply BitVec.eq_of_toNat_eq
     have bound := (original.regs .sp).isLt
     simp only [BitVec.toNat_sub,BitVec.toNat_ofNat]
