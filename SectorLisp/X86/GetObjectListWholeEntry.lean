@@ -48,8 +48,9 @@ theorem get_object_list_whole_branch_execution {context : AssemblyReader.ReaderC
       ReaderProcedurePost reader output before out after value ∧ ReaderSpareBytes out output.finish limit := by
   have dispatch := get_object_dispatch_execution code entry world
   have frame := dispatch.2.2.2.1
+  have openingCanonical : readByteReg before .al=BitVec.ofNat 8 40 := opening
   have target : (getObjectDispatch before).ip=288 := by
-    simpa only [if_pos opening] using frame.entry
+    simpa only [if_pos openingCanonical] using frame.entry
   have whole : BiosExecution (2+listCount) before out world after events := by
     simpa only [List.nil_append] using bios_execution_append dispatch.2.1 listRun
   exact ⟨bios_execution_steps whole,whole,AssemblyReader.ReadObject.list semantic,
