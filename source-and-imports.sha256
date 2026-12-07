@@ -555,6 +555,7 @@ da95fbf17e32503109c62241a1ae458208bb6d905de1778b7253e29dc5b4c7cc  .lake/build/li
 19eda9c86757cde21d6d0cead159c402e24ba55733559d168d1c1ee3ed2ebced  .lake/build/lib/lean/SectorLisp/X86/ArchitectureCore.olean
 6d3fc4c534b05b2c991b6e86f42500692ede7f0f1e9cca55702da5bf9a6166a6  .lake/build/lib/lean/SectorLisp/X86/AssemblyFrame.olean
 1189a81ff2c24608eda6edacbc5b8626d9f523dd387f8297ce502fda04298ff5  .lake/build/lib/lean/SectorLisp/X86/AssemblyHeapRep.olean
+e7a705fa5b3b615b20eed0a47641e1183dddeb7444979f175ffe0b0567561d76  .lake/build/lib/lean/SectorLisp/X86/AssemblyReaderRep.olean
 6ba698362d9c2db8e0e159eb87a468e5947b0a85463bac82199f14b233de5a19  .lake/build/lib/lean/SectorLisp/X86/AssemblyRep.olean
 0dbbd51d394dbe73ef03c6c6abc421e6f4664b8120912131f839e56555db5694  .lake/build/lib/lean/SectorLisp/X86/AssocMachine.olean
 72762a99b7426c409f2a2525cd5711238520742036d925a982176cc7ba95ca6f  .lake/build/lib/lean/SectorLisp/X86/AssocRefinement.olean
