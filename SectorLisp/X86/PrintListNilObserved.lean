@@ -67,7 +67,7 @@ theorem print_list_nil_observed_first_return (environment : PrintFirmwareAssumpt
   have tailPost := dispatch.2.2.2.1
   have closingStack := dispatch.2.2.2.2.2.1
   have closingEntry : (printListTailState tailAuxiliary middle (.atom 0)).ip=145 := by
-    simpa only [printListTailTarget,if_pos (show (0 : Nat)=0 from rfl)] using tailTarget
+    simpa only [printListTailTarget,if_pos (show (0 : Nat)=0 from rfl),ite_true] using tailTarget
   have closingLower : 518≤((printListTailState tailAuxiliary middle (.atom 0)).regs .sp).toNat := by
     have original := closingResources.lower
     omega
