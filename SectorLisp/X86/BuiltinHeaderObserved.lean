@@ -8,7 +8,7 @@ set_option maxHeartbeats 80000000
 
 private theorem observed_header_branch_stack (before : State) (condition : Condition) (offset : Word) (length : Nat) :
     (execute (.branch condition offset) length before).regs .sp=before.regs .sp := by
-  unfold execute
+  simp only [execute]
   split <;> rfl
 
 private theorem observed_header_code {before out : State} (code : RuntimeCodeLoaded before)
@@ -79,7 +79,7 @@ theorem apply_builtin_bounded_until_header {halt : State → Prop} {ceiling coun
       BuiltinHeaderFrame (applyDispatch auxiliary before) (builtinHeader4 (applyDispatch auxiliary before)) ∧
       (builtinHeader4 (applyDispatch auxiliary before)).ip=
         (if symbol=50 then BitVec.ofNat 16 367 else BitVec.ofNat 16 260) := by
-  obtain ⟨auxiliary,headerCount,dispatchCost,dispatchTail,dispatchCode,dispatchFrame,target,prefix⟩ :=
+  obtain ⟨auxiliary,headerCount,dispatchCost,dispatchTail,dispatchCode,dispatchFrame,target,dispatchTrace⟩ :=
     apply_bounded_until_dispatch code entry bounded excluded observed
   have atomBound : symbol<32768 := by omega
   have dispatchIp := apply_atom_dispatch_ip word atomBound entry auxiliary

@@ -8,7 +8,7 @@ set_option maxHeartbeats 80000000
 
 private theorem print_entry_branch_stack (before : State) (condition : Condition) (offset : Word) (length : Nat) :
     (execute (.branch condition offset) length before).regs .sp=before.regs .sp := by
-  unfold execute
+  simp only [execute]
   split <;> rfl
 
 private theorem print_entry_code {before out : State} (code : RuntimeCodeLoaded before)
@@ -18,7 +18,7 @@ private theorem print_entry_code {before out : State} (code : RuntimeCodeLoaded 
 
 private theorem print_entry_branch_frame (before : State) (condition : Condition) (offset : Word) :
     PairlisControlFrame before (execute (.branch condition offset) 2 before) := by
-  unfold execute
+  simp only [execute]
   split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 private theorem print_entry_tail_frame (before : State) : PairlisControlFrame before (carBranch2 before) := by
@@ -135,8 +135,8 @@ theorem apply_print_bounded_until_entry {halt : State → Prop} {ceiling count :
   obtain ⟨remaining,tailCost,tail,tailCode,tailFrame,tailIp⟩ :=
     print_builtin_bounded_until_tail headerWord headerCode headerIp headerBound excluded tailTrace
   change BiosExecutionUntil halt remaining (printBuiltinEntry auxiliary before) out world after events at tail
-  have prefix := apply_print_entry_bios rep cell operatorWord argumentsWord code entry auxiliary world
-  exact ⟨auxiliary,remaining,by omega,tail,prefix.2,bios_execution_steps prefix.1,prefix.1⟩
+  have entryTrace := apply_print_entry_bios rep cell operatorWord argumentsWord code entry auxiliary world
+  exact ⟨auxiliary,remaining,by omega,tail,entryTrace.2,bios_execution_steps entryTrace.1,entryTrace.1⟩
 
 end SectorLisp.X86
 

@@ -10,7 +10,7 @@ set_option maxHeartbeats 40000000
 
 private theorem print_builtin_branch_frame (st : State) (condition : Condition) (offset : Word) :
     PairlisControlFrame st (execute (.branch condition offset) 2 st) := by
-  unfold execute
+  simp only [execute]
   split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 private theorem print_builtin_tail_frame (st : State) : PairlisControlFrame st (carBranch2 st) := by
