@@ -1121,6 +1121,7 @@ e6e0143a9fd90f1a59946aa50c9619799a4b3983ab09497f5e34b297d8132450  .lake/build/li
 f1dc696e7945e8bcf7b558b5a1ff8078c3c4f28d3ec60d6c21831dfb649c95d8  .lake/build/lib/lean/SectorLisp/X86/PrintListHeadCompose.olean
 676b68cce5b289d627b70c6000668d560cc7fc764dea3cdef3c604a521a148a3  .lake/build/lib/lean/SectorLisp/X86/PrintListHeadPrelude.olean
 25a475a450e7a8c269c66e6b4d9c8fe7b0e3df0c1a60cbe5532da2f8f6226d52  .lake/build/lib/lean/SectorLisp/X86/PrintListHeadSavedFrames.olean
+56ba08b7b95468492b152d60ccd9da32d1ba69620122c7744c1bd22b4feccd24  .lake/build/lib/lean/SectorLisp/X86/PrintListNilCompletion.olean
 52f0955444b6b3263b8f0216e6bd043244def1a7a51323be9124b55f77d83663  .lake/build/lib/lean/SectorLisp/X86/PrintListSites.olean
 b4d3a01f724f2d87b5ef2ff362026cde0236002560493d385d267d26917604d4  .lake/build/lib/lean/SectorLisp/X86/PrintListTailDispatch.olean
 0292ca3881ae78eb5e1ad228c118c90f4a65c883f5c2737e64bf8010f95b9714  .lake/build/lib/lean/SectorLisp/X86/PrintListTailTyped.olean
