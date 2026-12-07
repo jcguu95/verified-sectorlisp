@@ -18,8 +18,12 @@ theorem get_list_cons_symbol_scan {semantic : AssemblyLisp.EvalState} {st : Stat
     (lower : 512≤(st.regs .sp).toNat) (upper : (st.regs .sp).toNat+3<32768) :
     SymbolScanRep (getListCons st) start records finish := by
   have joinedRep : EvalMemoryRep semantic (getListJoin st) := by
-    refine ⟨?_,rep.atomic,rep.cache⟩
-    exact ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,rep.heap.encoded⟩
+    constructor
+    · refine ⟨rep.heap.ds,rep.heap.capacity,rep.heap.frontier,rep.heap.domain,rep.heap.children,?_⟩
+      intro address car cdr found
+      simpa only [MachineCell,loadWord,getListJoin,setIp] using rep.heap.encoded address car cdr found
+    · simpa only [AtomicFieldsRep,MachineCell,loadWord,getListJoin,setIp] using rep.atomic
+    · exact rep.cache
   have popRep := evlis_cons_pop_rep joinedRep
   have stackNat : ((evlisConsPop (getListJoin st)).regs .sp).toNat=(st.regs .sp).toNat+2 := by
     change (st.regs .sp+2).toNat=(st.regs .sp).toNat+2
@@ -28,8 +32,10 @@ theorem get_list_cons_symbol_scan {semantic : AssemblyLisp.EvalState} {st : Stat
     omega
   have layout := machineHeap_cons_layout popRep.heap room cs ss bx
     (by rw [stackNat]; omega) (by rw [stackNat]; omega)
-  have popScan : SymbolScanRep (evlisConsPop (getListJoin st)) start records finish :=
-    ⟨scan.chain,scan.names,scan.terminal,scan.bounded⟩
+  have popScan : SymbolScanRep (evlisConsPop (getListJoin st)) start records finish := by
+    apply symbol_scan_frame scan
+    intro offset inside
+    simp only [evlisConsPop,execute,setReg,setIp,getListJoin]
   exact cons_symbol_scan popScan layout
 
 /-- Final nonempty-list allocation refines the pure reader allocState,
