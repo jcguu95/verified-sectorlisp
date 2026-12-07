@@ -1091,6 +1091,7 @@ f8195d7e2184c54ba74ef80e1a8a6c5811ade5cdb67439b6fa561fba57c4a94a  .lake/build/li
 6dacce40f6c533a1db6097a20590b67e36f621263b3bc307e6a99576f48061e8  .lake/build/lib/lean/SectorLisp/X86/ReaderMachineEnvironment.olean
 e1c1c09861ff882376731ea9b2ebb25db857fb316edee5e9fd788a76d423c738  .lake/build/lib/lean/SectorLisp/X86/ReaderProcedurePost.olean
 0d931a8224c4b7471be5544673b33967e05b130209af4e21af9d2edb95072616  .lake/build/lib/lean/SectorLisp/X86/ReaderReturnPost.olean
+027a740a4e5bcb011cebe26045d1864535f97966ee216af9783dc372661b3eb9  .lake/build/lib/lean/SectorLisp/X86/ReaderSpareBytes.olean
 5dba14723fb645797a52418a51133b4fc4bbf5f5b71d92445d67c8873e0a8431  .lake/build/lib/lean/SectorLisp/X86/RepMove.olean
 91ddc41d50de9f6ed10a2ed5fc8b8c3b1d60db31e1bb803f23c226a8227029a3  .lake/build/lib/lean/SectorLisp/X86/ResolveAssociation.olean
 27deb41b55faf4871015f0203f47a422c6f7e9c4bde4c9c82f7a70db1e880b55  .lake/build/lib/lean/SectorLisp/X86/ResolveDispatch.olean
