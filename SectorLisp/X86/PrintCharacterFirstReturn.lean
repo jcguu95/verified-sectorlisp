@@ -134,7 +134,8 @@ theorem print_character_first_return_refines (environment : PrintObservedFirmwar
   obtain ⟨fullCount,fullOut,fullAfter,fullCpu,fullBios,fullPost⟩ :=
     print_character_realizes (world := world) code entry layout cs rep firmware
   have crossed := character_return_crossed fullPost.stack layout.upper
-  obtain ⟨count,out,after,events,bounded,first,cpu,raw⟩ := bios_execution_first_stop_exists fullBios crossed
+  obtain ⟨count,out,after,events,bounded,first,cpu,raw⟩ := bios_execution_first_stop_exists
+    (halt := fun current : State => (before.regs .sp).toNat < (current.regs .sp).toNat) fullBios crossed
   obtain ⟨actualFirmware,cost,eventSound,post,actualCpu,actualBios,observation⟩ :=
     print_character_observed_first_return environment.preservation code entry layout cs rep first
   have firstSound := first
