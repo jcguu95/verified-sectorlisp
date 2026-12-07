@@ -55,6 +55,7 @@ theorem apply_runtime_print_spare_bios (firmware : PrintFirmwareEnvironment)
         PrintRegisters.mk (BitVec.ofNat 16 28) (encodePtr callerEnvironment) := by
       unfold printRegistersOf
       rw [entryTrace.2.registers .ax (by decide),entryTrace.2.registers .dx (by decide),operatorWord,environmentWord]
+      exact congrArg (fun ax => PrintRegisters.mk ax (encodePtr callerEnvironment)) (by decide)
     obtain ⟨count,out,after,cpu,bios,post,heap⟩ := print_arguments_machine_forward firmware budget prepared
       entryTrace.2.entry marker entryTrace.2.firstWord argumentsBound entryTrace.2.firstBound pair false
     have entryFields : ∀ symbol car cdr, semantic.eval.atomicFields symbol=some (car,cdr) →
