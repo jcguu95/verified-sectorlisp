@@ -40,7 +40,7 @@ theorem apply_runtime_print_spare_observed_first_return (firmware : PrintFirmwar
       PrintArgumentsReturnPost context reserve registers requests before out semantic.eval.world after) := by
   have ordered := rep.spare.ordered
   cases certificate with
-  | @realized semantic arguments first callerEnvironment registers requests result reserve budget resultWord resultBound =>
+  | @realized registers requests result reserve budget resultWord resultBound =>
     have actualLower : 512+reserve≤(before.regs .sp).toNat := by omega
     have actualSeparate : semantic.finish<(before.regs .sp).toNat-reserve := by omega
     have actualFloor : limit<(before.regs .sp).toNat-reserve := by omega

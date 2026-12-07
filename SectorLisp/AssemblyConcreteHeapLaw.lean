@@ -38,7 +38,7 @@ theorem print_effect_heap_invariant {context : AssemblyPrinter.PrintContext}
     Lisp.Valid out.eval.data ∧ Lisp.Keeps st.eval.data out.eval.data ∧
       OldPtr out.eval.data.next result ∧ AssemblyLisp.AtomicFieldsBelow mark out.eval := by
   cases effect with
-  | @realized st output arguments first environment result events printed =>
+  | @realized output arguments first environment result events printed =>
     obtain ⟨registers,requests,execution,returned,bounded,outputEq,eventEq⟩ := printed
     subst output
     have live : OldPtr st.eval.data.next result := by

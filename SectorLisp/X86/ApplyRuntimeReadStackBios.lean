@@ -53,12 +53,19 @@ theorem apply_concrete_read_stack_bios (firmware : ReaderFirmwareEnvironment)
         ∃ count out, BiosExecution count before out semantic.eval.world output.eval.world events ∧
           ApplyProcedurePost semantic.eval output.eval before out result ∧ RuntimeEvalRep output out ∧
           ReaderSpareBytes out output.finish limit := by
-  cases certificate with
-  | @realized semantic finalReader arguments first rest callerEnvironment result events budget fetched read =>
-    refine ⟨finalReader,rfl,read,?_⟩
-    intro before reserve limit fits rep whole spare code operatorWord argumentsWord entry direction cs es ss bx
-    exact apply_runtime_read_stack_bios firmware read fits fetched rep whole spare code
-      operatorWord argumentsWord entry direction cs es ss bx
+  have witness : ∃ (finalReader : AssemblyReader.ReaderState) (rest : Ptr),
+      output=readerOutput finalReader ∧
+      AssemblyLisp.fetch semantic.eval arguments=some (first,rest) ∧
+      AssemblyReader.ReadStack readerMachineContext (readerInput semantic) finalReader result events budget := by
+    cases certificate with
+    | realized fetched reader =>
+      exact ⟨_,_,rfl,fetched,reader⟩
+  obtain ⟨finalReader,rest,equal,fetched,read⟩ := witness
+  refine ⟨finalReader,equal,read,?_⟩
+  intro before reserve limit fits rep whole spare code operatorWord argumentsWord entry direction cs es ss bx
+  rw [equal]
+  exact apply_runtime_read_stack_bios firmware read fits fetched rep whole spare code
+    operatorWord argumentsWord entry direction cs es ss bx
 
 /-- The concrete Apply READ annotation uses max16 of its policy reserve.
 A fitting leaf certificate therefore discharges the actual local stack bound

@@ -36,7 +36,7 @@ theorem apply_runtime_print_spare_bios (firmware : PrintFirmwareEnvironment)
       ApplyProcedurePost semantic.eval output.eval before out result ∧ RuntimeSpareRep output out limit := by
   have ordered := rep.spare.ordered
   cases certificate with
-  | @realized semantic arguments first callerEnvironment registers requests result reserve budget resultWord resultBound =>
+  | @realized registers requests result reserve budget resultWord resultBound =>
     have actualLower : 512+reserve≤(before.regs .sp).toNat := by omega
     have actualSeparate : semantic.finish<(before.regs .sp).toNat-reserve := by omega
     have actualFields : ∀ symbol car cdr, semantic.eval.atomicFields symbol=some (car,cdr) →
