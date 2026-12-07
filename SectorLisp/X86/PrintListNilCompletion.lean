@@ -43,7 +43,7 @@ theorem print_list_nil_completion (environment : PrintFirmwareEnvironment)
   have tailPost := dispatch.2.2.2.1
   have closingStack := dispatch.2.2.2.2.2.1
   have closingEntry : (printListTailState tailAuxiliary middle (.atom 0)).ip=145 := by
-    simpa only [printListTailTarget,if_pos (show (0 : Nat)=0 from rfl)] using dispatch.2.2.2.2.1
+    simpa only [printListTailTarget,ite_true] using dispatch.2.2.2.2.1
   have closingLower : 518≤((printListTailState tailAuxiliary middle (.atom 0)).regs .sp).toNat := by
     have original := closingResources.lower
     omega
