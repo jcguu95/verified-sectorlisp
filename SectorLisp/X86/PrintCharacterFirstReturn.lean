@@ -68,9 +68,9 @@ theorem print_character_observed_first_return (environment : PrintFirmwareAssump
     cases sameAfter
     rw [remainingZero,Nat.add_zero] at countEqual
     rw [tailEmpty] at eventEqual
-    have prefix := put_char_cr_prefix_execution code entry cs requestLayout cr
+    have crPrefixTrace := put_char_cr_prefix_execution code entry cs requestLayout cr
       first.valid first.firmware first.returned first.service first.abi auxiliary
-    have post := print_character_cr_post rep cr prefix.2.2.character crPost
+    have post := print_character_cr_post rep cr crPrefixTrace.2.2.character crPost
     have firstEq := crPost.firstRequest.trans (character_request_of_rep rep)
     have secondEq : second.request=⟨BitVec.ofNat 8 10,context.page,context.color⟩ := by
       rw [crPost.secondRequest,character_request_of_rep rep]

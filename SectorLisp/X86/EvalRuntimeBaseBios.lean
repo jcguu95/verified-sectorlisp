@@ -80,7 +80,7 @@ theorem eval_runtime_symbol_spare_bios {readerContext : AssemblyReader.ReaderCon
     have equality := congrArg BitVec.toNat (keyWord.symm.trans zero)
     rw [encodedNat,show (0 : Word).toNat = 0 from by decide] at equality
     exact different equality
-  have prefix := eval_atom_symbol_steps loaded entry nonzero axBound auxiliary
+  have symbolTrace := eval_atom_symbol_steps loaded entry nonzero axBound auxiliary
   have frame := eval_atom_symbol_frame auxiliary st
   have prefixRep := eval_readonly_memory rep.runtime.evaluation frame
   have code : RuntimeCodeLoaded (evalAtomSymbol auxiliary st) := by
@@ -89,7 +89,7 @@ theorem eval_runtime_symbol_spare_bios {readerContext : AssemblyReader.ReaderCon
   have prefixEs : (evalAtomSymbol auxiliary st).segments .es = (evalAtomSymbol auxiliary st).segments .ds := by
     rw [frame.segments]
     exact es
-  obtain ⟨out,assocRun,assocPost⟩ := assoc_count_refines lookup prefixRep.heap code prefix.2 bound
+  obtain ⟨out,assocRun,assocPost⟩ := assoc_count_refines lookup prefixRep.heap code symbolTrace.2 bound
     ((congrFun frame.registers .ax).trans keyWord) ((congrFun frame.registers .dx).trans environmentWord)
     ((congrFun frame.registers .bx).trans bx) prefixEs (frame.direction.trans forward)
     ((congrFun frame.segments .cs).trans cs) ((congrFun frame.segments .ss).trans ss)

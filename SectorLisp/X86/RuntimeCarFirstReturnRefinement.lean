@@ -37,7 +37,7 @@ theorem runtime_apply_car_first_return {semantic : RuntimeEvalState} {limit rese
       ApplyProcedurePost semantic.eval semantic.eval before actual value ∧ RuntimeSpareRep semantic actual limit ∧
       ArchitectureCore.Steps 14 before actual ∧
       BiosExecution 14 before actual semantic.eval.world semantic.eval.world [] := by
-  have prefix := apply_builtin_header_runtime parent.functionWord (by decide) parent.code parent.entry false
+  have headerTrace := apply_builtin_header_runtime parent.functionWord (by decide) parent.code parent.entry false
   have dispatchFrame := apply_dispatch_frame false before
   have headerFrame := builtin_header_frame (applyDispatch false before)
   have dispatchIp := apply_atom_dispatch_ip parent.functionWord (by decide) parent.entry false
@@ -51,7 +51,7 @@ theorem runtime_apply_car_first_return {semantic : RuntimeEvalState} {limit rese
     simpa only [headerFrame.memory,headerFrame.segments,dispatchFrame.memory,dispatchFrame.segments]
       using parent.code index inside
   have tail := car_builtin_tail_runtime tailWord tailCode tailIp
-  have raw := bios_execution_append (bios_execution_base_steps prefix semantic.eval.world)
+  have raw := bios_execution_append (bios_execution_base_steps headerTrace semantic.eval.world)
     (bios_execution_base_steps tail semantic.eval.world)
   have fullBios : BiosExecution 14 before (applyCarRun false before) semantic.eval.world semantic.eval.world [] := by
     simpa only [List.nil_append] using raw
