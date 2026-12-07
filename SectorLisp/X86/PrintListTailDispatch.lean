@@ -31,7 +31,10 @@ private structure ListTailBranchFrame (before out : State) : Prop where
 
 private theorem list_tail_branch_frame (before : State) (condition : Condition) (displacement : Word) :
     ListTailBranchFrame before (execute (.branch condition displacement) 2 before) := by
-  unfold execute
+  change ListTailBranchFrame before
+    (if conditionHolds before.flags condition=true then
+      setIp (setIp before (before.ip+2)) (before.ip+2+displacement)
+    else setIp before (before.ip+2))
   split <;> exact ⟨rfl,rfl,rfl,rfl⟩
 
 private theorem list_tail_restored_source (before : State) :
@@ -114,7 +117,8 @@ structure PrintListTailPost (before out : State) : Prop where
 
 private theorem list_tail_sign_post (auxiliary : Bool) (before : State) :
     PrintListTailPost before (printListTailSign auxiliary before) := by
-  have frame := list_tail_branch_frame (printListTailTest auxiliary before) .sign (signedByte 242)
+  have frame : ListTailBranchFrame (printListTailTest auxiliary before) (printListTailSign auxiliary before) :=
+    list_tail_branch_frame (printListTailTest auxiliary before) .sign (signedByte 242)
   have source : (printListTailSign auxiliary before).regs .si=loadWord before .ss (before.regs .sp) :=
     (congrFun frame.registers .si).trans (list_tail_restored_source before)
   have stack : (printListTailSign auxiliary before).regs .sp=before.regs .sp+2 := by
@@ -134,7 +138,7 @@ private theorem list_tail_sign_post (auxiliary : Bool) (before : State) :
     intro reg notAx notSi notSp
     rw [frame.registers]
     simp [printListTailTest,printListTailRestore,printListTailSpace,printListSiteInstruction,
-      RuntimeCore.execute,LogicCore.execute,execute,byteMoveData,writeByteLocation,readByteSource,
+      RuntimeCore.execute,LogicCore.execute,execute,byteMoveData,writeByteLocation,
       writeByteReg,byteRegWord,byteRegHigh,setReg,setIp,wordTestData,setFlags,notAx,notSi,notSp]
   have direction : (printListTailSign auxiliary before).flags.direction=before.flags.direction :=
     congrArg (fun f => f.direction) frame.flags
@@ -183,7 +187,8 @@ theorem print_list_tail_empty_execution {before : State} (code : RuntimeCodeLoad
     (printListTailEmpty auxiliary before).ip=
       if loadWord before .ss (before.regs .sp)=0 then 145 else 140 := by
   have prefixRun := print_list_tail_sign_execution code entry auxiliary world
-  have frame := list_tail_branch_frame (printListTailSign auxiliary before) .equal (BitVec.ofNat 16 5)
+  have frame : ListTailBranchFrame (printListTailSign auxiliary before) (printListTailEmpty auxiliary before) :=
+    list_tail_branch_frame (printListTailSign auxiliary before) .equal (BitVec.ofNat 16 5)
   have signIp : (printListTailSign auxiliary before).ip=138 := by
     simpa only [if_neg (show ¬32768≤(loadWord before .ss (before.regs .sp)).toNat from by omega)] using
       print_list_tail_sign_ip auxiliary entry
@@ -201,7 +206,8 @@ theorem print_list_tail_empty_execution {before : State} (code : RuntimeCodeLoad
       (congrArg (fun f => f.direction) frame.flags).trans old.direction,
       (congrArg (fun f => f.interrupt) frame.flags).trans old.interrupt,
       (congrArg (fun f => f.trap) frame.flags).trans old.trap⟩
-  have signFrame := list_tail_branch_frame (printListTailTest auxiliary before) .sign (signedByte 242)
+  have signFrame : ListTailBranchFrame (printListTailTest auxiliary before) (printListTailSign auxiliary before) :=
+    list_tail_branch_frame (printListTailTest auxiliary before) .sign (signedByte 242)
   have zeroIff : (printListTailSign auxiliary before).flags.zero=true ↔
       loadWord before .ss (before.regs .sp)=0 := by
     rw [signFrame.flags]
