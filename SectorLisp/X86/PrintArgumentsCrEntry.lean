@@ -34,14 +34,14 @@ theorem print_arguments_cr_entry_execution {before : State} (code : RuntimeCodeL
     ArchitectureCore.Steps 4 before (printArgumentsCrEntry auxiliary before) ∧
     BiosExecution 4 before (printArgumentsCrEntry auxiliary before) world world [] ∧
     PrintArgumentsCrEntryPost before (printArgumentsCrEntry auxiliary before) := by
-  have prefix := print_arguments_dispatch_execution code entry auxiliary world
-  have frame := prefix.2.2.2.1
+  have dispatchRun := print_arguments_dispatch_execution code entry auxiliary world
+  have frame := dispatchRun.2.2.2.1
   have crIp : (printArgumentsBranch auxiliary before).ip=165 := by
-    simpa only [if_pos zero] using prefix.2.2.2.2
-  have moved := print_arguments_site_execution prefix.2.2.1 .cr crIp false world
+    simpa only [if_pos zero] using dispatchRun.2.2.2.2
+  have moved := print_arguments_site_execution dispatchRun.2.2.1 .cr crIp false world
   have run : BiosExecution 4 before (printArgumentsCrEntry auxiliary before) world world [] := by
     simpa only [printArgumentsCrEntry,List.nil_append] using
-      bios_execution_append prefix.2.1 moved.2
+      bios_execution_append dispatchRun.2.1 moved.2
   have target : (printArgumentsCrEntry auxiliary before).ip=167 := by
     change (printArgumentsBranch auxiliary before).ip+2=167
     rw [crIp]
@@ -53,7 +53,7 @@ theorem print_arguments_cr_entry_execution {before : State} (code : RuntimeCodeL
     intro reg notAx
     change (writeByteReg (printArgumentsBranch auxiliary before) .al (BitVec.ofNat 8 13)).regs reg=_
     exact writeByteReg_other_word (printArgumentsBranch auxiliary before) .al (BitVec.ofNat 8 13) reg notAx
-  have outCode : RuntimeCodeLoaded (printArgumentsCrEntry auxiliary before) := prefix.2.2.1
+  have outCode : RuntimeCodeLoaded (printArgumentsCrEntry auxiliary before) := dispatchRun.2.2.1
   exact ⟨bios_execution_steps run,run,target,character,
     (movedRegisters .si (by decide)).trans frame.source,
     (movedRegisters .di (by decide)).trans frame.marker,frame.memory,frame.segments,
