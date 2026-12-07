@@ -8,7 +8,7 @@ open X86
 set_option maxRecDepth 16384
 set_option maxHeartbeats 16000000
 
-/-- Fixed binary semantics with concrete READ/PRINT and the name table threaded
+/- Fixed binary semantics with concrete READ/PRINT and the name table threaded
 through all four recursive relations. Pure rules retain the prior exact field
 reads, saved tails, car-first GC identity and BIOS events. This contains no
 machine execution, resource premise or successful child endpoint. -/

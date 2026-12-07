@@ -28,7 +28,7 @@ def evlisStackReserve (headReserve tailReserve : Nat) : Nat :=
 def evconStackReserve (predicateReserve bodyReserve : Nat) : Nat :=
   max 16 (max (4+predicateReserve) bodyReserve)
 
-/-- A syntactic annotation of the finite concrete semantics. It preserves
+/- A syntactic annotation of the finite concrete semantics. It preserves
 all semantic premises and states, adds the real recursive entry offsets, and
 records each local policy reserve. This alone is not a machine refinement. -/
 mutual

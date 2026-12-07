@@ -17,7 +17,7 @@ assert closure['fresh_clean_job_count'] >= 588
 assert closure['current_import_closure_verified']
 assert closure['historical_receipt_import_closure_verified']
 integration = json.loads((ROOT / 'evidence/print-machine-new-integration.json').read_text())
-sources = [row['path'] for row in integration['new_targets']]
+sources = [row['module'].replace('.', '/') + '.lean' for row in integration['new_targets']]
 assert len(sources) == len(set(sources)) == 46
 archives = [json.loads(p.read_text()) for p in
             (ROOT / 'evidence').glob('machine-rep-closure-*-archive.json')]
