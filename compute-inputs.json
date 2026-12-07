@@ -552,7 +552,7 @@
     "SectorLisp/X86/PrintCellEntry.lean": "bdb5c9acf2082f00e6992250c921a7b3104841c8bb4cdd61393518eb6f3b0aec",
     "SectorLisp/X86/PrintCellObserved.lean": "cf769274cf20b81ad7ac885ce943b47f09e41cea6846a4a110f6c5ad6be27029",
     "SectorLisp/X86/PrintCharacterBios.lean": "b93dc40ceeb21328f75311036123e30a87eec143de80b9761abee3f8ce936abc",
-    "SectorLisp/X86/PrintCharacterFirstReturn.lean": "0f4a25e3552c0ba8345bdf1765ce64cd6ba17175c209edf3a93e8508a03a292c",
+    "SectorLisp/X86/PrintCharacterFirstReturn.lean": "a779ecb21b16192c25fcabb4137a2803d50ecdfc2a8818a29aace13aeb6c0db0",
     "SectorLisp/X86/PrintCharacterResources.lean": "dbe55e939b658b3c057eca05c32b1245e1a9fc60a7d329d4c8dc2f3ff9dcc4ba",
     "SectorLisp/X86/PrintCloseHeapFrame.lean": "5fb8d7bd33af514f724058e9d3b8b121e22019786077f68dc644257e3a814971",
     "SectorLisp/X86/PrintDottedAtom.lean": "4b92232b256c9b3695c5b2904928301f89bc445375cfb45d501ecefd4a98bafe",

@@ -26,7 +26,7 @@ private theorem character_return_crossed {before returned : State}
     (upper : (before.regs .sp).toNat+1<32768) :
     (before.regs .sp).toNat<(returned.regs .sp).toNat := by
   rw [stack]
-  simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+  change (before.regs .sp).toNat < ((before.regs .sp).toNat+2)%65536
   omega
 
 /-- Every actual first-SP-return149 path realizes the character semantics and
@@ -129,10 +129,10 @@ theorem print_character_first_return_refines (environment : PrintObservedFirmwar
           actualCount before actual world next events →
         PrintCharacterPost context before actual world next ∧
         events=(characterRequests context (readByteReg before .al)).map BiosEvent.teletype) := by
-  obtain ⟨firmware⟩ := print_firmware_character environment.supply code entry cs layout.ss
+  obtain ⟨firmware⟩ := print_firmware_character (world := world) environment.supply code entry cs layout.ss
     layout.lower layout.upper false
   obtain ⟨fullCount,fullOut,fullAfter,fullCpu,fullBios,fullPost⟩ :=
-    print_character_realizes code entry layout cs rep firmware
+    print_character_realizes (world := world) code entry layout cs rep firmware
   have crossed := character_return_crossed fullPost.stack layout.upper
   obtain ⟨count,out,after,events,bounded,first,cpu,raw⟩ := bios_execution_first_stop_exists fullBios crossed
   obtain ⟨actualFirmware,cost,eventSound,post,actualCpu,actualBios,observation⟩ :=
