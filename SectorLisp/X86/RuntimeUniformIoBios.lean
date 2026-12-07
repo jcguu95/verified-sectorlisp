@@ -68,7 +68,9 @@ theorem apply_uniform_runtime_read_bios (firmware : ReaderFirmwareEnvironment)
         (readerOutput finalReader) result events := by
   have whole := runtime_call_reader_whole_resources parent.toRuntimeCallPre requirements
   obtain ⟨count,out,run,post,rep⟩ := apply_runtime_read_spare_bios firmware certificate fits fetched
-    parent.representation whole parent.code (by simpa only [encodePtr] using parent.functionWord)
+    parent.representation whole parent.code (by
+      have encoded : before.regs .ax=BitVec.ofNat 16 23 := by simpa only [encodePtr] using parent.functionWord
+      exact encoded.trans (by decide))
     parent.argumentsWord parent.entry parent.direction parent.cs parent.es parent.ss parent.bx
   have effect : ReadEffect readerMachineContext semantic arguments first environment (readerOutput finalReader) result events :=
     ReadEffect.realized fetched (AssemblyReader.read_stack_semantics certificate)
@@ -94,7 +96,9 @@ theorem apply_uniform_runtime_print_bios (firmware : PrintFirmwareEnvironment)
   obtain ⟨count,out,run,post,rep⟩ := apply_runtime_print_spare_bios firmware certificate fits fetched
     parent.argumentsBound parent.representation parent.code parent.cs parent.ss parent.direction parent.bx
     (runtime_call_print_context parent.toRuntimeCallPre) parent.room.lower parent.room.upper floor parent.room.atomic
-    (by simpa only [encodePtr] using parent.functionWord) parent.argumentsWord parent.environmentWord parent.entry
+    (by
+      have encoded : before.regs .ax=BitVec.ofNat 16 28 := by simpa only [encodePtr] using parent.functionWord
+      exact encoded.trans (by decide)) parent.argumentsWord parent.environmentWord parent.entry
   exact ⟨count,out,run,post,rep,AssemblyConcrete.Apply.print (by decide) fetched (print_effect_stack_erases certificate)⟩
 
 end SectorLisp.X86
