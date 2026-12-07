@@ -497,7 +497,7 @@
     "SectorLisp/X86/PrintArgumentsReturnPost.lean": "42c8516e8b33d4119893b1a2183e09a59534861f498585936a8fc754af7e2e9b",
     "SectorLisp/X86/PrintArgumentsSites.lean": "fbb5268091a9c3af925cc0e0e0534dafe4f3df65b22a5fb913d2c352b8d11466",
     "SectorLisp/X86/PrintAtomCallFrames.lean": "4b6c457c134552737d1ca5a635046a947abd6d714f030ac8e3a25cbd4e0c8fe4",
-    "SectorLisp/X86/PrintAtomDispatch.lean": "543e2ecac465228aa9258a706c1613c0281749c21414349ca61c0adf7ce2598d",
+    "SectorLisp/X86/PrintAtomDispatch.lean": "a8f7a9ec6d956623ccce0b6359aaddca01a99e8038b4343a80b8ee67e89af6b7",
     "SectorLisp/X86/PrintAtomProcedure.lean": "01b919ef59c42af4e260cf94d4f235c97735838b783ea607f57db57de5bf8174",
     "SectorLisp/X86/PrintAtomReturn.lean": "12ebe4680638a7192b78fae068011d9eeeb882767b5ca9030ec5536f1e26f774",
     "SectorLisp/X86/PrintAtomSites.lean": "9ce248d79028ad1b573c90c1585aadc29af50802dac6b4759eaa78a45aa5fd32",
