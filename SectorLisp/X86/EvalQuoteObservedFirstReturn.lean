@@ -70,7 +70,7 @@ theorem quote_car_observed_first_return {count : Nat} {before actual : State}
   change BiosExecutionUntil _ remaining (car2 before) actual world next events at tail
   have crossed : (before.regs .sp).toNat<((car2 before).regs .sp).toNat := by
     rw [(car_result before).2.2.1]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat+2)%65536
     omega
   have stopped := bios_until_at_stop tail crossed
   exact ⟨by have remainingZero := stopped.1; omega,stopped.2.1.symm,stopped.2.2.1.symm,stopped.2.2.2⟩

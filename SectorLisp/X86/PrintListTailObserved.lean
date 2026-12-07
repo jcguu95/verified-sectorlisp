@@ -65,7 +65,7 @@ theorem print_list_bounded_until_sign {halt : State → Prop} {ceiling count : N
   have restoreSp : (printListTailRestore before).regs .sp=before.regs .sp+2 := rfl
   have restoreBound : ((printListTailRestore before).regs .sp).toNat≤ceiling := by
     rw [restoreSp]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change ((before.regs .sp).toNat+2)%65536≤ceiling
     omega
   obtain ⟨auxiliary,testCount,testCost,testTail⟩ :=
     print_list_until_cpu_head restoreCode .testTail restoreIp (excluded _ restoreBound) restoreTail
@@ -109,7 +109,7 @@ theorem print_list_bounded_until_empty {halt : State → Prop} {ceiling count : 
       print_list_tail_sign_ip auxiliary entry
   have signBound : ((printListTailSign auxiliary before).regs .sp).toNat≤ceiling := by
     rw [signPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change ((before.regs .sp).toNat+2)%65536≤ceiling
     omega
   obtain ⟨branchAuxiliary,remaining,branchCost,tail⟩ :=
     print_list_until_cpu_head signCode .empty signIp (excluded _ signBound) signTail
