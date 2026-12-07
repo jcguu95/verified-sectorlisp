@@ -1257,6 +1257,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/PrintEqFixtureDirect.olean": "7aa9ee35a9e07f50f06a64b7f4e5e690901e6f2fd31eaa67d5d9d31283cf82cd",
     ".lake/build/lib/lean/SectorLisp/X86/PrintFirmwareEnvironment.olean": "b63ffaebe43dd8086a979fc7b9c41ee9fcab30d32ffc96163ffd1067959ead70",
     ".lake/build/lib/lean/SectorLisp/X86/PrintHeadExecution.olean": "8ea9eeb648e6f0c16967087931f602d7a8a20a1b33dff684018cd5cfd8a0aa0c",
+    ".lake/build/lib/lean/SectorLisp/X86/PrintHeadObserved.olean": "650630e99e6c2c6735cc160c10ce38626cd95ed739441c3f6fe05fddaabb09b6",
     ".lake/build/lib/lean/SectorLisp/X86/PrintHeader.olean": "30198d1193fa73eced139dad8f615592acc267b61388c09ddbaa58d18e2ea674",
     ".lake/build/lib/lean/SectorLisp/X86/PrintListCallerFrame.olean": "8029aa11c8ef60e0c050b7df83fd40feea7920daf1e3f087863b6fcfed6fbbbf",
     ".lake/build/lib/lean/SectorLisp/X86/PrintListClose.olean": "e6e0143a9fd90f1a59946aa50c9619799a4b3983ab09497f5e34b297d8132450",
