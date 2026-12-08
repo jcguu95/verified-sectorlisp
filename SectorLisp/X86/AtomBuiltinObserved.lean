@@ -47,7 +47,9 @@ private theorem observed_atom_ips {st : State} (firstAuxiliary lastAuxiliary : B
 
 private theorem observed_atom_branch_stack (before : State) (condition : Condition) (offset : Word) (length : Nat) :
     (execute (.branch condition offset) length before).regs .sp=before.regs .sp := by
-  unfold execute
+  change (if conditionHolds before.flags condition then
+    setIp (setIp before (before.ip+BitVec.ofNat 16 length)) (before.ip+BitVec.ofNat 16 length+offset)
+    else setIp before (before.ip+BitVec.ofNat 16 length)).regs .sp=before.regs .sp
   split <;> rfl
 
 /-- Any actual ATOM tail first return has four instructions. TEST DI fixes
@@ -85,7 +87,7 @@ theorem atom_builtin_observed_first_return {count : Nat} {before actual : State}
     have secondIp : (atomTail2 firstAuxiliary before).ip=285 := by simpa [flag] using ips.2.1
     obtain ⟨lastAuxiliary,count3,cost3,valueTail⟩ := builtin_variable_until_cpu_head secondCode .truth secondIp
       (by simpa only [secondSp] using Nat.lt_irrefl (before.regs .sp).toNat) tail2
-    have tail3 : BiosExecutionUntil _ count3 (atomTail3 firstAuxiliary lastAuxiliary before) actual world after events := by
+    have tail3 : BiosExecutionUntil (fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) count3 (atomTail3 firstAuxiliary lastAuxiliary before) actual world after events := by
       simpa only [atomTail3,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using valueTail
     have thirdFrame := builtin_site_memory_frame .truth lastAuxiliary (atomTail2 firstAuxiliary before)
     simp only [builtinSiteLength] at thirdFrame
@@ -100,11 +102,12 @@ theorem atom_builtin_observed_first_return {count : Nat} {before actual : State}
     obtain ⟨remaining,cost4,retTail⟩ := builtin_fixed_until_cpu_head thirdCode .truthReturn thirdIp
       (by simpa only [thirdSp] using Nat.lt_irrefl (before.regs .sp).toNat)
       (by decide) (by decide) (by decide) tail3
-    have tail4 : BiosExecutionUntil _ remaining (atomTail4 firstAuxiliary lastAuxiliary before) actual world after events := by
+    have tail4 : BiosExecutionUntil (fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) remaining (atomTail4 firstAuxiliary lastAuxiliary before) actual world after events := by
       simpa only [atomTail4,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using retTail
     have crossed : (before.regs .sp).toNat<((atomTail4 firstAuxiliary lastAuxiliary before).regs .sp).toNat := by
       rw [(atom_tail_frame firstAuxiliary lastAuxiliary before).stack]
-      simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+      have two : (2 : Word).toNat=2 := by decide
+      simp only [BitVec.toNat_add,two]
       omega
     have stopped := bios_until_at_stop tail4 crossed
     exact ⟨firstAuxiliary,lastAuxiliary,by have zero := stopped.1; omega,stopped.2.1.symm,
@@ -113,7 +116,7 @@ theorem atom_builtin_observed_first_return {count : Nat} {before actual : State}
     have secondIp : (atomTail2 firstAuxiliary before).ip=371 := by simpa [flag] using ips.2.1
     obtain ⟨lastAuxiliary,count3,cost3,valueTail⟩ := builtin_variable_until_cpu_head secondCode .falseValue secondIp
       (by simpa only [secondSp] using Nat.lt_irrefl (before.regs .sp).toNat) tail2
-    have tail3 : BiosExecutionUntil _ count3 (atomTail3 firstAuxiliary lastAuxiliary before) actual world after events := by
+    have tail3 : BiosExecutionUntil (fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) count3 (atomTail3 firstAuxiliary lastAuxiliary before) actual world after events := by
       simpa only [atomTail3,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using valueTail
     have thirdFrame := builtin_site_memory_frame .falseValue lastAuxiliary (atomTail2 firstAuxiliary before)
     simp only [builtinSiteLength] at thirdFrame
@@ -128,11 +131,12 @@ theorem atom_builtin_observed_first_return {count : Nat} {before actual : State}
     obtain ⟨remaining,cost4,retTail⟩ := builtin_fixed_until_cpu_head thirdCode .falseReturn thirdIp
       (by simpa only [thirdSp] using Nat.lt_irrefl (before.regs .sp).toNat)
       (by decide) (by decide) (by decide) tail3
-    have tail4 : BiosExecutionUntil _ remaining (atomTail4 firstAuxiliary lastAuxiliary before) actual world after events := by
+    have tail4 : BiosExecutionUntil (fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) remaining (atomTail4 firstAuxiliary lastAuxiliary before) actual world after events := by
       simpa only [atomTail4,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using retTail
     have crossed : (before.regs .sp).toNat<((atomTail4 firstAuxiliary lastAuxiliary before).regs .sp).toNat := by
       rw [(atom_tail_frame firstAuxiliary lastAuxiliary before).stack]
-      simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+      have two : (2 : Word).toNat=2 := by decide
+      simp only [BitVec.toNat_add,two]
       omega
     have stopped := bios_until_at_stop tail4 crossed
     exact ⟨firstAuxiliary,lastAuxiliary,by have zero := stopped.1; omega,stopped.2.1.symm,
