@@ -628,7 +628,7 @@ theorem admitted_gc_finish_eleven_prefix {Protected : Address → Prop}
         exact bounded)
   have actualPrefix : AdmittedBiosPrefix Protected (fun current => ceiling<(current.regs .sp).toNat)
       11 st (gcFinish11 st) world world [] := by
-    simpa only [List.nil_append] using
+    simpa only [List.nil_append,gcFinish11,gcFinish8] using
       AdmittedBiosPrefix.append_prefix (AdmittedBiosPrefix.append_prefix phasePrefix consPrefix) adjustPrefix
   have phaseCore : Steps 2 st (gcFinish2 st) := .succ popStep (.succ callStep (.zero _))
   have phaseRuntime : RuntimeCore.Steps 2 st (gcFinish2 st) := .succ runtime1 (.succ runtime2 (.zero _))
@@ -730,7 +730,7 @@ theorem admitted_gc_stop_four_cpu_prefix {Protected : Address → Prop}
     change (gcStop3 st).regs .sp+2=st.regs .sp+2
     rw [sp3]
   have core : SectorLisp.X86.Steps 4 st (gcStop4 st) :=
-    gc_stop_runtime_steps (st := st) loaded entry old
+    .succ s0 (.succ s1 (.succ s2 (.succ s3 (.zero _))))
   refine And.intro actualPrefix ?_
   refine And.intro core ?_
   refine And.intro runtime ?_
