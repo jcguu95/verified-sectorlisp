@@ -1107,6 +1107,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EvlisBiosCompose.olean": "1a105bc3d6c417b2a20ca469c4b4d72b415bf8df809b59dc34c6cf70dfec162f",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisConcreteAtomicSpareBios.olean": "05b81ee6c322bdad69ab79dea0ff90dfd8252f3b1ca3b5179626c1124f689863",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisCons.olean": "24805d4f369e3b36223f3b8b24b5c82f33a23e7e032cb5f5f789c477f5ff5450",
+    ".lake/build/lib/lean/SectorLisp/X86/EvlisConsObservedFirstReturn.olean": "0f3cefd782c5a94fde588aefd87a0fc607ba4f5fc335433137ef553beb134f49",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisDispatchFrames.olean": "72318f7f68952f958493c114d49b3edbfae0195266ffdb4829e3551354443492",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisFrames.olean": "e591a39e8202eec526d22cacb7376411bd754bd648f494fdbdf66f6079937d9a",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisHeadBridge.olean": "73d6ee9403b73d6a54adb25e2389831f7d758247d1260c906755c5937e117143",
