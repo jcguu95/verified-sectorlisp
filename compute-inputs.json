@@ -589,7 +589,7 @@
     "SectorLisp/X86/InterpreterCpuPrefix.lean": "092838cec8ad633dfcf5f6998fa9234b2f62b94ad12ccefc3be45b14eb87b94e",
     "SectorLisp/X86/InterruptData.lean": "4b96363cd5770a15fd301358319266d1b7d2ffb1599ea5cf927cb00574a33509",
     "SectorLisp/X86/InterruptFrame.lean": "54754fbba51ba89e67633b5649dc2c7eafdf55b8e5a0cf93f44981fc4cdcbfe0",
-    "SectorLisp/X86/KeyboardActualPrefixKernelCheck.lean": "302e43faa504cf1d5de808e1ae0b987517999011e3678e87af0c1cd8f4d86168",
+    "SectorLisp/X86/KeyboardActualPrefixKernelCheck.lean": "375d6d7fc8cff8332f1a5cd7d3c1cdbefe080c1154c76949a8486c2cb23aa670",
     "SectorLisp/X86/KeyboardContextTransportKernelCheck.lean": "c2193b821183b600e4af84d0f907a62d916d2b35e7bb05c84b0e1048b774a234",
     "SectorLisp/X86/KeyboardFirstStepKernelCheck.lean": "96f20d172d7bac4f81e8f15be1e8a9b8a016dbb649652ea5650e2dc0d4bdf9f8",
     "SectorLisp/X86/KeyboardProgramKernelCheck.lean": "93d998d0488643488068f239abfe76a31e71aed077b907c7e04d8997c58045ed",
