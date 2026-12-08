@@ -1554,6 +1554,7 @@ f9a023d804daa4f8a789456698aa48245b03d499b7b308e473abda240d5dd469  .lake/build/li
 6de50acfca1866198f77731ad2e0c1af4a81f53d75ed2f1990f700766daefa6f  .lake/build/lib/lean/SectorLisp/X86/RuntimeCondFirstReturnRefinement.olean
 6543688ffd16542104a0eb2b28777ab081e8853c4619da9f23506c4b0cee1d03  .lake/build/lib/lean/SectorLisp/X86/RuntimeCore.olean
 24972f0aafcf052231979bac6bd2a84357c02f782b77663fd4198e30277b130a  .lake/build/lib/lean/SectorLisp/X86/RuntimeEvalRep.olean
+848037ecb67b2a3313851d6c8ae1b595aebdb89df9a021d3bff5ee44a0f7da44  .lake/build/lib/lean/SectorLisp/X86/RuntimeEvconSelectedObserved.olean
 45181801a338b55d2e9ccb7b45afe819d123f9db7296095ff1db4570159537c3  .lake/build/lib/lean/SectorLisp/X86/RuntimeEvlisNilFirstReturnRefinement.olean
 c64142cbf370a9f2a0b9f263d6b902bb4c82e2d65bb04471a5a0675609835207  .lake/build/lib/lean/SectorLisp/X86/RuntimeGc.olean
 2e8fac5d477c89eb62cf6434ea13f7eb0d226a8d6643f533902e5b8a291fef43  .lake/build/lib/lean/SectorLisp/X86/RuntimeGcRep.olean
