@@ -1426,6 +1426,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/StringRepeatOrdering.olean": "c1611114963a41b0374439e008ac6e6ac00c48732d3c38cb72f21151b440607f",
     ".lake/build/lib/lean/SectorLisp/X86/SymbolRep.olean": "b2c360cc579751e8cacbce1fff1d4404f44a6acef5f96026efad8ee9a41312ad",
     ".lake/build/lib/lean/SectorLisp/X86/SymbolScanRep.olean": "a3ae29c94e77bf675b3acb3a2d3fc303a82dfb208cd9454ec53edfd224d05547",
+    ".lake/build/lib/lean/SectorLisp/X86/TailActualStackRoom.olean": "691cb8a1000c5b74b5a55b6dcc310c416b5fd85a8cb0e42032689c7e74561de5",
     ".lake/build/lib/lean/SectorLisp/X86/TokenByteDecision.olean": "5e99505b818ff1c7d7fb1be53cf04e47fa77e50685378793dbaf4151fcc20655",
     ".lake/build/lib/lean/SectorLisp/X86/TokenDecisionCallerStage.olean": "806bb23ba2fa88ba72e879eb30a2e9b1a3f38915e09294bf4b4c7082cb124036",
     ".lake/build/lib/lean/SectorLisp/X86/TokenDecisionStageInversion.olean": "934a26493582eeac5e31ae91f5c0037c29da1e19df64e4d9d991c615d50361cf",
