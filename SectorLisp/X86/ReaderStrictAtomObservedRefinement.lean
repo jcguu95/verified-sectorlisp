@@ -51,7 +51,7 @@ import SectorLisp.X86.ReaderCallSpareBytes
 import SectorLisp.X86.ReaderInternBoundaryReturn
 import SectorLisp.X86.ReaderStrictObjectPrefix
 
-/-- New actual generic caller-boundary providers for Intern and non-opening READ.
+/- New actual generic caller-boundary providers for Intern and non-opening READ.
 The original exact-boundary modules remain immutable. The full reader/List
 mutual proof, evaluator/GC and fixed-binary refinement remain open; compiler
 validation belongs to the owner, including the current r320 READ entry repair. -/
@@ -1009,7 +1009,7 @@ theorem intern_entry_boundary_prefix {halt : State → Prop} {count : Nat} {sema
   obtain ⟨saveRemaining,saveCost,savePrefix,saveTail,savePost⟩ := intern_save_boundary_prefix boundary rep tokenRep scanRep
     scratchStart scratchFinish code entry cs ss lower upper atomicBelow tokenSeparate tableSeparate run
   obtain ⟨auxiliary,remaining,prepCost,prepPrefix,tail,prepPost⟩ := intern_preparation_boundary_prefix (reader_intern_saved_stack_frame boundary (by omega) savePost.stack) savePost.code savePost.entry
-    (reader_caller_boundary_saved_active boundary (by omega) savePost.stack) saveTail
+    (reader_caller_boundary_saved_active (offset := 2) boundary (by omega) savePost.stack) saveTail
   let prepared := internPreparation4 auxiliary (internSave st)
   have typed := intern_preparation_eval_memory savePost.representation prepPost
   change EvalMemoryRep (internPreparedState semantic st) prepared at typed
@@ -1655,6 +1655,7 @@ theorem get_object_atom_reader_spare_boundary_backward {halt : State → Prop} {
     simpa only [readByteReg,branch.frame.registers] using returnedZero
   have start : (middle.regs .cx).toNat=32768+4*reader.eval.data.next := by
     rw [branch.representation.heap.frontier,encodeCell_toNat branch.representation.heap.capacity]
+    rfl
   have destination : (middle.regs .di).toNat=32768+4*reader.eval.data.next+expected.token.length := by
     rw [branch.destination]
     simp only [BitVec.toNat_ofNat]
