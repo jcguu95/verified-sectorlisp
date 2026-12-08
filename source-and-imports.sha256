@@ -1147,6 +1147,7 @@ a6d1510e15844a544017a4de57cae557aff82ad89bd871d2ffea97b9f0a49b4c  .lake/build/li
 7ae30b1d728790193ca5b198d6a20d910aa8e268c1d3ccded1fa020ca900409e  .lake/build/lib/lean/SectorLisp/X86/GcCallPrelude.olean
 15bb248f4faabac0bb4827357e2d4dacde351e16bd4c807c409860d3118f901a  .lake/build/lib/lean/SectorLisp/X86/GcCollection.olean
 24b8edc912d0bd88faeca382411f1a2f59b5ed796e23568e435b1b48144cdabf  .lake/build/lib/lean/SectorLisp/X86/GcCollectionBudget.olean
+672d06bdb46d13ae8ab8d92c6b2371fe2299c476fa816caee20c9ca4f7a14475  .lake/build/lib/lean/SectorLisp/X86/GcCollectionStackBudget.olean
 c760797cb799585c78cbd96710387fa3d9262045d96f3ca63b8c86daac4d4981  .lake/build/lib/lean/SectorLisp/X86/GcCollectionStackPieces.olean
 22725eb7c8ab362325e9a4442e7207574819f87693650cd22d21944267903a80  .lake/build/lib/lean/SectorLisp/X86/GcContinue.olean
 b879fa646a030bd2c45af69c01672b02ac0c4e8581e72a18ed1dec29f59bc68a  .lake/build/lib/lean/SectorLisp/X86/GcCopyBudget.olean
