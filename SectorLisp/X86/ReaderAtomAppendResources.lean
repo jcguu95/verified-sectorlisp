@@ -34,6 +34,7 @@ theorem reader_atom_append_resources_of_whole {context : AssemblyReader.ReaderCo
   have table := whole.resources.table
   change (internName result.token reader.records reader.finish).finish<(before.regs .sp).toNat-budget at table
   rw [intern_name_new missing] at table
+  change reader.finish+result.token.length+1<(before.regs .sp).toNat-budget at table
   change 16≤budget at allowance
   omega
 
