@@ -1415,6 +1415,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/InterruptData.olean": "18998e08b1a07c98f5693796b485f2e2506510c354ef56f337339925075119aa",
     ".lake/build/lib/lean/SectorLisp/X86/InterruptFrame.olean": "794481cf40a208e3b19b970dbf5bbec52b740387db195e8226178dc36290d077",
     ".lake/build/lib/lean/SectorLisp/X86/KeyboardContextTransportKernelCheck.olean": "68e387e96190564999428b87c3065cc9970af120e0b859d32825256f72de317d",
+    ".lake/build/lib/lean/SectorLisp/X86/KeyboardFirstStepKernelCheck.olean": "db3491e6a392239346a34683192f6471627087e13fb56da8be85468c8cf6fcbc",
     ".lake/build/lib/lean/SectorLisp/X86/KeyboardProgramKernelCheck.olean": "0227f21d946dee114ebc686daa75019e7a1701a97c42e939629d0f9b3e8476ad",
     ".lake/build/lib/lean/SectorLisp/X86/ListMachineWholePrefix.olean": "b67058aaba507b8c31c6089c1611530d5d8928e14a46d2f22590e8acf19055ef",
     ".lake/build/lib/lean/SectorLisp/X86/LoadedCode.olean": "753910ae01e77520d4b6aa925767395fff9e23b26f53cebe0b815b8bd691ac6b",
