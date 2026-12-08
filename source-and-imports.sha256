@@ -1076,6 +1076,7 @@ b3e2ef87bea55690e0d3abfc56367652e983e967f2200f51d5edc138b4086365  .lake/build/li
 60204e12296d90e92207cdadd4b4fe7c46cc09535c2dcf749dbfd04a5e3f0f31  .lake/build/lib/lean/SectorLisp/X86/EvalGcProcedurePost.olean
 88542069968960fc4a003f01f46580e65d6c4b58506882376666a97f5a9acd89  .lake/build/lib/lean/SectorLisp/X86/EvalGcTail.olean
 187b2e8e8b059865b467826a2740b0a7e03ac247a0b4542db9b4897e3aab43bf  .lake/build/lib/lean/SectorLisp/X86/EvalGcTailBudget.olean
+a873fd4cccbfd0bdcb8a8a7f16873e373639b3b839e77d566e220bfbde2ca5f9  .lake/build/lib/lean/SectorLisp/X86/EvalGcTailStackBudget.olean
 c2836fa5ea882f0fe253d506f1192e3c7af573b37736eede61cf6180a2e1c560  .lake/build/lib/lean/SectorLisp/X86/EvalNilObservedFirstReturn.olean
 5ee4a9ab8a4def7c61c1865c74a334b0d8c3ed334765763307fe986b1e1e635e  .lake/build/lib/lean/SectorLisp/X86/EvalNilWorld.olean
 d65e4d523e54b154e0445e66f8662984c0c1e1c9b251b8ae83baa5f7fd3c1ca4  .lake/build/lib/lean/SectorLisp/X86/EvalPrintEqBiosExecution.olean
