@@ -6,7 +6,9 @@ namespace SectorLisp.X86.FirmwareKeyboardProgramDraft
 -- Source-only program/decode draft; no execution, queue service, or ABI theorem.
 def keyboardSegment : Word := BitVec.ofNat 16 12288
 
-def bodyBytes : List Nat := [0x44, 0x44, 0x0e, 0x1f, 0x89, 0x36, 0x02, 0x01, 0x8b, 0x36, 0x00, 0x01, 0xad, 0x89, 0x36, 0x00, 0x01, 0x89, 0x06, 0x04, 0x01, 0x8b, 0x36, 0x02, 0x01, 0xb8, 0x64, 0x00, 0x50, 0x8b, 0x06, 0x04, 0x01, 0x44, 0x44, 0x1f, 0x4c, 0x4c, 0x4c, 0x4c]
+def inputSegment : Word := BitVec.ofNat 16 32768
+
+def bodyBytes : List Nat := [0x44, 0x44, 0x0e, 0x1f, 0x89, 0x36, 0x02, 0x01, 0x8b, 0x36, 0x00, 0x01, 0xb8, 0x00, 0x80, 0x50, 0x1f, 0xad, 0x0e, 0x1f, 0x89, 0x36, 0x00, 0x01, 0x89, 0x06, 0x04, 0x01, 0x8b, 0x36, 0x02, 0x01, 0xb8, 0x64, 0x00, 0x50, 0x8b, 0x06, 0x04, 0x01, 0x44, 0x44, 0x1f, 0x4c, 0x4c, 0x4c, 0x4c]
 
 def programBytes : List Nat := bodyBytes ++ [0xcf]
 
@@ -25,7 +27,12 @@ inductive Site where
   | pop_private_ds
   | save_si
   | load_cursor
+  | load_input_segment
+  | push_input_segment
+  | pop_input_ds
   | load_key
+  | push_private_cs
+  | pop_private_ds_after_key
   | save_cursor
   | save_key
   | restore_si
@@ -49,21 +56,26 @@ def siteOffset : Site → Nat
   | .pop_private_ds => 3
   | .save_si => 4
   | .load_cursor => 8
-  | .load_key => 12
-  | .save_cursor => 13
-  | .save_key => 17
-  | .restore_si => 21
-  | .load_return_ip => 25
-  | .push_return_ip => 28
-  | .restore_key => 29
-  | .inc_sp_2 => 33
-  | .inc_sp_3 => 34
-  | .restore_ds => 35
-  | .dec_sp_0 => 36
-  | .dec_sp_1 => 37
-  | .dec_sp_2 => 38
-  | .dec_sp_3 => 39
-  | .iret => 40
+  | .load_input_segment => 12
+  | .push_input_segment => 15
+  | .pop_input_ds => 16
+  | .load_key => 17
+  | .push_private_cs => 18
+  | .pop_private_ds_after_key => 19
+  | .save_cursor => 20
+  | .save_key => 24
+  | .restore_si => 28
+  | .load_return_ip => 32
+  | .push_return_ip => 35
+  | .restore_key => 36
+  | .inc_sp_2 => 40
+  | .inc_sp_3 => 41
+  | .restore_ds => 42
+  | .dec_sp_0 => 43
+  | .dec_sp_1 => 44
+  | .dec_sp_2 => 45
+  | .dec_sp_3 => 46
+  | .iret => 47
 
 def sitePrefix : Site → List Nat
   | .inc_sp_0 => [0x44]
@@ -72,7 +84,12 @@ def sitePrefix : Site → List Nat
   | .pop_private_ds => [0x1f]
   | .save_si => [0x89, 0x36, 0x02, 0x01]
   | .load_cursor => [0x8b, 0x36, 0x00, 0x01]
+  | .load_input_segment => [0xb8, 0x00, 0x80]
+  | .push_input_segment => [0x50]
+  | .pop_input_ds => [0x1f]
   | .load_key => [0xad]
+  | .push_private_cs => [0x0e]
+  | .pop_private_ds_after_key => [0x1f]
   | .save_cursor => [0x89, 0x36, 0x00, 0x01]
   | .save_key => [0x89, 0x06, 0x04, 0x01]
   | .restore_si => [0x8b, 0x36, 0x02, 0x01]
@@ -106,7 +123,12 @@ def siteInstruction : Site → ArchitectureCore.Instruction
   | .pop_private_ds => .base (.popSegment .ds)
   | .save_si => core (.mov (direct 258) (.reg .si))
   | .load_cursor => core (.mov (.reg .si) (direct 256))
+  | .load_input_segment => .base (.moveWordImmediate .ax inputSegment)
+  | .push_input_segment => core (.push (.reg .ax))
+  | .pop_input_ds => .base (.popSegment .ds)
   | .load_key => .base (.base (.base .lodsw))
+  | .push_private_cs => .base (.pushSegment .cs)
+  | .pop_private_ds_after_key => .base (.popSegment .ds)
   | .save_cursor => core (.mov (direct 256) (.reg .si))
   | .save_key => core (.mov (direct 260) (.reg .ax))
   | .restore_si => core (.mov (.reg .si) (direct 258))
@@ -122,9 +144,9 @@ def siteInstruction : Site → ArchitectureCore.Instruction
   | .dec_sp_3 => logic (.decWord .sp)
   | .iret => .iret
 
-theorem body_length : bodyBytes.length = 40 := by decide
+theorem body_length : bodyBytes.length = 47 := by decide
 
-theorem program_length : programBytes.length = 41 := by decide
+theorem program_length : programBytes.length = 48 := by decide
 
 theorem program_bytes_in_range :
     programBytes.all (fun byte => decide (byte < 256)) = true := by decide
