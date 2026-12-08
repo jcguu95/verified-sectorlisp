@@ -10,7 +10,7 @@ set_option maxHeartbeats 80000000
 /-- Apply's existence target uses the same common initial entry/invariant as
 its universal actual-return target. A real operational first return and full
 post/representation/exact world/events must be produced by the machine proof. -/
-def RuntimeApplyFirstReturnGoal (input output : RuntimeEvalState) (limit reserve : Nat)
+def RuntimeApplyFirstReturnGoal (input output : AssemblyConcrete.RuntimeEvalState) (limit reserve : Nat)
     (function arguments environment result : Ptr) (events : List BiosEvent) : Prop :=
   ∀ before : State, RuntimeApplyEntry input before limit reserve function arguments environment →
     RuntimeRecursiveInvariant input →
@@ -25,7 +25,7 @@ def RuntimeApplyFirstReturnGoal (input output : RuntimeEvalState) (limit reserve
 of observed-return success. TEST false is selected only for the existence
 witness. Its first-stop extraction is then proved to have fourteen steps and
 the same complete semantic/caller/heap/name/cache/spare/world contract. -/
-theorem runtime_apply_car_first_return {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_apply_car_first_return {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {arguments first rest value other environment : Ptr} {before : State}
     (parent : RuntimeApplyEntry semantic before limit reserve (.atom 34) arguments environment)
     (invariant : RuntimeRecursiveInvariant semantic)
@@ -78,7 +78,7 @@ theorem runtime_apply_car_first_return {semantic : RuntimeEvalState} {limit rese
   exact ⟨actual,firstTrace,post,rep,actualCpu,actualBios⟩
 
 /-- Canonical CAR supplies the common Apply first-return existence target. -/
-theorem runtime_apply_car_first_return_goal {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_apply_car_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {arguments first rest value other environment : Ptr}
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest))
     (firstCell : AssemblyLisp.fetch semantic.eval first=some (value,other)) :
@@ -88,7 +88,7 @@ theorem runtime_apply_car_first_return_goal {semantic : RuntimeEvalState} {limit
   exact ⟨14,actual,first,post,rep,cpu,bios⟩
 
 /-- The existing CAR kind derives34 before constructing the first return. -/
-theorem runtime_apply_car_kind_first_return_goal {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_car_kind_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest value other environment : Ptr} (kind : AssemblyLisp.builtinKind symbol=.car)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest))
     (firstCell : AssemblyLisp.fetch semantic.eval first=some (value,other)) :
@@ -99,7 +99,7 @@ theorem runtime_apply_car_kind_first_return_goal {semantic : RuntimeEvalState} {
 
 /-- Complete CAR base case: constructive actual return existence and full
 correctness of every admitted actual first return under the common resources. -/
-theorem runtime_apply_car_first_return_refines {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_car_first_return_refines {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest value other environment : Ptr} (kind : AssemblyLisp.builtinKind symbol=.car)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest))
     (firstCell : AssemblyLisp.fetch semantic.eval first=some (value,other)) :
