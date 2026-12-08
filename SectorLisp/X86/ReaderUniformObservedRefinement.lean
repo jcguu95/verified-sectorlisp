@@ -8,7 +8,7 @@ namespace SectorLisp.X86
 /-- Each child observed-return obligation is the actual mutual recursor IH.
 The firmware contract supplies BIOS behavior, never child machine completion.
 Read.token, Object.atom/list, and List.nil/cons use the real branch providers. -/
-macro "reader_observed_refinement_branches(" firmware:term ")" : tactic => `(tactic| (
+macro "reader_observed_refinement_branches" firmware:term : tactic => `(tactic| (
   next =>
     intro reader result output value events budget observed objectCertificate objectIH
     exact reader_read_token_stack_observed_goal $firmware observed objectCertificate objectIH
@@ -39,7 +39,7 @@ theorem reader_read_stack_observed_refinement (firmware : ReaderFirmwareEnvironm
     (motive_2 := fun token input output value events budget _ => ReaderObjectObservedGoal token input output limit budget value events)
     (motive_3 := fun input output value events budget _ => ReaderListObservedGoal input output limit budget value events)
     ?_ ?_ ?_ ?_ ?_ certificate
-  reader_observed_refinement_branches(firmware)
+  reader_observed_refinement_branches firmware
 
 /-- Prepared Object185 shares the same mutual proof, so list head calls do
 not assume a completed READ182 execution or rescan their prepared token. -/
@@ -53,7 +53,7 @@ theorem reader_object_stack_observed_refinement (firmware : ReaderFirmwareEnviro
     (motive_2 := fun token input output value events budget _ => ReaderObjectObservedGoal token input output limit budget value events)
     (motive_3 := fun input output value events budget _ => ReaderListObservedGoal input output limit budget value events)
     ?_ ?_ ?_ ?_ ?_ certificate
-  reader_observed_refinement_branches(firmware)
+  reader_observed_refinement_branches firmware
 
 /-- General GetList288 observed refinement, including nonempty recursive
 head/tail execution, complete caller RAM and the final allocation/spare post. -/
@@ -66,7 +66,7 @@ theorem reader_list_stack_observed_refinement (firmware : ReaderFirmwareEnvironm
     (motive_2 := fun token input output value events budget _ => ReaderObjectObservedGoal token input output limit budget value events)
     (motive_3 := fun input output value events budget _ => ReaderListObservedGoal input output limit budget value events)
     ?_ ?_ ?_ ?_ ?_ certificate
-  reader_observed_refinement_branches(firmware)
+  reader_observed_refinement_branches firmware
 
 /-- The exact uniform reader obligation used by the evaluator is obtained
 from the mutual proof; it is no longer an input machine-correctness oracle.
