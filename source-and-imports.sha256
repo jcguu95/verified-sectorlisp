@@ -1149,6 +1149,7 @@ a6d1510e15844a544017a4de57cae557aff82ad89bd871d2ffea97b9f0a49b4c  .lake/build/li
 24b8edc912d0bd88faeca382411f1a2f59b5ed796e23568e435b1b48144cdabf  .lake/build/lib/lean/SectorLisp/X86/GcCollectionBudget.olean
 22725eb7c8ab362325e9a4442e7207574819f87693650cd22d21944267903a80  .lake/build/lib/lean/SectorLisp/X86/GcContinue.olean
 b879fa646a030bd2c45af69c01672b02ac0c4e8581e72a18ed1dec29f59bc68a  .lake/build/lib/lean/SectorLisp/X86/GcCopyBudget.olean
+fd37d1945266a330d402f909182647b1995768afac0453132565b6d490db1d55  .lake/build/lib/lean/SectorLisp/X86/GcCopyStackBudget.olean
 ad1304aa24e4e3b1e086014c1ddf68c55859d78f714d18c92773489dbb5eee3d  .lake/build/lib/lean/SectorLisp/X86/GcEnter.olean
 e0bbadd6d7cc1fe27f3978ff0ee9844266a0503facb51335113e6606e8538e51  .lake/build/lib/lean/SectorLisp/X86/GcEnvironmentBoundary.olean
 0654620254def20c1d8c67750ba8e21985e4e5506727584fff50eba0f9b2b4ce  .lake/build/lib/lean/SectorLisp/X86/GcFinish.olean
