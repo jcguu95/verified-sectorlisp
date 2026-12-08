@@ -306,6 +306,7 @@
     "SectorLisp/X86/EvlisTailFrames.lean": "8c1db1ee057f69e8efbc86674848da1d30d2f0e8d954d275e403b68b6ac74463",
     "SectorLisp/X86/EvlisTailPrelude.lean": "55888fe7f2852e1b04b8d9706433006ca6d04b6d48811e9e799f936cfc794d0a",
     "SectorLisp/X86/EvlisUniformRuntimeBios.lean": "5d69ef8c0376fbce1b33b4eacb62f5f4412e0d6f88e79ed8bc8e80183b1d9e5f",
+    "SectorLisp/X86/FirmwareCounterstateKernelCheck.lean": "ee44c319ff9d41c2d95fa011baaba19d6ddffb00b4259efcce9d17222978e173",
     "SectorLisp/X86/FixedRuntimeSites.lean": "14ab41b49e30da97b840c317a803cfcd0ca21d94270f904216ef45b97793b422",
     "SectorLisp/X86/ForwardBytes.lean": "4ea0cd782d49542223fcb6a8aac8b754f0d2273c36634051e0e3bffb33455521",
     "SectorLisp/X86/FullCore.lean": "f7604e0f9e57c877ee350edb8c4ea446a61f1b681e0543e79e482d064f3e58b9",
