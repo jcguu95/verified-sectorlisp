@@ -1250,6 +1250,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/PrintCloseHeapFrame.olean": "eeab6699a5112d143d6ca9b6cd52e9b178ce87774c545a32defa640d7336a244",
     ".lake/build/lib/lean/SectorLisp/X86/PrintDottedAtom.olean": "8232228eea172b72b01310d6dca19bdef7d643526eb9f519fb2c2204b8d8bbea",
     ".lake/build/lib/lean/SectorLisp/X86/PrintDottedCharacter.olean": "8201331562f04b2b3508a14656e5d095b0c33e95b29eb567d221a92faebaf91f",
+    ".lake/build/lib/lean/SectorLisp/X86/PrintDottedCharacterObserved.olean": "49f28602b9bc9eabd7d277d5bd23fcbc82c257299deef430583c17de5e97ab3a",
     ".lake/build/lib/lean/SectorLisp/X86/PrintDottedPrelude.olean": "fdc56370ea7b6112c020f39a6636b6902cc37f23540d238546e7195bd0dd0990",
     ".lake/build/lib/lean/SectorLisp/X86/PrintDottedTail.olean": "b8d1d5c2b2eff57cf4272859dba4bc09c917817ac21cedc864464695bf9bc90a",
     ".lake/build/lib/lean/SectorLisp/X86/PrintEqFixedProfileObstruction.olean": "28616e88dafc9610733e2550083ec96415d24d4491354872a048f8884785c5e3",
