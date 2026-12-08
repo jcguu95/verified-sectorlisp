@@ -18,7 +18,8 @@ private theorem actual_stack_twos (word : Word) :
   all_goals
     apply BitVec.eq_of_toNat_eq
     have bound := word.isLt
-    simp only [BitVec.toNat_sub,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat = 2 := by decide
+    simp only [BitVec.toNat_sub,BitVec.toNat_ofNat,two]
     omega
 
 /-- The actual typed general-application dispatch retains SP, so parent
