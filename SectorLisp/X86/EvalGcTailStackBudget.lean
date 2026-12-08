@@ -166,18 +166,19 @@ theorem eval_gc_tail_first_sp_return {semantic : AssemblyLisp.EvalState} {st : S
           observedCount st actual world after events →
         observedCount=7+steps ∧ actual=out ∧ after=world ∧ events=[]) := by
   obtain ⟨r,out,steps,copied,trace,represented,code,outputValid,resultBound,result,tree,logical,agree,
-    returned,environment,stackResult,byteFrame,segments,direction,interrupt,trap,registers,allActual,cost,prefix⟩ :=
+    returned,environment,stackResult,byteFrame,segments,direction,interrupt,trap,registers,allActual,cost,stackPrefix⟩ :=
     eval_gc_tail_stack_budget rep valid value order loaded entry cs ss es bx forward root bound
       savedMark stack stackUpper capacity fields floor
   have outSp : (out.regs .sp).toNat=(st.regs .sp).toNat+6 := by
     rw [stackResult]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have six : (6 : Word).toNat=6 := by decide
+    simp only [BitVec.toNat_add,six]
     omega
   have crossed : (st.regs .sp).toNat+4<(out.regs .sp).toNat := by rw [outSp]; omega
-  obtain ⟨reference,allObserved⟩ := prefix.firstSpReturn crossed world
+  obtain ⟨reference,allObserved⟩ := stackPrefix.firstSpReturn crossed world
   exact ⟨r,out,steps,copied,trace,represented,code,outputValid,resultBound,result,tree,logical,agree,
     returned,environment,stackResult,byteFrame,segments,direction,interrupt,trap,registers,allActual,cost,
-    prefix,reference,allObserved⟩
+    stackPrefix,reference,allObserved⟩
 
 end SectorLisp.X86
 

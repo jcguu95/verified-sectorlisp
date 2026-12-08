@@ -243,7 +243,7 @@
     "SectorLisp/X86/EvalGcProcedurePost.lean": "a28f9a59f5391771b60065688ac543b838b6fd7f40332680ead4bb81b69f990c",
     "SectorLisp/X86/EvalGcTail.lean": "dad10ac9c192e3ac03f944a7d2ea1be631acf5e4bb4b8130efcb548916632653",
     "SectorLisp/X86/EvalGcTailBudget.lean": "4f1a0374f94dee3af50a6ffc7e31a4bb0ac39417f98a83021e5a9a6bb0e2c8e8",
-    "SectorLisp/X86/EvalGcTailStackBudget.lean": "f43dd459a2ac0cf492399d684a95cb16c59eac07b172504ee775baf1713f1da1",
+    "SectorLisp/X86/EvalGcTailStackBudget.lean": "fb04dddb3ae118168c4c3d745bb094b183815a9174882453f1c10645a3d57b2a",
     "SectorLisp/X86/EvalNilObservedFirstReturn.lean": "379e1cbebaad2b81f1bd975040ba67cbee7594dac2590e9f9351ec79c13a7d9b",
     "SectorLisp/X86/EvalNilWorld.lean": "ba5be191a2fa6a8b82945f31e3d3b0f8741aca1e3dfb2c3c1dda3f5fb9491bc6",
     "SectorLisp/X86/EvalPrintEqBiosExecution.lean": "43aa02189d183ad9268d9ff317456fd74132631c02fb0db9c0053d2d97d7b86a",
