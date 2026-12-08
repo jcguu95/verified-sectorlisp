@@ -97,11 +97,13 @@ theorem runtime_eval_application_first_return_goal_of_callees {policy : Assembly
       gcTrees evlisRun applyRun profile evlisMachine applyMachine
   have crossed : (before.regs .sp).toNat<(expected.regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_add,two]
     have upper := parent.room.upper
     omega
   obtain ⟨actualCount,actual,after,actualEvents,bound,first,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists complete crossed
+    bios_execution_first_stop_exists
+      (halt := fun now : State => (before.regs .sp).toNat<(now.regs .sp).toNat) complete crossed
   obtain ⟨post,rep,eventSound,worldSound,actualCpu,actualBios⟩ :=
     runtime_eval_application_observed_goal_of_callees cell notQuote notCond evlisRun applyRun profile fits
       capacity evlisObserved applyObserved before parent invariant actualCount actual after actualEvents first
