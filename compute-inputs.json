@@ -195,7 +195,7 @@
     "SectorLisp/X86/ContextualFirmwareKernelCheck.lean": "badef17496e0d3fd570a93c65bcb602a2eb0efbf6a632a4a67e4aceb62adfbe2",
     "SectorLisp/X86/Core.lean": "044a1cdd00bf4c889f60126b7a0dbe6d412a45fe4d9d488028481093da3245f8",
     "SectorLisp/X86/CoreControlFlags.lean": "adabadbbe6f97d4cdce9e4ad1295430b09e36743c5e6c3fa54344ef7005e289d",
-    "SectorLisp/X86/CoreStackPrefix.lean": "ebc4200adb7a185408f045e9a7b33acbdd5e3703a2298483588b2afcf31581c5",
+    "SectorLisp/X86/CoreStackPrefix.lean": "9e312e2b178d20ac63a9225286ade07cd84747ddd62ea7f2bbd4c55d055e817e",
     "SectorLisp/X86/EqBuiltinObserved.lean": "62d96028c1a8a3f408665c1970575650a861a09bee99cc03f0af3b8eeb859feb",
     "SectorLisp/X86/EqBuiltinTail.lean": "a7e20171f47c5031907e5c5adadcbfdea54da55ba76c1a5c8dae88cbacab7c99",
     "SectorLisp/X86/EqTailMachine.lean": "6872b2cd1a0113a1f2c69957faa262af9269ab5f99126310f5d39bd7d4cebae1",
