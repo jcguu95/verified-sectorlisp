@@ -16,7 +16,8 @@ private theorem pieces_word_add_sub_cancel (x y : Word) : x+y-y=x := by
 
 private theorem pieces_plus_two_bound (sp : Word) : (sp+2).toNat≤sp.toNat+2 := by
   have bound := sp.isLt
-  simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+  have two : (2 : Word).toNat=2 := by decide
+  simp only [BitVec.toNat_add,two]
   omega
 
 /-- The four actual448 entry instructions have input SP at most original+2.
@@ -96,11 +97,11 @@ theorem gc_move_prep_stack_prefix {st : State} (loaded : RuntimeCodeLoaded st) (
   have sp2 : (gcMovePrep2 st).regs .sp=st.regs .sp := rfl
   have sp3 : (gcMovePrep3 st).regs .sp=st.regs .sp := rfl
   exact ⟨.succ (Nat.le_refl _) (step_runtime_loaded loaded 455 entry (by decide) (by decide))
-    (.succ (by simpa only [sp1] using Nat.le_refl (st.regs .sp).toNat)
+    (.succ (by change ((gcMovePrep1 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp1]; exact Nat.le_refl _)
       (step_runtime_loaded code1 457 ip1 (by decide) (by decide))
-      (.succ (by simpa only [sp2] using Nat.le_refl (st.regs .sp).toNat)
+      (.succ (by change ((gcMovePrep2 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp2]; exact Nat.le_refl _)
         (step_runtime_loaded code2 459 ip2 (by decide) (by decide))
-        (.succ (by simpa only [sp3] using Nat.le_refl (st.regs .sp).toNat)
+        (.succ (by change ((gcMovePrep3 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp3]; exact Nat.le_refl _)
           (step_runtime_loaded code3 461 ip3 (by decide) (by decide)) (.zero _)))),code4,ip4⟩
 
 /-- REP/MOV retain SP and POP has SP at most original+2 before final RET.
@@ -212,7 +213,9 @@ theorem gc_move_tail_stack_prefix {st : State} {h : Heap} {mark base count : Nat
     rw [stageMemory, stageSegments, prepSp]
   have firstCovered := first.weaken (show (st.regs .sp).toNat≤(st.regs .sp).toNat+2 from by omega)
   have secondCovered : CoreStackPrefix ((st.regs .sp).toNat+2) 4 prep (gcMove4 prep) := by
-    simpa only [prepSp] using second
+    change CoreStackPrefix ((prep.regs .sp).toNat+2) 4 prep (gcMove4 prep) at second
+    rw [prepSp] at second
+    exact second
   exact ⟨firstCovered.append secondCovered, outHeap, returnIp.trans returnWord,
     savedEnvironment.trans envWord, by rw [outSp, prepSp], outAx.trans prepAx⟩
 
