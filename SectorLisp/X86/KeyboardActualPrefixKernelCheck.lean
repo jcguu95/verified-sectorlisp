@@ -260,7 +260,7 @@ theorem handler_four_actual {entered : State} (loaded : HandlerCodeLoaded entere
   have pair := push_pop_private_actual first.2.2.2.2.2.2 middleCs middleSs first.2.1 pushAuxiliary popAuxiliary
   have memory : (fourState firstAuxiliary secondAuxiliary pushAuxiliary popAuxiliary entered).memory=
       write16 entered.memory (physical (entered.segments .ss) (entered.regs .sp)) keyboardSegment := by
-    rw [pair.memory,frame.1,frame.2.1,frame.2.2.1,word_add_two_sub_two]
+    rw [fourState,pair.memory,frame.1,frame.2.1,frame.2.2.1,word_add_two_sub_two]
   refine ⟨append_steps first.1 pair.cpu,pair.entry,?_,memory,pair.ds,?_,
     pair.direction.trans frame.2.2.2,pair.code⟩
   · exact (congrFun pair.registers .sp).trans frame.2.2.1
