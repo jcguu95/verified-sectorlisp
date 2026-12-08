@@ -9,10 +9,13 @@ set_option maxRecDepth 16384
 set_option maxHeartbeats 24000000
 
 private theorem eval_cond_bios_first_frame (st : State) : EvalReadOnly st (evalCond1 st) := by
+  have genericFrame : ∀ target : Word, EvalReadOnly st (setIp st target) := by
+    intro target
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
   unfold evalCond1
   simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,
     SectorLisp.X86.execute]
-  split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  split <;> exact genericFrame _
 
 private theorem eval_cond_bios_runtime_append {n m : Nat} {st middle out : State}
     (first : RuntimeCore.Steps n st middle) (second : RuntimeCore.Steps m middle out) :
