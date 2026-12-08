@@ -1025,6 +1025,7 @@ bf5ecba66e4278edfc8c38729eacb91386370b46db6e4eeb1906e43a3847cdf7  .lake/build/li
 7d1a58317dacf38c3e9906ddb8e307633a926eeb867d7d2450ebcba44bf33ac7  .lake/build/lib/lean/SectorLisp/X86/CarBuiltinTail.olean
 db462827f27dba66474dac411423ec9d7df91ede8091db49915cac37e43bcced  .lake/build/lib/lean/SectorLisp/X86/CarMachine.olean
 3b97a44d19d1b67ed19d16fb8da511ff07516352bf049931a2ba76768cfd1c5a  .lake/build/lib/lean/SectorLisp/X86/CdrBranch.olean
+ec6b844a2000270b402ad8fc3fd41fce52476d1fb30734a3a3ef3d4785ad0726  .lake/build/lib/lean/SectorLisp/X86/CdrBuiltinRuntime.olean
 68afee980f9fcab73ba22a714043e89d9d2a7373a1b527bae2ea2d1c3fef86d7  .lake/build/lib/lean/SectorLisp/X86/CdrBuiltinTail.olean
 3128946d1553b617bb216eda7981ede4011489522a9b11f1e09cdec9742499d2  .lake/build/lib/lean/SectorLisp/X86/CdrMachine.olean
 0aca8e292905ba426aab214cda9b24e4d1599f44023de5e4a545a94ed2dc5ce5  .lake/build/lib/lean/SectorLisp/X86/CdrProcedurePost.olean
