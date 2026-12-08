@@ -675,7 +675,7 @@
     "SectorLisp/X86/ReaderStrictListPrefix.lean": "104102c3b7cc08405d5bbe950c257abfa63274681bffa8583f2cf6a59080e5bd",
     "SectorLisp/X86/ReaderStrictObjectPrefix.lean": "04db3fb7f9b61fc52b8c128a93404763b18df13c674abf50f93b78b5c5c8d426",
     "SectorLisp/X86/ReaderTokenSourceResources.lean": "2d8ac67cdcc0b895991c67b6477a053264035ee6ef49036e8221033fd1fd6b93",
-    "SectorLisp/X86/ReaderUniformObservedRefinement.lean": "1c4c621708cb73f6fe4d839649b50612090c99661da94abf8604b0c877b8a166",
+    "SectorLisp/X86/ReaderUniformObservedRefinement.lean": "fe017e7ea1dd53a285fd75577cc21c1f6e8ef09ff6b42f11a5685bfcd716a512",
     "SectorLisp/X86/RepMove.lean": "4ff0aeff6a650ab21ae3c12993e38a1c259bfc47ddd90c90cd87983e2507c9de",
     "SectorLisp/X86/ResolveAssociation.lean": "ad258c5e3db45c6f302314f2201b49799c081bc0570e2f337eebb07461d782c3",
     "SectorLisp/X86/ResolveDispatch.lean": "50a571a886c030097b4df7684ebce48854efc6207c985edf7fb0279584faff04",
