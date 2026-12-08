@@ -61,7 +61,7 @@ theorem cons_observed_first_return {count : Nat} {before actual : State}
   obtain ⟨n6,cost5,tail5⟩ := bios_until_full_cpu_head s5 active5 tail4
   have crossed : (before.regs .sp).toNat<((cons6 before).regs .sp).toNat := by
     rw [cons6_regs]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat + 2) % 65536
     omega
   obtain ⟨remainingZero,sameOut,sameWorld,empty⟩ := bios_until_at_stop tail5 crossed
   exact ⟨by omega,sameOut.symm,sameWorld.symm,empty,bios_until_steps observed,bios_until_raw observed⟩
@@ -79,9 +79,9 @@ theorem cons_actual_first_return_exists {before : State} (world : BiosWorld)
   have raw := bios_execution_base_steps finite world
   have crossed : (before.regs .sp).toNat<((cons6 before).regs .sp).toNat := by
     rw [cons6_regs]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat + 2) % 65536
     omega
-  obtain ⟨count,actual,after,events,countBound,first,cpu,bios⟩ := bios_execution_first_stop_exists raw crossed
+  obtain ⟨count,actual,after,events,countBound,first,cpu,bios⟩ := bios_execution_first_stop_exists (halt := fun current : State => (before.regs .sp).toNat < (current.regs .sp).toNat) raw crossed
   obtain ⟨countSame,stateSame,worldSame,eventsEmpty,actualCpu,actualBios⟩ :=
     cons_observed_first_return code entry space upper first
   rw [countSame,stateSame,worldSame,eventsEmpty] at first actualBios
