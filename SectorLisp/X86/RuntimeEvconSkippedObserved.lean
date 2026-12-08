@@ -41,7 +41,7 @@ theorem runtime_evcon_skipped_observed_goal_of_callees
     rw [returnedNat]
     have lower := floor.1
     omega
-  have nil : returned.regs .ax=0 := by simpa only [encodePtr] using predicatePost.result
+  have nil : returned.regs .ax=0 := predicatePost.result.trans (by decide)
   obtain ⟨auxiliary,remaining,skipCost,tailTrace,skipPost,tailRep⟩ := evcon_skipped_bounded_until
     predicateRep currentTail predicatePost.savedClauses nil predicatePost.code predicatePost.entry
     (predicatePost.bx.trans parent.bx) returnedUpper returnedBounded
