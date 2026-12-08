@@ -11,7 +11,7 @@ private theorem full_first_stop_decode {before expected : State}
   have recognized := ArchitectureCore.full_step_all_choices original false
   cases decoded : RuntimeCore.decode (fetch before) with
   | none => simp [RuntimeCore.stepWithAuxiliary,decoded] at recognized
-  | some pair => exact ⟨pair.1,pair.2,decoded⟩
+  | some pair => exact ⟨pair.1,pair.2,rfl⟩
 
 /-- Every actual head of a proved FullCore instruction has the same endpoint
 for every architectural AF choice. CPU inversion rules out a BIOS service;
