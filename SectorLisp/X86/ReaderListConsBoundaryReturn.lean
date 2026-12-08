@@ -3,7 +3,7 @@ import SectorLisp.X86.GetListConsCallerReturn
 
 namespace SectorLisp.X86
 
-/-- Operational caller boundaries retain the original strict return goal.
+/- Operational caller boundaries retain the original strict return goal.
 All counts and allocation posts below come from the same actual observation;
 no endpoint oracle or global exact/strict predicate equivalence is used. -/
 
