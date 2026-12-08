@@ -889,6 +889,7 @@ fd37836b2c64fb6faaf4c8d1401a274881b84dcaf03e0f9ee13ca3fbe71b765e  .lake/build/li
 3b93ee90a28c5b9d7f763e6786470c91c40fbd7b47731f9426512ebb11b279b1  .lake/build/lib/lean/SectorLisp/X86/EvalBaseBios.olean
 ea11328ee6e9c4a65c47f438ba7701d6cdf9cebf78a99fccc862f68f38de76ff  .lake/build/lib/lean/SectorLisp/X86/EvalCellDispatch.olean
 709336a3a8b0ad13be67766dc13d838551286965db0aeb30514c604ed3fad4f7  .lake/build/lib/lean/SectorLisp/X86/EvalCellHeader.olean
+ad73d6f091599e9a567243e8cbe1edcda2d9fb4a0a7102b7cf9860f016a82b59  .lake/build/lib/lean/SectorLisp/X86/EvalCellObservedEntry.olean
 dcee05a7aa0388efa18c6722fd1873328ab32f71a5d99635f5be952926a9e89e  .lake/build/lib/lean/SectorLisp/X86/EvalCellRuntime.olean
 b3e2ef87bea55690e0d3abfc56367652e983e967f2200f51d5edc138b4086365  .lake/build/lib/lean/SectorLisp/X86/EvalCondDispatch.olean
 1dfdcd3caa34b10b6b915e987c6b246243d7a3d8941a8b13099d5d70ddc05461  .lake/build/lib/lean/SectorLisp/X86/EvalCondProcedure.olean
