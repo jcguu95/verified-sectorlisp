@@ -67,11 +67,11 @@ theorem runtime_evlis_cons_first_return_goal_of_callees
     evlis_uniform_runtime_cons_bios_of_callees parent itemsCell nonNil capacity headRun tailRun headMachine tailMachine
   have crossed : (before.regs .sp).toNat<(expected.regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat<((before.regs .sp).toNat+2)%65536
     have upper := parent.room.upper
     omega
   obtain ⟨actualCount,actual,next,actualEvents,bound,first,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists complete crossed
+    bios_execution_first_stop_exists (halt := fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) complete crossed
   obtain ⟨post,rep,eventSound,worldSound,actualCpu,actualBios⟩ :=
     runtime_evlis_cons_observed_goal_of_callees nonNil itemsCell headRun capacity headObserved tailObserved
       before parent invariant actualCount actual next actualEvents first

@@ -69,7 +69,10 @@ theorem evcon_selected_bounded_until {halt : State → Prop} {ceiling count : Na
     evcon_return_dispatch_bounded_until code entry upper bounded excluded observed
   let restored := evconReturnDispatch auxiliary before
   have nonzero := evcon_non_nil_word rep.runtime.evaluation.heap.capacity predicateBound predicateWord nonNil
-  have restoredIp : restored.ip=402 := by simpa only [if_neg nonzero] using evcon_return_ip entry auxiliary
+  have restoredIp : restored.ip=402 := by
+    have encoded : restored.ip=BitVec.ofNat 16 402 := by
+      simpa only [if_neg nonzero] using evcon_return_ip entry auxiliary
+    exact encoded.trans (by decide)
   have restoredNat : (restored.regs .sp).toNat=(before.regs .sp).toNat+2 := by
     rw [frame.stack]
     simp only [BitVec.toNat_add,show (2 : Word).toNat=2 from by decide]
@@ -91,7 +94,8 @@ theorem evcon_selected_bounded_until {halt : State → Prop} {ceiling count : Na
     simp [evconSelectedPush,SectorLisp.X86.execute,storeWord,setMemory,setReg,setIp,restoredIp] <;> decide
   have pushSp : (evconSelectedPush restored).regs .sp=restored.regs .sp-2 := rfl
   have pushNat : ((evconSelectedPush restored).regs .sp).toNat=(before.regs .sp).toNat := by
-    rw [pushSp,word_decrement_toNat (restored.regs .sp) 2 (by rw [restoredNat]; omega),restoredNat]
+    rw [pushSp,show (2 : Word)=BitVec.ofNat 16 2 from by decide,
+      word_decrement_toNat (restored.regs .sp) 2 (by rw [restoredNat]; omega),restoredNat]
     omega
   obtain ⟨remaining,cadrCost,cadrTail⟩ := evcon_evcadr_bounded_until pushCode pushIp
     (by rw [pushNat]; exact upper) (by rw [pushNat]; exact bounded) excluded pushTail
