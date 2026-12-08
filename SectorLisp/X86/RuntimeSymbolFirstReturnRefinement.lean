@@ -10,7 +10,7 @@ set_option maxHeartbeats 80000000
 actual first return. TEST false is selected only for this existence witness.
 The arbitrary first-stop count is then derived from the actual hit/miss proof;
 no reader/printer firmware or successful machine completion is assumed. -/
-theorem runtime_eval_symbol_count_first_return {semantic : RuntimeEvalState}
+theorem runtime_eval_symbol_count_first_return {semantic : AssemblyConcrete.RuntimeEvalState}
     {limit reserve symbol misses : Nat} {environment result : Ptr} {before : State}
     (parent : RuntimeEvalEntry semantic before limit reserve (.atom symbol) environment)
     (invariant : RuntimeRecursiveInvariant semantic) (different : symbol≠0)
@@ -22,7 +22,7 @@ theorem runtime_eval_symbol_count_first_return {semantic : RuntimeEvalState}
       ArchitectureCore.Steps (4*misses+11) before actual ∧
       BiosExecution (4*misses+11) before actual semantic.eval.world semantic.eval.world [] := by
   have words := eval_symbol_input_word (semantic := semantic.eval) different parent.expressionBound parent.expressionWord
-  have prefix := eval_atom_symbol_steps parent.code parent.entry words.1 words.2 false
+  have dispatchTrace := eval_atom_symbol_steps parent.code parent.entry words.1 words.2 false
   have frame := eval_atom_symbol_frame false before
   have prefixRep := eval_readonly_memory parent.representation.runtime.evaluation frame
   have prefixCode : RuntimeCodeLoaded (evalAtomSymbol false before) := by
@@ -36,7 +36,7 @@ theorem runtime_eval_symbol_count_first_return {semantic : RuntimeEvalState}
   have lower : 512≤(before.regs .sp).toNat := by
     have room := parent.room.lower
     omega
-  obtain ⟨fullOut,fullTrace,assocPost⟩ := assoc_count_refines lookup prefixRep.heap prefixCode prefix.2
+  obtain ⟨fullOut,fullTrace,assocPost⟩ := assoc_count_refines lookup prefixRep.heap prefixCode dispatchTrace.2
     parent.expressionBound ((congrFun frame.registers .ax).trans parent.expressionWord)
     ((congrFun frame.registers .dx).trans parent.environmentWord)
     ((congrFun frame.registers .bx).trans parent.bx) prefixEs (frame.direction.trans parent.direction)
@@ -51,11 +51,12 @@ theorem runtime_eval_symbol_count_first_return {semantic : RuntimeEvalState}
   have fullPost := assoc_post_transport (eval_readonly_assoc_frame frame) assocPost
   have crossed : (before.regs .sp).toNat<(fullOut.regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat+2)%65536
     have upper := parent.room.upper
     omega
   obtain ⟨count,actual,after,events,countBound,first,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists fullBios crossed
+    bios_execution_first_stop_exists
+      (halt := fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) fullBios crossed
   obtain ⟨countSame,post,evaluation,worldSame,eventsEmpty,cpu,bios⟩ :=
     eval_symbol_count_observed_first_return different lookup parent.representation.runtime.evaluation
       parent.code parent.entry parent.expressionBound parent.expressionWord parent.environmentWord parent.bx
@@ -67,7 +68,7 @@ theorem runtime_eval_symbol_count_first_return {semantic : RuntimeEvalState}
   exact ⟨actual,first,procedure,rep,cpu,bios⟩
 
 /-- Counted lookup supplies the common Eval first-return existence goal. -/
-theorem runtime_eval_symbol_count_first_return_goal {semantic : RuntimeEvalState}
+theorem runtime_eval_symbol_count_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState}
     {limit reserve symbol misses : Nat} {environment result : Ptr}
     (different : symbol≠0)
     (lookup : AssemblyLisp.AssocCount semantic.eval.data.heap (.atom symbol) environment result misses) :
@@ -78,7 +79,7 @@ theorem runtime_eval_symbol_count_first_return_goal {semantic : RuntimeEvalState
 
 /-- Ordinary lookup semantics determines a finite miss index. Machine count
 and endpoint are produced by the decoded execution, never supplied by caller. -/
-theorem runtime_eval_symbol_first_return_goal {semantic : RuntimeEvalState}
+theorem runtime_eval_symbol_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState}
     {limit reserve symbol : Nat} {environment result : Ptr} (different : symbol≠0)
     (lookup : AssemblyLisp.Assoc semantic.eval.data.heap (.atom symbol) environment result) :
     RuntimeEvalFirstReturnGoal semantic semantic limit reserve (.atom symbol) environment result [] := by
@@ -88,7 +89,7 @@ theorem runtime_eval_symbol_first_return_goal {semantic : RuntimeEvalState}
 /-- Complete symbol base case: actual first-return existence and correctness
 of every actual first return, with original caller/heap/name/cache/spare and
 exact world/events. The lookup relation retains first-binding precedence. -/
-theorem runtime_eval_symbol_first_return_refines {semantic : RuntimeEvalState}
+theorem runtime_eval_symbol_first_return_refines {semantic : AssemblyConcrete.RuntimeEvalState}
     {limit reserve symbol : Nat} {environment result : Ptr} (different : symbol≠0)
     (lookup : AssemblyLisp.Assoc semantic.eval.data.heap (.atom symbol) environment result) :
     RuntimeEvalFirstReturnGoal semantic semantic limit reserve (.atom symbol) environment result [] ∧

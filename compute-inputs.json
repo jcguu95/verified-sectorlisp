@@ -815,7 +815,7 @@
     "SectorLisp/X86/RuntimeResourceFirstReturnRefinement.lean": "b53118a4d72ee10eaa511c72d9f89b8b56c8a544eca5585a7492ea26dd28325d",
     "SectorLisp/X86/RuntimeSpareRep.lean": "312a276cfadd640a259fabe604639e48460a6b0bacaea1a82e0d32b4c933bb5b",
     "SectorLisp/X86/RuntimeStackRoom.lean": "f334621bda5b04132ca939f3bcc062c9af907e79d86138392a73fa1e4ed33111",
-    "SectorLisp/X86/RuntimeSymbolFirstReturnRefinement.lean": "57f2cdbe9cdc05ea9c019fd62edfd13faafb06fe8e4516bec35d676effc5c6e9",
+    "SectorLisp/X86/RuntimeSymbolFirstReturnRefinement.lean": "13698e60d02be1ba84268b10421f94c47ae870f9c1fc23ab161ed41bea1dc0f5",
     "SectorLisp/X86/RuntimeTailCallEntry.lean": "3bc62b7908ec461dce6f8ac37bed1dfbd1cc47c4e4aa113fce049358161b4a10",
     "SectorLisp/X86/RuntimeUniformApplicationBios.lean": "47be20f71f1888654209b60d09abc41c4cd5c445d9fb9c67c38118ce852ea177",
     "SectorLisp/X86/RuntimeUniformConsBios.lean": "f1c538c00b91eefd71adaf7ff6ff9da3ef9a0a891868fd91c752af5bfe81a321",
