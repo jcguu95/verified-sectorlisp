@@ -791,7 +791,7 @@
     "SectorLisp/X86/RuntimeConsFirstReturnRefinement.lean": "fe31655034f4d8431cc2b049230dc75f9ad6c4638b39ef5b0150472a4330d772",
     "SectorLisp/X86/RuntimeCore.lean": "e84d8cbb52e2410adf278ae97118682d4330f2a61cb792adbd0c2b98b00eb831",
     "SectorLisp/X86/RuntimeEqFirstReturnRefinement.lean": "7bb236b48a5204b36b612229558b85f8fc7d84e24754fa43824bacf5f6a17fd8",
-    "SectorLisp/X86/RuntimeEvalApplicationFirstReturnRefinement.lean": "30bd2de0f5b2b824f2c667073bdf972dd19b021d43b58bf05602647e8e380bf8",
+    "SectorLisp/X86/RuntimeEvalApplicationFirstReturnRefinement.lean": "64ed13da645b1eab013ac375daf40a29277c22639ab4fba6ec010c4b6f5d9947",
     "SectorLisp/X86/RuntimeEvalApplicationObserved.lean": "93c6c5c9d8ccfcd9de86b4046131159f9c61b20123f49812ef9b694a97665636",
     "SectorLisp/X86/RuntimeEvalRep.lean": "f93d2789fa2f9926013256c9e3c56e6fd6d298fc49d01b84875ad6e1f6115210",
     "SectorLisp/X86/RuntimeEvconFirstReturnRefinement.lean": "1bacdeccf39ee9027a217d6e301a5ed6ff597d57f833e618b5bd9099645ce5f2",
