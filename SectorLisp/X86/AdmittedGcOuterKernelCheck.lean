@@ -1181,14 +1181,14 @@ theorem admitted_gc_call_four_cpu_prefix {Protected : Address → Prop}
   have code1 : RuntimeCodeLoaded (gcCall1 st) := loaded
   have code2 : RuntimeCodeLoaded (gcCall2 st) := loaded
   have code3 : RuntimeCodeLoaded (gcCall3 st) := loaded
-  have core0 : Step st (gcCall1 st) :=
-    step_runtime_loaded loaded 448 entry (by decide) (by decide)
-  have core1 : Step (gcCall1 st) (gcCall2 st) :=
-    step_runtime_loaded code1 449 ip1 (by decide) (by decide)
-  have core2 : Step (gcCall2 st) (gcCall3 st) :=
-    step_runtime_loaded code2 451 ip2 (by decide) (by decide)
-  have core3 : Step (gcCall3 st) (gcCall4 st) :=
-    step_runtime_loaded code3 452 ip3 (by decide) (by decide)
+  have core0 : step st = some (gcCall1 st) :=
+    step_runtime_loaded loaded 448 entry (by decide) (instruction := .pop .dx) (length := 1) (by decide)
+  have core1 : step (gcCall1 st) = some (gcCall2 st) :=
+    step_runtime_loaded code1 449 ip1 (by decide) (instruction := .mov (.reg .si) (.reg .cx)) (length := 2) (by decide)
+  have core2 : step (gcCall2 st) = some (gcCall3 st) :=
+    step_runtime_loaded code2 451 ip2 (by decide) (instruction := .xchgReg .ax .di) (length := 1) (by decide)
+  have core3 : step (gcCall3 st) = some (gcCall4 st) :=
+    step_runtime_loaded code3 452 ip3 (by decide) (instruction := .callRelative (BitVec.ofNat 16 0xff69)) (length := 3) (by decide)
   have outside0 : OutsideInterpreterWriteFrame st (gcCall1 st) := by
     intro point outside
     rfl
@@ -1291,10 +1291,10 @@ theorem admitted_gc_move_prep_four_cpu_prefix {Protected : Address → Prop}
   have sp1 : (gcMovePrep1 st).regs .sp=st.regs .sp := rfl
   have sp2 : (gcMovePrep2 st).regs .sp=st.regs .sp := rfl
   have sp3 : (gcMovePrep3 st).regs .sp=st.regs .sp := rfl
-  have s0 := step_runtime_loaded loaded 455 entry (by decide) (by decide)
-  have s1 := step_runtime_loaded code1 457 ip1 (by decide) (by decide)
-  have s2 := step_runtime_loaded code2 459 ip2 (by decide) (by decide)
-  have s3 := step_runtime_loaded code3 461 ip3 (by decide) (by decide)
+  have s0 : step st = some (gcMovePrep1 st) := step_runtime_loaded loaded 455 entry (by decide) (instruction := .mov (.reg .di) (.reg .dx)) (length := 2) (by decide)
+  have s1 : step (gcMovePrep1 st) = some (gcMovePrep2 st) := step_runtime_loaded code1 457 ip1 (by decide) (instruction := .aluByte .add .dl (.reg .dl)) (length := 2) (by decide)
+  have s2 : step (gcMovePrep2 st) = some (gcMovePrep3 st) := step_runtime_loaded code2 459 ip2 (by decide) (instruction := .alu .sub (.reg .cx) (.reg .si)) (length := 2) (by decide)
+  have s3 : step (gcMovePrep3 st) = some (gcMovePrep4 st) := step_runtime_loaded code3 461 ip3 (by decide) (instruction := .aluByte .cmp .al (.immediate (BitVec.ofNat 8 0))) (length := 2) (by decide)
   have runtime0 : RuntimeCore.Step st (gcMovePrep1 st) :=
     ⟨false,RuntimeCore.core_step_all_choices s0 false⟩
   have outside0 : OutsideInterpreterWriteFrame st (gcMovePrep1 st) := by
@@ -1405,7 +1405,7 @@ theorem admitted_gc_move_relocation_four_prefix {Protected : Address → Prop}
   have code4 : RuntimeCodeLoaded (gcMove4 st) :=
     runtimeCode_setIp (runtimeCode_setReg code3 _ _) _
   have s0 := gc_rep_runtime_step loaded entry
-  have s1 := step_runtime_loaded code1 465 ip1 (by decide) (by decide)
+  have s1 : step (gcMove1 st) = some (gcMove2 st) := step_runtime_loaded code1 465 ip1 (by decide) (instruction := .mov (.reg .cx) (.reg .di)) (length := 2) (by decide)
   have s2 := step_runtime_window code2 467 1 ip2 (by decide) (by decide)
     (by intro suffix; cases suffix <;> rfl)
   have s3 := runtime_final_ret_step code3 ip3
@@ -1535,9 +1535,9 @@ theorem admitted_gc_move_tail_eight_prefix {Protected : Address → Prop}
     rw [diNat, countNat]
     omega
   obtain ⟨prepPrefix,_,prepRuntime,prepCode,prepEntry,_,_,_,_⟩ :=
-    admitted_gc_move_prep_four_cpu_prefix (ceiling := ceiling) world loaded entry (by omega)
+    admitted_gc_move_prep_four_cpu_prefix (Protected := Protected) (ceiling := ceiling) world loaded entry (by omega)
   obtain ⟨relocationPrefix,_,relocationRuntime,_,_,_,_,_⟩ :=
-    admitted_gc_move_relocation_four_prefix (ceiling := ceiling) world prepCode prepEntry
+    admitted_gc_move_relocation_four_prefix (Protected := Protected) (ceiling := ceiling) world prepCode prepEntry
       prepForward prepCs prepDs prepEs prepSs heapDestination sourceBound destinationBound
       (by rw [prepSp]; exact stack) (by rw [prepSp]; exact bounded)
   have actualPrefix : AdmittedBiosPrefix Protected (fun state => ceiling<(state.regs .sp).toNat)
@@ -1603,7 +1603,7 @@ theorem gc_collection_lisp_admitted_stack_budget {Protected : Address → Prop}
   obtain ⟨callSteps,callHeap,callCode,callIp⟩ := gc_call_stack_prefix initial loaded entry cs ss
     (by omega) (by omega)
   obtain ⟨callAdmitted,_,_,_,_,_,_,_⟩ :=
-    admitted_gc_call_four_cpu_prefix (ceiling := (st.regs .sp).toNat+4) world
+    admitted_gc_call_four_cpu_prefix (Protected := Protected) (ceiling := (st.regs .sp).toNat+4) world
       initial loaded entry cs ss (by omega) (by omega) (by omega)
   let called := gcCall4 st
   have callSp : called.regs .sp = st.regs .sp := gc_call_regs st .sp
@@ -1620,7 +1620,7 @@ theorem gc_collection_lisp_admitted_stack_budget {Protected : Address → Prop}
   obtain ⟨r,copied,lower,upper,fresh⟩ := copy_complete value
     (stagedHeap_freshFrom calledStage) order (show v.depth < v.depth+1 from by omega)
   obtain ⟨body,bodySteps,post,bodyCost,bodyPrefix,bodyAdmitted⟩ :=
-    gc_machine_copy_admitted_stack_budget world calledHeap.children
+    gc_machine_copy_admitted_stack_budget (Protected := Protected) world calledHeap.children
     (heapOrdered_oldClosed ordered mark) copied (fun _ _ => rfl)
     calledStage callCode callIp env calledRoot bound (by rw [callSp]; exact stack)
     (by rw [callSp]; omega) (by omega)
@@ -1652,7 +1652,7 @@ theorem gc_collection_lisp_admitted_stack_budget {Protected : Address → Prop}
     (heapOrdered_oldClosed copiedOrdered mark) post.code moveIp moveEnv.cs moveEs moveEnv.ss
     moveForward moveEnv.si moveEnv.dx moveStack
   obtain ⟨tailAdmitted,_,_,_,_,_,_,_⟩ :=
-    admitted_gc_move_tail_eight_prefix (ceiling := (st.regs .sp).toNat+4) world moveHeap
+    admitted_gc_move_tail_eight_prefix (Protected := Protected) (ceiling := (st.regs .sp).toNat+4) world moveHeap
       (heapOrdered_oldClosed copiedOrdered mark) post.code moveIp moveEnv.cs moveEs moveEnv.ss
       moveForward moveEnv.si moveEnv.dx moveStack (by rw [moveSp,plusTwo]; omega)
   have environmentWord : loadWord body .ss (body.regs .sp) =
