@@ -32,7 +32,7 @@ theorem eval_application_prep_bounded_until {halt : State → Prop} {ceiling cou
       (by rw [firstNat]; omega) (by rw [firstNat]; omega)
   have secondCode := push_runtime_loaded firstCode secondLayout (.reg .cx) 1
   have secondNat : ((evalApplicationPrep2 before).regs .sp).toNat=(before.regs .sp).toNat-4 := by
-    change (((evalApplicationPrep1 before).regs .sp)-2).toNat=_
+    change (((evalApplicationPrep1 before).regs .sp)-BitVec.ofNat 16 2).toNat=_
     rw [word_decrement_toNat _ 2 (by rw [firstNat]; omega),firstNat]
     omega
   have thirdLayout : StackWordLayout (evalApplicationPrep2 before)
@@ -41,7 +41,7 @@ theorem eval_application_prep_bounded_until {halt : State → Prop} {ceiling cou
       (by rw [secondNat]; omega) (by rw [secondNat]; omega)
   have thirdCode := push_runtime_loaded secondCode thirdLayout (.reg .ax) 1
   have thirdNat : ((evalApplicationPrep3 before).regs .sp).toNat=(before.regs .sp).toNat-6 := by
-    change (((evalApplicationPrep2 before).regs .sp)-2).toNat=_
+    change (((evalApplicationPrep2 before).regs .sp)-BitVec.ofNat 16 2).toNat=_
     rw [word_decrement_toNat _ 2 (by rw [secondNat]; omega),secondNat]
     omega
   have ips : (evalApplicationPrep1 before).ip=430 ∧ (evalApplicationPrep2 before).ip=431 ∧
