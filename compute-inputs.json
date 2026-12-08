@@ -218,7 +218,7 @@
     "SectorLisp/X86/EvalQuoteRefinement.lean": "b0f123c11dd4b32c8af120829e22745a2f33ada20141b004aed9fc6bf0808491",
     "SectorLisp/X86/EvalQuoteTail.lean": "18fd66c898e18dee03329e6c459352d76dfd4be56c7a471b81789abd9b41d1c9",
     "SectorLisp/X86/EvalRuntimeApplicationBios.lean": "90277fb78454862aeb18b4bbebbf3b4ac3c9783810e71a9d3abe845da83dd7a8",
-    "SectorLisp/X86/EvalRuntimeApplicationDispatch.lean": "5bc9ea280c1e038926b0dedee37c0b98e2482e92a64d73716cacc06cbbb93f0e",
+    "SectorLisp/X86/EvalRuntimeApplicationDispatch.lean": "8f44f4865a514769b5312d1922b1e7b16f323dd4e39fea9a2944f0d887ded9d0",
     "SectorLisp/X86/EvalRuntimeApplicationHeapBios.lean": "933c4890ffb69e59a30e76ed4d2ddcb6cec40b6af7b7a055d10b97230d54fa94",
     "SectorLisp/X86/EvalRuntimeBaseBios.lean": "ea729639b49532f1f4d7414147c52c1b94311d2cc2c696518fc85b35759726cc",
     "SectorLisp/X86/EvalRuntimeGcSpareBios.lean": "0ecc07208f917ee8b72729fb25a527a8973920a7ee0f4f13f1627bf89cdaa93f",
