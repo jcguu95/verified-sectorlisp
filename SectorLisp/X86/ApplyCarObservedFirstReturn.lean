@@ -45,7 +45,7 @@ theorem apply_car_observed_first_return {count : Nat} {before actual : State}
 /-- CAR's current argument fetch and its head fetch determine the returned
 value. The uniform actual first-return goal has complete original caller,
 heap/name/cache/spare, exact empty events and unchanged world for every run. -/
-theorem runtime_apply_car_observed_goal {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_apply_car_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {arguments first rest value other environment : Ptr}
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest))
     (firstCell : AssemblyLisp.fetch semantic.eval first=some (value,other)) :
@@ -62,7 +62,7 @@ theorem runtime_apply_car_observed_goal {semantic : RuntimeEvalState} {limit res
 
 /-- The existing semantic CAR kind singles out34, preserving the exact
 assembly dispatch rather than a separate primitive-result specification. -/
-theorem runtime_apply_car_kind_observed_goal {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_car_kind_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest value other environment : Ptr} (kind : AssemblyLisp.builtinKind symbol=.car)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest))
     (firstCell : AssemblyLisp.fetch semantic.eval first=some (value,other)) :
