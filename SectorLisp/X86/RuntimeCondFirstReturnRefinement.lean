@@ -9,7 +9,7 @@ set_option maxHeartbeats 80000000
 /-- Evcon's constructive goal uses the same common initial entry/invariant
 and complete Eval-style caller post as its universal observed-return target.
 A finite actual first return and exact represented world/events are produced. -/
-def RuntimeEvconFirstReturnGoal (input output : RuntimeEvalState) (limit reserve : Nat)
+def RuntimeEvconFirstReturnGoal (input output : AssemblyConcrete.RuntimeEvalState) (limit reserve : Nat)
     (clauses environment result : Ptr) (events : List BiosEvent) : Prop :=
   ∀ before : State, RuntimeEvconEntry input before limit reserve clauses environment →
     RuntimeRecursiveInvariant input →
@@ -26,7 +26,7 @@ Eval return; the uniform observed Evcon IH then proves its full actual post.
 Both child IHs are explicit mutual-recursion obligations, with no supplied
 child endpoint/count or primitive oracle. The prefix is a silent tail transfer
 at unchanged stack depth and contributes no additional GC. -/
-theorem runtime_eval_cond_first_return_of_evcon {input output : RuntimeEvalState}
+theorem runtime_eval_cond_first_return_of_evcon {input output : AssemblyConcrete.RuntimeEvalState}
     {limit reserve address : Nat} {clauses environment result : Ptr} {events : List BiosEvent}
     {before : State}
     (parent : RuntimeEvalEntry input before limit reserve (.cell address) environment)
@@ -40,21 +40,22 @@ theorem runtime_eval_cond_first_return_of_evcon {input output : RuntimeEvalState
       EvalProcedurePost input.eval output.eval before actual result ∧ RuntimeSpareRep output actual limit ∧
       ArchitectureCore.Steps count before actual ∧
       BiosExecution count before actual input.eval.world output.eval.world events := by
-  have prefix := eval_cond_dispatch_bios parent.representation.runtime.evaluation cell
+  have dispatchTrace := eval_cond_dispatch_bios parent.representation.runtime.evaluation cell
     parent.expressionWord parent.direction parent.code parent.entry false
-  have child := runtime_evcon_entry_of_cond parent prefix.2
+  have child := runtime_evcon_entry_of_cond parent dispatchTrace.2
   obtain ⟨childCount,expected,childFirst,childPost,childRep,childCpu,childBios⟩ :=
     evconExists (evalCondRun false before) child invariant
   have fullBios : BiosExecution (10+childCount) before expected input.eval.world output.eval.world events := by
-    simpa only [List.nil_append] using bios_execution_append prefix.1 childBios
-  have fullPost := eval_tail_post_compose (eval_cond_entry_tail_frame prefix.2) childPost parent.room.upper
+    simpa only [List.nil_append] using bios_execution_append dispatchTrace.1 childBios
+  have fullPost := eval_tail_post_compose (eval_cond_entry_tail_frame dispatchTrace.2) childPost parent.room.upper
   have crossed : (before.regs .sp).toNat<(expected.regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat+2)%65536
     have upper := parent.room.upper
     omega
   obtain ⟨count,actual,after,actualEvents,countBound,firstTrace,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists fullBios crossed
+    bios_execution_first_stop_exists
+      (halt := fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) fullBios crossed
   obtain ⟨post,rep,eventSound,worldSound,actualCpu,actualBios⟩ :=
     runtime_eval_cond_observed_goal_of_evcon cell evconObserved before parent invariant count actual after actualEvents firstTrace
   rw [worldSound,eventSound] at firstTrace actualBios
@@ -62,7 +63,7 @@ theorem runtime_eval_cond_first_return_of_evcon {input output : RuntimeEvalState
 
 /-- The conditional Eval constructor lifts Evcon's common constructive and
 universal goals into the existing common Eval existence target. -/
-theorem runtime_eval_cond_first_return_goal_of_evcon {input output : RuntimeEvalState}
+theorem runtime_eval_cond_first_return_goal_of_evcon {input output : AssemblyConcrete.RuntimeEvalState}
     {limit reserve address : Nat} {clauses environment result : Ptr} {events : List BiosEvent}
     (cell : AssemblyLisp.fetch input.eval (.cell address)=some (.atom 18,clauses))
     (evconExists : RuntimeEvconFirstReturnGoal input output limit reserve clauses environment result events)
@@ -75,7 +76,7 @@ theorem runtime_eval_cond_first_return_goal_of_evcon {input output : RuntimeEval
 correctness of every actual first return. The two uniform Evcon IHs must still
 be discharged by the complete semantic mutual recursor; this composition
 lemma alone does not prove general Evcon/evaluator/GC/binary refinement. -/
-theorem runtime_eval_cond_first_return_refines_of_evcon {input output : RuntimeEvalState}
+theorem runtime_eval_cond_first_return_refines_of_evcon {input output : AssemblyConcrete.RuntimeEvalState}
     {limit reserve address : Nat} {clauses environment result : Ptr} {events : List BiosEvent}
     (cell : AssemblyLisp.fetch input.eval (.cell address)=some (.atom 18,clauses))
     (evcon : RuntimeEvconFirstReturnGoal input output limit reserve clauses environment result events ∧
