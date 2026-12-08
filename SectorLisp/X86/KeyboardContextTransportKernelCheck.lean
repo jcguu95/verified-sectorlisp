@@ -254,11 +254,11 @@ theorem runtime_step_direction {before out : State} (actual : RuntimeCore.Step b
     out.flags.direction=before.flags.direction := by
   obtain ⟨auxiliary,actual⟩ := actual
   cases decoded : RuntimeCore.decode (fetch before) with
-  | none => simp only [RuntimeCore.stepWithAuxiliary,decoded] at actual
+  | none => simp [RuntimeCore.stepWithAuxiliary,decoded] at actual
   | some pair =>
     rcases pair with ⟨instruction,length⟩
     have same : RuntimeCore.execute auxiliary instruction length before=out :=
-      Option.some.inj (by simpa only [RuntimeCore.stepWithAuxiliary,decoded] using actual)
+      Option.some.inj (by simpa [RuntimeCore.stepWithAuxiliary,decoded] using actual)
     rw [← same]
     exact runtime_execute_direction auxiliary instruction length before
 
