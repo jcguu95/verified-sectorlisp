@@ -25,11 +25,11 @@ private theorem evcon_first_return_from_complete {input output : AssemblyConcret
       BiosExecution actualCount before actual input.eval.world output.eval.world events := by
   have crossed : (before.regs .sp).toNat<(expected.regs .sp).toNat := by
     rw [post.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat<((before.regs .sp).toNat+2)%65536
     have upper := parent.room.upper
     omega
   obtain ⟨actualCount,actual,next,actualEvents,bound,first,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists complete crossed
+    bios_execution_first_stop_exists (halt := fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) complete crossed
   obtain ⟨actualPost,actualRep,eventSound,worldSound,actualCpu,actualBios⟩ :=
     observedGoal before parent invariant actualCount actual next actualEvents first
   rw [worldSound,eventSound] at first actualBios
