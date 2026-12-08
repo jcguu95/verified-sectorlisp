@@ -50,7 +50,7 @@ and return333 frame. Shared parent allowance covers the two real stores;
 the lower-frame footprint derives full runtime names/spare and zero-reserve
 common callee resources. No lookup result or callee completion is assumed. -/
 theorem runtime_resolve_observed_assoc_entry {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
     {key arguments environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment)
     (entry : before.ip=329) (covered : 4≤reserve)

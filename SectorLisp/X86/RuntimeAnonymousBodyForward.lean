@@ -11,7 +11,7 @@ completes actual anonymous Apply execution. The child entry and invariant
 come from the real finite Pairlis prefix. The original caller and exact
 output names/spare/world/events follow from the real body-entry tail frame.
 This is complete forward execution, not universal first-stop correctness. -/
-theorem runtime_apply_anonymous_bios_of_uniform_body {input output : RuntimeEvalState} {before : State}
+theorem runtime_apply_anonymous_bios_of_uniform_body {input output : AssemblyConcrete.RuntimeEvalState} {before : State}
     {limit bodyReserve address : Nat} {events : List BiosEvent} {result : Ptr}
     {tag functionTail parameters savedBodyTail arguments environment extended ignored bodyTail body rest : Ptr}
     {data : Lisp.State}
@@ -44,7 +44,7 @@ so operational first-stop existence follows. The first-stop world/events
 remain existential: proving its full semantic post and identifying those
 effects requires the separate observed anonymous branch, still open.
 No correctness claim is transferred from a later endpoint to an earlier stop. -/
-theorem runtime_apply_anonymous_first_stop_exists_of_uniform_body {input output : RuntimeEvalState} {before : State}
+theorem runtime_apply_anonymous_first_stop_exists_of_uniform_body {input output : AssemblyConcrete.RuntimeEvalState} {before : State}
     {limit bodyReserve address : Nat} {events : List BiosEvent} {result : Ptr}
     {tag functionTail parameters savedBodyTail arguments environment extended ignored bodyTail body rest : Ptr}
     {data : Lisp.State}

@@ -13,7 +13,7 @@ entry. The original caller SP, heap/spare, world, ordered effects and complete
 machine erasures are conclusions. Both IHs remain mutual-recursion duties. -/
 theorem runtime_evcon_skipped_observed_goal_of_callees
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle output : RuntimeEvalState} {limit predicateReserve tailReserve : Nat}
+    {input middle output : AssemblyConcrete.RuntimeEvalState} {limit predicateReserve tailReserve : Nat}
     {clauses clause rest test payload environment ignored tail result : Ptr}
     {firstEvents secondEvents : List BiosEvent}
     (clausesCell : AssemblyLisp.fetch input.eval clauses=some (clause,rest))

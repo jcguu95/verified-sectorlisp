@@ -40,7 +40,7 @@ theorem pairlis_tail_bounded_until {halt : State → Prop} {ceiling count : Nat}
 AX result, stack slot and SI give the next loop DX/DI/SI convention. The
 saved-parameter word is read by the real POP, with no replacement operand. -/
 theorem runtime_pairlis_tail_bounded_until {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit ceiling count : Nat}
     {environment parameters arguments : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (rep : RuntimeSpareRep semantic before limit) (code : RuntimeCodeLoaded before) (entry : before.ip=363)
     (environmentWord : before.regs .ax=encodePtr environment)

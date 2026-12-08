@@ -19,7 +19,7 @@ own constructor obligations in the full evaluator proof. No child machine
 completion, selected count/AF or successful primitive endpoint is assumed. -/
 theorem runtime_apply_pure_derivation_first_return_refines
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input output : RuntimeEvalState} {limit reserve symbol : Nat}
+    {input output : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments environment result : Ptr} {events : List BiosEvent}
     (derivation : AssemblyConcrete.Apply readerContext printContext input (.atom symbol) arguments environment output result events)
     (notResolve : AssemblyLisp.builtinKind symbol≠.resolve)
@@ -43,7 +43,7 @@ theorem runtime_apply_pure_derivation_first_return_refines
 rather than a replacement primitive relation or desired callee trace. -/
 theorem runtime_apply_pure_derivation_first_return_goal
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input output : RuntimeEvalState} {limit reserve symbol : Nat}
+    {input output : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments environment result : Ptr} {events : List BiosEvent}
     (derivation : AssemblyConcrete.Apply readerContext printContext input (.atom symbol) arguments environment output result events)
     (notResolve : AssemblyLisp.builtinKind symbol≠.resolve)
@@ -57,7 +57,7 @@ theorem runtime_apply_pure_derivation_first_return_goal
 identical initial representation, invariant and resources. -/
 theorem runtime_apply_pure_derivation_observed_goal
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input output : RuntimeEvalState} {limit reserve symbol : Nat}
+    {input output : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments environment result : Ptr} {events : List BiosEvent}
     (derivation : AssemblyConcrete.Apply readerContext printContext input (.atom symbol) arguments environment output result events)
     (notResolve : AssemblyLisp.builtinKind symbol≠.resolve)
@@ -73,7 +73,7 @@ EQ21, CONS23. Neither matching count nor independent flag choices are input
 premises. CONS layout is derived from its represented current operand reads. -/
 theorem runtime_apply_pure_derivation_observed_count
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input output : RuntimeEvalState} {limit reserve symbol count : Nat}
+    {input output : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol count : Nat}
     {before actual : State} {arguments environment result : Ptr}
     {events actualEvents : List BiosEvent} {after : BiosWorld}
     (derivation : AssemblyConcrete.Apply readerContext printContext input (.atom symbol) arguments environment output result events)

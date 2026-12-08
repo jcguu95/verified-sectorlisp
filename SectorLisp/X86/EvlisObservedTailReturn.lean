@@ -13,7 +13,7 @@ entry and its actual prefix post remain available for subsequent semantic
 invariant and allocation proofs. The tail IH is a mutual-recursion duty. -/
 theorem runtime_evlis_observed_tail_return
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle final : RuntimeEvalState} {before headReturned actual : State}
+    {input middle final : AssemblyConcrete.RuntimeEvalState} {before headReturned actual : State}
     {limit headReserve tailReserve count : Nat} {head tail environment value tailValues : Ptr}
     {headEvents secondEvents actualEvents : List BiosEvent} {after : BiosWorld}
     (parent : RuntimeCallPre input before limit (AssemblyConcrete.evlisStackReserve headReserve tailReserve) environment)

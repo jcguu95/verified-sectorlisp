@@ -38,7 +38,7 @@ theorem observed_apply_atom_runtime {before : State} (word : before.regs .ax=50)
 /-- A finite real ten-step execution constructs ATOM's first return under
 the common initial entry/invariant. Choosing false auxiliary flags supplies
 only an existence witness; correctness still covers every observed AF choice. -/
-theorem runtime_apply_atom_first_return {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_apply_atom_first_return {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {arguments first rest environment : Ptr} {before : State}
     (parent : RuntimeApplyEntry semantic before limit reserve (.atom 50) arguments environment)
     (invariant : RuntimeRecursiveInvariant semantic)
@@ -70,7 +70,7 @@ theorem runtime_apply_atom_first_return {semantic : RuntimeEvalState} {limit res
 
 /-- ATOM supplies the same common Apply existence target as other primitive
 cases, with the semantic first-argument boolean and exact world/events. -/
-theorem runtime_apply_atom_first_return_goal {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_apply_atom_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {arguments first rest environment : Ptr}
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest)) :
     RuntimeApplyFirstReturnGoal semantic semantic limit reserve (.atom 50) arguments environment (AssemblyLisp.atomResult first) [] := by
@@ -80,7 +80,7 @@ theorem runtime_apply_atom_first_return_goal {semantic : RuntimeEvalState} {limi
 
 /-- The existing semantic ATOM kind singles out50 before constructing the
 actual first-return witness. -/
-theorem runtime_apply_atom_kind_first_return_goal {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_atom_kind_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest environment : Ptr} (kind : AssemblyLisp.builtinKind symbol=.atom)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest)) :
     RuntimeApplyFirstReturnGoal semantic semantic limit reserve (.atom symbol) arguments environment (AssemblyLisp.atomResult first) [] := by
@@ -91,7 +91,7 @@ theorem runtime_apply_atom_kind_first_return_goal {semantic : RuntimeEvalState} 
 /-- Complete ATOM base case pairs constructive first-return existence with
 full correctness of every actual first return under identical entry, invariant
 and resources, retaining all independent logical flags in the universal half. -/
-theorem runtime_apply_atom_first_return_refines {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_atom_first_return_refines {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest environment : Ptr} (kind : AssemblyLisp.builtinKind symbol=.atom)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest)) :
     RuntimeApplyFirstReturnGoal semantic semantic limit reserve (.atom symbol) arguments environment (AssemblyLisp.atomResult first) [] ∧

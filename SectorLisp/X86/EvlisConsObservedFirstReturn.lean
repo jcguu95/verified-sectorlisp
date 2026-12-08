@@ -61,7 +61,7 @@ theorem evlis_cons_observed_first_return {semantic : AssemblyLisp.EvalState}
 /-- The actual seven-step first return also supplies full runtime names,
 cache and spare RAM for the allocated semantic state. Capacity is explicit;
 no allocated output, desired count or endpoint is supplied as a premise. -/
-theorem evlis_cons_runtime_observed_first_return {semantic : RuntimeEvalState}
+theorem evlis_cons_runtime_observed_first_return {semantic : AssemblyConcrete.RuntimeEvalState}
     {before actual : State} {limit count : Nat} {headValue tailValues : Ptr}
     {after : BiosWorld} {events : List BiosEvent}
     (rep : RuntimeSpareRep semantic before limit)

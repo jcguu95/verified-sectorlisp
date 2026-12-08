@@ -14,7 +14,7 @@ body resources and the original caller. No child endpoint/count is an input.
 Both uniform IHs remain obligations of the eventual mutual recursor. -/
 theorem runtime_evcon_selected_observed_goal_of_callees
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle output : RuntimeEvalState} {limit predicateReserve bodyReserve : Nat}
+    {input middle output : AssemblyConcrete.RuntimeEvalState} {limit predicateReserve bodyReserve : Nat}
     {clauses clause initialRest test payload environment predicate currentClause currentRest ignored bodyTail body bodyRest result : Ptr}
     {firstEvents secondEvents : List BiosEvent}
     (clausesCell : AssemblyLisp.fetch input.eval clauses=some (clause,initialRest))

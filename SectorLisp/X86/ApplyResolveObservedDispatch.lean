@@ -73,7 +73,7 @@ theorem apply_resolve_bounded_until {halt : State → Prop} {ceiling count symbo
 Read-only memory/control transport retains names/spare, environment and the
 whole parent stack allowance for the later real PUSH/CALL Assoc stores. -/
 theorem runtime_apply_resolve_observed_dispatch {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count symbol : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count symbol : Nat}
     {arguments environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeApplyEntry semantic before limit reserve (.atom symbol) arguments environment)
     (kind : AssemblyLisp.builtinKind symbol=.resolve)

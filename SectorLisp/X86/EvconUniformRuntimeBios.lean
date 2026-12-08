@@ -12,7 +12,8 @@ set_option maxHeartbeats 64000000
 private theorem evcon_uniform_twos (word : Word) : word-2-2=word-BitVec.ofNat 16 4 := by
   apply BitVec.eq_of_toNat_eq
   have bound := word.isLt
-  simp only [BitVec.toNat_sub,BitVec.toNat_ofNat]
+  have two : (2 : Word).toNat = 2 := by decide
+  simp only [BitVec.toNat_sub,BitVec.toNat_ofNat,two]
   omega
 
 /-- Any actual predicate-prefix post supplies uniform Eval409 input; the

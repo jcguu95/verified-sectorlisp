@@ -17,7 +17,7 @@ car-first heap/root and exact joined BIOS events to the original caller.
 The two child IHs still require the full mutual semantic recursor. -/
 theorem runtime_eval_application_observed_goal_of_callees {policy : AssemblyConcrete.StackPolicy}
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle current : RuntimeEvalState} {limit address evlisReserve applyReserve next : Nat}
+    {input middle current : AssemblyConcrete.RuntimeEvalState} {limit address evlisReserve applyReserve next : Nat}
     {function arguments values environment result root : Ptr} {heap : Heap}
     {firstEvents secondEvents : List BiosEvent}
     (cell : AssemblyLisp.fetch input.eval (.cell address)=some (function,arguments))

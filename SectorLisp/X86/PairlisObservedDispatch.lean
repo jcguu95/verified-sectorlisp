@@ -59,7 +59,7 @@ theorem pairlis_bounded_until_dispatch {halt : State → Prop} {ceiling count : 
 /-- Readonly actual dispatch retains the complete common entry contract,
 including current heap/cache, names and the full spare interval. -/
 theorem runtime_pairlis_bounded_until_dispatch {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
     {environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment) (entry : before.ip=344)
     (bounded : (before.regs .sp).toNat≤ceiling)
@@ -83,7 +83,7 @@ theorem runtime_pairlis_bounded_until_dispatch {halt : State → Prop}
 /-- Semantic NIL parameters select real EvCadr404 without an assumed branch
 result, a fabricated RET or a chosen AF. -/
 theorem runtime_pairlis_empty_bounded_until {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
     {environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment) (entry : before.ip=344)
     (parameterWord : before.regs .di=encodePtr (.atom 0))
@@ -106,7 +106,7 @@ theorem runtime_pairlis_empty_bounded_until {halt : State → Prop}
 word nonzero. Actual ZF then selects the first binding body at348 while
 preserving the same operational remainder and full entry resources. -/
 theorem runtime_pairlis_nonempty_bounded_until {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
     {parameters p ps environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment) (entry : before.ip=344)
     (parameterCell : Lisp.fetch semantic.eval.data.heap parameters=some (p,ps))

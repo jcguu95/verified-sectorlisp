@@ -14,7 +14,7 @@ outer GC remainder, full runtime/spare and current invariant are conclusions;
 neither a successful callee endpoint nor a GC result is an input premise. -/
 theorem runtime_eval_application_observed_apply_return {policy : AssemblyConcrete.StackPolicy}
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle current : RuntimeEvalState} {before actual : State}
+    {input middle current : AssemblyConcrete.RuntimeEvalState} {before actual : State}
     {limit address evlisReserve applyReserve count : Nat}
     {function arguments environment values result : Ptr}
     {firstEvents secondEvents actualEvents : List BiosEvent} {after : BiosWorld}

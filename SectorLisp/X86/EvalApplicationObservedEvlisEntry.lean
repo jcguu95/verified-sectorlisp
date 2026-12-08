@@ -84,7 +84,7 @@ justifies all eight stored bytes and the child reserve; actual lower-frame
 preservation supplies complete runtime names/spare RAM. The dispatch frame
 and actual remainder are retained for later child-return composition. -/
 theorem runtime_eval_application_observed_evlis_entry {halt : State → Prop}
-    {policy : AssemblyConcrete.StackPolicy} {input current : RuntimeEvalState}
+    {policy : AssemblyConcrete.StackPolicy} {input current : AssemblyConcrete.RuntimeEvalState}
     {before actual : State} {limit address evlisReserve applyReserve ceiling count : Nat}
     {function arguments environment result : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeEvalEntry input before limit

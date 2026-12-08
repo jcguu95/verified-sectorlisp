@@ -11,7 +11,7 @@ return under the same common entry/invariant. Initial one-cell capacity is
 explicit; actual stores update the heap while retaining names/cache/spare.
 No observed completion, desired machine output or recursive child is assumed. -/
 theorem runtime_apply_cons_first_return (readerContext : AssemblyReader.ReaderContext)
-    (printContext : AssemblyPrinter.PrintContext) {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+    (printContext : AssemblyPrinter.PrintContext) {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments p tail q rest environment : Ptr} {before : State}
     (parent : RuntimeApplyEntry semantic before limit reserve (.atom symbol) arguments environment)
     (invariant : RuntimeRecursiveInvariant semantic)
@@ -51,7 +51,7 @@ theorem runtime_apply_cons_first_return (readerContext : AssemblyReader.ReaderCo
 /-- CONS satisfies the common Apply existence target with the allocated
 semantic cell and preserved full lower RAM representation. -/
 theorem runtime_apply_cons_first_return_goal (readerContext : AssemblyReader.ReaderContext)
-    (printContext : AssemblyPrinter.PrintContext) {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+    (printContext : AssemblyPrinter.PrintContext) {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments p tail q rest environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.cons)
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))
@@ -68,7 +68,7 @@ existence with correctness of every actual first return under identical entry,
 invariant and one-cell capacity. Both halves return the fresh semantic cell,
 full heap/caller/name/cache/spare post and exact silent world/events. -/
 theorem runtime_apply_cons_first_return_refines (readerContext : AssemblyReader.ReaderContext)
-    (printContext : AssemblyPrinter.PrintContext) {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+    (printContext : AssemblyPrinter.PrintContext) {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments p tail q rest environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.cons)
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))

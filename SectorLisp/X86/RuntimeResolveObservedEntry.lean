@@ -68,7 +68,7 @@ Assoc semantics supplies the actual miss count, full spare and saved arguments.
 The resulting uniform Apply entry has the original SP/environment/arguments
 and the looked-up function. Same original outer remainder/world/events are
 retained; no recursive callee completion/count/endpoint is an input. -/
-theorem runtime_apply_resolve_observed_entry {semantic : RuntimeEvalState}
+theorem runtime_apply_resolve_observed_entry {semantic : AssemblyConcrete.RuntimeEvalState}
     {before actual : State} {limit childReserve symbol count : Nat}
     {arguments environment function : Ptr} {after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeApplyEntry semantic before limit (max 16 childReserve) (.atom symbol) arguments environment)

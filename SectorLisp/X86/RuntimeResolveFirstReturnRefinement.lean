@@ -12,7 +12,7 @@ IH produce a complete BIOS execution. Its genuine original-SP first stop is
 then proved by the uniform observed child IH. Lookup is silent; the original
 caller, full spare representation and exact output world/events are retained.
 Neither child endpoint/count nor a successful resolver trace is a premise. -/
-theorem runtime_apply_resolve_first_return_of_callee {input output : RuntimeEvalState}
+theorem runtime_apply_resolve_first_return_of_callee {input output : AssemblyConcrete.RuntimeEvalState}
     {before : State} {limit childReserve symbol : Nat} {function arguments environment result : Ptr}
     {events : List BiosEvent}
     (parent : RuntimeApplyEntry input before limit (max 16 childReserve) (.atom symbol) arguments environment)
@@ -48,7 +48,7 @@ theorem runtime_apply_resolve_first_return_of_callee {input output : RuntimeEval
 
 /-- Named-function resolution lifts the two uniform recursive Apply IHs
 into the common parent constructive goal under the same resource contract. -/
-theorem runtime_apply_resolve_first_return_goal_of_callee {input output : RuntimeEvalState}
+theorem runtime_apply_resolve_first_return_goal_of_callee {input output : AssemblyConcrete.RuntimeEvalState}
     {limit childReserve symbol : Nat} {function arguments environment result : Ptr} {events : List BiosEvent}
     (kind : AssemblyLisp.builtinKind symbol=.resolve)
     (lookup : AssemblyLisp.Assoc input.eval.data.heap (.atom symbol) environment function)
@@ -63,7 +63,7 @@ theorem runtime_apply_resolve_first_return_goal_of_callee {input output : Runtim
 existence and universal actual-return correctness. Both child IHs still belong
 to the full mutual semantic recursor; this branch does not itself establish
 general evaluator/GC/binary refinement. -/
-theorem runtime_apply_resolve_first_return_refines_of_callee {input output : RuntimeEvalState}
+theorem runtime_apply_resolve_first_return_refines_of_callee {input output : AssemblyConcrete.RuntimeEvalState}
     {limit childReserve symbol : Nat} {function arguments environment result : Ptr} {events : List BiosEvent}
     (kind : AssemblyLisp.builtinKind symbol=.resolve)
     (lookup : AssemblyLisp.Assoc input.eval.data.heap (.atom symbol) environment function)

@@ -93,7 +93,7 @@ Eval409 input, saved original tail, return234 and full spare representation.
 Parent resources are transported through the readonly actual dispatch and
 the two actual stores. No head completion or endpoint/count oracle is input. -/
 theorem runtime_evlis_observed_head_entry {halt : State → Prop}
-    {input : RuntimeEvalState} {before actual : State} {limit headReserve tailReserve ceiling count : Nat}
+    {input : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit headReserve tailReserve ceiling count : Nat}
     {items head tail environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeEvlisEntry input before limit (AssemblyConcrete.evlisStackReserve headReserve tailReserve) items environment)
     (itemsCell : AssemblyLisp.fetch input.eval items=some (head,tail)) (nonNil : items≠.atom 0)

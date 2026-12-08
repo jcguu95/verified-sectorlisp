@@ -119,7 +119,7 @@ theorem eval_application_bounded_until {halt : State → Prop} {ceiling count ad
 the original environment and shared application room from uniform Eval409.
 This read-only prefix leaves SP unchanged; no child reserve is assumed. -/
 theorem runtime_application_call_pre_of_dispatch {policy : AssemblyConcrete.StackPolicy}
-    {input current : RuntimeEvalState} {before dispatch : State}
+    {input current : AssemblyConcrete.RuntimeEvalState} {before dispatch : State}
     {limit address evlisReserve applyReserve : Nat} {function arguments environment result : Ptr}
     (parent : RuntimeEvalEntry input before limit
       (AssemblyConcrete.applicationStackReserve policy current result evlisReserve applyReserve)

@@ -12,7 +12,7 @@ one uniform body Eval entry from the original arbitrary first-stop trace.
 The real restored SP retargets that same tail to the body boundary. The body
 observed IH supplies its full post, spare bytes and exact effects; the actual
 entry frame composes the result back to the original Apply caller. -/
-theorem runtime_apply_anonymous_observed_goal_of_body {input output : RuntimeEvalState}
+theorem runtime_apply_anonymous_observed_goal_of_body {input output : AssemblyConcrete.RuntimeEvalState}
     {limit bodyReserve address : Nat} {result : Ptr} {events : List BiosEvent}
     {tag functionTail parameters savedBodyTail arguments environment extended ignored bodyTail body rest : Ptr}
     {data : Lisp.State}
@@ -44,7 +44,7 @@ execution and hence a genuine first stop. The separate uniform observed body
 IH proves that extracted original first stop has the complete parent post and
 exact output world/events. No child endpoint/count/completion oracle is used;
 world/event rewrites apply only to BIOS relations, never architecture steps. -/
-theorem runtime_apply_anonymous_first_return_of_body {input output : RuntimeEvalState}
+theorem runtime_apply_anonymous_first_return_of_body {input output : AssemblyConcrete.RuntimeEvalState}
     {limit bodyReserve address : Nat} {result : Ptr} {events : List BiosEvent}
     {tag functionTail parameters savedBodyTail arguments environment extended ignored bodyTail body rest : Ptr}
     {data : Lisp.State} {before : State}
@@ -76,7 +76,7 @@ theorem runtime_apply_anonymous_first_return_of_body {input output : RuntimeEval
 /-- The two uniform body Eval IHs lift to Apply first-return existence under
 the same initial entry, invariant and max16/bodyReserve resource contract as
 the universal observed goal. Finite Pairlis capacity remains explicit. -/
-theorem runtime_apply_anonymous_first_return_goal_of_body {input output : RuntimeEvalState}
+theorem runtime_apply_anonymous_first_return_goal_of_body {input output : AssemblyConcrete.RuntimeEvalState}
     {limit bodyReserve address : Nat} {result : Ptr} {events : List BiosEvent}
     {tag functionTail parameters savedBodyTail arguments environment extended ignored bodyTail body rest : Ptr}
     {data : Lisp.State}
@@ -98,7 +98,7 @@ theorem runtime_apply_anonymous_first_return_goal_of_body {input output : Runtim
 existence and universal observed-return correctness from the paired uniform
 body Eval IH. Those recursive IHs still belong to the complete mutual proof;
 this branch alone does not close evaluator/GC/fixed-binary refinement. -/
-theorem runtime_apply_anonymous_first_return_refines_of_body {input output : RuntimeEvalState}
+theorem runtime_apply_anonymous_first_return_refines_of_body {input output : AssemblyConcrete.RuntimeEvalState}
     {limit bodyReserve address : Nat} {result : Ptr} {events : List BiosEvent}
     {tag functionTail parameters savedBodyTail arguments environment extended ignored bodyTail body rest : Ptr}
     {data : Lisp.State}

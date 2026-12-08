@@ -47,7 +47,7 @@ trace, child endpoint or child count. Real PUSH/CALL stores preserve spare
 RAM; counted Assoc and real POP restore the original arguments and SP.
 The prefix is silent and costs exactly four instructions per missed binding
 plus fifteen. Recursive Apply has not executed at this point. -/
-theorem runtime_apply_resolve_prefix_bios {semantic : RuntimeEvalState}
+theorem runtime_apply_resolve_prefix_bios {semantic : AssemblyConcrete.RuntimeEvalState}
     {before : State} {limit childReserve symbol : Nat} {arguments environment function : Ptr}
     (parent : RuntimeApplyEntry semantic before limit (max 16 childReserve) (.atom symbol) arguments environment)
     (kind : AssemblyLisp.builtinKind symbol=.resolve)

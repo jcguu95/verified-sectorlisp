@@ -68,7 +68,7 @@ real prefix, with the same original guarded remainder. The head post is the
 previous actual first-cut result, not a premise of a final common goal. -/
 theorem runtime_evlis_observed_tail_entry {halt : State → Prop}
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle : RuntimeEvalState} {before returned actual : State}
+    {input middle : AssemblyConcrete.RuntimeEvalState} {before returned actual : State}
     {limit headReserve tailReserve ceiling count : Nat} {head tail environment value : Ptr}
     {headEvents events : List BiosEvent} {world after : BiosWorld}
     (parent : RuntimeCallPre input before limit (AssemblyConcrete.evlisStackReserve headReserve tailReserve) environment)

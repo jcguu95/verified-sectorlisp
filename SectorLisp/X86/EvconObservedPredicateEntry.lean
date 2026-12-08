@@ -73,7 +73,7 @@ entry, RAM/spare representation and exact guarded remainder. Shared parent
 room supplies all local store floors and the child reserve. No predicate
 completion, chosen step count or semantic result is an input. -/
 theorem runtime_evcon_observed_predicate_entry {halt : State → Prop}
-    {input : RuntimeEvalState} {before actual : State}
+    {input : AssemblyConcrete.RuntimeEvalState} {before actual : State}
     {limit predicateReserve continuationReserve ceiling count : Nat}
     {clauses clause rest test payload environment : Ptr}
     {world after : BiosWorld} {events : List BiosEvent}

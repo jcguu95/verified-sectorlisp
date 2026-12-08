@@ -12,7 +12,7 @@ All proof sources remain uncompiled pending owner kernel validation. -/
 theorem runtime_eval_budget_reader_closed_first_return_refines
     (readerFirmware : ReaderFirmwareEnvironment) (printFirmware : PrintObservedFirmwareEnvironment)
     {policy : AssemblyConcrete.StackPolicy} {limit : Nat}
-    {input output : RuntimeEvalState} {expression environment result : Ptr}
+    {input output : AssemblyConcrete.RuntimeEvalState} {expression environment result : Ptr}
     {events : List BiosEvent} {reserve : Nat}
     (budget : RuntimeEvalBudget policy limit input expression environment output result events reserve) :
     RuntimeEvalFirstReturnGoal input output limit reserve expression environment result events ∧
@@ -23,7 +23,7 @@ theorem runtime_eval_budget_reader_closed_first_return_refines
 theorem runtime_evlis_budget_reader_closed_first_return_refines
     (readerFirmware : ReaderFirmwareEnvironment) (printFirmware : PrintObservedFirmwareEnvironment)
     {policy : AssemblyConcrete.StackPolicy} {limit : Nat}
-    {input output : RuntimeEvalState} {arguments environment result : Ptr}
+    {input output : AssemblyConcrete.RuntimeEvalState} {arguments environment result : Ptr}
     {events : List BiosEvent} {reserve : Nat}
     (budget : RuntimeEvlisBudget policy limit input arguments environment output result events reserve) :
     RuntimeEvlisFirstReturnGoal input output limit reserve arguments environment result events ∧
@@ -34,7 +34,7 @@ theorem runtime_evlis_budget_reader_closed_first_return_refines
 theorem runtime_evcon_budget_reader_closed_first_return_refines
     (readerFirmware : ReaderFirmwareEnvironment) (printFirmware : PrintObservedFirmwareEnvironment)
     {policy : AssemblyConcrete.StackPolicy} {limit : Nat}
-    {input output : RuntimeEvalState} {clauses environment result : Ptr}
+    {input output : AssemblyConcrete.RuntimeEvalState} {clauses environment result : Ptr}
     {events : List BiosEvent} {reserve : Nat}
     (budget : RuntimeEvconBudget policy limit input clauses environment output result events reserve) :
     RuntimeEvconFirstReturnGoal input output limit reserve clauses environment result events ∧
@@ -45,7 +45,7 @@ theorem runtime_evcon_budget_reader_closed_first_return_refines
 theorem runtime_apply_budget_reader_closed_first_return_refines
     (readerFirmware : ReaderFirmwareEnvironment) (printFirmware : PrintObservedFirmwareEnvironment)
     {policy : AssemblyConcrete.StackPolicy} {limit : Nat}
-    {input output : RuntimeEvalState} {function arguments environment result : Ptr}
+    {input output : AssemblyConcrete.RuntimeEvalState} {function arguments environment result : Ptr}
     {events : List BiosEvent} {reserve : Nat}
     (budget : RuntimeApplyBudget policy limit input function arguments environment output result events reserve) :
     RuntimeApplyFirstReturnGoal input output limit reserve function arguments environment result events ∧

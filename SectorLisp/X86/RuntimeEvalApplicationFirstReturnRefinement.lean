@@ -14,7 +14,7 @@ from the initial represented heap/environment, without a successful child
 machine execution, chosen endpoint or supplied middle invariant. -/
 theorem runtime_application_evlis_semantic_invariant
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle : RuntimeEvalState} {before : State} {limit reserve address : Nat}
+    {input middle : AssemblyConcrete.RuntimeEvalState} {before : State} {limit reserve address : Nat}
     {function arguments environment values : Ptr} {events : List BiosEvent}
     (parent : RuntimeEvalEntry input before limit reserve (.cell address) environment)
     (invariant : RuntimeRecursiveInvariant input)
@@ -37,7 +37,7 @@ original caller post, full names/spare and exact joined BIOS events/world.
 The four uniform IHs remain duties for the full mutual semantic recursor. -/
 theorem runtime_eval_application_first_return_goal_of_callees {policy : AssemblyConcrete.StackPolicy}
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle current : RuntimeEvalState} {limit address evlisReserve applyReserve next : Nat}
+    {input middle current : AssemblyConcrete.RuntimeEvalState} {limit address evlisReserve applyReserve next : Nat}
     {function arguments values environment result root : Ptr} {heap : Heap}
     {firstEvents secondEvents : List BiosEvent}
     (cell : AssemblyLisp.fetch input.eval (.cell address)=some (function,arguments))
@@ -115,7 +115,7 @@ semantic fit/capacity conditions; no machine output is an extra assumption.
 This composition alone does not discharge the full mutual recursion. -/
 theorem runtime_eval_application_first_return_refines_of_callees {policy : AssemblyConcrete.StackPolicy}
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle current : RuntimeEvalState} {limit address evlisReserve applyReserve next : Nat}
+    {input middle current : AssemblyConcrete.RuntimeEvalState} {limit address evlisReserve applyReserve next : Nat}
     {function arguments values environment result root : Ptr} {heap : Heap}
     {firstEvents secondEvents : List BiosEvent}
     (cell : AssemblyLisp.fetch input.eval (.cell address)=some (function,arguments))

@@ -80,7 +80,7 @@ The original four-byte allowance protects heap, names and full spare RAM;
 the child common entry and Cons layout are reconstructed from those actual
 stores and current capacity, not assumed as machine postconditions. -/
 theorem runtime_pairlis_observed_first_cons_entry {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
     {parameters arguments p ps q qs environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment) (entry : before.ip=348)
     (covered : 4≤reserve)

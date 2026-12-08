@@ -69,7 +69,7 @@ theorem assoc_semantic_observed_first_return {heap : Heap} {frontier count : Nat
 representation at its observed endpoint. The heap/atomic/cache post is derived
 from the real readonly lookup frame; exact silent world/events and actual
 return count are conclusions of finite semantic lookup induction. -/
-theorem runtime_assoc_semantic_observed_first_return {semantic : RuntimeEvalState}
+theorem runtime_assoc_semantic_observed_first_return {semantic : AssemblyConcrete.RuntimeEvalState}
     {before actual : State} {limit count : Nat} {key environment result : Ptr}
     {world after : BiosWorld} {events : List BiosEvent}
     (meaning : AssemblyLisp.Assoc semantic.eval.data.heap key environment result)

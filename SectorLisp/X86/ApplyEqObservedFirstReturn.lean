@@ -104,7 +104,7 @@ theorem apply_eq_observed_first_return {count symbol : Nat} {before actual : Sta
 /-- Both current semantic argument fetches determine EQ's encoded identity
 boolean. Every actual first return preserves the complete original caller,
 heap/name/cache/spare representation and has exact silent world/events. -/
-theorem runtime_apply_eq_observed_goal {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_eq_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments p tail q rest environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.eq)
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))
