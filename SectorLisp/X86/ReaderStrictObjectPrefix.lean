@@ -106,7 +106,7 @@ private theorem strict_gettokencallerdispatch_marker_active {halt : State → Pr
   intro hit
   rcases hit with ip | caller
   · exact apart (entry.symm.trans ip)
-  · exact reader_caller_boundary_saved_active boundary (by omega) stack caller
+  · exact reader_caller_boundary_saved_active (offset := 2) boundary (by omega) stack caller
 
 private theorem strict_gettokencallerdispatch_marker_count {halt : State → Prop} {original st out : State} {offset : Word} {count : Nat}
     {world after : BiosWorld} {events : List BiosEvent}
@@ -186,7 +186,7 @@ private theorem strict_gettokencallerprefix_prefix_marker_active {halt : State �
   intro hit
   rcases hit with ip | caller
   · exact apart (entry.symm.trans ip)
-  · exact reader_caller_boundary_saved_active boundary (by omega) stack caller
+  · exact reader_caller_boundary_saved_active (offset := 2) boundary (by omega) stack caller
 
 private theorem strict_gettokencallerprefix_prefix_marker_count {halt : State → Prop} {original st out : State} {offset : Word} {count : Nat}
     {world after : BiosWorld} {events : List BiosEvent}
@@ -325,7 +325,7 @@ theorem get_token_boundary_until_keyboard {halt : State → Prop} {semantic : As
     intro hit
     rcases hit with ip | caller
     · exact (by decide : (98 : Word)≠118) (entry.symm.trans ip)
-    · exact reader_caller_boundary_saved_active boundary (by omega) stack caller
+    · exact reader_caller_boundary_saved_active (offset := 2) boundary (by omega) stack caller
   have nonempty : count≠0 := by
     intro zero
     subst count
@@ -348,7 +348,7 @@ theorem get_token_boundary_until_keyboard {halt : State → Prop} {semantic : As
     intro hit
     rcases hit with ip | caller
     · exact (by decide : (100 : Word)≠118) (post.entry.symm.trans ip)
-    · exact reader_caller_boundary_saved_active boundary (by omega) afterStack caller
+    · exact reader_caller_boundary_saved_active (offset := 2) boundary (by omega) afterStack caller
   have decoded := ArchitectureCore.runtime_decode_window code 98 2 entry (by decide) (by decide)
     (ArchitectureCore.fixed_interrupt_certificate .keyboard)
   have call : BiosMachineCall (keyboard.firmwareCount+2) before (iretData keyboard.exited)
@@ -476,7 +476,7 @@ theorem put_char_boundary_until_entry_witness {halt : State → Prop} {original 
   have afterActive := reader_boundary_marker_active boundary (by omega) post.entry (by decide) bounded afterStack
   have firstStep : RuntimeCore.Step before (putCharRequestState before) :=
     ⟨false,RuntimeCore.runtime_operand_site code .at149 entry false⟩
-  have requestPrefix := bios_prefix_cpu_one (reader_boundary_marker_active boundary (by omega) entry (by decide) bounded stack) firstStep world
+  have requestPrefix := bios_prefix_cpu_one (halt := fun state => state.ip=118 ∨ halt state) (reader_boundary_marker_active boundary (by omega) entry (by decide) bounded stack) firstStep world
   have decoded := ArchitectureCore.runtime_decode_window requestCode 151 2 requestIp (by decide) (by decide)
     (ArchitectureCore.fixed_interrupt_certificate .teletype)
   have actualCall : BiosMachineCall (witness.firmwareCount+2) (putCharRequestState before)
@@ -1325,7 +1325,7 @@ theorem get_object_boundary_loop_entry {halt : State → Prop} {semantic : Assem
     intro hit
     rcases hit with ip | caller
     · exact (by decide : (86 : Word)≠118) (prepared.entry.symm.trans ip)
-    · exact reader_caller_boundary_saved_active boundary (by omega) calledStack caller
+    · exact reader_caller_boundary_saved_active (offset := 2) boundary (by omega) calledStack caller
   obtain ⟨remaining,enterCost,enterPrefix,enterTail,enterPost⟩ :=
     get_token_caller_until_enter prepared.code prepared.entry calledActive callTail
   have ready := get_token_enter_ready prepared.representation prepared.symbols prepared.code enterPost room
@@ -1336,7 +1336,7 @@ theorem get_object_boundary_loop_entry {halt : State → Prop} {semantic : Assem
     intro hit
     rcases hit with ip | caller
     · exact (by decide : (88 : Word)≠118) (enterPost.entry.symm.trans ip)
-    · exact reader_caller_boundary_saved_active boundary (by omega) enteredStack caller
+    · exact reader_caller_boundary_saved_active (offset := 2) boundary (by omega) enteredStack caller
   have combined : BiosExecutionPrefix ((fun state => state.ip=118 ∨ halt state)) 2 before
       (getTokenEnter (getObjectTokenCall before)) world world [] := by
     simpa only [List.nil_append] using bios_prefix_append callPrefix enterPrefix
@@ -1377,7 +1377,7 @@ theorem get_object_boundary_scan_segment {halt : State → Prop} {semantic : Ass
       scanToken (readByteReg before .dl) [] world.keys=some result := by
   have endpoint : (fun state => state.ip=118 ∨ halt state) out := Or.inr (bios_until_stopped run)
   obtain ⟨scanCount,remaining,stopped,next,scanEvents,tailEvents,cost,eventOrder,markerRun,guarded,last⟩ :=
-    bios_until_first_cut run endpoint
+    bios_until_first_cut (cut := fun state : State => state.ip=118 ∨ halt state) run endpoint
   obtain ⟨loopCount,entryCost,entryPrefix,loopRun,ready,loopStack,loopActive⟩ :=
     get_object_boundary_loop_entry boundary rep scan code entry room forward cs es ss lower upper fields tableSeparate zero markerRun
   have prepared := get_object_token_entry_resources rep scan code entry forward cs es ss lower upper fields tableSeparate zero world
@@ -1663,7 +1663,8 @@ theorem reader_strict_opening_observed_prefix (firmware : ReaderFirmwareEnvironm
   have calledRep : AssemblyReaderRep reader (getObjectTokenCall before) world :=
     ⟨prepared.representation,prepared.symbols,prepared.pending.trans pre.representation.pending,pre.representation.environment⟩
   have calledSpare : ReaderSpareBytes (getObjectTokenCall before) reader.finish limit :=
-    get_object_token_call_spare_bytes spare pre.representation.evaluation.heap.ds pre.cs pre.ss (by omega) resources.upper (by omega)
+    get_object_token_call_spare_bytes spare pre.representation.evaluation.heap.ds pre.cs pre.ss
+      (Nat.le_trans (by decide : 514≤522) resources.lower) resources.upper (by omega)
   obtain ⟨scanResult,scanResultObserved,scanCpu,scanBios,actualScanPost,represented,scanTrace,scanNonempty,returnedSpare⟩ :=
     get_token_reader_spare_backward calledSpare (by rw [prepared.stackNat]; omega) (firmware.assumptions reader)
       calledRep prepared.code prepared.entry room prepared.forward prepared.cs prepared.es prepared.ss prepared.lower prepared.upper
