@@ -60,8 +60,9 @@ theorem print_dotted_atom_observed_segment (environment : PrintFirmwareAssumptio
   have atomEndpoint : (middle.regs .sp).toNat<(finalOut.regs .sp).toNat := by
     have stopped := bios_until_stopped afterCharacter
     have beyond : ceiling<(finalOut.regs .sp).toNat := by
-      by_contra within
-      exact excluded finalOut (by omega) stopped
+      by_cases within : (finalOut.regs .sp).toNat≤ceiling
+      · exact False.elim (excluded finalOut within stopped)
+      · omega
     omega
   obtain ⟨atomCount,remaining,atomOut,atomWorld,atomEvents,tailEvents,
     atomCost,atomPartition,atomRun,atomGuarded,remainder⟩ := bios_until_first_cut
