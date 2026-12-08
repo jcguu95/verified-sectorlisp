@@ -58,7 +58,9 @@ theorem eval_nil_observed_first_return {count : Nat} {before actual : State}
   have zero : (evalAtomTest auxiliary before).flags.zero=true :=
     ((eval_atom_test_flags auxiliary before).1).2 nil
   have branchIp : (evalAtomZero auxiliary before).ip=468 := by
-    simpa only [zero,if_true] using eval_atom_zero_ip auxiliary entry
+    have encoded : (evalAtomZero auxiliary before).ip=BitVec.ofNat 16 468 := by
+      simpa only [zero,if_true] using eval_atom_zero_ip auxiliary entry
+    exact encoded.trans (by decide)
   obtain ⟨retAuxiliary,remaining,retCost,tail⟩ :=
     eval_atom_until_cpu_head branchCode .ret branchIp
       (by simpa only [congrFun branchFrame.registers .sp] using Nat.lt_irrefl (before.regs .sp).toNat) branchTail
@@ -86,7 +88,7 @@ theorem eval_nil_observed_first_return {count : Nat} {before actual : State}
 initial entry. Every observed endpoint/count is accepted; full caller return,
 heap/name/cache/spare representation and exact world/events follow from the
 actual three-step prefix. No firmware or recursive machine hypothesis. -/
-theorem runtime_eval_nil_observed_goal {semantic : RuntimeEvalState} {limit reserve : Nat} {environment : Ptr} :
+theorem runtime_eval_nil_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat} {environment : Ptr} :
     RuntimeEvalObservedGoal semantic semantic limit reserve (.atom 0) environment (.atom 0) [] := by
   intro before parent invariant count actual next actualEvents observed
   have nil : before.regs .ax=0 := by simpa only [encodePtr] using parent.expressionWord
