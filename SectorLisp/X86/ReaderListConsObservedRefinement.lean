@@ -77,7 +77,7 @@ theorem reader_list_cons_observed_prefix (firmware : ReaderFirmwareEnvironment)
   have calledRep : AssemblyReaderRep reader (getListTokenCall before) world :=
     ⟨prepared.representation,prepared.symbols,prepared.pending.trans pre.representation.pending,pre.representation.environment⟩
   have calledSpare : ReaderSpareBytes (getListTokenCall before) reader.finish limit :=
-    get_list_token_call_spare_bytes spare pre.representation.evaluation.heap.ds pre.cs pre.ss (by omega) resources.upper (by omega)
+    get_list_token_call_spare_bytes spare pre.representation.evaluation.heap.ds pre.cs pre.ss (Nat.le_trans (by decide : 514≤522) resources.lower) resources.upper (by omega)
   obtain ⟨scanResult,scanResultObserved,scanCpu,scanBios,actualScanPost,represented,scanTrace,scanNonempty,returnedSpare⟩ :=
     get_token_reader_spare_backward calledSpare (by rw [prepared.stackNat]; omega) (firmware.assumptions reader)
       calledRep prepared.code prepared.entry room prepared.forward prepared.cs prepared.es prepared.ss prepared.lower prepared.upper
@@ -240,7 +240,7 @@ theorem reader_list_cons_branch_observed
     rw [headPre.stackNat]
     exact Nat.lt_of_le_of_lt (Nat.sub_le _ _) parentStopped
   obtain ⟨headCount,remaining,headReturn,headWorld,headActualEvents,afterHeadEvents,
-      headCutCost,headEventOrder,headRun,headGuarded,afterHead⟩ := bios_until_first_cut headCallTail headEndpoint
+      headCutCost,headEventOrder,headRun,headGuarded,afterHead⟩ := bios_until_first_cut (cut := fun current : State => ((getListObjectCall before).regs .sp).toNat < (current.regs .sp).toNat) headCallTail headEndpoint
   obtain ⟨headPost,headSpareOut,headEventsExact,headWorldExact,headCpu,headBios⟩ :=
     headObserved (getListObjectCall before) world headWhole headSpare headEntry headCount headReturn headWorld headActualEvents headRun
   have headFrame := get_list_head_return_bridge headPre headPost
@@ -262,7 +262,7 @@ theorem reader_list_cons_branch_observed
     rw [tailPre.stackNat,headFrame.stack]
     exact Nat.lt_of_le_of_lt (Nat.sub_le _ _) parentStopped
   obtain ⟨tailCount,suffixCount,tailReturn,tailWorld,tailActualEvents,suffixEvents,
-      tailCutCost,tailEventOrder,tailRun,tailGuarded,suffix⟩ := bios_until_first_cut tailCallTail tailEndpoint
+      tailCutCost,tailEventOrder,tailRun,tailGuarded,suffix⟩ := bios_until_first_cut (cut := fun current : State => ((getListTailCall headReturn).regs .sp).toNat < (current.regs .sp).toNat) tailCallTail tailEndpoint
   obtain ⟨tailPost,tailSpareOut,tailEventsExact,tailWorldExact,tailCpu,tailBios⟩ :=
     tailObserved (getListTailCall headReturn) headWorld tailWhole tailSpare tailEntry tailCount tailReturn tailWorld tailActualEvents tailRun
   have tailSemantic := AssemblyReader.list_stack_semantics tailCertificate
