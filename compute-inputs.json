@@ -1024,6 +1024,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/ConsAudit.olean": "9cfdccd3202987e0da5ffca1104d1fd22c3a5add2671fc81cf722be21531ef10",
     ".lake/build/lib/lean/SectorLisp/X86/ConsSymbolScan.olean": "39f832d84bccdee2cf62355fe1673b03b2fd5547ac298d009bdb99456e8e1613",
     ".lake/build/lib/lean/SectorLisp/X86/ConsUntilCallerReturn.olean": "5c0f04437e05552b0862bbf7ca91c79cc977b4e10f295660b569b72284661651",
+    ".lake/build/lib/lean/SectorLisp/X86/ContextualFirmwareKernelCheck.olean": "bf933bb827c7b692bfadf2ff51b44742f0441c4179c38a784873be07aba13527",
     ".lake/build/lib/lean/SectorLisp/X86/Core.olean": "00f68515319fec353dd5e666c5d1e10d57077fcc81341b34a8666c9961bea534",
     ".lake/build/lib/lean/SectorLisp/X86/CoreControlFlags.olean": "130a70a0ef9200d365ad19f45d49d32c9e87ac40eefc98256ea8f84af082beea",
     ".lake/build/lib/lean/SectorLisp/X86/EqBuiltinTail.olean": "c006bab40d630cdab66987777dee4065166527d45d6d8b67dfaf3985f5b57891",
