@@ -60,7 +60,7 @@ theorem eval_application_gc_first_sp_return {input current : AssemblyLisp.EvalSt
           EvalProcedurePost input (AssemblyLisp.collect current heap next) before actual relocated) := by
   have actualSs : st.segments .ss = 0x7c0 := (congrFun pre.segments .ss).trans ss
   obtain ⟨r,out,steps,copied,trace,represented,code,outputValid,resultBound,result,tree,logical,agree,
-    returned,restoredEnvironment,stackResult,byteFrame,segments,direction,interrupt,trap,registers,allActual,cost,prefix⟩ :=
+    returned,restoredEnvironment,stackResult,byteFrame,segments,direction,interrupt,trap,registers,allActual,cost,stackPrefix⟩ :=
     eval_gc_tail_stack_budget pre.representation valid value pre.heapOrder pre.code pre.ip
       ((congrFun pre.segments .cs).trans cs) actualSs ((congrFun pre.segments .es).trans es)
       (pre.bx.trans bx) (pre.direction.trans forward) pre.rootWord pre.rootBound pre.savedMark
@@ -92,13 +92,14 @@ theorem eval_application_gc_first_sp_return {input current : AssemblyLisp.EvalSt
       exact (agree address old).trans (pre.oldHeap address old)
   have ceiling : (st.regs .sp).toNat+4=(before.regs .sp).toNat := by rw [actualStack]; omega
   have originalPrefix : CoreStackPrefix (before.regs .sp).toNat (7+steps) st out := by
-    simpa only [ceiling] using prefix
+    simpa only [ceiling] using stackPrefix
   have originalUpper : (before.regs .sp).toNat+1<32768 := by
     rw [actualStack] at stackUpper
     omega
   have returnedSp : (out.regs .sp).toNat=(before.regs .sp).toNat+2 := by
     rw [originalStack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_add,two]
     omega
   have crossed : (before.regs .sp).toNat<(out.regs .sp).toNat := by rw [returnedSp]; omega
   obtain ⟨reference,allObserved⟩ := originalPrefix.firstSpReturn crossed world
