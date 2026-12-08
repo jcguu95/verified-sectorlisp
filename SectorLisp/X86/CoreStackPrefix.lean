@@ -16,16 +16,16 @@ inductive CoreStackPrefix (ceiling : Nat) : Nat → State → State → Prop whe
 
 /-- Erasing just the input stack bounds leaves the exact original CPU steps. -/
 theorem CoreStackPrefix.trace {ceiling count : Nat} {before out : State}
-    (prefix : CoreStackPrefix ceiling count before out) : SectorLisp.X86.Steps count before out := by
-  induction prefix with
+    (stackPrefix : CoreStackPrefix ceiling count before out) : SectorLisp.X86.Steps count before out := by
+  induction stackPrefix with
   | zero st => exact .zero st
   | succ bounded instruction tail ih => exact .succ instruction ih
 
 /-- Child and sibling bounds can be lifted to a common caller ceiling. -/
 theorem CoreStackPrefix.weaken {firstCeiling ceiling count : Nat} {before out : State}
-    (prefix : CoreStackPrefix firstCeiling count before out) (covered : firstCeiling≤ceiling) :
+    (stackPrefix : CoreStackPrefix firstCeiling count before out) (covered : firstCeiling≤ceiling) :
     CoreStackPrefix ceiling count before out := by
-  induction prefix with
+  induction stackPrefix with
   | zero st => exact .zero st
   | succ bounded instruction tail ih => exact .succ (Nat.le_trans bounded covered) instruction ih
 
@@ -44,10 +44,10 @@ theorem CoreStackPrefix.append {ceiling firstCount secondCount : Nat} {before mi
 CPU edge is lifted from its decoded original instruction; BIOS cannot be
 substituted for one of these edges. -/
 theorem CoreStackPrefix.biosPrefix {halt : State → Prop} {ceiling count : Nat} {before out : State}
-    (prefix : CoreStackPrefix ceiling count before out) (world : BiosWorld)
+    (stackPrefix : CoreStackPrefix ceiling count before out) (world : BiosWorld)
     (excluded : ∀ current : State, (current.regs .sp).toNat≤ceiling → ¬halt current) :
     BiosExecutionPrefix halt count before out world world [] := by
-  induction prefix with
+  induction stackPrefix with
   | zero st => exact .zero st world
   | @succ count before middle out bounded instruction tail ih =>
     exact .cpu (excluded before bounded) ⟨false,RuntimeCore.core_step_all_choices instruction false⟩ ih
@@ -57,18 +57,18 @@ first stopping boundary. Any observed first-stop path has the same count and
 machine/world/events, with no matching observed count premise. Routine proofs
 must derive this stack prefix and endpoint crossing from their real actions. -/
 theorem CoreStackPrefix.firstSpReturn {ceiling count : Nat} {before out : State}
-    (prefix : CoreStackPrefix ceiling count before out) (crossed : ceiling<(out.regs .sp).toNat)
+    (stackPrefix : CoreStackPrefix ceiling count before out) (crossed : ceiling<(out.regs .sp).toNat)
     (world : BiosWorld) :
     BiosExecutionUntil (fun current => ceiling<(current.regs .sp).toNat) count before out world world [] ∧
       (∀ observedCount actual after events,
         BiosExecutionUntil (fun current => ceiling<(current.regs .sp).toNat)
           observedCount before actual world after events →
         observedCount=count ∧ actual=out ∧ after=world ∧ events=[]) := by
-  have guarded := prefix.biosPrefix (halt := fun current => ceiling<(current.regs .sp).toNat) world
+  have guarded := stackPrefix.biosPrefix (halt := fun current => ceiling<(current.regs .sp).toNat) world
     (by intro current bounded stopped; omega)
   have reference := bios_prefix_stop guarded crossed
   exact ⟨reference,fun observedCount actual after events observed =>
-    bios_core_first_stop_exact prefix.trace reference observed⟩
+    bios_core_first_stop_exact stackPrefix.trace reference observed⟩
 
 end SectorLisp.X86
 
