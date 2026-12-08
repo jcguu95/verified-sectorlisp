@@ -129,7 +129,7 @@ theorem reader_object_opening_observed_prefix
   have boundary := reader_caller_boundary_strict whole.resources.stackUpper
   obtain ⟨remaining,cost,prefixRun,tail,dispatchSteps,loaded,frame,stack⟩ :=
     get_object_boundary_until_dispatch boundary (by omega) pre.machine.code pre.machine.entry rfl original
-  have opening : readByteReg before .al=(40 : Byte) := (pre.classification.mpr rfl).trans (by decide)
+  have opening : readByteReg before .al=BitVec.ofNat 8 40 := (pre.classification.mpr rfl).trans (by decide)
   have target : (getObjectDispatch before).ip=288 := by
     simpa only [if_pos opening] using frame.entry
   have represented := get_object_dispatch_reader_rep pre.machine.representation frame
