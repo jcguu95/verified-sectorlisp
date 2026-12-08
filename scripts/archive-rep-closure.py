@@ -15,6 +15,22 @@ def digest(data): return hashlib.sha256(data).hexdigest()
 def gitfile(head, path):
     return blob_reader.read(head, path)
 def read(path): return json.loads(path.read_text())
+def resolve_axiom_requests(source_text, source_module, declarations):
+    """Bind each source audit to its exact public or unique local private name."""
+    requested = re.findall(r'^#print axioms ([\w.]+)', source_text, re.M)
+    resolved = {}
+    for name in requested:
+        if name in declarations:
+            resolved[name] = name
+            continue
+        local = name.rsplit('.', 1)[-1]
+        assert re.search(r'^private (?:theorem|def|abbrev|opaque) ' + re.escape(local) + r'(?:\s|[({:])', source_text, re.M), ('missing private declaration', name)
+        pattern = r'_private\.' + re.escape(source_module) + r'\.[0-9]+\.' + re.escape(name)
+        candidates = [printed for printed in declarations if re.fullmatch(pattern, printed)]
+        assert len(candidates) == 1, ('missing or ambiguous local private audit', name, candidates)
+        resolved[name] = candidates[0]
+    return resolved
+
 receipt = read(root / ('evidence/' + job + '-receipt.json'))
 assert receipt['state'] == 'succeeded' and receipt['exit_code'] == 0
 assert receipt['worktree_status_sha256'] == digest(b'')
@@ -35,8 +51,7 @@ for name, detail in re.findall(r"'([^']+)' (depends on axioms: \[[^\]]*\]|does n
     axioms = [item.strip() for item in match[1].split(',')] if match and match[1] else []
     assert set(axioms) <= {'propext', 'Classical.choice', 'Quot.sound'}
     declarations[name] = axioms
-requested = re.findall(r'^#print axioms ([\w.]+)', source.decode(), re.M)
-assert set(requested) <= declarations.keys()
+requested_declarations = resolve_axiom_requests(source.decode(), receipt['source_path'].removesuffix('.lean').replace('/', '.'), declarations)
 seen = set()
 def visit(path):
     if path in seen: return
@@ -78,6 +93,7 @@ record = {'job_id': job, 'repo_head': head, 'source_path': receipt['source_path'
           'input_manifest_sha256': receipt['input_manifest_sha256'],
           'source_bundle_sha256': digest(bundle), 'checkpoint': str(checkpoint.relative_to(root)),
           'imports': imports, 'axiom_declarations': declarations,
+          'requested_axiom_declarations': requested_declarations,
           'clean_committed_main_source': True,
           'all_imports_fresh_clean': all(r['job_id'].startswith('machine-rep-closure-')
                and r['receipt_worktree_status_sha256'] == digest(b'') for r in imports),
