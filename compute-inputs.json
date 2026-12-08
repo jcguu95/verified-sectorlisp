@@ -335,7 +335,7 @@
     "SectorLisp/X86/GcRecursionFrames.lean": "3f4be0402ed42bd45d8b97375aae80a7bceea79e05f0248b8d4ef5b84110fbea",
     "SectorLisp/X86/GcRecursiveMachine.lean": "2b29551d7dabbd46c8195e7b733350b6f8a8c2c54b4fa69b5b2627b8e2dab94f",
     "SectorLisp/X86/GcStack.lean": "04346f2e14102d4c4a48c0e38bdc9ba07579da4807547666b48956901fdb48dc",
-    "SectorLisp/X86/GcStackPrefixContinue.lean": "2b46b2afbe6dd771c96414854b76c2da4dc15c81f7cc4961cc2a91699607cb69",
+    "SectorLisp/X86/GcStackPrefixContinue.lean": "1f3cd9338efbf4798b0a5a36ca4e9726670cc7fe905182b867d329370711973a",
     "SectorLisp/X86/GcStackPrefixEntry.lean": "2643630d6c09b75c1e6584b575bdfba57e9ff05953f541811dc9cf462defa0f3",
     "SectorLisp/X86/GcStaging.lean": "548059d4d73f39d9875af26eb8253398be7702813b4829545c8949656badbfd6",
     "SectorLisp/X86/GcSymbolBoundary.lean": "340ad0d821c6402837f33ed9035a21579b9ee5e60ffd49736f6e053312368602",

@@ -17,7 +17,8 @@ private theorem prefix_word_add_sub_cancel (x y : Word) : x+y-y=x := by
 
 private theorem prefix_sp_add_two_nat (sp : Word) (upper : sp.toNat+2<65536) :
     (sp+2).toNat=sp.toNat+2 := by
-  simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+  have two : (2 : Word).toNat=2 := by decide
+  simp only [BitVec.toNat_add,two]
   omega
 
 private theorem stack_prefix_cdr_push_layout {st : State} (resources : GcCdrResources st) :
@@ -58,7 +59,7 @@ theorem cons_stack_prefix {st : State} (loaded : RuntimeCodeLoaded st) (ip : st.
   have sp3 : (cons3 st).regs .sp=st.regs .sp := rfl
   have sp4 : (cons4 st).regs .sp=st.regs .sp := rfl
   have sp5 : (cons5 st).regs .sp=st.regs .sp := rfl
-  exact .succ (Nat.le_refl _) s0 (.succ (by simpa only [sp1] using Nat.le_refl (st.regs .sp).toNat) s1 (.succ (by simpa only [sp2] using Nat.le_refl (st.regs .sp).toNat) s2 (.succ (by simpa only [sp3] using Nat.le_refl (st.regs .sp).toNat) s3 (.succ (by simpa only [sp4] using Nat.le_refl (st.regs .sp).toNat) s4 (.succ (by simpa only [sp5] using Nat.le_refl (st.regs .sp).toNat) s5 (.zero _))))))
+  exact .succ (Nat.le_refl _) s0 (.succ (by change ((cons1 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp1]; exact Nat.le_refl _) s1 (.succ (by change ((cons2 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp2]; exact Nat.le_refl _) s2 (.succ (by change ((cons3 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp3]; exact Nat.le_refl _) s3 (.succ (by change ((cons4 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp4]; exact Nat.le_refl _) s4 (.succ (by change ((cons5 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp5]; exact Nat.le_refl _) s5 (.zero _))))))
 
 /-- SUB/ADD adjust AX only; RET is the final step that raises SP. -/
 theorem gc_adjust_stack_prefix {st : State} (loaded : RuntimeCodeLoaded st) (entry : st.ip = 324) :
@@ -72,9 +73,9 @@ theorem gc_adjust_stack_prefix {st : State} (loaded : RuntimeCodeLoaded st) (ent
   have sp1 : (gcAdjust1 st).regs .sp=st.regs .sp := rfl
   have sp2 : (gcAdjust2 st).regs .sp=st.regs .sp := rfl
   exact .succ (Nat.le_refl _) (step_runtime_loaded loaded 324 entry (by decide) gc_window_sub)
-    (.succ (by simpa only [sp1] using Nat.le_refl (st.regs .sp).toNat)
+    (.succ (by change ((gcAdjust1 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp1]; exact Nat.le_refl _)
       (step_runtime_loaded l1 326 ip1 (by decide) gc_window_add)
-      (.succ (by simpa only [sp2] using Nat.le_refl (st.regs .sp).toNat)
+      (.succ (by change ((gcAdjust2 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp2]; exact Nat.le_refl _)
         (step_runtime_loaded l2 328 ip2 (by decide) gc_window_ret) (.zero _)))
 
 /-- POP cdr raises SP by two, PUSH mapped car returns it to input SP and
@@ -107,9 +108,9 @@ theorem gc_cdr_stack_prefix {st : State} {h : Heap} {mark base next : Nat}
     change ((st.regs .sp)+2)-2=st.regs .sp
     exact prefix_word_add_sub_cancel _ _
   exact ⟨.succ (by omega) (step_runtime_loaded loaded 315 entry (by decide) (by decide))
-    (.succ (by simpa only [sp1Nat] using Nat.le_refl ((st.regs .sp).toNat+2))
+    (.succ (by change ((gcCdr1 st).regs .sp).toNat ≤ (st.regs .sp).toNat+2; rw [sp1Nat]; exact Nat.le_refl _)
       (step_runtime_loaded l1 316 ip1 (by decide) (by decide))
-      (.succ (by rw [sp2]; omega) (step_runtime_loaded l2 317 ip2 (by decide) (by decide)) (.zero _))),h3,l3,ip3⟩
+      (.succ (by change ((gcCdr2 st).regs .sp).toNat ≤ (st.regs .sp).toNat+2; rw [sp2]; omega) (step_runtime_loaded l2 317 ip2 (by decide) (by decide)) (.zero _))),h3,l3,ip3⟩
 
 /-- The complete real POP/CALL/Cons/adjust/RET path bounds every instruction
 input by input SP+2, including the intermediate Cons return. Its old heap,
@@ -175,7 +176,7 @@ theorem gc_finish_stack_prefix {st : State} {h : Heap} {mark base next : Nat}
     exact prefix_sp_add_two_nat _ (by have h := resources.upper; omega)
   have phaseSteps : CoreStackPrefix ((st.regs .sp).toNat+2) 2 st (gcFinish2 st) :=
     .succ (by omega) (step_runtime_loaded loaded 320 entry (by decide) (by decide))
-      (.succ (by simpa only [poppedNat] using Nat.le_refl ((st.regs .sp).toNat+2))
+      (.succ (by change ((gcFinish1 st).regs .sp).toNat ≤ (st.regs .sp).toNat+2; rw [poppedNat]; exact Nat.le_refl _)
         (step_runtime_loaded code1 321 ip1 (by decide) (by decide)) (.zero _))
   have consSteps := (cons_stack_prefix code2 ip2 space).weaken
     (show ((gcFinish2 st).regs .sp).toNat≤(st.regs .sp).toNat+2 from by rw [callSp]; omega)
