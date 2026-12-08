@@ -55,11 +55,13 @@ theorem runtime_apply_atom_first_return {semantic : AssemblyConcrete.RuntimeEval
     parent.functionWord parent.argumentsWord parent.code parent.entry parent.room.upper false false false).2
   have crossed : (before.regs .sp).toNat<((applyAtomRun false false false before).regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_add,two]
     have upper := parent.room.upper
     omega
   obtain ⟨count,actual,after,events,countBound,firstTrace,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists fullBios crossed
+    bios_execution_first_stop_exists
+      (halt := fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) fullBios crossed
   obtain ⟨dispatchAuxiliary,testAuxiliary,xorAuxiliary,countSame,stateSame,worldSame,eventsEmpty,cpu,bios⟩ :=
     apply_atom_observed_first_return parent.functionWord parent.code parent.entry parent.room.upper firstTrace
   obtain ⟨post,rep,eventSound,worldSound,actualCpu,actualBios⟩ :=
