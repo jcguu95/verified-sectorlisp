@@ -12,7 +12,7 @@ with exact semantic world/events and full spare representation. The original
 outer guarded prefix and remainder are preserved. The derived child entry
 and actual dispatch frame remain available for the sibling invariant and
 tail-call resource proof. The uniform IH remains a mutual-recursion duty. -/
-theorem runtime_evlis_observed_head_return {input middle : RuntimeEvalState}
+theorem runtime_evlis_observed_head_return {input middle : AssemblyConcrete.RuntimeEvalState}
     {before actual : State} {limit headReserve tailReserve count : Nat}
     {items head tail environment value : Ptr} {firstEvents actualEvents : List BiosEvent} {after : BiosWorld}
     (parent : RuntimeEvlisEntry input before limit (AssemblyConcrete.evlisStackReserve headReserve tailReserve) items environment)

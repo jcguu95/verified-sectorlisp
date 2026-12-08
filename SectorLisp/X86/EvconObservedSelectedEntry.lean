@@ -45,7 +45,7 @@ Eval409. The predicate's bounded encoding selects402. Real PUSH/POP and
 current semantic clause/tail/body reads supply the complete body entry and
 spare representation, while the original observed AF and guarded tail stay. -/
 theorem evcon_selected_bounded_until {halt : State → Prop} {ceiling count : Nat}
-    {semantic : RuntimeEvalState} {before actual : State} {limit : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit : Nat}
     {predicate clauses currentClause currentRest ignored bodyTail body rest : Ptr}
     {world after : BiosWorld} {events : List BiosEvent}
     (rep : RuntimeSpareRep semantic before limit)

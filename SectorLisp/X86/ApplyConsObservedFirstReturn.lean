@@ -97,7 +97,7 @@ cache and spare bytes, original caller frame and exact world/events. One-cell
 capacity is explicit. Reader/printer contexts instantiate the existing pure
 CONS theorem; they supply no firmware, output or child machine hypotheses. -/
 theorem runtime_apply_cons_observed_goal (readerContext : AssemblyReader.ReaderContext)
-    (printContext : AssemblyPrinter.PrintContext) {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+    (printContext : AssemblyPrinter.PrintContext) {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments p tail q rest environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.cons)
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))

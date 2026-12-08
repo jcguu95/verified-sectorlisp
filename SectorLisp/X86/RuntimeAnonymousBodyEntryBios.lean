@@ -12,7 +12,7 @@ initial valid heap and finite binding semantics; no body result, desired
 post-Pairlis representation or successful child machine is assumed. The real
 saved function-tail slot is consumed, restoring the original caller SP.
 Names and spare RAM are retained across the two allocations per binding. -/
-theorem runtime_apply_anonymous_body_entry_bios {input : RuntimeEvalState} {before : State}
+theorem runtime_apply_anonymous_body_entry_bios {input : AssemblyConcrete.RuntimeEvalState} {before : State}
     {limit bodyReserve address : Nat}
     {tag functionTail parameters savedBodyTail arguments environment extended ignored bodyTail body rest : Ptr}
     {data : Lisp.State}

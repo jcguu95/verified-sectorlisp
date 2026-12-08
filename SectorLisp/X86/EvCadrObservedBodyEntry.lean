@@ -42,7 +42,7 @@ frame, supplying any admitted body reserve at409. Names and full spare RAM
 are derived from the readonly actual instructions. No successful body Eval
 count, endpoint or result is assumed; its uniform IH is the next obligation. -/
 theorem runtime_evcadr_original_room_bounded_until {halt : State → Prop}
-    {input semantic : RuntimeEvalState} {original before actual : State}
+    {input semantic : AssemblyConcrete.RuntimeEvalState} {original before actual : State}
     {limit reserve bodyReserve ceiling count : Nat} {environment saved ignored bodyTail body rest : Ptr}
     {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment) (entry : before.ip=404)

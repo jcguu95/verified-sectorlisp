@@ -48,7 +48,7 @@ theorem apply_cdr_observed_first_return {count symbol : Nat} {before actual : St
 /-- CDR's current argument fetch and its cdr fetch determine the returned
 value. The uniform actual first-return goal has complete original caller,
 heap/name/cache/spare, exact empty events and unchanged world for every run. -/
-theorem runtime_apply_cdr_observed_goal {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_cdr_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest value other environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.cdr)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest))

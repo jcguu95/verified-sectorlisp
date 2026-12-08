@@ -83,7 +83,7 @@ theorem evcon_return_dispatch_bounded_until {halt : State → Prop} {ceiling cou
 supplies its full representation. The four instruction inputs remain below
 the same caller ceiling; no recursive remainder completion is assumed. -/
 theorem evcon_skipped_bounded_until {halt : State → Prop} {ceiling count : Nat}
-    {semantic : RuntimeEvalState} {before actual : State} {limit : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit : Nat}
     {clauses ignored tail : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (rep : RuntimeSpareRep semantic before limit)
     (current : AssemblyLisp.fetch semantic.eval clauses=some (ignored,tail))

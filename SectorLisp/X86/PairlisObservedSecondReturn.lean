@@ -54,7 +54,7 @@ return, saved caller words and full names/spare representation then follow.
 The original outer trace continues after nine instructions; no successful
 Cons count, endpoint or output representation is supplied as an input. -/
 theorem runtime_pairlis_observed_second_return {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
     {binding environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment) (entry : before.ip=358)
     (covered : 2≤reserve)

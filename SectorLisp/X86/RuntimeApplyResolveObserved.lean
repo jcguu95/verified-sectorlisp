@@ -13,7 +13,7 @@ Lookup is silent and keeps the semantic state/invariant. The child full post
 is transported through the real saved caller frame; exact original events,
 world, names/spare and both execution models are retained. The uniform child
 IH remains a duty for the full mutual semantic recursor. -/
-theorem runtime_apply_resolve_observed_goal_of_callee {input output : RuntimeEvalState}
+theorem runtime_apply_resolve_observed_goal_of_callee {input output : AssemblyConcrete.RuntimeEvalState}
     {limit childReserve symbol : Nat} {function arguments environment result : Ptr} {events : List BiosEvent}
     (kind : AssemblyLisp.builtinKind symbol=.resolve)
     (lookup : AssemblyLisp.Assoc input.eval.data.heap (.atom symbol) environment function)

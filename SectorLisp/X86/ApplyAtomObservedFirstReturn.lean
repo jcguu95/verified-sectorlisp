@@ -45,7 +45,7 @@ theorem apply_atom_observed_first_return {count : Nat} {before actual : State}
 /-- The actual first argument determines the semantic boolean. Every ATOM
 first return has the complete original caller, heap/name/cache/spare contract,
 with unchanged world and empty events under the common initial resources. -/
-theorem runtime_apply_atom_observed_goal {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_apply_atom_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {arguments first rest environment : Ptr}
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest)) :
     RuntimeApplyObservedGoal semantic semantic limit reserve (.atom 50) arguments environment (AssemblyLisp.atomResult first) [] := by
@@ -62,7 +62,7 @@ theorem runtime_apply_atom_observed_goal {semantic : RuntimeEvalState} {limit re
 
 /-- Existing ATOM kind derives its exact50 tag before applying the uniform
 actual first-return target. No arbitrary symbol is identified as ATOM. -/
-theorem runtime_apply_atom_kind_observed_goal {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_atom_kind_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest environment : Ptr} (kind : AssemblyLisp.builtinKind symbol=.atom)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest)) :
     RuntimeApplyObservedGoal semantic semantic limit reserve (.atom symbol) arguments environment (AssemblyLisp.atomResult first) [] := by

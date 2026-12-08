@@ -15,7 +15,7 @@ events/world. The outer guarded prefix and actual Apply/GC remainder remain
 available. No child endpoint/count/post is assumed; the uniform IH is still
 an obligation for the full semantic mutual recursor. -/
 theorem runtime_eval_application_observed_evlis_return {policy : AssemblyConcrete.StackPolicy}
-    {input middle current : RuntimeEvalState} {before actual : State}
+    {input middle current : AssemblyConcrete.RuntimeEvalState} {before actual : State}
     {limit address evlisReserve applyReserve count : Nat}
     {function arguments environment values result : Ptr}
     {firstEvents actualEvents : List BiosEvent} {after : BiosWorld}

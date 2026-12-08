@@ -12,7 +12,7 @@ return. The uniform Eval observed IH supplies the complete predicate post,
 world and event prefix. The remaining original Evcon trace is retained; its
 continuation endpoint and count are never supplied as an oracle. The Eval IH
 remains an obligation of the eventual mutual semantic recursor. -/
-theorem runtime_evcon_observed_predicate_return {input middle : RuntimeEvalState}
+theorem runtime_evcon_observed_predicate_return {input middle : AssemblyConcrete.RuntimeEvalState}
     {before actual : State} {limit predicateReserve continuationReserve count : Nat}
     {clauses clause rest test payload environment predicate : Ptr}
     {firstEvents actualEvents : List BiosEvent} {after : BiosWorld}

@@ -62,7 +62,7 @@ desired child entry is a premise; the original actual remainder is retained. -/
 theorem runtime_eval_application_observed_apply_entry {halt : State → Prop}
     {policy : AssemblyConcrete.StackPolicy}
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle current : RuntimeEvalState} {before returned actual : State}
+    {input middle current : AssemblyConcrete.RuntimeEvalState} {before returned actual : State}
     {limit evlisReserve applyReserve ceiling count : Nat} {function arguments environment values result : Ptr}
     {firstEvents : List BiosEvent} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre input before limit

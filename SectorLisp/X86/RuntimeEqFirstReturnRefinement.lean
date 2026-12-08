@@ -10,7 +10,7 @@ set_option maxHeartbeats 80000000
 without assuming observed termination. Independent logical AF choices remain
 in the universal half; false choices supply only this existence witness.
 All noncanonical EQ interval tags and both operand identity cases are covered. -/
-theorem runtime_apply_eq_first_return {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_eq_first_return {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments p tail q rest environment : Ptr} {before : State}
     (parent : RuntimeApplyEntry semantic before limit reserve (.atom symbol) arguments environment)
     (invariant : RuntimeRecursiveInvariant semantic)
@@ -44,7 +44,7 @@ theorem runtime_apply_eq_first_return {semantic : RuntimeEvalState} {limit reser
 
 /-- EQ supplies the common Apply existence target from the same original
 entry/invariant and two semantic argument cells, with exact world/events. -/
-theorem runtime_apply_eq_first_return_goal {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_eq_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments p tail q rest environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.eq)
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))
@@ -58,7 +58,7 @@ theorem runtime_apply_eq_first_return_goal {semantic : RuntimeEvalState} {limit 
 full correctness of every admitted actual first return under identical initial
 entry, invariant and resource conditions. Three logical AF choices remain free
 in the universal execution, and the result is encoded pointer identity. -/
-theorem runtime_apply_eq_first_return_refines {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_eq_first_return_refines {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments p tail q rest environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.eq)
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))

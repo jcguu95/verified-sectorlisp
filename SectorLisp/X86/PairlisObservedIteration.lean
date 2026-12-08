@@ -17,7 +17,7 @@ parameter operand, and restored SP guards the final JMP. The full next-loop
 common entry retains the original reserve and names/spare after both real
 allocations. No successful body trace, endpoint or chosen budget is assumed. -/
 theorem runtime_pairlis_body_bounded_until {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
     {parameters arguments p ps q qs environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment) (entry : before.ip=348)
     (covered : 4≤reserve)
@@ -94,7 +94,7 @@ one25-step Pairlis iteration with full next common entry, saved caller words,
 extended environment and exact original Until remainder/world/events.
 Finite PairlisCount recursion is the subsequent obligation. -/
 theorem runtime_pairlis_iteration_bounded_until {halt : State → Prop}
-    {semantic : RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
+    {semantic : AssemblyConcrete.RuntimeEvalState} {before actual : State} {limit reserve ceiling count : Nat}
     {parameters arguments p ps q qs environment : Ptr} {world after : BiosWorld} {events : List BiosEvent}
     (parent : RuntimeCallPre semantic before limit reserve environment) (entry : before.ip=344)
     (covered : 4≤reserve)

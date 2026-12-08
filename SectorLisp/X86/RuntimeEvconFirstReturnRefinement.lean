@@ -10,7 +10,7 @@ set_option maxHeartbeats 80000000
 /-- Internal extraction from a constructed complete execution. The common
 observed goal proves the actual first stop's full contract and exact effects,
 without rewriting world/events into the CPU-only erasure. -/
-private theorem evcon_first_return_from_complete {input output : RuntimeEvalState}
+private theorem evcon_first_return_from_complete {input output : AssemblyConcrete.RuntimeEvalState}
     {before expected : State} {limit reserve count : Nat} {clauses environment result : Ptr} {events : List BiosEvent}
     (parent : RuntimeEvconEntry input before limit reserve clauses environment)
     (invariant : RuntimeRecursiveInvariant input)
@@ -42,7 +42,7 @@ complete execution supplies the first operational return. Four uniform IHs
 remain duties of the full mutual recursor; no endpoint/count oracle is input. -/
 theorem runtime_evcon_selected_first_return_goal_of_callees
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle output : RuntimeEvalState} {limit predicateReserve bodyReserve : Nat}
+    {input middle output : AssemblyConcrete.RuntimeEvalState} {limit predicateReserve bodyReserve : Nat}
     {clauses clause initialRest test payload environment predicate currentClause currentRest ignored bodyTail body bodyRest result : Ptr}
     {firstEvents secondEvents : List BiosEvent}
     (clausesCell : AssemblyLisp.fetch input.eval clauses=some (clause,initialRest))
@@ -92,7 +92,7 @@ extraction and the universal observed theorem recover exact original-caller
 post and ordered effects; all four IHs remain mutual-recursion obligations. -/
 theorem runtime_evcon_skipped_first_return_goal_of_callees
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle output : RuntimeEvalState} {limit predicateReserve tailReserve : Nat}
+    {input middle output : AssemblyConcrete.RuntimeEvalState} {limit predicateReserve tailReserve : Nat}
     {clauses clause initialRest test payload environment ignored tail result : Ptr}
     {firstEvents secondEvents : List BiosEvent}
     (clausesCell : AssemblyLisp.fetch input.eval clauses=some (clause,initialRest))

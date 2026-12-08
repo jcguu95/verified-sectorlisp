@@ -23,7 +23,7 @@ Evlis, Evcon and Apply child pair is supplied by the four-motive resource
 recursor. Concrete child semantics come from resource-budget erasure. The
 firmware terms and still-open general reader backward theorem are explicit
 syntax arguments; no branch-correctness or successful child oracle is added. -/
-macro "runtime_resource_first_return_branches(" readerFirmware:term "," printFirmware:term ","
+macro "runtime_resource_first_return_branches" "(" readerFirmware:term "," printFirmware:term ","
     readerBackward:term ")" : tactic => `(tactic| (
   next =>
     intro st environment
@@ -135,7 +135,7 @@ theorem runtime_eval_resource_first_return_refines
       RuntimeApplyFirstReturnGoal st out limit reserve function arguments environment result events ∧
         RuntimeApplyObservedGoal st out limit reserve function arguments environment result events)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ budget
-  runtime_resource_first_return_branches(readerFirmware,printFirmware,readerBackward)
+  runtime_resource_first_return_branches (readerFirmware,printFirmware,readerBackward)
 
 /-- Complete Evlis evaluator recursion for finite semantic resource budgets:
 real first-return existence and universal actual-return correctness share the
@@ -165,7 +165,7 @@ theorem runtime_evlis_resource_first_return_refines
       RuntimeApplyFirstReturnGoal st out limit reserve function arguments environment result events ∧
         RuntimeApplyObservedGoal st out limit reserve function arguments environment result events)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ budget
-  runtime_resource_first_return_branches(readerFirmware,printFirmware,readerBackward)
+  runtime_resource_first_return_branches (readerFirmware,printFirmware,readerBackward)
 
 /-- Complete Evcon evaluator recursion for finite semantic resource budgets:
 real first-return existence and universal actual-return correctness share the
@@ -195,7 +195,7 @@ theorem runtime_evcon_resource_first_return_refines
       RuntimeApplyFirstReturnGoal st out limit reserve function arguments environment result events ∧
         RuntimeApplyObservedGoal st out limit reserve function arguments environment result events)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ budget
-  runtime_resource_first_return_branches(readerFirmware,printFirmware,readerBackward)
+  runtime_resource_first_return_branches (readerFirmware,printFirmware,readerBackward)
 
 /-- Complete Apply evaluator recursion for finite semantic resource budgets:
 real first-return existence and universal actual-return correctness share the
@@ -225,7 +225,7 @@ theorem runtime_apply_resource_first_return_refines
       RuntimeApplyFirstReturnGoal st out limit reserve function arguments environment result events ∧
         RuntimeApplyObservedGoal st out limit reserve function arguments environment result events)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ budget
-  runtime_resource_first_return_branches(readerFirmware,printFirmware,readerBackward)
+  runtime_resource_first_return_branches (readerFirmware,printFirmware,readerBackward)
 
 end SectorLisp.X86
 

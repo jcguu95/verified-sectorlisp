@@ -15,7 +15,7 @@ composition. Final allocation capacity is explicit. The two uniform IHs
 remain mutual-recursion obligations, with no child endpoint/count oracle. -/
 theorem runtime_evlis_cons_observed_goal_of_callees
     {readerContext : AssemblyReader.ReaderContext} {printContext : AssemblyPrinter.PrintContext}
-    {input middle final : RuntimeEvalState} {limit headReserve tailReserve : Nat}
+    {input middle final : AssemblyConcrete.RuntimeEvalState} {limit headReserve tailReserve : Nat}
     {items head tail environment value tailValues : Ptr} {firstEvents secondEvents : List BiosEvent}
     (nonNil : items≠.atom 0) (itemsCell : AssemblyLisp.fetch input.eval items=some (head,tail))
     (headRun : AssemblyConcrete.Eval readerContext printContext input head environment middle value firstEvents)

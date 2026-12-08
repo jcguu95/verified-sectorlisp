@@ -11,7 +11,7 @@ set_option maxHeartbeats 80000000
 any observed return. First-stop extraction then establishes its exact count,
 full semantic/caller/heap/name/cache/spare contract and exact world/events.
 Every symbol in the CDR kind interval is supported, including noncanonical tags. -/
-theorem runtime_apply_cdr_first_return {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_cdr_first_return {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest value other environment : Ptr} {before : State}
     (parent : RuntimeApplyEntry semantic before limit reserve (.atom symbol) arguments environment)
     (invariant : RuntimeRecursiveInvariant semantic)
@@ -45,7 +45,7 @@ theorem runtime_apply_cdr_first_return {semantic : RuntimeEvalState} {limit rese
 
 /-- CDR produces the common Apply first-return existence target from its
 initial representation and argument cells, without a child return oracle. -/
-theorem runtime_apply_cdr_first_return_goal {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_cdr_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest value other environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.cdr)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest))
@@ -58,7 +58,7 @@ theorem runtime_apply_cdr_first_return_goal {semantic : RuntimeEvalState} {limit
 /-- Complete CDR base case: constructive actual first-return existence and
 full correctness of every admitted actual first return under the same common
 initial entry, invariant and resource conditions. -/
-theorem runtime_apply_cdr_first_return_refines {semantic : RuntimeEvalState} {limit reserve symbol : Nat}
+theorem runtime_apply_cdr_first_return_refines {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve symbol : Nat}
     {arguments first rest value other environment : Ptr}
     (kind : AssemblyLisp.builtinKind symbol=.cdr)
     (cell : AssemblyLisp.fetch semantic.eval arguments=some (first,rest))

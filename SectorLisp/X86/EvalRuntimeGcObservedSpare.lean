@@ -12,7 +12,7 @@ derived copy is aligned by core_trace_exact; arbitrary observed first return
 then supplies the same actual endpoint. Full spare representation is thus
 proved at the observed state, without a matching count/state or successful
 copy premise. All local stack, capacity and old-field conditions are explicit. -/
-theorem eval_runtime_application_gc_observed_spare {input current : RuntimeEvalState}
+theorem eval_runtime_application_gc_observed_spare {input current : AssemblyConcrete.RuntimeEvalState}
     {before st actual : State} {limit count : Nat} {root environment : Ptr} {v : Value}
     {after : BiosWorld} {events : List BiosEvent}
     (pre : EvalApplicationGcPre input.eval current.eval before st root environment)
@@ -68,7 +68,7 @@ theorem eval_runtime_application_gc_observed_spare {input current : RuntimeEvalS
 observed GC result. Its heap, next frontier and relocated root are obtained by
 functional-copy identity. Arbitrary actual count/world/events remain inputs;
 full original caller post, names/spare and exact silent cost are conclusions. -/
-theorem eval_runtime_application_gc_car_first_observed_spare {input current : RuntimeEvalState}
+theorem eval_runtime_application_gc_car_first_observed_spare {input current : AssemblyConcrete.RuntimeEvalState}
     {before st actual : State} {limit count outputNext : Nat} {root environment outputRoot : Ptr}
     {outputHeap : Heap} {v : Value} {after : BiosWorld} {events : List BiosEvent}
     (profile : AssemblyLisp.CarFirstHeapCollect input.eval.data.next current.eval.data.heap
