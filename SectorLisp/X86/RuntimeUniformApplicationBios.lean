@@ -12,7 +12,8 @@ private theorem uniform_application_eight (word : Word) :
     word-2-2-2-2=word-BitVec.ofNat 16 8 := by
   apply BitVec.eq_of_toNat_eq
   have bound := word.isLt
-  simp only [BitVec.toNat_sub,BitVec.toNat_ofNat]
+  have two : (2 : Word).toNat=2 := by decide
+  simp only [BitVec.toNat_sub,BitVec.toNat_ofNat,two]
   omega
 
 /-- A typed actual application prefix supplies uniform Evlis223 input.
