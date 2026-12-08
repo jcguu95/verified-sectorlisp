@@ -1076,6 +1076,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EvalGcPadding.olean": "623836876fb0c79f5ae095d045e30da6d31e472c16005f40bf10a5830ea36387",
     ".lake/build/lib/lean/SectorLisp/X86/EvalGcPaddingStackPrefix.olean": "1ac1eacceef7b9d89c6f990f0adca720ae02237509c64e78ee5bf44011d2c9dd",
     ".lake/build/lib/lean/SectorLisp/X86/EvalGcProcedureBudget.olean": "60244bbf42232b42abe8b99f9618e8acd4ab7e6edbae0cb503c255f3ff5d4f64",
+    ".lake/build/lib/lean/SectorLisp/X86/EvalGcProcedureFirstReturn.olean": "82c3f176289bee0b49f450a0afc8cef5940e8c5a5c52f92de9794e7dc27bc24e",
     ".lake/build/lib/lean/SectorLisp/X86/EvalGcProcedurePost.olean": "60204e12296d90e92207cdadd4b4fe7c46cc09535c2dcf749dbfd04a5e3f0f31",
     ".lake/build/lib/lean/SectorLisp/X86/EvalGcTail.olean": "88542069968960fc4a003f01f46580e65d6c4b58506882376666a97f5a9acd89",
     ".lake/build/lib/lean/SectorLisp/X86/EvalGcTailBudget.olean": "187b2e8e8b059865b467826a2740b0a7e03ac247a0b4542db9b4897e3aab43bf",
