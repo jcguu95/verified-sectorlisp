@@ -38,7 +38,7 @@ theorem gc_stop_stack_prefix {st : State} (loaded : RuntimeCodeLoaded st) (entry
     change (gcStop2 st).regs .sp=st.regs .sp
     exact sp2
   exact .succ (Nat.le_refl _) s0
-    (.succ (by change ((gcStop1 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp1]) s1 (.succ (by change ((gcStop2 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp2]) s2 (.succ (by change ((gcStop3 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp3]) s3 (.zero _))))
+    (.succ (by change ((gcStop1 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp1]; exact Nat.le_refl _) s1 (.succ (by change ((gcStop2 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp2]; exact Nat.le_refl _) s2 (.succ (by change ((gcStop3 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp3]; exact Nat.le_refl _) s3 (.zero _))))
 
 
 /-- The real five-instruction car-call prefix bounds every instruction input
@@ -122,8 +122,8 @@ theorem gc_enter_stack_prefix {st : State} {h : Heap} {mark base next : Nat}
       change (gcEnter2 st).regs .sp-2=st.regs .sp-2
       rw [sp2]
     exact .succ (Nat.le_refl _) (step_runtime_loaded loaded 304 entry (by decide) gc_window_cmp)
-      (.succ (by change ((gcEnter1 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp1]) (step_runtime_loaded code1 306 ip1 (by decide) gc_window_jb)
-        (.succ (by change ((gcEnter2 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp2]) (step_runtime_loaded code2 308 ip2 (by decide) gc_window_push_cdr)
+      (.succ (by change ((gcEnter1 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp1]; exact Nat.le_refl _) (step_runtime_loaded code1 306 ip1 (by decide) gc_window_jb)
+        (.succ (by change ((gcEnter2 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp2]; exact Nat.le_refl _) (step_runtime_loaded code2 308 ip2 (by decide) gc_window_push_cdr)
           (.succ (by change ((gcEnter3 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp3,spNat]; omega) (step_runtime_loaded code3 310 ip3 (by decide) gc_window_car)
             (.succ (by change ((gcEnter4 st).regs .sp).toNat ≤ (st.regs .sp).toNat; rw [sp4,spNat]; omega) (step_runtime_loaded code4 312 ip4 (by decide) gc_window_call_car)
               (.zero _)))))
