@@ -10,7 +10,7 @@ set_option maxHeartbeats 80000000
 entry and semantic invariant as the universal observed-return half. An actual
 first operational return, full representation, exact events/world and both
 execution models must be produced, not assumed as input. -/
-def RuntimeEvalFirstReturnGoal (input output : RuntimeEvalState) (limit reserve : Nat)
+def RuntimeEvalFirstReturnGoal (input output : AssemblyConcrete.RuntimeEvalState) (limit reserve : Nat)
     (expression environment result : Ptr) (events : List BiosEvent) : Prop :=
   ∀ before : State, RuntimeEvalEntry input before limit reserve expression environment →
     RuntimeRecursiveInvariant input →
@@ -25,7 +25,7 @@ def RuntimeEvalFirstReturnGoal (input output : RuntimeEvalState) (limit reserve 
 any observed-return oracle. Arbitrary TEST AF is allowed by the model; false
 is selected only to construct the existence witness. The backward theorem
 then proves its actual first-return count is three and supplies the full post. -/
-theorem runtime_eval_nil_first_return {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_eval_nil_first_return {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {environment : Ptr} {before : State}
     (parent : RuntimeEvalEntry semantic before limit reserve (.atom 0) environment)
     (invariant : RuntimeRecursiveInvariant semantic) :
@@ -55,7 +55,7 @@ theorem runtime_eval_nil_first_return {semantic : RuntimeEvalState} {limit reser
   exact ⟨actual,first,post,rep,actualCpu,actualBios⟩
 
 /-- NIL supplies the general existence target for every common initial entry. -/
-theorem runtime_eval_nil_first_return_goal {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_eval_nil_first_return_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {environment : Ptr} :
     RuntimeEvalFirstReturnGoal semantic semantic limit reserve (.atom 0) environment (.atom 0) [] := by
   intro before parent invariant
@@ -65,7 +65,7 @@ theorem runtime_eval_nil_first_return_goal {semantic : RuntimeEvalState} {limit 
 /-- Both halves of the NIL base case: a real first return exists, and every
 admitted actual first return satisfies the same complete Lisp contract.
 Neither firmware success nor a recursive machine completion is a premise. -/
-theorem runtime_eval_nil_first_return_refines {semantic : RuntimeEvalState} {limit reserve : Nat}
+theorem runtime_eval_nil_first_return_refines {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat}
     {environment : Ptr} :
     RuntimeEvalFirstReturnGoal semantic semantic limit reserve (.atom 0) environment (.atom 0) [] ∧
       RuntimeEvalObservedGoal semantic semantic limit reserve (.atom 0) environment (.atom 0) [] := by
