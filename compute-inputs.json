@@ -1098,6 +1098,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EvalRuntimeApplicationHeapBios.olean": "69d2b65ca36423c4b3e296843588271a3c8eae93aeb83b2a2b64e52f23572779",
     ".lake/build/lib/lean/SectorLisp/X86/EvalRuntimeBaseBios.olean": "663e72a5e575c77e9644f81d761957ac9cb405445ad9f7c377f7cd1d62ec3b50",
     ".lake/build/lib/lean/SectorLisp/X86/EvalRuntimeCondBios.olean": "4c1b6cecbc5c55732307535baaafbdeb6f2ff84bf30cdb79b171c9f8935198ce",
+    ".lake/build/lib/lean/SectorLisp/X86/EvalRuntimeGcObservedSpare.olean": "e9a2f62e5fa8cd5720c4d2a9fa29be4eb33c7bf7ff3cae5275b9b383bc190d0d",
     ".lake/build/lib/lean/SectorLisp/X86/EvalRuntimeGcSpareBios.olean": "4d2adc932a50e2fe072cf36dc67b69795aa2cf5894c2a6bdffded26a74b85068",
     ".lake/build/lib/lean/SectorLisp/X86/EvalSymbolObservedEntry.olean": "dc30d3b38be8d9380b9c372c75ecfe351e3666828a828f75e7ee3142cb0f1d3c",
     ".lake/build/lib/lean/SectorLisp/X86/EvalSymbolObservedFirstReturn.olean": "53c782dd76c77bbf7b25b316a44fd30986e6d2ef18387d651aafc405e0ef2bde",
