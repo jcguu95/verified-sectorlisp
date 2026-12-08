@@ -99,7 +99,9 @@ theorem evcon_skipped_bounded_until {halt : State → Prop} {ceiling count : Nat
   obtain ⟨auxiliary,skipCount,dispatchCost,dispatchTail,dispatchCode,frame⟩ :=
     evcon_return_dispatch_bounded_until code entry upper bounded excluded observed
   have skipEntry : (evconReturnDispatch auxiliary before).ip=388 := by
-    simpa only [if_pos nil] using evcon_return_ip entry auxiliary
+    have encoded : (evconReturnDispatch auxiliary before).ip=BitVec.ofNat 16 388 := by
+      simpa only [if_pos nil] using evcon_return_ip entry auxiliary
+    exact encoded.trans (by decide)
   have skipNat : ((evconReturnDispatch auxiliary before).regs .sp).toNat=(before.regs .sp).toNat+2 := by
     rw [frame.stack]
     simp only [BitVec.toNat_add,show (2 : Word).toNat=2 from by decide]

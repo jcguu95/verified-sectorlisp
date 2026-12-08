@@ -41,7 +41,7 @@ theorem runtime_evlis_observed_tail_return
       EvlisTailPre middle.eval headReturned (evlisTailPrep3 headReturned) tail value ∧
       RuntimeEvlisEntry middle (evlisTailPrep3 headReturned) limit tailReserve tail environment := by
   obtain ⟨suffixCount,prefixCost,suffix,setup,childEntry⟩ := runtime_evlis_observed_tail_entry
-    parent headRun headPost headRep (le_refl _) (fun current below crossed => by omega) observed
+    parent headRun headPost headRep (Nat.le_refl _) (fun current below crossed => by omega) observed
   have bounds := AssemblyConcrete.evlis_stack_reserve_bounds headReserve tailReserve
   have floor := runtime_stack_room_prefix_floor parent.room (used := 4) (by omega)
   have returnedNat : (headReturned.regs .sp).toNat=(before.regs .sp).toNat-2 := by

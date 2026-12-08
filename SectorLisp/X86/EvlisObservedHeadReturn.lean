@@ -38,7 +38,7 @@ theorem runtime_evlis_observed_head_return {input middle : AssemblyConcrete.Runt
       RuntimeEvalEntry input (evlisPrep3 (evlisDispatch auxiliary before)) limit headReserve head environment ∧
       EvlisControlFrame before (evlisDispatch auxiliary before) ∧ (evlisDispatch auxiliary before).ip=227 := by
   obtain ⟨auxiliary,suffixCount,prefixCost,suffix,setup,childEntry,dispatchIp⟩ :=
-    runtime_evlis_observed_head_entry parent itemsCell nonNil (le_refl _)
+    runtime_evlis_observed_head_entry parent itemsCell nonNil (Nat.le_refl _)
       (fun current below crossed => by omega) observed
   have frame := evlis_dispatch_frame auxiliary before
   have dispatchSp := congrFun frame.registers .sp
