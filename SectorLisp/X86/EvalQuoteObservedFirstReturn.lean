@@ -138,7 +138,7 @@ theorem eval_quote_observed_first_return {semantic : AssemblyLisp.EvalState}
 /-- QUOTE discharges the uniform Eval observed goal: complete actual caller
 return/old heap/names/cache/spare RAM, exact empty events and unchanged world.
 Both typed fetches are semantic premises; no machine output oracle is used. -/
-theorem runtime_eval_quote_observed_goal {semantic : RuntimeEvalState} {limit reserve address : Nat}
+theorem runtime_eval_quote_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve address : Nat}
     {arguments value rest environment : Ptr}
     (cell : AssemblyLisp.fetch semantic.eval (.cell address)=some (.atom 12,arguments))
     (argumentCell : AssemblyLisp.fetch semantic.eval arguments=some (value,rest)) :
