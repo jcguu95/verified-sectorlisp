@@ -54,7 +54,9 @@ theorem runtime_evlis_observed_tail_return
     have lower := floor.1
     omega
   have calledNat : ((evlisTailPrep3 headReturned).regs .sp).toNat=(before.regs .sp).toNat-4 := by
-    rw [setup.stack,word_decrement_toNat (headReturned.regs .sp) 2 (by omega),returnedNat]
+    rw [setup.stack]
+    change (headReturned.regs .sp - BitVec.ofNat 16 2).toNat = (before.regs .sp).toNat - 4
+    rw [word_decrement_toNat (headReturned.regs .sp) 2 (by omega),returnedNat]
     omega
   have endpoint : ((evlisTailPrep3 headReturned).regs .sp).toNat<(actual.regs .sp).toNat := by
     have crossed := bios_until_stopped observed
