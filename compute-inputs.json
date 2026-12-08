@@ -957,6 +957,7 @@
     ".lake/build/lib/lean/SectorLisp/WordRefinement.olean": "9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyAnonymousProcedure.olean": "79f6307db6dd0c0f1e8fddcda270317f22d2bed11beb3f18d120e8f8dd3047ee",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyAtom.olean": "cefb57d03e4283368ae5fec5eb7f7d9b921df6d32a89442b8e9abbf6bb4bef2f",
+    ".lake/build/lib/lean/SectorLisp/X86/ApplyAtomObservedFirstReturn.olean": "1188e13019c0239cddd833865fa08bc6514def519a2b43690c6e765e503b2f4b",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyBodyEntry.olean": "a921a38a3782356026e134e77167c457b312e3fbbe4fe2128944ff94b42671a0",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyBuiltinUntilEntry.olean": "c3b59c74e978049fa771c093546148bdf30387971d59b43b0bc7aa99a8e08371",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyCar.olean": "ea571aeb31bfea0e3fc867804757326a28313b99074161e0b1a0115825407575",
