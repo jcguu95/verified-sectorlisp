@@ -76,7 +76,7 @@ theorem evlis_nil_observed_first_return {count : Nat} {before actual : State}
     rw [valueSp]
   have crossed : (before.regs .sp).toNat<((evlisNil2 auxiliary before).regs .sp).toNat := by
     rw [sp]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    change (before.regs .sp).toNat < ((before.regs .sp).toNat+2)%65536
     have noWrap : (before.regs .sp).toNat+2<65536 := by omega
     rw [Nat.mod_eq_of_lt noWrap]
     omega
@@ -90,10 +90,10 @@ theorem evlis_nil_observed_first_return {count : Nat} {before actual : State}
 /-- The uniform NIL Evlis goal keeps the complete caller contract, original
 heap, names, cache and inclusive spare byte interval for every actual return.
 Resources come solely from the common initial entry; no machine IH/firmware. -/
-theorem runtime_evlis_nil_observed_goal {semantic : RuntimeEvalState} {limit reserve : Nat} {environment : Ptr} :
+theorem runtime_evlis_nil_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat} {environment : Ptr} :
     RuntimeEvlisObservedGoal semantic semantic limit reserve (.atom 0) environment (.atom 0) [] := by
   intro before parent invariant count actual next actualEvents observed
-  have nil : before.regs .di=0 := by simpa only [encodePtr] using parent.argumentsWord
+  have nil : before.regs .di=0 := parent.argumentsWord.trans (by decide)
   obtain ⟨auxiliary,countSame,stateSame,worldSame,eventsEmpty,steps,bios⟩ :=
     evlis_nil_observed_first_return parent.code parent.entry nil parent.room.upper observed
   have post := evlis_nil_procedure_post parent.representation.runtime.evaluation parent.code nil auxiliary

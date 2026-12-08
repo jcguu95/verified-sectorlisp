@@ -291,7 +291,7 @@
     "SectorLisp/X86/EvlisHeadBridge.lean": "9576f443e5e5147c8c027691787ee4b5fdfb3fc74f680ebc318f5cd66b608a7d",
     "SectorLisp/X86/EvlisMachine.lean": "b3a844b917cc4b57f05f815d7cddd0fcf6eb99a003c2e2d3bdc90076a10adb59",
     "SectorLisp/X86/EvlisNil.lean": "39860b5a377f504766bad41aae24ec0f127776d84d1376107e4cee4449edef70",
-    "SectorLisp/X86/EvlisNilObservedFirstReturn.lean": "aa0884e758816c59fdd1d79d8c67ea849fa0b39a32fdf530ab2ebadff169a205",
+    "SectorLisp/X86/EvlisNilObservedFirstReturn.lean": "769ec8fe3342d4ef689bb56f0fa000d6a38297e41477b59a197c4ba178900438",
     "SectorLisp/X86/EvlisNilWorld.lean": "0d9beb03d17fffd7f6ae2ced1b8783d578f7e40d00958429b24c87d902b58846",
     "SectorLisp/X86/EvlisNonemptyProcedure.lean": "df874102dc1f305699f39d7414d335dffbfc33fce5ee8911377a91869c3cb664",
     "SectorLisp/X86/EvlisObservedHeadEntry.lean": "003a866925c5b549ce32ee0ecc3451076f8e500f8b5010723596f7aa125dfbc7",
