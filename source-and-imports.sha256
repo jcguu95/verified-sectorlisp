@@ -992,6 +992,7 @@ a539d1ed4b0616d00f1ec217c883da184f6a00fc5bbe385661d036c2613c7954  .lake/build/li
 f9c9bc58df0f34f264b600b3780837739b6d55c96418d19948956923923bdc08  .lake/build/lib/lean/SectorLisp/X86/BiosExecutionUntilInversion.olean
 7138f0ba9cb64d09d217d629721c9c3a655e346330188cd4097db0ef24e93920  .lake/build/lib/lean/SectorLisp/X86/BiosFirmwarePrefix.olean
 b0d996e97af5c5e3f0186b42ed87e82cfdb55f990132c3f0b43973e1f311a700  .lake/build/lib/lean/SectorLisp/X86/BiosFirmwareWitness.olean
+31a447357450b64d111f3e9d0c3e8ec48041d664b1a997746d4a615997fdb355  .lake/build/lib/lean/SectorLisp/X86/BiosFullFirstStopExact.olean
 34e548b3e910d530184ad94eeacf3f2ab0052ab0b042cd4965fbe6b270b66a1f  .lake/build/lib/lean/SectorLisp/X86/BiosReturn.olean
 426e0347058be3b47e9314eeb94206a2072512714d92757a67562d886d9a455e  .lake/build/lib/lean/SectorLisp/X86/BiosUntilFullCpuHead.olean
 fd9314c3eab470bd46c9932c8ab56cf53eba80d461707e3dcfa323e52cc7c787  .lake/build/lib/lean/SectorLisp/X86/BuiltinApplyFrame.olean
