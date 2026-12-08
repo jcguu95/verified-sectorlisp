@@ -98,7 +98,7 @@
     "SectorLisp/WordProcedures.lean": "a88a75ec96f3eb93badd0d0b15981d2ad0c41865f93063c6881f14ca9c7c37c7",
     "SectorLisp/WordRefinement.lean": "977c15252f8153bfb999099db40df0c8a342f14be6cc0de206cf45a23e13d48c",
     "SectorLisp/X86/AdmittedCpuGcLeafKernelCheck.lean": "6405ffd6366470c743efd6fd58f43f3e8ae0be80f79bb3cb23e664b98da2cb03",
-    "SectorLisp/X86/AdmittedGcFiniteKernelCheck.lean": "5bc42925c94994751d9699ca42160c1580fb1869e721399153b0da856bbc126a",
+    "SectorLisp/X86/AdmittedGcFiniteKernelCheck.lean": "3f9e3cac1fec8e9053c58c0b10c235e920d06d5d514810a40667808bba6a154d",
     "SectorLisp/X86/AdmittedSpCutKernelCheck.lean": "69890ba942f0770a21f3953d67b15d1dc992ab6e51a90bc0b21e7f714047d681",
     "SectorLisp/X86/AdmittedTraceCutKernelCheck.lean": "fccc8bd0c7f52d4899153085687d3287435bd082615cfdc96f875f927815f46a",
     "SectorLisp/X86/ApplyAnonymousBios.lean": "1f40715959214fb2da22e01cf88daf7c2bf225acbdafbd7c7ee021eaf2e59e86",

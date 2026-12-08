@@ -659,6 +659,8 @@ theorem admitted_gc_stop_four_cpu_prefix {Protected : Address → Prop}
       4 st (gcStop4 st) world world [] ∧
     Steps 4 st (gcStop4 st) ∧ RuntimeCore.Steps 4 st (gcStop4 st) ∧
     (gcStop4 st).memory=st.memory ∧ (gcStop4 st).regs .sp=st.regs .sp+2 := by
+  have core : SectorLisp.X86.Steps 4 st (gcStop4 st) :=
+    gc_stop_runtime_steps (st := st) loaded entry old
   have taken := gcStop2_taken old
   have ip1 : (gcStop1 st).ip = 306 := by change st.ip + 2 = 306; rw [entry]; rfl
   have ip2 : (gcStop2 st).ip = 249 := by
@@ -729,8 +731,6 @@ theorem admitted_gc_stop_four_cpu_prefix {Protected : Address → Prop}
   have stack : (gcStop4 st).regs .sp=st.regs .sp+2 := by
     change (gcStop3 st).regs .sp+2=st.regs .sp+2
     rw [sp3]
-  have core : SectorLisp.X86.Steps 4 st (gcStop4 st) :=
-    .succ s0 (.succ s1 (.succ s2 (.succ s3 (.zero _))))
   refine And.intro actualPrefix ?_
   refine And.intro core ?_
   refine And.intro runtime ?_
