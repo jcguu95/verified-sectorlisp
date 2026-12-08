@@ -50,7 +50,7 @@ theorem runtime_eval_application_observed_evlis_return {policy : AssemblyConcret
       RuntimeEvlisEntry input (evalApplicationPrep4 (evalCondRun auxiliary before))
         limit evlisReserve arguments environment := by
   obtain ⟨auxiliary,suffixCount,prefixCost,suffix,dispatchPost,setup,childEntry⟩ :=
-    runtime_eval_application_observed_evlis_entry parent cell notQuote notCond (le_refl _)
+    runtime_eval_application_observed_evlis_entry parent cell notQuote notCond (Nat.le_refl _)
       (fun machine below crossed => by omega) observed
   have dispatchParent := runtime_application_call_pre_of_dispatch parent dispatchPost
   have bounds := AssemblyConcrete.application_stack_reserve_bounds policy current result evlisReserve applyReserve
