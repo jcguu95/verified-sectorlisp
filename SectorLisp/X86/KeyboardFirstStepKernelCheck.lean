@@ -83,11 +83,11 @@ theorem handler_first_inc_actual {entered : State}
     HandlerCodeLoaded (firstIncState auxiliary entered).memory := by
   have consumed := handler_site_fetch_prefix loaded cs .inc_sp_0 entry
   change (fetch entered).take 1=[0x44] at consumed
-  have prefix : ∀ suffix : List Nat,
+  have decodedPrefix : ∀ suffix : List Nat,
       RuntimeCore.decode ([0x44]++suffix)=some (.base (.incWord .sp),1) := by
     intro suffix
     cases suffix <;> rfl
-  have decoded := prefix ((fetch entered).drop 1)
+  have decoded := decodedPrefix ((fetch entered).drop 1)
   rw [← consumed,List.take_append_drop] at decoded
   have runtime : RuntimeCore.Step entered (firstIncState auxiliary entered) := by
     refine ⟨auxiliary,?_⟩
@@ -140,7 +140,7 @@ theorem handler_segment_address_nat (offset : Word) :
     (physical keyboardSegment offset).toNat =
         (16*keyboardSegment.toNat + offset.toNat) % 1048576 := by rfl
     _ = 16*keyboardSegment.toNat + offset.toNat := Nat.mod_eq_of_lt sumBound
-    _ = 196608 + offset.toNat := by rw [segmentNat]; omega
+    _ = 196608 + offset.toNat := by rw [segmentNat]
 
 private theorem handler_code_point_nat (index : Nat) (inside : index < 48) :
     (physical keyboardSegment (BitVec.ofNat 16 index)).toNat = 196608 + index := by
