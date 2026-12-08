@@ -346,7 +346,7 @@ private theorem store_low {st : State} (layout : InterruptLayout st)
   have lower := layout.lower
   have upper := layout.upper
   apply write16_interval_frame
-    (lower := 31744+((st.regs .sp).toNat-6)) (upper := 31744+(st.regs .sp).toNat)
+    (lower := 31744+((st.regs .sp).toNat-6)) (upper := 31744+(st.regs .sp).toNat+2)
   · rw [slot]; omega
   · rw [slot]; omega
   · rw [slot]; omega
@@ -461,7 +461,8 @@ theorem compatible_print_local_witness (st : State) (world : BiosWorld)
     · rw [saved]; exact congrArg (fun f : Flags => f.direction) valid
     · rw [saved]; exact congrArg (fun f : Flags => f.interrupt) valid
     · rw [saved]; exact congrArg (fun f : Flags => f.trap) valid
-    · intro point protected; rfl
+    · intro point protectedByte
+      rfl
   have function : readByteReg entered .ah=BitVec.ofNat 8 14 := by
     change readByteReg before .ah=BitVec.ofNat 8 14
     exact frame.1
@@ -485,9 +486,9 @@ def PrintProtected (point : Address) : Prop :=
   point=BitVec.ofNat 20 66 ∨ point=BitVec.ofNat 20 67 ∨
   point=BitVec.ofNat 20 131072
 
-theorem print_protected_outside (point : Address) (protected : PrintProtected point) :
+theorem print_protected_outside (point : Address) (protectedByte : PrintProtected point) :
     point.toNat<31744 ∨ 97280≤point.toNat := by
-  rcases protected with same | same | same | same | same <;> subst point <;> decide
+  rcases protectedByte with same | same | same | same | same <;> subst point <;> decide
 
 /-- The world argument is ignored by this five-byte predicate. This proves
 transport only under the independently supplied exact protected-byte frame. -/
@@ -510,8 +511,8 @@ theorem print_compatible_guarded_transport :
   refine ⟨print_protected_outside,?_,?_⟩
   · intro before out world compatible actualStep outside
     have bytes : FirmwareByteFrame PrintProtected before out := by
-      intro point protected
-      exact outside point (print_protected_outside point protected)
+      intro point protectedByte
+      exact outside point (print_protected_outside point protectedByte)
     exact print_compatible_of_protected_frame compatible bytes
   · intro count before out world after event compatible layout actualCall bytes
     exact print_compatible_of_protected_frame compatible bytes
@@ -547,10 +548,10 @@ theorem compatible_interrupt_iret_protected_frame {before : State}
     (layout : InterruptLayout before) (image : Word) :
     FirmwareByteFrame PrintProtected before
       (iretData (interruptData before (BitVec.ofNat 8 16) 2 image)) := by
-  intro point protected
+  intro point protectedByte
   change (interruptData before (BitVec.ofNat 8 16) 2 image).memory point=before.memory point
   apply interrupt_byte_frame layout (BitVec.ofNat 8 16) 2 image
-  rcases print_protected_outside point protected with low | high
+  rcases print_protected_outside point protectedByte with low | high
   · exact Or.inl (by omega)
   · have upper := layout.upper
     exact Or.inr (by omega)
@@ -592,7 +593,8 @@ theorem compatible_print_admitted_call (st : State) (world : BiosWorld)
     · rw [saved]; exact congrArg (fun f : Flags => f.direction) valid
     · rw [saved]; exact congrArg (fun f : Flags => f.interrupt) valid
     · rw [saved]; exact congrArg (fun f : Flags => f.trap) valid
-    · intro point protected; rfl
+    · intro point protectedByte
+      rfl
   have function : readByteReg entered .ah=BitVec.ofNat 8 14 := by
     change readByteReg before .ah=BitVec.ofNat 8 14
     exact frame.1
@@ -675,15 +677,12 @@ theorem concrete_code_disjoint (offset : Nat) (bounded : offset<471) :
   have pointNat : (physical 0x7c0 (BitVec.ofNat 16 offset)).toNat=31744+offset := by
     rw [physical_boot_toNat,offsetNat]
   refine ⟨?_,?_,?_⟩
-  · dsimp only
-    rw [pointNat]
+  · rw [pointNat]
     omega
-  · dsimp only
-    rw [pointNat]
+  · rw [pointNat]
     omega
-  · dsimp only
-    intro protected
-    have outside := print_protected_outside _ protected
+  · intro protectedByte
+    have outside := print_protected_outside _ protectedByte
     rw [pointNat] at outside
     omega
 
@@ -708,7 +707,9 @@ theorem concrete_runtime_code : RuntimeCodeLoaded concreteState := by
   exact Nat.mod_eq_of_lt (concrete_binary_byte_bound offset)
 
 /-- Only finite closed byte equalities use decide. -/
-theorem concrete_memory_protected : PrintHandlerCompatible concreteMemory := by decide
+theorem concrete_memory_protected : PrintHandlerCompatible concreteMemory := by
+  unfold PrintHandlerCompatible
+  decide
 
 theorem concrete_print_compatible (world : BiosWorld) : PrintCompatible concreteState world := by
   change PrintHandlerCompatible concreteMemory
