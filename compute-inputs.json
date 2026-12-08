@@ -1597,6 +1597,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/ResolveDispatch.olean": "27deb41b55faf4871015f0203f47a422c6f7e9c4bde4c9c82f7a70db1e880b55",
     ".lake/build/lib/lean/SectorLisp/X86/ResolveFrames.olean": "f356fe9804fc782d9d02bbbf14f3c4ae15549400ed0db3051c72d40b410cb118",
     ".lake/build/lib/lean/SectorLisp/X86/ResolvePrelude.olean": "0c8b5f62e327a9548cde8d9fb1599accb9428b1d193ecc69fcc4a38904f0a4cf",
+    ".lake/build/lib/lean/SectorLisp/X86/RuntimeAtomFirstReturnRefinement.olean": "a826b1167d144d111cb0144c57aea40ffdf55ef93f28f5c721ddff8b6e9c23a1",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeBudgetResources.olean": "f7a85c5be1cce344023a7b86f70ea59e4f74338211deb346ee7d103d10edacd6",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeCallEntry.olean": "f9a023d804daa4f8a789456698aa48245b03d499b7b308e473abda240d5dd469",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeCarFirstReturnRefinement.olean": "103f5e237b32329611f9e0aff4093f8105ce07b1162dbc87f7e9dbea6533164c",
