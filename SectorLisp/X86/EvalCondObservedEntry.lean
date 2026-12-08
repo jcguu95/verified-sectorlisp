@@ -8,9 +8,12 @@ set_option maxRecDepth 32768
 set_option maxHeartbeats 80000000
 
 private theorem observed_cond_first_frame (before : State) : EvalReadOnly before (evalCond1 before) := by
+  have genericFrame : ∀ target : Word, EvalReadOnly before (setIp before target) := by
+    intro target
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
   unfold evalCond1
   simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  split <;> exact genericFrame _
 
 private theorem observed_cond_ips {st : State} (entry : st.ip = 422) (notQuote : st.flags.zero = false)
     (operatorWord : st.regs .ax = BitVec.ofNat 16 18) :
@@ -123,7 +126,7 @@ theorem eval_cond_bounded_until {halt : State → Prop} {ceiling count address :
 /-- The actual conditional entry frame transports the complete uniform
 representation, original environment and all RAM/stack conditions to Evcon.
 This is a tail transfer at unchanged SP, so it consumes no extra stack reserve. -/
-theorem runtime_evcon_entry_of_cond {input : RuntimeEvalState} {before child : State}
+theorem runtime_evcon_entry_of_cond {input : AssemblyConcrete.RuntimeEvalState} {before child : State}
     {limit reserve address : Nat} {clauses environment : Ptr}
     (parent : RuntimeEvalEntry input before limit reserve (.cell address) environment)
     (post : EvalCondEntryPost input.eval before child clauses) :
@@ -141,7 +144,7 @@ induction hypothesis. Actual arbitrary first return derives its own dispatch,
 child entry and guarded remainder; the original complete caller post and
 exact events/world are then recovered. The Evcon IH is explicit and must be
 discharged by the full mutual recursor, not supplied as a machine endpoint. -/
-theorem runtime_eval_cond_observed_goal_of_evcon {input output : RuntimeEvalState}
+theorem runtime_eval_cond_observed_goal_of_evcon {input output : AssemblyConcrete.RuntimeEvalState}
     {limit reserve address : Nat} {clauses environment result : Ptr} {events : List BiosEvent}
     (cell : AssemblyLisp.fetch input.eval (.cell address)=some (.atom 18,clauses))
     (evcon : RuntimeEvconObservedGoal input output limit reserve clauses environment result events) :
