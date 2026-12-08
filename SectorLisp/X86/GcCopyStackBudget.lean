@@ -265,10 +265,10 @@ theorem gc_machine_value_stack_budget {src : Heap} {mark base : Nat} {p : Ptr} {
   have stage := initial_stagedHeap heap order
   obtain ⟨r, copied, lower, upper, fresh⟩ := copy_complete value
     (stagedHeap_freshFrom stage) order (show v.depth < v.depth+1 from by omega)
-  obtain ⟨out, steps, post, cost, prefix⟩ := gc_machine_copy_stack_budget heap.children
+  obtain ⟨out, steps, post, cost, stackPrefix⟩ := gc_machine_copy_stack_budget heap.children
     (heapOrdered_oldClosed ordered mark) copied (fun _ _ => rfl)
     stage loaded entry env root bound stack stackUpper (by omega)
-  exact ⟨r, out, steps, copied, post, lower, upper, cost, prefix⟩
+  exact ⟨r, out, steps, copied, post, lower, upper, cost, stackPrefix⟩
 
 /-- A represented finite value and the original heap/resources/code/ABI
 produce the full recursive copier's first-SP-return contract. Successful copy
@@ -295,15 +295,16 @@ theorem gc_machine_value_first_sp_return {src : Heap} {mark base : Nat} {p : Ptr
           observedCount st actual world after events →
         observedCount=steps ∧ actual=out ∧ after=world ∧ events=[] ∧
           GcPost st actual mark base base (v.depth+1) r observedCount) := by
-  obtain ⟨r,out,steps,copied,post,lower,upper,cost,prefix⟩ :=
+  obtain ⟨r,out,steps,copied,post,lower,upper,cost,stackPrefix⟩ :=
     gc_machine_value_stack_budget heap ordered value order loaded entry env root bound stack stackUpper capacity
   have outSp : (out.regs .sp).toNat=(st.regs .sp).toNat+2 := by
     rw [post.sp]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_add,two]
     omega
   have crossed : (st.regs .sp).toNat<(out.regs .sp).toNat := by rw [outSp]; omega
-  obtain ⟨reference,allObserved⟩ := prefix.firstSpReturn crossed world
-  refine ⟨r,out,steps,copied,post,lower,upper,cost,prefix,reference,?_⟩
+  obtain ⟨reference,allObserved⟩ := stackPrefix.firstSpReturn crossed world
+  refine ⟨r,out,steps,copied,post,lower,upper,cost,stackPrefix,reference,?_⟩
   intro observedCount actual after events observed
   obtain ⟨countSame,stateSame,worldSame,eventsSame⟩ := allObserved observedCount actual after events observed
   cases countSame
