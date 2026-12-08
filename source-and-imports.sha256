@@ -1260,6 +1260,7 @@ b63ffaebe43dd8086a979fc7b9c41ee9fcab30d32ffc96163ffd1067959ead70  .lake/build/li
 e6e0143a9fd90f1a59946aa50c9619799a4b3983ab09497f5e34b297d8132450  .lake/build/lib/lean/SectorLisp/X86/PrintListClose.olean
 0e99e75f9204348f85ae6133fe6c2e472de0012bd4cff661b26051700a40c32d  .lake/build/lib/lean/SectorLisp/X86/PrintListCloseObserved.olean
 f9c3e4ce8981623866134420b883093299db2c52592e98d4113ea12baa499553  .lake/build/lib/lean/SectorLisp/X86/PrintListConsCompletion.olean
+de5f6687e1304bc200ca13429d0ae8501bcb39126c2bb41c387ae430c21a2cf0  .lake/build/lib/lean/SectorLisp/X86/PrintListConsObserved.olean
 c6ee5d0924520e6533a49004e1ee72b97621dda61b78aaa86fb9f56ffbd851e5  .lake/build/lib/lean/SectorLisp/X86/PrintListDottedCompletion.olean
 f1dc696e7945e8bcf7b558b5a1ff8078c3c4f28d3ec60d6c21831dfb649c95d8  .lake/build/lib/lean/SectorLisp/X86/PrintListHeadCompose.olean
 676b68cce5b289d627b70c6000668d560cc7fc764dea3cdef3c604a521a148a3  .lake/build/lib/lean/SectorLisp/X86/PrintListHeadPrelude.olean
