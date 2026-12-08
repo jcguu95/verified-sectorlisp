@@ -1024,6 +1024,7 @@ f5d24d07d17d328ce7f912c9ef94888321327f495751a67943af11bb0a8ebf3c  .lake/build/li
 38631b1630b1862c91d7a1a6839e78e417be7c3a2f662a1065fb2d3af58caad6  .lake/build/lib/lean/SectorLisp/X86/ConsObservedFirstReturn.olean
 39f832d84bccdee2cf62355fe1673b03b2fd5547ac298d009bdb99456e8e1613  .lake/build/lib/lean/SectorLisp/X86/ConsSymbolScan.olean
 5c0f04437e05552b0862bbf7ca91c79cc977b4e10f295660b569b72284661651  .lake/build/lib/lean/SectorLisp/X86/ConsUntilCallerReturn.olean
+71592f7e3ec788f9ce9756c586766ec468e642dd6ffb2bab1d4f8acc93a729ab  .lake/build/lib/lean/SectorLisp/X86/ContextualCpuFrameKernelCheck.olean
 bf933bb827c7b692bfadf2ff51b44742f0441c4179c38a784873be07aba13527  .lake/build/lib/lean/SectorLisp/X86/ContextualFirmwareKernelCheck.olean
 00f68515319fec353dd5e666c5d1e10d57077fcc81341b34a8666c9961bea534  .lake/build/lib/lean/SectorLisp/X86/Core.olean
 130a70a0ef9200d365ad19f45d49d32c9e87ac40eefc98256ea8f84af082beea  .lake/build/lib/lean/SectorLisp/X86/CoreControlFlags.olean
