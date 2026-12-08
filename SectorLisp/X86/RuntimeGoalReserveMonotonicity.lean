@@ -7,7 +7,7 @@ namespace SectorLisp.X86
 /-- A larger initial allowance contains the smaller contract at the same
 actual machine state. Only arithmetic room is weakened; the full runtime,
 spare RAM, environment and loaded code are retained. -/
-theorem runtime_call_pre_reserve_weaken {semantic : RuntimeEvalState} {machine : State}
+theorem runtime_call_pre_reserve_weaken {semantic : AssemblyConcrete.RuntimeEvalState} {machine : State}
     {limit larger smaller : Nat} {environment : Ptr}
     (parent : RuntimeCallPre semantic machine limit larger environment)
     (covered : smaller≤larger) : RuntimeCallPre semantic machine limit smaller environment :=
@@ -16,7 +16,7 @@ theorem runtime_call_pre_reserve_weaken {semantic : RuntimeEvalState} {machine :
 
 /-- The Eval entry retains its actual IP, pointer words and bounds while
 using the smaller arithmetic allowance at the identical initial state. -/
-theorem runtime_eval_entry_reserve_weaken {semantic : RuntimeEvalState} {machine : State}
+theorem runtime_eval_entry_reserve_weaken {semantic : AssemblyConcrete.RuntimeEvalState} {machine : State}
     {limit larger smaller : Nat} {expression environment : Ptr}
     (parent : RuntimeEvalEntry semantic machine limit larger expression environment)
     (covered : smaller≤larger) : RuntimeEvalEntry semantic machine limit smaller expression environment :=
@@ -25,7 +25,7 @@ theorem runtime_eval_entry_reserve_weaken {semantic : RuntimeEvalState} {machine
 /-- The uniform Eval first return theorem at a smaller reserve
 applies to every entry with a larger reserve. The observation, initial
 invariant, output representation and exact world/events stay identical. -/
-theorem runtime_eval_first_return_goal_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_eval_first_return_goal_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {expression environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (goal : RuntimeEvalFirstReturnGoal input output limit smaller expression environment result events) :
@@ -36,7 +36,7 @@ theorem runtime_eval_first_return_goal_reserve_mono {input output : RuntimeEvalS
 /-- The uniform Eval observed theorem at a smaller reserve
 applies to every entry with a larger reserve. The observation, initial
 invariant, output representation and exact world/events stay identical. -/
-theorem runtime_eval_observed_goal_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_eval_observed_goal_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {expression environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (goal : RuntimeEvalObservedGoal input output limit smaller expression environment result events) :
@@ -47,7 +47,7 @@ theorem runtime_eval_observed_goal_reserve_mono {input output : RuntimeEvalState
 /-- Both constructive existence and universal correctness lift through the
 same actual initial entry. This arithmetic transport supplies no recursive
 IH or successful machine witness and does not complete the mutual proof. -/
-theorem runtime_eval_first_return_pair_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_eval_first_return_pair_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {expression environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (pair : RuntimeEvalFirstReturnGoal input output limit smaller expression environment result events ∧
@@ -59,7 +59,7 @@ theorem runtime_eval_first_return_pair_reserve_mono {input output : RuntimeEvalS
 
 /-- The Evlis entry retains its actual IP, pointer words and bounds while
 using the smaller arithmetic allowance at the identical initial state. -/
-theorem runtime_evlis_entry_reserve_weaken {semantic : RuntimeEvalState} {machine : State}
+theorem runtime_evlis_entry_reserve_weaken {semantic : AssemblyConcrete.RuntimeEvalState} {machine : State}
     {limit larger smaller : Nat} {arguments environment : Ptr}
     (parent : RuntimeEvlisEntry semantic machine limit larger arguments environment)
     (covered : smaller≤larger) : RuntimeEvlisEntry semantic machine limit smaller arguments environment :=
@@ -68,7 +68,7 @@ theorem runtime_evlis_entry_reserve_weaken {semantic : RuntimeEvalState} {machin
 /-- The uniform Evlis first return theorem at a smaller reserve
 applies to every entry with a larger reserve. The observation, initial
 invariant, output representation and exact world/events stay identical. -/
-theorem runtime_evlis_first_return_goal_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_evlis_first_return_goal_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {arguments environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (goal : RuntimeEvlisFirstReturnGoal input output limit smaller arguments environment result events) :
@@ -79,7 +79,7 @@ theorem runtime_evlis_first_return_goal_reserve_mono {input output : RuntimeEval
 /-- The uniform Evlis observed theorem at a smaller reserve
 applies to every entry with a larger reserve. The observation, initial
 invariant, output representation and exact world/events stay identical. -/
-theorem runtime_evlis_observed_goal_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_evlis_observed_goal_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {arguments environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (goal : RuntimeEvlisObservedGoal input output limit smaller arguments environment result events) :
@@ -90,7 +90,7 @@ theorem runtime_evlis_observed_goal_reserve_mono {input output : RuntimeEvalStat
 /-- Both constructive existence and universal correctness lift through the
 same actual initial entry. This arithmetic transport supplies no recursive
 IH or successful machine witness and does not complete the mutual proof. -/
-theorem runtime_evlis_first_return_pair_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_evlis_first_return_pair_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {arguments environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (pair : RuntimeEvlisFirstReturnGoal input output limit smaller arguments environment result events ∧
@@ -102,7 +102,7 @@ theorem runtime_evlis_first_return_pair_reserve_mono {input output : RuntimeEval
 
 /-- The Evcon entry retains its actual IP, pointer words and bounds while
 using the smaller arithmetic allowance at the identical initial state. -/
-theorem runtime_evcon_entry_reserve_weaken {semantic : RuntimeEvalState} {machine : State}
+theorem runtime_evcon_entry_reserve_weaken {semantic : AssemblyConcrete.RuntimeEvalState} {machine : State}
     {limit larger smaller : Nat} {clauses environment : Ptr}
     (parent : RuntimeEvconEntry semantic machine limit larger clauses environment)
     (covered : smaller≤larger) : RuntimeEvconEntry semantic machine limit smaller clauses environment :=
@@ -111,7 +111,7 @@ theorem runtime_evcon_entry_reserve_weaken {semantic : RuntimeEvalState} {machin
 /-- The uniform Evcon first return theorem at a smaller reserve
 applies to every entry with a larger reserve. The observation, initial
 invariant, output representation and exact world/events stay identical. -/
-theorem runtime_evcon_first_return_goal_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_evcon_first_return_goal_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {clauses environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (goal : RuntimeEvconFirstReturnGoal input output limit smaller clauses environment result events) :
@@ -122,7 +122,7 @@ theorem runtime_evcon_first_return_goal_reserve_mono {input output : RuntimeEval
 /-- The uniform Evcon observed theorem at a smaller reserve
 applies to every entry with a larger reserve. The observation, initial
 invariant, output representation and exact world/events stay identical. -/
-theorem runtime_evcon_observed_goal_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_evcon_observed_goal_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {clauses environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (goal : RuntimeEvconObservedGoal input output limit smaller clauses environment result events) :
@@ -133,7 +133,7 @@ theorem runtime_evcon_observed_goal_reserve_mono {input output : RuntimeEvalStat
 /-- Both constructive existence and universal correctness lift through the
 same actual initial entry. This arithmetic transport supplies no recursive
 IH or successful machine witness and does not complete the mutual proof. -/
-theorem runtime_evcon_first_return_pair_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_evcon_first_return_pair_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {clauses environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (pair : RuntimeEvconFirstReturnGoal input output limit smaller clauses environment result events ∧
@@ -145,7 +145,7 @@ theorem runtime_evcon_first_return_pair_reserve_mono {input output : RuntimeEval
 
 /-- The Apply entry retains its actual IP, pointer words and bounds while
 using the smaller arithmetic allowance at the identical initial state. -/
-theorem runtime_apply_entry_reserve_weaken {semantic : RuntimeEvalState} {machine : State}
+theorem runtime_apply_entry_reserve_weaken {semantic : AssemblyConcrete.RuntimeEvalState} {machine : State}
     {limit larger smaller : Nat} {function arguments environment : Ptr}
     (parent : RuntimeApplyEntry semantic machine limit larger function arguments environment)
     (covered : smaller≤larger) : RuntimeApplyEntry semantic machine limit smaller function arguments environment :=
@@ -154,7 +154,7 @@ theorem runtime_apply_entry_reserve_weaken {semantic : RuntimeEvalState} {machin
 /-- The uniform Apply first return theorem at a smaller reserve
 applies to every entry with a larger reserve. The observation, initial
 invariant, output representation and exact world/events stay identical. -/
-theorem runtime_apply_first_return_goal_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_apply_first_return_goal_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {function arguments environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (goal : RuntimeApplyFirstReturnGoal input output limit smaller function arguments environment result events) :
@@ -165,7 +165,7 @@ theorem runtime_apply_first_return_goal_reserve_mono {input output : RuntimeEval
 /-- The uniform Apply observed theorem at a smaller reserve
 applies to every entry with a larger reserve. The observation, initial
 invariant, output representation and exact world/events stay identical. -/
-theorem runtime_apply_observed_goal_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_apply_observed_goal_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {function arguments environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (goal : RuntimeApplyObservedGoal input output limit smaller function arguments environment result events) :
@@ -176,7 +176,7 @@ theorem runtime_apply_observed_goal_reserve_mono {input output : RuntimeEvalStat
 /-- Both constructive existence and universal correctness lift through the
 same actual initial entry. This arithmetic transport supplies no recursive
 IH or successful machine witness and does not complete the mutual proof. -/
-theorem runtime_apply_first_return_pair_reserve_mono {input output : RuntimeEvalState}
+theorem runtime_apply_first_return_pair_reserve_mono {input output : AssemblyConcrete.RuntimeEvalState}
     {limit smaller larger : Nat} {function arguments environment result : Ptr} {events : List BiosEvent}
     (covered : smaller≤larger)
     (pair : RuntimeApplyFirstReturnGoal input output limit smaller function arguments environment result events ∧
