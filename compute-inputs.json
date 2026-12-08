@@ -262,7 +262,7 @@
     "SectorLisp/X86/EvalRuntimeGcObservedSpare.lean": "0271ef548a35e62b480f1b1dd98b18199183dd745da07660876f296c63d1fc49",
     "SectorLisp/X86/EvalRuntimeGcSpareBios.lean": "b79f67ae6915495e0085a534750d1ada8bf1e63cc5c898c146c0e04ccf1c0000",
     "SectorLisp/X86/EvalSymbolObservedEntry.lean": "2e4e199a4feca73d94b0e6dd64c2b4d0ac97be25c8ddc98b0e210aae3e0d2d02",
-    "SectorLisp/X86/EvalSymbolObservedFirstReturn.lean": "f1264baa08d618865cfec9f0d73f0279ffcf29bd352fe0b6255ec29cfe9ed972",
+    "SectorLisp/X86/EvalSymbolObservedFirstReturn.lean": "6412bf5d96052b92df2fe3f52493ca7f60dfea28287846ec107c86a0da9c5e68",
     "SectorLisp/X86/EvalTailFrame.lean": "e2c4548be6d67d5240e5c6c61f235698deec81cc8d3eba70dadbc155cac937fa",
     "SectorLisp/X86/EvconBiosBranches.lean": "adef8540eee495bd1f5bf428e3b401de24ba67ca94b9a379b52860a29bbd10d2",
     "SectorLisp/X86/EvconBranches.lean": "e762ab2c8b20411f9181d089fa0c381ddcb8e6b919aafd5a2cde0ffd3682b642",

@@ -82,7 +82,7 @@ theorem eval_symbol_count_observed_first_return {semantic : AssemblyLisp.EvalSta
 /-- Counted semantic symbol lookup discharges the common Eval observed goal
 for every uniform initial caller, with full heap/name/cache/spare return and
 exact world/events. ES=DS and the stack floor follow from the entry itself. -/
-theorem runtime_eval_symbol_count_observed_goal {semantic : RuntimeEvalState}
+theorem runtime_eval_symbol_count_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState}
     {limit reserve symbol misses : Nat} {environment result : Ptr}
     (different : symbol≠0)
     (lookup : AssemblyLisp.AssocCount semantic.eval.data.heap (.atom symbol) environment result misses) :
@@ -103,7 +103,7 @@ theorem runtime_eval_symbol_count_observed_goal {semantic : RuntimeEvalState}
 
 /-- Ordinary finite Assoc semantics supplies the miss count. No machine
 budget or output representation is an input to this universal Eval goal. -/
-theorem runtime_eval_symbol_observed_goal {semantic : RuntimeEvalState}
+theorem runtime_eval_symbol_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState}
     {limit reserve symbol : Nat} {environment result : Ptr}
     (different : symbol≠0)
     (lookup : AssemblyLisp.Assoc semantic.eval.data.heap (.atom symbol) environment result) :
