@@ -63,7 +63,8 @@ theorem eval_runtime_application_gc_spare_bios {runtimeInput runtimeCurrent : Ru
   have combined := bios_execution_append
     (bios_execution_base_steps (eval_gc_padding_runtime pre.code pre.ip) current.world) gcBios
   have bios : BiosExecution (23+23*(r.next-current.data.next)) st out current.world current.world [] := by
-    simpa only [List.nil_append,show 7+(16+23*(r.next-current.data.next))=23+23*(r.next-current.data.next) from by omega]
+    simpa only [current,List.nil_append,
+      show 7+(16+23*(r.next-runtimeCurrent.eval.data.next))=23+23*(r.next-runtimeCurrent.eval.data.next) from by omega]
       using combined
   obtain ⟨provedOut,steps,post,environmentLive,treeResult,collection,allActual⟩ :=
     eval_application_gc_uniform_procedure copyRun pre valid value cs ss es bx forward originalLower
