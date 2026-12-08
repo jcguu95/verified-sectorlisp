@@ -889,6 +889,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EvalApplyPrelude.olean": "420c33c1c9005c45fe45097cce1d4bbe6c3bc1d689f30d0bb029ab7520bec45d",
     ".lake/build/lib/lean/SectorLisp/X86/EvalAtomDispatch.olean": "fd37836b2c64fb6faaf4c8d1401a274881b84dcaf03e0f9ee13ca3fbe71b765e",
     ".lake/build/lib/lean/SectorLisp/X86/EvalAtomRefinement.olean": "13fa0dea7c5945e89d4a4cb96e100293b7290adfbe1678708e6f2f6d0aa13fa0",
+    ".lake/build/lib/lean/SectorLisp/X86/EvalBaseBios.olean": "3b93ee90a28c5b9d7f763e6786470c91c40fbd7b47731f9426512ebb11b279b1",
     ".lake/build/lib/lean/SectorLisp/X86/EvalCellDispatch.olean": "ea11328ee6e9c4a65c47f438ba7701d6cdf9cebf78a99fccc862f68f38de76ff",
     ".lake/build/lib/lean/SectorLisp/X86/EvalCellHeader.olean": "709336a3a8b0ad13be67766dc13d838551286965db0aeb30514c604ed3fad4f7",
     ".lake/build/lib/lean/SectorLisp/X86/EvalCellRuntime.olean": "dcee05a7aa0388efa18c6722fd1873328ab32f71a5d99635f5be952926a9e89e",
