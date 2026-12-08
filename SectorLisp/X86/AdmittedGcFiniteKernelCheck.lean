@@ -603,7 +603,8 @@ theorem admitted_gc_finish_eleven_prefix {Protected : Address → Prop}
       2 st (gcFinish2 st) world world [] :=
     .cpu active0 runtime1 outside1 (.cpu active1 runtime2 outside2 (.zero _ _))
   obtain ⟨consPrefix,consCore,consRuntime,code8,consReturn,consSp⟩ :=
-    admitted_cons_six_cpu_prefix world layout code2 ip2 (by rw [callSp]; omega)
+    admitted_cons_six_cpu_prefix (Protected := Protected) (ceiling := ceiling) world layout code2 ip2
+      (by rw [callSp]; omega)
   have callword : loadWord (gcFinish2 st) .ss ((gcFinish2 st).regs .sp)=324 := by
     unfold loadWord
     rw [gc_finish_call_memory st entry,callSp]
@@ -612,6 +613,7 @@ theorem admitted_gc_finish_eleven_prefix {Protected : Address → Prop}
     rw [write16_at]
   have ip8 : (gcFinish8 st).ip=324 := consReturn.trans callword
   have sp8 : (gcFinish8 st).regs .sp=st.regs .sp+2 := by
+    change (cons6 (gcFinish2 st)).regs .sp=st.regs .sp+2
     rw [consSp,callSp]
   have nat8 : ((gcFinish8 st).regs .sp).toNat=(st.regs .sp).toNat+2 := by
     rw [sp8]
@@ -619,7 +621,11 @@ theorem admitted_gc_finish_eleven_prefix {Protected : Address → Prop}
     have upper := resources.upper
     omega
   obtain ⟨adjustPrefix,adjustCore,adjustRuntime,code11⟩ :=
-    admitted_gc_adjust_three_prefix world code8 ip8 (by rw [nat8]; exact bounded)
+    admitted_gc_adjust_three_prefix (Protected := Protected) (ceiling := ceiling) world code8 ip8
+      (by
+        change ((gcFinish8 st).regs .sp).toNat≤ceiling
+        rw [nat8]
+        exact bounded)
   have actualPrefix : AdmittedBiosPrefix Protected (fun current => ceiling<(current.regs .sp).toNat)
       11 st (gcFinish11 st) world world [] := by
     simpa only [List.nil_append] using
@@ -723,7 +729,12 @@ theorem admitted_gc_stop_four_cpu_prefix {Protected : Address → Prop}
   have stack : (gcStop4 st).regs .sp=st.regs .sp+2 := by
     change (gcStop3 st).regs .sp+2=st.regs .sp+2
     rw [sp3]
-  exact ⟨actualPrefix,gc_stop_runtime_steps loaded entry old,runtime,memory,stack⟩
+  have core : SectorLisp.X86.Steps 4 st (gcStop4 st) :=
+    gc_stop_runtime_steps (st := st) loaded entry old
+  refine And.intro actualPrefix ?_
+  refine And.intro core ?_
+  refine And.intro runtime ?_
+  exact And.intro memory stack
 
 end SectorLisp.X86.FirmwareAdmittedGcReadonlyExitDraft
 
