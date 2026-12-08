@@ -959,6 +959,7 @@
     ".lake/build/lib/lean/SectorLisp/WordProcedures.olean": "a6d8e510f12615545e30d86db01bfd40cbe274221eddd5a340cb9c657075a012",
     ".lake/build/lib/lean/SectorLisp/WordRefinement.olean": "9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701",
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedCpuGcLeafKernelCheck.olean": "af7c9f26130820c307072bec9150ed7038de516a90de2456bf95e7faaaf41d1f",
+    ".lake/build/lib/lean/SectorLisp/X86/AdmittedSpCutKernelCheck.olean": "2372b2408e2517f79f36be2eb5e1ee35830411ed855af1e20408c04821bfa741",
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedTraceCutKernelCheck.olean": "be6274d5fb43206e7c9e452f59961818f25e7b48f128b4bcf0a3882eb26a5734",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyAnonymousProcedure.olean": "79f6307db6dd0c0f1e8fddcda270317f22d2bed11beb3f18d120e8f8dd3047ee",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyAtom.olean": "cefb57d03e4283368ae5fec5eb7f7d9b921df6d32a89442b8e9abbf6bb4bef2f",
