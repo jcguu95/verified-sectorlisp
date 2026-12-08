@@ -221,7 +221,7 @@
     "SectorLisp/X86/EvalRuntimeApplicationDispatch.lean": "8f44f4865a514769b5312d1922b1e7b16f323dd4e39fea9a2944f0d887ded9d0",
     "SectorLisp/X86/EvalRuntimeApplicationHeapBios.lean": "933c4890ffb69e59a30e76ed4d2ddcb6cec40b6af7b7a055d10b97230d54fa94",
     "SectorLisp/X86/EvalRuntimeBaseBios.lean": "ea729639b49532f1f4d7414147c52c1b94311d2cc2c696518fc85b35759726cc",
-    "SectorLisp/X86/EvalRuntimeGcSpareBios.lean": "0ecc07208f917ee8b72729fb25a527a8973920a7ee0f4f13f1627bf89cdaa93f",
+    "SectorLisp/X86/EvalRuntimeGcSpareBios.lean": "b79f67ae6915495e0085a534750d1ada8bf1e63cc5c898c146c0e04ccf1c0000",
     "SectorLisp/X86/EvalTailFrame.lean": "e2c4548be6d67d5240e5c6c61f235698deec81cc8d3eba70dadbc155cac937fa",
     "SectorLisp/X86/EvconBranches.lean": "e762ab2c8b20411f9181d089fa0c381ddcb8e6b919aafd5a2cde0ffd3682b642",
     "SectorLisp/X86/EvconFrames.lean": "d31ec66319764cc3d60c13640f6ae9b9b20de21d4eb40451177779b30113d3ef",
