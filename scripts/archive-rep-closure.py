@@ -31,6 +31,58 @@ def resolve_axiom_requests(source_text, source_module, declarations):
         resolved[name] = candidates[0]
     return resolved
 
+def source_without_comments(text):
+    """Blank nested Lean comments; retain literals and fail on unclosed blocks."""
+    result = []
+    index = 0
+    depth = 0
+    in_string = False
+    while index < len(text):
+        if depth:
+            if text.startswith('/-', index):
+                depth += 1
+                result.extend('  ')
+                index += 2
+            elif text.startswith('-/', index):
+                depth -= 1
+                result.extend('  ')
+                index += 2
+            else:
+                result.append('\n' if text[index] == '\n' else ' ')
+                index += 1
+        elif in_string:
+            result.append(text[index])
+            if text[index] == '\\' and index + 1 < len(text):
+                index += 1
+                result.append(text[index])
+            elif text[index] == '"':
+                in_string = False
+            index += 1
+        elif text[index] == '«':
+            end = text.find('»', index + 1)
+            assert end != -1, 'unclosed quoted Lean identifier'
+            result.extend(text[index:end + 1])
+            index = end + 1
+        elif re.match(r'r#*"', text[index:]):
+            raise AssertionError('raw Lean string requires explicit source gate support')
+        elif text[index] == "'" and (literal := re.match(r"'(?:\\.|\\[A-Za-z0-9{}]+|[^\\'\n])'", text[index:])):
+            result.extend(literal[0])
+            index += len(literal[0])
+        elif text.startswith('/-', index):
+            depth = 1
+            result.extend('  ')
+            index += 2
+        elif text.startswith('--', index):
+            while index < len(text) and text[index] != '\n':
+                result.append(' ')
+                index += 1
+        else:
+            result.append(text[index])
+            in_string = text[index] == '"'
+            index += 1
+    assert depth == 0, 'unclosed Lean block comment'
+    return ''.join(result)
+
 receipt = read(root / ('evidence/' + job + '-receipt.json'))
 assert receipt['state'] == 'succeeded' and receipt['exit_code'] == 0
 assert receipt['worktree_status_sha256'] == digest(b'')
@@ -44,7 +96,7 @@ log_path = root / ('evidence/' + job + '-log.log')
 log = log_path.read_text()
 assert digest(log_path.read_bytes()) == receipt['output_sha256']
 assert 'error:' not in log and 'sorryAx' not in log
-assert not re.search(r'\b(sorry|admit|axiom)\b', source.decode())
+assert not re.search(r'\b(sorry|admit|axiom)\b', source_without_comments(source.decode()))
 declarations = {}
 for name, detail in re.findall(r"'([^']+)' (depends on axioms: \[[^\]]*\]|does not depend on any axioms)", log):
     match = re.search(r'\[([^\]]*)\]', detail)
