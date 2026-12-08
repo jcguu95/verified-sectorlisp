@@ -724,10 +724,8 @@ theorem admitted_gc_stop_four_cpu_prefix {Protected : Address → Prop}
       (.cpu active2 runtime2 outside2 (.cpu active3 runtime3 outside3 (.zero _ _))))
   have runtime : RuntimeCore.Steps 4 st (gcStop4 st) :=
     .succ runtime0 (.succ runtime1 (.succ runtime2 (.succ runtime3 (.zero _))))
-  have memory : (gcStop4 st).memory=st.memory := by
-    change (gcStop2 st).memory=st.memory
-    rw [taken]
-    rfl
+  have memory : (gcStop4 st).memory=st.memory :=
+    gc_stop_memory (st := st) old
   have stack : (gcStop4 st).regs .sp=st.regs .sp+2 := by
     change (gcStop3 st).regs .sp+2=st.regs .sp+2
     rw [sp3]
