@@ -81,6 +81,7 @@ theorem get_object_atom_reader_spare_backward {reader : AssemblyReader.ReaderSta
     simpa only [readByteReg,branch.frame.registers] using returnedZero
   have start : (middle.regs .cx).toNat=32768+4*reader.eval.data.next := by
     rw [branch.representation.heap.frontier,encodeCell_toNat branch.representation.heap.capacity]
+    rfl
   have destination : (middle.regs .di).toNat=32768+4*reader.eval.data.next+expected.token.length := by
     rw [branch.destination]
     simp only [BitVec.toNat_ofNat]
