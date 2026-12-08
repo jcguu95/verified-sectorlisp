@@ -206,10 +206,10 @@ theorem gc_collection_valid_lisp_stack_budget {src : Heap} {mark base : Nat} {p 
       steps = 16+23*(r.next-base) ∧
       CoreStackPrefix ((st.regs .sp).toNat+4) steps st out := by
   obtain ⟨r,out,steps,copied,trace,logical,represented,result,resultBound,tree,agree,
-    returned,environment,stackResult,outsideFrame,segments,direction,registers,cost,prefix⟩ := gc_collection_lisp_stack_budget heap valid.ordered value order
+    returned,environment,stackResult,outsideFrame,segments,direction,registers,cost,stackPrefix⟩ := gc_collection_lisp_stack_budget heap valid.ordered value order
       loaded entry cs ss es bx forward root bound savedMark stack stackUpper capacity
   exact ⟨r,out,steps,trace,represented,copy_compact_heap_invariant copied valid order,
-    resultBound,result,tree,logical,agree,returned,environment,stackResult,outsideFrame,segments,direction,registers,cost,prefix⟩
+    resultBound,result,tree,logical,agree,returned,environment,stackResult,outsideFrame,segments,direction,registers,cost,stackPrefix⟩
 
 /-- Every actual observed first-SP-return path, at any observed count, has the
 same complete valid Lisp collection result, caller state, world and empty events.
@@ -252,17 +252,18 @@ theorem gc_collection_valid_lisp_first_sp_return {src : Heap} {mark base : Nat} 
           observedCount st actual world after events →
         observedCount=steps ∧ actual=out ∧ after=world ∧ events=[]) := by
   obtain ⟨r,out,steps,trace,represented,validOut,resultBound,result,tree,logical,agree,
-    returned,environment,stackResult,outsideFrame,segments,direction,registers,cost,prefix⟩ :=
+    returned,environment,stackResult,outsideFrame,segments,direction,registers,cost,stackPrefix⟩ :=
     gc_collection_valid_lisp_stack_budget heap valid value order loaded entry cs ss es bx forward
       root bound savedMark stack stackUpper capacity
   have outSp : (out.regs .sp).toNat=(st.regs .sp).toNat+6 := by
     rw [stackResult]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have six : (6 : Word).toNat=6 := by decide
+    simp only [BitVec.toNat_add,six]
     omega
   have crossed : (st.regs .sp).toNat+4<(out.regs .sp).toNat := by rw [outSp]; omega
-  obtain ⟨reference,allObserved⟩ := prefix.firstSpReturn crossed world
+  obtain ⟨reference,allObserved⟩ := stackPrefix.firstSpReturn crossed world
   exact ⟨r,out,steps,trace,represented,validOut,resultBound,result,tree,logical,agree,
-    returned,environment,stackResult,outsideFrame,segments,direction,registers,cost,prefix,
+    returned,environment,stackResult,outsideFrame,segments,direction,registers,cost,stackPrefix,
     reference,allObserved⟩
 
 end SectorLisp.X86
