@@ -9,9 +9,12 @@ set_option maxHeartbeats 80000000
 
 private theorem observed_application_first_frame (before : State) :
     EvalReadOnly before (evalCond1 before) := by
+  have genericFrame : ∀ target : Word, EvalReadOnly before (setIp before target) := by
+    intro target
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
   unfold evalCond1
   simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-  split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+  split <;> exact genericFrame _
 
 /-- The actual JE422/CMP424/JE427 suffix falls through to application429.
 Both comparisons are justified by bounded operator identity. CPU inversion
