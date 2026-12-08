@@ -34,7 +34,9 @@ theorem apply_cdr_observed_first_return {count symbol : Nat} {before actual : St
   have tailSp : (builtinHeader4 (applyDispatch auxiliary before)).regs .sp=before.regs .sp :=
     (headerFrame.registers .sp (by decide)).trans (congrFun dispatchFrame.registers .sp)
   have tailIp : (builtinHeader4 (applyDispatch auxiliary before)).ip=260 := by
-    simpa only [if_neg notAtom] using headerIp
+    have encoded : (builtinHeader4 (applyDispatch auxiliary before)).ip = (260#16) := by
+      simpa only [if_neg notAtom] using headerIp
+    exact encoded.trans (by decide)
   have firstTail : BiosExecutionUntil
       (fun current => ((builtinHeader4 (applyDispatch auxiliary before)).regs .sp).toNat<
         (current.regs .sp).toNat) tailCount (builtinHeader4 (applyDispatch auxiliary before))
