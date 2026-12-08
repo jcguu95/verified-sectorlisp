@@ -16,10 +16,13 @@ semantic operator identity is checked by the separate typed dispatch theorem. -/
 theorem eval_nonquote_branch_runtime {before : State} (loaded : RuntimeCodeLoaded before)
     (entry : before.ip=422) (notQuote : before.flags.zero=false) :
     RuntimeCore.Steps 3 before (evalCond3 before) := by
+  have genericFrame : ∀ target : Word, EvalReadOnly before (setIp before target) := by
+    intro target
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
   have firstFrame : EvalReadOnly before (evalCond1 before) := by
     unfold evalCond1
     simp only [evalCellSiteInstruction,RuntimeCore.execute,LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-    split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+    split <;> exact genericFrame _
   have firstCode : RuntimeCodeLoaded (evalCond1 before) := by
     intro i bound
     simpa [firstFrame.memory,firstFrame.segments] using loaded i bound
@@ -75,7 +78,7 @@ theorem eval_runtime_application_dispatch_spare_bios {semantic : RuntimeEvalStat
   have thirdBios := bios_execution_base_steps (eval_nonquote_branch_runtime header.2.1.code header.2.1.entry quoteFlag) semantic.eval.world
   have combined := bios_execution_append firstBios (bios_execution_append secondBios thirdBios)
   have post := (eval_application_dispatch_execution rep.runtime.evaluation cell notQuote notCond expressionWord forward loaded entry auxiliary).2.1
-  exact ⟨by simpa only [List.nil_append,show 3+(4+3)=10 from rfl] using combined,post,
+  exact ⟨by simpa only [evalCondRun,List.nil_append,show 3+(4+3)=10 from rfl] using combined,post,
     runtime_spare_readonly_rep rep post.representation post.frame.memory post.frame.segments⟩
 
 end SectorLisp.X86
