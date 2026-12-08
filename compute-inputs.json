@@ -860,6 +860,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/ByteAlu.olean": "3b73c33407040e654f72817292bff1eb0a36e16d06b6621d338be921fdaeed34",
     ".lake/build/lib/lean/SectorLisp/X86/ByteData.olean": "2388e57216a4a2469fcacd0f9639f4d6b04b5c3348c1f448ed90eee79d3532c4",
     ".lake/build/lib/lean/SectorLisp/X86/CarBranch.olean": "a86bdbe625806885a1a9b91f1221fa26c8b7bedae92d76e8508d53dc2f9677ff",
+    ".lake/build/lib/lean/SectorLisp/X86/CarBuiltinObserved.olean": "bf5ecba66e4278edfc8c38729eacb91386370b46db6e4eeb1906e43a3847cdf7",
     ".lake/build/lib/lean/SectorLisp/X86/CarBuiltinTail.olean": "7d1a58317dacf38c3e9906ddb8e307633a926eeb867d7d2450ebcba44bf33ac7",
     ".lake/build/lib/lean/SectorLisp/X86/CarMachine.olean": "db462827f27dba66474dac411423ec9d7df91ede8091db49915cac37e43bcced",
     ".lake/build/lib/lean/SectorLisp/X86/CdrBranch.olean": "3b97a44d19d1b67ed19d16fb8da511ff07516352bf049931a2ba76768cfd1c5a",
