@@ -39,7 +39,7 @@ theorem runtime_evcon_observed_predicate_return {input middle : AssemblyConcrete
       EvconPredicateReturnPost input.eval middle.eval before returned clauses predicate ∧
       RuntimeSpareRep middle returned limit := by
   obtain ⟨suffixCount,prefixCost,suffix,setup,childEntry⟩ :=
-    runtime_evcon_observed_predicate_entry parent clausesCell clauseCell (le_refl _)
+    runtime_evcon_observed_predicate_entry parent clausesCell clauseCell (Nat.le_refl _)
       (fun current below crossed => by omega) observed
   have bounds := AssemblyConcrete.evcon_stack_reserve_bounds predicateReserve continuationReserve
   have floor := runtime_stack_room_prefix_floor parent.room (used := 4) (by omega)
