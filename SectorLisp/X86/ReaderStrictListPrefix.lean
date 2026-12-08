@@ -42,7 +42,7 @@ theorem get_list_boundary_loop_entry {halt : State → Prop} {semantic : Assembl
     intro hit
     rcases hit with ip | caller
     · exact (by decide : (86 : Word)≠118) (prepared.entry.symm.trans ip)
-    · exact reader_caller_boundary_saved_active boundary (by omega) calledStack caller
+    · exact reader_caller_boundary_saved_active (offset := 2) boundary (by omega) calledStack caller
   obtain ⟨remaining,enterCost,enterPrefix,enterTail,enterPost⟩ :=
     get_token_caller_until_enter prepared.code prepared.entry calledActive callTail
   have ready := get_token_enter_ready prepared.representation prepared.symbols prepared.code enterPost room
@@ -53,7 +53,7 @@ theorem get_list_boundary_loop_entry {halt : State → Prop} {semantic : Assembl
     intro hit
     rcases hit with ip | caller
     · exact (by decide : (88 : Word)≠118) (enterPost.entry.symm.trans ip)
-    · exact reader_caller_boundary_saved_active boundary (by omega) enteredStack caller
+    · exact reader_caller_boundary_saved_active (offset := 2) boundary (by omega) enteredStack caller
   have combined : BiosExecutionPrefix (fun state => state.ip=118 ∨ halt state) 2 before
       (getTokenEnter (getListTokenCall before)) world world [] := by
     simpa only [List.nil_append] using bios_prefix_append callPrefix enterPrefix
@@ -82,7 +82,7 @@ theorem get_list_boundary_scan_segment {halt : State → Prop} {semantic : Assem
       scanToken (readByteReg before .dl) [] world.keys=some result := by
   have endpoint : out.ip=118 ∨ halt out := Or.inr (bios_until_stopped run)
   obtain ⟨scanCount,remaining,stopped,next,scanEvents,tailEvents,cost,eventOrder,markerRun,guarded,last⟩ :=
-    bios_until_first_cut run endpoint
+    bios_until_first_cut (cut := fun state : State => state.ip=118 ∨ halt state) run endpoint
   obtain ⟨loopCount,entryCost,entryPrefix,loopRun,ready,loopStack,loopActive⟩ :=
     get_list_boundary_loop_entry boundary rep scan code entry room forward cs es ss lower upper fields tableSeparate zero markerRun
   have prepared := get_list_token_entry_resources rep scan code entry forward cs es ss lower upper fields tableSeparate zero world
