@@ -1112,6 +1112,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EvlisNilObservedFirstReturn.olean": "ddc82f0b8356f47a4dde8c12e65a9bdc0cf31bb65dd405ccc2ea94047a4fdb0c",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisNilWorld.olean": "1edc66c53ba26d65f6d92d5d725231fbb32cc1fc3c25863fb2c528f454f298d0",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisNonemptyProcedure.olean": "5093efa6e6e0ada6e5b6e9a2a339339fc5c0b2c7ade92a5fe61dd66509290eab",
+    ".lake/build/lib/lean/SectorLisp/X86/EvlisObservedHeadEntry.olean": "70d58a000a979cd52fb67535312361f08508947a7743e903df229edc97e042c5",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisPrelude.olean": "1b5aa9d24bf500177dc9d86b8a8088294f5abbba0c821daff9d200a324f3ad3b",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisProcedureCompose.olean": "de86a4c9b71bed4d167c5c1aa7dc52ef06084f6c2f27e35d69f3a3f2e9a9e3ba",
     ".lake/build/lib/lean/SectorLisp/X86/EvlisRemainder.olean": "f8e2e9a4124d1f871b10e5fd4dd3ca0514e1cf321195e194519d235f51d1e7bc",
