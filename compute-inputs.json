@@ -1556,6 +1556,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeObservedGoals.olean": "cd2e26035b3f0723cfb9401869a753b2dbfbd371055b47a6b4a54eb34086d033",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimePrintRep.olean": "7ce176322b09dd929a57a872949e04f314e77bde370a81666d457e71d10706e6",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimePureFrames.olean": "93c9860f7507251b3c0eb03c35c86b8ee61cd2416e09945e845c75d18be56343",
+    ".lake/build/lib/lean/SectorLisp/X86/RuntimeQuoteFirstReturnRefinement.olean": "bcbea8dd6c6626f10fabf2857815fe917cfd6f3927336827c3334e2477361784",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeReadFirstReturnRefinement.olean": "17be4117cdfbd85416fa2b15ff3b2a2fae05cd486addd967d8f444545f35ac68",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeReadKindFirstReturnRefinement.olean": "2452ffcf073bbf3d4a73de6819a13317d5149285086cf174ed3391a626da10f6",
     ".lake/build/lib/lean/SectorLisp/X86/RuntimeReadObservedEntry.olean": "f7c813381cc872e6ded21f864f981c16aa98a7bd959b4e142fa35e3596561213",
