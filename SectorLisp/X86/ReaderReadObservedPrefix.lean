@@ -62,7 +62,7 @@ theorem reader_read_observed_object_prefix (firmware : ReaderFirmwareEnvironment
   have calledRep : AssemblyReaderRep reader (getObjectTokenCall before) world :=
     ⟨prepared.representation,prepared.symbols,prepared.pending.trans pre.representation.pending,pre.representation.environment⟩
   have calledSpare : ReaderSpareBytes (getObjectTokenCall before) reader.finish limit :=
-    get_object_token_call_spare_bytes spare pre.representation.evaluation.heap.ds pre.cs pre.ss (by omega) resources.upper (by omega)
+    get_object_token_call_spare_bytes spare pre.representation.evaluation.heap.ds pre.cs pre.ss (Nat.le_trans (by decide : 514≤522) resources.lower) resources.upper (by omega)
   obtain ⟨scanResult,scanResultObserved,scanCpu,scanBios,actualScanPost,represented,scanTrace,scanNonempty,returnedSpare⟩ :=
     get_token_reader_spare_backward calledSpare (by rw [prepared.stackNat]; omega) (firmware.assumptions reader)
       calledRep prepared.code prepared.entry room prepared.forward prepared.cs prepared.es prepared.ss prepared.lower prepared.upper
