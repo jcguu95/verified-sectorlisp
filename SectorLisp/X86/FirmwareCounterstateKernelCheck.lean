@@ -99,7 +99,7 @@ private theorem request_memory : (putCharRequestState badState).memory=badMemory
 private theorem request_segments : (putCharRequestState badState).segments=
     (fun _ => BitVec.ofNat 16 1984) := by
   funext segment
-  exact (congrFun (put_char_request_frame badState).2.2.2.1 segment).trans (by decide)
+  exact (congrFun (put_char_request_frame badState).2.2.2.1 segment).trans (by rfl)
 
 private theorem request_sp : (putCharRequestState badState).regs .sp=BitVec.ofNat 16 600 := by
   exact ((put_char_request_frame badState).2.2.2.2.2 .sp (by decide)).trans (by decide)
@@ -131,7 +131,7 @@ theorem bad_interrupt_target (image : Word) :
         ((putCharRequestState badState).regs .sp-BitVec.ofNat 16 2)) image)
     (physical ((putCharRequestState badState).segments .ss)
       ((putCharRequestState badState).regs .sp-BitVec.ofNat 16 4))
-    (putCharRequestState badState).segments .cs
+    ((putCharRequestState badState).segments .cs)
   have savedAddress : physical ((putCharRequestState badState).segments .ss)
       ((putCharRequestState badState).regs .sp-BitVec.ofNat 16 6)=BitVec.ofNat 20 32338 := by
     rw [request_segments,request_sp]
