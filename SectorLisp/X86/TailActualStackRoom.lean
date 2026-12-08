@@ -40,7 +40,8 @@ theorem evcon_predicate_actual_stack_room {semantic : RuntimeEvalState} {before 
     rw [(evcon_prep_frame before).1]
     apply BitVec.eq_of_toNat_eq
     have bound := (before.regs .sp).isLt
-    simp only [BitVec.toNat_sub,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_sub,BitVec.toNat_ofNat,two]
     omega
   exact runtime_stack_room_child room bounds.2.1 stack rfl
 
