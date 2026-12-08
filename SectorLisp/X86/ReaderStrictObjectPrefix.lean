@@ -482,7 +482,7 @@ theorem put_char_boundary_until_entry_witness {halt : State → Prop} {original 
   have actualCall : BiosMachineCall (witness.firmwareCount+2) (putCharRequestState before)
       (iretData witness.exited) world witness.after (.teletype witness.request) :=
     .run decoded witness.valid witness.firmware witness.returned witness.service rfl
-  have servicePrefix := bios_prefix_service_one
+  have servicePrefix := bios_prefix_service_one (halt := fun state : State => state.ip=118 ∨ halt state)
     (reader_boundary_marker_active boundary (by omega) requestIp (by decide) bounded requestStack) actualCall
   have prefixRun : BiosExecutionPrefix ((fun state => state.ip=118 ∨ halt state)) (1+(witness.firmwareCount+2))
       before (iretData witness.exited) world witness.after [.teletype witness.request] := by
