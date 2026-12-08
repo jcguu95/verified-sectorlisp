@@ -91,7 +91,10 @@ actual three-step prefix. No firmware or recursive machine hypothesis. -/
 theorem runtime_eval_nil_observed_goal {semantic : AssemblyConcrete.RuntimeEvalState} {limit reserve : Nat} {environment : Ptr} :
     RuntimeEvalObservedGoal semantic semantic limit reserve (.atom 0) environment (.atom 0) [] := by
   intro before parent invariant count actual next actualEvents observed
-  have nil : before.regs .ax=0 := by simpa only [encodePtr] using parent.expressionWord
+  have nil : before.regs .ax=0 := by
+    have encoded : before.regs .ax=BitVec.ofNat 16 0 := by
+      simpa only [encodePtr] using parent.expressionWord
+    exact encoded.trans (by decide)
   obtain ⟨auxiliary,countSame,stateSame,worldSame,eventsEmpty,steps,bios⟩ :=
     eval_nil_observed_first_return parent.code parent.entry nil parent.room.upper observed
   have post := eval_nil_post parent.representation.runtime.evaluation nil auxiliary
