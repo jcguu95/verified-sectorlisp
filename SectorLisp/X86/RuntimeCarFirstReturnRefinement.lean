@@ -54,7 +54,7 @@ theorem runtime_apply_car_first_return {semantic : AssemblyConcrete.RuntimeEvalS
   have raw := bios_execution_append (bios_execution_base_steps headerTrace semantic.eval.world)
     (bios_execution_base_steps tail semantic.eval.world)
   have fullBios : BiosExecution 14 before (applyCarRun false before) semantic.eval.world semantic.eval.world [] := by
-    simpa only [List.nil_append] using raw
+    simpa only [List.nil_append,applyCarRun] using raw
   have fullPost := (apply_car_execution parent.representation.runtime.evaluation cell firstCell
     parent.functionWord parent.argumentsWord parent.code parent.entry parent.room.upper false).2
   have crossed : (before.regs .sp).toNat<((applyCarRun false before).regs .sp).toNat := by
