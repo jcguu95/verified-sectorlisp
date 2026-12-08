@@ -906,6 +906,7 @@
     ".lake/build/lib/lean/SectorLisp/X86/EqTailRefinement.olean": "3a62676eb66be5b7727612b8c7c693e4de51e4d62a374d88fae5b1c37c2ae361",
     ".lake/build/lib/lean/SectorLisp/X86/EvCadrMachine.olean": "a37212097d3ba53f02b1cdf1c25a26dfb6f0d702b0f8420c8dfc5e1fa67796b0",
     ".lake/build/lib/lean/SectorLisp/X86/EvCadrRefinement.olean": "36be4eac21e8e307e9312969d13d17143b119f1e10a9c9ca31b3e16d1d3e5cfb",
+    ".lake/build/lib/lean/SectorLisp/X86/EvalActualStackRoom.olean": "39f25e4e75d52d1973932a84db035837da6f3dd7f6db0d7e17baedef4001fc52",
     ".lake/build/lib/lean/SectorLisp/X86/EvalApplicationCalls.olean": "6b799d8f01315b4d6d9f907ae87176dac69ade5c711efb00fcb1157d1d71eeaa",
     ".lake/build/lib/lean/SectorLisp/X86/EvalApplicationContinuation.olean": "679af1200190009db4a300dd95fe44e504ba8b0185e912cfdd31ed93ea4759a5",
     ".lake/build/lib/lean/SectorLisp/X86/EvalApplicationDispatch.olean": "4951e720726efa6fbeef456d41ad13423059a847d170232177ad2cf4b7b351c9",
