@@ -15,6 +15,15 @@ structure BiosExecution where
   events : List BiosEvent
   instructions : Nat
 
+structure BiosMutation where
+  event : Nat
+  offset : Nat
+  value : Nat
+
+def mutateBios (mutations : List BiosMutation) (event : Nat) (st : State) : State :=
+  mutations.foldl (fun st m => if m.event == event then
+    storeWord st .ds (BitVec.ofNat 16 m.offset) (BitVec.ofNat 16 m.value) else st) st
+
 def loadBiosInterpreter (image : Image) : State := Id.run do
   let mut st := loadInterpreter image
   for (vector,offset) in [(16,512),(22,256)] do
@@ -27,7 +36,8 @@ def loadBiosInterpreter (image : Image) : State := Id.run do
 def inputWorld (input : String) : BiosWorld :=
   ⟨input.toList.map (fun c => ⟨0,BitVec.ofNat 8 c.toNat⟩),[]⟩
 
-def runBiosProgram (image : Image) (official : Bool) (auxiliary : Nat → Bool) :
+def runBiosProgramWith (image : Image) (official : Bool) (auxiliary : Nat → Bool)
+    (mutations : List BiosMutation) :
     Nat → State → BiosWorld → List BiosEvent → Nat → Except String BiosExecution
   | 0, _, _, _, _ => .error "BIOS interpreter fuel exhausted"
   | fuel+1, st, world, events, count => do
@@ -56,7 +66,13 @@ def runBiosProgram (image : Image) (official : Bool) (auxiliary : Nat → Bool) 
           let request := teletypeRequest st
           pure (entered,{world with teletype := world.teletype++[request]},events++[.teletype request])
         else throw "unsupported BIOS vector"
-    runBiosProgram image official auxiliary fuel next world events (count+1)
+    let next := match instruction with
+      | .interrupt _ => mutateBios mutations (events.length-1) next
+      | _ => next
+    runBiosProgramWith image official auxiliary mutations fuel next world events (count+1)
+
+def runBiosProgram (image : Image) (official : Bool) (auxiliary : Nat → Bool) :=
+  runBiosProgramWith image official auxiliary []
 
 def runBiosInterpreter (image : Image) (auxiliary : Nat → Bool) :=
   runBiosProgram image true auxiliary

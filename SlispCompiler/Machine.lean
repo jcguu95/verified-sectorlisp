@@ -22,7 +22,7 @@ def loadImage (image : Image) : State := Id.run do
       | .cx => BitVec.ofNat 16 (pointerWord (.cell image.initialHeap.size))
       | .dx => BitVec.ofNat 16 (pointerWord image.initialEnvironment)
       | _ => 0
-    segments := fun s => BitVec.ofNat 16 (if s == .cs then image.executionSegment else image.layout.segment)
+    segments := fun s => BitVec.ofNat 16 (if s = .cs then image.executionSegment else image.layout.segment)
     ip := BitVec.ofNat 16 image.entry
     flags := initialFlags
     memory := memory }
@@ -44,7 +44,7 @@ def loadInterpreter (image : Image) : State := Id.run do
     .sp (BitVec.ofNat 16 (image.layout.stackTop-2))
   let st := storeWord st .ss (st.regs .sp) 65520
   let st := {st with segments := fun s =>
-    if s == .cs then BitVec.ofNat 16 image.layout.segment else st.segments s}
+    if s = .cs then BitVec.ofNat 16 image.layout.segment else st.segments s}
   return setIp st (BitVec.ofNat 16 Binary.evalOffset)
 
 def runInterpreter (image : Image) (auxiliary : Nat → Bool) :

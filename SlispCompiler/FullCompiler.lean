@@ -94,10 +94,20 @@ def compileImage (source : Image) : Result Image := do
   let mut data := (Binary.bytes.take 471).zipIdx.map (fun (b,i) => (i,BitVec.ofNat 8 b)) ++ source.dataBytes
   for (offset,value) in [(65532,layout.stackBottom+32),(65534,layout.heapLimit-4)] do
     for (b,j) in (wordBytes value).zipIdx do data := data ++ [(offset+j,BitVec.ofNat 8 b)]
-  return {source with layout := layout,codeSegment := codeSegment,entry := entry,exit := exit,
-    code := code,labels := labels,heapError := heapError,stackError := stackError,
-    unboundError := stackError,typeError := stackError,unmatchedError := stackError,
-    runtimeCode := runtime.toList.zipIdx.map (fun (b,i) => (i,BitVec.ofNat 8 b)),dataBytes := data}
+  return {source with
+    layout := layout
+    codeSegment := codeSegment
+    entry := entry
+    exit := exit
+    code := code
+    labels := labels
+    heapError := heapError
+    stackError := stackError
+    unboundError := stackError
+    typeError := stackError
+    unmatchedError := stackError
+    runtimeCode := runtime.toList.zipIdx.map (fun (b,i) => (i,BitVec.ofNat 8 b))
+    dataBytes := data }
 
 /-- PROGRAM remains optional compiler metadata and is lowered to ordinary
     anonymous application and quoted lambda values. -/
