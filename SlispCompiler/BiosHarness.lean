@@ -27,12 +27,17 @@ def loadBiosInterpreter (image : Image) : State := Id.run do
 def inputWorld (input : String) : BiosWorld :=
   ⟨input.toList.map (fun c => ⟨0,BitVec.ofNat 8 c.toNat⟩),[]⟩
 
-def runBiosInterpreter (image : Image) (auxiliary : Nat → Bool) :
+def runBiosProgram (image : Image) (official : Bool) (auxiliary : Nat → Bool) :
     Nat → State → BiosWorld → List BiosEvent → Nat → Except String BiosExecution
   | 0, _, _, _, _ => .error "BIOS interpreter fuel exhausted"
   | fuel+1, st, world, events, count => do
-    if st.segments .cs == BitVec.ofNat 16 image.layout.segment && st.ip == 65520 then
+    let terminal := if official then 65520 else image.exit
+    let codeSegment := if official then image.layout.segment else image.executionSegment
+    if st.segments .cs == BitVec.ofNat 16 codeSegment && st.ip.toNat == terminal then
       return ⟨st,world,events,count⟩
+    if !official && st.segments .cs == BitVec.ofNat 16 codeSegment then
+      if st.ip.toNat == image.heapError then throw "native full runtime heap exhausted"
+      if st.ip.toNat == image.stackError then throw "native full runtime stack exhausted"
     if (st.regs .sp).toNat < image.layout.stackBottom then throw "BIOS interpreter stack exhausted"
     if (st.regs .cx).toNat ≥ image.layout.heapLimit then throw "BIOS interpreter heap exhausted"
     let some (instruction,length) := ArchitectureCore.decode (fetch st)
@@ -51,7 +56,19 @@ def runBiosInterpreter (image : Image) (auxiliary : Nat → Bool) :
           let request := teletypeRequest st
           pure (entered,{world with teletype := world.teletype++[request]},events++[.teletype request])
         else throw "unsupported BIOS vector"
-    runBiosInterpreter image auxiliary fuel next world events (count+1)
+    runBiosProgram image official auxiliary fuel next world events (count+1)
+
+def runBiosInterpreter (image : Image) (auxiliary : Nat → Bool) :=
+  runBiosProgram image true auxiliary
+
+def loadBiosImage (image : Image) : State := Id.run do
+  let mut st := loadImage image
+  for (vector,offset) in [(16,512),(22,256)] do
+    let address := BitVec.ofNat 20 (4*vector)
+    let memory := write16 (write16 st.memory address (BitVec.ofNat 16 offset)) (address+2) 0xf000
+    let memory := storeByte memory (physical 0xf000 (BitVec.ofNat 16 offset)) 0xcf
+    st := setMemory st memory
+  return st
 
 def rawName (st : State) (offset : Nat) : String := Id.run do
   let mut name := ""
