@@ -99,7 +99,7 @@
     "SectorLisp/WordRefinement.lean": "977c15252f8153bfb999099db40df0c8a342f14be6cc0de206cf45a23e13d48c",
     "SectorLisp/X86/AdmittedCpuGcLeafKernelCheck.lean": "6405ffd6366470c743efd6fd58f43f3e8ae0be80f79bb3cb23e664b98da2cb03",
     "SectorLisp/X86/AdmittedEvalGcTailKernelCheck.lean": "dcadd4ec8a4f3719971518cfffdd49a7af76edc5885aab95fdd7109de5deac5a",
-    "SectorLisp/X86/AdmittedGcCollectionReturnKernelCheck.lean": "ea17e34845e9dff34f0f1822039eefe8444ce0ef2e264fcc4c33cc59604c431a",
+    "SectorLisp/X86/AdmittedGcCollectionReturnKernelCheck.lean": "429f7819013376892101454a1a2955ff2ecdbed57fd86e3c3ccf48b40cfc0457",
     "SectorLisp/X86/AdmittedGcFiniteKernelCheck.lean": "a3c824cf06c9f6f0bf1420be102cc3cef460e1b7611ef9e080cd447ecda31506",
     "SectorLisp/X86/AdmittedGcOuterKernelCheck.lean": "c8ed4acebae7dd23ca5a4b3538a9f311aa5bab560033c50e2793a6db02223eea",
     "SectorLisp/X86/AdmittedSpCutKernelCheck.lean": "69890ba942f0770a21f3953d67b15d1dc992ab6e51a90bc0b21e7f714047d681",
