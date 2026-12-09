@@ -127,3 +127,5 @@ The three actual Evlis setup PUSH/MOV/CALL adjacent frames are SEALED on remote 
 Two actual non-NIL Evlis TEST/JZ dispatch edges are SEALED on remote host (606 imports, 1 standard axiom audit), retaining arbitrary supplied TEST auxiliary, original read-only frame, code, SP and IP227. No child-result oracle is assumed. Outside Main; Main remains 80/118 and the full objective remains unfinished.
 
 The actual Evlis CPU-head extraction is SEALED on remote host (620 imports, 1 standard axiom audit), retaining the observed auxiliary, exact remaining count, outside frame, worlds, events and original admitted suffix. It uses public decoded-site certificates and excludes service at the recognized CPU head. Outside Main; Main remains 80/118 and the full objective remains unfinished.
+
+The three actual Evlis setup CPU prefix is SEALED on remote host (607 imports, 1 standard axiom audit), using intrinsic adjacent frames and retaining the original heap, code, Eval409 entry, SP decrement and saved IP234. No callee trace or result premise was added. Outside Main; Main remains 80/118 and the full objective remains unfinished.
