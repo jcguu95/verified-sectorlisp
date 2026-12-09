@@ -962,6 +962,7 @@
     ".lake/build/lib/lean/SectorLisp/WordRefinement.olean": "9ba175f1d5b378c07e234a994b88d882054ee137a296b15389f51df32a667701",
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedCpuGcLeafKernelCheck.olean": "af7c9f26130820c307072bec9150ed7038de516a90de2456bf95e7faaaf41d1f",
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedGcFiniteKernelCheck.olean": "89f987b2b08f2d992ad59901e268940a998dd22923d900344154f1fc18948c59",
+    ".lake/build/lib/lean/SectorLisp/X86/AdmittedGcOuterKernelCheck.olean": "c0a44f14b32a71b9cb94d2c0b0f5b579ab46737f5365d8c50ff3ef4403ff4836",
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedSpCutKernelCheck.olean": "2372b2408e2517f79f36be2eb5e1ee35830411ed855af1e20408c04821bfa741",
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedTraceCutKernelCheck.olean": "be6274d5fb43206e7c9e452f59961818f25e7b48f128b4bcf0a3882eb26a5734",
     ".lake/build/lib/lean/SectorLisp/X86/ApplyAnonymousProcedure.olean": "79f6307db6dd0c0f1e8fddcda270317f22d2bed11beb3f18d120e8f8dd3047ee",
