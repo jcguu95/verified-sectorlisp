@@ -227,3 +227,5 @@ The full original GetList295 Observed increment is SEALED under slisp-getlist-r6
 原始 PRINT 的共用 REALToken7001 模組已由官方 remote host 編譯並封存：659 imports、113 個標準 axiom audits，來源 4b0ad130、artifact e3b8af1e。獨立 root 複核完成前原 resource frontier 維持 16/18；Main83 與全局 verified flags 不變。
 
 正式原 resource frontier 17/18：PRINT 的原 First12、Observed7 與原 resource constructor 已封存並經獨立 root 複核通過；唯一剩餘原分支是 Apply.READ。Main83 及全部全局 verified flags 維持不變。
+
+原始三個 Reader Observed refinements 已由官方 remote host 封存：620 imports、11 個標準 axiom audits，保留完整 post/spare/world/events/Compatible 與原三個互遞迴分支；此為 READ 依賴資格，原 frontier 維持17/18。
