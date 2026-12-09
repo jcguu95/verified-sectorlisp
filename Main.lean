@@ -12,7 +12,7 @@ def main (args : List String) : IO UInt32 := do
   match parse text >>= compile with
   | .error error => stderr.putStrLn s!"compile error: {repr error}"; return 1
   | .ok image =>
-    IO.FS.writeBinFile outputPath (ByteArray.mk image.code.toArray)
+    IO.FS.writeBinFile outputPath (ByteArray.mk (image.code.map (fun b => UInt8.ofNat b.toNat)).toArray)
     let data := image.dataBytes.map fun (offset,b) =>
       Lean.Json.mkObj [("offset",toJson offset),("byte",toJson b.toNat)]
     let metadata := Lean.Json.mkObj [

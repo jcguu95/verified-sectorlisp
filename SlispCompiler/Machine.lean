@@ -14,13 +14,16 @@ def loadImage (image : Image) : State := Id.run do
   let base := 16*image.layout.segment
   let memory : Memory := writes.foldl
     (fun mem (offset,b) => storeByte mem (BitVec.ofNat 20 (base+offset)) b) (fun _ => 0)
-  return {regs := fun r => match r with
+  return {
+    regs := fun r => match r with
       | .sp => BitVec.ofNat 16 image.layout.stackTop
       | .cx => BitVec.ofNat 16 (pointerWord (.cell image.initialHeap.size))
       | .dx => BitVec.ofNat 16 (pointerWord image.initialEnvironment)
-      | _ => 0,
-    segments := fun _ => BitVec.ofNat 16 image.layout.segment,
-    ip := BitVec.ofNat 16 image.entry, flags := initialFlags, memory}
+      | _ => 0
+    segments := fun _ => BitVec.ofNat 16 image.layout.segment
+    ip := BitVec.ofNat 16 image.entry
+    flags := initialFlags
+    memory := memory }
 
 structure Execution where
   state : State
@@ -31,7 +34,7 @@ structure Execution where
     It receives the same source heap and initial environment as the compiler. -/
 def loadInterpreter (image : Image) : State := Id.run do
   let initial := loadImage image
-  let memory := Binary.bytes.zipIdx |>.foldl (fun mem (b,i) =>
+  let memory := (Binary.bytes.take 471).zipIdx |>.foldl (fun mem (b,i) =>
     storeByte mem (physical (BitVec.ofNat 16 image.layout.segment) (BitVec.ofNat 16 i))
       (BitVec.ofNat 8 b)) initial.memory
   let st := setMemory initial memory
