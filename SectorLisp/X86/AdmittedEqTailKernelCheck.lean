@@ -44,6 +44,7 @@ theorem eq_tail_admitted_first_return {Protected : Address → Prop} {st : State
   have c1 : RuntimeCodeLoaded (eqTail1 false st) := code
   have f1 := builtin_site_memory_frame .equalTest false st
   have f2 := builtin_site_memory_frame .falseBranch false (eqTail1 false st)
+  dsimp only [builtinSiteLength] at f2
   have c2 : RuntimeCodeLoaded (eqTail2 false st) := by
     intro i bound
     simpa only [eqTail2,builtinSiteLength,f2.1,f2.2] using c1 i bound
@@ -66,6 +67,7 @@ theorem eq_tail_admitted_first_return {Protected : Address → Prop} {st : State
     have i2 : (eqTail2 false st).ip=285 := by simpa [flag] using ip.2.1
     have i3 : (eqTail3 false false st).ip=287 := by simpa [flag] using ip.2.2
     have f3 := builtin_site_memory_frame .truth false (eqTail2 false st)
+    dsimp only [builtinSiteLength] at f3
     have f4 := builtin_site_memory_frame .truthReturn false (eqTail3 false false st)
     have c3 : RuntimeCodeLoaded (eqTail3 false false st) := by
       intro i bound
@@ -92,6 +94,7 @@ theorem eq_tail_admitted_first_return {Protected : Address → Prop} {st : State
     have i2 : (eqTail2 false st).ip=371 := by simpa [flag] using ip.2.1
     have i3 : (eqTail3 false false st).ip=373 := by simpa [flag] using ip.2.2
     have f3 := builtin_site_memory_frame .falseValue false (eqTail2 false st)
+    dsimp only [builtinSiteLength] at f3
     have f4 := builtin_site_memory_frame .falseReturn false (eqTail3 false false st)
     have c3 : RuntimeCodeLoaded (eqTail3 false false st) := by
       intro i bound
