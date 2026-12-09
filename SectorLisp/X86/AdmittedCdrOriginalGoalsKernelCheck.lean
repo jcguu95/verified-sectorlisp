@@ -1,3 +1,4 @@
+import SectorLisp.X86.ApplyCdrObservedFirstReturn
 import SectorLisp.X86.AdmittedCdrPrefixKernelCheck
 import SectorLisp.X86.AdmittedCdrTailKernelCheck
 
