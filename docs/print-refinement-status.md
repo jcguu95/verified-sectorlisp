@@ -131,3 +131,5 @@ The actual Evlis CPU-head extraction is SEALED on remote host (620 imports, 1 st
 The three actual Evlis setup CPU prefix is SEALED on remote host (607 imports, 1 standard axiom audit), using intrinsic adjacent frames and retaining the original heap, code, Eval409 entry, SP decrement and saved IP234. No callee trace or result premise was added. Outside Main; Main remains 80/118 and the full objective remains unfinished.
 
 Evlis nonempty typed head setup is SEALED on remote host: original parent resources and arbitrary TEST auxiliary choice derive the full child entry and spare invariant; 475 imports and one standard axiom audit. This outsideMain provider leaves Main at 80/118 and does not close the complete mutual evaluator.
+
+The genuine Evlis nonempty five-step prefix is SEALED on remote host with full typed child entry, spare representation and compatible transport: 631 imports and one standard axiom audit. Main remains 80/118; the original full evaluator and mutual goals remain open.
