@@ -21,21 +21,22 @@ theorem runtime_apply_cons_first_return (readerContext : AssemblyReader.ReaderCo
     (capacity : semantic.eval.data.next+1<8192) :
     ∃ actual : State,
       BiosExecutionUntil (fun current => (before.regs .sp).toNat<(current.regs .sp).toNat)
-        23 before actual semantic.eval.world (runtimeAlloc semantic p q).eval.world [] ∧
-      ApplyProcedurePost semantic.eval (runtimeAlloc semantic p q).eval before actual (.cell semantic.eval.data.next) ∧
-      RuntimeSpareRep (runtimeAlloc semantic p q) actual limit ∧ ArchitectureCore.Steps 23 before actual ∧
-      BiosExecution 23 before actual semantic.eval.world (runtimeAlloc semantic p q).eval.world [] := by
+        23 before actual semantic.eval.world (AssemblyConcrete.runtimeAlloc semantic p q).eval.world [] ∧
+      ApplyProcedurePost semantic.eval (AssemblyConcrete.runtimeAlloc semantic p q).eval before actual (.cell semantic.eval.data.next) ∧
+      RuntimeSpareRep (AssemblyConcrete.runtimeAlloc semantic p q) actual limit ∧ ArchitectureCore.Steps 23 before actual ∧
+      BiosExecution 23 before actual semantic.eval.world (AssemblyConcrete.runtimeAlloc semantic p q).eval.world [] := by
   let expected := cons6 (binaryBuiltinEntryRun (builtinHeader4 (applyDispatch false before)))
   have finite := apply_uniform_runtime_cons_bios (readerContext := readerContext) (printContext := printContext)
     parent first second kind capacity
   have raw : BiosExecution 23 before expected semantic.eval.world semantic.eval.world [] := finite.1
-  have fullPost : ApplyProcedurePost semantic.eval (runtimeAlloc semantic p q).eval before expected (.cell semantic.eval.data.next) := finite.2.1
+  have fullPost : ApplyProcedurePost semantic.eval (AssemblyConcrete.runtimeAlloc semantic p q).eval before expected (.cell semantic.eval.data.next) := finite.2.1
   have crossed : (before.regs .sp).toNat<(expected.regs .sp).toNat := by
     rw [fullPost.stack]
     simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
     have upper := parent.room.upper
     omega
-  obtain ⟨count,actual,after,events,countBound,firstTrace,firstCpu,firstBios⟩ := bios_execution_first_stop_exists raw crossed
+  obtain ⟨count,actual,after,events,countBound,firstTrace,firstCpu,firstBios⟩ := bios_execution_first_stop_exists
+    (halt := fun current : State => (before.regs .sp).toNat<(current.regs .sp).toNat) raw crossed
   have lower : 512≤(before.regs .sp).toNat := by have bound := parent.room.lower; omega
   obtain ⟨auxiliary,countSame,stateSame,worldSame,eventsEmpty,cpu,bios⟩ :=
     apply_cons_observed_first_return parent.representation.runtime.evaluation first second kind
@@ -57,7 +58,7 @@ theorem runtime_apply_cons_first_return_goal (readerContext : AssemblyReader.Rea
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))
     (second : AssemblyLisp.fetch semantic.eval tail=some (q,rest))
     (capacity : semantic.eval.data.next+1<8192) :
-    RuntimeApplyFirstReturnGoal semantic (runtimeAlloc semantic p q) limit reserve (.atom symbol) arguments environment
+    RuntimeApplyFirstReturnGoal semantic (AssemblyConcrete.runtimeAlloc semantic p q) limit reserve (.atom symbol) arguments environment
       (.cell semantic.eval.data.next) [] := by
   intro before parent invariant
   obtain ⟨actual,firstTrace,post,rep,cpu,bios⟩ := runtime_apply_cons_first_return readerContext printContext parent invariant kind first second capacity
@@ -74,8 +75,8 @@ theorem runtime_apply_cons_first_return_refines (readerContext : AssemblyReader.
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))
     (second : AssemblyLisp.fetch semantic.eval tail=some (q,rest))
     (capacity : semantic.eval.data.next+1<8192) :
-    RuntimeApplyFirstReturnGoal semantic (runtimeAlloc semantic p q) limit reserve (.atom symbol) arguments environment (.cell semantic.eval.data.next) [] ∧
-      RuntimeApplyObservedGoal semantic (runtimeAlloc semantic p q) limit reserve (.atom symbol) arguments environment (.cell semantic.eval.data.next) [] := by
+    RuntimeApplyFirstReturnGoal semantic (AssemblyConcrete.runtimeAlloc semantic p q) limit reserve (.atom symbol) arguments environment (.cell semantic.eval.data.next) [] ∧
+      RuntimeApplyObservedGoal semantic (AssemblyConcrete.runtimeAlloc semantic p q) limit reserve (.atom symbol) arguments environment (.cell semantic.eval.data.next) [] := by
   exact ⟨runtime_apply_cons_first_return_goal readerContext printContext kind first second capacity,
     runtime_apply_cons_observed_goal readerContext printContext kind first second capacity⟩
 
