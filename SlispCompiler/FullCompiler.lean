@@ -122,7 +122,7 @@ def compileImage (source : Image) : Result Image := do
      .bytes [0x87,0xf9,0x89,0x0d,0x89,0x01],.jump (rawLabel 246),
      .label 7] ++ stack ++ [aluReg .cmp .di .dx,.branch .below (rawLabel 249),.jump (rawLabel 308),
      .label 8] ++ stack ++ [.call 9,.jump (rawLabel 291),
-     .label 10] ++ stack ++ [testReg .si,.branch .sign (rawLabel 124),.jump (rawLabel 174)]
+     .label 10] ++ stack ++ [testReg .si,.branch .sign (rawLabel 122),.jump (rawLabel 174)]
   -- Exact GetToken control flow, with a bound before every buffer byte write.
   asm := asm ++ [.label 9] ++ stack ++ [movReg .di .cx,.label 20,
     .bytes [0x88,0xd0,0x3c,0x20],.branch .belowOrEqual 21,
@@ -132,7 +132,7 @@ def compileImage (source : Image) : Result Image := do
     .bytes [0x3c,0x29],.branch .belowOrEqual 22,
     .bytes [0x80,0xfa,0x29],.branch .above 20,.label 22,
     .bytes [0x3b,0x3e,0xfe,0xff],.branch .above 2,.bytes [0x88,0x3d,0x96,0xc3]]
-  let externals := [468,374,415,390,223,334,448,246,249,308,291,124,174,149].map
+  let externals := [468,374,415,390,223,334,448,246,249,308,291,122,174,149].map
     (fun offset => (rawLabel offset,offset))
   let (code,labels) ← assemble layout asm externals
   checkFullDecoded (code.length+1) (code.map BitVec.toNat)

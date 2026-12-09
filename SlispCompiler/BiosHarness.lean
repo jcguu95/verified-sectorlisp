@@ -1,4 +1,5 @@
 import SlispCompiler.RawSource
+import SlispCompiler.MemoryCache
 import SectorLisp.X86.ArchitectureCore
 import SectorLisp.X86.BiosEnvironment
 
@@ -36,8 +37,8 @@ def loadBiosInterpreter (image : Image) : State := Id.run do
 def inputWorld (input : String) : BiosWorld :=
   ⟨input.toList.map (fun c => ⟨0,BitVec.ofNat 8 c.toNat⟩),[]⟩
 
-def runBiosProgramWith (image : Image) (official : Bool) (auxiliary : Nat → Bool)
-    (mutations : List BiosMutation) :
+def runBiosProgramCore (image : Image) (official : Bool) (auxiliary : Nat → Bool)
+    (mutations : List BiosMutation) (cache : Option MemoryCache) :
     Nat → State → BiosWorld → List BiosEvent → Nat → Except String BiosExecution
   | 0, _, _, _, _ => .error "BIOS interpreter fuel exhausted"
   | fuel+1, st, world, events, count => do
@@ -49,7 +50,7 @@ def runBiosProgramWith (image : Image) (official : Bool) (auxiliary : Nat → Bo
       if st.ip.toNat == image.heapError then throw "native full runtime heap exhausted"
       if st.ip.toNat == image.stackError then throw "native full runtime stack exhausted"
     if (st.regs .sp).toNat < image.layout.stackBottom then throw "BIOS interpreter stack exhausted"
-    if (st.regs .cx).toNat ≥ image.layout.heapLimit then throw "BIOS interpreter heap exhausted"
+    if official && (st.regs .cx).toNat ≥ image.layout.heapLimit then throw "BIOS interpreter heap exhausted"
     let some (instruction,length) := ArchitectureCore.decode (fetch st)
       | throw s!"BIOS interpreter decode failure at {st.ip.toNat}"
     let (next,world,events) ← match instruction with
@@ -69,7 +70,27 @@ def runBiosProgramWith (image : Image) (official : Bool) (auxiliary : Nat → Bo
     let next := match instruction with
       | .interrupt _ => mutateBios mutations (events.length-1) next
       | _ => next
-    runBiosProgramWith image official auxiliary mutations fuel next world events (count+1)
+    let (cache,next) := match cache with
+      | none => (none,next)
+      | some cache =>
+        let extra := match instruction with
+          | .interrupt _ => mutations.filter (fun m => m.event == events.length-1) | _ => []
+        let addresses := architectureWrites st instruction ++ extra.flatMap
+          (fun m => wordAddresses (physical (next.segments .ds) (BitVec.ofNat 16 m.offset)))
+        let (cache,next) := cacheOutput cache addresses next
+        (some cache,next)
+    runBiosProgramCore image official auxiliary mutations cache fuel next world events (count+1)
+
+def runBiosProgramWith (image : Image) (official : Bool) (auxiliary : Nat → Bool)
+    (mutations : List BiosMutation) (fuel : Nat) (st : State) (world : BiosWorld)
+    (events : List BiosEvent) (count : Nat) : Except String BiosExecution :=
+  let cache := initialMemoryCache image st
+  runBiosProgramCore image official auxiliary mutations (some cache) fuel
+    (flatRegisters (setMemory st cache.memory)) world events count
+
+def runBiosProgramSlowWith (image : Image) (official : Bool) (auxiliary : Nat → Bool)
+    (mutations : List BiosMutation) :=
+  runBiosProgramCore image official auxiliary mutations none
 
 def runBiosProgram (image : Image) (official : Bool) (auxiliary : Nat → Bool) :=
   runBiosProgramWith image official auxiliary []

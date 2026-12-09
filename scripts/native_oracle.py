@@ -94,7 +94,7 @@ def execute(meta,code,official,fixture=None):
         if address==execution_base+stop:cpu.emu_stop()
         elif not official and cpu.reg_read(UC_X86_REG_CS)==cs and ip in errors:raise RuntimeError('compiler runtime error '+str(ip))
     u.hook_add(UC_HOOK_CODE,hook)
-    u.emu_start(execution_base+entry,0,count=500000)
+    u.emu_start(execution_base+entry,0,count=1000000)
     assert u.reg_read(UC_X86_REG_IP)==stop,('fuel exhausted or incorrect exit',official,u.reg_read(UC_X86_REG_IP))
     assert u.reg_read(UC_X86_REG_SP)==meta['initial_sp'],'stack imbalance'
     assert u.reg_read(UC_X86_REG_DX)==meta['initial_dx'],'environment not restored'

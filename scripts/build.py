@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run only through remote host detached compute. Compile the exact import closure."""
-import hashlib,json,os,re,subprocess,sys,time
+import concurrent.futures,hashlib,json,os,re,shutil,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -47,11 +47,22 @@ if '--check-only' not in sys.argv:
     print(bios.stdout,flush=True)
     (ROOT/'build/bios-test-output.txt').write_text(bios.stdout)
     bios.check_returncode()
-    full_output=[]
-    with subprocess.Popen([str(ROOT/'scripts/lean'),'--run','FullTests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as full:
-        for line in full.stdout:
-            print(line,end='',flush=True);full_output.append(line)
-        full.wait()
-        (ROOT/'build/full-test-output.txt').write_text(''.join(full_output))
-        if full.returncode:raise subprocess.CalledProcessError(full.returncode,full.args)
+    # Independent cases run in four task-owned Lean processes on the remote host.
+    # Every worker still executes the unchanged target model and original bytes.
+    shutil.rmtree(ROOT/'build/full-oracles',ignore_errors=True)
+    (ROOT/'build/full-oracles').mkdir()
+    def full_worker(index):
+        output=[]
+        with subprocess.Popen([str(ROOT/'scripts/lean'),'--run','FullTests.lean',str(index),'4'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as process:
+            for line in process.stdout:
+                print(line,end='',flush=True);output.append(line)
+            process.wait()
+            (ROOT/f'build/full-test-output-{index}.txt').write_text(''.join(output))
+            return process.returncode,''.join(output)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        results=list(pool.map(full_worker,range(4)))
+    (ROOT/'build/full-test-output.txt').write_text(''.join(output for _,output in results))
+    if any(rc for rc,_ in results):raise RuntimeError('full differential worker failed; see per-worker output')
+    full_checks=sum(line.startswith('PASS full native/original') for _,output in results for line in output.splitlines())
+    print(f'ALL {full_checks} FULL NATIVE MODEL CHECKS PASSED ACROSS FOUR SHARDS',flush=True)
     subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/full_native_oracle.py')],check=True)

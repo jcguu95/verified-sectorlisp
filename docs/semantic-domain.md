@@ -28,9 +28,12 @@ derivation grants no optimizer permission to delete or invent behavior.
 
 The ordinary BIOS test profile preserves registers and memory, except keyboard
 AX and explicit event/world updates. INT and IRET execute their architectural
-stack/control actions. Mutation fixtures additionally state exact heap-word
-updates at specified event indices; they test saved Evlis tails and Evcon rereads.
-These are explicit firmware profiles, not a claim about every physical BIOS.
+stack/control actions. The concrete dependency PRINT profile preserves heap, atomic fields, BP and
+keyboard state. Mutation fixtures additionally state exact heap-word updates at
+specified event indices; they stress saved Evlis tails, Evcon rereads and native
+header guards in a broader machine profile. They are not derivations of the
+concrete preserving PrintEffect relation. Neither profile claims to model every
+physical BIOS.
 
 Compilation errors, native heap/stack terminals, exhausted test fuel, exhausted
 keyboard input and failed decoding are separate observations. Fuel exhaustion is
