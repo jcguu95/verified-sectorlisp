@@ -1,6 +1,6 @@
 # PRINT refinement status
 
-This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The verified Main count is **78 / 118**. The [current membership ledger](../.lake/drafts/Main118-current-membership-r206.json) preserves the full qualified snapshot and subsequent exact source/artifact/receipt increments. The earlier 68 tally undercounted existing qualified evidence. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
+This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The verified Main count is **79 / 118**. The [current membership ledger](../.lake/drafts/Main118-current-membership-r211.json) preserves the full qualified snapshot and subsequent exact source/artifact/receipt increments. The earlier 68 tally undercounted existing qualified evidence. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
 
 ## Semantic target and the sealed counterexample
 
