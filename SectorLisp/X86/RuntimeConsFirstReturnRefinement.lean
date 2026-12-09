@@ -32,7 +32,8 @@ theorem runtime_apply_cons_first_return (readerContext : AssemblyReader.ReaderCo
   have fullPost : ApplyProcedurePost semantic.eval (AssemblyConcrete.runtimeAlloc semantic p q).eval before expected (.cell semantic.eval.data.next) := finite.2.1
   have crossed : (before.regs .sp).toNat<(expected.regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat = 2 := by decide
+    simp only [BitVec.toNat_add,BitVec.toNat_ofNat,two]
     have upper := parent.room.upper
     omega
   obtain ⟨count,actual,after,events,countBound,firstTrace,firstCpu,firstBios⟩ := bios_execution_first_stop_exists
