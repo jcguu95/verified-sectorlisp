@@ -229,3 +229,5 @@ The full original GetList295 Observed increment is SEALED under slisp-getlist-r6
 正式原 resource frontier 17/18：PRINT 的原 First12、Observed7 與原 resource constructor 已封存並經獨立 root 複核通過；唯一剩餘原分支是 Apply.READ。Main83 及全部全局 verified flags 維持不變。
 
 原始三個 Reader Observed refinements 已由官方 remote host 封存：620 imports、11 個標準 axiom audits，保留完整 post/spare/world/events/Compatible 與原三個互遞迴分支；此為 READ 依賴資格，原 frontier 維持17/18。
+
+原始三個 Reader First recursors 與 architecture/BIOS/models 已由官方 remote host 封存：665 imports、86 個標準 axiom audits，完整五個 Reader 構造分支、spare/world/events/Compatible 保留。最終原八目標與 fixed-binary wrappers 等下一正式整合驗收；原 frontier 維持17/18。
