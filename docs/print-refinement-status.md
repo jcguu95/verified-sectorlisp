@@ -214,7 +214,7 @@ The full current Token proof providers are SEALED from the actual zero-error per
 
 The full original Eval.application resource constructor is SEALED from the actual zero-error persistent-LSP source, with 669 verified imports and 28 standard axiom audits. The original two uniform child goal pairs, GC resources, whole runtime spare, state/world/events and compatibility are retained. Independent root readback is required before updating the fourteen-case resource frontier; Main83 and all whole-goal flags remain unchanged.
 
-The independently verified original resource frontier is now 17/18 (2026-12-09, UTC−6). Original PRINT has 659 verified imports and 113 standard axiom audits. [Current seventeen-case ledger](../.lake/drafts/original-resource-frontier17-r664.json) binds the previous sixteen-case ledger to the exact sealed archive and independent root readback. Main83 is unchanged; READ remains open, and all eight mutual goals, the complete evaluator, whole GC and fixed binary remain unfinished.
+The independently verified original resource frontier is now 18/18 (2026-12-09, UTC−6). The complete original eight admitted goals, four CarFirst semantic refinements, fixed-image procedure-entry wrappers and original GC caller pair are formally SEALED with 798 imports/25 standard axiom audits and independent root799-source verification. [Current scoped certificate](original-goal-certificate.md) and [eighteen-case ledger](../.lake/drafts/original-resource-frontier18-r680.json) record exact evidence and original conditions. Main83 remains the historical module frontier; boot/REPL, physical BIOS, independent hardware ISA certification and arbitrary-input termination are outside this certificate.
 
 Evcon selected native7 and original FirstReturn are SEALED under slisp-selected-first-r604-v1: original compute finished 14:07:07 UTC−6, recovered without replay; exact source/artifact/log/receipt and 657 imported sources/artifacts with two standard axiom audits verified. The subsequent full selected Observed/resource constructor is sealed below.
 
@@ -233,3 +233,5 @@ The full original GetList295 Observed increment is SEALED under slisp-getlist-r6
 原始三個 Reader First recursors 與 architecture/BIOS/models 已由官方 remote host 封存：665 imports、86 個標準 axiom audits，完整五個 Reader 構造分支、spare/world/events/Compatible 保留。最終原八目標與 fixed-binary wrappers 等下一正式整合驗收；原 frontier 維持17/18。
 
 完整原始八目標、四個 CarFirst 語義結果、固定471-byte execution image 的 procedure-entry wrappers 與原始 GC caller pair 已由官方 remote host 封存：798 imports、25 個標準 axiom audits，來源 a851b704、artifact4f128cb5。保持原有限 resource budget、representation/invariant、Compatible/transport 與獨立 BIOS availability 条件；不包含 boot/REPL、物理 BIOS 或任意輸入終止主張。獨立 root 全目標複核完成前原 frontier 維持17/18，全局 completion flags 不變。
+
+Current authoritative completion: see [original scoped correctness certificate](original-goal-certificate.md); all earlier frontier/unfinished notes above are historical milestones.
