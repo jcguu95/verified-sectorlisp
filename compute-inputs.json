@@ -776,7 +776,7 @@
     "SectorLisp/X86/ResolveFrames.lean": "5ba13ac3c72190152fc6cf0e1c0c311d0fa4e03b4f57561c4015db14ca49b6f7",
     "SectorLisp/X86/ResolveObservedAssocEntry.lean": "c8d53875f707cf7a449f5ae9bfff541164de0efb7d197765cc464fdf5a9b5d15",
     "SectorLisp/X86/ResolvePrelude.lean": "687f573238a4e1ba6fff215b287502c8e42e3f1e3d9fb375eb47395fd2827e5f",
-    "SectorLisp/X86/ResolveReturn.lean": "aa938075f45882af9c498b5bfd7b8c866c93c547945a75a2db1806065eb1af8f",
+    "SectorLisp/X86/ResolveReturn.lean": "7defdd298e929f5fd43d540154dcbfa0c9894a73e6df1fd1ab6c1b06a6a7239e",
     "SectorLisp/X86/ResolveRuntimeLowerFrame.lean": "9842628d7d89847277b437b0885f48fd388daafbc939a92fe4de584eced17e87",
     "SectorLisp/X86/RuntimeAnonymousBodyEntryBios.lean": "2d592a0683e208c98d40585f644ef2196c1169cb3224c93842781abadf25286c",
     "SectorLisp/X86/RuntimeAnonymousBodyForward.lean": "0a041d562c1f34a514f7a934772f5d690b088e65197d382d40dc755bd161d4ea",

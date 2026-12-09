@@ -28,6 +28,7 @@ theorem resolve_restore_steps {st : State} (loaded : RuntimeCodeLoaded st) (entr
     (resolveReturnRestore st).ip = 334 ∧ RuntimeCodeLoaded (resolveReturnRestore st) ∧
     (∀ actual, ArchitectureCore.Steps 1 st actual → actual = resolveReturnRestore st) := by
   have step : FullCore.step st = some (resolveReturnRestore st) := by
+    change FullCore.step st = some (FullCore.execute (.core (.pop .si)) 1 st)
     apply FullCore.runtime_step_window loaded 333 1 entry (by decide) (by decide)
     intro suffix
     cases suffix <;> rfl
