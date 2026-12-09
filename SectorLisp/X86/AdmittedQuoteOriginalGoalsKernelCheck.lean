@@ -24,7 +24,7 @@ theorem admitted_runtime_eval_quote_first_return_goal
   intro before parent invariant initial
   obtain ⟨headerPrefix,headerRuntime,headerPost,headerSp⟩ :=
     FirmwareAdmittedEvalCellHeaderDraft.admitted_eval_cell_header_seven_prefix
-      semantic.eval.world false parent.representation.runtime.evaluation cell
+      (Protected := Protected) semantic.eval.world false parent.representation.runtime.evaluation cell
       parent.expressionWord parent.direction parent.code parent.entry (Nat.le_refl _)
   obtain ⟨representation,code,entry,zero,argumentWord,stack,spare⟩ :=
     FirmwareAdmittedQuoteHeaderResourceDraft.runtime_quote_actual_header_resources
@@ -34,7 +34,7 @@ theorem admitted_runtime_eval_quote_first_return_goal
     exact Nat.le_refl _
   obtain ⟨branchPrefix,branchRuntime,branchCode,branchIp,branchSp,branchFrame⟩ :=
     FirmwareAdmittedQuoteBranchDraft.admitted_quote_branch_one_prefix
-      code entry zero bounded semantic.eval.world
+      (Protected := Protected) code entry zero bounded semantic.eval.world
   have carSp : (evalQuoteBranch (evalCell4 (evalCellDispatch false before))).regs .sp=before.regs .sp :=
     branchSp.trans stack
   have upper : ((evalQuoteBranch (evalCell4 (evalCellDispatch false before))).regs .sp).toNat+1<32768 := by
