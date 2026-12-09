@@ -1673,3 +1673,4 @@ decef00a6fd67dd25b59a946b21e67f6dbc0f6cd39659984e09f3ee044a659fe  .lake/build/li
 7c0d95110034721b639543d7e594cba0df81ecc24a6a172295056962ccf1d947  .lake/build/lib/lean/SectorLisp/X86/TokenScanSemantics.olean
 c580ba48a502c5832a4a5d95e56f9837f38e2b38074ebe141624c691dea9b7d7  .lake/build/lib/lean/SectorLisp/X86/TokenScanTailSemantics.olean
 18e229114a53aadded794a8eb40c19f23334d31468d89007ca207a90be1aa6f3  .lake/build/lib/lean/SectorLisp/X86.olean
+dc5a17290b94cfd3f910dc0e398cca56d802464944561d455a9f77a571c6808b  .lake/build/lib/lean/SectorLisp/X86/BinaryBuiltinObserved.olean
