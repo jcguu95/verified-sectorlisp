@@ -5,6 +5,12 @@ import Lean
 
 open SlispCompiler SectorLisp SectorLisp.X86 Lean
 
+structure MutationSpec where
+  event : Nat
+  fieldPath : String
+  destPath : String
+  deriving FromJson, ToJson
+
 structure FullFixture where
   name : String
   expression : String
@@ -12,7 +18,37 @@ structure FullFixture where
   output : List Nat := []
   rawAX : Option Nat := none
   result : Option String := none
+  rootFn : Option Nat := none
+  mutations : List MutationSpec := []
   deriving FromJson, ToJson
+
+def walk (heap : Array Cell) (root : Ptr) (path : String) : Except String Ptr := do
+  let mut p := root
+  for c in path.toList do
+    let .cell i := p | throw "mutation path reaches an atom"
+    let some (a,d) := heap[i]? | throw "mutation path outside initial heap"
+    p ← if c == 'A' then pure a else if c == 'D' then pure d else throw "invalid mutation path"
+  return p
+
+def fixtureImage (fixture : FullFixture) : Result Image := do
+  let image ← Full.compile fixture.expression
+  match fixture.rootFn,image.sourceRoot with
+  | some tag,.cell i =>
+    let some (_,tail) := image.initialHeap[i]? | throw (.invalid "missing root cell")
+    let heap := image.initialHeap.set! i (.atom tag,tail)
+    let data := image.dataBytes ++ (wordBytes tag).zipIdx.map
+      (fun (b,j) => (32768+4*i+j,BitVec.ofNat 8 b))
+    Full.compileImage {image with initialHeap := heap,dataBytes := data}
+  | _,_ => pure image
+
+def fixtureMutations (image : Image) (fixture : FullFixture) : Except String (List BiosMutation) :=
+  fixture.mutations.mapM fun m => do
+    let last::rev := m.fieldPath.toList.reverse | throw "empty mutation field path"
+    let parent ← walk image.initialHeap image.sourceRoot (String.ofList rev.reverse)
+    let .cell _ := parent | throw "mutation field parent is an atom"
+    let dest ← walk image.initialHeap image.sourceRoot m.destPath
+    let delta ← if last == 'A' then pure 0 else if last == 'D' then pure 2 else throw "invalid mutation field"
+    return ⟨m.event,pointerWord parent+delta,pointerWord dest⟩
 
 def compareFull (image : Image) (native source : BiosExecution) : Except String Unit := do
   for r in [Reg.ax,.cx,.dx,.bp] do
@@ -37,15 +73,18 @@ def compareFull (image : Image) (native source : BiosExecution) : Except String 
 -- Every row checks both original bytes and compiler bytes against its golden
 -- expectation. Agreement alone is insufficient when an expectation exists.
 def check (fixture : FullFixture) : IO Unit := do
-  let image ← match Full.compile fixture.expression with
+  let image ← match fixtureImage fixture with
     | .ok image => pure image
     | .error e => throw (IO.userError s!"{fixture.name}: compile {repr e}")
+  let mutations ← match fixtureMutations image fixture with
+    | .ok ms => pure ms
+    | .error e => throw (IO.userError s!"{fixture.name}: {e}")
   for mode in [false,true] do
-    let native ← match runBiosProgram image false (fun _ => mode) 500000 (loadBiosImage image)
+    let native ← match runBiosProgramWith image false (fun _ => mode) mutations 500000 (loadBiosImage image)
         (inputWorld fixture.input) [] 0 with
       | .ok e => pure e
       | .error e => throw (IO.userError s!"{fixture.name}: native {e}")
-    let source ← match runBiosInterpreter image (fun _ => mode) 500000 (loadBiosInterpreter image)
+    let source ← match runBiosProgramWith image true (fun _ => mode) mutations 500000 (loadBiosInterpreter image)
         (inputWorld fixture.input) [] 0 with
       | .ok e => pure e
       | .error e => throw (IO.userError s!"{fixture.name}: official {e}")
