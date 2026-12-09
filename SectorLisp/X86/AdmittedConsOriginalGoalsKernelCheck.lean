@@ -51,9 +51,9 @@ theorem compatible_runtime_cons_twentythree
   have consCs : consEntry.segments .cs = 0x7c0 := (congrFun actualOperands.2.frame.segments .cs).trans headerCs
   have consSs : consEntry.segments .ss = 0x7c0 := (congrFun actualOperands.2.frame.segments .ss).trans headerSs
   have lower : 512 ≤ (before.regs .sp).toNat := by have original := parent.room.lower; omega
-  have consLower : 512 ≤ (consEntry.regs .sp).toNat := by simpa only [stack] using lower
+  have consLower : 512 ≤ (consEntry.regs .sp).toNat := by simpa only [consEntry,stack] using lower
   have consUpper : (consEntry.regs .sp).toNat+1 < 32768 := by
-    simpa only [stack] using parent.room.upper
+    simpa only [consEntry,stack] using parent.room.upper
   have layout := machineHeap_cons_layout actualOperands.2.representation.heap capacity consCs consSs
     consBx consLower consUpper
   obtain ⟨last,core,runtime,finalCode,returned,finalStack⟩ :=
