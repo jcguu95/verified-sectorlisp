@@ -66,3 +66,13 @@ if '--check-only' not in sys.argv:
     full_checks=sum(line.startswith('PASS full native/original') for _,output in results for line in output.splitlines())
     print(f'ALL {full_checks} FULL NATIVE MODEL CHECKS PASSED ACROSS FOUR SHARDS',flush=True)
     subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/full_native_oracle.py')],check=True)
+    independent=json.loads((ROOT/'build/full-native-oracle-report.json').read_text())
+    assert full_checks==256,('missing model checks',full_checks)
+    report.update({'full_suite_status':'passed','full_cases':len(independent['cases']),
+        'full_model_checks':full_checks,'independent_full_cases':len(independent['cases']),
+        'independent_capacity_cases':len(independent['capacities']),
+        'full_language_complete':False,
+        'coverage_claim':'finite tests of all declared rule families, not exhaustive inputs or a proof',
+        'full_test_output_sha256':hashlib.sha256((ROOT/'build/full-test-output.txt').read_bytes()).hexdigest(),
+        'full_native_oracle_report_sha256':hashlib.sha256((ROOT/'build/full-native-oracle-report.json').read_bytes()).hexdigest()})
+    (ROOT/'build/test-report.json').write_text(json.dumps(report,indent=2)+'\n')
