@@ -38,7 +38,9 @@ theorem admitted_parent_first_ip118_or_stop_cut
       (middle.ip=118 ∨ (original.regs .sp).toNat<(middle.regs .sp).toNat) := by
   have stopped := actual_parent_stopped run
   obtain ⟨prefixCount,remaining,middle,next,prefixEvents,tailEvents,cost,eventOrder,
-      first,guarded,tail⟩ := admitted_until_first_cut run (Or.inr stopped :
+      first,guarded,tail⟩ := admitted_until_first_cut
+      (childHalt := fun current => current.ip=118 ∨ (original.regs .sp).toNat<(current.regs .sp).toNat)
+      run (Or.inr stopped :
         out.ip=118 ∨ (original.regs .sp).toNat<(out.regs .sp).toNat)
   exact ⟨prefixCount,remaining,middle,next,prefixEvents,tailEvents,cost,eventOrder,
     first,guarded,tail,guarded.compatible transport initial,actual_parent_stopped first⟩
