@@ -1720,7 +1720,8 @@
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedCarTailKernelCheck.olean": "1f5218976589294cc9f0324adba276d4c73da1cc2e91a9b09792a545329c48b8",
     "SectorLisp/X86/AdmittedCarPrefixKernelCheck.lean": "2d8e0802d3bd4aa30ee5943a88ccde3185137fd2220d6e3e178752ab80952202",
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedCarPrefixKernelCheck.olean": "78f0b497a2d74485f2138900ee0bd1bc9a9936b74ea87306222b3d0d3d95df67",
-    "SectorLisp/X86/AdmittedCarOriginalGoalsKernelCheck.lean": "2ce28e1c48272ab0db3297b59e88ae182b8203f3a835fef8fd7feb81434b24e3"
+    "SectorLisp/X86/AdmittedCarOriginalGoalsKernelCheck.lean": "2ce28e1c48272ab0db3297b59e88ae182b8203f3a835fef8fd7feb81434b24e3",
+    ".lake/build/lib/lean/SectorLisp/X86/AdmittedCarOriginalGoalsKernelCheck.olean": "fb3d1ff6a180be2d4d691b446debe8ae7304ce9ff67652de59beb83c9aa12fec"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
