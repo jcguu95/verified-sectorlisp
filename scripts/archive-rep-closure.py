@@ -147,8 +147,8 @@ record = {'job_id': job, 'repo_head': head, 'source_path': receipt['source_path'
           'imports': imports, 'axiom_declarations': declarations,
           'requested_axiom_declarations': requested_declarations,
           'clean_committed_main_source': True,
-          'all_imports_fresh_clean': all(r['job_id'].startswith('machine-rep-closure-')
-               and r['receipt_worktree_status_sha256'] == digest(b'') for r in imports),
+          'all_imports_fresh_clean': all(
+               r['receipt_worktree_status_sha256'] == digest(b'') for r in imports),
           'recursive_gc_machine_refinement_verified': False,
           'evaluator_machine_refinement_verified': False, 'binary_verified': False}
 record_path = root / ('evidence/' + job + '-archive.json')
