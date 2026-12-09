@@ -3,15 +3,22 @@
 Compare compiled bytes with the pinned official Sector Lisp binary and expected
 results. Unicorn is an independent emulator, not the Lean target model.
 """
-import hashlib,json,struct,subprocess,sys
+import hashlib,io,json,struct,sys,urllib.request,zipfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
+target=root/'build/oracle-python'
+sys.path.insert(0,str(target))
 try:
     import unicorn
 except ImportError:
-    target=root/'build/oracle-python'
-    subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--no-input','--target',str(target),'unicorn==2.1.4'],check=True,timeout=180)
-    sys.path.insert(0,str(target))
+    # remote host's canonical Python has no pip. Extract the pinned Linux wheel into
+    # our own build directory, without modifying the shared Python runtime.
+    url='https://files.pythonhosted.org/packages/e7/df/ded5e3684c2d7600b30cc8a7530277b8cb36644a1a9d34cade7ebb45604c/unicorn-2.1.4-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl'
+    with urllib.request.urlopen(url,timeout=60) as response:
+        wheel=response.read()
+    assert hashlib.sha256(wheel).hexdigest()=='9d6e6dea140560de4ebd8446661f7ef84a357d428c14a3ef09dacd306ec8c239','Unicorn wheel hash mismatch'
+    with zipfile.ZipFile(io.BytesIO(wheel)) as archive:
+        archive.extractall(target)
     import unicorn
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_16,UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_CX,UC_X86_REG_DX,UC_X86_REG_SP,UC_X86_REG_BP,UC_X86_REG_SI,UC_X86_REG_DI,UC_X86_REG_CS,UC_X86_REG_DS,UC_X86_REG_ES,UC_X86_REG_SS,UC_X86_REG_IP,UC_X86_REG_EFLAGS
