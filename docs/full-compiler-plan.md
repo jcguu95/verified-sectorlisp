@@ -1,6 +1,7 @@
 # Full compiler continuation design
 
-The first milestone must pass before this implementation is introduced.
+This design is implemented and passed remote host job `full-build-r15`: 128 cases,
+256 model checks, 128 independent x86 comparisons and five capacity cases.
 Correctness proofs remain a later project. The full scope is the assembly
 profile pinned by the supplied prover repository, not friendly-branch DEFINE
 or Common Lisp features absent from Sector Lisp.
@@ -54,6 +55,7 @@ sequence and the relevant state projections. Tests of source-only behavior or
 valid-form rejection never count as native compiler support. Keep explicit
 resource limits and distinguish divergence/fuel exhaustion from semantic error.
 
-The full-language semantic matrix and pending corpus are completion requirements,
-not a claim that finitely many tests exhaust all possible programs or prove
-compiler correctness.
+The full-language semantic matrix maps every declared rule family to executable
+cases. This is not a claim that finitely many tests exhaust all possible programs
+or prove compiler correctness. The output requires a real-mode loader; a boot
+stub and an interactive REPL wrapper remain separate future entry modes.

@@ -17,4 +17,6 @@ required=['QUOTE','CAR','CDR','CONS','ATOM','EQ','COND','LAMBDA','READ','PRINT',
           'dynamic environment','recursion','function values','car-first GC and sharing']
 assert all(feature in declared for feature in required)
 print(json.dumps({'corpus_entries':len(ids),'declared_required_features':required,
-                  'pending':pending,'semantic_execution_verified':False},indent=2))
+                  'pending':pending,'semantic_execution_verified':False,
+                  'full_suite_recorded_status':manifest.get('full_suite',{}).get('status'),
+                  'note':'This audit reads declarations; recorded execution status comes from remote host evidence.'},indent=2))

@@ -7,9 +7,14 @@ and executions run on remote host. The unchanged dependency snapshot is recorded
 The initial compiler API (`parse` and `compile`) supports primitives, COND and
 static recursive functions. Its 104 implemented checks passed in collected remote host
 runs. It remains available for comparison with the executable pure reference.
-The expanded compiler (`Full.compile`) and its full-language test suite are
-under validation; passing subset tests do not establish full-language coverage.
-Use the collected job logs and receipts in `evidence/` for the actual status.
+The expanded compiler (`Full.compile`) passed the full suite in remote host job
+`full-build-r15`: 128 unique cases, 256 model checks (two AF states per case),
+128 independent Unicorn comparisons against the unchanged original binary,
+and five native resource-capacity cases. These counts overlap the initial
+suite and must not be added together. All declared rule families have cases;
+finite successful tests do not establish exhaustive input coverage or a proof.
+The collected log and receipt are in `evidence/`. Older subset log messages
+about pending support describe that subset API, not `Full.compile`.
 
 `Main.lean` uses `Full.compile` and accepts `slispc INPUT.lisp OUTPUT.bin`.
 Input is a case-sensitive ASCII S-expression. Numeric tokens and punctuation
@@ -29,6 +34,13 @@ The `.bin` contains the high code region. Its `.bin.json` contains entry and
 terminal offsets, separate code/data segments, low runtime code writes, initial
 data writes and registers. Load every region from the metadata before starting.
 It is a real-mode loaded program and has no 512-byte size requirement.
+Initialization requires a loader to install all metadata regions and initial
+registers before starting execution at the generated entry. The execution
+monitor stops at the metadata `exit` offset and reads AX and the data heap;
+this is not a conventional caller/RET ABI. A bootable BIOS initialization
+stub and a ready-made interactive Read–Eval–Print loop are not included.
+Recursive READ/PRINT programs and a metacircular evaluator are tested;
+they are building blocks for a subsequent REPL entry.
 
 For the expanded compiler, CS is `0x2000`, DS/ES/SS `0x07c0`, and DF is clear.
 SP starts at `0x8000`; CX is the initial heap frontier, DX the initial dynamic
