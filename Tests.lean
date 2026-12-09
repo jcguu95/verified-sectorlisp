@@ -80,4 +80,5 @@ def main : IO Unit := do
   match compile p {codeLimit := 20000} with
   | .error (.invalid _) => IO.println "PASS layout overlap"; total := total+1
   | _ => throw (IO.userError "layout overlap was not rejected")
-  IO.println s!"ALL {total} CHECKS PASSED; tested, not proved"
+  let pending ← readCorpus "tests/pending" false
+  IO.println s!"ALL {total} IMPLEMENTED CHECKS PASSED; {pending.length} full-language input cases remain pending, plus raw-state fixtures; tested, not proved"
