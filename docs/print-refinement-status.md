@@ -20,7 +20,7 @@ The reviewed PRINT159 draft is saved locally as [PRINT159-r1365.lean](../.lake/d
 
 These files are persistent local drafts under the existing ignored `.lake/` directory. They are not formal imports, compiler cache artifacts, Main entries or source-pin entries. The links describe local workspace files, not an installed Lean dependency.
 
-GC tail preparation was committed as `191b27c`: [AdmittedEvalGcTailKernelCheck](../SectorLisp/X86/AdmittedEvalGcTailKernelCheck.lean), 396 lines, SHA-256 `dcadd4ec8a4f3719971518cfffdd49a7af76edc5885aab95fdd7109de5deac5a`. It remains **SOURCE_ONLY_NOT_SUBMITTED**, depends on the SEALED outer GC module, and does not depend on the failed 66-line collection-return job. The failed job and its status remain preserved pending diagnostic retrieval.
+GC tail preparation was committed as `191b27c`: [AdmittedEvalGcTailKernelCheck](../SectorLisp/X86/AdmittedEvalGcTailKernelCheck.lean), 396 lines, SHA-256 `dcadd4ec8a4f3719971518cfffdd49a7af76edc5885aab95fdd7109de5deac5a`. It remains **SOURCE_ONLY_NOT_SUBMITTED**, depends on the SEALED outer GC module, and does not depend on the failed 66-line collection-return job. The V1 failed job, receipt and exact output log remain preserved. Its recovered diagnostic identified a reserved local `prefix` binding; three alpha-renamed lines were checked in a distinct V2 job. V2 succeeded on remote host with one standard-axiom audit. This is an outsideMain genuine GC FirstReturn result, not an increase to Main 68/118.
 
 ## ApplyPRINT source connection under review
 
@@ -34,11 +34,13 @@ The latest [print-kind leaf](../.lake/drafts/ApplyPRINT-kind-r1374.lean) extends
 
 An independent read review of the eight existing SEALED PRINT counterexample jobs has completed: 42 audits, no errors. Its [saved review](../.lake/drafts/PRINT-profile-eight-sealed-review-r1366.json), SHA-256 `2685739fde5e34bbb06ca5fbb924350b04b0e52e3b8cb2d2c81440417099ebef`, covers existing evidence; it does not upgrade any new PRINT draft or prove that the old fixture satisfies current contextual conditions.
 
+Two smaller sources are also preserved for later verification: [the 200-line pure PRINT semantic-domain draft](../.lake/drafts/PRINT-semantic-domain200-r1343.lean) with [B's 25-check source review](../.lake/drafts/PRINT-semantic-domain200-review-B-r1380.json), and [the 38-line two-original-goal leaf](../.lake/drafts/PRINT-two-goals38-r1378.lean) with [A's 16-check source review](../.lake/drafts/PRINT-two-goals38-review-A-r1344.json). Both remain **SOURCE_ONLY_UNCOMPILED_NOT_SUBMITTED**. The 38-line leaf depends on two uncompiled draft chains; its short size does not establish those providers. These copies do not change the remote host order or verified count.
+
 ## Next remote host verification order
 
 All Lean computation remains remote-only. Once authenticated remote host access is usable, the planned order is:
 
-1. Retrieve the failed 66-line collection-return diagnostic without replaying its job.
+1. The original failed 66-line collection-return diagnostic has been recovered without replay; its minimal alpha repair passed in a distinct remote host V2 job. Its exact artifact, receipt, log, source bundle and 615-import archive are now retained; this isolated result does not increase Main 68/118.
 2. Verify the already prepared EQ2 main job or the independent 396-line GC tail; then verify the 128-line GC caller after the tail is SEALED.
 3. Verify PRINT incrementally: the small 856-line PutChar provider, Name, Atom, finite printer, PRINT159, then Apply and mutual evaluator integration.
 
