@@ -151,3 +151,5 @@ The original genuine Evlis nonempty FirstReturn goal is SEALED on remote host fr
 Original QUOTE typed header resources are SEALED on remote host for arbitrary TEST auxiliary choice, retaining the two fetches, comparison flag and whole spare memory. The 614 imports and one standard audit support this outsideMain provider; Main80 and the full evaluator scope remain unchanged.
 
 The real QUOTE JE422 one-step SAME prefix is SEALED on remote host with intrinsic readonly frame and original stack bound; 605 imports and one standard audit. This outsideMain provider leaves Main80 unchanged and precedes genuine ten-step QUOTE goal validation.
+
+Original QUOTE FirstReturn and Observed goals are SEALED on remote host from a genuinely constructed ten-step SAME return, with full post, spare, world/events and compatible transport. V2 only specializes existing Protected at two prefix calls; 620 imports and two standard audits preserve Main80 and the full mutual goal scope.
