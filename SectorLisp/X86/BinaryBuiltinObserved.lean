@@ -223,14 +223,14 @@ theorem binary_builtin_entry_control {before : State} {symbol : Nat}
   have argumentFrame := binary_arguments_frame (cdrBranch8 before)
   have outCode : RuntimeCodeLoaded (binaryBuiltinEntryRun before) := by
     intro index inside
-    simpa only [argumentFrame.memory,argumentFrame.segments,branchFrame.memory,branchFrame.segments]
+    simpa only [binaryBuiltinEntryRun,argumentFrame.memory,argumentFrame.segments,branchFrame.memory,branchFrame.segments]
       using code index inside
   have sp : (binaryBuiltinEntryRun before).regs .sp=before.regs .sp :=
     (argumentFrame.registers .sp (by decide) (by decide)).trans (congrFun branchFrame.registers .sp)
   have argumentIp := (binary_builtin_ips word lower upper entry).2.2.2.2.2.2.2
   have ip := (observed_binary_argument_ips argumentIp).2.2
   rw [binary_builtin_zero word lower upper] at ip
-  exact ⟨outCode,sp,by simpa using ip⟩
+  exact ⟨outCode,sp,by simpa only [binaryBuiltinEntryRun] using ip⟩
 
 /-- Same observed eleven-step prefix carries its operational remainder and
 actual CMP ZF into CONS240 or EQ281. Its SP remains the original caller SP.
@@ -257,7 +257,7 @@ theorem binary_builtin_entry_bounded_until {halt : State → Prop} {ceiling coun
     (argumentFrame.registers .sp (by decide) (by decide)).trans argumentSp
   have ip : (binaryBuiltinEntryRun before).ip=(if symbol=42 then 240 else 281) := by
     rw [binary_builtin_zero word lower upper] at tailIp
-    simpa using tailIp
+    simpa only [binaryBuiltinEntryRun] using tailIp
   exact ⟨remaining,by omega,tail,tailCode,sp,ip⟩
 
 end SectorLisp.X86

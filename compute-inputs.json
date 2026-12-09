@@ -156,7 +156,7 @@
     "SectorLisp/X86/BinaryArguments.lean": "80ca06de1d46bdeb590733060a8713d46434b05b300462e666d9d945fb6a716e",
     "SectorLisp/X86/BinaryBuiltinBranch.lean": "47cd4151397057daf0ee70f90584f0122ef863fb6913d179283c4997c0d96b21",
     "SectorLisp/X86/BinaryBuiltinEntry.lean": "cfe99f85b218a9961cb13aa1107353f03efa4eac252e04577c5da7f8d3e116f1",
-    "SectorLisp/X86/BinaryBuiltinObserved.lean": "d3e8e92dc1f75fa82cabc9b2cbe19687abadc602ae8fbc56758c205a42c0a1d1",
+    "SectorLisp/X86/BinaryBuiltinObserved.lean": "f87ddc5b8e39dbf952143be44e5168dff0b234ba6884dc0ca5a5873fb4c37907",
     "SectorLisp/X86/BinaryBuiltinRuntime.lean": "c082c96fc3b6c0717dba957bacc474bf41ac1f9975cf240c5b3ea56b92875cd9",
     "SectorLisp/X86/BiosCoreFirstStopExact.lean": "e61d16ef87e5cbf662731bc0a5f85159cb9c3fb83d340c045336928125f1f012",
     "SectorLisp/X86/BiosCoreTraceExact.lean": "8c8f7581b93389a3baeaf277981746ce4868ff56d776fb2d8a448b549ce8590f",
