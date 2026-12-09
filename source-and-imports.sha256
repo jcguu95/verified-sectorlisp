@@ -1677,3 +1677,4 @@ dc5a17290b94cfd3f910dc0e398cca56d802464944561d455a9f77a571c6808b  .lake/build/li
 49a214b85a95a37af53e88610a5899a03ed67a6e738e988450a75f15585449b3  .lake/build/lib/lean/SectorLisp/X86/ApplyEqObservedFirstReturn.olean
 7b8411da82a3c2517e3f1aca59ce241029911ae4ea8be07cea96f3b75459cc1c  .lake/build/lib/lean/SectorLisp/X86/RuntimeEqFirstReturnRefinement.olean
 e0da8ff4409683d680708bb460dff52a4bf9982a6709152429158b0f7942939b  .lake/build/lib/lean/SectorLisp/X86/BuiltinBranchRuntime.olean
+439e91ec9382a491ac021564f6e2dd850855c0fc3a1299232623a03706828099  .lake/build/lib/lean/SectorLisp/X86/BinaryBuiltinRuntime.olean
