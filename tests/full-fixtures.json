@@ -772,5 +772,154 @@
     "mutations": [],
     "rootFn": null,
     "rawAX": null
+  },
+  {
+    "name": "read-extra-argument-effects",
+    "expression": "(READ (PRINT (QUOTE B)))",
+    "input": "A ",
+    "output": [
+      66,
+      65,
+      32
+    ],
+    "result": "A",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-repeated-intern",
+    "expression": "(EQ (READ) (READ))",
+    "input": "A A ",
+    "output": [
+      65,
+      32,
+      65,
+      32
+    ],
+    "result": "T",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-dynamic-function-body",
+    "expression": "((LAMBDA (F) (F (QUOTE (A B)))) (READ))",
+    "input": "(LAMBDA (X) (CAR X)) ",
+    "output": [
+      40,
+      76,
+      65,
+      77,
+      66,
+      68,
+      65,
+      32,
+      40,
+      88,
+      41,
+      32,
+      40,
+      67,
+      65,
+      82,
+      32,
+      88,
+      41,
+      41,
+      32
+    ],
+    "result": "A",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "builtin-binding-does-not-override",
+    "expression": "((LAMBDA (CAR) (CAR (QUOTE (A B)))) (QUOTE (LAMBDA (X) NIL)))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "builtin-symbol-variable-lookup",
+    "expression": "((LAMBDA (CAR) CAR) (QUOTE A))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "nil-binding-does-not-override",
+    "expression": "((LAMBDA (NIL) NIL) (QUOTE A))",
+    "result": "NIL",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "t-symbol-variable-lookup",
+    "expression": "((LAMBDA (T) T) (QUOTE A))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "quote-ignores-extra-expressions",
+    "expression": "(QUOTE A (PRINT (QUOTE B)))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "cond-ignores-extra-clause-expressions",
+    "expression": "(COND ((QUOTE T) (QUOTE A) (PRINT (QUOTE B))))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "program-duplicate-names-last-wins",
+    "expression": "(PROGRAM ((F (X) (QUOTE A)) (F (X) (QUOTE B))) (F NIL))",
+    "result": "B",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "changed-expression-header-fallback",
+    "expression": "(CONS (PRINT (QUOTE A)) (CAR (QUOTE (B C))) (QUOTE CDR))",
+    "output": [
+      65
+    ],
+    "result": "(NIL . (C . NIL))",
+    "mutations": [
+      {
+        "event": 0,
+        "fieldPath": "DDAA",
+        "destPath": "DDDADA"
+      }
+    ],
+    "input": "",
+    "rootFn": null,
+    "rawAX": null
   }
 ]
