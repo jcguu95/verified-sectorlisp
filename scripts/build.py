@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Run only through remote host detached compute. Compile the exact import closure."""
+import hashlib,json,os,re,subprocess,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+os.chdir(ROOT)
+OUT=ROOT/'.lake/build/lib/lean'
+OUT.mkdir(parents=True,exist_ok=True)
+visited=set(); ordered=[]
+def visit(mod):
+    if mod in visited or mod=='Std' or mod.startswith('Lean'):return
+    path=ROOT.joinpath(*mod.split('.')).with_suffix('.lean')
+    if not path.exists():raise RuntimeError(f'missing module {mod}')
+    visited.add(mod)
+    for dep in re.findall(r'^import\s+(\S+)',path.read_text(),re.M):visit(dep)
+    ordered.append((mod,path))
+for mod in ['SlispCompiler','Main','Tests']:visit(mod)
+for mod,path in ordered:
+    dest=OUT.joinpath(*mod.split('.')).with_suffix('.olean')
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    digest=hashlib.sha256(path.read_bytes()).hexdigest()
+    stamp=dest.with_suffix('.source-sha')
+    deps=re.findall(r'^import\s+(\S+)',path.read_text(),re.M)
+    needs=not dest.exists() or not stamp.exists() or stamp.read_text()!=digest
+    if not needs:
+        needs=any(OUT.joinpath(*d.split('.')).with_suffix('.olean').exists() and OUT.joinpath(*d.split('.')).with_suffix('.olean').stat().st_mtime>dest.stat().st_mtime for d in deps)
+    if needs:
+        print('COMPILE '+mod,flush=True)
+        subprocess.run([str(ROOT/'scripts/lean'),'-o',str(dest),str(path.relative_to(ROOT))],check=True)
+        stamp.write_text(digest)
+print('Compiled import closure:',len(ordered),'modules',flush=True)
+if '--check-only' not in sys.argv:
+    subprocess.run([str(ROOT/'scripts/lean'),'--run','Tests.lean'],check=True)
+    demo=ROOT/'examples/first-atom.lisp'
+    (ROOT/'build').mkdir(exist_ok=True)
+    subprocess.run([str(ROOT/'scripts/lean'),'--run','Main.lean',str(demo),'build/first-atom.bin'],check=True)
+    binary=ROOT/'build/first-atom.bin'
+    metadata=ROOT/'build/first-atom.bin.json'
+    report={'toolchain':'leanprover/lean4:v4.35.0-rc3','modules':len(ordered),'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for _,p in ordered},'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),'binary_bytes':binary.stat().st_size,'metadata_sha256':hashlib.sha256(metadata.read_bytes()).hexdigest(),'status':'tested-not-proved'}
+    (ROOT/'build/test-report.json').write_text(json.dumps(report,indent=2)+'\n')
