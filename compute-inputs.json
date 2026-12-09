@@ -1728,7 +1728,8 @@
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedConsStoreFramesKernelCheck.olean": "99bc65704e32129ccb2522b8a0ddadc6feaf6be4aad841e56fcdaecf90285f3f",
     "SectorLisp/X86/AdmittedConsPrefixKernelCheck.lean": "a8e61d6fcc702e21f4c8500f7589378a77f3f4b269f771222fc0befd7d4e79c6",
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedConsPrefixKernelCheck.olean": "ec7f8508ba95af803400473fd4ffeb160a5b4891528de790c0f739df23c91cec",
-    "SectorLisp/X86/AdmittedConsTailKernelCheck.lean": "5d702bc2b1cb6e1ae37bc3718e1573554dd829698ebaf18ebb6f1f9eedf9c336"
+    "SectorLisp/X86/AdmittedConsTailKernelCheck.lean": "5d702bc2b1cb6e1ae37bc3718e1573554dd829698ebaf18ebb6f1f9eedf9c336",
+    ".lake/build/lib/lean/SectorLisp/X86/AdmittedConsTailKernelCheck.olean": "c9fe1f13e2a2ae21d2e16ca14e9bd1311b319de9cdec43ad347e5cea6d6664d1"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
