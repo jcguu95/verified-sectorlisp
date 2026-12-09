@@ -65,7 +65,9 @@ theorem apply_cons_observed_first_return {semantic : AssemblyLisp.EvalState}
   have headerSp : (builtinHeader4 (applyDispatch auxiliary before)).regs .sp=before.regs .sp :=
     (headerFrame.registers .sp (by decide)).trans (congrFun dispatchFrame.registers .sp)
   have headerEntry : (builtinHeader4 (applyDispatch auxiliary before)).ip=260 := by
-    simpa only [if_neg notAtom] using headerIp
+    have encoded : (builtinHeader4 (applyDispatch auxiliary before)).ip=260#16 := by
+      simpa only [if_neg notAtom] using headerIp
+    exact encoded.trans (by decide)
   obtain ⟨consCount,binaryCost,consTail,consCode,binarySp,binaryIp⟩ :=
     binary_builtin_entry_bounded_until headerWord rangeLower rangeUpper headerCode headerEntry
       (by simpa only [headerSp] using Nat.le_refl (before.regs .sp).toNat) excluded headerTail
@@ -103,7 +105,7 @@ theorem runtime_apply_cons_observed_goal (readerContext : AssemblyReader.ReaderC
     (first : AssemblyLisp.fetch semantic.eval arguments=some (p,tail))
     (second : AssemblyLisp.fetch semantic.eval tail=some (q,rest))
     (capacity : semantic.eval.data.next+1<8192) :
-    RuntimeApplyObservedGoal semantic (runtimeAlloc semantic p q) limit reserve (.atom symbol) arguments environment
+    RuntimeApplyObservedGoal semantic (AssemblyConcrete.runtimeAlloc semantic p q) limit reserve (.atom symbol) arguments environment
       (.cell semantic.eval.data.next) [] := by
   intro before parent invariant count actual after events observed
   have lower : 512≤(before.regs .sp).toNat := by have bound := parent.room.lower; omega
