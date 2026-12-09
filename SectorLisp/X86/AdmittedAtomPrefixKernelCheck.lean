@@ -44,7 +44,7 @@ theorem atom_prefix6_admitted {Protected : Address → Prop} {before : State} {s
   have dip := apply_atom_dispatch_ip (symbol := 50) word (by decide) entry false
   have hips := builtin_header_ips (symbol := 50) dword (by decide) dip
   have finalIp : (builtinHeader4 (applyDispatch false before)).ip=367 := by
-    simpa only [if_pos (rfl : (50 : Nat)=50)] using hips.2.2.2
+    simpa using hips.2.2.2
   have s1 : RuntimeCore.Step (before) (applyTest false before) := ⟨false,apply_dispatch_site_step n0.1 .test (entry) false⟩
   have s2 : RuntimeCore.Step (applyTest false before) (applyDispatch false before) := ⟨false,apply_dispatch_site_step n1.1 .branch (apply_test_ip false entry) false⟩
   have s3 : RuntimeCore.Step (applyDispatch false before) (builtinHeader1 (applyDispatch false before)) := ⟨false,builtin_site_step n2.1 .limit (dip) false⟩
