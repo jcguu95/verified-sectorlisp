@@ -115,3 +115,5 @@ Original Evlis NIL resource-constructor FirstReturn and Observed goals are SEALE
 The original eight contextual goals and four goal pairs have SEALED reserve-monotonicity wrappers on remote host (636 imports, 12 standard axiom audits). Larger initial reserve reuses the same witnesses, worlds, events and full posts. This does not construct the full mutual environment. Outside Main; Main remains 80/118 and the full objective remains unfinished.
 
 A genuine admitted child Until becomes a nonstopping parent prefix under the original guard implication: SEALED on remote host (605 imports, 1 standard axiom audit). Actual CPU/service steps, frames, counts, worlds and events are preserved; no raw inverse was used. Outside Main; Main remains 80/118 and the full objective remains unfinished.
+
+Composition of two genuine admitted nonstopping prefixes is SEALED on remote host (605 imports, 1 standard axiom audit), preserving original guards, admitted calls, counts, worlds and concatenated events without inventing an endpoint halt. Outside Main; Main remains 80/118 and the full objective remains unfinished.
