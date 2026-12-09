@@ -50,7 +50,9 @@ profiles and the distinction between errors and fuel exhaustion.
 `scripts/build.py`, submitted through the official remote host adapter, compiles the
 import closure and runs `Tests.lean`, `BiosTests.lean` and `FullTests.lean`.
 Tests compare golden expectations, raw AX/CX/BP/environment, live heap and atom
-bytes, balanced stack, preserved code, and ordered keyboard/teletype events.
+bytes, balanced stack, preserved code, and ordered keyboard/teletype events. Mutating
+BIOS fixtures are marked as additional machine tests beyond the concrete
+preserving PRINT profile.
 The same exported images execute against the original pinned Sector Lisp bytes
 in an independent Unicorn 8086 emulator. Unicorn's Linux wheel is SHA-pinned
 and task-owned; no local Lean execution or shared Python modification is needed.

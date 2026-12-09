@@ -54,7 +54,7 @@ def compareFull (image : Image) (native source : BiosExecution) : Except String 
   for r in [Reg.ax,.cx,.dx,.bp] do
     if native.state.regs r != source.state.regs r then
       throw s!"register {repr r} mismatch: native {(native.state.regs r).toNat}, source {(source.state.regs r).toNat}"
-  if native.world ≠ source.world then throw "BIOS world mismatch"
+  if native.world ≠ source.world then throw s!"BIOS world mismatch: native {repr native.world}; original {repr source.world}"
   if native.events ≠ source.events then throw "ordered BIOS event mismatch"
   if (native.state.regs .sp).toNat != image.layout.stackTop ||
       (source.state.regs .sp).toNat != image.layout.stackTop then throw "unbalanced stack"
@@ -91,6 +91,20 @@ def check (fixture : FullFixture) : IO Unit := do
     match compareFull image native source with
       | .error e => throw (IO.userError s!"{fixture.name}: {e}")
       | .ok () => pure ()
+    -- Cross-check the cache driver against the original functional-memory
+    -- driver on pure recursion, GC, reader, printer and mutation paths.
+    if !mode && ["cons.lisp","recursive-first-atom.lisp","read-list",
+        "print-dotted-pair","evlis-saved-tail","evcon-current-clause-reread"].contains fixture.name then
+      for (official,fast) in [(false,native),(true,source)] do
+        let loaded := if official then loadBiosInterpreter image else loadBiosImage image
+        let slow ← match runBiosProgramSlowWith image official (fun _ => mode) mutations 500000 loaded
+            (inputWorld fixture.input) [] 0 with
+          | .ok e => pure e
+          | .error e => throw (IO.userError s!"slow-driver cross-check {fixture.name}: {e}")
+        match compareFull image fast slow with
+          | .ok () => pure ()
+          | .error e => throw (IO.userError s!"cache-driver mismatch {fixture.name}: {e}")
+        IO.println s!"PASS cache/original driver {fixture.name}, official={official}"
     for execution in [native,source] do
       let output := execution.world.teletype.map (fun request => request.character.toNat)
       unless output == fixture.output do throw (IO.userError s!"{fixture.name}: unexpected output {output}")
@@ -109,24 +123,77 @@ def check (fixture : FullFixture) : IO Unit := do
   writeImage image s!"build/full-oracles/{fixture.name}.bin"
   IO.FS.writeFile s!"build/full-oracles/{fixture.name}.fixture.json" ((toJson fixture).pretty++"\n")
 
-def main : IO Unit := do
-  let mut total := 0
+def checkBoundaries : IO Unit := do
+  let base ← match Full.compile "(CONS (QUOTE A) (QUOTE B))" with
+    | .ok image => pure image
+    | .error e => throw (IO.userError (reprStr e))
+  for (name,image) in [
+      ("atom encoding",{base with sourceRoot := .atom 32768}),
+      ("missing cell",{base with sourceRoot := .cell base.initialHeap.size}),
+      ("physical overlap",{base with layout := {base.layout with segment := 0x2000}}),
+      ("stack layout",{base with layout := {base.layout with stackTop := 32772}})] do
+    match Full.compileImage image with
+      | .error _ => IO.println s!"PASS full rejected layout/pointer {name}"
+      | .ok _ => throw (IO.userError s!"invalid full image accepted: {name}")
+  let large := {base with initialHeap := Array.replicate 2048 (.atom 0,.atom 0),sourceRoot := .atom 0}
+  match Full.compileImage large with
+    | .error (.capacity _) => IO.println "PASS full code capacity"
+    | other => throw (IO.userError s!"expected full code capacity error: {repr other.map (fun _ => ())}")
+  IO.FS.createDirAll "build/full-errors"
+  for (name,text,kind,input) in [
+      ("recursive-stack","(PROGRAM ((F () (F))) (F))","stack",""),
+      ("cons-heap","(CONS (QUOTE A) (QUOTE B))","heap",""),
+      ("token-heap","(READ)","heap","LONG-SYMBOL-WITH-SPACE "),
+      ("printer-stack","(PRINT (QUOTE ((((((((((A))))))))))))","stack","")] do
+    let original ← match Full.compile text with
+      | .ok image => pure image
+      | .error e => throw (IO.userError (reprStr e))
+    let layout := if name == "cons-heap" || name == "token-heap" then
+      {original.layout with heapLimit := pointerWord (.cell original.initialHeap.size)+12}
+      else if name == "printer-stack" then {original.layout with stackBottom := 32704}
+      else original.layout
+    let image ← match Full.compileImage {original with layout := layout} with
+      | .ok image => pure image
+      | .error e => throw (IO.userError (reprStr e))
+    match runBiosProgram image false (fun _ => false) 1000000 (loadBiosImage image) (inputWorld input) [] 0 with
+      | .error e => unless e == s!"native full runtime {kind} exhausted" do
+          throw (IO.userError s!"{name}: expected {kind} terminal, got {e}")
+      | .ok _ => throw (IO.userError s!"{name}: capacity test unexpectedly succeeded")
+    writeImage image s!"build/full-errors/{name}.bin"
+    IO.FS.writeFile s!"build/full-errors/{name}.fixture.json" ((Json.mkObj
+      [("input",toJson input),("expected_error",toJson kind)]).pretty++"\n")
+    IO.println s!"PASS full runtime capacity {name}"
+
+def main (args : List String) : IO Unit := do
+  let shard ← match args with
+    | [] => pure (none : Option (Nat × Nat))
+    | [n,k] => match n.toNat?,k.toNat? with
+      | some n,some k => if k > 0 && n < k then pure (some (n,k)) else throw (IO.userError "invalid shard")
+      | _,_ => throw (IO.userError "invalid shard numbers")
+    | _ => throw (IO.userError "usage: FullTests [SHARD COUNT]")
+  let mut fixtures : List FullFixture := []
   for entry in (← (System.FilePath.mk "tests/positive").readDir) do
     if entry.path.extension == some "lisp" then
-      let name := entry.fileName
       let expression ← IO.FS.readFile entry.path
       let result ← IO.FS.readFile (entry.path.withExtension "expected")
-      check {name := name,expression := expression,result := some result.trimAscii.toString}
-      total := total+1
+      fixtures := fixtures ++ [{name := entry.fileName,expression := expression,result := some result.trimAscii.toString}]
   for name in ["anonymous-lambda","canonical-function-wrapper","function-as-argument",
       "returned-function","constructed-function","function-name-shadowing","duplicate-parameter-binding"] do
     let expression ← IO.FS.readFile s!"tests/pending/{name}.lisp"
     let result ← IO.FS.readFile s!"tests/pending/{name}.expected"
-    check {name := name,expression := expression,result := some result.trimAscii.toString}
-    total := total+1
+    fixtures := fixtures ++ [{name := name,expression := expression,result := some result.trimAscii.toString}]
   for file in ["tests/bios-fixtures.json","tests/full-fixtures.json"] do
-    let fixtures : List FullFixture ← match Json.parse (← IO.FS.readFile file) >>= fromJson? with
+    let loaded : List FullFixture ← match Json.parse (← IO.FS.readFile file) >>= fromJson? with
       | .ok fs => pure fs
       | .error e => throw (IO.userError e)
-    for fixture in fixtures do check fixture; total := total+1
-  IO.println s!"ALL {2*total} FULL NATIVE DIFFERENTIAL CHECKS PASSED; tested, not proved"
+    fixtures := fixtures ++ loaded
+  let mut total := 0
+  for fixture in fixtures do
+    let selected := match shard with
+      | none => true
+      | some (n,k) => fixture.name.toList.foldl (fun h c => h+c.toNat) 0 % k == n
+    if selected then
+      check fixture
+      total := total+1
+  IO.println s!"ALL {2*total} FULL NATIVE DIFFERENTIAL CHECKS PASSED, shard {repr shard}; tested, not proved"
+  if shard.isNone || shard.any (fun p => p.1 == 0) then checkBoundaries

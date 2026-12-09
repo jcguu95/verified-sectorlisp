@@ -19,3 +19,12 @@ for path in sorted((root/'build/full-oracles').glob('*.bin')):
 assert len(rows)>=54,'missing full corpus exports'
 (root/'build/full-native-oracle-report.json').write_text(json.dumps({'emulator':'Unicorn '+unicorn.__version__,'cases':rows,'status':'tested-not-proved'},indent=2)+'\n')
 print('ALL '+str(len(rows))+' INDEPENDENT FULL X86 CASES PASSED',flush=True)
+
+for path in sorted((root/'build/full-errors').glob('*.bin')):
+    meta=json.loads(Path(str(path)+'.json').read_text());fixture=json.loads(path.with_suffix('.fixture.json').read_text())
+    try:execute(meta,path.read_bytes(),False,fixture)
+    except RuntimeError as error:
+        expected=meta[fixture['expected_error']+'_error']
+        assert str(error)=='compiler runtime error '+str(expected),(path.name,str(error))
+    else:raise AssertionError((path.name,'capacity test unexpectedly succeeded'))
+    print('PASS independent full x86 capacity: '+path.name,flush=True)
