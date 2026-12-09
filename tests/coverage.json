@@ -1,0 +1,570 @@
+{
+  "scope": "All Sector Lisp forms and all assembly-profile Eval/Evlis/Evcon/Apply rule families. Infinite inputs are not exhaustively enumerated. Pending cases never count as passing.",
+  "cases": [
+    {
+      "id": "nil",
+      "input": "positive/nil.lisp",
+      "expected": "positive/nil.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "nil"
+      ]
+    },
+    {
+      "id": "symbol-quote",
+      "input": "positive/symbol-quote.lisp",
+      "expected": "positive/symbol-quote.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "symbol identity",
+        "QUOTE"
+      ]
+    },
+    {
+      "id": "numeric-symbol",
+      "input": "positive/numeric-symbol.lisp",
+      "expected": "positive/numeric-symbol.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "symbol identity",
+        "QUOTE"
+      ]
+    },
+    {
+      "id": "quoted-nested-list",
+      "input": "positive/quoted-nested-list.lisp",
+      "expected": "positive/quoted-nested-list.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "QUOTE"
+      ]
+    },
+    {
+      "id": "car",
+      "input": "positive/car.lisp",
+      "expected": "positive/car.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "CAR"
+      ]
+    },
+    {
+      "id": "cdr",
+      "input": "positive/cdr.lisp",
+      "expected": "positive/cdr.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "CDR"
+      ]
+    },
+    {
+      "id": "cons",
+      "input": "positive/cons.lisp",
+      "expected": "positive/cons.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "CONS"
+      ]
+    },
+    {
+      "id": "atom-nil",
+      "input": "positive/atom-nil.lisp",
+      "expected": "positive/atom-nil.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "nil",
+        "ATOM"
+      ]
+    },
+    {
+      "id": "atom-list",
+      "input": "positive/atom-list.lisp",
+      "expected": "positive/atom-list.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "ATOM"
+      ]
+    },
+    {
+      "id": "eq-symbol",
+      "input": "positive/eq-symbol.lisp",
+      "expected": "positive/eq-symbol.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "symbol identity",
+        "EQ"
+      ]
+    },
+    {
+      "id": "eq-different",
+      "input": "positive/eq-different.lisp",
+      "expected": "positive/eq-different.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "symbol identity",
+        "EQ"
+      ]
+    },
+    {
+      "id": "eq-fresh-cells",
+      "input": "positive/eq-fresh-cells.lisp",
+      "expected": "positive/eq-fresh-cells.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "EQ"
+      ]
+    },
+    {
+      "id": "branch-false-then-true",
+      "input": "positive/branch-false-then-true.lisp",
+      "expected": "positive/branch-false-then-true.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "COND"
+      ]
+    },
+    {
+      "id": "branch-short-circuit",
+      "input": "positive/branch-short-circuit.lisp",
+      "expected": "positive/branch-short-circuit.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "COND"
+      ]
+    },
+    {
+      "id": "zero-parameter-function",
+      "input": "positive/zero-parameter-function.lisp",
+      "expected": "positive/zero-parameter-function.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "static lambda apply"
+      ]
+    },
+    {
+      "id": "function-parameter",
+      "input": "positive/function-parameter.lisp",
+      "expected": "positive/function-parameter.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "static lambda apply"
+      ]
+    },
+    {
+      "id": "parameter-order",
+      "input": "positive/parameter-order.lisp",
+      "expected": "positive/parameter-order.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "argument evaluation and allocation"
+      ]
+    },
+    {
+      "id": "free-variable-dynamic-lookup",
+      "input": "positive/free-variable-dynamic-lookup.lisp",
+      "expected": "positive/free-variable-dynamic-lookup.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "dynamic environment"
+      ]
+    },
+    {
+      "id": "variable-shadow-and-restore",
+      "input": "positive/variable-shadow-and-restore.lisp",
+      "expected": "positive/variable-shadow-and-restore.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "dynamic environment"
+      ]
+    },
+    {
+      "id": "recursive-first-atom",
+      "input": "positive/recursive-first-atom.lisp",
+      "expected": "positive/recursive-first-atom.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "CAR",
+        "recursion"
+      ]
+    },
+    {
+      "id": "recursive-list-copy",
+      "input": "positive/recursive-list-copy.lisp",
+      "expected": "positive/recursive-list-copy.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "CDR",
+        "recursion"
+      ]
+    },
+    {
+      "id": "mutual-recursion",
+      "input": "positive/mutual-recursion.lisp",
+      "expected": "positive/mutual-recursion.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "recursion"
+      ]
+    },
+    {
+      "id": "shared-argument-identity",
+      "input": "positive/shared-argument-identity.lisp",
+      "expected": "positive/shared-argument-identity.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "EQ"
+      ]
+    },
+    {
+      "id": "shared-returned-aliases-and-gc",
+      "input": "positive/shared-returned-aliases-and-gc.lisp",
+      "expected": "positive/shared-returned-aliases-and-gc.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "CONS",
+        "car-first GC and sharing"
+      ]
+    },
+    {
+      "id": "gc-aliases-distinguished-by-eq",
+      "input": "positive/gc-aliases-distinguished-by-eq.lisp",
+      "expected": "positive/gc-aliases-distinguished-by-eq.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "EQ",
+        "argument evaluation and allocation",
+        "car-first GC and sharing"
+      ]
+    },
+    {
+      "id": "old-quoted-aliases-keep-identity",
+      "input": "positive/old-quoted-aliases-keep-identity.lisp",
+      "expected": "positive/old-quoted-aliases-keep-identity.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "EQ",
+        "car-first GC and sharing"
+      ]
+    },
+    {
+      "id": "anonymous-lambda",
+      "input": "pending/anonymous-lambda.lisp",
+      "expected": "pending/anonymous-lambda.expected",
+      "status": "pending-not-passing",
+      "features": [
+        "LAMBDA",
+        "anonymous apply"
+      ]
+    },
+    {
+      "id": "canonical-function-wrapper",
+      "input": "pending/canonical-function-wrapper.lisp",
+      "expected": "pending/canonical-function-wrapper.expected",
+      "status": "pending-not-passing",
+      "features": [
+        "canonical Sector Lisp syntax",
+        "recursion"
+      ]
+    },
+    {
+      "id": "function-as-argument",
+      "input": "pending/function-as-argument.lisp",
+      "expected": "pending/function-as-argument.expected",
+      "status": "pending-not-passing",
+      "features": [
+        "function values",
+        "dynamic dispatch"
+      ]
+    },
+    {
+      "id": "returned-function",
+      "input": "pending/returned-function.lisp",
+      "expected": "pending/returned-function.expected",
+      "status": "pending-not-passing",
+      "features": [
+        "returned lambda",
+        "dynamic dispatch"
+      ]
+    },
+    {
+      "id": "constructed-function",
+      "input": "pending/constructed-function.lisp",
+      "expected": "pending/constructed-function.expected",
+      "status": "pending-not-passing",
+      "features": [
+        "constructed lambda",
+        "code as data"
+      ]
+    },
+    {
+      "id": "function-name-shadowing",
+      "input": "pending/function-name-shadowing.lisp",
+      "expected": "pending/function-name-shadowing.expected",
+      "status": "pending-not-passing",
+      "features": [
+        "dynamic function shadowing"
+      ]
+    },
+    {
+      "id": "duplicate-parameter-binding",
+      "input": "pending/duplicate-parameter-binding.lisp",
+      "expected": "pending/duplicate-parameter-binding.expected",
+      "status": "pending-not-passing",
+      "features": [
+        "Pairlis order",
+        "duplicate parameters"
+      ]
+    },
+    {
+      "id": "extra-arguments-evaluated",
+      "input": "pending/extra-arguments-evaluated.lisp",
+      "expected": "pending/extra-arguments-evaluated.expected",
+      "status": "pending-not-passing",
+      "features": [
+        "extra arguments",
+        "evaluation order",
+        "PRINT"
+      ]
+    },
+    {
+      "id": "computed-function-position",
+      "input": "pending/computed-function-position.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "computed operator",
+        "assembly profile distinction"
+      ]
+    },
+    {
+      "id": "read-symbol",
+      "input": "pending/read-symbol.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "intern",
+        "BIOS keyboard"
+      ]
+    },
+    {
+      "id": "read-list",
+      "input": "pending/read-list.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "GetList",
+        "BIOS keyboard"
+      ]
+    },
+    {
+      "id": "read-nested-list",
+      "input": "pending/read-nested-list.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "nested recursion"
+      ]
+    },
+    {
+      "id": "read-existing-symbol",
+      "input": "pending/read-existing-symbol.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "existing intern identity"
+      ]
+    },
+    {
+      "id": "read-new-symbol",
+      "input": "pending/read-new-symbol.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "new intern and frontier"
+      ]
+    },
+    {
+      "id": "read-whitespace",
+      "input": "pending/read-whitespace.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "token lookahead",
+        "whitespace"
+      ]
+    },
+    {
+      "id": "read-delimiter-lookahead",
+      "input": "pending/read-delimiter-lookahead.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "BP cache",
+        "delimiter lookahead"
+      ]
+    },
+    {
+      "id": "print-symbol",
+      "input": "pending/print-symbol.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "PRINT",
+        "raw return",
+        "BIOS teletype"
+      ]
+    },
+    {
+      "id": "print-nil",
+      "input": "pending/print-nil.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "PRINT",
+        "NIL"
+      ]
+    },
+    {
+      "id": "print-list",
+      "input": "pending/print-list.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "PRINT",
+        "proper list"
+      ]
+    },
+    {
+      "id": "print-dotted-pair",
+      "input": "pending/print-dotted-pair.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "PRINT",
+        "dotted output"
+      ]
+    },
+    {
+      "id": "print-newline",
+      "input": "pending/print-newline.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "PRINT",
+        "empty argument list",
+        "CR LF"
+      ]
+    },
+    {
+      "id": "nested-print",
+      "input": "pending/nested-print.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "PRINT",
+        "raw return",
+        "evaluation order"
+      ]
+    },
+    {
+      "id": "print-read",
+      "input": "pending/print-read.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "PRINT",
+        "effects order"
+      ]
+    },
+    {
+      "id": "read-print-recursion",
+      "input": "pending/read-print-recursion.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "READ",
+        "PRINT",
+        "recursion"
+      ]
+    },
+    {
+      "id": "raw-car-atom",
+      "input": "pending/raw-car-atom.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "atomic field fetch",
+        "assembly profile distinction"
+      ]
+    },
+    {
+      "id": "raw-cdr-nil",
+      "input": "pending/raw-cdr-nil.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "NIL atomic words",
+        "assembly profile distinction"
+      ]
+    },
+    {
+      "id": "non-lambda-cell-apply",
+      "input": "pending/non-lambda-cell-apply.lisp",
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "anonymous apply tag handling",
+        "assembly profile distinction"
+      ]
+    },
+    {
+      "id": "noncanonical-builtin-offset",
+      "input": null,
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "builtin interval dispatch",
+        "word offsets"
+      ]
+    },
+    {
+      "id": "eq-cons-identity-after-gc",
+      "input": null,
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "pointer identity",
+        "GC relocation",
+        "saved values"
+      ]
+    },
+    {
+      "id": "evcon-current-heap-reread",
+      "input": null,
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "Evcon current heap reread",
+        "source code stability"
+      ]
+    },
+    {
+      "id": "evlis-saved-tail",
+      "input": null,
+      "expected": null,
+      "status": "pending-not-passing",
+      "features": [
+        "Evlis saved tail",
+        "source code stability"
+      ]
+    }
+  ]
+}

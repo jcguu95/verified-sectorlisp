@@ -1,0 +1,1 @@
+(PROGRAM ((COPY (X) (COND ((EQ X NIL) NIL) ((QUOTE T) (CONS (CAR X) (COPY (CDR X))))))) (COPY (QUOTE (A B C))))

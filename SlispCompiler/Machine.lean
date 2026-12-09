@@ -1,6 +1,7 @@
 import SlispCompiler.Compiler
 import SlispCompiler.SourceEval
 import SectorLisp.X86.RuntimeCore
+import SectorLisp.X86.Binary
 
 namespace SlispCompiler
 open SectorLisp SectorLisp.X86
@@ -25,6 +26,32 @@ structure Execution where
   state : State
   instructions : Nat
   maxStackBytes : Nat
+
+/-- Independent oracle: execute the unchanged pinned Sector Lisp binary itself.
+    It receives the same source heap and initial environment as the compiler. -/
+def loadInterpreter (image : Image) : State := Id.run do
+  let initial := loadImage image
+  let memory := Binary.bytes.zipIdx |>.foldl (fun mem (b,i) =>
+    storeByte mem (physical (BitVec.ofNat 16 image.layout.segment) (BitVec.ofNat 16 i))
+      (BitVec.ofNat 8 b)) initial.memory
+  let st := setMemory initial memory
+  let st := setReg (setReg (setReg st .ax (BitVec.ofNat 16 (pointerWord image.sourceRoot))) .bx 2)
+    .sp (BitVec.ofNat 16 (image.layout.stackTop-2))
+  let st := storeWord st .ss (st.regs .sp) 65520
+  return setIp st (BitVec.ofNat 16 Binary.evalOffset)
+
+def runInterpreter (image : Image) (auxiliary : Nat → Bool) :
+    Nat → State → Nat → Nat → Except String Execution
+  | 0, _, _, _ => .error "interpreter instruction fuel exhausted"
+  | fuel+1, st, count, maxStack => do
+    if st.ip == 65520 then return ⟨st,count,maxStack⟩
+    if st.ip.toNat ≥ 471 then throw s!"interpreter escaped fixed runtime at {st.ip.toNat}"
+    if (st.regs .sp).toNat < image.layout.stackBottom then throw "interpreter exhausted stack"
+    if (st.regs .cx).toNat ≥ image.layout.heapLimit then throw "interpreter exhausted heap"
+    let some next := RuntimeCore.stepWithAuxiliary (auxiliary count) st
+      | throw s!"interpreter decode failure at {st.ip.toNat}: {fetch st}"
+    let depth := image.layout.stackTop-(next.regs .sp).toNat
+    runInterpreter image auxiliary fuel next (count+1) (max maxStack depth)
 
 def runMachine (image : Image) (auxiliary : Nat → Bool) :
     Nat → State → Nat → Nat → Except String Execution
