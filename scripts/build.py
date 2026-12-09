@@ -47,8 +47,11 @@ if '--check-only' not in sys.argv:
     print(bios.stdout,flush=True)
     (ROOT/'build/bios-test-output.txt').write_text(bios.stdout)
     bios.check_returncode()
-    full=subprocess.run([str(ROOT/'scripts/lean'),'--run','FullTests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-    print(full.stdout,flush=True)
-    (ROOT/'build/full-test-output.txt').write_text(full.stdout)
-    full.check_returncode()
+    full_output=[]
+    with subprocess.Popen([str(ROOT/'scripts/lean'),'--run','FullTests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as full:
+        for line in full.stdout:
+            print(line,end='',flush=True);full_output.append(line)
+        full.wait()
+        (ROOT/'build/full-test-output.txt').write_text(''.join(full_output))
+        if full.returncode:raise subprocess.CalledProcessError(full.returncode,full.args)
     subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/full_native_oracle.py')],check=True)

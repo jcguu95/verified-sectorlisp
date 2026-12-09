@@ -7,7 +7,9 @@
       65
     ],
     "rawAX": 0,
-    "result": null
+    "result": null,
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "print-nil",
@@ -19,7 +21,9 @@
       76
     ],
     "rawAX": 3584,
-    "result": null
+    "result": null,
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "print-list",
@@ -33,7 +37,9 @@
       41
     ],
     "rawAX": 3650,
-    "result": null
+    "result": null,
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "print-dotted-pair",
@@ -47,7 +53,9 @@
       41
     ],
     "rawAX": 3650,
-    "result": null
+    "result": null,
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "print-newline",
@@ -58,7 +66,9 @@
       10
     ],
     "rawAX": 0,
-    "result": null
+    "result": null,
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "nested-print",
@@ -71,7 +81,9 @@
       76
     ],
     "rawAX": 3584,
-    "result": null
+    "result": null,
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "read-symbol",
@@ -82,7 +94,9 @@
       32
     ],
     "rawAX": null,
-    "result": "A"
+    "result": "A",
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "read-numeric-symbol",
@@ -95,7 +109,9 @@
       32
     ],
     "rawAX": null,
-    "result": "123"
+    "result": "123",
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "read-list",
@@ -110,7 +126,9 @@
       32
     ],
     "rawAX": null,
-    "result": "(A . (B . NIL))"
+    "result": "(A . (B . NIL))",
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "read-nested-list",
@@ -125,7 +143,9 @@
       32
     ],
     "rawAX": null,
-    "result": "((A . NIL) . NIL)"
+    "result": "((A . NIL) . NIL)",
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "read-existing-symbol",
@@ -136,7 +156,9 @@
       32
     ],
     "rawAX": null,
-    "result": "T"
+    "result": "T",
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "read-two-symbols",
@@ -149,7 +171,9 @@
       32
     ],
     "rawAX": null,
-    "result": "(A . B)"
+    "result": "(A . B)",
+    "mutations": [],
+    "rootFn": null
   },
   {
     "name": "print-read",
@@ -161,6 +185,8 @@
       65
     ],
     "rawAX": 0,
-    "result": null
+    "result": null,
+    "mutations": [],
+    "rootFn": null
   }
 ]

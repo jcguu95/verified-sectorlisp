@@ -86,7 +86,7 @@ def execute(meta,code,official,fixture=None):
             offset,segment=struct.unpack('<HH',bytes(cpu.mem_read(4*vector,4)))
             cpu.reg_write(UC_X86_REG_CS,segment);cpu.reg_write(UC_X86_REG_IP,offset)
         u.hook_add(UC_HOOK_INTR,interrupt)
-    errors={meta[k] for k in ['heap_error','stack_error','type_error','unbound_error','unmatched_error']}
+    errors={meta[k] for k in ['heap_error','stack_error','type_error','unbound_error','unmatched_error'] if meta.get(k) is not None}
     def hook(cpu,address,size,user):
         nonlocal count
         count+=1

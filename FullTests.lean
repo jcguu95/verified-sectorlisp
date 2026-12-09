@@ -104,6 +104,7 @@ def check (fixture : FullFixture) : IO Unit := do
           | .ok actual => unless actual == expected do
             throw (IO.userError s!"{fixture.name}: expected {expected}, got {actual}")
     IO.println s!"PASS full native/original {fixture.name}, AF={mode}, {native.instructions} native instructions"
+    (← IO.getStdout).flush
   IO.FS.createDirAll "build/full-oracles"
   writeImage image s!"build/full-oracles/{fixture.name}.bin"
   IO.FS.writeFile s!"build/full-oracles/{fixture.name}.fixture.json" ((toJson fixture).pretty++"\n")
