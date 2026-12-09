@@ -1,3 +1,4 @@
+import SectorLisp.X86.AdmittedTokenCurrentKernelCheck
 import SectorLisp.X86.PrintPutCharacterObserved
 import SectorLisp.X86.PrintDottedCharacterObserved
 import SectorLisp.X86.PrintDottedAtomObserved
@@ -365,31 +366,6 @@ open ContextualFirmwareDesignDraft
 service and retains the original admitted suffix. RuntimeCore CPU steps
 cannot reinterpret this opcode. No firmware availability or chosen endpoint
 is added, and no raw tail is upgraded. -/
-theorem admitted_until_interrupt_service_head
-    {Protected : Address → Prop} {halt : State → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {events : List BiosEvent} {vector : Byte}
-    (decoded : ArchitectureCore.decode (fetch before)=some (.interrupt vector,2))
-    (active : ¬halt before)
-    (run : AdmittedBiosUntil Protected halt count before out world after events) :
-    ∃ callCount remaining middle next event tailEvents,
-      count=callCount+remaining ∧ events=event::tailEvents ∧
-      AdmittedBiosCall Protected callCount before middle world next event ∧
-      BiosVectorMatches vector event ∧
-      AdmittedBiosUntil Protected halt remaining middle out next after tailEvents := by
-  cases run with
-  | done stopped => exact False.elim (active stopped)
-  | cpu originalActive first frame tail =>
-    obtain ⟨auxiliary,transition⟩ := first
-    cases recognized : RuntimeCore.decode (fetch before) with
-    | none => simp [RuntimeCore.stepWithAuxiliary,recognized] at transition
-    | some pair =>
-      rcases pair with ⟨instruction,length⟩
-      have same := Option.some.inj ((ArchitectureCore.base_decode recognized).symm.trans decoded)
-      cases same
-  | service originalActive call tail =>
-    exact ⟨_,_,_,_,_,_,rfl,rfl,call,
-      bios_machine_call_vector decoded (admitted_call_erases call),tail⟩
-
 end SectorLisp.X86.FirmwareAdmittedInterruptHeadDraft
 
 #print axioms SectorLisp.X86.FirmwareAdmittedInterruptHeadDraft.admitted_until_interrupt_service_head
@@ -904,79 +880,6 @@ open ContextualFirmwareDesignDraft FirmwareAdmittedCutDraft
 actual first outer IRET and protected bytes. Neither witness contains a Lisp
 result, interpreter endpoint or desired rendered output. No inhabitant or
 physical firmware availability is asserted by these conditional constructors. -/
-structure AdmittedKeyboardFirmwareWitness (Protected : Address → Prop) (before : State) (world : BiosWorld) where
-  image : Word
-  firmwareCount : Nat
-  exited : State
-  after : BiosWorld
-  key : BiosKey
-  valid : FlagsImage before.flags image
-  body : FirstIretFirmwareBody firmwareCount (interruptData before (BitVec.ofNat 8 22) 2 image) exited
-  service : BiosService (interruptData before (BitVec.ofNat 8 22) 2 image) exited world after (.keyboard key)
-  abi : KeyboardFirmwareFrame before exited image
-  frame : FirmwareByteFrame Protected before (iretData exited)
-
-structure AdmittedTeletypeFirmwareWitness (Protected : Address → Prop) (before : State) (world : BiosWorld) where
-  image : Word
-  firmwareCount : Nat
-  exited : State
-  after : BiosWorld
-  request : TeletypeRequest
-  valid : FlagsImage before.flags image
-  body : FirstIretFirmwareBody firmwareCount (interruptData before (BitVec.ofNat 8 16) 2 image) exited
-  service : BiosService (interruptData before (BitVec.ofNat 8 16) 2 image) exited world after (.teletype request)
-  abi : PutCharFirmwareFrame before exited image
-  frame : FirmwareByteFrame Protected before (iretData exited)
-
-def AdmittedKeyboardFirmwareWitness.toRawWitness
-    {Protected : Address → Prop} {before : State} {world : BiosWorld}
-    (witness : AdmittedKeyboardFirmwareWitness Protected before world) : KeyboardFirmwareWitness before world :=
-  { image := witness.image, firmwareCount := witness.firmwareCount, exited := witness.exited, after := witness.after, key := witness.key, valid := witness.valid, firmware := first_iret_body_steps witness.body, returned := first_iret_body_returned witness.body, service := witness.service, abi := witness.abi }
-
-def AdmittedTeletypeFirmwareWitness.toRawWitness
-    {Protected : Address → Prop} {before : State} {world : BiosWorld}
-    (witness : AdmittedTeletypeFirmwareWitness Protected before world) : TeletypeFirmwareWitness before world :=
-  { image := witness.image, firmwareCount := witness.firmwareCount, exited := witness.exited, after := witness.after, request := witness.request, valid := witness.valid, firmware := first_iret_body_steps witness.body, returned := first_iret_body_returned witness.body, service := witness.service, abi := witness.abi }
-
-theorem admitted_keyboard_firmware_witness_call
-    {Protected : Address → Prop} {before : State} {world : BiosWorld}
-    (witness : AdmittedKeyboardFirmwareWitness Protected before world)
-    (layout : InterruptLayout before) (code : RuntimeCodeLoaded before) (entry : before.ip=98) :
-    AdmittedBiosCall Protected (witness.firmwareCount+2) before (iretData witness.exited)
-      world witness.after (.keyboard witness.key) ∧
-    GetTokenKeyboardPost before (iretData witness.exited) witness.key world witness.after := by
-  have decoded := ArchitectureCore.runtime_decode_window code 98 2 entry (by decide) (by decide)
-    (ArchitectureCore.fixed_interrupt_certificate .keyboard)
-  have call : AdmittedBiosCall Protected (witness.firmwareCount+2) before (iretData witness.exited)
-      world witness.after (.keyboard witness.key) :=
-    .run layout decoded witness.valid witness.body witness.service rfl witness.abi witness.frame
-  have actual := keyboard_firmware_witness_execution witness.toRawWitness layout code entry
-  exact ⟨call,actual.2.2⟩
-
-theorem admitted_teletype_firmware_witness_call
-    {Protected : Address → Prop} {before : State} {world : BiosWorld}
-    (witness : AdmittedTeletypeFirmwareWitness Protected before world)
-    (layout : InterruptLayout before) (code : RuntimeCodeLoaded before) (entry : before.ip=151) :
-    AdmittedBiosCall Protected (witness.firmwareCount+2) before (iretData witness.exited)
-      world witness.after (.teletype witness.request) ∧
-    PutCharBiosPost before (iretData witness.exited) witness.request world witness.after := by
-  have decoded := ArchitectureCore.runtime_decode_window code 151 2 entry (by decide) (by decide)
-    (ArchitectureCore.fixed_interrupt_certificate .teletype)
-  have call : AdmittedBiosCall Protected (witness.firmwareCount+2) before (iretData witness.exited)
-      world witness.after (.teletype witness.request) :=
-    .run layout decoded witness.valid witness.body witness.service rfl witness.abi witness.frame
-  have actual := teletype_firmware_witness_execution witness.toRawWitness layout code entry
-  exact ⟨call,actual.2.2⟩
-
-/-- A constructed admitted service can be used as a parent actualPrefix without
-claiming that the service return is the interpreter's procedure return. -/
-theorem admitted_service_call_one_prefix
-    {Protected : Address → Prop} {halt : State → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {event : BiosEvent}
-    (active : ¬halt before) (call : AdmittedBiosCall Protected count before out world after event) :
-    AdmittedBiosPrefix Protected halt count before out world after [event] := by
-  simpa only [Nat.add_zero] using AdmittedBiosPrefix.service active call (AdmittedBiosPrefix.zero out after)
-
 end SectorLisp.X86.FirmwareAdmittedServiceWitnessDraft
 
 #print axioms SectorLisp.X86.FirmwareAdmittedServiceWitnessDraft.admitted_keyboard_firmware_witness_call
@@ -1581,18 +1484,6 @@ open FirmwareAdmittedServiceWitnessDraft
 /- NONIMPORT / SOURCE_ONLY / UNCOMPILED. The independently constructed
 admitted service supplies its actual count, world and event. Compatibility
 is transported along that same actualPrefix. No interpreter stop is asserted. -/
-theorem admitted_service_call_prefix_compatible
-    {Compatible : State → BiosWorld → Prop} {Protected : Address → Prop}
-    (transport : AdmittedCompatibleTransport Compatible Protected)
-    {halt : State → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {event : BiosEvent}
-    (active : ¬halt before) (initial : Compatible before world)
-    (call : AdmittedBiosCall Protected count before out world after event) :
-    AdmittedBiosPrefix Protected halt count before out world after [event] ∧
-      Compatible out after := by
-  have actualPrefix := admitted_service_call_one_prefix active call
-  exact ⟨actualPrefix,AdmittedBiosPrefix.compatible transport actualPrefix initial⟩
-
 end SectorLisp.X86.FirmwareAdmittedServiceResourceDraft
 
 #print axioms SectorLisp.X86.FirmwareAdmittedServiceResourceDraft.admitted_service_call_prefix_compatible
@@ -1605,61 +1496,6 @@ open ContextualFirmwareDesignDraft FirmwareAdmittedServiceWitnessDraft
 /- NONIMPORT / SOURCE_ONLY / UNCOMPILED. Extract admission already carried
 by the actual service constructor. This never upgrades a raw execution and
 requires no preservation assumption for unrelated raw firmware paths. -/
-theorem admitted_service_original_layout
-    {Protected : Address → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {event : BiosEvent}
-    (call : AdmittedBiosCall Protected count before out world after event) : InterruptLayout before := by
-  cases call with
-  | run layout decoded valid body service vectorMatches abi frame => exact layout
-
-theorem admitted_keyboard_call_actual_witness
-    {Protected : Address → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {key : BiosKey}
-    (call : AdmittedBiosCall Protected count before out world after (.keyboard key)) :
-    ∃ witness : AdmittedKeyboardFirmwareWitness Protected before world,
-      count=witness.firmwareCount+2 ∧ out=iretData witness.exited ∧
-      after=witness.after ∧ witness.key=key := by
-  cases call with
-  | run layout decoded valid body service vectorMatches abi frame =>
-    cases vectorMatches
-    refine ⟨{ image := _,firmwareCount := _,exited := _,after := _,key := key, valid := valid,body := body,service := service,abi := abi,frame := frame },rfl,rfl,rfl,rfl⟩
-
-theorem admitted_teletype_call_actual_witness
-    {Protected : Address → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {request : TeletypeRequest}
-    (call : AdmittedBiosCall Protected count before out world after (.teletype request)) :
-    ∃ witness : AdmittedTeletypeFirmwareWitness Protected before world,
-      count=witness.firmwareCount+2 ∧ out=iretData witness.exited ∧
-      after=witness.after ∧ witness.request=request := by
-  cases call with
-  | run layout decoded valid body service vectorMatches abi frame =>
-    cases vectorMatches
-    refine ⟨{ image := _,firmwareCount := _,exited := _,after := _,request := request, valid := valid,body := body,service := service,abi := abi,frame := frame },rfl,rfl,rfl,rfl⟩
-
-theorem admitted_keyboard_actual_call_post
-    {Protected : Address → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {key : BiosKey}
-    (code : RuntimeCodeLoaded before) (entry : before.ip=98)
-    (call : AdmittedBiosCall Protected count before out world after (.keyboard key)) :
-    GetTokenKeyboardPost before out key world after := by
-  have layout := admitted_service_original_layout call
-  obtain ⟨witness,cost,stateSame,worldSame,keySame⟩ := admitted_keyboard_call_actual_witness call
-  have post := (admitted_keyboard_firmware_witness_call witness layout code entry).2
-  rw [←stateSame,←worldSame,keySame] at post
-  exact post
-
-theorem admitted_teletype_actual_call_post
-    {Protected : Address → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {request : TeletypeRequest}
-    (code : RuntimeCodeLoaded before) (entry : before.ip=151)
-    (call : AdmittedBiosCall Protected count before out world after (.teletype request)) :
-    PutCharBiosPost before out request world after := by
-  have layout := admitted_service_original_layout call
-  obtain ⟨witness,cost,stateSame,worldSame,requestSame⟩ := admitted_teletype_call_actual_witness call
-  have post := (admitted_teletype_firmware_witness_call witness layout code entry).2
-  rw [←stateSame,←worldSame,requestSame] at post
-  exact post
-
 end SectorLisp.X86.FirmwareAdmittedServiceObservedDraft
 
 #print axioms SectorLisp.X86.FirmwareAdmittedServiceObservedDraft.admitted_service_original_layout
@@ -2131,70 +1967,6 @@ open FirmwareAdmittedServiceWitnessDraft FirmwareAdmittedServiceObservedDraft Fi
 /- NONIMPORT / SOURCE_ONLY / UNCOMPILED. Original admitted interrupt heads
 supply their actual firmware witnesses, counts, events, ABI and SAME suffix.
 No global preservation contract for unrelated raw BIOS paths is required. -/
-theorem admitted_teletype_until_actual_witness
-    {Compatible : State → BiosWorld → Prop} {Protected : Address → Prop}
-    (transport : AdmittedCompatibleTransport Compatible Protected)
-    {halt : State → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {events : List BiosEvent}
-    (code : RuntimeCodeLoaded before) (entry : before.ip=151)
-    (active : ¬halt before) (initial : Compatible before world)
-    (run : AdmittedBiosUntil Protected halt count before out world after events) :
-    ∃ (witness : AdmittedTeletypeFirmwareWitness Protected before world) (remaining : Nat) (tailEvents : List BiosEvent),
-      count=witness.firmwareCount+2+remaining ∧ events=.teletype witness.request::tailEvents ∧
-      AdmittedBiosUntil Protected halt remaining (iretData witness.exited) out witness.after after tailEvents ∧
-      PutCharBiosPost before (iretData witness.exited) witness.request world witness.after ∧
-      Compatible (iretData witness.exited) witness.after := by
-  have decoded := ArchitectureCore.runtime_decode_window code 151 2 entry (by decide) (by decide)
-    (ArchitectureCore.fixed_interrupt_certificate .teletype)
-  obtain ⟨callCount,remaining,middle,next,event,tailEvents,cost,eventOrder,call,matchingEvent,tail⟩ :=
-    admitted_until_interrupt_service_head decoded active run
-  cases event with
-  | keyboard key =>
-    have different : BitVec.ofNat 8 16≠BitVec.ofNat 8 22 := by decide
-    exact False.elim (different matchingEvent)
-  | teletype request =>
-    obtain ⟨witness,witnessCost,witnessState,witnessWorld,witnessPayload⟩ :=
-      admitted_teletype_call_actual_witness call
-    have post := admitted_teletype_actual_call_post code entry call
-    obtain ⟨servicePrefix,compatible⟩ := admitted_service_call_prefix_compatible
-      (halt := halt) transport active initial call
-    rw [witnessCost] at cost
-    rw [←witnessPayload] at eventOrder post
-    rw [witnessState,witnessWorld] at tail compatible post
-    exact ⟨witness,remaining,tailEvents,cost,eventOrder,tail,post,compatible⟩
-
-theorem admitted_keyboard_until_actual_witness
-    {Compatible : State → BiosWorld → Prop} {Protected : Address → Prop}
-    (transport : AdmittedCompatibleTransport Compatible Protected)
-    {halt : State → Prop} {count : Nat} {before out : State}
-    {world after : BiosWorld} {events : List BiosEvent}
-    (code : RuntimeCodeLoaded before) (entry : before.ip=98)
-    (active : ¬halt before) (initial : Compatible before world)
-    (run : AdmittedBiosUntil Protected halt count before out world after events) :
-    ∃ (witness : AdmittedKeyboardFirmwareWitness Protected before world) (remaining : Nat) (tailEvents : List BiosEvent),
-      count=witness.firmwareCount+2+remaining ∧ events=.keyboard witness.key::tailEvents ∧
-      AdmittedBiosUntil Protected halt remaining (iretData witness.exited) out witness.after after tailEvents ∧
-      GetTokenKeyboardPost before (iretData witness.exited) witness.key world witness.after ∧
-      Compatible (iretData witness.exited) witness.after := by
-  have decoded := ArchitectureCore.runtime_decode_window code 98 2 entry (by decide) (by decide)
-    (ArchitectureCore.fixed_interrupt_certificate .keyboard)
-  obtain ⟨callCount,remaining,middle,next,event,tailEvents,cost,eventOrder,call,matchingEvent,tail⟩ :=
-    admitted_until_interrupt_service_head decoded active run
-  cases event with
-  | teletype request =>
-    have different : BitVec.ofNat 8 22≠BitVec.ofNat 8 16 := by decide
-    exact False.elim (different matchingEvent)
-  | keyboard key =>
-    obtain ⟨witness,witnessCost,witnessState,witnessWorld,witnessPayload⟩ :=
-      admitted_keyboard_call_actual_witness call
-    have post := admitted_keyboard_actual_call_post code entry call
-    obtain ⟨servicePrefix,compatible⟩ := admitted_service_call_prefix_compatible
-      (halt := halt) transport active initial call
-    rw [witnessCost] at cost
-    rw [←witnessPayload] at eventOrder post
-    rw [witnessState,witnessWorld] at tail compatible post
-    exact ⟨witness,remaining,tailEvents,cost,eventOrder,tail,post,compatible⟩
-
 end SectorLisp.X86.FirmwareAdmittedIoObservedHeadDraft
 
 #print axioms SectorLisp.X86.FirmwareAdmittedIoObservedHeadDraft.admitted_teletype_until_actual_witness
