@@ -36,11 +36,11 @@ structure Execution where
     It receives the same source heap and initial environment as the compiler. -/
 def loadInterpreter (image : Image) : State := Id.run do
   let initial := loadImage image
-  let prefix := (Binary.bytes.take 471).toArray
+  let runtimeBytes := (Binary.bytes.take 471).toArray
   let base := 16*image.layout.segment % 1048576
   let memory : Memory := fun address =>
     let offset := (address.toNat+1048576-base) % 1048576
-    if offset < prefix.size then BitVec.ofNat 8 prefix[offset]!
+    if offset < runtimeBytes.size then BitVec.ofNat 8 runtimeBytes[offset]!
     else initial.memory address
   let st := setMemory initial memory
   let st := setReg (setReg (setReg st .ax (BitVec.ofNat 16 (pointerWord image.sourceRoot))) .bx 2)
