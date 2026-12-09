@@ -2,3 +2,4 @@ import SlispCompiler.Frontend
 import SlispCompiler.Compiler
 import SlispCompiler.Machine
 import SlispCompiler.RawSource
+import SlispCompiler.Artifacts

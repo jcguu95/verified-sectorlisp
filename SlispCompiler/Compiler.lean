@@ -44,16 +44,13 @@ def materializeDatum : Datum → Build Ptr
     cell p q
 
 def literal (datum : Datum) : Build Ptr := do
-  let s ← get
-  match s.literals.find? (fun p => p.1 == datum) with
-  | some (_,p) => return p
-  | none =>
-    let p ← materializeDatum datum
-    modify fun s => {s with literals := (datum,p)::s.literals}
-    return p
+  let p ← materializeDatum datum
+  modify fun s => {s with literals := s.literals ++ [(datum,p)]}
+  return p
 
-/- The AST-to-source-heap adapter is explicit and shares the same literal pool
-   as code generation. All source code is allocated before the first Eval mark. -/
+/- The AST-to-source-heap adapter records each literal occurrence separately.
+   Code generation consumes those pointers in the same traversal order. Equal
+   quoted lists must not be pooled: EQ can distinguish their identities. -/
 def materializeExpr : Nat → Expr → Build Ptr
   | 0, _ => throw (.capacity "source AST depth exceeds compiler fuel")
   | fuel+1, expr => do
@@ -163,8 +160,10 @@ mutual
       | .variable name => emit [movImm .ax name, .call 9]
       | .quote datum =>
         let s ← get
-        let some (_,p) := s.literals.find? (fun p => p.1 == datum)
+        let (prepared,p)::rest := s.literals
           | throw (.invalid "missing prepared literal")
+        if prepared != datum then throw (.invalid "literal traversal order mismatch")
+        set {s with literals := rest}
         emit [movImm .ax (pointerWord p)]
       | .conditional clauses =>
         let done ← freshLabel
@@ -269,6 +268,7 @@ def compile (program : Program) (layout : Layout := {}) : Result Image := do
     for label in [1,2,3,4,5,10] do emit [.label label, .jump label]
     return (sourceRoot,env)
   let ((sourceRoot,env),built) ← build.run {}
+  if !built.literals.isEmpty then throw (.invalid "unconsumed prepared literals")
   if layout.heapStart+4*built.heap.size >= layout.heapLimit then
     throw (.capacity "static source and literal heap fills the heap region")
   let (code,labels) ← assemble layout built.code.toList
