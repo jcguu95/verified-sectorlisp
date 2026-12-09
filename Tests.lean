@@ -80,5 +80,20 @@ def main : IO Unit := do
   match compile p {codeLimit := 20000} with
   | .error (.invalid _) => IO.println "PASS layout overlap"; total := total+1
   | _ => throw (IO.userError "layout overlap was not rejected")
+  for name in ["anonymous-lambda", "canonical-function-wrapper", "function-as-argument",
+      "returned-function", "constructed-function", "function-name-shadowing",
+      "duplicate-parameter-binding"] do
+    let text ← IO.FS.readFile s!"tests/pending/{name}.lisp"
+    let expected ← IO.FS.readFile s!"tests/pending/{name}.expected"
+    let image ← match rawSourceImage text with
+      | .ok image => pure image
+      | .error e => throw (IO.userError s!"raw baseline {name}: {repr e}")
+    let result := do
+      let execution ← runInterpreter image (fun _ => false) 500000 (loadInterpreter image) 0 0
+      compareSource image execution
+    match result with
+    | .error e => throw (IO.userError s!"raw full-language baseline {name}: {e}")
+    | .ok actual => require (actual == expected.trimAscii.toString) s!"baseline {name}: got {actual}"
+    IO.println s!"PASS source-only full-language baseline {name}; compiler support remains pending"
   let pending ← readCorpus "tests/pending" false
   IO.println s!"ALL {total} IMPLEMENTED CHECKS PASSED; {pending.length} full-language input cases remain pending, plus raw-state fixtures; tested, not proved"
