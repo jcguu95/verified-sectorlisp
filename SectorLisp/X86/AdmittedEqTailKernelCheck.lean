@@ -46,7 +46,7 @@ theorem eq_tail_admitted_first_return {Protected : Address → Prop} {st : State
   have f2 := builtin_site_memory_frame .falseBranch false (eqTail1 false st)
   have c2 : RuntimeCodeLoaded (eqTail2 false st) := by
     intro i bound
-    simpa only [eqTail2,f2.1,f2.2] using c1 i bound
+    simpa only [eqTail2,builtinSiteLength,f2.1,f2.2] using c1 i bound
   have sp1 : (eqTail1 false st).regs .sp = st.regs .sp := site_sp .equalTest false st (by decide) (by decide) (by decide)
   have sp2 : (eqTail2 false st).regs .sp = st.regs .sp :=
     (site_sp .falseBranch false _ (by decide) (by decide) (by decide)).trans sp1
@@ -69,9 +69,9 @@ theorem eq_tail_admitted_first_return {Protected : Address → Prop} {st : State
     have f4 := builtin_site_memory_frame .truthReturn false (eqTail3 false false st)
     have c3 : RuntimeCodeLoaded (eqTail3 false false st) := by
       intro i bound
-      simpa [eqTail3,flag,f3.1,f3.2] using c2 i bound
+      simpa [eqTail3,flag,builtinSiteLength,f3.1,f3.2] using c2 i bound
     have sp3 : (eqTail3 false false st).regs .sp=st.regs .sp := by
-      simpa [eqTail3,flag] using
+      simpa [eqTail3,flag,builtinSiteLength] using
         (site_sp .truth false (eqTail2 false st) (by decide) (by decide) (by decide)).trans sp2
     have r2 : RuntimeCore.Step (eqTail2 false st) (eqTail3 false false st) := by
       simpa only [eqTail3,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using
@@ -81,10 +81,10 @@ theorem eq_tail_admitted_first_return {Protected : Address → Prop} {st : State
         (show RuntimeCore.Step _ _ from ⟨false,builtin_site_step c3 .truthReturn i3 false⟩)
     have o2 : OutsideInterpreterWriteFrame (eqTail2 false st) (eqTail3 false false st) := by
       apply outside
-      simpa [eqTail3,flag] using f3.1
+      simpa [eqTail3,flag,builtinSiteLength] using f3.1
     have o3 : OutsideInterpreterWriteFrame (eqTail3 false false st) (eqTail4 false false st) := by
       apply outside
-      simpa [eqTail4,flag] using f4.1
+      simpa [eqTail4,flag,builtinSiteLength] using f4.1
     exact .cpu (by omega) r0 (outside f1.1)
       (.cpu (by rw [sp1]; omega) r1 (outside f2.1)
         (.cpu (by rw [sp2]; omega) r2 o2 (.cpu (by rw [sp3]; omega) r3 o3 (.done crossed))))
@@ -95,9 +95,9 @@ theorem eq_tail_admitted_first_return {Protected : Address → Prop} {st : State
     have f4 := builtin_site_memory_frame .falseReturn false (eqTail3 false false st)
     have c3 : RuntimeCodeLoaded (eqTail3 false false st) := by
       intro i bound
-      simpa [eqTail3,flag,f3.1,f3.2] using c2 i bound
+      simpa [eqTail3,flag,builtinSiteLength,f3.1,f3.2] using c2 i bound
     have sp3 : (eqTail3 false false st).regs .sp=st.regs .sp := by
-      simpa [eqTail3,flag] using
+      simpa [eqTail3,flag,builtinSiteLength] using
         (site_sp .falseValue false (eqTail2 false st) (by decide) (by decide) (by decide)).trans sp2
     have r2 : RuntimeCore.Step (eqTail2 false st) (eqTail3 false false st) := by
       simpa only [eqTail3,flag,Bool.false_eq_true,if_false,if_true,builtinSiteLength] using
@@ -107,10 +107,10 @@ theorem eq_tail_admitted_first_return {Protected : Address → Prop} {st : State
         (show RuntimeCore.Step _ _ from ⟨false,builtin_site_step c3 .falseReturn i3 false⟩)
     have o2 : OutsideInterpreterWriteFrame (eqTail2 false st) (eqTail3 false false st) := by
       apply outside
-      simpa [eqTail3,flag] using f3.1
+      simpa [eqTail3,flag,builtinSiteLength] using f3.1
     have o3 : OutsideInterpreterWriteFrame (eqTail3 false false st) (eqTail4 false false st) := by
       apply outside
-      simpa [eqTail4,flag] using f4.1
+      simpa [eqTail4,flag,builtinSiteLength] using f4.1
     exact .cpu (by omega) r0 (outside f1.1)
       (.cpu (by rw [sp1]; omega) r1 (outside f2.1)
         (.cpu (by rw [sp2]; omega) r2 o2 (.cpu (by rw [sp3]; omega) r3 o3 (.done crossed))))
