@@ -22,6 +22,14 @@ These files are persistent local drafts under the existing ignored `.lake/` dire
 
 GC tail preparation was committed as `191b27c`: [AdmittedEvalGcTailKernelCheck](../SectorLisp/X86/AdmittedEvalGcTailKernelCheck.lean), 396 lines, SHA-256 `dcadd4ec8a4f3719971518cfffdd49a7af76edc5885aab95fdd7109de5deac5a`. It remains **SOURCE_ONLY_NOT_SUBMITTED**, depends on the SEALED outer GC module, and does not depend on the failed 66-line collection-return job. The failed job and its status remain preserved pending diagnostic retrieval.
 
+## ApplyPRINT source connection under review
+
+The new [four-provider composition](../.lake/drafts/ApplyPRINT-composition-r1372.lean) combines the preserved PRINT159 body with three small leaves: [the actual eight-CPU Apply334 entry prefix](../.lake/drafts/ApplyPRINT334-r1368.lean), [the public machine execution leaf](../.lake/drafts/ApplyPRINT-execution-r1370b.lean), and [the runtime-spare/uniform original FirstReturn goal leaf](../.lake/drafts/ApplyPRINT-uniform-r1371.lean). The combined source has 3744 lines and 63 audit requests, SHA-256 `d83dfdbb02516008fa7d220b5ecbc8072fb888dc446685881119a1ff978ff3e3`.
+
+The supplied [composition ledger](../.lake/drafts/ApplyPRINT-composition-review-r1373.json) records six source composition checks with no errors: the original bodies remain byte-exact and imports are combined without fictional draft dependencies. This is not a completed proof check. The eight-CPU prefix has a reported A review of 18 source checks; the uniform-goal leaf's A/B reviews were still pending at handoff. No completed independent review of the execution leaf is asserted here. In particular, these records do not establish that every provider has passed review or elaboration.
+
+All four sources are **SOURCE_ONLY_UNCOMPILED_NOT_SUBMITTED**. They are preserved with the original ledger and a [copy/readback ledger](../.lake/drafts/ApplyPRINT-preservation-r1373.json), under the same ignored local-draft directory. No Main entries or pins were added, and no Lean or remote host execution occurred. The connection targets the original contextual FirstReturn goal with runtime-spare obligations; complete evaluator, firmware and Reader closure remain pending. The remote host verification order below is unchanged.
+
 ## Next remote host verification order
 
 All Lean computation remains remote-only. Once authenticated remote host access is usable, the planned order is:
