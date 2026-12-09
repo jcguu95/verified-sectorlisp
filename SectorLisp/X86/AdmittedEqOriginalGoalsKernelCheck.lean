@@ -27,7 +27,7 @@ theorem compatible_runtime_eq_first_return_goal
       Compatible Protected semantic semantic limit reserve (.atom symbol) arguments environment
       (AssemblyLisp.eqResult p q) [] := by
   intro before parent invariant initial
-  obtain ⟨prefix,code,entry,stack⟩ :=
+  obtain ⟨actualPrefix,code,entry,stack⟩ :=
     eq_prefix17_admitted (Protected := Protected) parent.functionWord kind parent.code parent.entry semantic.eval.world
   have upper : ((binaryBuiltinEntryRun (builtinHeader4 (applyDispatch false before))).regs .sp).toNat+1<32768 := by
     simpa only [stack] using parent.room.upper
@@ -40,7 +40,7 @@ theorem compatible_runtime_eq_first_return_goal
   have actual : AdmittedBiosUntil Protected
       (fun out => (before.regs .sp).toNat<(out.regs .sp).toNat) 21
       before (applyEqRun false false false before) semantic.eval.world semantic.eval.world [] := by
-    simpa only [List.append_nil] using prefix.append_until lastAtParent
+    simpa only [List.append_nil] using actualPrefix.append_until lastAtParent
   obtain ⟨post,spare,eventSound,worldSound,cpu,bios⟩ := runtime_apply_eq_observed_goal kind first second
     before parent invariant 21 (applyEqRun false false false before) semantic.eval.world []
     (admitted_until_erases actual)
