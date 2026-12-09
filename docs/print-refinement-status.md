@@ -214,7 +214,7 @@ The full current Token proof providers are SEALED from the actual zero-error per
 
 The full original Eval.application resource constructor is SEALED from the actual zero-error persistent-LSP source, with 669 verified imports and 28 standard axiom audits. The original two uniform child goal pairs, GC resources, whole runtime spare, state/world/events and compatibility are retained. Independent root readback is required before updating the fourteen-case resource frontier; Main83 and all whole-goal flags remain unchanged.
 
-The independently verified original resource frontier is now 16/18 (2026-12-09, UTC−6). Full conditional has 669 verified imports and 13 standard axiom audits, with the original uniform Evcon child goal-pair, max16 reserve, full post/spare/world/events and Compatible retained. [Current sixteen-case ledger](../.lake/drafts/original-resource-frontier16-r631.json) binds the previous fifteen-case ledger to the exact sealed archive and independent root readback. Main83 is unchanged; READ and PRINT remain open, and all eight mutual goals, the complete evaluator, whole GC and fixed binary remain unfinished.
+The independently verified original resource frontier is now 17/18 (2026-12-09, UTC−6). Full conditional has 669 verified imports and 13 standard axiom audits, with the original uniform Evcon child goal-pair, max16 reserve, full post/spare/world/events and Compatible retained. [Current sixteen-case ledger](../.lake/drafts/original-resource-frontier16-r631.json) binds the previous fifteen-case ledger to the exact sealed archive and independent root readback. Main83 is unchanged; READ and PRINT remain open, and all eight mutual goals, the complete evaluator, whole GC and fixed binary remain unfinished.
 
 Evcon selected native7 and original FirstReturn are SEALED under slisp-selected-first-r604-v1: original compute finished 14:07:07 UTC−6, recovered without replay; exact source/artifact/log/receipt and 657 imported sources/artifacts with two standard axiom audits verified. The subsequent full selected Observed/resource constructor is sealed below.
 
@@ -224,4 +224,6 @@ The full original conditional FirstReturn, Observed and resource constructor are
 
 The full original GetList295 Observed increment is SEALED under slisp-getlist-r632-v1, preserving two original uniform Object/List child IHs, original post/spare/world/events and Compatible. Exact Token3077 parent removal leaves all new native37 bodies unchanged. This is a Reader dependency qualification, not full READ closure; original resource16/Main83/fullgoalflags unchanged.
 
-原始 PRINT 的共用 REALToken7001 模組已由官方 remote host 編譯並封存：659 imports、113 個標準 axiom audits，來源 4b0ad130、artifact e3b8af1e。獨立 root 複核完成前原 resource frontier 維持 16/18；Main83 與全局 verified flags 不變。
+原始 PRINT 的共用 REALToken7001 模組已由官方 remote host 編譯並封存：659 imports、113 個標準 axiom audits，來源 4b0ad130、artifact e3b8af1e。獨立 root 複核完成前原 resource frontier 維持 17/18；Main83 與全局 verified flags 不變。
+
+正式原 resource frontier 17/18：PRINT 的原 First12、Observed7 與原 resource constructor 已封存並經獨立 root 複核通過；唯一剩餘原分支是 Apply.READ。Main83 及全部全局 verified flags 維持不變。
