@@ -17,7 +17,7 @@ inductive Asm where
 def Asm.size : Asm → Nat
   | .label _ => 0 | .bytes bs => bs.length
   | .jump _ | .call _ => 3
-  /-- Short conditional selects one of two near jumps, avoiding an ISA extension. -/
+  -- Short conditional selects one of two near jumps, avoiding an ISA extension.
   | .branch _ _ => 8
 
 def registerCode : Reg → Nat

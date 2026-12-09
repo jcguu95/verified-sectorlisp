@@ -1,3 +1,4 @@
+import Lean
 import SlispCompiler
 
 open SlispCompiler Lean
