@@ -1,6 +1,6 @@
 # PRINT refinement status
 
-This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The verified Main count is **73 / 118**. The full membership audit established 69 previously qualified modules; EQ V2, Binary V3, ApplyEQ V2 and RuntimeEQ V2 now add four SEALED Main results. The earlier 68 tally undercounted existing qualified evidence. The [current membership ledger](../.lake/drafts/Main118-current-membership-r190.json) preserves the qualified snapshot and exact incremental evidence. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
+This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The verified Main count is **74 / 118**. The [current membership ledger](../.lake/drafts/Main118-current-membership-r193.json) preserves the full qualified snapshot and subsequent exact source/artifact/receipt increments. The earlier 68 tally undercounted existing qualified evidence. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
 
 ## Semantic target and the sealed counterexample
 
