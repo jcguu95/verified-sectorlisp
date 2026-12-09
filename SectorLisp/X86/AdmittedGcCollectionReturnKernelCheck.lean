@@ -43,7 +43,7 @@ theorem gc_collection_lisp_admitted_first_return {Protected : Address → Prop}
       AdmittedBiosUntil Protected (fun state => (st.regs .sp).toNat+4<(state.regs .sp).toNat)
         steps st out world world [] := by
   obtain ⟨r,out,steps,copied,cpu,logical,outHeap,outRoot,outBound,outValue,agree,
-    returned,environment,outSp,outBytes,segments,direction,registers,cost,corePrefix,prefix⟩ :=
+    returned,environment,outSp,outBytes,segments,direction,registers,cost,corePrefix,admittedPrefix⟩ :=
     gc_collection_lisp_admitted_stack_budget (Protected := Protected) world heap ordered value order
       loaded entry cs ss es bx forward root bound savedMark stack stackUpper capacity
   have six : (6 : Word).toNat=6 := by decide
@@ -57,9 +57,9 @@ theorem gc_collection_lisp_admitted_first_return {Protected : Address → Prop}
   have actual : AdmittedBiosUntil Protected
       (fun state => (st.regs .sp).toNat+4<(state.regs .sp).toNat)
       steps st out world world [] := by
-    simpa only [Nat.add_zero,List.nil_append] using prefix.append_until stopped
+    simpa only [Nat.add_zero,List.nil_append] using admittedPrefix.append_until stopped
   exact ⟨r,out,steps,copied,cpu,logical,outHeap,outRoot,outBound,outValue,agree,
-    returned,environment,outSp,outBytes,segments,direction,registers,cost,corePrefix,prefix,actual⟩
+    returned,environment,outSp,outBytes,segments,direction,registers,cost,corePrefix,admittedPrefix,actual⟩
 
 end SectorLisp.X86.FirmwareAdmittedGcCollectionBudgetDraft
 
