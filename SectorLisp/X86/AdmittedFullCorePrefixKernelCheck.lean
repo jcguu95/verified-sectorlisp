@@ -33,6 +33,30 @@ theorem admitted_until_full_cpu_head {Protected : Address → Prop}
         have same := Option.some.inj ((ArchitectureCore.base_decode recognized).symm.trans decoded)
         cases same
 
+private theorem admitted_prefix_full_cpu_head {Protected : Address → Prop}
+    {halt : State → Prop} {count : Nat} {before expected out : State}
+    {world after : BiosWorld} {events : List BiosEvent}
+    (instruction : FullCore.step before=some expected) (positive : 0<count)
+    (guarded : AdmittedBiosPrefix Protected halt count before out world after events) :
+    ∃ remaining : Nat, count=remaining+1 ∧ ¬halt before ∧
+      AdmittedBiosPrefix Protected halt remaining expected out world after events := by
+  have original := ArchitectureCore.full_step_all_choices instruction false
+  cases recognized : RuntimeCore.decode (fetch before) with
+  | none => simp [RuntimeCore.stepWithAuxiliary,recognized] at original
+  | some pair =>
+    rcases pair with ⟨operation,length⟩
+    cases guarded with
+    | zero before world => omega
+    | cpu originalActive first frame tail =>
+      have same := ArchitectureCore.full_step_exact instruction (ArchitectureCore.base_step_lift first)
+      rw [same] at tail
+      exact ⟨_,rfl,originalActive,tail⟩
+    | service originalActive call tail =>
+      cases call with
+      | run layout decoded valid body service vectorMatches abi frame =>
+        have same := Option.some.inj ((ArchitectureCore.base_decode recognized).symm.trans decoded)
+        cases same
+
 /-- A guarded pure-CPU prefix with actual deterministic FullCore steps is
 consumed by the SAME observed execution. The prefix supplies real guards and
 frames; no child return endpoint or prescribed observed count is assumed. -/
@@ -49,15 +73,15 @@ theorem admitted_full_prefix_suffix {Protected : Address → Prop} {halt : State
   | zero before =>
     intro count actual world after events guarded run
     exact ⟨count,by omega,run⟩
-  | succ instruction tail ih =>
+  | @succ n before first middle instruction tail ih =>
     intro count actual world after events guarded run
-    cases guarded with
-    | cpu active step frame actualPrefix =>
-      have same := ArchitectureCore.full_step_exact instruction (ArchitectureCore.base_step_lift step)
-      rw [same] at actualPrefix
-      obtain ⟨countTail,headCost,actualFrame,suffix⟩ := admitted_until_full_cpu_head instruction active run
-      obtain ⟨remaining,tailCost,last⟩ := ih actualPrefix suffix
-      exact ⟨remaining,by omega,last⟩
+    obtain ⟨prefixCount,prefixCost,active,actualPrefix⟩ :=
+      admitted_prefix_full_cpu_head instruction (by omega) guarded
+    have prefixCountEq : prefixCount=n := by omega
+    subst prefixCount
+    obtain ⟨countTail,headCost,actualFrame,suffix⟩ := admitted_until_full_cpu_head instruction active run
+    obtain ⟨remaining,tailCost,last⟩ := ih actualPrefix suffix
+    exact ⟨remaining,by omega,last⟩
 
 
 end SectorLisp.X86.FirmwareAdmittedFullCpuHeadDraft
