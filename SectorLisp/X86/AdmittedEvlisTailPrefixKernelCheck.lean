@@ -4,7 +4,7 @@ import SectorLisp.X86.AdmittedEvlisTailFramesKernelCheck
 
 namespace SectorLisp.X86.FirmwareAdmittedEvlisTailPrefixDraft
 
-open ContextualFirmwareDesignDraft FirmwareAdmittedEvlisTailFrameDraft
+open ContextualFirmwareDesignDraft FirmwareAdmittedEvlisTailFrameDraft FirmwareAdmittedCutDraft
 
 /- NONIMPORT / SOURCE_ONLY / UNCOMPILED. Host supplies EvlisTailPrelude,
    AdmittedTraceCutKernelCheck and A77 intrinsic frames r1469a.
