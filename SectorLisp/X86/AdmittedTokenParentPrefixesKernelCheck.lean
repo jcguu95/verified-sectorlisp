@@ -112,7 +112,8 @@ theorem admitted_token_parent_dispatch_three
   have stackNumber := congrArg BitVec.toNat stack
   have originalBound := (original.regs .sp).isLt
   have upper := ready.upper
-  simp only [BitVec.toNat_sub,BitVec.toNat_ofNat] at stackNumber
+  have two : (2 : Word).toNat=2 := by decide
+  simp only [BitVec.toNat_sub,BitVec.toNat_ofNat,two] at stackNumber
   have active : ¬(original.regs .sp).toNat<(before.regs .sp).toNat := by omega
   have lookIp : (getTokenLoopLook before).ip=90 := by
     change before.ip+2=90
@@ -209,7 +210,8 @@ theorem admitted_token_parent_prefix_four_six_suffix
   have stackNumber := congrArg BitVec.toNat stack
   have originalBound := (original.regs .sp).isLt
   have upper := ready.upper
-  simp only [BitVec.toNat_sub,BitVec.toNat_ofNat] at stackNumber
+  have two : (2 : Word).toNat=2 := by decide
+  simp only [BitVec.toNat_sub,BitVec.toNat_ofNat,two] at stackNumber
   have active : ¬(original.regs .sp).toNat<(before.regs .sp).toNat := by omega
   have middleSp : (getTokenLoopSkip before).regs .sp=before.regs .sp :=
     frame.registers .sp (by decide)
