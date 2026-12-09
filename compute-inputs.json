@@ -122,7 +122,7 @@
     "SectorLisp/X86/ApplyConsObservedFirstReturn.lean": "e73701beb0f0aad97bec12861d0883bed1479e8048b14747b76ca44b53efa2f1",
     "SectorLisp/X86/ApplyDispatch.lean": "93bc82e6524e9d183a4b906cb6ab042eb183e1c26464e1f1d119da3baecd7bae",
     "SectorLisp/X86/ApplyEq.lean": "1c6ce411e9b776aebb0ccf5591c1315beb7898fc245eda87e1ac782f0623b9da",
-    "SectorLisp/X86/ApplyEqObservedFirstReturn.lean": "f0176e38b098a8339c9849a80e981d40c04e5a624dd59a300122f652f76b9b8e",
+    "SectorLisp/X86/ApplyEqObservedFirstReturn.lean": "84256584f16d08e4467e6b4da8bdeda39742ab38a62d03a47ca44b8419814ddd",
     "SectorLisp/X86/ApplyLambda.lean": "7986199b48cc8b03b5a2a28c6272cee294d1c20ec2d985cdff5ea4699c75ac60",
     "SectorLisp/X86/ApplyNamedBios.lean": "d254efb8254a3f1f439b327b8c1f20b1f01d90ef81db0be95260f8f193581484",
     "SectorLisp/X86/ApplyNamedProcedure.lean": "4c570405f1c3a707821e399cc4b3e692e2637a5851c0bb914fa1fac4aa7f38e3",

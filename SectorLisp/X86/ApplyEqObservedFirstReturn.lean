@@ -82,7 +82,9 @@ theorem apply_eq_observed_first_return {count symbol : Nat} {before actual : Sta
   have headerSp : (builtinHeader4 (applyDispatch dispatchAuxiliary before)).regs .sp=before.regs .sp :=
     (headerFrame.registers .sp (by decide)).trans (congrFun dispatchFrame.registers .sp)
   have headerEntry : (builtinHeader4 (applyDispatch dispatchAuxiliary before)).ip=260 := by
-    simpa only [if_neg notAtom] using headerIp
+    have encoded : (builtinHeader4 (applyDispatch dispatchAuxiliary before)).ip=260#16 := by
+      simpa only [if_neg notAtom] using headerIp
+    exact encoded.trans (by decide)
   obtain ⟨suffixCount,binaryCost,suffixTail,suffixCode,binarySp,binaryIp⟩ :=
     binary_builtin_entry_bounded_until headerWord lower tagUpper headerCode headerEntry
       (by simpa only [headerSp] using Nat.le_refl (before.regs .sp).toNat) excluded headerTail
