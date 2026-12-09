@@ -71,6 +71,7 @@ structure Image where
   /-- Additional code-segment writes, separate from atom-name data. -/
   runtimeCode : List (Nat × X86.Byte) := []
   fullAssembly : Bool := false
+  symbolError : Option Nat := none
   entry : Nat
   exit : Nat
   heapError : Nat

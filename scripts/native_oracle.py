@@ -55,7 +55,7 @@ def execute(meta,code,official,fixture=None):
         u.mem_write(base+meta['initial_sp']-2,struct.pack('<H',stop))
     else:entry=meta['entry'];stop=meta['exit'];u.reg_write(UC_X86_REG_SP,meta['initial_sp'])
     count=0
-    keys=list(map(ord,(fixture or {}).get('input','')));output=[];events=[]
+    keys=[ord(c)%256 for c in (fixture or {}).get('input','')];output=[];events=[]
     if fixture is not None:
         def walk(path):
             p=meta['source_root']
@@ -86,7 +86,7 @@ def execute(meta,code,official,fixture=None):
             offset,segment=struct.unpack('<HH',bytes(cpu.mem_read(4*vector,4)))
             cpu.reg_write(UC_X86_REG_CS,segment);cpu.reg_write(UC_X86_REG_IP,offset)
         u.hook_add(UC_HOOK_INTR,interrupt)
-    errors={meta[k] for k in ['heap_error','stack_error','type_error','unbound_error','unmatched_error'] if meta.get(k) is not None}
+    errors={meta[k] for k in ['heap_error','stack_error','symbol_error','type_error','unbound_error','unmatched_error'] if meta.get(k) is not None}
     def hook(cpu,address,size,user):
         nonlocal count
         count+=1
@@ -109,7 +109,12 @@ def execute(meta,code,official,fixture=None):
     def render(ptr,fuel=4096):
         if fuel==0:raise RuntimeError('render exhausted')
         if ptr==0:return 'NIL'
-        if ptr<32768:return names.get(ptr,'@'+str(ptr))
+        if ptr<32768:
+            if fixture is None:return names.get(ptr,'@'+str(ptr))
+            raw=bytes(u.mem_read(base+ptr,4096))
+            end=raw.find(b'\0')
+            assert end>=0,'unterminated result name'
+            return raw[:end].decode('latin1')
         assert (ptr-32768)%4==0,'unaligned pointer'
         p,q=struct.unpack('<HH',bytes(u.mem_read(base+ptr,4)))
         return '('+render(p,fuel-1)+' . '+render(q,fuel-1)+')'

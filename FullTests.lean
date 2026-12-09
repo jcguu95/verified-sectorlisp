@@ -144,13 +144,15 @@ def checkBoundaries : IO Unit := do
       ("recursive-stack","(PROGRAM ((F () (F))) (F))","stack",""),
       ("cons-heap","(CONS (QUOTE A) (QUOTE B))","heap",""),
       ("token-heap","(READ)","heap","LONG-SYMBOL-WITH-SPACE "),
-      ("printer-stack","(PRINT (QUOTE ((((((((((A))))))))))))","stack","")] do
+      ("printer-stack","(PRINT (QUOTE ((((((((((A))))))))))))","stack",""),
+      ("intern-symbol","(READ)","symbol","LONG-SYMBOL-WITH-SPACE ")] do
     let original ← match Full.compile text with
       | .ok image => pure image
       | .error e => throw (IO.userError (reprStr e))
     let layout := if name == "cons-heap" || name == "token-heap" then
       {original.layout with heapLimit := pointerWord (.cell original.initialHeap.size)+12}
       else if name == "printer-stack" then {original.layout with stackBottom := 32704}
+      else if name == "intern-symbol" then {original.layout with symbolLimit := 482}
       else original.layout
     let image ← match Full.compileImage {original with layout := layout} with
       | .ok image => pure image
@@ -190,7 +192,7 @@ def main (args : List String) : IO Unit := do
   let mut total := 0
   let mut failures : List String := []
   for fixture in fixtures do
-    let selected := match shard with
+    let selected : Bool := match shard with
       | none => true
       | some (n,k) => fixture.name.toList.foldl (fun h c => h+c.toNat) 0 % k == n
     if selected then

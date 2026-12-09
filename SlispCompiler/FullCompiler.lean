@@ -85,6 +85,11 @@ def compileImage (source : Image) : Result Image := do
   if !(valid source.sourceRoot) || !(valid source.initialEnvironment) ||
       source.initialHeap.any (fun (p,q) => !(valid p) || !(valid q)) then
     throw (.invalid "source pointer is outside the initial represented heap")
+  let original := Binary.bytes.toArray
+  for (offset,b) in source.dataBytes do
+    if offset ≥ 65536 then throw (.invalid "data byte outside the data segment")
+    if offset < 471 && b.toNat != original[offset]! then
+      throw (.invalid "source data changes the pinned runtime's atom view")
   if layout.segment*16+65536 > codeSegment*16 || codeSegment*16+65536 > 1048576 then
     throw (.invalid "physical code and data segments overlap or wrap")
   if pointerWord (.cell source.initialHeap.size) ≥ layout.heapLimit-4 then
@@ -92,7 +97,7 @@ def compileImage (source : Image) : Result Image := do
   let stack := stackGuard
   let mut asm : List Asm :=
     [.label 0,movImm .bx 2,movImm .ax (pointerWord source.sourceRoot),.call 4,.label 1,.bytes [0xc3],
-     .label 2,.bytes [0xc3],.label 3,.bytes [0xc3],.label 4] ++ stack
+     .label 2,.bytes [0xc3],.label 3,.bytes [0xc3],.label 11,.bytes [0xc3],.label 4] ++ stack
   -- Balanced dispatch preserves registers and avoids a linear scan per Eval.
   let nodes := List.range source.initialHeap.size
   asm := asm ++ [.jump (dispatchLabel nodes)] ++ (← dispatchTree (nodes.length+1) nodes)
@@ -132,6 +137,16 @@ def compileImage (source : Image) : Result Image := do
     .bytes [0x3c,0x29],.branch .belowOrEqual 22,
     .bytes [0x80,0xfa,0x29],.branch .above 20,.label 22,
     .bytes [0x3b,0x3e,0xfe,0xff],.branch .above 2,.bytes [0x88,0x3d,0x96,0xc3]]
+  -- Preserve the exact Intern scan and BP cache, but reject append operations
+  -- that would overwrite the declared atom-name region or wrap a word.
+  asm := asm ++ [.label 12] ++ stack ++ [pushReg .cx,movReg .bp .di,
+    aluReg .sub .bp .cx,.bytes [0x45,0x31,0xff],.label 30,popReg .si,pushReg .si,
+    movReg .cx .bp,movReg .ax .di,.bytes [0x38,0x3d],.branch .equal 32,
+    .bytes [0xf3,0xa6],.branch .equal 33,.bytes [0x4f,0x31,0xc0],
+    .label 31,.bytes [0xae],.branch .notEqual 31,.jump 30,
+    .label 32,pushReg .ax,movReg .ax .di,aluReg .add .ax .cx,
+    .branch .below 11,cmpAx layout.symbolLimit,.branch .above 11,
+    popReg .ax,.bytes [0xf3,0xa4],.label 33,popReg .cx,.bytes [0xc3]]
   let externals := [468,374,415,390,223,334,448,246,249,308,291,122,174,149].map
     (fun offset => (rawLabel offset,offset))
   let (code,labels) ← assemble layout asm externals
@@ -141,7 +156,7 @@ def compileImage (source : Image) : Result Image := do
   let exit ← lookupLabel labels 1
   let heapError ← lookupLabel labels 2
   let stackError ← lookupLabel labels 3
-  let patches := [(409,6,4),(240,6,6),(304,4,7),(288,3,8),(86,4,9),(170,4,10)]
+  let patches := [(409,6,4),(240,6,6),(304,4,7),(288,3,8),(86,4,9),(170,4,10),(189,3,12)]
   let mut runtime := Binary.bytes.take 471 |>.toArray
   for (offset,length,label) in patches do
     let target ← lookupLabel labels label
@@ -154,6 +169,7 @@ def compileImage (source : Image) : Result Image := do
     layout := layout
     codeSegment := codeSegment
     fullAssembly := true
+    symbolError := some (← lookupLabel labels 11)
     entry := entry
     exit := exit
     code := code
