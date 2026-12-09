@@ -109,3 +109,5 @@ The original Eval NIL resource-budget contextual goal pair is SEALED by its firs
 Genuine Evlis NIL TEST/JZ/XCHG/RET execution is SEALED by its first remote host check (609 imports, 1 standard public axiom audit). Four actual CPU edges and intrinsic memory/stack frames construct SAME first return from the original RuntimeEvlisEntry without an invariant, direction, completed-trace or output premise. Outside Main; Main remains 80 / 118 and the full original eight-goal/eighteen-handler objective remains incomplete.
 
 Evlis NIL original contextual FirstReturn and Observed goals are SEALED on remote host (610 imports, 1 standard axiom audit), using four actual CPU steps and preserving full posts, world, events and Compatible. Outside Main; Main remains 80/118 and the full objective remains unfinished.
+
+Original Evlis NIL resource-constructor FirstReturn and Observed goals are SEALED on remote host (647 imports, 1 standard axiom audit). The original resource budget determines the NIL output and events; no extra trace or capacity premise was added. Outside Main; Main remains 80/118 and the full objective remains unfinished.
