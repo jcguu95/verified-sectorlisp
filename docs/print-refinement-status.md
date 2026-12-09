@@ -45,3 +45,5 @@ All Lean computation remains remote-only. Once authenticated remote host access 
 3. Verify PRINT incrementally: the small 856-line PutChar provider, Name, Atom, finite printer, PRINT159, then Apply and mutual evaluator integration.
 
 This order does not authorize a bulk submission of the 3417-line draft. Full firmware/context admission, Reader, I/O and evaluator mutual closure remain unfinished. Only corresponding remote host success and sealed evidence can advance verified counts.
+
+The [intrinsic EQ first17 frame certificates](../SectorLisp/X86/AdmittedEqFirst17EdgesKernelCheck.lean) are SEALED as `machine-rep-closure-x86-admittedeqfirst17edges-r1-v1`: 602 imports and six public audits, including one declaration with no axiom dependencies. This outsideMain module proves per-edge frames and code preservation, without assuming decoding or a completed prefix. The next incremental proof must construct the actual 17-edge prefix before connecting it to the sealed four-edge EQ tail and original contextual goals. Main remains **80 / 118**.
