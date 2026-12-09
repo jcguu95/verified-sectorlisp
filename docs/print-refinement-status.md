@@ -1,6 +1,6 @@
 # PRINT refinement status
 
-This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The previously reported Main count was **68 / 118**; EQ V2 is now an additional SEALED Main result. The confirmed count is **at least 69 / 118**, with the exact previous membership tally under audit. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
+This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The verified Main count is **71 / 118**. The full membership audit established 69 previously qualified modules; EQ V2 and Binary V3 now add two SEALED Main results. The earlier 68 tally undercounted existing qualified evidence. The [current membership ledger](../.lake/drafts/Main118-current-membership-r181.json) preserves the qualified snapshot and exact incremental evidence. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
 
 ## Semantic target and the sealed counterexample
 
@@ -20,7 +20,7 @@ The reviewed PRINT159 draft is saved locally as [PRINT159-r1365.lean](../.lake/d
 
 These files are persistent local drafts under the existing ignored `.lake/` directory. They are not formal imports, compiler cache artifacts, Main entries or source-pin entries. The links describe local workspace files, not an installed Lean dependency.
 
-GC tail preparation was committed as `191b27c`: [AdmittedEvalGcTailKernelCheck](../SectorLisp/X86/AdmittedEvalGcTailKernelCheck.lean), 396 lines, SHA-256 `dcadd4ec8a4f3719971518cfffdd49a7af76edc5885aab95fdd7109de5deac5a`. It is now **SEALED** as `machine-rep-closure-x86-admittedevalgctail-r1-v1`: 618 imports, three standard-axiom audits, successful remote host receipt and matching artifact. It depends on the SEALED outer GC module and does not depend on the failed 66-line collection-return job. This is outsideMain; Main remains 68/118. The V1 failed job, receipt and exact output log remain preserved. Its recovered diagnostic identified a reserved local `prefix` binding; three alpha-renamed lines were checked in a distinct V2 job. V2 succeeded on remote host with one standard-axiom audit. This is an outsideMain genuine GC FirstReturn result, not an increase to Main 68/118.
+GC tail preparation was committed as `191b27c`: [AdmittedEvalGcTailKernelCheck](../SectorLisp/X86/AdmittedEvalGcTailKernelCheck.lean), 396 lines, SHA-256 `dcadd4ec8a4f3719971518cfffdd49a7af76edc5885aab95fdd7109de5deac5a`. It is now **SEALED** as `machine-rep-closure-x86-admittedevalgctail-r1-v1`: 618 imports, three standard-axiom audits, successful remote host receipt and matching artifact. It depends on the SEALED outer GC module and does not depend on the failed 66-line collection-return job. This is outsideMain; this does not increase the Main count. The V1 failed job, receipt and exact output log remain preserved. Its recovered diagnostic identified a reserved local `prefix` binding; three alpha-renamed lines were checked in a distinct V2 job. V2 succeeded on remote host with one standard-axiom audit. This is an outsideMain genuine GC FirstReturn result, not a Main-count increase.
 
 ## ApplyPRINT source connection under review
 
@@ -40,8 +40,8 @@ Two smaller sources are also preserved for later verification: [the 200-line pur
 
 All Lean computation remains remote-only. Once authenticated remote host access is usable, the planned order is:
 
-1. The original failed 66-line collection-return diagnostic has been recovered without replay; its minimal alpha repair passed in a distinct remote host V2 job. Its exact artifact, receipt, log, source bundle and 615-import archive are now retained; this isolated result does not increase Main 68/118.
-2. The independent 396-line GC tail is now SEALED. EQ2 is now SEALED with 117 imports and two standard-axiom audits. Next verify the unsealed `BinaryBuiltinObserved` dependency, then `ApplyEqObservedFirstReturn` and `RuntimeEqFirstReturnRefinement`; the 128-line GC caller follows these Main items and uses the sealed tail.
+1. The original failed 66-line collection-return diagnostic has been recovered without replay; its minimal alpha repair passed in a distinct remote host V2 job. Its exact artifact, receipt, log, source bundle and 615-import archive are now retained; this isolated result does not increase the Main count.
+2. The independent 396-line GC tail is now SEALED. EQ2 is now SEALED with 117 imports and two standard-axiom audits. Binary V3 is now SEALED with 118 imports and seven standard-axiom audits. Next verify `ApplyEqObservedFirstReturn` and `RuntimeEqFirstReturnRefinement`; the 128-line GC caller follows these Main items and uses the sealed tail.
 3. Verify PRINT incrementally: the small 856-line PutChar provider, Name, Atom, finite printer, PRINT159, then Apply and mutual evaluator integration.
 
 This order does not authorize a bulk submission of the 3417-line draft. Full firmware/context admission, Reader, I/O and evaluator mutual closure remain unfinished. Only corresponding remote host success and sealed evidence can advance verified counts.
