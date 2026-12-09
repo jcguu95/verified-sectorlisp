@@ -1,130 +1,62 @@
 # sLispCompiler
 
-A compiler written in Lean for Sector Lisp, generating 16-bit 8086 machine
-code. This project is separate from `../sector-lisp-prover`; the source models
-in `SectorLisp/` are an unchanged snapshot recorded in `model-pins.json`.
+A Lean compiler from Sector Lisp to 16-bit 8086 machine code. All Lean builds
+and executions run on remote host. The unchanged dependency snapshot is recorded in
+`model-pins.json`; compiler correctness has not been proved.
 
-The current milestone implements compilation and differential execution tests.
-Compiler correctness has **not** been proved. Test results are qualified only
-after the remote host job finishes and its log and receipt are collected.
+The initial compiler API (`parse` and `compile`) supports primitives, COND and
+static recursive functions. Its 104 implemented checks passed in collected remote host
+runs. It remains available for comparison with the executable pure reference.
+The expanded compiler (`Full.compile`) and its full-language test suite are
+under validation; passing subset tests do not establish full-language coverage.
+Use the collected job logs and receipts in `evidence/` for the actual status.
 
-## Input and supported language
+`Main.lean` uses `Full.compile` and accepts `slispc INPUT.lisp OUTPUT.bin`.
+Input is a case-sensitive ASCII S-expression. Numeric tokens and punctuation
+are symbols; Sector Lisp has no string, comment or quote shorthand syntax.
+`PROGRAM` is an optional metadata container `(PROGRAM ((F (X) BODY)...) BODY)`;
+it is lowered to ordinary application of a lambda to quoted function values.
+Canonical Sector Lisp expressions need no container.
 
-The frontend accepts one ASCII S-expression, with full `QUOTE` syntax. Numeric
-tokens are symbols, not arithmetic values. It normalizes names to uppercase and
-accepts semicolon comments as frontend conveniences. Strings, quote shorthand,
-and dotted input syntax are rejected.
+The expanded runtime supports dynamic scope, anonymous and returned functions,
+constructed code, recursion, QUOTE, COND, CAR, CDR, CONS, ATOM, EQ, READ and
+PRINT. Static cons expressions have native blocks. Runtime-generated code uses
+the original machine evaluator, which dispatches back into native blocks for
+known static expressions. Changed source headers also fall back to current
+memory evaluation. This is AOT compilation with a runtime evaluator, not a JIT.
 
-Supported expressions are `NIL`, variables, `QUOTE`, `CAR`, `CDR`, `CONS`,
-`ATOM`, `EQ`, `COND`, and statically selected named functions, including recursive
-and mutually recursive calls. Arguments evaluate left to right; `COND` evaluates
-only the chosen body. Only `NIL` is false. `EQ` compares pointer identity.
-`CAR`/`CDR` on atoms are outside this first executable subset and produce a
-runtime error rather than modeling arbitrary atomic word reads.
+The `.bin` contains the high code region. Its `.bin.json` contains entry and
+terminal offsets, separate code/data segments, low runtime code writes, initial
+data writes and registers. Load every region from the metadata before starting.
+It is a real-mode loaded program and has no 512-byte size requirement.
 
-Named functions use an explicit input container:
+For the expanded compiler, CS is `0x2000`, DS/ES/SS `0x07c0`, and DF is clear.
+SP starts at `0x8000`; CX is the initial heap frontier, DX the initial dynamic
+environment, BP zero, AX/SI/DI zero. Entry initializes BX to 2. The data view of
+the original runtime is retained for Intern and atomic field reads; patched
+runtime instructions reside only in CS. Native code occupies CS offsets
+`0x1000` and above. DS atom names precede `0x1000`, the downward stack occupies
+`0x4000`–`0x7fff`, and four-byte cons cells occupy `0x8000`–`0xfffb`, subject to
+explicit guard reserves. Atoms are name offsets, cells are `0x8000+4*index`.
+AX returns the raw result; BP retains the actual reader cache. Applications
+restore DX, use original Evlis allocation order, and perform car-first GC.
 
-```lisp
-(PROGRAM
-  ((FF (X)
-     (COND ((ATOM X) X)
-           ((QUOTE T) (FF (CAR X))))))
-  (FF (QUOTE ((A) B C))))
-```
+The assembly profile includes behaviors that differ from modern Lisp: CAR/CDR
+can read atom memory, duplicate parameters shadow in reverse binding order,
+extra arguments are evaluated, and PRINT returns a raw machine word. See
+`docs/semantic-domain.md` for defined source behavior, partial reads, firmware
+profiles and the distinction between errors and fuel exhaustion.
 
-`PROGRAM` is compiler metadata, **not** a Sector Lisp special form. Each
-definition is encoded as lambda data in the initial environment. `Image.sourceRoot`
-and `Image.initialEnvironment` identify the exact source expression and environment
-for comparison with the assembly-profile evaluator. Free variables resolve in
-the current calling environment, not a captured lexical environment. Duplicate
-parameters, arity mismatches, and parameters shadowing a statically selected
-function are rejected. Function values cannot yet escape or be called dynamically.
+`scripts/build.py`, submitted through the official remote host adapter, compiles the
+import closure and runs `Tests.lean`, `BiosTests.lean` and `FullTests.lean`.
+Tests compare golden expectations, raw AX/CX/BP/environment, live heap and atom
+bytes, balanced stack, preserved code, and ordered keyboard/teletype events.
+The same exported images execute against the original pinned Sector Lisp bytes
+in an independent Unicorn 8086 emulator. Unicorn's Linux wheel is SHA-pinned
+and task-owned; no local Lean execution or shared Python modification is needed.
 
-`READ`, `PRINT`, computed function positions and dynamic lambda values are
-explicitly rejected in this milestone. These are planned extensions toward the
-complete compiler, after the first milestone is validated.
-
-## Compiler API and output
-
-`SlispCompiler.parse : String → Result Program` constructs the AST.
-`SlispCompiler.compile : Program → Layout → Result Image` produces the code,
-entry and terminal offsets, initialized data writes, source representation,
-symbol records and resolved label locations. Errors distinguish invalid input,
-unsupported features, capacity problems and missing labels.
-
-`Main.lean` implements `slispc INPUT.lisp OUTPUT.bin`. The `.bin` contains code
-bytes only. Its `.bin.json` sidecar contains the load address, initial registers,
-data writes and terminal offsets. This is a loaded real-mode program, **not a
-BIOS boot sector or a DOS COM file**. It has no 512-byte size requirement and
-needs a loader or emulator respecting the ABI below.
-
-## Runtime ABI and layout
-
-Default segment registers CS/DS/ES/SS are `0x7c0`; IP starts at the image entry.
-DF is clear. The loader initializes CX to the initial heap frontier, DX to the
-initial environment and SP to the stack top. AX holds expression results. DI,
-SI and BP are scratch registers. BX is reserved for the stack floor; the entry
-code initializes it. Applications restore DX before returning.
-
-| Segment-relative offsets | Purpose |
-| --- | --- |
-| `0x0000`–`0x0fff` | Atom names, including fixed builtin offsets |
-| `0x1000`–`0x3fff` | Compiler-generated code and runtime |
-| `0x4000`–`0x7fff` | Downward-growing stack |
-| `0x8000`–`0xfffb` | Upward-growing cons heap and GC scratch space |
-
-Atoms encode as their name-table offsets. Cell `a` encodes as `0x8000 + 4*a`,
-with CAR at offset 0 and CDR at offset 2. The representation follows the existing
-8086 model. Symbol names must fit before code. Static source nodes and quoted
-constants are allocated before evaluation and each quoted list occurrence has its own identity in
-the explicitly defined source-heap adapter.
-
-Each application builds its argument list in the same allocation order as
-`Evlis`, then performs car-first collection and compaction at its saved mark.
-This preserves the source collector's behavior of expanding some shared DAGs;
-it does not replace that behavior with a sharing-preserving collector. `COND`
-does not add a collection of its own. Cons allocations check capacity, and every
-push/call checks stack space. Exhaustion and runtime errors terminate at explicit
-image offsets. Resource contracts have not been formally proved.
-
-Assembly labels are resolved in two passes. Conditional branches use a short
-branch choosing between near jumps, avoiding a 386-only instruction. The entire
-generated stream is checked by the unchanged `RuntimeCore.decode`, including
-runtime code. Code/stack/symbol/heap bounds are validated before returning an
-image; 16-bit layout wrapping is rejected.
-
-## Validation on remote host
-
-All Lean compilation and execution must run on remote host with `v4.35.0-rc3`. Follow
-`the remote verification setup`; do not run local Lean or raw SSH.
-
-`scripts/build.py` compiles the exact import closure and executes `Tests.lean`
-and the CLI example. Use the project-owned `scripts/retired-check-helper` through detached
-remote host compute. `scripts/lean` pins and verifies the runtime binary and configures
-the project-owned output path. The initial runtime location is shared read-only
-with the prover project; this project's output remains independent. If moved to
-another remote host, restore the same pinned runtime and update the launcher path.
-
-Differential tests compare native machine execution against a fuel-bounded pure
-assembly-profile reference following `AssemblyConcrete.Eval`, `Evlis`, `Evcon`
-and `Apply`. The reference-to-relation correspondence remains unproved. Tests
-compare raw result pointers, the frontier, every live heap cell, restored
-environment, balanced stack and unchanged symbols/code, as well as rendered
-results. Each positive case runs with AF always false, always true and alternating.
-Negative cases cover invalid syntax, unsupported forms, arity, function shadowing,
-unbound variables, type errors, unmatched branches and resource bounds.
-
-## Next stages
-
-After the first milestone passes: add native compilation of anonymous functions
-and dynamic dispatch, accept canonical Sector Lisp program forms without the
-metadata container, and add `READ`/`PRINT` with explicit firmware/runtime contracts.
-Then broaden differential testing before a separate compiler-correctness effort.
-The current source semantics, data representation, compiler and encoder stay
-separate so those later proofs can name each interface precisely.
-
-The complete semantic test matrix is in `tests/SEMANTIC_MATRIX.md`. Pending
-full-language cases are recorded in `tests/coverage.json`; subset rejection
-checks do not count toward completing those cases. `BiosTests.lean` adds source
-READ/PRINT baselines with explicit input and emitted-byte fixtures. Those BIOS
-fixtures still require remote host verification and native compiler I/O integration.
+`tests/SEMANTIC_MATRIX.md` and `tests/coverage.json` track every source rule
+family, including raw state and I/O cases. A valid full-language form rejected
+by the subset compiler never counts as a passing full-language test. Finite
+tests can cover every rule family, but cannot exhaust every possible program or
+replace the future correctness proof.

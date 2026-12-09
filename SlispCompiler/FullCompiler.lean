@@ -75,6 +75,16 @@ def compileImage (source : Image) : Result Image := do
   -- CS is disjoint from the data stack; use its whole remaining offset range.
   let layout := {source.layout with codeLimit := 65536}
   let codeSegment := 0x2000
+  if layout.codeStart < 471 || layout.stackTop != 32768 || layout.heapStart != 32768 ||
+      layout.symbolLimit > layout.stackBottom || layout.stackBottom ≥ layout.stackTop ||
+      layout.heapLimit > 65532 || layout.heapLimit % 4 != 0 then
+    throw (.invalid "incompatible full runtime memory layout")
+  let valid : Ptr → Bool := fun p => match p with
+    | Ptr.atom s => decide (s < 32768)
+    | .cell i => decide (i < source.initialHeap.size)
+  if !(valid source.sourceRoot) || !(valid source.initialEnvironment) ||
+      source.initialHeap.any (fun (p,q) => !(valid p) || !(valid q)) then
+    throw (.invalid "source pointer is outside the initial represented heap")
   if layout.segment*16+65536 > codeSegment*16 || codeSegment*16+65536 > 1048576 then
     throw (.invalid "physical code and data segments overlap or wrap")
   if pointerWord (.cell source.initialHeap.size) ≥ layout.heapLimit-4 then
@@ -143,6 +153,7 @@ def compileImage (source : Image) : Result Image := do
   return {source with
     layout := layout
     codeSegment := codeSegment
+    fullAssembly := true
     entry := entry
     exit := exit
     code := code
