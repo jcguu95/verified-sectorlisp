@@ -9,7 +9,53 @@ open SectorLisp SectorLisp.X86
    back to native dispatch. DS retains the exact original bytes for Intern. -/
 namespace Full
 
+/-- Sector Lisp is case-sensitive and has no string/comment/quote shorthand
+    syntax. Each printable byte at or below ')' is a one-byte token. -/
+def tokenizeSource (text : String) : Result (List String) := do
+  let mut tokens := []
+  let mut word := ""
+  for c in text.toList do
+    if c.toNat > 127 then throw (.unsupported "source text accepts ASCII bytes")
+    if c.toNat ≤ 41 then
+      if !word.isEmpty then tokens := word::tokens; word := ""
+      if c.toNat > 32 then tokens := String.singleton c::tokens
+    else word := word.push c
+  if !word.isEmpty then tokens := word::tokens
+  return tokens.reverse
+
+def internSource (name : String) : Front Nat := do
+  let st ← get
+  match st.records.find? (fun p => p.2 == name) with
+  | some (offset,_) => return offset
+  | none =>
+    set {st with records := st.records ++ [(st.next,name)],next := st.next+name.toUTF8.size+1}
+    return st.next
+
+def datumSource : Nat → Sexp → Front Datum
+  | 0, _ => throw (.capacity "source nesting exceeded")
+  | _+1, .atom name => return .atom (← internSource name)
+  | fuel+1, .list items => do
+    let values ← items.mapM (datumSource fuel)
+    return values.foldr Datum.cons (.atom 0)
+
 def rawLabel (offset : Nat) : Nat := 100000+offset
+
+def dispatchLabel (nodes : List Nat) : Nat :=
+  match nodes[nodes.length/2]? with
+  | some i => 50000+i
+  | none => 5
+
+def dispatchTree : Nat → List Nat → Result (List Asm)
+  | 0, _ => .error (.invalid "dispatch construction exhausted")
+  | _+1, [] => .ok []
+  | fuel+1, nodes => do
+    let middle := nodes.length/2
+    let left := nodes.take middle
+    let pivot::right := nodes.drop middle | throw (.invalid "missing dispatch pivot")
+    let lhs ← dispatchTree fuel left
+    let rhs ← dispatchTree fuel right
+    return [.label (50000+pivot),cmpAx (32768+4*pivot),.branch .equal (1000+pivot),
+      .branch .below (dispatchLabel left),.jump (dispatchLabel right)] ++ lhs ++ rhs
 
 def stackGuard : List Asm :=
   [.bytes [0x3b,0x26,0xfc,0xff], .branch .below 3]
@@ -37,9 +83,9 @@ def compileImage (source : Image) : Result Image := do
   let mut asm : List Asm :=
     [.label 0,movImm .bx 2,movImm .ax (pointerWord source.sourceRoot),.call 4,.label 1,.bytes [0xc3],
      .label 2,.bytes [0xc3],.label 3,.bytes [0xc3],.label 4] ++ stack
-  -- Dispatch tests do not change AX or any general register.
-  for (_,i) in source.initialHeap.toList.zipIdx do
-    asm := asm ++ [cmpAx (32768+4*i),.branch .equal (1000+i)]
+  -- Balanced dispatch preserves registers and avoids a linear scan per Eval.
+  let nodes := List.range source.initialHeap.size
+  asm := asm ++ [.jump (dispatchLabel nodes)] ++ (← dispatchTree (nodes.length+1) nodes)
   asm := asm ++ [.label 5,testReg .ax,.branch .equal (rawLabel 468),
     .branch .notSign (rawLabel 374),.jump (rawLabel 415)]
   for ((head,tail),i) in source.initialHeap.toList.zipIdx do
@@ -124,13 +170,13 @@ def canonical (sexp : Sexp) : Result Sexp := do
   | _ => return sexp
 
 def compile (text : String) : Result Image := do
-  let tokens ← tokenize text
+  let tokens ← tokenizeSource text
   let (sexp,rest) ← parseOne (tokens.length+1) tokens
   if !rest.isEmpty then throw (.invalid "expected a single source expression")
   let sexp ← canonical sexp
   let initial : SymbolTable :=
     {records := builtinSymbols.filter (fun p => p.1 < 471) ++ [(471,"LAMBDA")],next := 478}
-  let (datum,table) ← (parseDatum 2048 sexp).run initial
+  let (datum,table) ← (datumSource 2048 sexp).run initial
   let (root,build) ← (materializeDatum datum).run {}
   let program : Program := {functions := [],body := .nil,symbols := table.records}
   let source ← SlispCompiler.compile program

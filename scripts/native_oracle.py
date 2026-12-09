@@ -3,7 +3,7 @@
 Compare compiled bytes with the pinned official Sector Lisp binary and expected
 results. Unicorn is an independent emulator, not the Lean target model.
 """
-import hashlib,io,json,struct,sys,urllib.request,zipfile
+import hashlib,importlib,io,json,struct,sys,urllib.request,zipfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 target=root/'build/oracle-python'
@@ -23,6 +23,7 @@ except ImportError:
     assert hashlib.sha256(wheel).hexdigest()=='9d6e6dea140560de4ebd8446661f7ef84a357d428c14a3ef09dacd306ec8c239','Unicorn wheel hash mismatch'
     with zipfile.ZipFile(io.BytesIO(wheel)) as archive:
         archive.extractall(target)
+    importlib.invalidate_caches()
     import unicorn
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_16,UC_HOOK_CODE,UC_HOOK_INTR
 from unicorn.x86_const import UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_CX,UC_X86_REG_DX,UC_X86_REG_SP,UC_X86_REG_BP,UC_X86_REG_SI,UC_X86_REG_DI,UC_X86_REG_CS,UC_X86_REG_DS,UC_X86_REG_ES,UC_X86_REG_SS,UC_X86_REG_IP,UC_X86_REG_EFLAGS
@@ -56,6 +57,13 @@ def execute(meta,code,official,fixture=None):
     count=0
     keys=list(map(ord,(fixture or {}).get('input','')));output=[];events=[]
     if fixture is not None:
+        def walk(path):
+            p=meta['source_root']
+            for ch in path:
+                assert p>=32768
+                p=struct.unpack('<H',bytes(u.mem_read(base+p+(0 if ch=='A' else 2),2)))[0]
+            return p
+        mutations=[(m['event'],walk(m['fieldPath'][:-1])+(0 if m['fieldPath'][-1]=='A' else 2),walk(m['destPath'])) for m in fixture.get('mutations',[])]
         for vector,offset in [(16,512),(22,256)]:
             u.mem_write(4*vector,struct.pack('<HH',offset,0xf000))
             u.mem_write(0xf0000+offset,b'\xcf')
@@ -68,6 +76,8 @@ def execute(meta,code,official,fixture=None):
                 assert ax>>8==14,'unsupported video service'
                 bx=cpu.reg_read(UC_X86_REG_BX);output.append(ax&255);events.append(('teletype',ax&255,bx>>8,bx&255))
             else:raise RuntimeError('unsupported INT '+str(vector))
+            for event,offset,value in mutations:
+                if event==len(events)-1:cpu.mem_write(base+offset,struct.pack('<H',value))
             sp=(cpu.reg_read(UC_X86_REG_SP)-6)&65535
             ss=16*cpu.reg_read(UC_X86_REG_SS)
             cpu.mem_write(ss+sp,struct.pack('<HHH',cpu.reg_read(UC_X86_REG_IP),cpu.reg_read(UC_X86_REG_CS),cpu.reg_read(UC_X86_REG_EFLAGS)&65535))

@@ -115,13 +115,13 @@ def main : IO Unit := do
       let name := entry.fileName
       let expression ← IO.FS.readFile entry.path
       let result ← IO.FS.readFile (entry.path.withExtension "expected")
-      check {name := name,expression := expression,result := some result}
+      check {name := name,expression := expression,result := some result.trimAscii.toString}
       total := total+1
   for name in ["anonymous-lambda","canonical-function-wrapper","function-as-argument",
       "returned-function","constructed-function","function-name-shadowing","duplicate-parameter-binding"] do
     let expression ← IO.FS.readFile s!"tests/pending/{name}.lisp"
     let result ← IO.FS.readFile s!"tests/pending/{name}.expected"
-    check {name := name,expression := expression,result := some result}
+    check {name := name,expression := expression,result := some result.trimAscii.toString}
     total := total+1
   for file in ["tests/bios-fixtures.json","tests/full-fixtures.json"] do
     let fixtures : List FullFixture ← match Json.parse (← IO.FS.readFile file) >>= fromJson? with

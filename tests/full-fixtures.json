@@ -403,5 +403,40 @@
       32
     ],
     "result": "((A . NIL) . (B . NIL))"
+  },
+  {
+    "name": "source-case-sensitive",
+    "expression": "(EQ (QUOTE A) (QUOTE a))",
+    "result": "NIL"
+  },
+  {
+    "name": "source-lowercase-symbol",
+    "expression": "(QUOTE a)",
+    "result": "a"
+  },
+  {
+    "name": "dot-is-symbol",
+    "expression": "(QUOTE (A . B))",
+    "result": "(A . (. . (B . NIL)))"
+  },
+  {
+    "name": "semicolon-is-symbol",
+    "expression": "(QUOTE ;)",
+    "result": ";"
+  },
+  {
+    "name": "double-quote-is-symbol",
+    "expression": "(QUOTE \")",
+    "result": "\""
+  },
+  {
+    "name": "apostrophe-is-symbol",
+    "expression": "(QUOTE ')",
+    "result": "'"
+  },
+  {
+    "name": "metacircular-evaluator",
+    "expression": "(PROGRAM\n ((LOOKUP (K A)\n    (COND ((EQ K (CAR (CAR A))) (CDR (CAR A)))\n          ((QUOTE T) (LOOKUP K (CDR A)))))\n  (PAIR (P X A)\n    (COND ((EQ P NIL) A)\n          ((QUOTE T) (PAIR (CDR P) (CDR X) (CONS (CONS (CAR P) (CAR X)) A)))))\n  (EVLIS (ES A)\n    (COND ((EQ ES NIL) NIL)\n          ((QUOTE T) (CONS (EVALUATE (CAR ES) A) (EVLIS (CDR ES) A)))))\n  (EVCON (CS A)\n    (COND ((EVALUATE (CAR (CAR CS)) A) (EVALUATE (CAR (CDR (CAR CS))) A))\n          ((QUOTE T) (EVCON (CDR CS) A))))\n  (APPLY-FN (FN X A)\n    (COND ((EQ FN (QUOTE CAR)) (CAR (CAR X)))\n          ((EQ FN (QUOTE CDR)) (CDR (CAR X)))\n          ((EQ FN (QUOTE CONS)) (CONS (CAR X) (CAR (CDR X))))\n          ((EQ FN (QUOTE ATOM)) (ATOM (CAR X)))\n          ((EQ FN (QUOTE EQ)) (EQ (CAR X) (CAR (CDR X))))\n          ((ATOM FN) (APPLY-FN (LOOKUP FN A) X A))\n          ((QUOTE T) (EVALUATE (CAR (CDR (CDR FN))) (PAIR (CAR (CDR FN)) X A)))))\n  (EVALUATE (E A)\n    (COND ((EQ E NIL) NIL)\n          ((ATOM E) (LOOKUP E A))\n          ((EQ (CAR E) (QUOTE QUOTE)) (CAR (CDR E)))\n          ((EQ (CAR E) (QUOTE COND)) (EVCON (CDR E) A))\n          ((QUOTE T) (APPLY-FN (CAR E) (EVLIS (CDR E) A) A)))))\n (EVALUATE (QUOTE ((LAMBDA (X) (CAR X)) (QUOTE (A B)))) NIL))",
+    "result": "A"
   }
 ]
