@@ -1,6 +1,6 @@
 import SlispCompiler
 
-open SlispCompiler
+open SlispCompiler Lean
 
 def main (args : List String) : IO UInt32 := do
   let stdout ← IO.getStdout
