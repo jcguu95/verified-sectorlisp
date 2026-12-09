@@ -231,3 +231,5 @@ The full original GetList295 Observed increment is SEALED under slisp-getlist-r6
 原始三個 Reader Observed refinements 已由官方 remote host 封存：620 imports、11 個標準 axiom audits，保留完整 post/spare/world/events/Compatible 與原三個互遞迴分支；此為 READ 依賴資格，原 frontier 維持17/18。
 
 原始三個 Reader First recursors 與 architecture/BIOS/models 已由官方 remote host 封存：665 imports、86 個標準 axiom audits，完整五個 Reader 構造分支、spare/world/events/Compatible 保留。最終原八目標與 fixed-binary wrappers 等下一正式整合驗收；原 frontier 維持17/18。
+
+完整原始八目標、四個 CarFirst 語義結果、固定471-byte execution image 的 procedure-entry wrappers 與原始 GC caller pair 已由官方 remote host 封存：798 imports、25 個標準 axiom audits，來源 a851b704、artifact4f128cb5。保持原有限 resource budget、representation/invariant、Compatible/transport 與獨立 BIOS availability 条件；不包含 boot/REPL、物理 BIOS 或任意輸入終止主張。獨立 root 全目標複核完成前原 frontier 維持17/18，全局 completion flags 不變。
