@@ -203,3 +203,5 @@ The exact B persistent Lean server step17 document is now formally SEALED as an 
 The original GC First77 and Observed50 pair is SEALED with 626 verified imports and three standard axiom audits. The original succeeded job was collected without replay after the route recovered; this helper does not close the whole evaluator or change Main83/resource11.
 
 The original finite Pairlis lower-frame provider is SEALED with 442 verified imports and seven standard axiom audits. Its original succeeded job and exact artifact were collected after route recovery without replay. This prerequisite preserves the original capacity and does not change Main83 or the eleven completed resource constructors.
+
+The original Evcon.skipped resource constructor is SEALED with 656 verified imports and eight standard axiom audits. It retains the original predicate and tail resource premises, both legal uniform child goal pairs, whole runtime spare, state/world/events and compatibility. The original 18-case resource frontier awaits independent readback for this new case; Main83 and all whole-goal flags stay unchanged.
