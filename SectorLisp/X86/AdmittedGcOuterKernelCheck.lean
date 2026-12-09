@@ -1246,6 +1246,14 @@ namespace SectorLisp.X86.FirmwareAdmittedGcMovePrepDraft
 
 open ContextualFirmwareDesignDraft FirmwareAdmittedCutDraft
 
+private theorem gc_move_prep_sub459_decode :
+    decode ((List.range 6).map (fun i => binaryByte (459+i))) =
+      some (.alu .sub (.reg .cx) (.reg .si),2) := by decide
+
+private theorem gc_move_prep_cmp461_decode :
+    decode ((List.range 6).map (fun i => binaryByte (461+i))) =
+      some (.aluByte .cmp .al (.immediate (BitVec.ofNat 8 0)),2) := by decide
+
 /- SOURCE_ONLY_UNCOMPILED. Actual fixed byte-register instructions at455
 retain every adjacent RAM frame, not just the final memory equality. -/
 
@@ -1293,8 +1301,8 @@ theorem admitted_gc_move_prep_four_cpu_prefix {Protected : Address → Prop}
   have sp3 : (gcMovePrep3 st).regs .sp=st.regs .sp := rfl
   have s0 : step st = some (gcMovePrep1 st) := step_runtime_loaded loaded 455 entry (by decide) (instruction := .mov (.reg .di) (.reg .dx)) (length := 2) (by decide)
   have s1 : step (gcMovePrep1 st) = some (gcMovePrep2 st) := step_runtime_loaded code1 457 ip1 (by decide) (instruction := .aluByte .add .dl (.reg .dl)) (length := 2) (by decide)
-  have s2 : step (gcMovePrep2 st) = some (gcMovePrep3 st) := step_runtime_loaded code2 459 ip2 (by decide) (instruction := .alu .sub (.reg .cx) (.reg .si)) (length := 2) (by decide)
-  have s3 : step (gcMovePrep3 st) = some (gcMovePrep4 st) := step_runtime_loaded code3 461 ip3 (by decide) (instruction := .aluByte .cmp .al (.immediate (BitVec.ofNat 8 0))) (length := 2) (by decide)
+  have s2 : step (gcMovePrep2 st) = some (gcMovePrep3 st) := step_runtime_loaded code2 459 ip2 (by decide) (instruction := .alu .sub (.reg .cx) (.reg .si)) (length := 2) gc_move_prep_sub459_decode
+  have s3 : step (gcMovePrep3 st) = some (gcMovePrep4 st) := step_runtime_loaded code3 461 ip3 (by decide) (instruction := .aluByte .cmp .al (.immediate (BitVec.ofNat 8 0))) (length := 2) gc_move_prep_cmp461_decode
   have runtime0 : RuntimeCore.Step st (gcMovePrep1 st) :=
     ⟨false,RuntimeCore.core_step_all_choices s0 false⟩
   have outside0 : OutsideInterpreterWriteFrame st (gcMovePrep1 st) := by
@@ -1356,6 +1364,27 @@ theorem gc_move_rep_actual_outside {st : State} (es : st.segments .es=0x7c0) :
     OutsideInterpreterWriteFrame st (gcMove1 st) :=
   rep_movsb_execute_outside st 2 es
 
+private theorem gc_move_mov_six_bytes :
+    (List.range 6).map (fun i => binaryByte (465+i)) =
+      [0x89,0xf9,0x5a,0xc3,0xce,0x00] := by
+  rfl
+
+private theorem gc_move_mov_six_decode :
+    decode ((List.range 6).map (fun i => binaryByte (465+i))) =
+      some (.mov (.reg .cx) (.reg .di),2) := by
+  rw [gc_move_mov_six_bytes]
+  decide
+
+private theorem gc_move_pop_one_byte :
+    (List.range 1).map (fun i => binaryByte (467+i)) = [0x5a] := by
+  rfl
+
+private theorem gc_move_pop_one_decode (suffix : List Nat) :
+    decode ((List.range 1).map (fun i => binaryByte (467+i)) ++ suffix) =
+      some (.pop .dx,1) := by
+  rw [gc_move_pop_one_byte]
+  cases suffix <;> rfl
+
 /-- REP/MOV/POP/RET form the genuine four-edge parent prefix. The final RET
    endpoint is unrestricted; the original saved DX/return-word and SP posts
    are derived by the existing REP low-memory proof. No completed collection,
@@ -1405,9 +1434,10 @@ theorem admitted_gc_move_relocation_four_prefix {Protected : Address → Prop}
   have code4 : RuntimeCodeLoaded (gcMove4 st) :=
     runtimeCode_setIp (runtimeCode_setReg code3 _ _) _
   have s0 := gc_rep_runtime_step loaded entry
-  have s1 : step (gcMove1 st) = some (gcMove2 st) := step_runtime_loaded code1 465 ip1 (by decide) (instruction := .mov (.reg .cx) (.reg .di)) (length := 2) (by decide)
-  have s2 := step_runtime_window code2 467 1 ip2 (by decide) (by decide)
-    (by intro suffix; cases suffix <;> rfl)
+  have s1 : step (gcMove1 st) = some (gcMove2 st) := step_runtime_loaded code1 465 ip1 (by decide) (instruction := .mov (.reg .cx) (.reg .di)) (length := 2) gc_move_mov_six_decode
+  have s2 : step (gcMove2 st) = some (gcMove3 st) :=
+    step_runtime_window code2 467 1 ip2 (by decide) (by decide)
+      (instruction := .pop .dx) (length := 1) gc_move_pop_one_decode
   have s3 := runtime_final_ret_step code3 ip3
   have runtime0 : RuntimeCore.Step st (gcMove1 st) :=
     ⟨false,RuntimeCore.core_step_all_choices s0 false⟩
@@ -1449,7 +1479,7 @@ theorem admitted_gc_move_relocation_four_prefix {Protected : Address → Prop}
         (.cpu active2 runtime2 outside2
           (.cpu active3 runtime3 outside3 (.zero _ _))))
   have cpu : Steps 4 st (gcMove4 st) :=
-    .succ s0 (.succ s1 (.succ s2 (.succ s3 (.zero _))))
+    gc_move_runtime_steps loaded entry forward cs ds es heapDestination sourceBound destinationBound
   have runtime : RuntimeCore.Steps 4 st (gcMove4 st) :=
     .succ runtime0 (.succ runtime1 (.succ runtime2 (.succ runtime3 (.zero _))))
   obtain ⟨returned,savedEnvironment,stack,ax⟩ :=
