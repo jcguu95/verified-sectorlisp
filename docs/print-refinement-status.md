@@ -113,3 +113,5 @@ Evlis NIL original contextual FirstReturn and Observed goals are SEALED on remot
 Original Evlis NIL resource-constructor FirstReturn and Observed goals are SEALED on remote host (647 imports, 1 standard axiom audit). The original resource budget determines the NIL output and events; no extra trace or capacity premise was added. Outside Main; Main remains 80/118 and the full objective remains unfinished.
 
 The original eight contextual goals and four goal pairs have SEALED reserve-monotonicity wrappers on remote host (636 imports, 12 standard axiom audits). Larger initial reserve reuses the same witnesses, worlds, events and full posts. This does not construct the full mutual environment. Outside Main; Main remains 80/118 and the full objective remains unfinished.
+
+A genuine admitted child Until becomes a nonstopping parent prefix under the original guard implication: SEALED on remote host (605 imports, 1 standard axiom audit). Actual CPU/service steps, frames, counts, worlds and events are preserved; no raw inverse was used. Outside Main; Main remains 80/118 and the full objective remains unfinished.
