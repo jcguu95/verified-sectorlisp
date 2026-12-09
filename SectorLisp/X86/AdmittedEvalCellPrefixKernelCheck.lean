@@ -20,15 +20,12 @@ private theorem readonly_code {before out : State} (code : RuntimeCodeLoaded bef
   simpa only [memory,segments] using code i bound
 
 -- These seven actual instructions read memory or compare/branch; none stores.
-private theorem cell_site_frame (site : EvalCellSite) (before : State) :
+private theorem cell_site_frame (site : EvalCellSite) (before : State)
+    (used : site=.expression ∨ site=.operator ∨ site=.quoteCompare ∨ site=.arguments) :
     (RuntimeCore.execute false (evalCellSiteInstruction site) (evalCellSiteLength site) before).memory=before.memory ∧
     (RuntimeCore.execute false (evalCellSiteInstruction site) (evalCellSiteLength site) before).segments=before.segments ∧
     (RuntimeCore.execute false (evalCellSiteInstruction site) (evalCellSiteLength site) before).regs .sp=before.regs .sp := by
-  cases site <;> first
-    | exact ⟨rfl,rfl,rfl⟩
-    | (simp only [evalCellSiteInstruction,evalCellSiteLength,RuntimeCore.execute,
-        LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
-       split <;> exact ⟨rfl,rfl,rfl⟩)
+  rcases used with rfl | rfl | rfl | rfl <;> exact ⟨rfl,rfl,rfl⟩
 
 private theorem prepend_cpu {Protected : Address → Prop} {original before middle out : State}
     {ceiling count : Nat} {world after : BiosWorld} {events : List BiosEvent}
@@ -85,13 +82,13 @@ theorem admitted_eval_cell_header_seven_prefix {Protected : Address → Prop}
     eval_cell_simp
     rw [dispatch.2.1]
     decide
-  have frame4 := cell_site_frame .expression (evalCellDispatch auxiliary before)
+  have frame4 := cell_site_frame .expression (evalCellDispatch auxiliary before) (by decide)
   have code4 : RuntimeCodeLoaded (evalCell1 (evalCellDispatch auxiliary before)) := readonly_code code3 frame4.1 frame4.2.1
-  have frame5 := cell_site_frame .operator (evalCell1 (evalCellDispatch auxiliary before))
+  have frame5 := cell_site_frame .operator (evalCell1 (evalCellDispatch auxiliary before)) (by decide)
   have code5 : RuntimeCodeLoaded (evalCell2 (evalCellDispatch auxiliary before)) := readonly_code code4 frame5.1 frame5.2.1
-  have frame6 := cell_site_frame .quoteCompare (evalCell2 (evalCellDispatch auxiliary before))
+  have frame6 := cell_site_frame .quoteCompare (evalCell2 (evalCellDispatch auxiliary before)) (by decide)
   have code6 : RuntimeCodeLoaded (evalCell3 (evalCellDispatch auxiliary before)) := readonly_code code5 frame6.1 frame6.2.1
-  have frame7 := cell_site_frame .arguments (evalCell3 (evalCellDispatch auxiliary before))
+  have frame7 := cell_site_frame .arguments (evalCell3 (evalCellDispatch auxiliary before)) (by decide)
   have code7 : RuntimeCodeLoaded (evalCell4 (evalCellDispatch auxiliary before)) := readonly_code code6 frame7.1 frame7.2.1
   have sp1 : (evalAtomTest auxiliary before).regs .sp=before.regs .sp :=
     congrFun testFrame.registers .sp
