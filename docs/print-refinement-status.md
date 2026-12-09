@@ -137,3 +137,5 @@ The genuine Evlis nonempty five-step prefix is SEALED on remote host with full t
 Intrinsic Evlis POP234 PUSH235 CALL236 memory frames are SEALED on remote host with original stack bounds, saved return and sequential writes: 603 imports and four standard axiom audits. This outsideMain dependency leaves Main80 and the complete mutual evaluator goals unchanged.
 
 The Evlis nonempty head FirstReturn stage is SEALED on remote host: the original uniform Eval FirstReturn child goal supplies an actual trace, retained full return post, spare and compatible world. The 633 imports and one standard audit support this outsideMain stage; Main80 and the unresolved whole mutual goals remain unchanged.
+
+The genuine Evlis three-step tail prefix is SEALED on remote host after the sole namespace-open repair; original memory frames, stack bounds and next Evlis entry are retained. The 607 imports and one standard audit leave Main80 and the full mutual evaluator scope unchanged.
