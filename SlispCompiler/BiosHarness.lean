@@ -73,10 +73,10 @@ def runBiosProgramCore (image : Image) (official : Bool) (auxiliary : Nat → Bo
     let (cache,next) := match cache with
       | none => (none,next)
       | some cache =>
-        let extra := match instruction with
-          | .interrupt _ => mutations.filter (fun m => m.event == events.length-1) | _ => []
+        let extra : List BiosMutation := match instruction with
+          | .interrupt _ => mutations.filter (fun (m : BiosMutation) => m.event == events.length-1) | _ => []
         let addresses := architectureWrites st instruction ++ extra.flatMap
-          (fun m => wordAddresses (physical (next.segments .ds) (BitVec.ofNat 16 m.offset)))
+          (fun (m : BiosMutation) => wordAddresses (physical (next.segments .ds) (BitVec.ofNat 16 m.offset)))
         let (cache,next) := cacheOutput cache addresses next
         (some cache,next)
     runBiosProgramCore image official auxiliary mutations cache fuel next world events (count+1)

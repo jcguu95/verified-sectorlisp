@@ -138,7 +138,7 @@ def checkBoundaries : IO Unit := do
   let large := {base with initialHeap := Array.replicate 2048 (.atom 0,.atom 0),sourceRoot := .atom 0}
   match Full.compileImage large with
     | .error (.capacity _) => IO.println "PASS full code capacity"
-    | other => throw (IO.userError s!"expected full code capacity error: {repr other.map (fun _ => ())}")
+    | other => throw (IO.userError s!"expected full code capacity error: {repr (other.map (fun _ => ()))}")
   IO.FS.createDirAll "build/full-errors"
   for (name,text,kind,input) in [
       ("recursive-stack","(PROGRAM ((F () (F))) (F))","stack",""),
@@ -188,12 +188,23 @@ def main (args : List String) : IO Unit := do
       | .error e => throw (IO.userError e)
     fixtures := fixtures ++ loaded
   let mut total := 0
+  let mut failures : List String := []
   for fixture in fixtures do
     let selected := match shard with
       | none => true
       | some (n,k) => fixture.name.toList.foldl (fun h c => h+c.toNat) 0 % k == n
     if selected then
-      check fixture
-      total := total+1
-  IO.println s!"ALL {2*total} FULL NATIVE DIFFERENTIAL CHECKS PASSED, shard {repr shard}; tested, not proved"
-  if shard.isNone || shard.any (fun p => p.1 == 0) then checkBoundaries
+      try
+        check fixture
+        total := total+1
+      catch error =>
+        let message := s!"FAIL full fixture {fixture.name}: {error}"
+        IO.println message
+        (← IO.getStdout).flush
+        failures := message::failures
+  IO.println s!"{2*total} FULL NATIVE DIFFERENTIAL CHECKS PASSED; {failures.length} fixtures failed, shard {repr shard}"
+  if shard.isNone || shard.any (fun p => p.1 == 0) then
+    try checkBoundaries catch error => failures := s!"FAIL full boundaries: {error}"::failures
+  unless failures.isEmpty do
+    throw (IO.userError s!"{failures.length} full test failures: {String.intercalate "\n" failures.reverse}")
+  IO.println s!"ALL FULL TESTS PASSED, shard {repr shard}; tested, not proved"
