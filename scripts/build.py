@@ -30,11 +30,15 @@ for mod,path in ordered:
         stamp.write_text(digest)
 print('Compiled import closure:',len(ordered),'modules',flush=True)
 if '--check-only' not in sys.argv:
-    subprocess.run([str(ROOT/'scripts/lean'),'--run','Tests.lean'],check=True)
+    tests=subprocess.run([str(ROOT/'scripts/lean'),'--run','Tests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    print(tests.stdout,flush=True)
+    (ROOT/'build').mkdir(exist_ok=True)
+    (ROOT/'build/test-output.txt').write_text(tests.stdout)
+    tests.check_returncode()
     demo=ROOT/'examples/first-atom.lisp'
     (ROOT/'build').mkdir(exist_ok=True)
     subprocess.run([str(ROOT/'scripts/lean'),'--run','Main.lean',str(demo),'build/first-atom.bin'],check=True)
     binary=ROOT/'build/first-atom.bin'
     metadata=ROOT/'build/first-atom.bin.json'
-    report={'toolchain':'leanprover/lean4:v4.35.0-rc3','modules':len(ordered),'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for _,p in ordered},'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),'binary_bytes':binary.stat().st_size,'metadata_sha256':hashlib.sha256(metadata.read_bytes()).hexdigest(),'status':'tested-not-proved'}
+    report={'toolchain':'leanprover/lean4:v4.35.0-rc3','modules':len(ordered),'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for _,p in ordered},'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),'binary_bytes':binary.stat().st_size,'metadata_sha256':hashlib.sha256(metadata.read_bytes()).hexdigest(),'status':'tested-not-proved','full_language_complete':False,'corpus_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'tests').rglob('*')) if p.is_file()},'test_output_sha256':hashlib.sha256(tests.stdout.encode()).hexdigest(),'passing_lines':sum(line.startswith('PASS ') for line in tests.stdout.splitlines())}
     (ROOT/'build/test-report.json').write_text(json.dumps(report,indent=2)+'\n')

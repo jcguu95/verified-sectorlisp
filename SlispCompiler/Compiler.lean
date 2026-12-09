@@ -277,11 +277,21 @@ def compile (program : Program) (layout : Layout := {}) : Result Image := do
   for ((p,q),i) in built.heap.toList.zipIdx do
     for (b,j) in (wordBytes (pointerWord p) ++ wordBytes (pointerWord q)).zipIdx do
       data := data ++ [(layout.heapStart+4*i+j,BitVec.ofNat 8 b)]
-  return {layout, entry := ← lookupLabel labels 0, exit := ← lookupLabel labels 1,
-    heapError := ← lookupLabel labels 2, unboundError := ← lookupLabel labels 3,
-    typeError := ← lookupLabel labels 4, unmatchedError := ← lookupLabel labels 5,
-    stackError := ← lookupLabel labels 10,
-    code, dataBytes := data, initialHeap := built.heap, initialEnvironment := env,
-    sourceRoot, labels, symbols := program.symbols}
+  return {
+    layout := layout
+    entry := (← lookupLabel labels 0)
+    exit := (← lookupLabel labels 1)
+    heapError := (← lookupLabel labels 2)
+    unboundError := (← lookupLabel labels 3)
+    typeError := (← lookupLabel labels 4)
+    unmatchedError := (← lookupLabel labels 5)
+    stackError := (← lookupLabel labels 10)
+    code := code
+    dataBytes := data
+    initialHeap := built.heap
+    initialEnvironment := env
+    sourceRoot := sourceRoot
+    labels := labels
+    symbols := program.symbols }
 
 end SlispCompiler

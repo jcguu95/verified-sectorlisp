@@ -11,7 +11,10 @@ def rawSourceImage (text : String) : Result Image := do
   let tokens ← tokenize text
   let (sexp,rest) ← parseOne (tokens.length+1) tokens
   if !rest.isEmpty then throw (.invalid "extra raw source expressions")
-  let (datum,table) ← (parseDatum 2048 sexp).run {}
+  -- The writable table begins immediately after the pinned runtime at 471.
+  let initial : SymbolTable :=
+    {records := builtinSymbols.filter (fun p => p.1 < 471) ++ [(471,"LAMBDA")],next := 478}
+  let (datum,table) ← (parseDatum 2048 sexp).run initial
   let (root,build) ← (materializeDatum datum).run {}
   let program : Program := {functions := [],body := .nil,symbols := table.records}
   let base ← compile program
