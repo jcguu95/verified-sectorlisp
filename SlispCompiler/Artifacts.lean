@@ -14,6 +14,7 @@ def imageMetadata (image : Image) : Json :=
     ("code_start",toJson image.layout.codeStart), ("code_bytes",toJson image.code.length),
     ("exit",toJson image.exit), ("heap_error",toJson image.heapError),
     ("stack_error",toJson image.stackError),
+    ("symbol_error",toJson image.symbolError),
     ("type_error",if image.fullAssembly then Json.null else toJson image.typeError),
     ("unbound_error",if image.fullAssembly then Json.null else toJson image.unboundError),
     ("unmatched_error",if image.fullAssembly then Json.null else toJson image.unmatchedError),

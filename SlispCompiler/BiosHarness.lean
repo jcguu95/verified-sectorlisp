@@ -49,6 +49,8 @@ def runBiosProgramCore (image : Image) (official : Bool) (auxiliary : Nat → Bo
     if !official && st.segments .cs == BitVec.ofNat 16 codeSegment then
       if st.ip.toNat == image.heapError then throw "native full runtime heap exhausted"
       if st.ip.toNat == image.stackError then throw "native full runtime stack exhausted"
+      if image.symbolError.any (fun offset => st.ip.toNat == offset) then
+        throw "native full runtime symbol exhausted"
     if (st.regs .sp).toNat < image.layout.stackBottom then throw "BIOS interpreter stack exhausted"
     if official && (st.regs .cx).toNat ≥ image.layout.heapLimit then throw "BIOS interpreter heap exhausted"
     let some (instruction,length) := ArchitectureCore.decode (fetch st)
