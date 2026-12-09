@@ -111,3 +111,5 @@ Genuine Evlis NIL TEST/JZ/XCHG/RET execution is SEALED by its first remote host 
 Evlis NIL original contextual FirstReturn and Observed goals are SEALED on remote host (610 imports, 1 standard axiom audit), using four actual CPU steps and preserving full posts, world, events and Compatible. Outside Main; Main remains 80/118 and the full objective remains unfinished.
 
 Original Evlis NIL resource-constructor FirstReturn and Observed goals are SEALED on remote host (647 imports, 1 standard axiom audit). The original resource budget determines the NIL output and events; no extra trace or capacity premise was added. Outside Main; Main remains 80/118 and the full objective remains unfinished.
+
+The original eight contextual goals and four goal pairs have SEALED reserve-monotonicity wrappers on remote host (636 imports, 12 standard axiom audits). Larger initial reserve reuses the same witnesses, worlds, events and full posts. This does not construct the full mutual environment. Outside Main; Main remains 80/118 and the full objective remains unfinished.
