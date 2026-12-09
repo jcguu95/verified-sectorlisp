@@ -24,7 +24,11 @@ private theorem cell_site_frame (site : EvalCellSite) (before : State) :
     (RuntimeCore.execute false (evalCellSiteInstruction site) (evalCellSiteLength site) before).memory=before.memory ∧
     (RuntimeCore.execute false (evalCellSiteInstruction site) (evalCellSiteLength site) before).segments=before.segments ∧
     (RuntimeCore.execute false (evalCellSiteInstruction site) (evalCellSiteLength site) before).regs .sp=before.regs .sp := by
-  cases site <;> exact ⟨rfl,rfl,rfl⟩
+  cases site <;> first
+    | exact ⟨rfl,rfl,rfl⟩
+    | (simp only [evalCellSiteInstruction,evalCellSiteLength,RuntimeCore.execute,
+        LogicCore.execute,FullCore.execute,SectorLisp.X86.execute]
+       split <;> exact ⟨rfl,rfl,rfl⟩)
 
 private theorem prepend_cpu {Protected : Address → Prop} {original before middle out : State}
     {ceiling count : Nat} {world after : BiosWorld} {events : List BiosEvent}
