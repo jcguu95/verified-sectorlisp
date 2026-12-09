@@ -34,7 +34,8 @@ theorem evlis_prep_call_outside {before : State} (ss : before.segments .ss=0x7c0
   have secondSp : (evlisPrep2 before).regs .sp=before.regs .sp-2 := rfl
   have secondNat : ((evlisPrep2 before).regs .sp-2).toNat=(before.regs .sp).toNat-4 := by
     rw [secondSp]
-    have second := word_decrement_toNat (before.regs .sp-2) 2 (by rw [firstNat]; omega)
+    have second : (before.regs .sp-2-2).toNat=(before.regs .sp-2).toNat-2 :=
+      word_decrement_toNat (before.regs .sp-2) 2 (by rw [firstNat]; omega)
     rw [second,firstNat]
     omega
   have secondSs : (evlisPrep2 before).segments .ss=0x7c0 := ss
