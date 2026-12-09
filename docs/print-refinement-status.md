@@ -143,3 +143,5 @@ The genuine Evlis three-step tail prefix is SEALED on remote host after the sole
 The original Evlis tail entry resources are SEALED on remote host: finite head semantics and the actual return post derive complete tail spare, typed entry and stack bounds without extra capacity or trace premises. Its 485 imports and one standard audit do not increase Main80 or close the complete mutual evaluator.
 
 The genuine Evlis two-child return stage is SEALED on remote host, preserving both original uniform FirstReturn child goals, actual prefix, full return posts, spare and exact event/world composition. Its 662 imports and one standard audit prove this conditional stage; Main80 and global mutual closure remain unchanged.
+
+The genuine Evlis POP239 plus Cons six-step first return is SEALED on remote host after the sole endpoint-alias simplification repair. Original allocation capacity, actual heap stores, full Cons post and seven-step model are preserved; 608 imports and one standard audit leave Main80 and global mutual closure unchanged.
