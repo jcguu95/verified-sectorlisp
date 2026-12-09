@@ -1,6 +1,6 @@
 # PRINT refinement status
 
-This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. Main verification is **68 / 118**. Source drafts, isolated proof modules and successful local source checks do not increase that count.
+This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The previously reported Main count was **68 / 118**; EQ V2 is now an additional SEALED Main result. The confirmed count is **at least 69 / 118**, with the exact previous membership tally under audit. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
 
 ## Semantic target and the sealed counterexample
 
@@ -41,7 +41,7 @@ Two smaller sources are also preserved for later verification: [the 200-line pur
 All Lean computation remains remote-only. Once authenticated remote host access is usable, the planned order is:
 
 1. The original failed 66-line collection-return diagnostic has been recovered without replay; its minimal alpha repair passed in a distinct remote host V2 job. Its exact artifact, receipt, log, source bundle and 615-import archive are now retained; this isolated result does not increase Main 68/118.
-2. The independent 396-line GC tail is now SEALED. Verify the already prepared EQ2 main job next, as requested; the 128-line GC caller follows EQ2 and uses the sealed tail.
+2. The independent 396-line GC tail is now SEALED. EQ2 is now SEALED with 117 imports and two standard-axiom audits. Next verify the unsealed `BinaryBuiltinObserved` dependency, then `ApplyEqObservedFirstReturn` and `RuntimeEqFirstReturnRefinement`; the 128-line GC caller follows these Main items and uses the sealed tail.
 3. Verify PRINT incrementally: the small 856-line PutChar provider, Name, Atom, finite printer, PRINT159, then Apply and mutual evaluator integration.
 
 This order does not authorize a bulk submission of the 3417-line draft. Full firmware/context admission, Reader, I/O and evaluator mutual closure remain unfinished. Only corresponding remote host success and sealed evidence can advance verified counts.
