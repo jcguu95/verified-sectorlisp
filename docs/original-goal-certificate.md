@@ -6,10 +6,12 @@ The [final Lean source](../SectorLisp/X86/AdmittedCompleteOriginalKernelCheck.le
 
 The theorem retains the original finite resource budgets, valid procedure-entry representation and loaded code, recursive invariant, initial Compatible/transport, independent keyboard and teletype availability, and original GC caller conditions. It proves refinement against the repository's used 8086 execution model and existing AssemblyLisp.CarFirst semantics with actual I/O effects. It does not claim boot/REPL correctness, physical BIOS or independent hardware ISA certification, termination of arbitrary unbudgeted inputs, or older PRINT-NIL equivalence.
 
+The required [current used-instruction architectural source review](current-used8086-source-review.md) is also complete, with no concrete mismatch found against the retained Intel 1979 manual. This source review remains distinct from the Lean certificate and independent hardware certification.
+
 Evidence:
 
 - [Exact formal receipt](../evidence/slisp-complete-original-r675-v1-receipt.json) and [closure archive](../evidence/slisp-complete-original-r675-v1-archive.json).
 - [Independent full root review](../.lake/drafts/sectorlisp-complete-original1454-sealed798imports-full-goal25-root-independent-r1939.json).
-- [Current eighteen-case ledger](../.lake/drafts/original-resource-frontier18-r680.json) and [machine-readable certificate](../.lake/drafts/original-goal-certificate-r679.json).
+- [Current eighteen-case ledger](../.lake/drafts/original-resource-frontier18-r680.json) and [machine-readable certificate](../evidence/original-goal-certificate.json).
 
 Main remains **83/118**, the historical pending-module frontier; it is not a percentage of this completed scoped objective.
