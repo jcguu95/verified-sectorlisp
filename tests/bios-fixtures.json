@@ -6,7 +6,7 @@
     "output": [
       65
     ],
-    "rawAX": 3584,
+    "rawAX": 0,
     "result": null
   },
   {
@@ -65,9 +65,12 @@
     "expression": "(PRINT (PRINT (QUOTE A)))",
     "input": "",
     "output": [
-      65
+      65,
+      78,
+      73,
+      76
     ],
-    "rawAX": 0,
+    "rawAX": 3584,
     "result": null
   },
   {

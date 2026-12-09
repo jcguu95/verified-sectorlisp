@@ -3,7 +3,7 @@ import SlispCompiler
 open SlispCompiler
 
 def readCorpus (directory : String) (withExpected : Bool) : IO (List (String × String × String)) := do
-  let entries ← IO.FS.readDir directory
+  let entries ← (System.FilePath.mk directory).readDir
   let mut cases := []
   for entry in entries do
     if entry.path.extension == some "lisp" then
@@ -22,12 +22,15 @@ def compiled (text : String) (layout : Layout := {}) : IO Image :=
 
 def main : IO Unit := do
   let mut total := 0
+  IO.FS.createDirAll "build/oracles"
   let cases ← readCorpus "tests/positive" true
   let rejected ← readCorpus "tests/rejected" false
   require (cases.length ≥ 26) "positive corpus missing cases"
   require (rejected.length ≥ 16) "rejection corpus missing cases"
   for (name,text,expected) in cases do
     let image ← compiled text
+    writeImage image s!"build/oracles/{name}.bin"
+    IO.FS.writeFile s!"build/oracles/{name}.expected" expected
     for mode in [0,1,2] do
       let auxiliary := fun n => if mode == 0 then false else if mode == 1 then true else n%2 == 0
       let result := do
@@ -44,7 +47,7 @@ def main : IO Unit := do
         IO.println s!"PASS {name}, AF mode {mode}, {instructions} instructions, {image.code.length} code bytes"
         total := total+1
   for (name,text,_) in rejected do
-    match parse text >>= compile with
+    match parse text >>= (fun p => compile p) with
     | .error _ => IO.println s!"PASS rejected {name}"; total := total+1
     | .ok _ => throw (IO.userError s!"unexpectedly accepted {name}")
   for (name,text,errorFragment) in [

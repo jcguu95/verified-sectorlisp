@@ -2,6 +2,17 @@
   "scope": "All Sector Lisp forms and all assembly-profile Eval/Evlis/Evcon/Apply rule families. Infinite inputs are not exhaustively enumerated. Pending cases never count as passing.",
   "cases": [
     {
+      "id": "eq-distinct-quoted-lists",
+      "input": "positive/eq-distinct-quoted-lists.lisp",
+      "expected": "positive/eq-distinct-quoted-lists.expected",
+      "status": "implemented-unverified",
+      "features": [
+        "QUOTE",
+        "EQ",
+        "symbol identity"
+      ]
+    },
+    {
       "id": "nil",
       "input": "positive/nil.lisp",
       "expected": "positive/nil.expected",

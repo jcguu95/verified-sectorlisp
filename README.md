@@ -76,8 +76,8 @@ code initializes it. Applications restore DX before returning.
 Atoms encode as their name-table offsets. Cell `a` encodes as `0x8000 + 4*a`,
 with CAR at offset 0 and CDR at offset 2. The representation follows the existing
 8086 model. Symbol names must fit before code. Static source nodes and quoted
-constants are allocated before evaluation and pooled quoted constants are part
-of the explicitly defined source-heap adapter.
+constants are allocated before evaluation and each quoted list occurrence has its own identity in
+the explicitly defined source-heap adapter.
 
 Each application builds its argument list in the same allocation order as
 `Evlis`, then performs car-first collection and compaction at its saved mark.
@@ -122,3 +122,9 @@ metadata container, and add `READ`/`PRINT` with explicit firmware/runtime contra
 Then broaden differential testing before a separate compiler-correctness effort.
 The current source semantics, data representation, compiler and encoder stay
 separate so those later proofs can name each interface precisely.
+
+The complete semantic test matrix is in `tests/SEMANTIC_MATRIX.md`. Pending
+full-language cases are recorded in `tests/coverage.json`; subset rejection
+checks do not count toward completing those cases. `BiosTests.lean` adds source
+READ/PRINT baselines with explicit input and emitted-byte fixtures. Those BIOS
+fixtures still require remote host verification and native compiler I/O integration.
