@@ -10,17 +10,19 @@ def initialFlags : Flags := ⟨false,false,false,false,false,false,false,false,f
 
 def loadImage (image : Image) : State := Id.run do
   let bytes := image.code.zipIdx |>.map fun (b,i) => (image.layout.codeStart+i,b)
-  let writes := image.dataBytes ++ bytes
   let base := 16*image.layout.segment
-  let memory : Memory := writes.foldl
-    (fun mem (offset,b) => storeByte mem (BitVec.ofNat 20 (base+offset)) b) (fun _ => 0)
+  let codeBase := 16*image.executionSegment
+  let mut table : Std.HashMap Nat Byte := {}
+  for (offset,b) in image.dataBytes do table := table.insert (base+offset) b
+  for (offset,b) in image.runtimeCode ++ bytes do table := table.insert (codeBase+offset) b
+  let memory : Memory := fun address => (table[address.toNat]?).getD 0
   return {
     regs := fun r => match r with
       | .sp => BitVec.ofNat 16 image.layout.stackTop
       | .cx => BitVec.ofNat 16 (pointerWord (.cell image.initialHeap.size))
       | .dx => BitVec.ofNat 16 (pointerWord image.initialEnvironment)
       | _ => 0
-    segments := fun _ => BitVec.ofNat 16 image.layout.segment
+    segments := fun s => BitVec.ofNat 16 (if s == .cs then image.executionSegment else image.layout.segment)
     ip := BitVec.ofNat 16 image.entry
     flags := initialFlags
     memory := memory }
@@ -41,6 +43,8 @@ def loadInterpreter (image : Image) : State := Id.run do
   let st := setReg (setReg (setReg st .ax (BitVec.ofNat 16 (pointerWord image.sourceRoot))) .bx 2)
     .sp (BitVec.ofNat 16 (image.layout.stackTop-2))
   let st := storeWord st .ss (st.regs .sp) 65520
+  let st := {st with segments := fun s =>
+    if s == .cs then BitVec.ofNat 16 image.layout.segment else st.segments s}
   return setIp st (BitVec.ofNat 16 Binary.evalOffset)
 
 def runInterpreter (image : Image) (auxiliary : Nat → Bool) :

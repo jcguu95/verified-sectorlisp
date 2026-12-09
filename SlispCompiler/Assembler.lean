@@ -68,8 +68,11 @@ def lookupLabel (labels : List (Nat × Nat)) (id : Nat) : Result Nat :=
 def relativeBytes (target next : Nat) : List Nat :=
   wordBytes ((target+65536-next) % 65536)
 
-def assemble (layout : Layout) (items : List Asm) : Result (List Byte × List (Nat × Nat)) := do
-  let labels ← labelPositions layout.codeStart items
+def assemble (layout : Layout) (items : List Asm) (external : List (Nat × Nat) := []) : Result (List Byte × List (Nat × Nat)) := do
+  let own ← labelPositions layout.codeStart items
+  if own.any (fun p => external.any (fun q => p.1 == q.1)) then
+    throw (.invalid "external assembly label collision")
+  let labels := own ++ external
   let mut offset := layout.codeStart
   let mut output : Array Byte := #[]
   for item in items do

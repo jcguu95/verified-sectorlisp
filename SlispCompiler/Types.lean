@@ -66,6 +66,10 @@ abbrev Result := Except CompileError
 
 structure Image where
   layout : Layout
+  /-- Zero selects the layout's data segment (initial compiler ABI). -/
+  codeSegment : Nat := 0
+  /-- Additional code-segment writes, separate from atom-name data. -/
+  runtimeCode : List (Nat × X86.Byte) := []
   entry : Nat
   exit : Nat
   heapError : Nat
@@ -81,6 +85,9 @@ structure Image where
   sourceRoot : Ptr
   labels : List (Nat × Nat)
   symbols : List (Nat × String)
+
+def Image.executionSegment (image : Image) : Nat :=
+  if image.codeSegment == 0 then image.layout.segment else image.codeSegment
 
 def pointerWord : Ptr → Nat
   | .atom s => s

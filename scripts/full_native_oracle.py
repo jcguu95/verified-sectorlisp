@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Run only on remote host. Independent x86 and software INT/IRET BIOS profile."""
+import hashlib,json
+from pathlib import Path
+from native_oracle import execute,root,unicorn
+rows=[]
+for path in sorted((root/'build/full-oracles').glob('*.bin')):
+    meta=json.loads(Path(str(path)+'.json').read_text());code=path.read_bytes()
+    fixture=json.loads(path.with_suffix('.fixture.json').read_text())
+    native=execute(meta,code,False,fixture);source=execute(meta,code,True,fixture)
+    for field in ['ax','cx','heap','bp','events','keys','data']:
+        assert native[field]==source[field],(path.name,field,'native/official mismatch')
+    for result in [native,source]:
+        assert result['output']==fixture.get('output',[]),(path.name,'output',result['output'])
+        if fixture.get('rawAX') is not None:assert result['ax']==fixture['rawAX'],(path.name,'AX',result['ax'])
+        if fixture.get('result') is not None:assert result['render']==fixture['result'],(path.name,'result',result['render'])
+    rows.append({'case':path.name,'native_instructions':native['instructions'],'official_instructions':source['instructions'],'code_sha256':hashlib.sha256(code).hexdigest()})
+    print('PASS independent full x86 native/original: '+path.name,flush=True)
+assert len(rows)>=54,'missing full corpus exports'
+(root/'build/full-native-oracle-report.json').write_text(json.dumps({'emulator':'Unicorn '+unicorn.__version__,'cases':rows,'status':'tested-not-proved'},indent=2)+'\n')
+print('ALL '+str(len(rows))+' INDEPENDENT FULL X86 CASES PASSED',flush=True)

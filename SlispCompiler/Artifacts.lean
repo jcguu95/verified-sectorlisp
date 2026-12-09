@@ -7,6 +7,9 @@ open Lean
 def imageMetadata (image : Image) : Json :=
   Json.mkObj [
     ("segment",toJson image.layout.segment), ("entry",toJson image.entry),
+    ("code_segment",toJson image.executionSegment),
+    ("runtime_code",toJson (image.runtimeCode.map fun (offset,b) =>
+      Json.mkObj [("offset",toJson offset),("byte",toJson b.toNat)])),
     ("code_start",toJson image.layout.codeStart), ("code_bytes",toJson image.code.length),
     ("exit",toJson image.exit), ("heap_error",toJson image.heapError),
     ("stack_error",toJson image.stackError), ("type_error",toJson image.typeError),

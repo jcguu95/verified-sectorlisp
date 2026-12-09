@@ -14,7 +14,7 @@ def visit(mod):
     visited.add(mod)
     for dep in re.findall(r'^import\s+(\S+)',path.read_text(),re.M):visit(dep)
     ordered.append((mod,path))
-for mod in ['SlispCompiler','Main','Tests','BiosTests']:visit(mod)
+for mod in ['SlispCompiler','Main','Tests','BiosTests','FullTests']:visit(mod)
 for mod,path in ordered:
     dest=OUT.joinpath(*mod.split('.')).with_suffix('.olean')
     dest.parent.mkdir(parents=True,exist_ok=True)
@@ -42,8 +42,13 @@ if '--check-only' not in sys.argv:
     metadata=ROOT/'build/first-atom.bin.json'
     report={'toolchain':'leanprover/lean4:v4.35.0-rc3','modules':len(ordered),'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for _,p in ordered},'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),'binary_bytes':binary.stat().st_size,'metadata_sha256':hashlib.sha256(metadata.read_bytes()).hexdigest(),'status':'tested-not-proved','full_language_complete':False,'corpus_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'tests').rglob('*')) if p.is_file()},'test_output_sha256':hashlib.sha256(tests.stdout.encode()).hexdigest(),'passing_lines':sum(line.startswith('PASS ') for line in tests.stdout.splitlines())}
     (ROOT/'build/test-report.json').write_text(json.dumps(report,indent=2)+'\n')
-    subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/native-oracle.py')],check=True)
+    subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/native_oracle.py')],check=True)
     bios=subprocess.run([str(ROOT/'scripts/lean'),'--run','BiosTests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(bios.stdout,flush=True)
     (ROOT/'build/bios-test-output.txt').write_text(bios.stdout)
     bios.check_returncode()
+    full=subprocess.run([str(ROOT/'scripts/lean'),'--run','FullTests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    print(full.stdout,flush=True)
+    (ROOT/'build/full-test-output.txt').write_text(full.stdout)
+    full.check_returncode()
+    subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/full_native_oracle.py')],check=True)

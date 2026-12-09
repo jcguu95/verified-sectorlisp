@@ -9,7 +9,7 @@ def main (args : List String) : IO UInt32 := do
   let [inputPath,outputPath] := args
     | stderr.putStrLn "Usage: slispc INPUT.lisp OUTPUT.bin"; return 2
   let text ← IO.FS.readFile inputPath
-  match parse text >>= (fun p => compile p) with
+  match Full.compile text with
   | .error error => stderr.putStrLn s!"compile error: {repr error}"; return 1
   | .ok image =>
     writeImage image outputPath

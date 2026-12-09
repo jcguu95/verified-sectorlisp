@@ -1,0 +1,53 @@
+[
+  {
+    "name": "atomic-car-A",
+    "expression": "(CAR (QUOTE A))",
+    "rawAX": 65
+  },
+  {
+    "name": "atomic-cdr-NIL",
+    "expression": "(CDR NIL)",
+    "rawAX": 76
+  },
+  {
+    "name": "ignored-lambda-tag",
+    "expression": "((F (X) X) (QUOTE A))",
+    "result": "A"
+  },
+  {
+    "name": "extra-argument-effect",
+    "expression": "((LAMBDA () (QUOTE A)) (PRINT (QUOTE B)))",
+    "output": [
+      66
+    ],
+    "result": "A"
+  },
+  {
+    "name": "extra-primitive-argument-effect",
+    "expression": "(CAR (QUOTE (A)) (PRINT (QUOTE B)))",
+    "output": [
+      66
+    ],
+    "result": "A"
+  },
+  {
+    "name": "conditional-effects-and-short-circuit",
+    "expression": "(COND ((PRINT (QUOTE A)) (PRINT (QUOTE B))) ((QUOTE T) (QUOTE C)))",
+    "output": [
+      65
+    ],
+    "result": "C"
+  },
+  {
+    "name": "reader-case-sensitive",
+    "expression": "(CONS (READ) (READ))",
+    "input": "A a ",
+    "output": [
+      65,
+      32,
+      97,
+      32
+    ],
+    "result": "(A . a)"
+  }
+]
