@@ -15,7 +15,8 @@ private theorem current_assoc_site_frame (site : AssocSite) (st : State) :
     (FullCore.execute (assocSiteInstruction site) (assocSiteLength site) st).memory=st.memory ∧
     (FullCore.execute (assocSiteInstruction site) (assocSiteLength site) st).segments=st.segments := by
   cases site <;> simp [assocSiteInstruction,assocSiteLength,FullCore.execute,execute,
-    writeOperand,setReg,setFlags,setIp,scaswData,byteAluData] <;> try split <;> rfl
+    writeOperand,setReg,setFlags,setIp,scaswData,byteAluData]
+  all_goals cases h : conditionHolds st.flags Condition.notEqual <;> simp [h]
 
 private theorem current_assoc_site_sp (site : AssocSite) (st : State) (apart : site ≠ .ret) :
     (FullCore.execute (assocSiteInstruction site) (assocSiteLength site) st).regs .sp=st.regs .sp := by
@@ -57,11 +58,11 @@ private theorem current_assoc_loop_prefix {Protected : Address → Prop} {st : S
     (current_assoc_site_sp .compare (assoc2 st) (by decide)).trans p2
   exact .cpu (by omega) (current_assoc_site_native code .head entry)
     (current_assoc_outside (current_assoc_site_frame .head st).1)
-    (.cpu (by rw [p1]; omega) (current_assoc_site_native c1 .tail i1)
+    (.cpu (by change ¬(st.regs .sp).toNat<((assoc1 st).regs .sp).toNat; rw [p1]; omega) (current_assoc_site_native c1 .tail i1)
       (current_assoc_outside (current_assoc_site_frame .tail (assoc1 st)).1)
-      (.cpu (by rw [p2]; omega) (current_assoc_site_native c2 .compare i2)
+      (.cpu (by change ¬(st.regs .sp).toNat<((assoc2 st).regs .sp).toNat; rw [p2]; omega) (current_assoc_site_native c2 .compare i2)
         (current_assoc_outside (current_assoc_site_frame .compare (assoc2 st)).1)
-        (.cpu (by rw [p3]; omega) (current_assoc_site_native c3 .branch i3)
+        (.cpu (by change ¬(st.regs .sp).toNat<((assoc3 st).regs .sp).toNat; rw [p3]; omega) (current_assoc_site_native c3 .branch i3)
           (current_assoc_outside (current_assoc_site_frame .branch (assoc3 st)).1) (.zero _ _))))
 
 private theorem current_assoc_finish_first {Protected : Address → Prop} {st : State}
@@ -85,9 +86,9 @@ private theorem current_assoc_finish_first {Protected : Address → Prop} {st : 
     omega
   exact .cpu (by omega) (current_assoc_site_native code .skip entry)
     (current_assoc_outside (current_assoc_site_frame .skip st).1)
-    (.cpu (by rw [p1]; omega) (current_assoc_site_native c1 .value i1)
+    (.cpu (by change ¬(st.regs .sp).toNat<((assocFinish1 st).regs .sp).toNat; rw [p1]; omega) (current_assoc_site_native c1 .value i1)
       (current_assoc_outside (current_assoc_site_frame .value (assocFinish1 st)).1)
-      (.cpu (by rw [p2]; omega) (current_assoc_site_native c2 .ret i2)
+      (.cpu (by change ¬(st.regs .sp).toNat<((assocFinish2 st).regs .sp).toNat; rw [p2]; omega) (current_assoc_site_native c2 .ret i2)
         (current_assoc_outside (current_assoc_site_frame .ret (assocFinish2 st)).1) (.done crossed)))
 
 private theorem current_assoc_heap_frame {before after : State} {heap : Heap} {next : Nat}
