@@ -63,7 +63,7 @@ def intern (name : String) : Front Nat := do
   | some (offset,_) => return offset
   | none =>
     if name == "." then throw (.unsupported "dotted syntax is unsupported")
-    set {records := st.records ++ [(st.next,name)],next := st.next+name.toUTF8.size+1}
+    set {st with records := st.records ++ [(st.next,name)],next := st.next+name.toUTF8.size+1}
     return st.next
 
 def parseDatum : Nat → Sexp → Front Datum

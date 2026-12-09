@@ -1,0 +1,1 @@
+(PROGRAM ((F (X Y) (CONS X Y))) (F (QUOTE A) (QUOTE B)))
