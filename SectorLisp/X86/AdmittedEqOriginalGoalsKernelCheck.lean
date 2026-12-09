@@ -36,7 +36,7 @@ theorem compatible_runtime_eq_first_return_goal
       (fun out => (before.regs .sp).toNat<(out.regs .sp).toNat) 4
       (binaryBuiltinEntryRun (builtinHeader4 (applyDispatch false before)))
       (applyEqRun false false false before) semantic.eval.world semantic.eval.world [] := by
-    simpa only [stack] using last
+    simpa only [stack,applyEqRun,eqBuiltinTailRun] using last
   have actual : AdmittedBiosUntil Protected
       (fun out => (before.regs .sp).toNat<(out.regs .sp).toNat) 21
       before (applyEqRun false false false before) semantic.eval.world semantic.eval.world [] := by
