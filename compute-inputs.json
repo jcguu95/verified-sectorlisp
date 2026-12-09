@@ -119,7 +119,7 @@
     "SectorLisp/X86/ApplyCdrObservedFirstReturn.lean": "464c2f3cfe24106f2592cf591527505e9130b8ab219161a14b61c9bf59740864",
     "SectorLisp/X86/ApplyCons.lean": "c3db8dc75662d0e8ec174bdd5752e81d47ef43fb2d8281ed9768e2de8b0d9da8",
     "SectorLisp/X86/ApplyConsBios.lean": "4c4ee80e6ac4c71b10791cada1510220e97fc81d1d2f7fd52ad3faf08ef9de5d",
-    "SectorLisp/X86/ApplyConsObservedFirstReturn.lean": "e73701beb0f0aad97bec12861d0883bed1479e8048b14747b76ca44b53efa2f1",
+    "SectorLisp/X86/ApplyConsObservedFirstReturn.lean": "1627b6954255ba3ec808a034838b5bb61ac3855c6675b996e276ca8319235753",
     "SectorLisp/X86/ApplyDispatch.lean": "93bc82e6524e9d183a4b906cb6ab042eb183e1c26464e1f1d119da3baecd7bae",
     "SectorLisp/X86/ApplyEq.lean": "1c6ce411e9b776aebb0ccf5591c1315beb7898fc245eda87e1ac782f0623b9da",
     "SectorLisp/X86/ApplyEqObservedFirstReturn.lean": "84256584f16d08e4467e6b4da8bdeda39742ab38a62d03a47ca44b8419814ddd",
