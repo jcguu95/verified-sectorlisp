@@ -159,3 +159,5 @@ The exact original quoted Eval resource constructor is SEALED on remote host wit
 Three exact independent Evlis Observed prefix providers are SEALED on remote host: actual TEST auxiliary dispatch2, fixed setup3 and tail3 preserve same-run suffix, worlds/events and compatible transport. Their combined 629 imports and three standard audits retain the original declarations without changing Main80 or the full mutual scope.
 
 The original Evlis observed head and tail entry proofs are SEALED on remote host with exact source, artifact, receipt, and two standard axiom audits. Their original resource assumptions, posts, spare memory, world, events, and compatibility remain intact; the child return proofs follow. This is outside Main (80/118), and the full mutual goal remains open.
+
+The original Evlis observed head and tail child-return cuts are SEALED on remote host with two standard axiom audits. Both original uniform child hypotheses, full posts, spare memory, world, events, and compatibility remain intact. Main remains 80/118; the full Evlis observed goal and resource constructor follow.
