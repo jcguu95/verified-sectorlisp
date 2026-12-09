@@ -65,7 +65,7 @@ theorem admitted_evlis_cons_seven_first_return {Protected : Address → Prop}
   have actual : AdmittedBiosUntil Protected
       (fun current => (before.regs .sp).toNat+2<(current.regs .sp).toNat)
       7 before (evlisCons before) world world [] := by
-    simpa only [List.nil_append] using actualPrefix.append_until tail
+    simpa only [evlisCons,List.nil_append] using actualPrefix.append_until tail
   exact ⟨actual,original.1,original.2.1,original.2.2.1⟩
 
 end SectorLisp.X86.FirmwareAdmittedEvlisConsDraft
