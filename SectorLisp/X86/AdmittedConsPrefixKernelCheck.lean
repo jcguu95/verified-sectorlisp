@@ -1,3 +1,4 @@
+import SectorLisp.X86.BinaryBuiltinObserved
 import SectorLisp.X86.AdmittedEqFirst17EdgesKernelCheck
 import SectorLisp.X86.AdmittedTraceCutKernelCheck
 import SectorLisp.X86.RuntimeUniformConsBios
