@@ -1,6 +1,6 @@
 # PRINT refinement status
 
-This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The verified Main count is **72 / 118**. The full membership audit established 69 previously qualified modules; EQ V2, Binary V3 and ApplyEQ V2 now add three SEALED Main results. The earlier 68 tally undercounted existing qualified evidence. The [current membership ledger](../.lake/drafts/Main118-current-membership-r186.json) preserves the qualified snapshot and exact incremental evidence. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
+This status records the current proof boundary. The goal remains refinement of the fixed binary, GC and the complete evaluator, including PRINT and READ. The verified Main count is **73 / 118**. The full membership audit established 69 previously qualified modules; EQ V2, Binary V3, ApplyEQ V2 and RuntimeEQ V2 now add four SEALED Main results. The earlier 68 tally undercounted existing qualified evidence. The [current membership ledger](../.lake/drafts/Main118-current-membership-r190.json) preserves the qualified snapshot and exact incremental evidence. Here 118 means the original pending-module frontier, not the complete goal or a theorem count. Source drafts, isolated proof modules and successful local source checks do not increase that count.
 
 ## Semantic target and the sealed counterexample
 
@@ -41,7 +41,7 @@ Two smaller sources are also preserved for later verification: [the 200-line pur
 All Lean computation remains remote-only. Once authenticated remote host access is usable, the planned order is:
 
 1. The original failed 66-line collection-return diagnostic has been recovered without replay; its minimal alpha repair passed in a distinct remote host V2 job. Its exact artifact, receipt, log, source bundle and 615-import archive are now retained; this isolated result does not increase the Main count.
-2. The independent 396-line GC tail is now SEALED. EQ2 is now SEALED with 117 imports and two standard-axiom audits. Binary V3 is now SEALED with 118 imports and seven standard-axiom audits. ApplyEQ V2 is now SEALED with three standard-axiom audits. Next verify `RuntimeEqFirstReturnRefinement`; the 128-line GC caller follows these Main items and uses the sealed tail.
+2. The independent 396-line GC tail is now SEALED. EQ2 is now SEALED with 117 imports and two standard-axiom audits. Binary V3 is now SEALED with 118 imports and seven standard-axiom audits. ApplyEQ V2 is now SEALED with three standard-axiom audits. RuntimeEQ V2 is also SEALED with three standard-axiom audits. Continue the pending pure Main dependencies `BuiltinBranchRuntime` then `BinaryBuiltinRuntime`; the 128-line GC caller remains deferred and uses the sealed tail.
 3. Verify PRINT incrementally: the small 856-line PutChar provider, Name, Atom, finite printer, PRINT159, then Apply and mutual evaluator integration.
 
 This order does not authorize a bulk submission of the 3417-line draft. Full firmware/context admission, Reader, I/O and evaluator mutual closure remain unfinished. Only corresponding remote host success and sealed evidence can advance verified counts.
