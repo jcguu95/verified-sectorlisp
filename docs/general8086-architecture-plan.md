@@ -139,3 +139,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current Timing: [sealed real-module evidence](../evidence/general8086-timing-r5-sealed.json), source `4ec824f2b601f5ef3ee57d12edd29a66df3ff797f27b777135367ee4272c10ff`, 7 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current EpochInput: [sealed real-module evidence](../evidence/general8086-epochinput-r7-sealed.json), source `eedb9366cda10c8c68bfd95e7f1a2024d82861a733a37aae16fa1c99b9934a5e`, 9 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current InputControl: [sealed real-module evidence](../evidence/general8086-inputcontrol-r7-sealed.json), source `8f9bb9b1f467c03958b19199b0e1d3c2b5d34eb74acf9ad13bf61bb858607c98`, 12 requested audits. This qualifies the exact current module; full architecture remains open.
