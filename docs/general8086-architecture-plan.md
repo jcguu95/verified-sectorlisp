@@ -79,3 +79,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current DecimalSignAdapter: [sealed real-module evidence](../evidence/general8086-decimalsignadapter-r5-sealed.json), source `d0a02c07a6956c264b932bfcad3788e431455719e104fa4f79c5d04af1a8755a`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current Retirement: [sealed real-module evidence](../evidence/general8086-retirement-r5-sealed.json), source `c78922e690e703c59e709d77501c86a92e31adea416bfcc7368c7a19fdd9fcdb`, 10 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current TransferBus: [sealed real-module evidence](../evidence/general8086-transferbus-r5-sealed.json), source `a06d15ffb2f8a79c0b79177416e6924c7f89a5b6e4784d51bb19ecad65b56015`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
