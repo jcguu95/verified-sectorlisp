@@ -1887,7 +1887,8 @@
     "SectorLisp/Intel8086/PrefetchBus.lean": "70a06d2baff1e755a6cdbcaa4e4347dfd1d7ae1b112da538b8fde6f7339491f9",
     ".lake/build/lib/lean/SectorLisp/Intel8086/BusAccess.olean": "1e9e99e2ab4614790a561e4a247e466053ea545bf1b11602b24444b893ba13c1",
     ".lake/build/lib/lean/SectorLisp/Intel8086/OperandBus.olean": "dea7cf2bb1c1bf25b4b956f7f9044bac8485350335a72496859613ccb50dc780",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/PrefetchQueue.olean": "e573bc69075d13c37b7fce85b50d27362669e7013cc5fd0bc9e77fa34657ff10"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/PrefetchQueue.olean": "e573bc69075d13c37b7fce85b50d27362669e7013cc5fd0bc9e77fa34657ff10",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/PrefetchBus.olean": "4663abb9ced8942344f8880188d154fd44cbeab4b24ae7314da9fa32dc8632e3"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
