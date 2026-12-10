@@ -23,3 +23,7 @@ New formal modules import only actual sealed dependencies. Writer virtual docume
 Open scope decisions include precise external environment relations, interrupt sampling/shadows, undefined/reserved behavior, instruction queue and execution-sequence abstraction. The aim is architectural manual correspondence, not silicon, electrical timing, undocumented behavior or a claim that every software program terminates. These distinctions must be resolved explicitly rather than silently excluded.
 
 Initial [official remote host authority](../evidence/general8086-remote-initial-authority.json), 2026-12-09 19:27–19:28 UTC−6: root/A/B original Lean PIDs are alive on1554 with initialized servers and the pinned runtime. Owner formal transport is connected to1147; new-module environment qualification is pending. No daemon was restarted and no unknown job was replayed.
+
+## First formal batch
+
+The original State/reset interface snapshot `920fa8…` completed remote host compilation at19:40:56UTC−6, exit0. Its [sealed evidence](../evidence/general8086-state-r1-sealed.json) binds two current imported artifacts and three axiom-free reset theorems. This verifies the stated reset facts and initial type definitions, not queue/interrupt/bus behavior or complete architecture coverage. The pending `PortAddress` rename is a distinct source version.
