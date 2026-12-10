@@ -2047,3 +2047,4 @@ af1ae98976b4b52004b72844046ee1f6b25d9d29601c0a10ff1bb6a68f530902  .lake/build/li
 de3875b5c3a0fcf75a0a4976b9f00a29cc06bbd172d1e01b8df85b69ea7496cb  .lake/build/lib/lean/SectorLisp/Intel8086/RamWordAlignment.olean
 3263ee93a8ef66b1df08203cca51e224ca168c1a3bec5c77447f72fad925c591  .lake/build/lib/lean/SectorLisp/Intel8086/DivideExceptionExecution.olean
 e09b20a50d2310ad0408cdae88380cdad0c9ee57bd90c1390ca0375e33b3df7b  .lake/build/lib/lean/SectorLisp/Intel8086/DivideExceptionDispatch.olean
+0748bd7e74e314c9a2bc28a834061be8f8a978364764a82f4a3c455a1c85ad8d  .lake/build/lib/lean/SectorLisp/Intel8086/ConditionalTransferManual.olean
