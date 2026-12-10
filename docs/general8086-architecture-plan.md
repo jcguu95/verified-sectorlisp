@@ -75,3 +75,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current SignExtension: [sealed real-module evidence](../evidence/general8086-signextension-r5-sealed.json), source `b633871e4f0f596ed511f58d5f57fcb25a75c1056f593c195e2ced2f484e62ef`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current DecimalAction: [sealed real-module evidence](../evidence/general8086-decimalaction-r5-sealed.json), source `4397ea156bcb6dc08c294f84c0bffc9a9a564c83c811ab990c4557efec4b68da`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current DecimalSignAdapter: [sealed real-module evidence](../evidence/general8086-decimalsignadapter-r5-sealed.json), source `d0a02c07a6956c264b932bfcad3788e431455719e104fa4f79c5d04af1a8755a`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
