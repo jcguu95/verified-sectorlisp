@@ -39,3 +39,5 @@ The original State/reset interface snapshot `920fa8…` completed remote host co
 - Current Decode: [sealed real-module evidence](../evidence/general8086-decode-r3-sealed.json), source `bc64d22119c0b9258b2bcb6df7da10197a9be1d1e66c040d64d02b44b96a26a9`, 0 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current MemoryIO: [sealed real-module evidence](../evidence/general8086-memoryio-r3-sealed.json), source `cc67189c4b847007138fec9b1c885a12b37865240e14bbd5a1f705b4811e7d12`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+All six current real modules are [sealed](../evidence/general8086-six-module-owner-current.json). The [51-module source graph](../evidence/general8086-owner-full-importgraph-r2012.json) includes preferred PrefetchBus130 and ExecutionData246/ExecutionPhases133; its aggregate elaboration and manual correspondence remain pending. Root17 inline8-source/29-audit evidence and the failed earlier newopen16 are [preserved separately](../evidence/general8086-owner-r2012-source-preservation.json). Full22 obligations and core90 coverage remain open.
