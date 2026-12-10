@@ -1966,3 +1966,4 @@ daaf3fc5a7b8f3fd7c74c6cc54fb6c7ee0a5c6b381c5c5dd90e4817501ccc6cf  .lake/build/li
 f9d9dcc29623db64176c0d25af7a4ed035dae7a6a4dc5e44e6fe4159a2d8ee02  .lake/build/lib/lean/SectorLisp/Intel8086/PlatformInvariant.olean
 919de1f804d04b16115f8f416175eb27d30a3e00f83ba22268e242673bc0ae5e  .lake/build/lib/lean/SectorLisp/Intel8086/RepeatRestart.olean
 e77b4ed0c61ba322839d541d69931b7bcac06b789f9587efb1ae37c0691d928c  .lake/build/lib/lean/SectorLisp/Intel8086/ResetWait.olean
+2e2a6944d6ba65ee9e7fbbbf22bda2eae0b8f7536a8d253d2cbbd91140415c98  .lake/build/lib/lean/SectorLisp/Intel8086/StatusSignals.olean
