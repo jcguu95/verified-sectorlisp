@@ -27,3 +27,5 @@ Initial [official remote host authority](../evidence/general8086-remote-initial-
 ## First formal batch
 
 The original State/reset interface snapshot `920fa8…` completed remote host compilation at19:40:56UTC−6, exit0. Its [sealed evidence](../evidence/general8086-state-r1-sealed.json) binds two current imported artifacts and three axiom-free reset theorems. This verifies the stated reset facts and initial type definitions, not queue/interrupt/bus behavior or complete architecture coverage. The pending `PortAddress` rename is a distinct source version.
+
+- Current State: [sealed modular evidence](../evidence/general8086-state-r2-sealed.json), source `1a986d58f5e495452ff4c8ecff61ae4658c2efcabb4ea2396a84bcb96f097637`, 3 audits. Only this batch’s definitions/theorems are qualified; complete architecture remains open.

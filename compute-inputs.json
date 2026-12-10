@@ -1874,7 +1874,8 @@
     "SectorLisp/Intel8086/Instruction.lean": "06fc2e7e4e557cdbdbd9d59ecbf4f33a5732e7500398911c0007464587f69525",
     "SectorLisp/Intel8086/Arithmetic.lean": "c390f798b6e3421b7f0f5c8ee2338e814eea0e85fb0df726dc4f75e5c114d7bc",
     "SectorLisp/Intel8086/Decode.lean": "7e71f4ba5775eea7d5680e1d43b2419bdd4700e491f4a0b6e3c6d4e5b79f29da",
-    "SectorLisp/Intel8086/MemoryIO.lean": "cc67189c4b847007138fec9b1c885a12b37865240e14bbd5a1f705b4811e7d12"
+    "SectorLisp/Intel8086/MemoryIO.lean": "cc67189c4b847007138fec9b1c885a12b37865240e14bbd5a1f705b4811e7d12",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/State.olean": "2498db6abe316ca0f7ef431eea633268b98a6eeda1c597ea42b510bc90a20460"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
