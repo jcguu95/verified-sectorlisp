@@ -1965,7 +1965,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/InterruptBus.olean": "1c69224507799b98dccd5edc5402578f6575999d0bb8eede5c632416bf17c494",
     ".lake/build/lib/lean/SectorLisp/Intel8086/InterruptLifecycle.olean": "b45e8fd23e6725984bbb39f669de9102431df9f6a64469ab0f4d2c3086af5894",
     ".lake/build/lib/lean/SectorLisp/Intel8086/InterruptLifecycleFacts.olean": "daaf3fc5a7b8f3fd7c74c6cc54fb6c7ee0a5c6b381c5c5dd90e4817501ccc6cf",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/IretBusFacts.olean": "31c14b399b617fcdadf4f05542ec9aa38c4fccda01d2d18261b2b04f0d515287"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/IretBusFacts.olean": "31c14b399b617fcdadf4f05542ec9aa38c4fccda01d2d18261b2b04f0d515287",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/PlatformInvariant.olean": "f9d9dcc29623db64176c0d25af7a4ed035dae7a6a4dc5e44e6fe4159a2d8ee02"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
