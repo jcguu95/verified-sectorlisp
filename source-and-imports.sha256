@@ -2055,3 +2055,4 @@ a43334270ff27575fb3049b51c96dbfbd8f1f321eb91987f080a242cc967947e  .lake/build/li
 cb7b0c9d63b1b25c3b9129cbe53caa828109a08f17707a5e1c6d09c7e3ac2439  .lake/build/lib/lean/SectorLisp/Intel8086/FetchDecodeStream.olean
 a64a4c0dfa28ce056a8fdc308d2620d0b3fb0dd046ed3845cfb45d74e9bc27b0  .lake/build/lib/lean/SectorLisp/Intel8086/FetchInstructionExecution.olean
 9cfceac9696b5ebef1db2a8525b54faec424acc54237a31ba19e8999eaa6e1ae  .lake/build/lib/lean/SectorLisp/Intel8086/FetchInstructionOwnerFacts.olean
+2c900df1f5ff46cfd3635fc77bb36668d5e21f9425dc42bdff6482fedd7338f5  .lake/build/lib/lean/SectorLisp/Intel8086/WaitHaltFetchControl.olean
