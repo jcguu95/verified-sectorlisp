@@ -31,3 +31,21 @@ The original State/reset interface snapshot `920fa8…` completed remote host co
 - Current State: [sealed modular evidence](../evidence/general8086-state-r2-sealed.json), source `1a986d58f5e495452ff4c8ecff61ae4658c2efcabb4ea2396a84bcb96f097637`, 3 audits. Only this batch’s definitions/theorems are qualified; complete architecture remains open.
 
 - Current Operand: [sealed modular evidence](../evidence/general8086-operand-r2-sealed.json), source `875567893dba88b6c498541e8455dc1d5734b90eaf3d3b1b1e26d17b8eeb442c`, 0 audits. Only this batch’s definitions/theorems are qualified; complete architecture remains open.
+
+- Current Instruction149: [sealed real-module evidence](../evidence/general8086-instruction-r3-sealed.json), source `1b8794d86196d03f59a6b32fe52c8c8894780882bd7e6089c39f894b11569963`, actual OD23:40:04 UTC−6, four fresh clean imports. This checks the typed instruction/form-validity definitions; no standalone axiom audits were requested. Decode458 and full architecture remain pending.
+
+- Current Arithmetic: [sealed real-module evidence](../evidence/general8086-arithmetic-r3-sealed.json), source `c390f798b6e3421b7f0f5c8ee2338e814eea0e85fb0df726dc4f75e5c114d7bc`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current Decode: [sealed real-module evidence](../evidence/general8086-decode-r3-sealed.json), source `bc64d22119c0b9258b2bcb6df7da10197a9be1d1e66c040d64d02b44b96a26a9`, 0 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current MemoryIO: [sealed real-module evidence](../evidence/general8086-memoryio-r3-sealed.json), source `cc67189c4b847007138fec9b1c885a12b37865240e14bbd5a1f705b4811e7d12`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+All six current real modules are [sealed](../evidence/general8086-six-module-owner-current.json). The [51-module source graph](../evidence/general8086-owner-full-importgraph-r2012.json) includes preferred PrefetchBus130 and ExecutionData246/ExecutionPhases133; its aggregate elaboration and manual correspondence remain pending. Root17 inline8-source/29-audit evidence and the failed earlier newopen16 are [preserved separately](../evidence/general8086-owner-r2012-source-preservation.json). Full22 obligations and core90 coverage remain open.
+
+- Current BusAccess: [sealed real-module evidence](../evidence/general8086-busaccess-r4-sealed.json), source `06792fa534833e08e4cef2b61c0aa315e4a7de671df4c4e88e3197b69ed71e61`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current OperandBus: [sealed real-module evidence](../evidence/general8086-operandbus-r4-sealed.json), source `6bf1d591fd44676551f048b7b60d5c86b75accedac6691658c29cc295556cc5c`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current PrefetchQueue: [sealed real-module evidence](../evidence/general8086-prefetchqueue-r4-sealed.json), source `b1adc456193f295ee38251df4c46dfd033e4166db0518509c9cd3bf6d4b6f73e`, 7 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current PrefetchBus: [sealed real-module evidence](../evidence/general8086-prefetchbus-r4-sealed.json), source `70a06d2baff1e755a6cdbcaa4e4347dfd1d7ae1b112da538b8fde6f7339491f9`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
