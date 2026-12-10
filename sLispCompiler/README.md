@@ -1,11 +1,18 @@
 # sLispCompiler
 
-The new Lean **Sector Lisp → WebAssembly** backend is on the
-`develop/slisp-wasm` branch. Its source and runtime have been implemented;
-remote host compiler acceptance is still pending. See the
-[Wasm workflow and runtime contract](docs/wasm-backend.md).
+The Lean **Sector Lisp → WebAssembly** backend passed 780 program comparisons
+against the Lean interpreter and original Sector Lisp, all 40 declared semantic
+branches, and 32 additional unit/CLI checks. Validation uses Wasmtime 39.0.0
+and Unicorn 2.1.4 on remote host. These are finite tests, without a correctness proof.
+See the [Wasm workflow, runtime contract and evidence](docs/wasm-backend.md).
 
-A Lean compiler from Sector Lisp to 16-bit 8086 machine code. The direct Sector
+Reproduce the Wasm validation from a prepared remote host environment with a fresh ID:
+
+```sh
+python3 scripts/wasm-sync-run.py wasm-acceptance-fresh
+```
+
+The existing backend compiles Sector Lisp to 16-bit 8086 machine code. The direct Sector
 Lisp interpreter is a separate sibling project:
 [`../sLispInterpreter`](../sLispInterpreter/README.md). Each package has its own
 Lake configuration, tests, pinned model snapshot and evidence. The root

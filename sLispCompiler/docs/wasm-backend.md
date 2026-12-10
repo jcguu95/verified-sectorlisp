@@ -1,9 +1,10 @@
 # Sector Lisp WebAssembly backend
 
-Status: runtime validated against 780 sealed source snapshots and all 40
-declared rule families. The first remote host Lean build failed and is being corrected;
-actual compiler acceptance remains pending. Runtime-only checks are separate from
-Lean-generated compiler output checks.
+Status: remote host job `wasm-acceptance-01` succeeded. All 780 Lean-generated Wasm
+programs matched the sealed Lean interpreter snapshots and freshly executed
+original Sector Lisp. All 40 declared rule families and 32 additional unit/CLI
+checks passed. This is finite validation, not a formal correctness proof.
+The earlier runtime-only checks are recorded separately.
 
 The backend reuses the existing case-sensitive source parser, PROGRAM lowering
 and materialization. It does not evaluate source while compiling. Every known
@@ -46,6 +47,7 @@ The task-owned remote project is
 Commit package changes first, then use a **fresh** job ID:
 
 ```sh
+export SECTORLISP_REMOTE_SESSION=slispcompiler-01a25b89-restore-52348c6e445f23f7
 python3 scripts/wasm-sync-run.py wasm-acceptance-fresh
 ```
 
@@ -87,13 +89,33 @@ Collection alone never submits work:
 python3 scripts/wasm-sync-run.py wasm-acceptance-fresh --collect-only
 ```
 
+The retained successful run compiled 30 Lean modules from canonical revision
+`4e94c56f1d9452146e84739ff8475412a7a7a427`, package tree
+`947244bd79fad36d3c4726555805e3deec9f5ed2`, and genuine remote host package export
+`c80f40e834c5399fb8738be065f7928bdedb51e3`. Its source/module/observation
+archive SHA-256 is
+`6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389`.
+The execution counters recorded 7,366 specialized source-entry calls and three
+dynamic-entry calls. The final local audit matched all 435 manifest source files
+to the current source, as well as validating the historical committed export.
+Check the retained archive against its receipt, original Git source, 780
+module/metadata/snapshot hashes and the exact source test set without Lean:
+
+```sh
+python3 scripts/verify-wasm-artifacts.py evidence/wasm-acceptance-01-artifacts.tar.gz \
+  --sha256 6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389 \
+  --receipt evidence/wasm-acceptance-01-receipt.json \
+  --export evidence/wasm-acceptance-01-export.json \
+  --output evidence/wasm-verification.json
+```
+
 ## Compile one program on remote host
 
 Within an remote host compute job, after the import-closure build:
 
 ```sh
 scripts/wasm-lean --run WasmMain.lean examples/first-atom.lisp build/example.wat
-python3 scripts/wasm_engine.py build/example.wat build/example.wat.json build/example.snapshot.json
+/usr/bin/python3.9 scripts/wasm_engine.py build/example.wat build/example.wat.json build/example.snapshot.json
 ```
 
 `WasmMain` writes text plus a JSON sidecar describing initial memory and host
@@ -135,6 +157,11 @@ No 512-byte compiler/module restriction applies. This finite validation is not
 exhaustive enumeration of programs or a formal correctness proof.
 
 remote host transport first failed at 2026-12-10T13:50:01Z. The named session returned
-capacity/transport failure, then inventory UNKNOWN on rediscovery. No new Lean
-job was submitted or old job replayed. Source implementation continues locally
-while official connection recovery is checked.
+capacity/transport failure, then inventory UNKNOWN on rediscovery. Official
+recovery selected verification-host. The source bundle and exact Lean 4.35.0-rc3 Linux
+archive/binary were restored and verified before declaring that session READY.
+The verification is retained in `evidence/wasm-recovery-verification.json`.
+Old jobs were preserved without replay. The first new build found a frontend
+result-type inference error; it was fixed before the successful new acceptance
+job. The independent original 8086 backend and archived CPU experiment were
+not changed by this work.
