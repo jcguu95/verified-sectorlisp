@@ -2019,7 +2019,8 @@
     "SectorLisp/Intel8086/AnchoredFetchDispatch.lean": "54e849e24ae061f6c69da9b3223ecf8ddc3fcf81203810fe7a9339f4ab62e3bd",
     "SectorLisp/Intel8086/HaltCursorCorrespondence.lean": "190d9da6c6c1c3f39267a750b6c791d95c7ed67d046468fad24144944c731809",
     "SectorLisp/Intel8086/OrdinaryActionNextIP.lean": "6912ac61813385581e2e855f17f5a3a7dff2fa29dd7c11e43afdfe2ffd90098a",
-    "SectorLisp/Intel8086/OrdinaryCursorRetirement.lean": "fa5a8010b83ca2f3de38adc1779515d3434d7c1990ddb857e7fecff7cdc8e548"
+    "SectorLisp/Intel8086/OrdinaryCursorRetirement.lean": "fa5a8010b83ca2f3de38adc1779515d3434d7c1990ddb857e7fecff7cdc8e548",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/EpochInput.olean": "682fa84d0a979d45e7bed701efcc56f9cabdbf4a919583da516adddb65eb81d2"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
