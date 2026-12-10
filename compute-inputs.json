@@ -1871,9 +1871,9 @@
     ".lake/build/lib/lean/SectorLisp/X86/AdmittedCompleteOriginalKernelCheck.olean": "4f128cb5807186513ddc7536542182bdccbe2a874b3a50f250d0ac50e593b467",
     "SectorLisp/Intel8086/State.lean": "1a986d58f5e495452ff4c8ecff61ae4658c2efcabb4ea2396a84bcb96f097637",
     "SectorLisp/Intel8086/Operand.lean": "875567893dba88b6c498541e8455dc1d5734b90eaf3d3b1b1e26d17b8eeb442c",
-    "SectorLisp/Intel8086/Instruction.lean": "06fc2e7e4e557cdbdbd9d59ecbf4f33a5732e7500398911c0007464587f69525",
+    "SectorLisp/Intel8086/Instruction.lean": "1b8794d86196d03f59a6b32fe52c8c8894780882bd7e6089c39f894b11569963",
     "SectorLisp/Intel8086/Arithmetic.lean": "c390f798b6e3421b7f0f5c8ee2338e814eea0e85fb0df726dc4f75e5c114d7bc",
-    "SectorLisp/Intel8086/Decode.lean": "7e71f4ba5775eea7d5680e1d43b2419bdd4700e491f4a0b6e3c6d4e5b79f29da",
+    "SectorLisp/Intel8086/Decode.lean": "bc64d22119c0b9258b2bcb6df7da10197a9be1d1e66c040d64d02b44b96a26a9",
     "SectorLisp/Intel8086/MemoryIO.lean": "cc67189c4b847007138fec9b1c885a12b37865240e14bbd5a1f705b4811e7d12",
     ".lake/build/lib/lean/SectorLisp/Intel8086/State.olean": "2498db6abe316ca0f7ef431eea633268b98a6eeda1c597ea42b510bc90a20460",
     ".lake/build/lib/lean/SectorLisp/Intel8086/Operand.olean": "094ed34032a79450fc52fd20bb77e7724ade7e55937575d0316b63dad4d8317f"
