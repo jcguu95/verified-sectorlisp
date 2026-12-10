@@ -44,6 +44,29 @@ Downloaded reports, receipts, an artifact archive and hash verification are
 in [evidence/README.md](evidence/README.md). The recorded successful jobs are
 `unicorn-check-r1` and `unicorn-fuzz-r1`. Tests passing is not a correctness proof.
 
+## Standalone Lean 8086 interpreter
+
+The standalone Lean 8086 interpreter is implemented in
+[`SlispCompiler/X86Interpreter.lean`](SlispCompiler/X86Interpreter.lean), with
+the thin [`X86Main.lean`](X86Main.lean) entry. It loads `.bin` and metadata
+directly, without a compiler AST, and has no 512-byte limit. Its first remote host build
+and Lean/Unicorn comparison are **pending**: the initial transfer did not reach
+compute submission because no recorded remote host route was available. Do not treat
+the compiler's earlier successful checks as interpreter acceptance.
+
+On a prepared remote host session, reproduce the combined interpreter checks with a
+fresh job ID:
+
+```sh
+python3 scripts/sync-run.py interpreter-validation-20261210-01 --interpreter-only
+```
+
+This command rebuilds the standalone interpreter, runs loader/CPU tests,
+reruns the 128-case compiler baseline and 636 generated cases, then compares
+the file-loaded Lean CPU with Unicorn. See
+[the interpreter contract and workflow](docs/lean-interpreter.md) for individual
+execution commands, observations, limits and the current pending status.
+
 ## Compiler and execution scope
 
 The initial compiler API (`parse` and `compile`) supports primitives, COND and

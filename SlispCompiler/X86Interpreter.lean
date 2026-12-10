@@ -53,7 +53,7 @@ structure Outcome where
 
 def load (manifest : Manifest) (code : ByteArray) (input : String := "") :
     Except String Machine := do
-  for value in [manifest.segment,manifest.code_segment,manifest.entry,manifest.exit,
+  for value in [manifest.segment,manifest.code_segment,manifest.code_start,manifest.entry,manifest.exit,
       manifest.initial_cx,manifest.initial_dx,manifest.initial_sp,manifest.source_root] ++
       manifest.heap_error.toList ++ manifest.stack_error.toList ++ manifest.symbol_error.toList do
     if value ≥ 65536 then throw "manifest word outside 16-bit range"
