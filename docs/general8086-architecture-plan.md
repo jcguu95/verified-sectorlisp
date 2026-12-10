@@ -61,3 +61,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current StackBus: [sealed real-module evidence](../evidence/general8086-stackbus-r5-sealed.json), source `2baa3bc93a50ccace9b5ce82bf24f5dac53698c9e324b842168a45e0dc1f4024`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current CallBus: [sealed real-module evidence](../evidence/general8086-callbus-r5-sealed.json), source `0fed3b5ea81561a0f46e1b43881f8a5f67d1ebdbc5b82bd62156b355c9c2701e`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current FlagsImage: [sealed real-module evidence](../evidence/general8086-flagsimage-r5-sealed.json), source `1c7e244399736c4d5cc9606d12ccf9bb263db9cb9ff2ac55959ba9f5f2623bf1`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
