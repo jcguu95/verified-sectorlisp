@@ -21,17 +21,17 @@ private def rejected (result : Except String Machine) : Bool :=
 
 def main : IO Unit := do
   let code := bytes [0xb8,0x34,0x12]
-  let meta := manifest code
-  let machine ← match load meta code with
+  let configuration := manifest code
+  let machine ← match load configuration code with
     | .ok value => pure value | .error error => throw (IO.userError error)
-  let result := run meta [] false 1 machine
+  let result := run configuration [] false 1 machine
   check "MOV and exact-fuel exit" (result.reason == "exit" &&
     result.machine.state.regs .ax == 0x1234 && result.machine.instructions == 1)
-  check "word range" (rejected (load {meta with initial_sp := 65536} code))
-  check "binary length" (rejected (load {meta with code_bytes := 2} code))
-  check "segment capacity" (rejected (load {meta with code_start := 65535} code))
-  check "data byte range" (rejected (load {meta with data := [⟨0,256⟩]} code))
-  check "runtime offset range" (rejected (load {meta with runtime_code := [⟨65536,0⟩]} code))
+  check "word range" (rejected (load {configuration with initial_sp := 65536} code))
+  check "binary length" (rejected (load {configuration with code_bytes := 2} code))
+  check "segment capacity" (rejected (load {configuration with code_start := 65535} code))
+  check "data byte range" (rejected (load {configuration with data := [⟨0,256⟩]} code))
+  check "runtime offset range" (rejected (load {configuration with runtime_code := [⟨65536,0⟩]} code))
   let unsupported := bytes [0xf4]
   let unsupportedMeta := manifest unsupported
   let .ok unsupportedMachine := load unsupportedMeta unsupported
@@ -47,7 +47,7 @@ def main : IO Unit := do
   let keyboardMeta := manifest keyboard
   let .ok keyboardMachine := load keyboardMeta keyboard | throw (IO.userError "load keyboard fixture")
   check "keyboard EOF" ((run keyboardMeta [] false 7 keyboardMachine).reason == "keyboard-eof")
-  let .ok wrapping := load {meta with segment := 65535, data := [⟨16,77⟩]} code
+  let .ok wrapping := load {configuration with segment := 65535, data := [⟨16,77⟩]} code
     | throw (IO.userError "load wrapping fixture")
   check "20-bit physical wrap" (wrapping.state.memory 0 == 77)
   let large := bytes ((List.replicate 300 [0xb8,0x34,0x12]).flatten)
