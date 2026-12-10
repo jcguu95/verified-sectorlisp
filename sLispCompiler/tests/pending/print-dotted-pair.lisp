@@ -1,0 +1,1 @@
+(PRINT (CONS (QUOTE A) (QUOTE B)))

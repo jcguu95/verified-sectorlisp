@@ -1,0 +1,222 @@
+import SlispCompiler.RawSource
+import SectorLisp.X86.ArchitectureCore
+
+namespace SlispCompiler
+open SectorLisp SectorLisp.X86
+
+/- Static expressions have native evaluation blocks. Dynamic code uses the
+   original machine-code evaluator, whose recursive Eval entry is redirected
+   back to native dispatch. DS retains the exact original bytes for Intern. -/
+namespace Full
+
+/-- Sector Lisp is case-sensitive and has no string/comment/quote shorthand
+    syntax. Each printable byte at or below ')' is a one-byte token. -/
+def tokenizeSource (text : String) : Result (List String) := do
+  let mut tokens := []
+  let mut word := ""
+  for c in text.toList do
+    if c.toNat > 127 then throw (.unsupported "source text accepts ASCII bytes")
+    if c.toNat ≤ 41 then
+      if !word.isEmpty then tokens := word::tokens; word := ""
+      if c.toNat > 32 then tokens := String.singleton c::tokens
+    else word := word.push c
+  if !word.isEmpty then tokens := word::tokens
+  return tokens.reverse
+
+def internSource (name : String) : Front Nat := do
+  let st ← get
+  match st.records.find? (fun p => p.2 == name) with
+  | some (offset,_) => return offset
+  | none =>
+    set {st with records := st.records ++ [(st.next,name)],next := st.next+name.toUTF8.size+1}
+    return st.next
+
+def datumSource : Nat → Sexp → Front Datum
+  | 0, _ => throw (.capacity "source nesting exceeded")
+  | _+1, .atom name => return .atom (← internSource name)
+  | fuel+1, .list items => do
+    let values ← items.mapM (datumSource fuel)
+    return values.foldr Datum.cons (.atom 0)
+
+def rawLabel (offset : Nat) : Nat := 100000+offset
+
+def dispatchLabel (nodes : List Nat) : Nat :=
+  match nodes[nodes.length/2]? with
+  | some i => 50000+i
+  | none => 5
+
+def dispatchTree : Nat → List Nat → Result (List Asm)
+  | 0, _ => .error (.invalid "dispatch construction exhausted")
+  | _+1, [] => .ok []
+  | fuel+1, nodes => do
+    let middle := nodes.length/2
+    let left := nodes.take middle
+    let pivot::right := nodes.drop middle | throw (.invalid "missing dispatch pivot")
+    let lhs ← dispatchTree fuel left
+    let rhs ← dispatchTree fuel right
+    return [.label (50000+pivot),cmpAx (32768+4*pivot),.branch .equal (1000+pivot),
+      .branch .below (dispatchLabel left),.jump (dispatchLabel right)] ++ lhs ++ rhs
+
+def stackGuard : List Asm :=
+  [.bytes [0x3b,0x26,0xfc,0xff], .branch .below 3]
+
+def checkFullDecoded : Nat → List Nat → Result Unit
+  | 0, [] => .ok ()
+  | 0, _::_ => .error (.invalid "full target decoder exhausted")
+  | _+1, [] => .ok ()
+  | fuel+1, bs@(_::_) => do
+    let some (_,length) := ArchitectureCore.decode bs
+      | throw (.invalid s!"full target decoder rejected {bs.take 6}")
+    if length == 0 || length > bs.length then throw (.invalid "invalid full instruction length")
+    checkFullDecoded fuel (bs.drop length)
+
+/-- Compile a prepared source image; input pointers are data, never host code. -/
+def compileImage (source : Image) : Result Image := do
+  -- CS is disjoint from the data stack; use its whole remaining offset range.
+  let layout := {source.layout with codeLimit := 65536}
+  let codeSegment := 0x2000
+  if layout.codeStart < 471 || layout.stackTop != 32768 || layout.heapStart != 32768 ||
+      layout.symbolLimit > layout.stackBottom || layout.stackBottom ≥ layout.stackTop ||
+      layout.heapLimit > 65532 || layout.heapLimit % 4 != 0 then
+    throw (.invalid "incompatible full runtime memory layout")
+  let valid : Ptr → Bool := fun p => match p with
+    | Ptr.atom s => decide (s < 32768)
+    | .cell i => decide (i < source.initialHeap.size)
+  if !(valid source.sourceRoot) || !(valid source.initialEnvironment) ||
+      source.initialHeap.any (fun (p,q) => !(valid p) || !(valid q)) then
+    throw (.invalid "source pointer is outside the initial represented heap")
+  let original := Binary.bytes.toArray
+  for (offset,b) in source.dataBytes do
+    if offset ≥ 65536 then throw (.invalid "data byte outside the data segment")
+    if offset < 471 && b.toNat != original[offset]! then
+      throw (.invalid "source data changes the pinned runtime's atom view")
+  if layout.segment*16+65536 > codeSegment*16 || codeSegment*16+65536 > 1048576 then
+    throw (.invalid "physical code and data segments overlap or wrap")
+  if pointerWord (.cell source.initialHeap.size) ≥ layout.heapLimit-4 then
+    throw (.capacity "initial full-language heap leaves no runtime space")
+  let stack := stackGuard
+  let mut asm : List Asm :=
+    [.label 0,movImm .bx 2,movImm .ax (pointerWord source.sourceRoot),.call 4,.label 1,.bytes [0xc3],
+     .label 2,.bytes [0xc3],.label 3,.bytes [0xc3],.label 11,.bytes [0xc3],.label 4] ++ stack
+  -- Balanced dispatch preserves registers and avoids a linear scan per Eval.
+  let nodes := List.range source.initialHeap.size
+  asm := asm ++ [.jump (dispatchLabel nodes)] ++ (← dispatchTree (nodes.length+1) nodes)
+  asm := asm ++ [.label 5,testReg .ax,.branch .equal (rawLabel 468),
+    .branch .notSign (rawLabel 374),.jump (rawLabel 415)]
+  for ((head,tail),i) in source.initialHeap.toList.zipIdx do
+    let pointer := 32768+4*i
+    let reject := 10000+i
+    -- The header may change under an explicit external memory transition.
+    -- Such a node must use the current-memory evaluator, not stale constants.
+    asm := asm ++ [.label (1000+i),pushReg .si,movReg .si .ax,
+      load .ax .si,cmpAx (pointerWord head),.branch .notEqual reject,
+      load .ax .si 2,cmpAx (pointerWord tail),.branch .notEqual reject,
+      movImm .ax pointer,popReg .si]
+    if head == .atom 12 then
+      asm := asm ++ [movImm .di (pointerWord tail),load .ax .di,.bytes [0xc3]]
+    else if head == .atom 18 then
+      asm := asm ++ [movImm .di (pointerWord tail),.jump (rawLabel 390)]
+    else
+      asm := asm ++ [pushReg .dx,pushReg .cx,pushReg .ax,
+        movImm .di (pointerWord tail),.call (rawLabel 223),movReg .si .ax,
+        popReg .ax,movImm .ax (pointerWord head),.call (rawLabel 334),.jump (rawLabel 448)]
+    asm := asm ++ [.label reject,movImm .ax pointer,popReg .si,.jump 5]
+  -- Cons and recursive runtime entries keep all argument and reader registers.
+  asm := asm ++ [.label 6] ++ stack ++
+    [.bytes [0x3b,0x0e,0xfe,0xff],.branch .above 2,
+     .bytes [0x87,0xf9,0x89,0x0d,0x89,0x01],.jump (rawLabel 246),
+     .label 7] ++ stack ++ [aluReg .cmp .di .dx,.branch .below (rawLabel 249),.jump (rawLabel 308),
+     .label 8] ++ stack ++ [.call 9,.jump (rawLabel 291),
+     .label 10] ++ stack ++ [testReg .si,.branch .sign (rawLabel 122),.jump (rawLabel 174)]
+  -- Exact GetToken control flow, with a bound before every buffer byte write.
+  asm := asm ++ [.label 9] ++ stack ++ [movReg .di .cx,.label 20,
+    .bytes [0x88,0xd0,0x3c,0x20],.branch .belowOrEqual 21,
+    .bytes [0x3b,0x3e,0xfe,0xff],.branch .above 2,.bytes [0xaa,0x96],
+    .label 21,.bytes [0x31,0xc0,0xcd,0x16,0x89,0xc5],.call (rawLabel 149),
+    .bytes [0x3c,0x20],.branch .belowOrEqual 20,
+    .bytes [0x3c,0x29],.branch .belowOrEqual 22,
+    .bytes [0x80,0xfa,0x29],.branch .above 20,.label 22,
+    .bytes [0x3b,0x3e,0xfe,0xff],.branch .above 2,.bytes [0x88,0x3d,0x96,0xc3]]
+  -- Preserve the exact Intern scan and BP cache, but reject append operations
+  -- that would overwrite the declared atom-name region or wrap a word.
+  asm := asm ++ [.label 12] ++ stack ++ [pushReg .cx,movReg .bp .di,
+    aluReg .sub .bp .cx,.bytes [0x45,0x31,0xff],.label 30,popReg .si,pushReg .si,
+    movReg .cx .bp,movReg .ax .di,.bytes [0x38,0x3d],.branch .equal 32,
+    .bytes [0xf3,0xa6],.branch .equal 33,.bytes [0x4f,0x31,0xc0],
+    .label 31,.bytes [0xae],.branch .notEqual 31,.jump 30,
+    .label 32,pushReg .ax,movReg .ax .di,aluReg .add .ax .cx,
+    .branch .below 11,cmpAx layout.symbolLimit,.branch .above 11,
+    popReg .ax,.bytes [0xf3,0xa4],.label 33,popReg .cx,.bytes [0xc3]]
+  let externals := [468,374,415,390,223,334,448,246,249,308,291,122,174,149].map
+    (fun offset => (rawLabel offset,offset))
+  let (code,labels) ← assemble layout asm externals
+  checkFullDecoded (code.length+1) (code.map BitVec.toNat)
+  -- Full target decoder includes the explicit BIOS INT/IRET instructions.
+  let entry ← lookupLabel labels 0
+  let exit ← lookupLabel labels 1
+  let heapError ← lookupLabel labels 2
+  let stackError ← lookupLabel labels 3
+  let patches := [(409,6,4),(240,6,6),(304,4,7),(288,3,8),(86,4,9),(170,4,10),(189,3,12)]
+  let mut runtime := Binary.bytes.take 471 |>.toArray
+  for (offset,length,label) in patches do
+    let target ← lookupLabel labels label
+    let bs := [0xe9] ++ relativeBytes target (offset+3) ++ List.replicate (length-3) 0x90
+    for (b,j) in bs.zipIdx do runtime := runtime.set! (offset+j) b
+  let mut data := (Binary.bytes.take 471).zipIdx.map (fun (b,i) => (i,BitVec.ofNat 8 b)) ++ source.dataBytes
+  for (offset,value) in [(65532,layout.stackBottom+32),(65534,layout.heapLimit-4)] do
+    for (b,j) in (wordBytes value).zipIdx do data := data ++ [(offset+j,BitVec.ofNat 8 b)]
+  return {source with
+    layout := layout
+    codeSegment := codeSegment
+    fullAssembly := true
+    symbolError := some (← lookupLabel labels 11)
+    entry := entry
+    exit := exit
+    code := code
+    labels := labels
+    heapError := heapError
+    stackError := stackError
+    unboundError := stackError
+    typeError := stackError
+    unmatchedError := stackError
+    runtimeCode := runtime.toList.zipIdx.map (fun (b,i) => (i,BitVec.ofNat 8 b))
+    dataBytes := data }
+
+/-- PROGRAM remains optional compiler metadata and is lowered to ordinary
+    anonymous application and quoted lambda values. -/
+def canonical (sexp : Sexp) : Result Sexp := do
+  match sexp with
+  | .list [.atom "PROGRAM",.list definitions,body] =>
+    let defs ← definitions.mapM fun d => match d with
+      | .list [.atom name,.list parameters,body] => pure (name,parameters,body)
+      | _ => throw (.invalid "PROGRAM definition must be (NAME (PARAMETERS...) BODY)")
+    let lambda := Sexp.list [.atom "LAMBDA",.list (defs.map (fun d => .atom d.1)),body]
+    let args := defs.map fun (_,parameters,body) =>
+      Sexp.list [.atom "QUOTE",.list [.atom "LAMBDA",.list parameters,body]]
+    return .list (lambda::args)
+  | _ => return sexp
+
+def initialSymbols : SymbolTable :=
+  {records := builtinSymbols.filter (fun p => p.1 < 471) ++ [(471,"LAMBDA")],next := 478}
+
+/-- The caller may carry atom names between evaluations; each image gets a
+    fresh source heap and empty dynamic environment. -/
+def compileWithSymbols (text : String) (initial : SymbolTable) : Result Image := do
+  let tokens ← tokenizeSource text
+  let (sexp,rest) ← parseOne (tokens.length+1) tokens
+  if !rest.isEmpty then throw (.invalid "expected a single source expression")
+  let sexp ← canonical sexp
+  let (datum,table) ← (datumSource 2048 sexp).run initial
+  let (root,build) ← (materializeDatum datum).run {}
+  let program : Program := {functions := [],body := .nil,symbols := table.records}
+  let source ← SlispCompiler.compile program
+  let mut data ← symbolBytes program source.layout
+  for ((p,q),i) in build.heap.toList.zipIdx do
+    for (b,j) in (wordBytes (pointerWord p) ++ wordBytes (pointerWord q)).zipIdx do
+      data := data ++ [(32768+4*i+j,BitVec.ofNat 8 b)]
+  compileImage {source with initialHeap := build.heap,sourceRoot := root,dataBytes := data}
+
+def compile (text : String) : Result Image := compileWithSymbols text initialSymbols
+
+end Full
+end SlispCompiler

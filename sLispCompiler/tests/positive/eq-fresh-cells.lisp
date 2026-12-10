@@ -1,0 +1,1 @@
+(EQ (CONS (QUOTE A) NIL) (CONS (QUOTE A) NIL))

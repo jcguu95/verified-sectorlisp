@@ -1,0 +1,1 @@
+((LAMBDA (F) ((LAMBDA (F) (F (QUOTE A))) (QUOTE (LAMBDA (X) X)))) (QUOTE (LAMBDA (X) NIL)))
