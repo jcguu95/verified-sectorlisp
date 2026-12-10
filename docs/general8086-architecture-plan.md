@@ -207,3 +207,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current ResetRequestDisposition: [sealed real-module evidence](../evidence/general8086-resetrequestdisposition-r7-sealed.json), source `90f5d7e7eedefc17e8bae8e6f61d21bff9d14d68128a78425295b19f2c042e9a`, 9 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current ActualCycleStatus: [sealed real-module evidence](../evidence/general8086-actualcyclestatus-r7-sealed.json), source `89368b414ea9b58f932d6fa532cab16a11978ed5a2caa0af13a8379271867591`, 12 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current FetchDecodeStream: [sealed real-module evidence](../evidence/general8086-fetchdecodestream-r7-sealed.json), source `09b1a6f71743b29512953907c396ac87aa070331701916e98ced0d0eb16de155`, 9 requested audits. This qualifies the exact current module; full architecture remains open.
