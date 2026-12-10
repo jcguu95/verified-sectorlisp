@@ -1949,3 +1949,4 @@ f92f566fe6d820f7ba2bd92375c045d86137a5f7eed6afe34d8328f67a845e43  .lake/build/li
 35ad8cbc664d736734ff97831df7df7518842e567738d3121ae9f00cd21e91af  .lake/build/lib/lean/SectorLisp/Intel8086/FlagBus.olean
 86c089a5a137ee6e8d186b10cb94583c9e430f1f4e22b7741109f93df67c6b85  .lake/build/lib/lean/SectorLisp/Intel8086/EscapeBus.olean
 f42752cadba72b8edfd39a3739140763a76939d6fa02dfcef6cec8a332eb4bed  .lake/build/lib/lean/SectorLisp/Intel8086/ShiftRotate.olean
+56802f8fa46bead53ea77f9869f571ee2d0344858d9717a24e3da8b0df942727  .lake/build/lib/lean/SectorLisp/Intel8086/BusControl.olean
