@@ -120,7 +120,7 @@ The standalone Lean interpreter then loads those files in one batch:
 | --- | ---: | --- |
 | Full Lisp corpus | 128 | Lean CPU vs compiled image in Unicorn |
 | Generated corpus | 636, 502 distinct source/input pairs | Lean CPU vs compiled image in Unicorn |
-| Capacity images | 5 | Same declared resource terminal as independently checked Unicorn |
+| Capacity images | 5 | Same resource terminal, CPU state, data, heap and I/O as Unicorn |
 | Raw CPU programs | 7 | Lean vs Unicorn plus explicit CPU expectations |
 | Loader/execution checks | 11 | Pure loader/runner behavior |
 | Public CLI checks | 2 | Single vs batch output; malformed metadata rejection |
@@ -129,6 +129,11 @@ The original image-based model baseline has 256 auxiliary-choice checks of the
 128 fixtures. These are separately reported, not added to a count of distinct
 programs. Compiler/original Sector Lisp comparisons run independently before
 the standalone interpreter comparisons.
+
+Corpus filenames containing `.lisp` are mapped to safe batch names; uniqueness
+is checked before execution and reports retain the original artifact path.
+Capacity runs capture Unicorn's state at the actual error monitor rather than
+requiring successful-return SP/DX invariants at a resource terminal.
 
 Raw programs cover overflow, byte/word memory access, CALL/RET and stack
 balance, conditional branching, REP MOVSB, a program larger than a sector,

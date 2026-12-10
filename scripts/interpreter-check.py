@@ -4,7 +4,7 @@
 Regenerate compiler artifacts first. The interpreter receives files, not an AST
 or expected Lisp value. Any comparison failure makes the detached job fail.
 """
-import hashlib,json,shutil,subprocess
+import hashlib,json,re,shutil,subprocess
 from pathlib import Path
 from native_oracle import execute,unicorn,Uc,UC_ARCH_X86,UC_MODE_16,UC_HOOK_CODE
 from unicorn.x86_const import (UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_CX,UC_X86_REG_DX,
@@ -33,18 +33,23 @@ command('/usr/bin/python3.9',root/'scripts/fuzz-emulator.py')
 
 requests=[]; fixtures={}; paths={}; groups={}; expectations={}
 def add(name,path,fixture,group,expected='exit'):
+    assert re.fullmatch(r'[A-Za-z0-9_-]+',name),('invalid batch name',name)
+    assert name not in paths,('duplicate batch name',name)
     requests.append(dict(name=name,binary=str(path.relative_to(root)),
         metadata=str(Path(str(path)+'.json').relative_to(root)),
         input=fixture.get('input',''),mutations=fixture.get('mutations',[])))
     fixtures[name]=fixture;paths[name]=path;groups[name]=group;expectations[name]=expected
+def artifact_name(group,path):
+    # Corpus stems can include '.lisp'; batch names deliberately forbid dots.
+    return group+'-'+re.sub(r'[^A-Za-z0-9_-]','_',path.stem)
 for path in sorted((root/'build/full-oracles').glob('*.bin')):
-    add('full-'+path.stem,path,json.loads(path.with_suffix('.fixture.json').read_text()),'full')
+    add(artifact_name('full',path),path,json.loads(path.with_suffix('.fixture.json').read_text()),'full')
 fuzz=json.loads((root/'build/fuzz-cases.json').read_text())
 for case in fuzz:
     add('fuzz-'+case['name'],root/'build/fuzz-oracles'/(case['name']+'.bin'),case,'fuzz')
 for path in sorted((root/'build/full-errors').glob('*.bin')):
     fixture=json.loads(path.with_suffix('.fixture.json').read_text())
-    add('capacity-'+path.stem,path,fixture,'capacity',fixture['expected_error'])
+    add(artifact_name('capacity',path),path,fixture,'capacity',fixture['expected_error'])
 
 raw_directory=root/'build/interpreter-raw'
 shutil.rmtree(raw_directory,ignore_errors=True);raw_directory.mkdir()
@@ -123,30 +128,27 @@ for request in requests:
     try:
         assert lean['status']==expectations[name],('terminal',lean['status'],expectations[name])
         assert lean['code_preserved'],('high code overwritten',name)
-        if groups[name]=='capacity':
-            # Independent Unicorn capacity terminals were checked above; here
-            # require the same declared resource terminal from the Lean CPU.
-            assert lean['ip']==meta[expectations[name]+'_error']
+        if groups[name]=='capacity':assert lean['ip']==meta[expectations[name]+'_error']
+        oracle=raw_unicorn(meta,code) if groups[name]=='raw' else execute(meta,code,False,fixtures[name],allow_error=groups[name]=='capacity')
+        if groups[name]!='raw':assert oracle['status']==expectations[name],('Unicorn terminal',oracle['status'])
+        for field in [name for name,_ in registers]+['flags','data','events','keys','output']:
+            expected=oracle[field]
+            if field=='data':expected=list(expected)
+            if field=='events':expected=[list(event)+([0] if event[0]=='keyboard' else []) for event in expected]
+            assert lean[field]==expected,(field,lean[field] if field not in ['data','events'] else 'Lean',expected if field not in ['data','events'] else 'Unicorn')
+        if groups[name]!='raw':
+            assert lean['heap']==list(oracle['heap']),('heap',name)
         else:
-            oracle=raw_unicorn(meta,code) if groups[name]=='raw' else execute(meta,code,False,fixtures[name])
-            for field in [name for name,_ in registers]+['flags','data','events','keys','output']:
-                expected=oracle[field]
-                if field=='data':expected=list(expected)
-                if field=='events':expected=[list(event)+([0] if event[0]=='keyboard' else []) for event in expected]
-                assert lean[field]==expected,(field,lean[field] if field not in ['data','events'] else 'Lean',expected if field not in ['data','events'] else 'Unicorn')
-            if groups[name]!='raw':
-                assert lean['heap']==list(oracle['heap']),('heap',name)
-            else:
-                # Unicorn calls its code hook for REP iterations, while Lean
-                # executes REP as one architectural instruction. Do not equate
-                # those diagnostic counters; check actual CPU/memory effects.
-                if name!='raw-rep-movsb':assert lean['instructions']==oracle['instructions']
-                for field,expected in raw_expected[name].items():
-                    if field=='flags':
-                        for flag,value in expected.items():assert lean['flags'][flag]==value,(flag,value)
-                    else:assert lean[field]==expected,(field,expected)
-                if name=='raw-rep-movsb':assert lean['data'][768:771]==list(b'ABC')
-        rows.append(dict(name=name,group=groups[name],status=lean['status'],instructions=lean['instructions'],
+            # Unicorn calls its code hook for REP iterations, while Lean
+            # executes REP as one architectural instruction. Do not equate
+            # those diagnostic counters; check actual CPU/memory effects.
+            if name!='raw-rep-movsb':assert lean['instructions']==oracle['instructions']
+            for field,expected in raw_expected[name].items():
+                if field=='flags':
+                    for flag,value in expected.items():assert lean['flags'][flag]==value,(flag,value)
+                else:assert lean[field]==expected,(field,expected)
+            if name=='raw-rep-movsb':assert lean['data'][768:771]==list(b'ABC')
+        rows.append(dict(name=name,artifact=str(path.relative_to(root)),group=groups[name],status=lean['status'],instructions=lean['instructions'],
             binary_sha256=hashlib.sha256(code).hexdigest(),metadata_sha256=hashlib.sha256(Path(str(path)+'.json').read_bytes()).hexdigest(),
             snapshot_sha256=hashlib.sha256((out/(name+'.json')).read_bytes()).hexdigest()))
         if len(rows)%50==0:print(f'PASS standalone Lean/Unicorn {len(rows)}/{len(requests)}',flush=True)
