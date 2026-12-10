@@ -1,0 +1,1 @@
+((LAMBDA (X X) X) (QUOTE A) (QUOTE B))
