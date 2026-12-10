@@ -11,7 +11,7 @@ abbrev ByteReg := SectorLisp.X86.ByteReg
 abbrev Segment := SectorLisp.X86.Segment
 abbrev Flags := SectorLisp.X86.Flags
 abbrev ArchitecturalState := SectorLisp.X86.State
-abbrev Port := BitVec 16
+abbrev PortAddress := BitVec 16
 
 /-- Execution modes are architectural control states, not host emulator UI. -/
 inductive ExecutionMode where
