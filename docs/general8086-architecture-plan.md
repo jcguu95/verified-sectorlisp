@@ -103,3 +103,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current DecimalAction: [sealed real-module evidence](../evidence/general8086-decimalaction-r6-sealed.json), source `ced7f563460384261790916f7d2b3b746407eb420f8a0fd288b1f92859ed35d9`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current DecimalSignAdapter: [sealed real-module evidence](../evidence/general8086-decimalsignadapter-r6-sealed.json), source `d0a02c07a6956c264b932bfcad3788e431455719e104fa4f79c5d04af1a8755a`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current MultiplyDivideAction: [sealed real-module evidence](../evidence/general8086-multiplydivideaction-r5-sealed.json), source `526e3ee0e0210bd62e64ac1eaf7bedc9b46e4401592fc29018b98ad0842c5d32`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
