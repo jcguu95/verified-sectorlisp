@@ -26,7 +26,7 @@ def visit(mod):
     visited.add(mod)
     for dep in re.findall(r'^import\s+(\S+)',path.read_text(),re.M):visit(dep)
     ordered.append((mod,path))
-roots = ['SourceMain','SourceTests'] if '--source-build-only' in sys.argv else (
+roots = ['SlispInterpreter','SourceMain','SourceTests'] if '--source-build-only' in sys.argv else (
     ['X86Main','X86Tests'] if '--interpreter-build-only' in sys.argv else (
     ['SlispCompiler','Main','FullTests'] if '--compiler-only' in sys.argv else
     ['SlispCompiler','Main','Tests','BiosTests','FullTests','ReplMain','ReplTests']))

@@ -25,11 +25,11 @@ requests=root/'build/source-requests.json';requests.write_text(json.dumps(cases,
 directory=root/'build/source-results';shutil.rmtree(directory,ignore_errors=True)
 command(root/'scripts/lean','--run','SourceMain.lean','--batch',requests,directory)
 rows=[];coverage={};report_path=root/'build/source-interpreter-report.json'
-source_paths=['SourceMain.lean','SourceTests.lean','SlispInterpreter/Core.lean',
+source_paths=['SlispInterpreter.lean','SourceMain.lean','SourceTests.lean','SlispInterpreter/Core.lean',
     'SlispInterpreter/Parser.lean','SlispInterpreter/API.lean','SlispInterpreter/Interactive.lean',
     'scripts/build.py','scripts/source-check.py','scripts/source-corpus.py',
     'scripts/source-fuzz.py','scripts/source-main-tests.py','scripts/native_oracle.py',
-    'tests/source-coverage.json','tests/bios-fixtures.json','tests/full-fixtures.json','model-pins.json']
+    'tests/source-coverage.json','tests/bios-fixtures.json','tests/full-fixtures.json','model-pins.json','lakefile.toml','lean-toolchain']
 def save(failure=None):
     report={'status':'failed' if failure else 'tested-not-proved','failure':failure,
         'emulator':'Unicorn '+unicorn.__version__,'oracle':'pinned original Sector Lisp, NOT compiler output',

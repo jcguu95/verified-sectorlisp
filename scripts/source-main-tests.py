@@ -67,6 +67,13 @@ p=subprocess.run(launcher+['--fixture',str(fixture)],cwd=root,stdout=subprocess.
 assert p.returncode==0 and not clean(p.stderr)
 assert json.loads(p.stdout)==json.loads((root/'build/source-results'/(request['name']+'.json')).read_text())
 rows.append(dict(case='single-fixture-equals-batch',status='passed'))
+for name,payload,error in [('unsafe-name',[dict(name='../bad',expression='NIL')],'unsafe batch name'),
+    ('duplicate-names',[dict(name='same',expression='NIL')]*2,'duplicate batch name')]:
+    path=root/'build/source-bad-requests.json';path.write_text(json.dumps(payload))
+    p=subprocess.run(launcher+['--batch',str(path),str(root/'build/source-bad-output')],cwd=root,
+        stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=90)
+    assert p.returncode==1 and error in clean(p.stderr),(name,p.returncode,p.stderr)
+    rows.append(dict(case=name,status='passed'))
 (root/'build/source-main-report.json').write_text(json.dumps(dict(entry='SectorLisp.Interpreter.main',cases=rows,status='tested-not-proved',
     source_sha256={path:hashlib.sha256((root/path).read_bytes()).hexdigest() for path in
         ['SlispInterpreter/Interactive.lean','SourceMain.lean','scripts/source-main-tests.py']}),indent=2)+'\n')
