@@ -4,9 +4,6 @@ import concurrent.futures,hashlib,json,os,re,shutil,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
-if '--source-only' in sys.argv:
-    subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/source-check.py')],check=True)
-    raise SystemExit(0)
 if '--interpreter-only' in sys.argv:
     subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/interpreter-check.py')],check=True)
     raise SystemExit(0)
@@ -26,10 +23,9 @@ def visit(mod):
     visited.add(mod)
     for dep in re.findall(r'^import\s+(\S+)',path.read_text(),re.M):visit(dep)
     ordered.append((mod,path))
-roots = ['SlispInterpreter','SourceMain','SourceTests'] if '--source-build-only' in sys.argv else (
-    ['X86Main','X86Tests'] if '--interpreter-build-only' in sys.argv else (
+roots = ['X86Main','X86Tests'] if '--interpreter-build-only' in sys.argv else (
     ['SlispCompiler','Main','FullTests'] if '--compiler-only' in sys.argv else
-    ['SlispCompiler','Main','Tests','BiosTests','FullTests','ReplMain','ReplTests']))
+    ['SlispCompiler','Main','Tests','BiosTests','FullTests'])
 for mod in roots:visit(mod)
 for mod,path in ordered:
     dest=OUT.joinpath(*mod.split('.')).with_suffix('.olean')
@@ -47,14 +43,6 @@ for mod,path in ordered:
 print('Compiled import closure:',len(ordered),'modules',flush=True)
 if '--check-only' not in sys.argv:
     (ROOT/'build').mkdir(exist_ok=True)
-    repl=subprocess.run([str(ROOT/'scripts/lean'),'--run','ReplTests.lean'],text=True,
-        stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-    print(repl.stdout,flush=True)
-    (ROOT/'build/repl-test-output.txt').write_text(repl.stdout)
-    repl.check_returncode()
-    subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/repl-main-tests.py')],check=True)
-    if '--repl-only' in sys.argv:
-        raise SystemExit(0)
     tests=subprocess.run([str(ROOT/'scripts/lean'),'--run','Tests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(tests.stdout,flush=True)
     (ROOT/'build').mkdir(exist_ok=True)

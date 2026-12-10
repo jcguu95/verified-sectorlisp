@@ -1,0 +1,13 @@
+name = "sLispInterpreter"
+version = "0.1.0"
+defaultTargets = ["SlispInterpreter"]
+
+[[lean_lib]]
+name = "SectorLisp"
+
+[[lean_lib]]
+name = "SlispInterpreter"
+
+[[lean_exe]]
+name = "sectorlisp"
+root = "SourceMain"

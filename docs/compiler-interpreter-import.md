@@ -35,3 +35,39 @@ All Lean execution stays on a prepared remote host session. The original separat
 The source's 36 commits remain accessible, including its tested revisions and
 archive tag target. Git-level integration identities are recorded in
 [`evidence/compiler-interpreter-import.json`](../evidence/compiler-interpreter-import.json).
+
+## Separate compiler and interpreter projects
+
+After the preserved-tree merge `242eecb6`, a separate commit moves the direct
+interpreter into `sLispInterpreter/`. The compiler stays in `sLispCompiler/`.
+Both have their own Lake targets, launchers, pinned snapshots, fixtures and
+remote host orchestration. Compiler/interpreter Lean implementation files remain byte
+identical to the imported original. The root semantics Lake project is unchanged.
+
+```text
+sector-lisp-prover/
+├── SectorLisp/          active semantics
+├── sLispCompiler/      compiler and archived CPU experiment
+└── sLispInterpreter/   direct Lean Lisp interpreter
+```
+
+Package helpers export exact package trees as genuine Git commits linked to the
+retained source ancestor, avoiding transfers of unrelated semantics history.
+Their commit messages record the canonical repository revision and package tree
+hash; the remote host receipt binds the exported package commit. The original complete
+tree is still available at `242eecb6:sLispCompiler`, and all 36 source commits
+remain in the combined history.
+
+Run separate checks with fresh job IDs from their respective directories:
+
+```sh
+# sLispCompiler
+python3 scripts/sync-run.py compiler-baseline-fresh --emulator-only
+python3 scripts/sync-run.py compiler-fuzz-fresh --fuzz-only
+# sLispInterpreter
+python3 scripts/sync-run.py interpreter-fresh --source-only
+```
+
+All Lean compute stays in a prepared remote host checkout containing original source
+ancestor `7d47349`. The package's own pinned launcher and import closure are
+used, and the root semantics project is not rebuilt by these commands.
