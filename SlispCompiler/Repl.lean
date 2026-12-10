@@ -48,8 +48,8 @@ partial def executeLoop (image : Image) (console : Console) (fuel : Nat)
       world := {world with teletype := world.teletype ++ [request]}
       events := events ++ [.teletype request]
     else return .error "unsupported BIOS vector"
-  let (cache,next) := cacheOutput cache (architectureWrites st instruction) next
-  executeLoop image console (fuel-1) cache next world events (count+1)
+  let (updatedCache,updatedState) := cacheOutput cache (architectureWrites st instruction) next
+  executeLoop image console (fuel-1) updatedCache updatedState world events (count+1)
 
 def execute (image : Image) (console : Console) (fuel : Nat := 500000) :
     IO (Except String BiosExecution) := do
@@ -116,7 +116,7 @@ partial def readForm (input : Input) (output : IO.FS.Stream)
 
 def resultText (execution : BiosExecution) : String :=
   match decodePointer (execution.state.regs .ax) >>= renderRaw execution.state with
-  | .ok text => text
+  | .ok text => if text.isEmpty then s!"#<raw AX={(execution.state.regs .ax).toNat}>" else text
   | .error _ => s!"#<raw AX={(execution.state.regs .ax).toNat}>"
 
 partial def loop (input : Input) (output errors : IO.FS.Stream)
