@@ -2030,3 +2030,4 @@ da0a35f541fbaa5d1ef6e195c1a15fb6e85dc5747b9377b52794ca18f7bc2c27  .lake/build/li
 dcd2a2d03a3a4a1d57498c6f665297fe28feb7b6e0b9db7706e3739a24305374  .lake/build/lib/lean/SectorLisp/Intel8086/TimingRemaining12.olean
 e1308bea24f6eb8bf9fd463ca9f499d305f38069d2e8baab8f13f0b4ff8bd1b0  .lake/build/lib/lean/SectorLisp/Intel8086/StosWordDispatch.olean
 147a1715bfe856d2a7c45904255d06f57aa82012dd3bc84bf92328b730a7aed6  .lake/build/lib/lean/SectorLisp/Intel8086/PrefixSourceSoundness.olean
+af1ae98976b4b52004b72844046ee1f6b25d9d29601c0a10ff1bb6a68f530902  .lake/build/lib/lean/SectorLisp/Intel8086/MovWordAbort.olean
