@@ -153,3 +153,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current StosWordAbort: [sealed real-module evidence](../evidence/general8086-stoswordabort-r7-sealed.json), source `4a7a9385822458f9c32982f8ab48fbea94b5d1c9071331c93e4a112dd42d5452`, 9 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current TimingInstantiation: [sealed real-module evidence](../evidence/general8086-timinginstantiation-r7-sealed.json), source `c9c920e2704ae11e83925283e68c224b53d936553e79aef5fc596da9672f2292`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current InterruptEntryAbort: [sealed real-module evidence](../evidence/general8086-interruptentryabort-r7-sealed.json), source `5e703c9153032f5aa1f41333145856a8cb78248a9aa766bba61d1d8251d07e08`, 6 requested audits. This qualifies the exact current module; full architecture remains open.
