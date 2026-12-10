@@ -69,3 +69,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current ControlFlow: [sealed real-module evidence](../evidence/general8086-controlflow-r5-sealed.json), source `0e05ed40b0c45c5d9a592b917d872ad3c39253d0777fb148927a70d2f7051d53`, 12 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current DecimalValues: [sealed real-module evidence](../evidence/general8086-decimalvalues-r5-sealed.json), source `acf2d20e874c29b89b24d8468e846893ea5d75d571fdb0a9c159d23f098fa0c9`, 0 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current MultiplyDivide: [sealed real-module evidence](../evidence/general8086-multiplydivide-r5-sealed.json), source `33f73159ddb2f4f454f8f72946d7ded5c955e16f1b7f73dc12cbd8b696713c6b`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
