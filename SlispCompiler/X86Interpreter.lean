@@ -136,12 +136,12 @@ def step (machine : Machine) (mutations : List Mutation := [])
         pure (entered,{machine.world with teletype := machine.world.teletype ++ [request]},
           machine.events ++ [.teletype request])
       else throw "unsupported-bios-vector"
-  let applicable := match instruction with
-    | .interrupt _ => mutations.filter (fun mutation => mutation.event == events.length-1)
+  let applicable : List Mutation := match instruction with
+    | .interrupt _ => mutations.filter (fun (mutation : Mutation) => mutation.event == events.length-1)
     | _ => []
-  let next := applicable.foldl (fun state mutation =>
+  let next := applicable.foldl (fun (state : State) (mutation : Mutation) =>
     storeWord state .ds (BitVec.ofNat 16 mutation.offset) mutation.value) next
-  let addresses := architectureWrites st instruction ++ applicable.flatMap (fun mutation =>
+  let addresses := architectureWrites st instruction ++ applicable.flatMap (fun (mutation : Mutation) =>
     wordAddresses (physical (next.segments .ds) (BitVec.ofNat 16 mutation.offset)))
   let (cache,updated) := cacheOutput machine.cache addresses next
   return ⟨updated,cache,world,events,machine.instructions+1⟩

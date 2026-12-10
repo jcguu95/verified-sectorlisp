@@ -111,7 +111,8 @@ rows=[]
 report_path=root/'build/interpreter-check-report.json'
 def save(failure=None):
     report=dict(status='failed' if failure else 'tested-not-proved',emulator='Unicorn '+unicorn.__version__,
-        loader_execution_checks=11,full_cases=128,fuzz_cases=len(fuzz),
+        loader_execution_checks=11,public_cli_checks=0 if failure else 2,full_cases=128,fuzz_cases=len(fuzz),
+        unit_output_sha256=hashlib.sha256(tests.stdout.encode()).hexdigest(),
         distinct_fuzz_inputs=len({(case['expression'],case['input']) for case in fuzz}),
         capacity_cases=5,raw_machine_cases=len(raw_cases),passing_cases=len(rows),cases=rows,failure=failure,
         comparisons=['status','8 registers','4 segments','IP','defined flags (AF excluded)',
