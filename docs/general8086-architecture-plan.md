@@ -169,3 +169,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current ManualFigure421: [sealed real-module evidence](../evidence/general8086-manualfigure421-r8-sealed.json), source `c646d943454b0ebccbac86bba196c712470f528705850222192004c57941cdc8`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current DecimalASCIIFixExample: [sealed real-module evidence](../evidence/general8086-decimalasciifixexample-r7-sealed.json), source `e65dfc95f0c2429b132813df35613577f7720d20e27d4c86533c4b664610ccac`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current DecimalASCIIUniversal: [sealed real-module evidence](../evidence/general8086-decimalasciiuniversal-r7-sealed.json), source `21c8d296de7c94c0ec88e70c4edd854020269ab2ce253b4337a6d4120f4d1420`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
