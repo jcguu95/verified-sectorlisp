@@ -2041,7 +2041,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/DecimalASCIIUniqueness.olean": "5c8b434fd041605545664e01a66d7cfff6aae65187cf942ec52ec1828c9db742",
     ".lake/build/lib/lean/SectorLisp/Intel8086/DecimalASCIIEffects.olean": "536f19ededd8a47fb33e05587277564db78a8a263b658ccd55a064d4546e409c",
     ".lake/build/lib/lean/SectorLisp/Intel8086/RqgtPendingGrant.olean": "39609f6abca2af9af220967a1caf6771b9a688845a9ae0ffe39777e9093a0bd6",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/MandatoryRequestSampling.olean": "97d450dfc86cc0ee03cfa82823dab489aea55423d9c4d435f259381f7d9d1797"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/MandatoryRequestSampling.olean": "97d450dfc86cc0ee03cfa82823dab489aea55423d9c4d435f259381f7d9d1797",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/RequestObservation.olean": "3c90335b624c79d92c75599c207dca6e52cb84f0cde38bb3480d2a03b0511c56"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
