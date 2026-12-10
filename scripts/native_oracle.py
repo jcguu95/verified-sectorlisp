@@ -26,10 +26,11 @@ except ImportError:
     importlib.invalidate_caches()
     import unicorn
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_16,UC_HOOK_CODE,UC_HOOK_INTR
+assert unicorn.__version__=='2.1.4','expected pinned Unicorn 2.1.4'
 from unicorn.x86_const import UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_CX,UC_X86_REG_DX,UC_X86_REG_SP,UC_X86_REG_BP,UC_X86_REG_SI,UC_X86_REG_DI,UC_X86_REG_CS,UC_X86_REG_DS,UC_X86_REG_ES,UC_X86_REG_SS,UC_X86_REG_IP,UC_X86_REG_EFLAGS
 binary=(root/'upstream/sectorlisp.bin').read_bytes()
 assert hashlib.sha256(binary).hexdigest()=='0d6ad163e77e89de7d0cc2eaa95136545bb28724165c60f71305a81335ead953'
-def execute(meta,code,official,fixture=None):
+def execute(meta,code,official,fixture=None,allow_error=False):
     u=Uc(UC_ARCH_X86,UC_MODE_16)
     u.mem_map(0,2*1024*1024)
     base=16*meta['segment']; memory=bytearray(65536)
@@ -86,24 +87,31 @@ def execute(meta,code,official,fixture=None):
             offset,segment=struct.unpack('<HH',bytes(cpu.mem_read(4*vector,4)))
             cpu.reg_write(UC_X86_REG_CS,segment);cpu.reg_write(UC_X86_REG_IP,offset)
         u.hook_add(UC_HOOK_INTR,interrupt)
-    errors={meta[k] for k in ['heap_error','stack_error','symbol_error','type_error','unbound_error','unmatched_error'] if meta.get(k) is not None}
+    errors={meta[k]:k[:-6] for k in ['heap_error','stack_error','symbol_error','type_error','unbound_error','unmatched_error'] if meta.get(k) is not None}
+    terminal_reason='exit'
     def hook(cpu,address,size,user):
-        nonlocal count
+        nonlocal count,terminal_reason
         count+=1
         ip=cpu.reg_read(UC_X86_REG_IP)
         if address==execution_base+stop:cpu.emu_stop()
-        elif not official and cpu.reg_read(UC_X86_REG_CS)==cs and ip in errors:raise RuntimeError('compiler runtime error '+str(ip))
+        elif not official and cpu.reg_read(UC_X86_REG_CS)==cs and ip in errors:
+            if not allow_error:raise RuntimeError('compiler runtime error '+str(ip))
+            terminal_reason=errors[ip];cpu.emu_stop()
     u.hook_add(UC_HOOK_CODE,hook)
     u.emu_start(execution_base+entry,0,count=1000000)
-    assert u.reg_read(UC_X86_REG_IP)==stop,('fuel exhausted or incorrect exit',official,u.reg_read(UC_X86_REG_IP))
-    assert u.reg_read(UC_X86_REG_SP)==meta['initial_sp'],'stack imbalance'
-    assert u.reg_read(UC_X86_REG_DX)==meta['initial_dx'],'environment not restored'
+    if terminal_reason=='exit':
+        assert u.reg_read(UC_X86_REG_IP)==stop,('fuel exhausted or incorrect exit',official,u.reg_read(UC_X86_REG_IP))
+        assert u.reg_read(UC_X86_REG_SP)==meta['initial_sp'],'stack imbalance'
+        assert u.reg_read(UC_X86_REG_DX)==meta['initial_dx'],'environment not restored'
+    else:
+        assert allow_error and not official
+        assert u.reg_read(UC_X86_REG_CS)==cs and u.reg_read(UC_X86_REG_IP)==meta[terminal_reason+'_error']
     ax=u.reg_read(UC_X86_REG_AX);cx=u.reg_read(UC_X86_REG_CX)
-    assert 32768<=cx<65536 and (cx-32768)%4==0,'invalid frontier'
-    heap=bytes(u.mem_read(base+32768,cx-32768))
+    if terminal_reason=='exit':assert 32768<=cx<65536 and (cx-32768)%4==0,'invalid frontier'
+    heap=bytes(u.mem_read(base+32768,max(0,cx-32768)))
     assert bytes(u.mem_read(code_base+meta['code_start'],len(code)))==code,'compiled code overwritten'
     for row in meta['data']:
-        if row['offset']<32768 and (not official or row['offset']>=471):
+        if terminal_reason=='exit' and row['offset']<32768 and (not official or row['offset']>=471):
             assert u.mem_read(base+row['offset'],1)[0]==row['byte'],'symbol bytes overwritten'
     names={row['offset']:row['name'] for row in meta['symbols']}
     def render(ptr,fuel=4096):
@@ -118,14 +126,14 @@ def execute(meta,code,official,fixture=None):
         assert (ptr-32768)%4==0,'unaligned pointer'
         p,q=struct.unpack('<HH',bytes(u.mem_read(base+ptr,4)))
         return '('+render(p,fuel-1)+' . '+render(q,fuel-1)+')'
-    rendered=render(ax) if fixture is None or fixture.get('result') is not None else None
+    rendered=render(ax) if terminal_reason=='exit' and (fixture is None or fixture.get('result') is not None) else None
     registers={name:u.reg_read(reg) for name,reg in [
         ('ax',UC_X86_REG_AX),('bx',UC_X86_REG_BX),('cx',UC_X86_REG_CX),('dx',UC_X86_REG_DX),
         ('sp',UC_X86_REG_SP),('bp',UC_X86_REG_BP),('si',UC_X86_REG_SI),('di',UC_X86_REG_DI),
         ('cs',UC_X86_REG_CS),('ds',UC_X86_REG_DS),('es',UC_X86_REG_ES),('ss',UC_X86_REG_SS),('ip',UC_X86_REG_IP)]}
     flags=u.reg_read(UC_X86_REG_EFLAGS)
     registers['flags']={name:bool(flags&(1<<bit)) for name,bit in [('cf',0),('pf',2),('zf',6),('sf',7),('of',11),('df',10)]}
-    return dict(registers,heap=heap,render=rendered,instructions=count,output=output,events=events,keys=keys,data=bytes(u.mem_read(base,4096)))
+    return dict(registers,status=terminal_reason,heap=heap,render=rendered,instructions=count,output=output,events=events,keys=keys,data=bytes(u.mem_read(base,4096)))
 if __name__=='__main__':
     rows=[]
     for path in sorted((root/'build/oracles').glob('*.bin')):
