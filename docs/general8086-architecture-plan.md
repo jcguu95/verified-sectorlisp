@@ -51,3 +51,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current PrefetchBus: [sealed real-module evidence](../evidence/general8086-prefetchbus-r4-sealed.json), source `70a06d2baff1e755a6cdbcaa4e4347dfd1d7ae1b112da538b8fde6f7339491f9`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current ArithmeticBus: [sealed real-module evidence](../evidence/general8086-arithmeticbus-r5-sealed.json), source `64f3be74fea29a42e7ad95a381ebb9406dcc3551e265d87bbb590a87daff60ad`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current InterruptControl: [sealed real-module evidence](../evidence/general8086-interruptcontrol-r5-sealed.json), source `af5043a107f369fd5c5e22cab482e55343d80c275d6ed3b54a0aff7a9b1fdb9d`, 6 requested audits. This qualifies the exact current module; full architecture remains open.
