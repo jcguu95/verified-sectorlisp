@@ -1943,3 +1943,4 @@ d8d8c6a878ba377162d508a0fed504a32acf73a07b127db0dc36b2b6d84ee0ca  .lake/build/li
 6387f758561fe705eeafa6a39b9f45085a50dcb6a00e34383dcfeeb0954b8d47  .lake/build/lib/lean/SectorLisp/Intel8086/DecimalSignAdapter.olean
 765edf8422c679facc7c9ab9bdc89d004ef81a55d90c9870f5f7a8671cac08ad  .lake/build/lib/lean/SectorLisp/Intel8086/Retirement.olean
 b5968bc830a682e731563317095db78bccb81fe6ffed16e7aba607f8c5cc13c7  .lake/build/lib/lean/SectorLisp/Intel8086/TransferBus.olean
+ba46bd8fafd0766f6a6a21334c284f6d02790f8b273e21249bf31f287c972258  .lake/build/lib/lean/SectorLisp/Intel8086/ReturnBus.olean
