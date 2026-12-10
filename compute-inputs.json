@@ -1939,7 +1939,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/FlagsImage.olean": "cc507743008c2c114940adbe88948621c62c461075235e29374170473fdec68d",
     ".lake/build/lib/lean/SectorLisp/Intel8086/InterruptEntry.olean": "912ee0ca28ebf08532db444276920b025e404ffd26b22a7a302370541746a688",
     ".lake/build/lib/lean/SectorLisp/Intel8086/ControlFlow.olean": "71d274675846c98859bfa9f123538262d4316b8e42286282f9a7ebff631464ac",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/DecimalValues.olean": "0996a0928de0cab3017ab03c9b02eb3061acc11ae30bb924e699bffd35ad6e00"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/DecimalValues.olean": "0996a0928de0cab3017ab03c9b02eb3061acc11ae30bb924e699bffd35ad6e00",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/MultiplyDivide.olean": "225c5546085ff114f1d5a4ede298fed6735edf5a6166e17c113edb583efce3c4"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
