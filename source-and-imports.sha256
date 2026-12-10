@@ -1955,3 +1955,4 @@ a19754bbbbd127a8cd75f294fc627fc709dcb7adf681ddca91ce0ed9ae867960  .lake/build/li
 06378707dc4156f5167132d041b86ac4c71940b91bd1cfb34e401116834094c2  .lake/build/lib/lean/SectorLisp/Intel8086/MultiplyDivideBus.olean
 e71b981bfd6dd224214bb302124afd9c84743fa6e980c4d2035f01923b45c65b  .lake/build/lib/lean/SectorLisp/Intel8086/IretBus.olean
 0c65d3c8356139c1b4e609c2edf95b1f14f86285a84a0697f958ba0e94cb9a1b  .lake/build/lib/lean/SectorLisp/Intel8086/StringData.olean
+4d739e4cfe2155a8ca57b603ccdfa5071fffa2c0479b3d56f649f1ffaec1b786  .lake/build/lib/lean/SectorLisp/Intel8086/StringBus.olean
