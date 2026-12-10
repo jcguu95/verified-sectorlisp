@@ -37,6 +37,8 @@ if '--check-only' not in sys.argv:
     (ROOT/'build/repl-test-output.txt').write_text(repl.stdout)
     repl.check_returncode()
     subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/repl-main-tests.py')],check=True)
+    if '--repl-only' in sys.argv:
+        raise SystemExit(0)
     tests=subprocess.run([str(ROOT/'scripts/lean'),'--run','Tests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(tests.stdout,flush=True)
     (ROOT/'build').mkdir(exist_ok=True)

@@ -1,7 +1,26 @@
 import SlispCompiler.Repl
-import FullTests
 
 open SlispCompiler SectorLisp SectorLisp.X86
+
+namespace SlispCompiler.ReplTests
+
+structure Fixture where
+  name : String
+  expression : String
+  input : String := ""
+  deriving Lean.FromJson
+
+def compareDrivers (actual expected : BiosExecution) : Except String Unit := do
+  for r in [Reg.ax,.cx,.dx,.bx,.sp,.bp,.si,.di] do
+    if actual.state.regs r != expected.state.regs r then throw s!"register {repr r} mismatch"
+  for s in [Segment.cs,.ds,.es,.ss] do
+    if actual.state.segments s != expected.state.segments s then throw "segment mismatch"
+  if actual.world ≠ expected.world then throw "world mismatch"
+  if actual.events ≠ expected.events then throw "event mismatch"
+  for i in List.range 65536 do
+    let address := physical (actual.state.segments .ds) (BitVec.ofNat 16 i)
+    if actual.state.memory address != expected.state.memory address then
+      throw s!"data memory mismatch at {i}"
 
 def interactive (image : Image) (input : String) : IO (BiosExecution × String) := do
   let keys ← IO.mkRef input.toList
@@ -24,19 +43,19 @@ def interactive (image : Image) (input : String) : IO (BiosExecution × String) 
 def require (condition : Bool) (message : String) : IO Unit :=
   unless condition do throw (IO.userError message)
 
-def main : IO Unit := do
-  let mut fixtures : List FullFixture := []
+def run : IO Unit := do
+  let mut fixtures : List Fixture := []
   for name in ["cons.lisp","recursive-first-atom.lisp"] do
     fixtures := fixtures ++ [{name := name,expression := ← IO.FS.readFile s!"tests/positive/{name}"}]
   for path in ["tests/bios-fixtures.json","tests/full-fixtures.json"] do
-    let loaded : List FullFixture ← match Lean.Json.parse (← IO.FS.readFile path) >>= Lean.fromJson? with
+    let loaded : List Fixture ← match Lean.Json.parse (← IO.FS.readFile path) >>= Lean.fromJson? with
       | .ok fixtures => pure fixtures
       | .error error => throw (IO.userError error)
     fixtures := fixtures ++ loaded.filter (fun fixture =>
       ["read-list","print-dotted-pair","print-read","read-dynamic-function-body","metacircular-evaluator"].contains fixture.name)
   require (fixtures.length == 7) "missing interactive driver cases"
   for fixture in fixtures do
-    let image ← match fixtureImage fixture with
+    let image ← match Full.compile fixture.expression with
       | .ok image => pure image
       | .error error => throw (IO.userError (reprStr error))
     let (actual,_) ← interactive image fixture.input
@@ -44,7 +63,7 @@ def main : IO Unit := do
         (loadBiosImage image) (inputWorld fixture.input) [] 0 with
       | .ok execution => pure execution
       | .error error => throw (IO.userError error)
-    match compareFull image actual expected with
+    match compareDrivers actual expected with
     | .ok () => pure ()
     | .error error => throw (IO.userError s!"{fixture.name}: {error}")
     IO.println s!"PASS interactive/model driver {fixture.name}"
@@ -74,4 +93,18 @@ def main : IO Unit := do
     | .error error => throw (IO.userError (reprStr error))
   require (nilImage.initialHeap.isEmpty) "cons heap leaked into next round"
   IO.println "PASS cons heap resets between rounds"
-  IO.println "ALL 9 REPL DRIVER CHECKS PASSED; tested, not proved"
+  let exact ← match Full.compile "(QUOTE END)" >>= fun image =>
+      Full.compileImage {image with layout := {image.layout with symbolLimit := 482}} with
+    | .ok image => pure image
+    | .error error => throw (IO.userError (reprStr error))
+  let (exactExecution,_) ← interactive exact ""
+  let exactSymbols ← match Repl.symbolsAfter exact exactExecution.state with
+    | .ok symbols => pure symbols
+    | .error error => throw (IO.userError error)
+  require (exactSymbols.next == 482) "exactly full symbol table was not retained"
+  IO.println "PASS exactly full atom storage is retained"
+  IO.println "ALL 10 REPL DRIVER CHECKS PASSED; tested, not proved"
+
+end SlispCompiler.ReplTests
+
+def main : IO Unit := SlispCompiler.ReplTests.run
