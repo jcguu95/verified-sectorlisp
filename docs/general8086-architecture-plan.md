@@ -217,3 +217,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current WaitHaltFetchControl: [sealed real-module evidence](../evidence/general8086-waithaltfetchcontrol-r7-sealed.json), source `b4f3a106d7728c72930f6c93be4b7c803dd83e34dd6e20efa8db0e17ec8fc78a`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current WaitHaltActionFacts: [sealed real-module evidence](../evidence/general8086-waithaltactionfacts-r7-sealed.json), source `e9cc398914d2b7c66efda2ee5f130d5cf544ba09c7be9dcdce9bf31370e34106`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current WaitInterruptRecognition: [sealed real-module evidence](../evidence/general8086-waitinterruptrecognition-r7-sealed.json), source `6c6653a428c056b18d602ba70eee9d70aa9aa3c9473a720afa0b8e00bead5ae1`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
