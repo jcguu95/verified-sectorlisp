@@ -189,3 +189,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current MovWordCorrespondence: [sealed real-module evidence](../evidence/general8086-movwordcorrespondence-r7-sealed.json), source `7b60e214dd4310dd588525e701f16bfa116fdc8bb5d649aed7a44350148f9a0d`, 10 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current MovWordReceipt: [sealed real-module evidence](../evidence/general8086-movwordreceipt-r7-sealed.json), source `3447fef276fd483236ed7aee94455b3f3ab4cb0bf9d30d351dc4fdcaa4357bd5`, 6 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current MovWordSuccess: [sealed real-module evidence](../evidence/general8086-movwordsuccess-r7-sealed.json), source `1c923f2f6f8043e4e44a79710379451830299e1b921e61fe115ab93fec76dfb1`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
