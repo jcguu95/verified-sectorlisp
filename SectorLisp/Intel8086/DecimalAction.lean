@@ -15,14 +15,27 @@ inductive AamResultWidth where
 def al (st : ArchitecturalState) : Byte := SectorLisp.X86.readByteReg st .al
 def ah (st : ArchitecturalState) : Byte := SectorLisp.X86.readByteReg st .ah
 
+/-- Printed2-34 permits arbitrary upper nibbles for unpacked addition.
+The witnesses retain the actual BYTE binary operation, including CF/AF and
+byte wrap, while the decimal result uses only the original decimal digits. -/
 def unpackedAddHistory (st : ArchitecturalState) (a b : DecimalDigit) (input : Bool) : Prop :=
-  al st = BitVec.ofNat 8 (a.val + b.val + input.toNat) ∧
-  st.flags.carry = decide (256 <= a.val + b.val + input.toNat) ∧ st.flags.auxiliary = decide (16 <= a.val + b.val + input.toNat)
+  ∃ leftHigh rightHigh : Fin 16,
+    let left := 16 * leftHigh.val + a.val
+    let right := 16 * rightHigh.val + b.val
+    al st = BitVec.ofNat 8 (left + right + input.toNat) ∧
+    st.flags.carry = decide (256 <= left + right + input.toNat) ∧
+    st.flags.auxiliary = decide (16 <= a.val + b.val + input.toNat)
 
+/-- Likewise subtraction permits arbitrary upper nibbles. The incoming CF
+is the actual full-byte borrow, AF is the low-nibble borrow; neither is
+silently identified with the previous operation's independent input borrow. -/
 def unpackedSubtractHistory (st : ArchitecturalState) (a b : DecimalDigit) (input : Bool) : Prop :=
-  al st = BitVec.ofNat 8 (256 + a.val - (b.val + input.toNat)) ∧
-  st.flags.carry = decide (a.val < b.val + input.toNat) ∧
-  st.flags.auxiliary = decide (a.val < b.val + input.toNat)
+  ∃ leftHigh rightHigh : Fin 16,
+    let left := 16 * leftHigh.val + a.val
+    let right := 16 * rightHigh.val + b.val
+    al st = BitVec.ofNat 8 (256 + left - (right + input.toNat)) ∧
+    st.flags.carry = decide (left < right + input.toNat) ∧
+    st.flags.auxiliary = decide (a.val < b.val + input.toNat)
 
 def packedAddHistory (st : ArchitecturalState) (a b : PackedDecimal) (input : Bool) : Prop :=
   al st = BitVec.ofNat 8 ((packedByte a.val).toNat + (packedByte b.val).toNat + input.toNat) ∧
