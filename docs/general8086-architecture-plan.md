@@ -117,3 +117,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current ExecutionData: [sealed real-module evidence](../evidence/general8086-executiondata-r5-sealed.json), source `01c057db655a17cd586d6ea6a25ee3694eaa487c706f7881da844d1f6f3aeda6`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current ExecutionPhases: [sealed real-module evidence](../evidence/general8086-executionphases-r5-sealed.json), source `195bee907a0b3b0758af240c671fd98ad0e53be4df2c31f9a10a7654f190d812`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current FlagsImageCorrect: [sealed real-module evidence](../evidence/general8086-flagsimagecorrect-r5-sealed.json), source `70cba21aa2777932b37ed6d5af45d0a7247db7c46f44ad4fbcf534047804bcb7`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
