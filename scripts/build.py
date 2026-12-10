@@ -14,7 +14,7 @@ def visit(mod):
     visited.add(mod)
     for dep in re.findall(r'^import\s+(\S+)',path.read_text(),re.M):visit(dep)
     ordered.append((mod,path))
-for mod in ['SlispCompiler','Main','Tests','BiosTests','FullTests']:visit(mod)
+for mod in ['SlispCompiler','Main','Tests','BiosTests','FullTests','ReplMain','ReplTests']:visit(mod)
 for mod,path in ordered:
     dest=OUT.joinpath(*mod.split('.')).with_suffix('.olean')
     dest.parent.mkdir(parents=True,exist_ok=True)
@@ -30,6 +30,13 @@ for mod,path in ordered:
         stamp.write_text(digest)
 print('Compiled import closure:',len(ordered),'modules',flush=True)
 if '--check-only' not in sys.argv:
+    (ROOT/'build').mkdir(exist_ok=True)
+    repl=subprocess.run([str(ROOT/'scripts/lean'),'--run','ReplTests.lean'],text=True,
+        stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    print(repl.stdout,flush=True)
+    (ROOT/'build/repl-test-output.txt').write_text(repl.stdout)
+    repl.check_returncode()
+    subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/repl-main-tests.py')],check=True)
     tests=subprocess.run([str(ROOT/'scripts/lean'),'--run','Tests.lean'],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(tests.stdout,flush=True)
     (ROOT/'build').mkdir(exist_ok=True)

@@ -196,13 +196,16 @@ def canonical (sexp : Sexp) : Result Sexp := do
     return .list (lambda::args)
   | _ => return sexp
 
-def compile (text : String) : Result Image := do
+def initialSymbols : SymbolTable :=
+  {records := builtinSymbols.filter (fun p => p.1 < 471) ++ [(471,"LAMBDA")],next := 478}
+
+/-- The caller may carry atom names between evaluations; each image gets a
+    fresh source heap and empty dynamic environment. -/
+def compileWithSymbols (text : String) (initial : SymbolTable) : Result Image := do
   let tokens ← tokenizeSource text
   let (sexp,rest) ← parseOne (tokens.length+1) tokens
   if !rest.isEmpty then throw (.invalid "expected a single source expression")
   let sexp ← canonical sexp
-  let initial : SymbolTable :=
-    {records := builtinSymbols.filter (fun p => p.1 < 471) ++ [(471,"LAMBDA")],next := 478}
   let (datum,table) ← (datumSource 2048 sexp).run initial
   let (root,build) ← (materializeDatum datum).run {}
   let program : Program := {functions := [],body := .nil,symbols := table.records}
@@ -212,6 +215,8 @@ def compile (text : String) : Result Image := do
     for (b,j) in (wordBytes (pointerWord p) ++ wordBytes (pointerWord q)).zipIdx do
       data := data ++ [(32768+4*i+j,BitVec.ofNat 8 b)]
   compileImage {source with initialHeap := build.heap,sourceRoot := root,dataBytes := data}
+
+def compile (text : String) : Result Image := compileWithSymbols text initialSymbols
 
 end Full
 end SlispCompiler

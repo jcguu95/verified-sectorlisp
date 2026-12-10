@@ -11,3 +11,7 @@ name = "SlispCompiler"
 [[lean_exe]]
 name = "slispc"
 root = "Main"
+
+[[lean_exe]]
+name = "slisp-repl"
+root = "ReplMain"
