@@ -1,3 +1,5 @@
+import SectorLisp.Intel8086.Decode
+
 /- Intel1979 Figure4-21 printed4-37/PDF276; visually checked source.
 This is a parser stream theorem for the whole seven-instruction /16-byte
 loop, including arbitrary trailing bytes. It makes no clock/bus assertion. -/
