@@ -145,3 +145,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current RepeatControl: [sealed real-module evidence](../evidence/general8086-repeatcontrol-r7-sealed.json), source `f8b3fbf8603ff2e41ef86bd4a23e6e96903e0ee50d1451db4157519139fa8cbd`, 13 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current RunControl: [sealed real-module evidence](../evidence/general8086-runcontrol-r7-sealed.json), source `15332d35deb3c56dba011b053272ef77914df37c8d6d93ae2280525adcde1b19`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current TimingReferenceData: [sealed real-module evidence](../evidence/general8086-timingreferencedata-r7-sealed.json), source `895e1050ba735a90b5273c36982d8fc6e52c998f4ad642862117479762fcaf72`, 0 requested audits. This qualifies the exact current module; full architecture remains open.
