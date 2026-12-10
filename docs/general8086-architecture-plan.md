@@ -193,3 +193,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current MovWordSuccess: [sealed real-module evidence](../evidence/general8086-movwordsuccess-r7-sealed.json), source `1c923f2f6f8043e4e44a79710379451830299e1b921e61fe115ab93fec76dfb1`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current RamWordAlignment: [sealed real-module evidence](../evidence/general8086-ramwordalignment-r7-sealed.json), source `6555f683db0a8c3daebc1f300e122593328142088eddca175f50b4040d15bb9a`, 12 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current DivideExceptionExecution: [sealed real-module evidence](../evidence/general8086-divideexceptionexecution-r7-sealed.json), source `590450c6a20370b9a4134c15160b6512463520ade6ebf08640e44a77d4032c64`, 12 requested audits. This qualifies the exact current module; full architecture remains open.
