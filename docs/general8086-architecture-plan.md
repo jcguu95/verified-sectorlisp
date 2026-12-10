@@ -83,3 +83,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current TransferBus: [sealed real-module evidence](../evidence/general8086-transferbus-r5-sealed.json), source `a06d15ffb2f8a79c0b79177416e6924c7f89a5b6e4784d51bb19ecad65b56015`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current ReturnBus: [sealed real-module evidence](../evidence/general8086-returnbus-r5-sealed.json), source `4a50f9edcecc8e17d959090d211940586c8b833978ee998cc43f9cbb50c56428`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current JumpBus: [sealed real-module evidence](../evidence/general8086-jumpbus-r5-sealed.json), source `44fd92c90a257a42bd379e817314918595e02c907c0dd190ea6d8d3d56034370`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
