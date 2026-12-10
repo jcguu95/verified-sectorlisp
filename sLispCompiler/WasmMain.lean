@@ -39,10 +39,13 @@ def main (arguments : List String) : IO UInt32 := do
       IO.println s!"EXPORTED {count} WASM PROGRAMS"
       return 0
     | [input,output] =>
-      match prepare (← IO.FS.readFile input) with
+      let text ← IO.FS.readFile input
+      match prepare text with
       | .error error => throw (IO.userError s!"compile error: {repr error}")
       | .ok source =>
         IO.FS.writeFile output (compile source runtime)
+        IO.FS.writeFile (output++".json")
+          ((metadata {name := "program",expression := text} source []).pretty++"\n")
         IO.println s!"Wrote Wasm text to {output}"
         return 0
     | _ => (← IO.getStderr).putStrLn "Usage: WasmMain INPUT.lisp OUTPUT.wat | --batch REQUESTS.json DIRECTORY"; return 2
