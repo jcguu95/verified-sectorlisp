@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """remote host only: exercise the actual namespaced IO main through its thin launcher."""
-import hashlib,json,subprocess
+import hashlib,json,os,select,subprocess,time
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
@@ -32,6 +32,39 @@ for name,input_text,expected,error in cases:
     else:assert error in stderr,(name,stderr)
     rows.append({'case':name,'status':'passed','stdout':stdout,'stderr':stderr})
     print('PASS actual REPL main '+name,flush=True)
+
+# Keep stdin open: prompt/result flushing and READ ownership must work before
+# EOF, not only when communicate() supplies the whole transcript at once.
+with subprocess.Popen([str(root/'scripts/lean'),'--run','ReplMain.lean'],cwd=root,
+        stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE) as process:
+    transcript=bytearray()
+    def until(suffix):
+        deadline=time.monotonic()+90
+        while not transcript.endswith(suffix):
+            remaining=deadline-time.monotonic()
+            assert remaining>0,('interactive timeout',bytes(transcript))
+            ready,_,_=select.select([process.stdout],[],[],remaining)
+            assert ready,('interactive timeout',bytes(transcript))
+            data=os.read(process.stdout.fileno(),4096)
+            assert data,('interactive EOF',process.poll(),bytes(transcript))
+            transcript.extend(data)
+    until(b'slisp> ')
+    process.stdin.write(b'(QUOTE FIRST)\n');process.stdin.flush()
+    until(b'=> FIRST\nslisp> ')
+    process.stdin.write(b'(PRINT (READ))\n');process.stdin.flush()
+    process.stdin.write(b'LIVE\n');process.stdin.flush()
+    until(b'=> NIL\nslisp> ')
+    process.stdin.write(b'(QUOTE NEXT)\n');process.stdin.flush()
+    until(b'=> NEXT\nslisp> ')
+    process.stdin.close()
+    transcript.extend(process.stdout.read())
+    stderr=process.stderr.read().decode()
+    assert process.wait(timeout=90)==0,stderr
+    stdout=transcript.decode().replace('\r\n','\n')
+    assert stdout=='slisp> => FIRST\nslisp> LIVE\nLIVE\n=> NIL\nslisp> => NEXT\nslisp> \n',repr(stdout)
+    assert all(line.endswith('/bin/lean: OK') for line in stderr.splitlines()),stderr
+    rows.append({'case':'live-stdin-open','status':'passed','stdout':stdout})
+    print('PASS actual REPL main live-stdin-open',flush=True)
 (root/'build/repl-main-report.json').write_text(json.dumps({
     'entry':'SlispCompiler.Repl.main','cases':rows,'status':'tested-not-proved',
     'source_sha256':{path:hashlib.sha256((root/path).read_bytes()).hexdigest() for path in

@@ -38,9 +38,24 @@ Initialization requires a loader to install all metadata regions and initial
 registers before starting execution at the generated entry. The execution
 monitor stops at the metadata `exit` offset and reads AX and the data heap;
 this is not a conventional caller/RET ABI. A bootable BIOS initialization
-stub and a ready-made interactive Read–Eval–Print loop are not included.
-Recursive READ/PRINT programs and a metacircular evaluator are tested;
-they are building blocks for a subsequent REPL entry.
+stub is not included.
+
+The interactive host entry is `SlispCompiler.Repl.main`; `ReplMain.lean` only
+delegates to it. Run `./scripts/lean --run ReplMain.lean` on the configured remote host,
+or build the `slisp-repl` Lake executable there. Each command is compiled and
+loaded into the Lean 8086 model. Enter one command per line; parentheses may
+span lines. Results use explicit dotted cons notation. Program READ shares
+stdin with the command reader, and PRINT emits live console output.
+
+Atom names persist between successful commands, including names introduced by
+program READ. Every command has a fresh cons heap and empty dynamic environment.
+The original Sector Lisp main resets CX to SP each round and retains atom-name
+storage; this host REPL follows that storage policy but has its own command
+framing and display protocol. Keyboard input is ASCII and line buffered; Enter
+is presented to BIOS as CR. Compilation/execution errors return to the prompt
+and retain the last successful symbol table. EOF ends the session; EOF inside
+READ is reported separately. Errors and recovery are host policies, not new
+successful source-language rules. Context correctness remains unproved.
 
 For the expanded compiler, CS is `0x2000`, DS/ES/SS `0x07c0`, and DF is clear.
 SP starts at `0x8000`; CX is the initial heap frontier, DX the initial dynamic
@@ -60,7 +75,10 @@ extra arguments are evaluated, and PRINT returns a raw machine word. See
 profiles and the distinction between errors and fuel exhaustion.
 
 `scripts/build.py`, submitted through the official remote host adapter, compiles the
-import closure and runs `Tests.lean`, `BiosTests.lean` and `FullTests.lean`.
+import closure and runs `Tests.lean`, `BiosTests.lean`, `FullTests.lean` and
+`ReplTests.lean`. The REPL driver is compared against the existing machine
+runner; subprocess tests exercise the actual main, including a session whose
+stdin remains open while prompts, program READ and results are exchanged.
 Tests compare golden expectations, raw AX/CX/BP/environment, live heap and atom
 bytes, balanced stack, preserved code, and ordered keyboard/teletype events. Mutating
 BIOS fixtures are marked as additional machine tests beyond the concrete
