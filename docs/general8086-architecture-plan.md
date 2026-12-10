@@ -203,3 +203,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current RequestRunControl: [sealed real-module evidence](../evidence/general8086-requestruncontrol-r7-sealed.json), source `18de168ea541e734018648440dae72af5e37efa97c3ad39b20483142bc462d9d`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current RequestResetControl: [sealed real-module evidence](../evidence/general8086-requestresetcontrol-r7-sealed.json), source `dc490ba43db4605c0f47c3ce0bdd705c9ad29c1effb331340a77ffa8bccad951`, 12 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current ResetRequestDisposition: [sealed real-module evidence](../evidence/general8086-resetrequestdisposition-r7-sealed.json), source `90f5d7e7eedefc17e8bae8e6f61d21bff9d14d68128a78425295b19f2c042e9a`, 9 requested audits. This qualifies the exact current module; full architecture remains open.
