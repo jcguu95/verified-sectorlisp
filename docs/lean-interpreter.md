@@ -8,15 +8,15 @@ nor the compiler has a 512-byte constraint.
 
 ## Current status
 
-Implementation and the comparison harness are present. The first remote host transfer
-for `interpreter-check-r1` failed before compute submission. Both recorded remote host
-routes were unavailable and the official inventory query was UNKNOWN. The TTY
-diagnostic also reported invalid certificates and stopped at its manual
-remediation prompt; that prompt was not continued by the agent. No interpreter
-build or execution result is claimed. The prior successful
-compiler Unicorn reports remain historical evidence for the compiler, not
-evidence that this new interpreter has passed. Python harness syntax was
-checked locally; all Lean compute must run on remote host as required by `AGENTS.md`.
+remote host job `interpreter-check-r4` passed at tested source revision
+`ec8e8732dc30b0cd89940f66caa17d77771c3892`. It compiled the interpreter,
+passed eleven loader/execution checks and two public CLI checks, and matched
+Unicorn for 128 full Lisp cases, 636 generated cases (502 distinct source/input
+pairs), five capacity images and seven raw CPU programs. The same job reran
+256 compiler/model checks and all independent compiler/original comparisons.
+The receipt records 156.830 seconds of compute. All Lean compute ran on remote host;
+results are tested-not-proved. See the reports and receipts in
+[evidence/](../evidence/README.md).
 
 ## Loaded program and machine contract
 
@@ -104,7 +104,7 @@ snapshot per name. Invalid input files produce exit code 1; usage errors code
 runtime terminals; consumers must inspect that status. The CLI run budget is
 one million modeled instructions. Pure `run` accepts a caller-supplied budget.
 
-## Planned acceptance checks
+## Acceptance checks
 
 `scripts/interpreter-check.py` first builds only the interpreter/test closure,
 then runs eleven loader/execution checks. These cover invalid lengths/bytes/
@@ -150,6 +150,39 @@ Results go to `build/interpreter-check-report.json`, per-program snapshots in
 assertion failure makes the job fail and records the failing case when it
 occurs during comparison. remote host logs and receipts belong in `evidence/`; downloaded
 reports/artifacts must be hash-verified before acceptance is recorded.
+
+## Recorded evidence and hash verification
+
+The successful submission was:
+
+```sh
+python3 scripts/sync-run.py interpreter-check-r4 --interpreter-only
+```
+
+That ID is historical; use a fresh ID for another compute run. The full log,
+status and receipt are retained in `evidence/interpreter-check-r4-*`. The
+downloaded archive `evidence/interpreter-validation-artifacts.tar.gz` contains
+the fresh compiler images, metadata, fixtures, all Lean CPU snapshots, raw CPU
+programs, generated corpus, unit output and all four test reports. SHA-256
+observed on remote host before download was
+`f366bd6301fb1d1e5e19c0097c44454c2203576f715d69a64503c0203d5f088d`.
+
+Recheck the downloaded data locally, without Lean execution:
+
+```sh
+python3 scripts/verify-interpreter-artifacts.py \
+  evidence/interpreter-validation-artifacts.tar.gz \
+  --sha256 f366bd6301fb1d1e5e19c0097c44454c2203576f715d69a64503c0203d5f088d \
+  --receipt evidence/interpreter-check-r4-receipt.json \
+  --output evidence/interpreter-verification.json
+```
+
+The verifier checks the archive hash, successful receipt, separate corpus
+counts, all binary/metadata/snapshot hashes, source hashes against both the
+current files and the receipt's Git revision, and the unchanged model snapshot.
+It also verifies the unit output and public CLI count. The resulting JSON
+records tested-not-proved and retains the ISA/boot-REPL/proof limits. Artifact
+hash verification confirms evidence identity; it does not replace CPU tests.
 
 ## Scope and later proof work
 

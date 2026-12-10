@@ -4,6 +4,10 @@ A Lean compiler from Sector Lisp to 16-bit 8086 machine code. All Lean builds
 and executions run on remote host. The unchanged dependency snapshot is recorded in
 `model-pins.json`; compiler correctness has not been proved.
 
+The 8086 simulator experiment is [archived](docs/archived-8086-simulator.md)
+while its semantics are extended elsewhere. The current task is a direct
+Sector Lisp interpreter in Lean, independent of compiler and CPU execution.
+
 ## Reproduce the independent emulator checks
 
 We use [Unicorn](https://www.unicorn-engine.org/) **2.1.4**, configured with
@@ -49,10 +53,11 @@ in [evidence/README.md](evidence/README.md). The recorded successful jobs are
 The standalone Lean 8086 interpreter is implemented in
 [`SlispCompiler/X86Interpreter.lean`](SlispCompiler/X86Interpreter.lean), with
 the thin [`X86Main.lean`](X86Main.lean) entry. It loads `.bin` and metadata
-directly, without a compiler AST, and has no 512-byte limit. Its first remote host build
-and Lean/Unicorn comparison are **pending**: the initial transfer did not reach
-compute submission because no recorded remote host route was available. Do not treat
-the compiler's earlier successful checks as interpreter acceptance.
+directly, without a compiler AST, and has no 512-byte limit. remote host job
+`interpreter-check-r4` passed at source revision `ec8e873`: the Lean interpreter
+matched Unicorn on 128 full Lisp cases, 636 generated cases (502 distinct
+source/input pairs), five capacity cases and seven raw CPU programs. Eleven
+loader/execution checks and two public CLI checks also passed.
 
 On a prepared remote host session, reproduce the combined interpreter checks with a
 fresh job ID:
@@ -65,7 +70,23 @@ This command rebuilds the standalone interpreter, runs loader/CPU tests,
 reruns the 128-case compiler baseline and 636 generated cases, then compares
 the file-loaded Lean CPU with Unicorn. See
 [the interpreter contract and workflow](docs/lean-interpreter.md) for individual
-execution commands, observations, limits and the current pending status.
+execution commands, observations and limits. The same job reran the compiler's
+256 model checks and independent Unicorn baseline. Counts overlap and are
+reported separately. This is tested-not-proved and covers the instruction
+subset used by the compiler/runtime, rather than the entire 8086 ISA.
+
+Inside the configured remote host project, run a compiled artifact directly with:
+
+```sh
+./scripts/lean --run X86Main.lean PROGRAM.bin PROGRAM.bin.json INPUT.json
+```
+
+`INPUT.json` can contain `{"input":"(A B) ","mutations":[]}`. The command prints
+a JSON snapshot; inspect its `status` field for exit or resource/runner errors.
+The interpreter compares all eight general registers, four segments, IP,
+CF/PF/ZF/SF/OF/DF, data and live heap bytes, ordered BIOS events and remaining
+input. The context uses preserving keyboard/teletype BIOS services with actual
+INT/IRET stack actions. Unsupported opcodes/services have explicit outcomes.
 
 ## Compiler and execution scope
 
