@@ -28,6 +28,15 @@ calls and a function table, linear memory, and explicit read/write/event/error
 imports. Generated source-node functions and runtime fallback are both tested;
 engine execution of precomputed Lisp answers is not compilation acceptance.
 
+The emitted instruction subset is `i32.const`, `add`, `sub`, `mul`, `and`,
+`or`, `shl`, `shr_u`, `eq`, `eqz`, `ne`, `lt_u`, `le_u`, `gt_u`, `ge_u`,
+`ge_s`, `load`, `load8_u`, `load16_u`, `store`, `store8`; `local.get/set`,
+`global.get/set`, `if`, `block`, `loop`, `br`, `br_if`, `call`, `call_indirect`,
+`return`, `drop`, `unreachable`, and `memory.size/grow`. The module also uses
+function signatures, one funcref table with an active element segment, exported
+memory/globals, and active data segments. This inventory defines the initial
+scope for a future Lean target semantics and simulation relation.
+
 ## Reproduce the compiler validation
 
 Use the prepared named remote host session with the exact Lean 4.35.0-rc3 Linux runtime
