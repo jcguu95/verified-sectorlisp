@@ -82,7 +82,7 @@ def oracleMetadata (root : Ptr) (st : State) : Json := Id.run do
   let mut rows := (List.range 471).map fun n => Json.mkObj [("offset",toJson n),("byte",toJson st.atoms[n]!)]
   for (offset,name) in st.records do
     if offset ≥ 471 then
-      rows := rows ++ (List.range (name.toUTF8.size+1)).map fun n =>
+      rows := rows ++ (List.range (name.toList.length+1)).map fun n =>
         Json.mkObj [("offset",toJson (offset+n)),("byte",toJson st.atoms[offset+n]!)]
   rows := rows ++ (heapBytes st).zipIdx.map fun (byte,index) =>
     Json.mkObj [("offset",toJson (32768+index)),("byte",toJson byte)]

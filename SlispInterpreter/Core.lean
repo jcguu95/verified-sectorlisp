@@ -85,7 +85,9 @@ def allocate [Monad m] (p q : Ptr) : Run m Ptr := do
 
 def appendName [Monad m] (name : String) (reader : Bool := false) : Run m Ptr := do
   let st ← get
-  let length := name.toUTF8.size+1
+  -- Intern uses raw bytes. BP lookahead can introduce Latin-1 bytes even
+  -- when every supplied keyboard key is ASCII; UTF-8 length is incorrect.
+  let length := name.toList.length+1
   let found := st.records.find? (fun record => record.2 == name)
   if reader then modify fun st => {st with cache := length}
   if let some (offset,_) := found then hit "intern.existing"; return .atom offset
@@ -94,7 +96,7 @@ def appendName [Monad m] (name : String) (reader : Bool := false) : Run m Ptr :=
     throw "atom storage exhausted"
   let mut atoms := st.atoms
   for (c,index) in name.toList.zipIdx do atoms := atoms.set! (st.finish+index) c.toNat
-  atoms := atoms.set! (st.finish+name.toUTF8.size) 0
+  atoms := atoms.set! (st.finish+name.toList.length) 0
   modify fun current => {current with
     atoms := atoms
     records := current.records ++ [(st.finish,name)]
