@@ -89,11 +89,11 @@ structure Mutation where
 
 def setup (fixture : Fixture) : Result (SourceImage × List Mutation) := do
   let source ← prepare fixture.expression
-  let source ← match fixture.rootFn,source.root with
+  let source : SourceImage ← match fixture.rootFn,source.root with
     | none,_ => pure source
     | some tag,.cell index => do
       let (_,tail) ← fetch source source.root
-      return {source with heap := source.heap.set! index ((← decode tag),tail)}
+      pure {source with heap := source.heap.set! index ((← decode tag),tail)}
     | some _,_ => throw (.invalid "rootFn requires an application")
   let mutations ← fixture.mutations.mapM fun spec => do
     let last::rest := spec.fieldPath.toList.reverse | throw (.invalid "empty mutation field path")

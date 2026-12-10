@@ -1,6 +1,9 @@
 # Sector Lisp WebAssembly backend
 
-Status: implementation draft; no Lean build or acceptance claimed yet.
+Status: runtime validated against 780 sealed source snapshots and all 40
+declared rule families. The first remote host Lean build failed and is being corrected;
+actual compiler acceptance remains pending. Runtime-only checks are separate from
+Lean-generated compiler output checks.
 
 The backend reuses the existing case-sensitive source parser, PROGRAM lowering
 and materialization. It does not evaluate source while compiling. Every known
@@ -24,6 +27,103 @@ The initial target uses integer operations, locals/globals, structured control,
 calls and a function table, linear memory, and explicit read/write/event/error
 imports. Generated source-node functions and runtime fallback are both tested;
 engine execution of precomputed Lisp answers is not compilation acceptance.
+
+## Reproduce the compiler validation
+
+Use the prepared named remote host session with the exact Lean 4.35.0-rc3 Linux runtime
+and the genuine original Git ancestor `df2754825c17f6d3752f01e618cb147a98831be4`.
+The task-owned remote project is
+`/path/to/verification`.
+Commit package changes first, then use a **fresh** job ID:
+
+```sh
+python3 scripts/wasm-sync-run.py wasm-acceptance-fresh
+```
+
+The helper exports this package's exact Git tree with its canonical revision,
+transfers verified test inputs, and submits one detached remote host job:
+
+```sh
+the remote verification setup compute submit --session "$SECTORLISP_REMOTE_SESSION" \
+  --job-id wasm-acceptance-fresh \
+  --project /path/to/verification \
+  --kind python --work-class research -- \
+  /usr/bin/python3.9 scripts/wasm-job.py
+```
+
+The remote job runs `wasm-build.py`, `wasm-check.py`, and `wasm-unit-check.py`.
+It compiles `WasmMain.lean` and its exact import closure, exports 780 separate
+programs, executes each program in Wasmtime 39.0.0, and compares initial source
+memory and final observations with sealed remote host Lean interpreter snapshots.
+It independently executes the pinned original Sector Lisp binary in Unicorn
+2.1.4 (16-bit x86) for the same fixtures. No Lean 8086 simulator is required.
+The 780 cases are 128 full fixtures, 636 generated cases (502 distinct), and
+16 reader boundaries. Coverage must include all 40 declared rules and actual
+execution of both compiled source functions and runtime-generated functions.
+
+The Wasmtime Python wheel and Unicorn wheel are checked by SHA-256, extracted
+under this project's ignored `build/` directory, and never installed globally.
+Wasmtime's standard `wat2wasm` encoder converts Lean-generated text to binary;
+Wasmtime then validates and executes the binary. Thus the encoder and engine
+are explicit trusted dependencies, alongside the source materializer/runtime.
+The interpreter snapshot archive has SHA-256
+`a6224aa6f8d053ceca72b9cd613e81b915f56264ba01cafd63c0c87d58fb6b71`.
+
+The helper collects the status, receipt, log and validation archive under
+`evidence/`, and verifies the downloaded archive against its digest in the job
+log. If a transport fails, preserve its job ID and inspect the existing job.
+Collection alone never submits work:
+
+```sh
+python3 scripts/wasm-sync-run.py wasm-acceptance-fresh --collect-only
+```
+
+## Compile one program on remote host
+
+Within an remote host compute job, after the import-closure build:
+
+```sh
+scripts/wasm-lean --run WasmMain.lean examples/first-atom.lisp build/example.wat
+python3 scripts/wasm_engine.py build/example.wat build/example.wat.json build/example.snapshot.json
+```
+
+`WasmMain` writes text plus a JSON sidecar describing initial memory and host
+input. The engine runner writes `build/example.wasm` and the observed state.
+Batch fixtures can supply ASCII keyboard input and explicit event-indexed
+heap mutations. There is no browser DOM or WASI dependency in this backend.
+
+## Runtime and observation contract
+
+The module imports five functions from `sectorlisp`: `read_key` returns the
+next ASCII byte or -1 for EOF; `write_byte` emits one byte immediately; `event`
+records keyboard/teletype effects and applies configured fixture mutations;
+`hit` records semantic rule coverage; `abort` terminates with an explicit error.
+The last two are diagnostic functions. Keyboard and teletype events preserve
+the original page/attribute data and their order. CR output expands to CR/LF.
+
+Comparison includes raw result identity, the live logical heap, atom bytes,
+reader cache, remaining input, emitted bytes, ordered events and termination.
+The source comparison also checks collector frontier, atom frontier, source
+step accounting, rule hits and rendered values where the fixture defines one.
+Wasm physical addresses, native registers and engine instruction counts are
+outside the language observation relation.
+
+Source text is case-sensitive ASCII; numbers and punctuation are atoms.
+There is no string-literal, comment or quote-shorthand extension. `PROGRAM`
+uses the existing lowering. Dynamic scope, duplicate parameters, eager
+left-to-right argument evaluation, raw atomic fields and raw PRINT results
+follow the existing assembly profile. Successful finite source cases form the
+original-binary differential domain; explicit resource/error tests separately
+exercise the safer runtime terminals without claiming that unsafe original
+machine execution has matching error semantics.
+
+The initial module exports one `run` entry. Each comparison creates a fresh
+instance. Persistent REPL sessions and browser UI integration are later work.
+The module has at most 2048 memory pages (128 MiB); logical heap and atom limits
+and source evaluation fuel are explicit exported globals. Engine fuel and
+stack limits are separate implementation bounds, reported as engine traps.
+No 512-byte compiler/module restriction applies. This finite validation is not
+exhaustive enumeration of programs or a formal correctness proof.
 
 remote host transport first failed at 2026-12-10T13:50:01Z. The named session returned
 capacity/transport failure, then inventory UNKNOWN on rediscovery. No new Lean
