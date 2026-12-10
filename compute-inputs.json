@@ -1957,7 +1957,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/MultiplyDivideAction.olean": "61284d3af5d38c315b9b70c6bc9a8b5cfbc006085773be7625f2510a7d82db20",
     ".lake/build/lib/lean/SectorLisp/Intel8086/MultiplyDivideBus.olean": "06378707dc4156f5167132d041b86ac4c71940b91bd1cfb34e401116834094c2",
     ".lake/build/lib/lean/SectorLisp/Intel8086/IretBus.olean": "e71b981bfd6dd224214bb302124afd9c84743fa6e980c4d2035f01923b45c65b",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/StringData.olean": "0c65d3c8356139c1b4e609c2edf95b1f14f86285a84a0697f958ba0e94cb9a1b"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/StringData.olean": "0c65d3c8356139c1b4e609c2edf95b1f14f86285a84a0697f958ba0e94cb9a1b",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/StringBus.olean": "4d739e4cfe2155a8ca57b603ccdfa5071fffa2c0479b3d56f649f1ffaec1b786"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
