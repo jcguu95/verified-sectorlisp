@@ -179,3 +179,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current DecimalASCIIEffects: [sealed real-module evidence](../evidence/general8086-decimalasciieffects-r7-sealed.json), source `59ac09b38607493674f239b7adf99d064cf5b02eb997a15501595b8580bea382`, 7 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current RqgtPendingGrant: [sealed real-module evidence](../evidence/general8086-rqgtpendinggrant-r7-sealed.json), source `95808b3df7401e141f0ae2ce919cd9c639cb6687667143aaa64a4cd0b7451d97`, 6 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current MandatoryRequestSampling: [sealed real-module evidence](../evidence/general8086-mandatoryrequestsampling-r7-sealed.json), source `05d40633a4527b7ba54bc58916d8a748a82e920afe4f77bf0d2036d58a3f2b41`, 8 requested audits. This qualifies the exact current module; full architecture remains open.
