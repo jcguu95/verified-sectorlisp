@@ -18,7 +18,25 @@ structure Fixture where
   result : Option String := none
   rootFn : Option Nat := none
   mutations : List MutationSpec := []
-  deriving FromJson, ToJson
+  deriving ToJson
+
+private structure FixtureJson where
+  name : String
+  expression : String
+  input : Option String
+  output : Option (List Nat)
+  rawAX : Option Nat
+  result : Option String
+  rootFn : Option Nat
+  mutations : Option (List MutationSpec)
+  deriving FromJson
+
+instance : FromJson Fixture where
+  fromJson? json := do
+    let parsed : FixtureJson ← fromJson? json
+    return {name := parsed.name,expression := parsed.expression,input := parsed.input.getD "",
+      output := parsed.output.getD [],rawAX := parsed.rawAX,result := parsed.result,
+      rootFn := parsed.rootFn,mutations := parsed.mutations.getD []}
 
 def walk (st : State) (root : Ptr) (path : String) : Except String Ptr := do
   let mut p := root
