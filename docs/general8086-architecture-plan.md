@@ -159,3 +159,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current JccTableFlags: [sealed real-module evidence](../evidence/general8086-jcctableflags-r7-sealed.json), source `de51e6d6726268f4d06872f1f101659558403d4eb6b57b0c22b31c723e3d8774`, 10 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current TimingRemaining12: [sealed real-module evidence](../evidence/general8086-timingremaining12-r7-sealed.json), source `6c0160d9617d58ba42848aa7ad59a4c762bf5dab5d197962150ba00dbc25f307`, 0 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current StosWordDispatch: [sealed real-module evidence](../evidence/general8086-stosworddispatch-r7-sealed.json), source `90cbdb6daf597176691e8429e4d8a0c97c7da399f7ecbe9ad6ac70ce5213ed62`, 8 requested audits. This qualifies the exact current module; full architecture remains open.
