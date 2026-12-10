@@ -37,7 +37,9 @@ Preserved behaviors include:
 - READ echoes every consumed key, including the final lookahead. CR echoes
   CR/LF and becomes normalized LF lookahead; BP retains the original key until
   Intern changes it to token length plus NUL. This cache can affect a later
-  READ, especially after a long atom. The scanner's pending byte within a READ
+  READ, especially after a long atom. Intern counts original bytes, including
+  non-ASCII bytes introduced by BP cache, rather than their UTF-8 encoding.
+  The scanner's pending byte within a READ
   is distinct from BP. Only parentheses structure lists; dots and punctuation
   are ordinary atoms.
 - PRINT follows saved tails, emits byte 249 for a dotted tail, expands CR to

@@ -81,7 +81,7 @@ def main : IO Unit := do
   let (result,_) := (eval silent root (.atom 0)).run {initial with atomLimit := initial.finish}
   assertThat "READ atom storage limit" (errorIs result "atom storage exhausted")
   assertThat "raw pointer word rejects unaligned cells" ((decodeWord 32769).toOption.isNone)
-  assertThat "raw pointer word supports every aligned cell" ((decodeWord 32772).toOption == some (.cell 1))
+  assertThat "raw pointer word round-trips an aligned cell" ((decodeWord 32772).toOption == some (.cell 1))
   assertThat "invalid heap fetch is explicit" ((fetchState initialState (.cell 100)).toOption.isNone)
   assertThat "invalid atom field fetch is explicit" ((fetchState initialState (.atom 32767)).toOption.isNone)
   let (_,state3) ← match run "(QUOTE OTHER)" state2 with | .ok v => pure v | .error e => throw (IO.userError e)
@@ -91,4 +91,11 @@ def main : IO Unit := do
     | .ok v => pure v | .error e => throw (IO.userError e)
   let (result,_) := (eval silent root (.atom 0)).run {initial with fuel := 200}
   assertThat "recursive program fuel exhaustion" (errorIs result "evaluation fuel exhausted")
+  let longName := String.ofList (List.replicate 254 'N')
+  let (root,initial) ← match setup {name := "byte-cache",expression := "(CONS (READ) (READ))",input := longName++" B "} with
+    | .ok v => pure v | .error e => throw (IO.userError e)
+  let (result,final) := (eval silent root (.atom 0)).run initial
+  let expected := "("++longName++" . "++String.singleton (Char.ofNat 255)++"B)"
+  assertThat "BP-generated non-ASCII byte uses byte length in Intern"
+    (result.toOption.bind (fun p => (render final p).toOption) == some expected && final.cache == 3 && final.finish == 736)
   IO.println "ALL SOURCE UNIT TESTS PASSED"
