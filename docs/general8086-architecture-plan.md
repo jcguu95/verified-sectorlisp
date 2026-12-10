@@ -181,3 +181,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current RqgtPendingGrant: [sealed real-module evidence](../evidence/general8086-rqgtpendinggrant-r7-sealed.json), source `95808b3df7401e141f0ae2ce919cd9c639cb6687667143aaa64a4cd0b7451d97`, 6 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current MandatoryRequestSampling: [sealed real-module evidence](../evidence/general8086-mandatoryrequestsampling-r7-sealed.json), source `05d40633a4527b7ba54bc58916d8a748a82e920afe4f77bf0d2036d58a3f2b41`, 8 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current RequestObservation: [sealed real-module evidence](../evidence/general8086-requestobservation-r7-sealed.json), source `843fd6d3fe3fc32e6dc4c57768512da752d05314a05dbf68bf4ee60a17a5aa67`, 9 requested audits. This qualifies the exact current module; full architecture remains open.
