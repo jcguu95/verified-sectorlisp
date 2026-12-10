@@ -119,7 +119,13 @@ def execute(meta,code,official,fixture=None):
         p,q=struct.unpack('<HH',bytes(u.mem_read(base+ptr,4)))
         return '('+render(p,fuel-1)+' . '+render(q,fuel-1)+')'
     rendered=render(ax) if fixture is None or fixture.get('result') is not None else None
-    return {'ax':ax,'cx':cx,'heap':heap,'render':rendered,'instructions':count,'bp':u.reg_read(UC_X86_REG_BP),'output':output,'events':events,'keys':keys,'data':bytes(u.mem_read(base,4096))}
+    registers={name:u.reg_read(reg) for name,reg in [
+        ('ax',UC_X86_REG_AX),('bx',UC_X86_REG_BX),('cx',UC_X86_REG_CX),('dx',UC_X86_REG_DX),
+        ('sp',UC_X86_REG_SP),('bp',UC_X86_REG_BP),('si',UC_X86_REG_SI),('di',UC_X86_REG_DI),
+        ('cs',UC_X86_REG_CS),('ds',UC_X86_REG_DS),('es',UC_X86_REG_ES),('ss',UC_X86_REG_SS),('ip',UC_X86_REG_IP)]}
+    flags=u.reg_read(UC_X86_REG_EFLAGS)
+    registers['flags']={name:bool(flags&(1<<bit)) for name,bit in [('cf',0),('pf',2),('zf',6),('sf',7),('of',11),('df',10)]}
+    return dict(registers,heap=heap,render=rendered,instructions=count,output=output,events=events,keys=keys,data=bytes(u.mem_read(base,4096)))
 if __name__=='__main__':
     rows=[]
     for path in sorted((root/'build/oracles').glob('*.bin')):

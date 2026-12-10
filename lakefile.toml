@@ -15,3 +15,7 @@ root = "Main"
 [[lean_exe]]
 name = "slisp-repl"
 root = "ReplMain"
+
+[[lean_exe]]
+name = "x86-run"
+root = "X86Main"
