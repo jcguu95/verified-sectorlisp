@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+runtime=/path/to/verification
+expected=bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38
+printf '%s  %s\n' "$expected" "$runtime/bin/lean" | sha256sum -c - >&2
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export LEAN_PATH="$root/.lake/build/lib/lean:$root:$runtime/lib/lean"
+export LEAN_SYSROOT="$runtime"
+export PATH="$runtime/bin:$PATH"
+exec "$runtime/bin/lean" "$@"

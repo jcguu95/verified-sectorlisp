@@ -1,0 +1,925 @@
+[
+  {
+    "name": "atomic-car-A",
+    "expression": "(CAR (QUOTE A))",
+    "rawAX": 65,
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "result": null
+  },
+  {
+    "name": "atomic-cdr-NIL",
+    "expression": "(CDR NIL)",
+    "rawAX": 76,
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "result": null
+  },
+  {
+    "name": "ignored-lambda-tag",
+    "expression": "((F (X) X) (QUOTE A))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "extra-argument-effect",
+    "expression": "((LAMBDA () (QUOTE A)) (PRINT (QUOTE B)))",
+    "output": [
+      66
+    ],
+    "result": "A",
+    "input": "",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "extra-primitive-argument-effect",
+    "expression": "(CAR (QUOTE (A)) (PRINT (QUOTE B)))",
+    "output": [
+      66
+    ],
+    "result": "A",
+    "input": "",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "conditional-effects-and-short-circuit",
+    "expression": "(COND ((PRINT (QUOTE A)) (PRINT (QUOTE B))) ((QUOTE T) (QUOTE C)))",
+    "output": [
+      65
+    ],
+    "result": "C",
+    "input": "",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "reader-case-sensitive",
+    "expression": "(CONS (READ) (READ))",
+    "input": "A a ",
+    "output": [
+      65,
+      32,
+      97,
+      32
+    ],
+    "result": "(A . a)",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-0",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 0,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-1",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 1,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-2",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 2,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-3",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 3,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-4",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 4,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-5",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 5,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-6",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 6,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-7",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 7,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-8",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 8,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-9",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 9,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-10",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 10,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-11",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 11,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-13",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 13,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-14",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 14,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-15",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 15,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-16",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 16,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-17",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 17,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-19",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 19,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-20",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 20,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-21",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 21,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-22",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 22,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-24",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 24,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-25",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 25,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-26",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 26,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-27",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 27,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-29",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 29,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-30",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 30,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-31",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 31,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-32",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 32,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-33",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 33,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-35",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 35,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-36",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 36,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-37",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 37,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-38",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 38,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-39",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 39,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-40",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 40,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-41",
+    "expression": "(CDR (QUOTE (A B)))",
+    "rootFn": 41,
+    "result": "(B . NIL)",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-43",
+    "expression": "(EQ (QUOTE A) (QUOTE A))",
+    "rootFn": 43,
+    "result": "T",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-44",
+    "expression": "(EQ (QUOTE A) (QUOTE A))",
+    "rootFn": 44,
+    "result": "T",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-45",
+    "expression": "(EQ (QUOTE A) (QUOTE A))",
+    "rootFn": 45,
+    "result": "T",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-46",
+    "expression": "(EQ (QUOTE A) (QUOTE A))",
+    "rootFn": 46,
+    "result": "T",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-48",
+    "expression": "(EQ (QUOTE A) (QUOTE A))",
+    "rootFn": 48,
+    "result": "T",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "builtin-interval-49",
+    "expression": "(EQ (QUOTE A) (QUOTE A))",
+    "rootFn": 49,
+    "result": "T",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rawAX": null
+  },
+  {
+    "name": "evlis-saved-tail",
+    "expression": "(CONS (PRINT (QUOTE A)) (QUOTE B) (QUOTE C))",
+    "output": [
+      65
+    ],
+    "result": "(NIL . B)",
+    "mutations": [
+      {
+        "event": 0,
+        "fieldPath": "DD",
+        "destPath": "DDD"
+      }
+    ],
+    "input": "",
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "evcon-current-clause-reread",
+    "expression": "(COND ((PRINT NIL) (QUOTE A)) ((QUOTE T) (QUOTE B)))",
+    "output": [
+      78,
+      73,
+      76
+    ],
+    "result": "B",
+    "mutations": [
+      {
+        "event": 0,
+        "fieldPath": "DAD",
+        "destPath": "DDAD"
+      }
+    ],
+    "input": "",
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "evcon-current-tail-reread",
+    "expression": "(COND ((PRINT (QUOTE A)) (QUOTE B)) ((QUOTE T) (QUOTE C)) ((QUOTE T) (QUOTE D)))",
+    "output": [
+      65
+    ],
+    "result": "D",
+    "mutations": [
+      {
+        "event": 0,
+        "fieldPath": "DD",
+        "destPath": "DDD"
+      }
+    ],
+    "input": "",
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-new-name",
+    "expression": "(READ)",
+    "input": "NEW-SYMBOL ",
+    "output": [
+      78,
+      69,
+      87,
+      45,
+      83,
+      89,
+      77,
+      66,
+      79,
+      76,
+      32
+    ],
+    "result": "NEW-SYMBOL",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-whitespace",
+    "expression": "(READ)",
+    "input": " \t\r\nA ",
+    "output": [
+      32,
+      9,
+      13,
+      10,
+      10,
+      65,
+      32
+    ],
+    "result": "A",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-delimiter-cache",
+    "expression": "(CONS (READ) (READ))",
+    "input": "(A)(B) ",
+    "output": [
+      40,
+      65,
+      41,
+      40,
+      66,
+      41,
+      32
+    ],
+    "result": "((A . NIL) . (B . NIL))",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "source-case-sensitive",
+    "expression": "(EQ (QUOTE A) (QUOTE a))",
+    "result": "NIL",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "source-lowercase-symbol",
+    "expression": "(QUOTE a)",
+    "result": "a",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "dot-is-symbol",
+    "expression": "(QUOTE (A . B))",
+    "result": "(A . (. . (B . NIL)))",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "semicolon-is-symbol",
+    "expression": "(QUOTE ;)",
+    "result": ";",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "double-quote-is-symbol",
+    "expression": "(QUOTE \")",
+    "result": "\"",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "apostrophe-is-symbol",
+    "expression": "(QUOTE ')",
+    "result": "'",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "metacircular-evaluator",
+    "expression": "(PROGRAM\n ((LOOKUP (K A)\n    (COND ((EQ K (CAR (CAR A))) (CDR (CAR A)))\n          ((QUOTE T) (LOOKUP K (CDR A)))))\n  (PAIR (P X A)\n    (COND ((EQ P NIL) A)\n          ((QUOTE T) (PAIR (CDR P) (CDR X) (CONS (CONS (CAR P) (CAR X)) A)))))\n  (EVLIS (ES A)\n    (COND ((EQ ES NIL) NIL)\n          ((QUOTE T) (CONS (EVALUATE (CAR ES) A) (EVLIS (CDR ES) A)))))\n  (EVCON (CS A)\n    (COND ((EVALUATE (CAR (CAR CS)) A) (EVALUATE (CAR (CDR (CAR CS))) A))\n          ((QUOTE T) (EVCON (CDR CS) A))))\n  (APPLY-FN (FN X A)\n    (COND ((EQ FN (QUOTE CAR)) (CAR (CAR X)))\n          ((EQ FN (QUOTE CDR)) (CDR (CAR X)))\n          ((EQ FN (QUOTE CONS)) (CONS (CAR X) (CAR (CDR X))))\n          ((EQ FN (QUOTE ATOM)) (ATOM (CAR X)))\n          ((EQ FN (QUOTE EQ)) (EQ (CAR X) (CAR (CDR X))))\n          ((ATOM FN) (APPLY-FN (LOOKUP FN A) X A))\n          ((QUOTE T) (EVALUATE (CAR (CDR (CDR FN))) (PAIR (CAR (CDR FN)) X A)))))\n  (EVALUATE (E A)\n    (COND ((EQ E NIL) NIL)\n          ((ATOM E) (LOOKUP E A))\n          ((EQ (CAR E) (QUOTE QUOTE)) (CAR (CDR E)))\n          ((EQ (CAR E) (QUOTE COND)) (EVCON (CDR E) A))\n          ((QUOTE T) (APPLY-FN (CAR E) (EVLIS (CDR E) A) A)))))\n (EVALUATE (QUOTE ((LAMBDA (X) (CAR X)) (QUOTE (A B)))) NIL))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-print-recursion",
+    "expression": "((LAMBDA (LOOP) (LOOP)) (QUOTE (LAMBDA () ((LAMBDA (X) (COND ((EQ X (QUOTE STOP)) NIL) ((QUOTE T) ((LAMBDA (IGNORED) (LOOP)) (PRINT X))))) (READ)))))",
+    "input": "A STOP ",
+    "output": [
+      65,
+      32,
+      65,
+      83,
+      84,
+      79,
+      80,
+      32
+    ],
+    "result": "NIL",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "quote-no-arguments-raw",
+    "expression": "(QUOTE)",
+    "rawAX": 18766,
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "result": null
+  },
+  {
+    "name": "atom-no-arguments-raw",
+    "expression": "(ATOM)",
+    "result": "T",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "car-no-arguments-raw",
+    "expression": "(CAR)",
+    "result": "NIL",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "cdr-no-arguments-raw",
+    "expression": "(CDR)",
+    "result": "NIL",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "eq-no-arguments-raw",
+    "expression": "(EQ)",
+    "result": "NIL",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "operator-is-not-evaluated",
+    "expression": "((QUOTE (X) X) (QUOTE A))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-extra-argument-effects",
+    "expression": "(READ (PRINT (QUOTE B)))",
+    "input": "A ",
+    "output": [
+      66,
+      65,
+      32
+    ],
+    "result": "A",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-repeated-intern",
+    "expression": "(EQ (READ) (READ))",
+    "input": "A A ",
+    "output": [
+      65,
+      32,
+      65,
+      32
+    ],
+    "result": "T",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "read-dynamic-function-body",
+    "expression": "((LAMBDA (F) (F (QUOTE (A B)))) (READ))",
+    "input": "(LAMBDA (X) (CAR X)) ",
+    "output": [
+      40,
+      76,
+      65,
+      77,
+      66,
+      68,
+      65,
+      32,
+      40,
+      88,
+      41,
+      32,
+      40,
+      67,
+      65,
+      82,
+      32,
+      88,
+      41,
+      41,
+      32
+    ],
+    "result": "A",
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "builtin-binding-does-not-override",
+    "expression": "((LAMBDA (CAR) (CAR (QUOTE (A B)))) (QUOTE (LAMBDA (X) NIL)))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "builtin-symbol-variable-lookup",
+    "expression": "((LAMBDA (CAR) CAR) (QUOTE A))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "nil-binding-does-not-override",
+    "expression": "((LAMBDA (NIL) NIL) (QUOTE A))",
+    "result": "NIL",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "t-symbol-variable-lookup",
+    "expression": "((LAMBDA (T) T) (QUOTE A))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "quote-ignores-extra-expressions",
+    "expression": "(QUOTE A (PRINT (QUOTE B)))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "cond-ignores-extra-clause-expressions",
+    "expression": "(COND ((QUOTE T) (QUOTE A) (PRINT (QUOTE B))))",
+    "result": "A",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "program-duplicate-names-last-wins",
+    "expression": "(PROGRAM ((F (X) (QUOTE A)) (F (X) (QUOTE B))) (F NIL))",
+    "result": "B",
+    "input": "",
+    "output": [],
+    "mutations": [],
+    "rootFn": null,
+    "rawAX": null
+  },
+  {
+    "name": "changed-expression-header-fallback",
+    "expression": "(CONS (PRINT (QUOTE A)) (CAR (QUOTE (B C))) (QUOTE CDR))",
+    "output": [
+      65
+    ],
+    "result": "(NIL . (C . NIL))",
+    "mutations": [
+      {
+        "event": 0,
+        "fieldPath": "DDAA",
+        "destPath": "DDDADA"
+      }
+    ],
+    "input": "",
+    "rootFn": null,
+    "rawAX": null
+  }
+]

@@ -1,0 +1,28 @@
+name = "sLispCompiler"
+version = "0.1.0"
+defaultTargets = ["SlispInterpreter"]
+
+[[lean_lib]]
+name = "SlispInterpreter"
+
+[[lean_exe]]
+name = "sectorlisp"
+root = "SourceMain"
+
+[[lean_lib]]
+name = "SectorLisp"
+
+[[lean_lib]]
+name = "SlispCompiler"
+
+[[lean_exe]]
+name = "slispc"
+root = "Main"
+
+[[lean_exe]]
+name = "slisp-repl"
+root = "ReplMain"
+
+[[lean_exe]]
+name = "x86-run"
+root = "X86Main"

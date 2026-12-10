@@ -1,0 +1,192 @@
+[
+  {
+    "name": "print-symbol",
+    "expression": "(PRINT (QUOTE A))",
+    "input": "",
+    "output": [
+      65
+    ],
+    "rawAX": 0,
+    "result": null,
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "print-nil",
+    "expression": "(PRINT NIL)",
+    "input": "",
+    "output": [
+      78,
+      73,
+      76
+    ],
+    "rawAX": 3584,
+    "result": null,
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "print-list",
+    "expression": "(PRINT (QUOTE (A B)))",
+    "input": "",
+    "output": [
+      40,
+      65,
+      32,
+      66,
+      41
+    ],
+    "rawAX": 3650,
+    "result": null,
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "print-dotted-pair",
+    "expression": "(PRINT (CONS (QUOTE A) (QUOTE B)))",
+    "input": "",
+    "output": [
+      40,
+      65,
+      249,
+      66,
+      41
+    ],
+    "rawAX": 3650,
+    "result": null,
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "print-newline",
+    "expression": "(PRINT)",
+    "input": "",
+    "output": [
+      13,
+      10
+    ],
+    "rawAX": 0,
+    "result": null,
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "nested-print",
+    "expression": "(PRINT (PRINT (QUOTE A)))",
+    "input": "",
+    "output": [
+      65,
+      78,
+      73,
+      76
+    ],
+    "rawAX": 3584,
+    "result": null,
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "read-symbol",
+    "expression": "(READ)",
+    "input": "A ",
+    "output": [
+      65,
+      32
+    ],
+    "rawAX": null,
+    "result": "A",
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "read-numeric-symbol",
+    "expression": "(READ)",
+    "input": "123 ",
+    "output": [
+      49,
+      50,
+      51,
+      32
+    ],
+    "rawAX": null,
+    "result": "123",
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "read-list",
+    "expression": "(READ)",
+    "input": "(A B) ",
+    "output": [
+      40,
+      65,
+      32,
+      66,
+      41,
+      32
+    ],
+    "rawAX": null,
+    "result": "(A . (B . NIL))",
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "read-nested-list",
+    "expression": "(READ)",
+    "input": "((A)) ",
+    "output": [
+      40,
+      40,
+      65,
+      41,
+      41,
+      32
+    ],
+    "rawAX": null,
+    "result": "((A . NIL) . NIL)",
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "read-existing-symbol",
+    "expression": "(EQ (READ) (QUOTE A))",
+    "input": "A ",
+    "output": [
+      65,
+      32
+    ],
+    "rawAX": null,
+    "result": "T",
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "read-two-symbols",
+    "expression": "(CONS (READ) (READ))",
+    "input": "A B ",
+    "output": [
+      65,
+      32,
+      66,
+      32
+    ],
+    "rawAX": null,
+    "result": "(A . B)",
+    "mutations": [],
+    "rootFn": null
+  },
+  {
+    "name": "print-read",
+    "expression": "(PRINT (READ))",
+    "input": "A ",
+    "output": [
+      65,
+      32,
+      65
+    ],
+    "rawAX": 0,
+    "result": null,
+    "mutations": [],
+    "rootFn": null
+  }
+]

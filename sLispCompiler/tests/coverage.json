@@ -1,0 +1,943 @@
+{
+  "scope": "All Sector Lisp forms and all assembly-profile Eval/Evlis/Evcon/Apply rule families. Infinite inputs are not exhaustively enumerated. Pending cases never count as passing.",
+  "cases": [
+    {
+      "id": "eq-distinct-quoted-lists",
+      "input": "positive/eq-distinct-quoted-lists.lisp",
+      "expected": "positive/eq-distinct-quoted-lists.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "QUOTE",
+        "EQ",
+        "symbol identity"
+      ],
+      "full_suite_cases": [
+        "eq-distinct-quoted-lists.lisp"
+      ]
+    },
+    {
+      "id": "nil",
+      "input": "positive/nil.lisp",
+      "expected": "positive/nil.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "nil"
+      ],
+      "full_suite_cases": [
+        "nil.lisp"
+      ]
+    },
+    {
+      "id": "symbol-quote",
+      "input": "positive/symbol-quote.lisp",
+      "expected": "positive/symbol-quote.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "symbol identity",
+        "QUOTE"
+      ],
+      "full_suite_cases": [
+        "symbol-quote.lisp"
+      ]
+    },
+    {
+      "id": "numeric-symbol",
+      "input": "positive/numeric-symbol.lisp",
+      "expected": "positive/numeric-symbol.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "symbol identity",
+        "QUOTE"
+      ],
+      "full_suite_cases": [
+        "numeric-symbol.lisp"
+      ]
+    },
+    {
+      "id": "quoted-nested-list",
+      "input": "positive/quoted-nested-list.lisp",
+      "expected": "positive/quoted-nested-list.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "QUOTE"
+      ],
+      "full_suite_cases": [
+        "quoted-nested-list.lisp"
+      ]
+    },
+    {
+      "id": "car",
+      "input": "positive/car.lisp",
+      "expected": "positive/car.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "CAR"
+      ],
+      "full_suite_cases": [
+        "car.lisp"
+      ]
+    },
+    {
+      "id": "cdr",
+      "input": "positive/cdr.lisp",
+      "expected": "positive/cdr.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "CDR"
+      ],
+      "full_suite_cases": [
+        "cdr.lisp"
+      ]
+    },
+    {
+      "id": "cons",
+      "input": "positive/cons.lisp",
+      "expected": "positive/cons.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "CONS"
+      ],
+      "full_suite_cases": [
+        "cons.lisp"
+      ]
+    },
+    {
+      "id": "atom-nil",
+      "input": "positive/atom-nil.lisp",
+      "expected": "positive/atom-nil.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "nil",
+        "ATOM"
+      ],
+      "full_suite_cases": [
+        "atom-nil.lisp"
+      ]
+    },
+    {
+      "id": "atom-list",
+      "input": "positive/atom-list.lisp",
+      "expected": "positive/atom-list.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "ATOM"
+      ],
+      "full_suite_cases": [
+        "atom-list.lisp"
+      ]
+    },
+    {
+      "id": "eq-symbol",
+      "input": "positive/eq-symbol.lisp",
+      "expected": "positive/eq-symbol.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "symbol identity",
+        "EQ"
+      ],
+      "full_suite_cases": [
+        "eq-symbol.lisp"
+      ]
+    },
+    {
+      "id": "eq-different",
+      "input": "positive/eq-different.lisp",
+      "expected": "positive/eq-different.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "symbol identity",
+        "EQ"
+      ],
+      "full_suite_cases": [
+        "eq-different.lisp"
+      ]
+    },
+    {
+      "id": "eq-fresh-cells",
+      "input": "positive/eq-fresh-cells.lisp",
+      "expected": "positive/eq-fresh-cells.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "EQ"
+      ],
+      "full_suite_cases": [
+        "eq-fresh-cells.lisp"
+      ]
+    },
+    {
+      "id": "branch-false-then-true",
+      "input": "positive/branch-false-then-true.lisp",
+      "expected": "positive/branch-false-then-true.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "COND"
+      ],
+      "full_suite_cases": [
+        "branch-false-then-true.lisp"
+      ]
+    },
+    {
+      "id": "branch-short-circuit",
+      "input": "positive/branch-short-circuit.lisp",
+      "expected": "positive/branch-short-circuit.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "COND"
+      ],
+      "full_suite_cases": [
+        "branch-short-circuit.lisp"
+      ]
+    },
+    {
+      "id": "zero-parameter-function",
+      "input": "positive/zero-parameter-function.lisp",
+      "expected": "positive/zero-parameter-function.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "static lambda apply"
+      ],
+      "full_suite_cases": [
+        "zero-parameter-function.lisp"
+      ]
+    },
+    {
+      "id": "function-parameter",
+      "input": "positive/function-parameter.lisp",
+      "expected": "positive/function-parameter.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "static lambda apply"
+      ],
+      "full_suite_cases": [
+        "function-parameter.lisp"
+      ]
+    },
+    {
+      "id": "parameter-order",
+      "input": "positive/parameter-order.lisp",
+      "expected": "positive/parameter-order.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "argument evaluation and allocation"
+      ],
+      "full_suite_cases": [
+        "parameter-order.lisp"
+      ]
+    },
+    {
+      "id": "free-variable-dynamic-lookup",
+      "input": "positive/free-variable-dynamic-lookup.lisp",
+      "expected": "positive/free-variable-dynamic-lookup.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "dynamic environment"
+      ],
+      "full_suite_cases": [
+        "free-variable-dynamic-lookup.lisp"
+      ]
+    },
+    {
+      "id": "variable-shadow-and-restore",
+      "input": "positive/variable-shadow-and-restore.lisp",
+      "expected": "positive/variable-shadow-and-restore.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "dynamic environment"
+      ],
+      "full_suite_cases": [
+        "variable-shadow-and-restore.lisp"
+      ]
+    },
+    {
+      "id": "recursive-first-atom",
+      "input": "positive/recursive-first-atom.lisp",
+      "expected": "positive/recursive-first-atom.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "CAR",
+        "recursion"
+      ],
+      "full_suite_cases": [
+        "recursive-first-atom.lisp"
+      ]
+    },
+    {
+      "id": "recursive-list-copy",
+      "input": "positive/recursive-list-copy.lisp",
+      "expected": "positive/recursive-list-copy.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "CDR",
+        "recursion"
+      ],
+      "full_suite_cases": [
+        "recursive-list-copy.lisp"
+      ]
+    },
+    {
+      "id": "mutual-recursion",
+      "input": "positive/mutual-recursion.lisp",
+      "expected": "positive/mutual-recursion.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "recursion"
+      ],
+      "full_suite_cases": [
+        "mutual-recursion.lisp"
+      ]
+    },
+    {
+      "id": "shared-argument-identity",
+      "input": "positive/shared-argument-identity.lisp",
+      "expected": "positive/shared-argument-identity.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "EQ"
+      ],
+      "full_suite_cases": [
+        "shared-argument-identity.lisp"
+      ]
+    },
+    {
+      "id": "shared-returned-aliases-and-gc",
+      "input": "positive/shared-returned-aliases-and-gc.lisp",
+      "expected": "positive/shared-returned-aliases-and-gc.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "CONS",
+        "car-first GC and sharing"
+      ],
+      "full_suite_cases": [
+        "shared-returned-aliases-and-gc.lisp"
+      ]
+    },
+    {
+      "id": "gc-aliases-distinguished-by-eq",
+      "input": "positive/gc-aliases-distinguished-by-eq.lisp",
+      "expected": "positive/gc-aliases-distinguished-by-eq.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "EQ",
+        "argument evaluation and allocation",
+        "car-first GC and sharing"
+      ],
+      "full_suite_cases": [
+        "gc-aliases-distinguished-by-eq.lisp"
+      ]
+    },
+    {
+      "id": "old-quoted-aliases-keep-identity",
+      "input": "positive/old-quoted-aliases-keep-identity.lisp",
+      "expected": "positive/old-quoted-aliases-keep-identity.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "EQ",
+        "car-first GC and sharing"
+      ],
+      "full_suite_cases": [
+        "old-quoted-aliases-keep-identity.lisp"
+      ]
+    },
+    {
+      "id": "anonymous-lambda",
+      "input": "pending/anonymous-lambda.lisp",
+      "expected": "pending/anonymous-lambda.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "LAMBDA",
+        "anonymous apply"
+      ],
+      "full_suite_cases": [
+        "anonymous-lambda"
+      ]
+    },
+    {
+      "id": "canonical-function-wrapper",
+      "input": "pending/canonical-function-wrapper.lisp",
+      "expected": "pending/canonical-function-wrapper.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "canonical Sector Lisp syntax",
+        "recursion"
+      ],
+      "full_suite_cases": [
+        "canonical-function-wrapper"
+      ]
+    },
+    {
+      "id": "function-as-argument",
+      "input": "pending/function-as-argument.lisp",
+      "expected": "pending/function-as-argument.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "function values",
+        "dynamic dispatch"
+      ],
+      "full_suite_cases": [
+        "function-as-argument"
+      ]
+    },
+    {
+      "id": "returned-function",
+      "input": "pending/returned-function.lisp",
+      "expected": "pending/returned-function.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "returned lambda",
+        "dynamic dispatch"
+      ],
+      "full_suite_cases": [
+        "returned-function"
+      ]
+    },
+    {
+      "id": "constructed-function",
+      "input": "pending/constructed-function.lisp",
+      "expected": "pending/constructed-function.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "constructed lambda",
+        "code as data"
+      ],
+      "full_suite_cases": [
+        "constructed-function"
+      ]
+    },
+    {
+      "id": "function-name-shadowing",
+      "input": "pending/function-name-shadowing.lisp",
+      "expected": "pending/function-name-shadowing.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "dynamic function shadowing"
+      ],
+      "full_suite_cases": [
+        "function-name-shadowing"
+      ]
+    },
+    {
+      "id": "duplicate-parameter-binding",
+      "input": "pending/duplicate-parameter-binding.lisp",
+      "expected": "pending/duplicate-parameter-binding.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "Pairlis order",
+        "duplicate parameters"
+      ],
+      "full_suite_cases": [
+        "duplicate-parameter-binding"
+      ]
+    },
+    {
+      "id": "extra-arguments-evaluated",
+      "input": "pending/extra-arguments-evaluated.lisp",
+      "expected": "pending/extra-arguments-evaluated.expected",
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "extra arguments",
+        "evaluation order",
+        "PRINT"
+      ],
+      "full_suite_cases": [
+        "extra-argument-effect"
+      ]
+    },
+    {
+      "id": "computed-function-position",
+      "input": "pending/computed-function-position.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "computed operator",
+        "assembly profile distinction"
+      ],
+      "full_suite_cases": [
+        "operator-is-not-evaluated"
+      ],
+      "domain_note": "Original expression has too few Pairlis arguments for a finite typed source derivation. Replacement tests the actual rule: operator expression is not evaluated."
+    },
+    {
+      "id": "read-symbol",
+      "input": "pending/read-symbol.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "intern",
+        "BIOS keyboard"
+      ],
+      "full_suite_cases": [
+        "read-symbol"
+      ]
+    },
+    {
+      "id": "read-list",
+      "input": "pending/read-list.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "GetList",
+        "BIOS keyboard"
+      ],
+      "full_suite_cases": [
+        "read-list"
+      ]
+    },
+    {
+      "id": "read-nested-list",
+      "input": "pending/read-nested-list.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "nested recursion"
+      ],
+      "full_suite_cases": [
+        "read-nested-list"
+      ]
+    },
+    {
+      "id": "read-existing-symbol",
+      "input": "pending/read-existing-symbol.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "existing intern identity"
+      ],
+      "full_suite_cases": [
+        "read-existing-symbol"
+      ]
+    },
+    {
+      "id": "read-new-symbol",
+      "input": "pending/read-new-symbol.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "new intern and frontier"
+      ],
+      "full_suite_cases": [
+        "read-new-name"
+      ]
+    },
+    {
+      "id": "read-whitespace",
+      "input": "pending/read-whitespace.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "token lookahead",
+        "whitespace"
+      ],
+      "full_suite_cases": [
+        "read-whitespace"
+      ]
+    },
+    {
+      "id": "read-delimiter-lookahead",
+      "input": "pending/read-delimiter-lookahead.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "BP cache",
+        "delimiter lookahead"
+      ],
+      "full_suite_cases": [
+        "read-delimiter-cache"
+      ]
+    },
+    {
+      "id": "print-symbol",
+      "input": "pending/print-symbol.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "PRINT",
+        "raw return",
+        "BIOS teletype"
+      ],
+      "full_suite_cases": [
+        "print-symbol"
+      ]
+    },
+    {
+      "id": "print-nil",
+      "input": "pending/print-nil.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "PRINT",
+        "NIL"
+      ],
+      "full_suite_cases": [
+        "print-nil"
+      ]
+    },
+    {
+      "id": "print-list",
+      "input": "pending/print-list.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "PRINT",
+        "proper list"
+      ],
+      "full_suite_cases": [
+        "print-list"
+      ]
+    },
+    {
+      "id": "print-dotted-pair",
+      "input": "pending/print-dotted-pair.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "PRINT",
+        "dotted output"
+      ],
+      "full_suite_cases": [
+        "print-dotted-pair"
+      ]
+    },
+    {
+      "id": "print-newline",
+      "input": "pending/print-newline.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "PRINT",
+        "empty argument list",
+        "CR LF"
+      ],
+      "full_suite_cases": [
+        "print-newline"
+      ]
+    },
+    {
+      "id": "nested-print",
+      "input": "pending/nested-print.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "PRINT",
+        "raw return",
+        "evaluation order"
+      ],
+      "full_suite_cases": [
+        "nested-print"
+      ]
+    },
+    {
+      "id": "print-read",
+      "input": "pending/print-read.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "PRINT",
+        "effects order"
+      ],
+      "full_suite_cases": [
+        "print-read"
+      ]
+    },
+    {
+      "id": "read-print-recursion",
+      "input": "pending/read-print-recursion.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "READ",
+        "PRINT",
+        "recursion"
+      ],
+      "full_suite_cases": [
+        "read-print-recursion"
+      ]
+    },
+    {
+      "id": "raw-car-atom",
+      "input": "pending/raw-car-atom.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "atomic field fetch",
+        "assembly profile distinction"
+      ],
+      "full_suite_cases": [
+        "atomic-car-A"
+      ]
+    },
+    {
+      "id": "raw-cdr-nil",
+      "input": "pending/raw-cdr-nil.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "NIL atomic words",
+        "assembly profile distinction"
+      ],
+      "full_suite_cases": [
+        "atomic-cdr-NIL"
+      ]
+    },
+    {
+      "id": "non-lambda-cell-apply",
+      "input": "pending/non-lambda-cell-apply.lisp",
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "anonymous apply tag handling",
+        "assembly profile distinction"
+      ],
+      "full_suite_cases": [
+        "ignored-lambda-tag"
+      ]
+    },
+    {
+      "id": "noncanonical-builtin-offset",
+      "input": null,
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "builtin interval dispatch",
+        "word offsets"
+      ],
+      "full_suite_cases": [
+        "builtin-interval-0",
+        "builtin-interval-1",
+        "builtin-interval-2",
+        "builtin-interval-3",
+        "builtin-interval-4",
+        "builtin-interval-5",
+        "builtin-interval-6",
+        "builtin-interval-7",
+        "builtin-interval-8",
+        "builtin-interval-9",
+        "builtin-interval-10",
+        "builtin-interval-11",
+        "builtin-interval-13",
+        "builtin-interval-14",
+        "builtin-interval-15",
+        "builtin-interval-16",
+        "builtin-interval-17",
+        "builtin-interval-19",
+        "builtin-interval-20",
+        "builtin-interval-21",
+        "builtin-interval-22",
+        "builtin-interval-24",
+        "builtin-interval-25",
+        "builtin-interval-26",
+        "builtin-interval-27",
+        "builtin-interval-29",
+        "builtin-interval-30",
+        "builtin-interval-31",
+        "builtin-interval-32",
+        "builtin-interval-33",
+        "builtin-interval-35",
+        "builtin-interval-36",
+        "builtin-interval-37",
+        "builtin-interval-38",
+        "builtin-interval-39",
+        "builtin-interval-40",
+        "builtin-interval-41",
+        "builtin-interval-43",
+        "builtin-interval-44",
+        "builtin-interval-45",
+        "builtin-interval-46",
+        "builtin-interval-48",
+        "builtin-interval-49"
+      ]
+    },
+    {
+      "id": "eq-cons-identity-after-gc",
+      "input": null,
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "pointer identity",
+        "GC relocation",
+        "saved values"
+      ],
+      "full_suite_cases": [
+        "gc-aliases-distinguished-by-eq.lisp",
+        "shared-returned-aliases-and-gc.lisp"
+      ]
+    },
+    {
+      "id": "evcon-current-heap-reread",
+      "input": null,
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "Evcon current heap reread",
+        "source code stability"
+      ],
+      "full_suite_cases": [
+        "evcon-current-clause-reread",
+        "evcon-current-tail-reread"
+      ]
+    },
+    {
+      "id": "evlis-saved-tail",
+      "input": null,
+      "expected": null,
+      "status": "tested-full-suite-rule-coverage-not-proved",
+      "features": [
+        "Evlis saved tail",
+        "source code stability"
+      ],
+      "full_suite_cases": [
+        "evlis-saved-tail"
+      ]
+    }
+  ],
+  "full_suite": {
+    "status": "passed-tested-not-proved",
+    "case_count": 128,
+    "auxiliary_flag_modes": [
+      false,
+      true
+    ],
+    "cases": [
+      "atom-list.lisp",
+      "atom-nil.lisp",
+      "branch-false-then-true.lisp",
+      "branch-short-circuit.lisp",
+      "car.lisp",
+      "cdr.lisp",
+      "cons.lisp",
+      "eq-different.lisp",
+      "eq-distinct-quoted-lists.lisp",
+      "eq-fresh-cells.lisp",
+      "eq-symbol.lisp",
+      "free-variable-dynamic-lookup.lisp",
+      "function-parameter.lisp",
+      "gc-aliases-distinguished-by-eq.lisp",
+      "mutual-recursion.lisp",
+      "nil.lisp",
+      "numeric-symbol.lisp",
+      "old-quoted-aliases-keep-identity.lisp",
+      "parameter-order.lisp",
+      "quoted-nested-list.lisp",
+      "recursive-first-atom.lisp",
+      "recursive-list-copy.lisp",
+      "shared-argument-identity.lisp",
+      "shared-returned-aliases-and-gc.lisp",
+      "symbol-quote.lisp",
+      "variable-shadow-and-restore.lisp",
+      "zero-parameter-function.lisp",
+      "anonymous-lambda",
+      "canonical-function-wrapper",
+      "function-as-argument",
+      "returned-function",
+      "constructed-function",
+      "function-name-shadowing",
+      "duplicate-parameter-binding",
+      "print-symbol",
+      "print-nil",
+      "print-list",
+      "print-dotted-pair",
+      "print-newline",
+      "nested-print",
+      "read-symbol",
+      "read-numeric-symbol",
+      "read-list",
+      "read-nested-list",
+      "read-existing-symbol",
+      "read-two-symbols",
+      "print-read",
+      "atomic-car-A",
+      "atomic-cdr-NIL",
+      "ignored-lambda-tag",
+      "extra-argument-effect",
+      "extra-primitive-argument-effect",
+      "conditional-effects-and-short-circuit",
+      "reader-case-sensitive",
+      "builtin-interval-0",
+      "builtin-interval-1",
+      "builtin-interval-2",
+      "builtin-interval-3",
+      "builtin-interval-4",
+      "builtin-interval-5",
+      "builtin-interval-6",
+      "builtin-interval-7",
+      "builtin-interval-8",
+      "builtin-interval-9",
+      "builtin-interval-10",
+      "builtin-interval-11",
+      "builtin-interval-13",
+      "builtin-interval-14",
+      "builtin-interval-15",
+      "builtin-interval-16",
+      "builtin-interval-17",
+      "builtin-interval-19",
+      "builtin-interval-20",
+      "builtin-interval-21",
+      "builtin-interval-22",
+      "builtin-interval-24",
+      "builtin-interval-25",
+      "builtin-interval-26",
+      "builtin-interval-27",
+      "builtin-interval-29",
+      "builtin-interval-30",
+      "builtin-interval-31",
+      "builtin-interval-32",
+      "builtin-interval-33",
+      "builtin-interval-35",
+      "builtin-interval-36",
+      "builtin-interval-37",
+      "builtin-interval-38",
+      "builtin-interval-39",
+      "builtin-interval-40",
+      "builtin-interval-41",
+      "builtin-interval-43",
+      "builtin-interval-44",
+      "builtin-interval-45",
+      "builtin-interval-46",
+      "builtin-interval-48",
+      "builtin-interval-49",
+      "evlis-saved-tail",
+      "evcon-current-clause-reread",
+      "evcon-current-tail-reread",
+      "read-new-name",
+      "read-whitespace",
+      "read-delimiter-cache",
+      "source-case-sensitive",
+      "source-lowercase-symbol",
+      "dot-is-symbol",
+      "semicolon-is-symbol",
+      "double-quote-is-symbol",
+      "apostrophe-is-symbol",
+      "metacircular-evaluator",
+      "read-print-recursion",
+      "quote-no-arguments-raw",
+      "atom-no-arguments-raw",
+      "car-no-arguments-raw",
+      "cdr-no-arguments-raw",
+      "eq-no-arguments-raw",
+      "operator-is-not-evaluated",
+      "read-extra-argument-effects",
+      "read-repeated-intern",
+      "read-dynamic-function-body",
+      "builtin-binding-does-not-override",
+      "builtin-symbol-variable-lookup",
+      "nil-binding-does-not-override",
+      "t-symbol-variable-lookup",
+      "quote-ignores-extra-expressions",
+      "cond-ignores-extra-clause-expressions",
+      "program-duplicate-names-last-wins",
+      "changed-expression-header-fallback"
+    ],
+    "counting": "128 unique cases; 256 model checks. Initial 104 checks overlap and are not added.",
+    "job": "full-build-r15",
+    "tested_repo_head": "3eaf8353c9c8e96e65750b9e1827dd56ad93fb65",
+    "model_checks_passed": 256,
+    "independent_cases_passed": 128
+  }
+}
