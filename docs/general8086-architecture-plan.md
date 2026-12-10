@@ -173,3 +173,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current DecimalASCIIUniversal: [sealed real-module evidence](../evidence/general8086-decimalasciiuniversal-r7-sealed.json), source `21c8d296de7c94c0ec88e70c4edd854020269ab2ce253b4337a6d4120f4d1420`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current DecimalASCIIArithmetic: [sealed real-module evidence](../evidence/general8086-decimalasciiarithmetic-r7-sealed.json), source `7de50886f219d7f3a569c615a54948a04a75186cada1722edd83c7caa82f0f22`, 15 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current DecimalASCIIUniqueness: [sealed real-module evidence](../evidence/general8086-decimalasciiuniqueness-r7-sealed.json), source `19e0a4a804b2bea329f3bc553bd8ff67bbc32cbfc077b59e553500657ea013fb`, 9 requested audits. This qualifies the exact current module; full architecture remains open.
