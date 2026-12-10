@@ -163,3 +163,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current StosWordDispatch: [sealed real-module evidence](../evidence/general8086-stosworddispatch-r7-sealed.json), source `90cbdb6daf597176691e8429e4d8a0c97c7da399f7ecbe9ad6ac70ce5213ed62`, 8 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current PrefixSourceSoundness: [sealed real-module evidence](../evidence/general8086-prefixsourcesoundness-r7-sealed.json), source `36383c2b4714b2230fc210b87dcf3e904bc3936ba9d319f5097218fe6412f872`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current MovWordAbort: [sealed real-module evidence](../evidence/general8086-movwordabort-r7-sealed.json), source `c8ec105c2135788a7277ad96bc911ff8894e112d046cf399740e970646f27ea3`, 19 requested audits. This qualifies the exact current module; full architecture remains open.
