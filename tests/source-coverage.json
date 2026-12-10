@@ -1,0 +1,15 @@
+{
+  "scope": "Finite execution coverage of every Eval/Evlis/Evcon/Apply, binding, car-first collector, reader, intern and printer rule family in the pinned assembly profile. This is not a proof or exhaustive enumeration of all programs.",
+  "models": ["SectorLisp.AssemblyConcreteEval", "SectorLisp.AsmBinding", "SectorLisp.AssemblyCarFirstGc", "SectorLisp.AssemblyRead", "SectorLisp.AssemblyPrint"],
+  "required_hits": [
+    "eval.nil", "eval.symbol", "eval.quote", "eval.cond", "eval.application",
+    "evlis.nil", "evlis.cons", "evcon.selected", "evcon.skipped",
+    "apply.anonymous", "apply.resolve", "apply.eq", "apply.cons", "apply.atom",
+    "apply.car", "apply.cdr", "apply.read", "apply.print",
+    "assoc.found", "assoc.skip", "pairlis.nil", "pairlis.cons",
+    "gc.atom", "gc.old", "gc.copy",
+    "scan.space", "scan.join", "scan.stop", "read.atom", "read.list", "read.close", "read.cons",
+    "intern.existing", "intern.new", "print.atom", "print.proper", "print.cons", "print.dotted", "put.cr", "put.plain"
+  ],
+  "additional_checks": ["case-sensitive ASCII and numeric atoms", "all builtin dispatch intervals", "malformed source and EOF", "explicit unbound/no-clause terminals", "heap/atom/fuel limits", "duplicate bindings and unused-argument effects", "saved Evlis tail and post-predicate Evcon rereads", "raw atomic fields and PRINT returns", "GC sharing identity and recursion", "metacircular evaluation", "persistent names with fresh heap/scratch each REPL round", "live stdin and immediate PRINT/prompt flushing"]
+}

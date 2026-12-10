@@ -27,6 +27,7 @@ structure State where
   keys : List Nat := []
   output : List Nat := []
   events : List Event := []
+  rules : List String := []
   mutations : List Mutation := []
   fuel : Nat := 1000000
   steps : Nat := 0
@@ -58,6 +59,9 @@ def tick [Monad m] : Run m Unit := do
   if st.fuel == 0 then throw "evaluation fuel exhausted"
   set {st with fuel := st.fuel-1,steps := st.steps+1}
 
+def hit [Monad m] (rule : String) : Run m Unit :=
+  modify fun st => if st.rules.contains rule then st else {st with rules := rule::st.rules}
+
 def liftResult [Monad m] (result : Except String α) : Run m α :=
   match result with | .ok value => pure value | .error error => throw error
 
@@ -84,14 +88,17 @@ def appendName [Monad m] (name : String) (reader : Bool := false) : Run m Ptr :=
   let length := name.toUTF8.size+1
   let found := st.records.find? (fun record => record.2 == name)
   if reader then modify fun st => {st with cache := length}
-  if let some (offset,_) := found then return .atom offset
+  if let some (offset,_) := found then hit "intern.existing"; return .atom offset
+  hit "intern.new"
   if st.finish+length > st.atomLimit || st.finish+length > st.atoms.size then
     throw "atom storage exhausted"
   let mut atoms := st.atoms
   for (c,index) in name.toList.zipIdx do atoms := atoms.set! (st.finish+index) c.toNat
   atoms := atoms.set! (st.finish+name.toUTF8.size) 0
-  modify fun current => {current with atoms := atoms,
-    records := current.records ++ [(st.finish,name)],finish := st.finish+length}
+  modify fun current => {current with
+    atoms := atoms
+    records := current.records ++ [(st.finish,name)]
+    finish := st.finish+length}
   return .atom st.finish
 
 def initialRecords : List (Nat × String) :=
@@ -120,6 +127,7 @@ def emitByte [Monad m] (console : Console m) (byte : Nat) : Run m Unit := do
   emitEvent (.teletype byte 0 2)
 
 def emitCharacter [Monad m] (console : Console m) (byte : Nat) : Run m Unit := do
+  hit (if byte == 13 then "put.cr" else "put.plain")
   emitByte console byte
   if byte == 13 then emitByte console 10
 
@@ -141,19 +149,22 @@ partial def scanToken [Monad m] (console : Console m) (token : List Nat := []) :
   let token := if old > 32 then token ++ [old] else token
   let key ← readKey console
   modify fun st => {st with pending := key}
-  if key ≤ 32 || (key > 41 && old > 41) then scanToken console token else
+  if old ≤ 32 then hit "scan.space"; scanToken console token
+  else if key > 41 && old > 41 then hit "scan.join"; scanToken console token else
+    hit "scan.stop"
     if token.isEmpty then throw "empty reader token" else return token
 
 mutual
   partial def readObject [Monad m] (console : Console m) (token : List Nat) : Run m Ptr := do
     tick
-    if token == [40] then readList console
-    else appendName (String.ofList (token.map Char.ofNat)) true
+    if token == [40] then hit "read.list"; readList console
+    else hit "read.atom"; appendName (String.ofList (token.map Char.ofNat)) true
 
   partial def readList [Monad m] (console : Console m) : Run m Ptr := do
     tick
     let token ← scanToken console
-    if token == [41] then return .atom 0
+    if token == [41] then hit "read.close"; return .atom 0
+    hit "read.cons"
     let head ← readObject console token
     let tail ← readList console
     allocate head tail
@@ -185,7 +196,7 @@ mutual
       (registers : PrintRegisters) : Run m PrintRegisters := do
     tick
     match p with
-    | .atom offset => printName console offset registers
+    | .atom offset => hit "print.atom"; printName console offset registers
     | .cell address => printList console address 40 registers
 
   partial def printList [Monad m] (console : Console m) (address marker : Nat)
@@ -194,9 +205,10 @@ mutual
     let (head,savedTail) ← fetch (.cell address)
     let middle ← printObject console head (← putCharacter console registers marker)
     match savedTail with
-    | .cell tail => printList console tail 32 middle
-    | .atom 0 => putCharacter console middle 41
+    | .cell tail => hit "print.cons"; printList console tail 32 middle
+    | .atom 0 => hit "print.proper"; putCharacter console middle 41
     | tail =>
+      hit "print.dotted"
       let tailOut ← printObject console tail (← putCharacter console middle 249)
       putCharacter console tailOut 41
 end
@@ -208,11 +220,12 @@ partial def assoc [Monad m] (name environment : Ptr) : Run m Ptr := do
   let (binding,tail) ← fetch environment
   let .cell _ := binding | throw "invalid binding"
   let (key,value) ← fetch binding
-  if key = name then return value else assoc name tail
+  if key = name then hit "assoc.found"; return value else hit "assoc.skip"; assoc name tail
 
 partial def pairlis [Monad m] (parameters values environment : Ptr) : Run m Ptr := do
   tick
-  if parameters = .atom 0 then return environment
+  if parameters = .atom 0 then hit "pairlis.nil"; return environment
+  hit "pairlis.cons"
   let .cell _ := parameters | throw "invalid parameter list"
   let .cell _ := values | throw "insufficient argument list"
   let (name,parameters) ← fetch parameters
@@ -225,9 +238,10 @@ partial def pairlis [Monad m] (parameters values environment : Ptr) : Run m Ptr 
 partial def copy [Monad m] (source : Array Cell) (mark base : Nat) (p : Ptr) : Run m Ptr := do
   tick
   match p with
-  | .atom _ => return p
+  | .atom _ => hit "gc.atom"; return p
   | .cell address =>
-    if address < mark then return p
+    if address < mark then hit "gc.old"; return p
+    hit "gc.copy"
     let some (head,tail) := source[address]? | throw "invalid GC source pointer"
     let head ← copy source mark base head
     let tail ← copy source mark base tail
@@ -246,12 +260,13 @@ mutual
   partial def eval [Monad m] (console : Console m) (expression environment : Ptr) : Run m Ptr := do
     tick
     match expression with
-    | .atom 0 => return .atom 0
-    | .atom _ => assoc expression environment
+    | .atom 0 => hit "eval.nil"; return .atom 0
+    | .atom _ => hit "eval.symbol"; assoc expression environment
     | .cell _ =>
       let (function,arguments) ← fetch expression
-      if function = .atom 12 then return (← fetch arguments).1
-      if function = .atom 18 then return ← evcon console arguments environment
+      if function = .atom 12 then hit "eval.quote"; return (← fetch arguments).1
+      if function = .atom 18 then hit "eval.cond"; return ← evcon console arguments environment
+      hit "eval.application"
       let mark := (← get).heap.size
       let values ← evlis console arguments environment
       let result ← apply console function values environment
@@ -259,7 +274,8 @@ mutual
 
   partial def evlis [Monad m] (console : Console m) (arguments environment : Ptr) : Run m Ptr := do
     tick
-    if arguments = .atom 0 then return .atom 0
+    if arguments = .atom 0 then hit "evlis.nil"; return .atom 0
+    hit "evlis.cons"
     let (expression,savedTail) ← fetch arguments
     let value ← eval console expression environment
     let values ← evlis console savedTail environment
@@ -272,7 +288,8 @@ mutual
     let (test,_) ← fetch clause
     let predicate ← eval console test environment
     let (currentClause,currentTail) ← fetch clauses
-    if predicate = .atom 0 then evcon console currentTail environment else
+    if predicate = .atom 0 then hit "evcon.skipped"; evcon console currentTail environment else
+      hit "evcon.selected"
       let (_,bodyTail) ← fetch currentClause
       eval console (← fetch bodyTail).1 environment
 
@@ -280,26 +297,30 @@ mutual
     tick
     match function with
     | .cell _ =>
+      hit "apply.anonymous"
       let (_,functionTail) ← fetch function
       let (parameters,_) ← fetch functionTail
       let extended ← pairlis parameters arguments environment
       let (_,bodyTail) ← fetch functionTail
       eval console (← fetch bodyTail).1 extended
     | .atom symbol =>
-      if symbol > 50 then return ← apply console (← assoc function environment) arguments environment
+      if symbol > 50 then hit "apply.resolve"; return ← apply console (← assoc function environment) arguments environment
       let (p,tail) ← fetch arguments
-      if symbol == 50 then return match p with | .atom _ => .atom 4 | .cell _ => .atom 0
-      if symbol == 23 then return ← readValue console
+      if symbol == 50 then hit "apply.atom"; return match p with | .atom _ => .atom 4 | .cell _ => .atom 0
+      if symbol == 23 then hit "apply.read"; return ← readValue console
       if symbol == 28 then
+        hit "apply.print"
         let registers : PrintRegisters := ⟨28,pointerWord environment%65536⟩
         let registers ← if arguments = .atom 0 then putCharacter console registers 13 else pure registers
         let output ← printObject console p registers
         liftResult (decodeWord output.ax)
-      else if symbol == 34 then return (← fetch p).1
-      else if symbol < 42 then return (← fetch p).2
+      else if symbol == 34 then hit "apply.car"; return (← fetch p).1
+      else if symbol < 42 then hit "apply.cdr"; return (← fetch p).2
       else
         let (q,_) ← fetch tail
-        if symbol == 42 then allocate p q else return if p = q then .atom 4 else .atom 0
+        if symbol == 42 then hit "apply.cons"; allocate p q else
+          hit "apply.eq"
+          return if p = q then .atom 4 else .atom 0
 end
 
 partial def render (st : State) (p : Ptr) (fuel : Nat := 4096) : Except String String := do

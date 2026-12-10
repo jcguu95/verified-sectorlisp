@@ -72,10 +72,11 @@ def prepare (text : String) (state : State := initialState) : Except String (Ptr
   let (form,rest) ← parseOne (tokens.length+1) tokens
   if !rest.isEmpty then throw "expected one source expression"
   let form ← canonical form
-  let fresh := {state with heap := #[],keys := [],output := [],events := [],mutations := [],
+  let fresh := {state with
+    heap := #[],keys := [],output := [],events := [],rules := [],mutations := []
     cache := 0,pending := 0,fuel := 1000000,steps := 0}
   let (result,state) := (materialize (tokens.length+4096) form).run fresh
   let root ← result
-  return (root,{state with fuel := 1000000,steps := 0})
+  return (root,{state with fuel := 1000000,steps := 0,rules := []})
 
 end SectorLisp.Interpreter

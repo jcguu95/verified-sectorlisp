@@ -62,7 +62,8 @@ partial def loop (input : Input) (output errors : IO.FS.Stream) (state : State) 
       | .error e => errors.putStrLn s!"evaluation error: {e}"; errors.flush
       -- Completed Intern operations persist even if evaluation later fails.
       -- Cons cells, bindings, BP/token lookahead and diagnostic history reset.
-      loop input output errors {final with heap := #[],keys := [],output := [],events := [],mutations := [],
+      loop input output errors {final with
+        heap := #[],keys := [],output := [],events := [],mutations := [],rules := []
         cache := 0,pending := 0,fuel := 1000000,steps := 0}
 
 def repl : IO Unit := do

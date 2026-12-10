@@ -80,7 +80,7 @@ def snapshot (result : Except String Ptr) (st : State) (wantRender : Bool) : Jso
     ("ax",toJson (result.toOption.map pointerWord)),("cx",toJson (32768+4*st.heap.size)),
     ("bp",toJson st.cache),("heap",toJson (heapBytes st)),("data",toJson (st.atoms.toList.take 4096)),
     ("events",toJson (st.events.map eventJson)),("keys",toJson st.keys),("output",toJson st.output),
-    ("steps",toJson st.steps),("finish",toJson st.finish),
+    ("steps",toJson st.steps),("finish",toJson st.finish),("rules",toJson st.rules),
     ("render",toJson (if wantRender then result.toOption.bind (fun p => (render st p).toOption) else none))]
 
 def runFixture (fixture : Fixture) : Except String Json := do

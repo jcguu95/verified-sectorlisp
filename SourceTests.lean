@@ -49,4 +49,39 @@ def main : IO Unit := do
   let text := "(QUOTE ("++String.intercalate " " (List.replicate 200 "A")++"))"
   let (_,large) ← match prepare text with | .ok v => pure v | .error e => throw (IO.userError e)
   assertThat "no sector size restriction" (4*large.heap.size > 512)
+  let old : Cell := (.atom 4,.atom 0)
+  let shared : Cell := (.atom 478,.atom 0)
+  let st := {initialState with heap := #[old,shared,(.cell 1,.cell 1)]}
+  let (result,copied) := (collect (m := Id) 1 (.cell 2)).run st
+  assertThat "car-first GC duplicates new shared cells"
+    (result == .ok (.cell 3) && copied.heap == #[old,shared,shared,(.cell 1,.cell 2)])
+  let (result,kept) := (collect (m := Id) 1 (.cell 0)).run st
+  assertThat "GC retains old pointer identity and drops scratch"
+    (result == .ok (.cell 0) && kept.heap == #[old])
+  let cyclic := {initialState with heap := #[(.cell 0,.atom 0)],fuel := 30}
+  let (result,_) := (collect (m := Id) 0 (.cell 0)).run cyclic
+  assertThat "cyclic GC terminates with explicit fuel error" (result == .error "evaluation fuel exhausted")
+  let (result,_) := (printObject silent (.cell 0) ⟨28,0⟩).run cyclic
+  assertThat "cyclic printer terminates with explicit fuel error" (result.isError)
+  let (root,initial) ← match setup {name := "partial",expression := "(CONS (READ) (READ))",input := "NEW "} with
+    | .ok v => pure v | .error e => throw (IO.userError e)
+  let (result,partialState) := (eval silent root (.atom 0)).run initial
+  assertThat "EOF retains completed intern and ordered output"
+    (result == .error "EOF during READ" && partialState.records.any (fun r => r.2 == "NEW") &&
+      partialState.output == [78,69,87,32])
+  let (root,initial) ← match setup {name := "limit",expression := "(READ)",input := "NEW "} with
+    | .ok v => pure v | .error e => throw (IO.userError e)
+  let (result,_) := (eval silent root (.atom 0)).run {initial with atomLimit := initial.finish}
+  assertThat "READ atom storage limit" (result == .error "atom storage exhausted")
+  assertThat "raw pointer word rejects unaligned cells" ((decodeWord 32769).isError)
+  assertThat "raw pointer word supports every aligned cell" (decodeWord 32772 == .ok (.cell 1))
+  assertThat "invalid heap fetch is explicit" ((fetchState initialState (.cell 100)).isError)
+  assertThat "invalid atom field fetch is explicit" ((fetchState initialState (.atom 32767)).isError)
+  let (_,state3) ← match run "(QUOTE OTHER)" state2 with | .ok v => pure v | .error e => throw (IO.userError e)
+  assertThat "new rounds append atom table without duplicating names"
+    (state3.finish > state2.finish && state3.records.countP (fun r => r.2 == "PERSISTENT") == 1)
+  let (root,initial) ← match prepare "(PROGRAM ((F () (F))) (F))" with
+    | .ok v => pure v | .error e => throw (IO.userError e)
+  let (result,_) := (eval silent root (.atom 0)).run {initial with fuel := 200}
+  assertThat "recursive program fuel exhaustion" (result == .error "evaluation fuel exhausted")
   IO.println "ALL SOURCE UNIT TESTS PASSED"
