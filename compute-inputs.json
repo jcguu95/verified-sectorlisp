@@ -2044,7 +2044,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/MandatoryRequestSampling.olean": "97d450dfc86cc0ee03cfa82823dab489aea55423d9c4d435f259381f7d9d1797",
     ".lake/build/lib/lean/SectorLisp/Intel8086/RequestObservation.olean": "3c90335b624c79d92c75599c207dca6e52cb84f0cde38bb3480d2a03b0511c56",
     ".lake/build/lib/lean/SectorLisp/Intel8086/RequestEpochInput.olean": "34a312d1522727381e2f256443be0e4d3451965081063b8a376b053f32ec81e5",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/MovWordCorrespondence.olean": "9e1d8dfb570d607db6280921f22df526e7e2a4ad3fc0204405c479cd19d22351"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/MovWordCorrespondence.olean": "9e1d8dfb570d607db6280921f22df526e7e2a4ad3fc0204405c479cd19d22351",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/MovWordReceipt.olean": "575da1fef092e735570b5d9abba455a638a1c9ca8989a81c1033d93652e0a5b7"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
