@@ -59,3 +59,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current RegisterTransfer: [sealed real-module evidence](../evidence/general8086-registertransfer-r5-sealed.json), source `b72375e8b394ad6a325cff2246cb0809f48e30fb4285f29e4ac851fd200709d8`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current StackBus: [sealed real-module evidence](../evidence/general8086-stackbus-r5-sealed.json), source `2baa3bc93a50ccace9b5ce82bf24f5dac53698c9e324b842168a45e0dc1f4024`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current CallBus: [sealed real-module evidence](../evidence/general8086-callbus-r5-sealed.json), source `0fed3b5ea81561a0f46e1b43881f8a5f67d1ebdbc5b82bd62156b355c9c2701e`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
