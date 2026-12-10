@@ -2025,7 +2025,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/RepeatControl.olean": "e0cc3cfe365af31393e4d210f353633b1b353d4e1ef4adbab18f4d990b0e463c",
     ".lake/build/lib/lean/SectorLisp/Intel8086/RunControl.olean": "b6a5417e835035b2131309025e3f4e2ab5951c7d05611cc4227dfb147862a401",
     ".lake/build/lib/lean/SectorLisp/Intel8086/TimingReferenceData.olean": "027f56cf603fecddd4fba5d633f5ae52931e3ce4324a98516da402dce52e073a",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/TimingEncodedLookup.olean": "3c60295585b84080eb88f1d4711de496fac28205cc6cdb6bba413d1805501243"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/TimingEncodedLookup.olean": "3c60295585b84080eb88f1d4711de496fac28205cc6cdb6bba413d1805501243",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/StosWordAbort.olean": "627f0cb2f7759d7abdeeeb228f0390f5c95628c29d465b3c70d1a07652320e9f"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
