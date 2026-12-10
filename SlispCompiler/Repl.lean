@@ -63,6 +63,7 @@ def symbolsAfter (image : Image) (st : State) : Except String SymbolTable := do
   let mut records := Full.initialSymbols.records.filter (fun p => p.1 < 471)
   let mut offset := 471
   for _ in List.range image.layout.symbolLimit do
+    if offset == image.layout.symbolLimit then return {records := records,next := offset}
     if offset ≥ image.layout.symbolLimit then throw "unterminated symbol table"
     let byte := st.memory (physical (st.segments .ds) (BitVec.ofNat 16 offset))
     if byte == 0 then return {records := records,next := offset}
