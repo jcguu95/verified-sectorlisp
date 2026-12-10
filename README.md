@@ -33,6 +33,13 @@ Comparisons cover raw result words, live heap, atom data, reader cache, remainin
 input, ordered keyboard/printing events and output bytes. The compiler and
 Lean 8086 simulator are not used to prepare or execute these tests.
 
+remote host job **`source-interpreter-r6` passed** at revision **`7d47349`**: all 128
+full fixtures, 636 generated cases, 16 reader boundaries, 41 unit tests,
+40 required semantic branches and 24 CLI/interactive tests passed. The latter
+include a session with stdin kept open. The long-name cache regression checks
+Intern's raw byte lengths. These are finite tests, not a correctness proof.
+See [collected evidence](evidence/README.md) and the source verification record.
+
 Inside an remote host detached job, individual entry commands are:
 
 ```sh
