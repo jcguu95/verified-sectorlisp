@@ -1,6 +1,13 @@
 name = "sLispCompiler"
 version = "0.1.0"
-defaultTargets = ["SlispCompiler"]
+defaultTargets = ["SlispInterpreter"]
+
+[[lean_lib]]
+name = "SlispInterpreter"
+
+[[lean_exe]]
+name = "sectorlisp"
+root = "SourceMain"
 
 [[lean_lib]]
 name = "SectorLisp"

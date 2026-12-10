@@ -99,11 +99,15 @@ def writeJson (path : System.FilePath) (value : Json) : IO Unit :=
 
 def batch (requests : System.FilePath) (out : System.FilePath) : IO Unit := do
   let fixtures : List Fixture ← readJson requests
+  let mut seen : List String := []
+  for fixture in fixtures do
+    if seen.contains fixture.name then throw (IO.userError "duplicate batch name")
+    unless !fixture.name.isEmpty && fixture.name.toList.all (fun c => c.isAlphanum || c == '-' || c == '_') do
+      throw (IO.userError "unsafe batch name")
+    seen := fixture.name::seen
   IO.FS.createDirAll out
   let mut count := 0
   for fixture in fixtures do
-    unless !fixture.name.isEmpty && fixture.name.toList.all (fun c => c.isAlphanum || c == '-' || c == '_') do
-      throw (IO.userError "unsafe batch name")
     match runFixture fixture with
     | .ok json => writeJson (out / (fixture.name++".json")) json
     | .error e => throw (IO.userError s!"{fixture.name}: {e}")

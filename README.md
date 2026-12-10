@@ -1,12 +1,58 @@
 # sLispCompiler
 
-A Lean compiler from Sector Lisp to 16-bit 8086 machine code. All Lean builds
-and executions run on remote host. The unchanged dependency snapshot is recorded in
-`model-pins.json`; compiler correctness has not been proved.
+A direct Sector Lisp interpreter in Lean, alongside the earlier compiler to
+16-bit 8086 machine code. All Lean builds and executions run on remote host. The unchanged
+dependency snapshot is recorded in `model-pins.json`. Tests are not proofs.
 
 The 8086 simulator experiment is [archived](docs/archived-8086-simulator.md)
 while its semantics are extended elsewhere. The current task is a direct
 Sector Lisp interpreter in Lean, independent of compiler and CPU execution.
+
+## Direct Sector Lisp interpreter
+
+`SlispInterpreter/Core.lean` evaluates source expressions directly through
+Eval/Evlis/Evcon/Apply, dynamic bindings, car-first GC, READ and PRINT.
+`SourceMain.lean` is its public entry. It has no compiler or CPU simulator in
+the execution path and no 512-byte size requirement. Lake's default target is
+`SlispInterpreter`; the executable is `sectorlisp`.
+
+Run the complete interpreter acceptance suite from the local repository with
+a fresh remote host job ID:
+
+```sh
+python3 scripts/sync-run.py sectorlisp-source-validation-01 --source-only
+```
+
+This builds only the direct interpreter's import closure, runs source unit
+tests, evaluates 128 full-language fixtures and 636 seeded generated cases
+(502 distinct source/input pairs), then compares them with the pinned original
+Sector Lisp binary executed in **Unicorn 2.1.4, 16-bit mode**. It also tests the
+actual command-line entry and a live session with stdin kept open.
+Every required semantic branch in `tests/source-coverage.json` must execute.
+Comparisons cover raw result words, live heap, atom data, reader cache, remaining
+input, ordered keyboard/printing events and output bytes. The compiler and
+Lean 8086 simulator are not used to prepare or execute these tests.
+
+Inside an remote host detached job, individual entry commands are:
+
+```sh
+./scripts/lean --run SourceMain.lean --eval '(CONS (QUOTE A) (QUOTE B))'
+./scripts/lean --run SourceMain.lean --fixture FIXTURE.json
+./scripts/lean --run SourceMain.lean --batch REQUESTS.json OUTPUT_DIRECTORY
+```
+
+With no arguments, `SourceMain.lean` opens a REPL. Commands may span lines;
+program READ shares stdin and PRINT emits bytes immediately. Names persist,
+while each command starts with a fresh heap and empty dynamic environment.
+ASCII tokens are case-sensitive; numbers and punctuation are atoms. Use
+`(QUOTE A)`, with no string, comment or apostrophe shorthand. PRINT preserves
+the assembly profile's raw return value: `(PRINT (QUOTE EQ))` emits `EQ` and
+returns raw atom word 3584, displayed as `#<raw 3584>`.
+
+See [the direct interpreter contract and verification workflow](docs/sectorlisp-interpreter.md)
+for the semantic domain, independent-oracle construction, API, host error
+policies, exact commands and evidence. Earlier compiler and CPU checks below
+describe the archived work and do not establish direct interpreter correctness.
 
 ## Reproduce the independent emulator checks
 

@@ -6,6 +6,9 @@ def assertThat (label : String) (ok : Bool) : IO Unit := do
   unless ok do throw (IO.userError label)
   IO.println s!"PASS source unit {label}"
 
+def errorIs (result : Except String α) (expected : String) : Bool :=
+  match result with | .error e => e == expected | .ok _ => false
+
 def run (text : String) (state : State := initialState) : Except String (Ptr × State) := do
   let (root,state) ← prepare text state
   let (result,state) := (eval silent root (.atom 0)).run state
@@ -17,7 +20,7 @@ def main : IO Unit := do
   assertThat "ASCII token boundaries and literal punctuation"
     (tokens == ["(","QUOTE","(","a","A","123",".",";","\"","'","!",")",")"])
   for text in ["", "(", ")", "(QUOTE A) (QUOTE B)", "(QUOTE 雪)", "(PROGRAM ((F ())) NIL)"] do
-    assertThat s!"reject malformed input {text}" (prepare text |>.isError)
+    assertThat s!"reject malformed input {text}" ((prepare text).toOption.isNone)
   for (text,expected) in [
     ("NIL","NIL"),("()","NIL"),("(QUOTE T)","T"),
     ("(QUOTE (a A 123 . ;))","(a . (A . (123 . (. . (; . NIL)))))"),
@@ -35,10 +38,10 @@ def main : IO Unit := do
       (match result with | .error e => e == error | _ => false))
   let (root,st) ← match prepare "(CONS (QUOTE A) (QUOTE B))" with | .ok v => pure v | .error e => throw (IO.userError e)
   let (result,_) := (eval silent root (.atom 0)).run {st with fuel := 2}
-  assertThat "bounded evaluation fuel" (result == .error "evaluation fuel exhausted")
+  assertThat "bounded evaluation fuel" (errorIs result "evaluation fuel exhausted")
   let (result,_) := (eval silent root (.atom 0)).run {st with heapLimit := st.heap.size}
-  assertThat "heap capacity" (result == .error "heap capacity exhausted")
-  assertThat "atom capacity" ((prepare "(QUOTE LONG)" {initialState with atomLimit := 478}).isError)
+  assertThat "heap capacity" (errorIs result "heap capacity exhausted")
+  assertThat "atom capacity" ((prepare "(QUOTE LONG)" {initialState with atomLimit := 478}).toOption.isNone)
   let (first,state) ← match run "(QUOTE PERSISTENT)" with | .ok v => pure v | .error e => throw (IO.userError e)
   let (second,state2) ← match run "(QUOTE PERSISTENT)" state with | .ok v => pure v | .error e => throw (IO.userError e)
   assertThat "symbol identity persists across rounds" (first == second && state.finish == state2.finish)
@@ -54,34 +57,34 @@ def main : IO Unit := do
   let st := {initialState with heap := #[old,shared,(.cell 1,.cell 1)]}
   let (result,copied) := (collect (m := Id) 1 (.cell 2)).run st
   assertThat "car-first GC duplicates new shared cells"
-    (result == .ok (.cell 3) && copied.heap == #[old,shared,shared,(.cell 1,.cell 2)])
+    (result.toOption == some (.cell 3) && copied.heap == #[old,shared,shared,(.cell 1,.cell 2)])
   let (result,kept) := (collect (m := Id) 1 (.cell 0)).run st
   assertThat "GC retains old pointer identity and drops scratch"
-    (result == .ok (.cell 0) && kept.heap == #[old])
+    (result.toOption == some (.cell 0) && kept.heap == #[old])
   let cyclic := {initialState with heap := #[(.cell 0,.atom 0)],fuel := 30}
   let (result,_) := (collect (m := Id) 0 (.cell 0)).run cyclic
-  assertThat "cyclic GC terminates with explicit fuel error" (result == .error "evaluation fuel exhausted")
+  assertThat "cyclic GC terminates with explicit fuel error" (errorIs result "evaluation fuel exhausted")
   let (result,_) := (printObject silent (.cell 0) ⟨28,0⟩).run cyclic
-  assertThat "cyclic printer terminates with explicit fuel error" (result.isError)
+  assertThat "cyclic printer terminates with explicit fuel error" (errorIs result "evaluation fuel exhausted")
   let (root,initial) ← match setup {name := "partial",expression := "(CONS (READ) (READ))",input := "NEW "} with
     | .ok v => pure v | .error e => throw (IO.userError e)
   let (result,partialState) := (eval silent root (.atom 0)).run initial
   assertThat "EOF retains completed intern and ordered output"
-    (result == .error "EOF during READ" && partialState.records.any (fun r => r.2 == "NEW") &&
+    (errorIs result "EOF during READ" && partialState.records.any (fun r => r.2 == "NEW") &&
       partialState.output == [78,69,87,32])
   let (root,initial) ← match setup {name := "limit",expression := "(READ)",input := "NEW "} with
     | .ok v => pure v | .error e => throw (IO.userError e)
   let (result,_) := (eval silent root (.atom 0)).run {initial with atomLimit := initial.finish}
-  assertThat "READ atom storage limit" (result == .error "atom storage exhausted")
-  assertThat "raw pointer word rejects unaligned cells" ((decodeWord 32769).isError)
-  assertThat "raw pointer word supports every aligned cell" (decodeWord 32772 == .ok (.cell 1))
-  assertThat "invalid heap fetch is explicit" ((fetchState initialState (.cell 100)).isError)
-  assertThat "invalid atom field fetch is explicit" ((fetchState initialState (.atom 32767)).isError)
+  assertThat "READ atom storage limit" (errorIs result "atom storage exhausted")
+  assertThat "raw pointer word rejects unaligned cells" ((decodeWord 32769).toOption.isNone)
+  assertThat "raw pointer word supports every aligned cell" ((decodeWord 32772).toOption == some (.cell 1))
+  assertThat "invalid heap fetch is explicit" ((fetchState initialState (.cell 100)).toOption.isNone)
+  assertThat "invalid atom field fetch is explicit" ((fetchState initialState (.atom 32767)).toOption.isNone)
   let (_,state3) ← match run "(QUOTE OTHER)" state2 with | .ok v => pure v | .error e => throw (IO.userError e)
   assertThat "new rounds append atom table without duplicating names"
     (state3.finish > state2.finish && state3.records.countP (fun r => r.2 == "PERSISTENT") == 1)
   let (root,initial) ← match prepare "(PROGRAM ((F () (F))) (F))" with
     | .ok v => pure v | .error e => throw (IO.userError e)
   let (result,_) := (eval silent root (.atom 0)).run {initial with fuel := 200}
-  assertThat "recursive program fuel exhaustion" (result == .error "evaluation fuel exhausted")
+  assertThat "recursive program fuel exhaustion" (errorIs result "evaluation fuel exhausted")
   IO.println "ALL SOURCE UNIT TESTS PASSED"
