@@ -107,3 +107,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current MultiplyDivideAction: [sealed real-module evidence](../evidence/general8086-multiplydivideaction-r5-sealed.json), source `526e3ee0e0210bd62e64ac1eaf7bedc9b46e4401592fc29018b98ad0842c5d32`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current MultiplyDivideBus: [sealed real-module evidence](../evidence/general8086-multiplydividebus-r5-sealed.json), source `e31cfce45e76fb061dde2be9033da9b8d6fffa93c8fcdaf34e4cdb25f3c91f2f`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current IretBus: [sealed real-module evidence](../evidence/general8086-iretbus-r5-sealed.json), source `247afa8c3b8f1dd936e7edfd13bacf74f7a7f343692387bef36639b078518ec2`, 7 requested audits. This qualifies the exact current module; full architecture remains open.
