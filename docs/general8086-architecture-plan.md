@@ -155,3 +155,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current TimingInstantiation: [sealed real-module evidence](../evidence/general8086-timinginstantiation-r7-sealed.json), source `c9c920e2704ae11e83925283e68c224b53d936553e79aef5fc596da9672f2292`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current InterruptEntryAbort: [sealed real-module evidence](../evidence/general8086-interruptentryabort-r7-sealed.json), source `5e703c9153032f5aa1f41333145856a8cb78248a9aa766bba61d1d8251d07e08`, 6 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current JccTableFlags: [sealed real-module evidence](../evidence/general8086-jcctableflags-r7-sealed.json), source `de51e6d6726268f4d06872f1f101659558403d4eb6b57b0c22b31c723e3d8774`, 10 requested audits. This qualifies the exact current module; full architecture remains open.
