@@ -123,3 +123,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current InterruptBus: [sealed real-module evidence](../evidence/general8086-interruptbus-r5-sealed.json), source `603787ce6097306a3a866eb215393103e80c87cf699d0b80c79a856bc1aa90f5`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current InterruptLifecycle: [sealed real-module evidence](../evidence/general8086-interruptlifecycle-r5-sealed.json), source `abd6a0d8c1db509461a0b5b853b3851b56739af275dc629d000a3d2646e251b9`, 6 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current InterruptLifecycleFacts: [sealed real-module evidence](../evidence/general8086-interruptlifecyclefacts-r5-sealed.json), source `64c147bf637f46a377cafb53746ad278088ba4998db540a3a8ce2135c6103c0b`, 6 requested audits. This qualifies the exact current module; full architecture remains open.
