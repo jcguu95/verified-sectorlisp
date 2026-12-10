@@ -2021,7 +2021,8 @@
     "SectorLisp/Intel8086/OrdinaryActionNextIP.lean": "6912ac61813385581e2e855f17f5a3a7dff2fa29dd7c11e43afdfe2ffd90098a",
     "SectorLisp/Intel8086/OrdinaryCursorRetirement.lean": "fa5a8010b83ca2f3de38adc1779515d3434d7c1990ddb857e7fecff7cdc8e548",
     ".lake/build/lib/lean/SectorLisp/Intel8086/EpochInput.olean": "682fa84d0a979d45e7bed701efcc56f9cabdbf4a919583da516adddb65eb81d2",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/InputControl.olean": "6fbce5c741018db96d4040c75132db5917363026ef6fdac2d52a862184d5f405"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/InputControl.olean": "6fbce5c741018db96d4040c75132db5917363026ef6fdac2d52a862184d5f405",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/RepeatControl.olean": "e0cc3cfe365af31393e4d210f353633b1b353d4e1ef4adbab18f4d990b0e463c"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
