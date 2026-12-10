@@ -24,6 +24,17 @@ def corpus():
     for row in fuzz:
         row['name']='fuzz-'+row['name'];groups[row['name']]='fuzz';original[row['name']]=row['name']
     rows+=fuzz
+    boundaries=[]
+    for length in [31,32,33,40,41,42,254,255,256,257]:
+        boundaries.append(dict(name=f'boundary-cache-{length}',expression='(CONS (READ) (READ))',input='N'*length+' B '))
+    boundaries.append(dict(name='boundary-long-atom',expression='(READ)',input='N'*512+' ',result='N'*512))
+    for name,input_text,result in [
+        ('dot','(A . B) ','(A . (. . (B . NIL)))'),('closing',') ',')'),
+        ('empty','() ','NIL'),('punctuation','(\' " ! . ;) ','(\' . (" . (! . (. . (; . NIL)))))'),
+        ('numeric','123 ','123')]:
+        boundaries.append(dict(name='boundary-read-'+name,expression='(READ)',input=input_text,result=result))
+    for row in boundaries:groups[row['name']]='boundary';original[row['name']]=row['name']
+    rows+=boundaries
     assert len({row['name'] for row in rows})==len(rows)
     return rows,groups,original
 
@@ -31,4 +42,5 @@ if __name__=='__main__':
     rows,groups,_=corpus()
     print(json.dumps({'full':sum(groups[r['name']]=='full' for r in rows),
         'generated':sum(groups[r['name']]=='fuzz' for r in rows),
+        'boundaries':sum(groups[r['name']]=='boundary' for r in rows),
         'distinct_generated':len({(r['expression'],r.get('input','')) for r in rows if groups[r['name']]=='fuzz'})},indent=2))

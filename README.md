@@ -25,7 +25,7 @@ python3 scripts/sync-run.py sectorlisp-source-validation-01 --source-only
 
 This builds only the direct interpreter's import closure, runs source unit
 tests, evaluates 128 full-language fixtures and 636 seeded generated cases
-(502 distinct source/input pairs), then compares them with the pinned original
+(502 distinct source/input pairs), plus 16 reader boundary cases, then compares them with the pinned original
 Sector Lisp binary executed in **Unicorn 2.1.4, 16-bit mode**. It also tests the
 actual command-line entry and a live session with stdin kept open.
 Every required semantic branch in `tests/source-coverage.json` must execute.
