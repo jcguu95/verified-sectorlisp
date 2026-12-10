@@ -4,6 +4,9 @@ import concurrent.futures,hashlib,json,os,re,shutil,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
+if '--emulator-only' in sys.argv:
+    subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/emulator-check.py')],check=True)
+    raise SystemExit(0)
 OUT=ROOT/'.lake/build/lib/lean'
 OUT.mkdir(parents=True,exist_ok=True)
 visited=set(); ordered=[]
@@ -14,7 +17,8 @@ def visit(mod):
     visited.add(mod)
     for dep in re.findall(r'^import\s+(\S+)',path.read_text(),re.M):visit(dep)
     ordered.append((mod,path))
-for mod in ['SlispCompiler','Main','Tests','BiosTests','FullTests','ReplMain','ReplTests']:visit(mod)
+roots=['SlispCompiler','Main','FullTests'] if '--compiler-only' in sys.argv else ['SlispCompiler','Main','Tests','BiosTests','FullTests','ReplMain','ReplTests']
+for mod in roots:visit(mod)
 for mod,path in ordered:
     dest=OUT.joinpath(*mod.split('.')).with_suffix('.olean')
     dest.parent.mkdir(parents=True,exist_ok=True)
