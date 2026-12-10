@@ -15,6 +15,10 @@ def run (text : String) (state : State := initialState) : Except String (Ptr × 
   return (← result,state)
 
 def main : IO Unit := do
+  let minimal : Except String Fixture := fromJson? (Json.mkObj [("name",toJson "minimal"),("expression",toJson "NIL")])
+  assertThat "JSON fixture defaults" (minimal.toOption.any (fun f => f.input.isEmpty && f.output.isEmpty && f.mutations.isEmpty))
+  let malformed : Except String Fixture := fromJson? (Json.mkObj [("name",toJson "bad"),("expression",toJson "NIL"),("input",toJson (42 : Nat))])
+  assertThat "JSON fixture rejects wrongly typed input" malformed.toOption.isNone
   let tokens ← match tokenize "(QUOTE (a A 123 . ; \" ' !))" with
     | .ok v => pure v | .error e => throw (IO.userError e)
   assertThat "ASCII token boundaries and literal punctuation"
