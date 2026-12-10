@@ -1877,3 +1877,4 @@ cc67189c4b847007138fec9b1c885a12b37865240e14bbd5a1f705b4811e7d12  SectorLisp/Int
 7ff72f89d14c5bd837ecf5c36a08ce585783cfd587dd452c9efda0af55e66048  .lake/build/lib/lean/SectorLisp/Intel8086/Instruction.olean
 e63b5d948e5392a9646b8aa1b678e9a0eee179d48f2a19968d0b6c5dcbe2ab53  .lake/build/lib/lean/SectorLisp/Intel8086/Arithmetic.olean
 a5fc7e0ee49755b033675c1b919776167541e16ead9099080036d647ddc13591  .lake/build/lib/lean/SectorLisp/Intel8086/Decode.olean
+8ec96ec35245def97eb9e566c664344d119a2af8f06811cdf30650b9d9fb4d5a  .lake/build/lib/lean/SectorLisp/Intel8086/MemoryIO.olean
