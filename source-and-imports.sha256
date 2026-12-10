@@ -2033,3 +2033,4 @@ e1308bea24f6eb8bf9fd463ca9f499d305f38069d2e8baab8f13f0b4ff8bd1b0  .lake/build/li
 af1ae98976b4b52004b72844046ee1f6b25d9d29601c0a10ff1bb6a68f530902  .lake/build/lib/lean/SectorLisp/Intel8086/MovWordAbort.olean
 40df384a2829690ee3e5bb4a3c81ef1e3bb17079580071c5651f0f74dafcf6db  .lake/build/lib/lean/SectorLisp/Intel8086/ManualFigure421.olean
 55a17654423e691f9aef568d8b1d654c253426e447c7f66c87fff316ca428cdf  .lake/build/lib/lean/SectorLisp/Intel8086/DecimalASCIIFixExample.olean
+68056ab79cdc41da7993a99d26f1cd39b3848ecc3347d0c06a1782529c5c85bc  .lake/build/lib/lean/SectorLisp/Intel8086/DecimalASCIIUniversal.olean
