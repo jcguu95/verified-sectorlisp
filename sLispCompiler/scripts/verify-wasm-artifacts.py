@@ -2,6 +2,7 @@
 """Check retained evidence hashes and its actual committed package export. No Lean execution."""
 import argparse
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -27,8 +28,11 @@ def main():
     assert receipt['session']==export['session'] and receipt['job_id']==export['job']
     tree = subprocess.check_output(['git','rev-parse',export['canonical']+':sLispCompiler'],cwd=ROOT,text=True).strip()
     assert tree==export['tree']
-    def source(path):
-        return subprocess.check_output(['git','show',export['canonical']+':sLispCompiler/'+path],cwd=ROOT)
+    committed = subprocess.check_output(['git','archive',export['canonical'],'sLispCompiler'],cwd=ROOT.parent)
+    with tarfile.open(fileobj=io.BytesIO(committed)) as sources:
+        source_bytes = {member.name.removeprefix('sLispCompiler/'):sources.extractfile(member).read()
+                        for member in sources if member.isfile()}
+    def source(path):return source_bytes[path]
     with tarfile.open(arguments.archive) as archive:
         names = archive.getnames()
         assert len(names)==len(set(names)),'duplicate archive member'
