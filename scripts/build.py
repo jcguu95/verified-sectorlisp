@@ -7,6 +7,9 @@ os.chdir(ROOT)
 if '--emulator-only' in sys.argv:
     subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/emulator-check.py')],check=True)
     raise SystemExit(0)
+if '--fuzz-only' in sys.argv:
+    subprocess.run(['/usr/bin/python3.9',str(ROOT/'scripts/fuzz-emulator.py')],check=True)
+    raise SystemExit(0)
 OUT=ROOT/'.lake/build/lib/lean'
 OUT.mkdir(parents=True,exist_ok=True)
 visited=set(); ordered=[]
