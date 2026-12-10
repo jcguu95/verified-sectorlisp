@@ -4,17 +4,69 @@ A Lean compiler from Sector Lisp to 16-bit 8086 machine code. All Lean builds
 and executions run on remote host. The unchanged dependency snapshot is recorded in
 `model-pins.json`; compiler correctness has not been proved.
 
+## Reproduce the independent emulator checks
+
+We use [Unicorn](https://www.unicorn-engine.org/) **2.1.4**, configured with
+`UC_ARCH_X86` and `UC_MODE_16`. It executes actual compiler-produced machine
+bytes and the pinned original Sector Lisp evaluator bytes independently of
+the Lean instruction executor. The harness supplies BIOS keyboard/teletype
+services and loads the separate code/data segments from compiler metadata.
+These are checks under a specified real-mode context, not a boot-sector test.
+
+From this repository on the local host, submit both runs through the official
+remote host adapter. Use a fresh job ID for every submission:
+
+```sh
+cd ~/projects/sLispCompiler
+python3 scripts/sync-run.py compiler-baseline-20261210-01 --emulator-only
+python3 scripts/sync-run.py compiler-fuzz-20261210-01 --fuzz-only
+```
+
+`sync-run.py` commits task files when needed, transfers the exact Git revision,
+submits detached remote host compute, and collects the terminal status, log and receipt
+into `evidence/`. All Lean compilation/execution happens on remote host. It uses the
+configured named session; set `SECTORLISP_REMOTE_SESSION` to another prepared session
+when appropriate. The existing remote host project must have the pinned Lean runtime
+and the task-owned Unicorn wheel described in
+[the complete verification workflow](docs/emulator-validation.md).
+
+The baseline run regenerates 128 images with the current compiler, executes
+256 Lean model checks, then runs all 128 images in Unicorn against original
+Sector Lisp; it also checks five resource terminals. The fuzz run regenerates
+636 cases with seed `80861210` and compares their executions in Unicorn;
+these cover 502 distinct source/input pairs, and 136 cases additionally have
+golden results. Counts are reported separately rather than added together.
+
+Both runs compare raw machine results and state, not just displayed Lisp values.
+Reports on remote host are `build/emulator-check-report.json`,
+`build/full-native-oracle-report.json`, and `build/fuzz-emulator-report.json`.
+Downloaded reports, receipts, an artifact archive and hash verification are
+in [evidence/README.md](evidence/README.md). The recorded successful jobs are
+`unicorn-check-r1` and `unicorn-fuzz-r1`. Tests passing is not a correctness proof.
+
+## Compiler and execution scope
+
 The initial compiler API (`parse` and `compile`) supports primitives, COND and
 static recursive functions. Its 104 implemented checks passed in collected remote host
 runs. It remains available for comparison with the executable pure reference.
 The expanded compiler (`Full.compile`) passed the full suite in remote host job
-`full-build-r15`: 128 unique cases, 256 model checks (two AF states per case),
+`full-build-r15`: 128 unique cases, 256 model checks (two auxiliary-flag choices per case),
 128 independent Unicorn comparisons against the unchanged original binary,
 and five native resource-capacity cases. These counts overlap the initial
 suite and must not be added together. All declared rule families have cases;
 finite successful tests do not establish exhaustive input coverage or a proof.
 The collected log and receipt are in `evidence/`. Older subset log messages
 about pending support describe that subset API, not `Full.compile`.
+
+The current compiler was regenerated and independently checked in
+`unicorn-check-r1` and `unicorn-fuzz-r1`, using Unicorn 2.1.4 in 16-bit mode.
+All 128 baseline images, 256 model checks and five capacity cases passed.
+Another 636 seeded generated cases passed against unchanged Sector Lisp bytes;
+136 also have golden results. Comparisons include raw AX/CX/BP, live heap, atom
+data, remaining input and ordered BIOS events. The firmware services use the
+documented preserving profile, with explicitly marked heap-mutation fixtures
+in the baseline corpus. Seed: `80861210`. See the downloaded reports
+and verification record in `evidence/`; these results are tested, not proved.
 
 `Main.lean` uses `Full.compile` and accepts `slispc INPUT.lisp OUTPUT.bin`.
 Input is a case-sensitive ASCII S-expression. Numeric tokens and punctuation
@@ -56,6 +108,9 @@ is presented to BIOS as CR. Compilation/execution errors return to the prompt
 and retain the last successful symbol table. EOF ends the session; EOF inside
 READ is reported separately. Errors and recovery are host policies, not new
 successful source-language rules. Context correctness remains unproved.
+This experimental REPL has not completed acceptance testing; its test harness
+currently has compilation errors. It is excluded from the successful compiler
+emulator checks above.
 
 For the expanded compiler, CS is `0x2000`, DS/ES/SS `0x07c0`, and DF is clear.
 SP starts at `0x8000`; CX is the initial heap frontier, DX the initial dynamic
