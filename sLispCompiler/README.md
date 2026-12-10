@@ -20,11 +20,28 @@ original source ancestor and submits the existing task-owned remote host worktre
 It does not modify the shared Python/Lean installation or another writer's
 staged files. The prepared remote host must contain the pinned source ancestor.
 
-The compiler and corpus are unchanged by the split. Historical acceptance
-passed 128 full fixtures, 256 model checks, 636 generated cases (502 distinct
-source/input pairs), and five capacity cases. Independent validation uses
+The compiler and corpus are unchanged by the split. New split-package jobs
+`split-compiler-baseline-r1` and `split-compiler-fuzz-r1` passed 128 full fixtures,
+256 model checks, 636 generated cases (502 distinct source/input pairs), and
+five capacity cases. Independent validation uses
 Unicorn 2.1.4, 16-bit mode, against the pinned original Sector Lisp binary.
 These finite tests are not a correctness proof.
+
+Verify the retained evidence locally (Python 3.9 or later, no Lean execution):
+
+```sh
+python3 scripts/verify-compiler-artifacts.py evidence/split-validation-artifacts.tar.gz \
+  --sha256 da3d24199236398232643eea4bf2c49859199e855a671da55084807aaaa4622b \
+  --baseline-receipt evidence/split-compiler-baseline-r1-receipt.json \
+  --fuzz-receipt evidence/split-compiler-fuzz-r1-receipt.json \
+  --output evidence/split-verification.json
+```
+
+The check binds exact package exports to canonical Git revisions and verifies
+source, dependency, report and 764 generated machine-code hashes. Raw AX,
+heap/atom data, reader cache, ordered BIOS events and remaining input are
+compared in the emulator runs; their loader and firmware profile are explicit
+in the workflow below.
 
 See [the compiler workflow](docs/emulator-validation.md),
 [semantic domain](docs/semantic-domain.md), and [collected evidence](evidence/README.md).

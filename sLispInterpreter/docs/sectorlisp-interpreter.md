@@ -80,7 +80,7 @@ container lowered to ordinary application of a lambda to quoted functions.
 Individual commands within a prepared remote host detached job:
 
 ```sh
-python3 scripts/build.py --check-only --source-build-only
+python3 scripts/build.py --check-only
 ./scripts/lean --run SourceTests.lean
 ./scripts/lean --run SourceMain.lean --eval '(CONS (QUOTE A) (QUOTE B))'
 ./scripts/lean --run SourceMain.lean --fixture FIXTURE.json
@@ -213,3 +213,10 @@ with its canonical revision/tree hash in the commit message, then runs that
 root tree on remote host. Reports include `git_prefix` for source-hash verification.
 Historical `source-interpreter-r6` hashes refer to the original root tree and
 can be rechecked in an original-head worktree.
+
+New package job `split-interpreter-r1` passed the same complete acceptance
+corpus, units, branch checks and CLI tests. It ran exact export `a130faf8` from
+canonical split commit `a66e2427`. Its archive, successful receipt and reports
+are retained under `evidence/split-*`; the package README gives the exact local
+verification command. That verification checked 780 snapshots, 20 source
+hashes (including the package export helper), and all 382 pinned model hashes.
