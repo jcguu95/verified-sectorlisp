@@ -113,3 +113,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current StringData: [sealed real-module evidence](../evidence/general8086-stringdata-r5-sealed.json), source `aa6ce3f159b7a106fda336acb6765c7bb9d7b37232398ce3c01415d480104424`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current StringBus: [sealed real-module evidence](../evidence/general8086-stringbus-r5-sealed.json), source `cf3f4dc9b7f01d88d8645f5ffbd139ec50d98179353f4ecd9a1d3bb3cbb59ee3`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current ExecutionData: [sealed real-module evidence](../evidence/general8086-executiondata-r5-sealed.json), source `01c057db655a17cd586d6ea6a25ee3694eaa487c706f7881da844d1f6f3aeda6`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
