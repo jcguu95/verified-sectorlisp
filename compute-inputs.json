@@ -1943,7 +1943,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/MultiplyDivide.olean": "225c5546085ff114f1d5a4ede298fed6735edf5a6166e17c113edb583efce3c4",
     ".lake/build/lib/lean/SectorLisp/Intel8086/SignExtension.olean": "d8d8c6a878ba377162d508a0fed504a32acf73a07b127db0dc36b2b6d84ee0ca",
     ".lake/build/lib/lean/SectorLisp/Intel8086/DecimalAction.olean": "8988393d6dc5607d5f4ccd5eb16672a4a0d3f670d7b0933d2445ccb54c94d9ea",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/DecimalSignAdapter.olean": "6387f758561fe705eeafa6a39b9f45085a50dcb6a00e34383dcfeeb0954b8d47"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/DecimalSignAdapter.olean": "6387f758561fe705eeafa6a39b9f45085a50dcb6a00e34383dcfeeb0954b8d47",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/Retirement.olean": "765edf8422c679facc7c9ab9bdc89d004ef81a55d90c9870f5f7a8671cac08ad"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
