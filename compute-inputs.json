@@ -2030,7 +2030,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/TimingInstantiation.olean": "a3becdd86518f418901f3980e5bade8cc3dcb5900eb8d11b3bb8d2b1de04b656",
     ".lake/build/lib/lean/SectorLisp/Intel8086/InterruptEntryAbort.olean": "19bb8be2b8cc061020f895e03579417a8c69d2e724380c0b4824b7fbb3769208",
     ".lake/build/lib/lean/SectorLisp/Intel8086/JccTableFlags.olean": "da0a35f541fbaa5d1ef6e195c1a15fb6e85dc5747b9377b52794ca18f7bc2c27",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/TimingRemaining12.olean": "dcd2a2d03a3a4a1d57498c6f665297fe28feb7b6e0b9db7706e3739a24305374"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/TimingRemaining12.olean": "dcd2a2d03a3a4a1d57498c6f665297fe28feb7b6e0b9db7706e3739a24305374",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/StosWordDispatch.olean": "e1308bea24f6eb8bf9fd463ca9f499d305f38069d2e8baab8f13f0b4ff8bd1b0"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
