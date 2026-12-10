@@ -201,3 +201,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current ConditionalTransferManual: [sealed real-module evidence](../evidence/general8086-conditionaltransfermanual-r7-sealed.json), source `06d22c58e0f33dfe59659360763f8498707a42cd75a759fa13ad7b3023a7d9fd`, 19 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current RequestRunControl: [sealed real-module evidence](../evidence/general8086-requestruncontrol-r7-sealed.json), source `18de168ea541e734018648440dae72af5e37efa97c3ad39b20483142bc462d9d`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current RequestResetControl: [sealed real-module evidence](../evidence/general8086-requestresetcontrol-r7-sealed.json), source `dc490ba43db4605c0f47c3ce0bdd705c9ad29c1effb331340a77ffa8bccad951`, 12 requested audits. This qualifies the exact current module; full architecture remains open.
