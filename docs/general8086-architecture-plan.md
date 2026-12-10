@@ -1,0 +1,25 @@
+# General Intel 8086 architectural semantics plan
+
+This new goal extends the existing used subset to the Intel 1979 8086 architectural specification. The completed SectorLisp certificate at commit `69cb3b1c29ec308c46834b38faca737cf013448d` remains intact. No simulator product is part of this phase.
+
+Primary authority is the retained October 1979 manual, printed pages **2-3–2-72 and 4-18–4-37**. Supporting figures outside that range may be cited explicitly when a primary page refers to them. Page totals and opcode names measure inventory, not completed semantics.
+
+All new definitions use `SectorLisp.Intel8086` in `SectorLisp/Intel8086/`. Existing `SectorLisp/X86` definitions and proofs are read-only inputs. Root owns state/external-event semantics drafts; A owns instruction/data/flags drafts; B owns encoding/addressing/prefix drafts. The formal owner alone integrates repository sources and seals remote host artifacts. Each writer retains an isolated LSP session and writable output directory.
+
+| Batch / proposed module | Content | Dependency / acceptance |
+| --- | --- | --- |
+| 1 State, MemoryIO, Flags | Architectural state, memory versus port I/O, defined/undefined flags and control state | Exact manual clauses, explicit nondeterminism and interface review; root/A agree before downstream use |
+| 2 Alu, Transfer, Control, String | Arithmetic, logical, data transfer, branch/call/return and string actions | Small independent actions, flag/write/frame checks; per-action remote host diagnostics and formal receipts |
+| 3 Addressing, Prefix, Decoder | Effective address, segment defaults/overrides, operand encodings, prefix composition and lengths | B's complete matrix linked to semantic actions; unimplemented cells stay open |
+| 4 Interrupt, Reset, Execution | Software/external interrupts, priority/shadows, reset, execution sequence and permitted boundary events | Root's exact manual assumptions; no accidental RAM abstraction for ports or unconditional deterministic undefined state |
+| 5 Coverage, LegacyBridge | Complete specification/encoding ledger and explicit correspondence to the existing used subset | Every required clause gets a checked implementation and validation record; existing SectorLisp model is preserved |
+
+These are proposed module boundaries, not existing verified Lean modules. Root's State/MemoryIO interface is pending; the owner will not write competing state definitions. Architectural registers may reuse existing Word/Byte/register types through explicit imports. Machine control state remains separate from architectural state. Decoder and semantic action interfaces must avoid duplicated public names or copied common providers.
+
+For each small batch, record a manual clause and source hash, reviewed action and undefined behavior, actual remote host LSP version/diagnostics, formal compile receipt and axiom audit, and a pinned closure archive. `draft`, `reviewed`, `LSP-zero`, `formal-success`, and `sealed` are distinct states. No full-ISA completion flag is set at scaffold time.
+
+New formal modules import only actual sealed dependencies. Writer virtual documents may use clearly labeled draft inline blocks; formal integration replaces exact blocks with real imports and checks duplicate namespaces. The final validation uses an owner workspace/output directory separate from all writer spools and existing artifacts.
+
+Open scope decisions include precise external environment relations, interrupt sampling/shadows, undefined/reserved behavior, instruction queue and execution-sequence abstraction. The aim is architectural manual correspondence, not silicon, electrical timing, undocumented behavior or a claim that every software program terminates. These distinctions must be resolved explicitly rather than silently excluded.
+
+Initial [official remote host authority](../evidence/general8086-remote-initial-authority.json), 2026-12-09 19:27–19:28 UTC−6: root/A/B original Lean PIDs are alive on1554 with initialized servers and the pinned runtime. Owner formal transport is connected to1147; new-module environment qualification is pending. No daemon was restarted and no unknown job was replayed.
