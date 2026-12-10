@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local data verification of remote host evidence; performs no Lean compute."""
-import argparse,hashlib,json,subprocess,tarfile
+import argparse,hashlib,json,runpy,subprocess,tarfile
 from pathlib import Path
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('archive',type=Path)
@@ -20,6 +20,7 @@ with tarfile.open(args.archive,'r:gz') as archive:
     report=json.loads(read('source-interpreter-report.json'))
     cli=json.loads(read('source-main-report.json'))
     requests=json.loads(read('source-requests.json'))
+    assert requests==runpy.run_path(str(root/'scripts/source-corpus.py'))['corpus']()[0],'current source corpus differs from tested requests'
     assert report['status']==cli['status']=='tested-not-proved' and report['failure'] is None
     assert report['passing_cases']==report['total_cases']==len(report['cases'])==len(requests)==780
     assert report['groups']==dict(full=128,fuzz=636,boundary=16)
