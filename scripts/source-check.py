@@ -35,7 +35,7 @@ def save(failure=None):
         'emulator':'Unicorn '+unicorn.__version__,'oracle':'pinned original Sector Lisp, NOT compiler output',
         'official_binary_sha256':hashlib.sha256(binary).hexdigest(),'seed':80861210,
         'total_cases':len(cases),'passing_cases':len(rows),'unit_cases':unit_count,
-        'groups':{g:sum(row['group']==g for row in rows) for g in ['full','fuzz']},
+        'groups':{g:sum(row['group']==g for row in rows) for g in ['full','fuzz','boundary']},
         'distinct_generated':len({(c['expression'],c.get('input','')) for c in cases if groups[c['name']]=='fuzz'}),
         'semantic_rule_hits':coverage,'cases':rows,
         'source_sha256':{p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in source_paths}}
@@ -66,7 +66,7 @@ for case in cases:
 inventory=json.loads((root/'tests/source-coverage.json').read_text())
 missing=set(inventory['required_hits'])-coverage.keys()
 if missing:save({'missing_semantic_rules':sorted(missing)});raise AssertionError(('unexercised rules',missing))
-assert {row['group'] for row in rows}=={'full','fuzz'} and len(rows)==764
+assert {row['group'] for row in rows}=={'full','fuzz','boundary'} and len(rows)==780
 command('/usr/bin/python3.9',root/'scripts/source-main-tests.py')
 cli_report=json.loads((root/'build/source-main-report.json').read_text())
 assert cli_report['status']=='tested-not-proved'
@@ -75,4 +75,4 @@ with tarfile.open(root/'build/source-validation-artifacts.tar.gz','w:gz') as arc
     for path in ['build/source-requests.json','build/source-results','build/source-unit-output.txt',
         'build/source-interpreter-report.json','build/source-main-report.json']:
         archive.add(root/path,arcname=path)
-print(f'ALL DIRECT SECTOR LISP CHECKS PASSED: 128 full, 636 generated (502 distinct), {unit_count} units, {len(coverage)} semantic branches, {len(cli_report["cases"])} CLI/interactive; tested-not-proved',flush=True)
+print(f'ALL DIRECT SECTOR LISP CHECKS PASSED: 128 full, 636 generated (502 distinct), 16 reader boundaries, {unit_count} units, {len(coverage)} semantic branches, {len(cli_report["cases"])} CLI/interactive; tested-not-proved',flush=True)

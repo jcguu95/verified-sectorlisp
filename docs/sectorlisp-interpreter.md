@@ -126,7 +126,8 @@ preparation are described in `emulator-validation.md`; no raw SSH is used.
 3. Assemble 128 full-language fixtures directly from `tests/positive`, selected
    `tests/pending`, and the BIOS/full JSON files. Generate 636 more cases with
    seed 80861210, containing 502 distinct source/input pairs and 136 goldens.
-   No compiler images are read or generated.
+   Add 16 reader cases for punctuation, long names, and cache lengths crossing
+   token-class and low-byte boundaries. No compiler images are read or generated.
 4. Evaluate each fixture directly in Lean and export its independently parsed
    initial atom/heap data. Load those data into the unchanged original Sector
    Lisp binary in Unicorn 2.1.4 (`UC_ARCH_X86`, `UC_MODE_16`). Compare result
