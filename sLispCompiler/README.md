@@ -1,5 +1,10 @@
 # sLispCompiler
 
+The new Lean **Sector Lisp → WebAssembly** backend is on the
+`develop/slisp-wasm` branch. Its source and runtime have been implemented;
+remote host compiler acceptance is still pending. See the
+[Wasm workflow and runtime contract](docs/wasm-backend.md).
+
 A Lean compiler from Sector Lisp to 16-bit 8086 machine code. The direct Sector
 Lisp interpreter is a separate sibling project:
 [`../sLispInterpreter`](../sLispInterpreter/README.md). Each package has its own
