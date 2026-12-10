@@ -91,3 +91,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current FlagData: [sealed real-module evidence](../evidence/general8086-flagdata-r5-sealed.json), source `ce0ada590ad9f7a3fc1703d843e897d12000225d7bfcad568df3759fa404ec10`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current FlagBus: [sealed real-module evidence](../evidence/general8086-flagbus-r5-sealed.json), source `1a74a8e12411c26b3847fbb028b8c092af40bf78c361387acb8135d954a0ffde`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current EscapeBus: [sealed real-module evidence](../evidence/general8086-escapebus-r5-sealed.json), source `74e80a4bf9569b3331d8874f855c354db0a520572f68d1135bd50a2a143fa735`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
