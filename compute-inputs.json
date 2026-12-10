@@ -1931,7 +1931,8 @@
     "SectorLisp/Intel8086/StatusSignals.lean": "99c4c7f90c21e43124f0e50cc735519707bc9b4684b2da67fb2c8e2b82f850a5",
     "SectorLisp/Intel8086/Timing.lean": "4ec824f2b601f5ef3ee57d12edd29a66df3ff797f27b777135367ee4272c10ff",
     ".lake/build/lib/lean/SectorLisp/Intel8086/ArithmeticBus.olean": "38e5ecaa1bdc542cc3aba57680435a00a03d20e9a499ae941805d94adc84979a",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/InterruptControl.olean": "efcc881de572be80fa8ca6c97f8ab052ca52f1b7b0f7f726c444d5a959e7cd79"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/InterruptControl.olean": "efcc881de572be80fa8ca6c97f8ab052ca52f1b7b0f7f726c444d5a959e7cd79",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/BusControl.olean": "52968c5e6e95d2729ab26fc088d876c6fe855f6832fbd8b61e67e36c0a668ee8"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
