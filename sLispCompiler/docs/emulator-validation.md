@@ -40,23 +40,24 @@ https://files.pythonhosted.org/packages/e7/df/ded5e3684c2d7600b30cc8a7530277b8cb
 
 ## Commands and execution flow
 
-The actual successful submissions were:
+The successful split-package submissions were:
 
 ```sh
-python3 scripts/sync-run.py unicorn-check-r1 --emulator-only
-python3 scripts/sync-run.py unicorn-fuzz-r1 --fuzz-only
+python3 scripts/sync-run.py split-compiler-baseline-r1 --emulator-only
+python3 scripts/sync-run.py split-compiler-fuzz-r1 --fuzz-only
 ```
 
 Those job IDs are historical. For a new run, replace them with fresh IDs:
 
 ```sh
-cd ~/projects/sLispCompiler
+cd ~/projects/sector-lisp-prover/sLispCompiler
 python3 scripts/sync-run.py compiler-baseline-20261210-01 --emulator-only
 python3 scripts/sync-run.py compiler-fuzz-20261210-01 --fuzz-only
 ```
 
 The helper records a Git commit when task files changed, transfers a Git
-bundle, checks out that exact revision in the task project, and submits these
+bundle containing an exact package export, checks out that exported revision
+in the task project, and submits these
 commands as detached remote host jobs:
 
 ```sh
@@ -113,6 +114,8 @@ symbol storage. Fuel exhaustion is distinguished from a native resource terminal
 
 | Job | Tested revision | Result |
 | --- | --- | --- |
+| `split-compiler-baseline-r1` | `9a3ba3e90f703c74241e9bcc87a75b107f26d6ba` | 128/128 independent baseline cases, 256/256 model checks, 5/5 capacity cases |
+| `split-compiler-fuzz-r1` | `7d8096c2062089d406c9d57c4d552c0a2e3eab23` | 636/636 generated independent cases |
 | `unicorn-check-r1` | `b4ceb416008e407567508321a3f67d055fc33c7e` | 128/128 independent baseline cases, 256/256 model checks, 5/5 capacity cases |
 | `unicorn-fuzz-r1` | `74c1053aee36a2a8e7ca47f0540480a4f1977673` | 636/636 generated independent cases |
 
@@ -121,6 +124,23 @@ remote host reports are `build/emulator-check-report.json`,
 Images/metadata are in `build/full-oracles`, `build/full-errors` and
 `build/fuzz-oracles`; the generated source corpus is `build/fuzz-cases.json`.
 Per-image machine-code hashes are recorded in the reports.
+
+The new split-package archive is `evidence/split-validation-artifacts.tar.gz`,
+with remote/download SHA-256
+`da3d24199236398232643eea4bf2c49859199e855a671da55084807aaaa4622b`.
+Its reports and receipts are retained under `evidence/split-*`. The package
+README gives the exact local `verify-compiler-artifacts.py` command, which
+checks the export-to-canonical-tree relationship, tested/current source hashes,
+all 764 baseline/generated image hashes and the 382 pinned dependency hashes.
+The baseline export is from canonical commit `a66e2427`; the generated export
+is from `651eb9d0`, which only adds collected validation evidence.
+
+To collect another completed run, use `remote-runner connect run --session SESSION --
+sha256sum REMOTE_ARCHIVE` and `remote-runner connect pull --session SESSION --job-id JOB
+--sha256 SHA REMOTE_ARCHIVE LOCAL_ARCHIVE`, after archiving the listed reports,
+model outputs and `full-oracles`, `full-errors`, `fuzz-oracles` directories.
+The jobs have null receipt artifact paths; downloads are explicitly hash-checked
+and locally bound to report/receipt source identities.
 
 The downloaded `evidence/unicorn-validation-artifacts.tar.gz` contains those
 artifacts. Its remote SHA-256 is

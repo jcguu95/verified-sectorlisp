@@ -31,9 +31,23 @@ Acceptance checks 128 full fixtures, 636 generated cases (502 distinct inputs),
 cases. The independent oracle is original Sector Lisp in Unicorn 2.1.4, 16-bit
 mode. Comparisons include raw result words, heap/atom bytes, reader cache,
 remaining input and ordered keyboard/printing events. The runtime and corpus
-are unchanged by the split. Historical job `source-interpreter-r6` passed these
-checks; its original tree remains accessible through the imported Git history.
+are unchanged by the split. New split-package job `split-interpreter-r1` passed
+these checks at exact package export `a130faf8`, from canonical revision
+`a66e2427`. Historical job `source-interpreter-r6` and its original tree remain
+accessible through the imported Git history.
 Finite tests are not a Lean correctness proof.
+
+Verify the new package evidence locally, without Lean execution:
+
+```sh
+python3 scripts/verify-source-artifacts.py evidence/split-validation-artifacts.tar.gz \
+  --sha256 a6224aa6f8d053ceca72b9cd613e81b915f56264ba01cafd63c0c87d58fb6b71 \
+  --receipt evidence/split-interpreter-r1-receipt.json \
+  --output evidence/split-verification.json
+```
+
+This checks 780 snapshot hashes, 20 source hashes, all 382 model hashes, corpus
+equality, branch coverage and CLI reports against the successful remote host receipt.
 
 See [the interpreter contract](docs/sectorlisp-interpreter.md) and
 [collected evidence](evidence/README.md). The compiler's CPU simulator is
