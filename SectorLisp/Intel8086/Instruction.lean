@@ -59,6 +59,11 @@ inductive FarTarget where
   | immediate (offset segment : Word)
   | indirect (address : EA16)
 
+inductive EscapeOperand where
+  | memory (address : EA16)
+  | registerCode (code : Fin 8)
+  deriving DecidableEq, Repr
+
 inductive Instruction where
   | mov (width : Width) (destination : Operand width) (source : Source width)
   | movFromSegment (destination : Operand .word) (source : Segment)
@@ -98,12 +103,36 @@ inductive Instruction where
   | flags (operation : FlagOperation)
   | halt
   | wait
-  | escape (operation : Fin 64) (operand : Operand .word)
+  | escape (operation : Fin 64) (operand : EscapeOperand)
+
+/- Structural form validity; this does not assert opcode correspondence. -/
+def Operand.isMemory {width : Width} : Operand width → Bool
+  | .reg _ => false
+  | .mem _ => true
+
+def Source.isMemory {width : Width} : Source width → Bool
+  | .operand value => value.isMemory
+  | .immediate _ => false
+
+def Instruction.formWellFormed : Instruction → Bool
+  | .mov _ destination source => !(destination.isMemory && source.isMemory)
+  | .alu _ _ destination source => !(destination.isMemory && source.isMemory)
+  | .test _ left right => !(left.isMemory && right.isMemory)
+  | .xchg _ left right => !(left.isMemory && right.isMemory)
+  | .popSegment destination => decide (destination ≠ .cs)
+  | _ => true
+
+def Instruction.WellFormed (instruction : Instruction) : Prop :=
+  instruction.formWellFormed = true
+
+instance (instruction : Instruction) : Decidable instruction.WellFormed :=
+  inferInstanceAs (Decidable (instruction.formWellFormed = true))
 
 structure Decoded where
   rawPrefixes : RawPrefixes
   prefixAssessment : PrefixAssessment
   instruction : Instruction
+  formValid : instruction.WellFormed
   length : Nat
   remaining : List Byte
 
