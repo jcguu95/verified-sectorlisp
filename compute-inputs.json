@@ -1936,7 +1936,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/RegisterTransfer.olean": "872dc5900ceab8789f7d600f9a5bcca0466e7ffdfbd7b50fba047594d884f78b",
     ".lake/build/lib/lean/SectorLisp/Intel8086/StackBus.olean": "2c5ce73d80fde7ae41a26ca859116769f4998a08b197f5702df6603df31e7c5f",
     ".lake/build/lib/lean/SectorLisp/Intel8086/CallBus.olean": "93edd470d90395dfe7d3f9464908eb07ddcdbef141824dc2e76dd527dc6322dd",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/FlagsImage.olean": "cc507743008c2c114940adbe88948621c62c461075235e29374170473fdec68d"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/FlagsImage.olean": "cc507743008c2c114940adbe88948621c62c461075235e29374170473fdec68d",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/InterruptEntry.olean": "912ee0ca28ebf08532db444276920b025e404ffd26b22a7a302370541746a688"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",
