@@ -77,7 +77,8 @@ inductive Step : State → Bool → Event → State → Option InterruptControl.
       (maximum : state.machine.configuration = .maximum) :
       Step state false .releaseRequest1 (withOwner state .cpu) none
   | cycleStarted (state : State) (hold : Bool)
-      (owner : state.machine.busOwner = .cpu) (idle : state.cycleActive = false) :
+      (owner : state.machine.busOwner = .cpu) (idle : state.cycleActive = false)
+      (noPendingGrant : grantDecision state hold = none) :
       Step state hold .busCycleStarted { state with cycleActive := true } none
   | cycleCompleted (state : State) (hold : Bool)
       (active : state.cycleActive = true) :
@@ -137,3 +138,26 @@ end SectorLisp.Intel8086
 #print axioms SectorLisp.Intel8086.BusControl.requester1_not_preempted
 #print axioms SectorLisp.Intel8086.BusControl.simultaneous_request_priority
 #print axioms SectorLisp.Intel8086.BusControl.step_preserves_execution
+
+
+namespace SectorLisp.Intel8086.BusCycleGuardFacts
+
+theorem cycle_started_has_no_pending_grant {before after : BusControl.State}
+    {hold : Bool} {cause : Option InterruptControl.Cause}
+    (step : BusControl.Step before hold .busCycleStarted after cause) :
+    BusControl.grantDecision before hold = none := by
+  cases step with
+  | cycleStarted _ _ _ noPendingGrant => exact noPendingGrant
+
+theorem pending_grant_excludes_new_cycle {before after : BusControl.State}
+    {hold : Bool} {cause : Option InterruptControl.Cause} {owner : BusOwner}
+    (grant : BusControl.grantDecision before hold = some owner) :
+    ¬ BusControl.Step before hold .busCycleStarted after cause := by
+  intro step
+  have absent := cycle_started_has_no_pending_grant step
+  rw [grant] at absent
+  cases absent
+
+end SectorLisp.Intel8086.BusCycleGuardFacts
+#print axioms SectorLisp.Intel8086.BusCycleGuardFacts.cycle_started_has_no_pending_grant
+#print axioms SectorLisp.Intel8086.BusCycleGuardFacts.pending_grant_excludes_new_cycle
