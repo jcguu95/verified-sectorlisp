@@ -99,3 +99,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current BusControl: [sealed real-module evidence](../evidence/general8086-buscontrol-r6-sealed.json), source `98c470a86d3d7e5a428a397f40347480985de35aa873b781b2adbd7a5dadaa6e`, 8 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current ShiftRotateBus: [sealed real-module evidence](../evidence/general8086-shiftrotatebus-r5-sealed.json), source `acd08f5f970bfea46becf8d2e63a771d609cd3b05001bc577d7a2af7d05d6486`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current DecimalAction: [sealed real-module evidence](../evidence/general8086-decimalaction-r6-sealed.json), source `ced7f563460384261790916f7d2b3b746407eb420f8a0fd288b1f92859ed35d9`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
