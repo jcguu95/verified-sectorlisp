@@ -199,3 +199,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current DivideExceptionDispatch: [sealed real-module evidence](../evidence/general8086-divideexceptiondispatch-r7-sealed.json), source `ec51b2e766c66e172690d680e1f2d0ecab56c2c55d918217162aa0c95851048e`, 8 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current ConditionalTransferManual: [sealed real-module evidence](../evidence/general8086-conditionaltransfermanual-r7-sealed.json), source `06d22c58e0f33dfe59659360763f8498707a42cd75a759fa13ad7b3023a7d9fd`, 19 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current RequestRunControl: [sealed real-module evidence](../evidence/general8086-requestruncontrol-r7-sealed.json), source `18de168ea541e734018648440dae72af5e37efa97c3ad39b20483142bc462d9d`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
