@@ -167,3 +167,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current MovWordAbort: [sealed real-module evidence](../evidence/general8086-movwordabort-r7-sealed.json), source `c8ec105c2135788a7277ad96bc911ff8894e112d046cf399740e970646f27ea3`, 19 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current ManualFigure421: [sealed real-module evidence](../evidence/general8086-manualfigure421-r8-sealed.json), source `c646d943454b0ebccbac86bba196c712470f528705850222192004c57941cdc8`, 3 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current DecimalASCIIFixExample: [sealed real-module evidence](../evidence/general8086-decimalasciifixexample-r7-sealed.json), source `e65dfc95f0c2429b132813df35613577f7720d20e27d4c86533c4b664610ccac`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
