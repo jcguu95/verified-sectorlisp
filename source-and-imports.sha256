@@ -1885,3 +1885,4 @@ b1adc456193f295ee38251df4c46dfd033e4166db0518509c9cd3bf6d4b6f73e  SectorLisp/Int
 1e9e99e2ab4614790a561e4a247e466053ea545bf1b11602b24444b893ba13c1  .lake/build/lib/lean/SectorLisp/Intel8086/BusAccess.olean
 dea7cf2bb1c1bf25b4b956f7f9044bac8485350335a72496859613ccb50dc780  .lake/build/lib/lean/SectorLisp/Intel8086/OperandBus.olean
 e573bc69075d13c37b7fce85b50d27362669e7013cc5fd0bc9e77fa34657ff10  .lake/build/lib/lean/SectorLisp/Intel8086/PrefetchQueue.olean
+4663abb9ced8942344f8880188d154fd44cbeab4b24ae7314da9fa32dc8632e3  .lake/build/lib/lean/SectorLisp/Intel8086/PrefetchBus.olean
