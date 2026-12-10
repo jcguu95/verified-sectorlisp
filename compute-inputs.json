@@ -2058,7 +2058,8 @@
     ".lake/build/lib/lean/SectorLisp/Intel8086/FetchDecodeStream.olean": "cb7b0c9d63b1b25c3b9129cbe53caa828109a08f17707a5e1c6d09c7e3ac2439",
     ".lake/build/lib/lean/SectorLisp/Intel8086/FetchInstructionExecution.olean": "a64a4c0dfa28ce056a8fdc308d2620d0b3fb0dd046ed3845cfb45d74e9bc27b0",
     ".lake/build/lib/lean/SectorLisp/Intel8086/FetchInstructionOwnerFacts.olean": "9cfceac9696b5ebef1db2a8525b54faec424acc54237a31ba19e8999eaa6e1ae",
-    ".lake/build/lib/lean/SectorLisp/Intel8086/WaitHaltFetchControl.olean": "2c900df1f5ff46cfd3635fc77bb36668d5e21f9425dc42bdff6482fedd7338f5"
+    ".lake/build/lib/lean/SectorLisp/Intel8086/WaitHaltFetchControl.olean": "2c900df1f5ff46cfd3635fc77bb36668d5e21f9425dc42bdff6482fedd7338f5",
+    ".lake/build/lib/lean/SectorLisp/Intel8086/WaitHaltActionFacts.olean": "45ab1c9fd139f6dbfdad0e7df07ec6dee67cbc04a6aaf99e31eee3c885d7c37b"
   },
   "lean_version": "4.35.0-rc3",
   "runtime_archive_sha256": "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997",

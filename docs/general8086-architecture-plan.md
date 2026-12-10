@@ -215,3 +215,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current FetchInstructionOwnerFacts: [sealed real-module evidence](../evidence/general8086-fetchinstructionownerfacts-r7-sealed.json), source `203ac2b23d8fd092951ca8911705e8f24df2efecfae30f0ae3c8c4f864516a1e`, 2 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current WaitHaltFetchControl: [sealed real-module evidence](../evidence/general8086-waithaltfetchcontrol-r7-sealed.json), source `b4f3a106d7728c72930f6c93be4b7c803dd83e34dd6e20efa8db0e17ec8fc78a`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current WaitHaltActionFacts: [sealed real-module evidence](../evidence/general8086-waithaltactionfacts-r7-sealed.json), source `e9cc398914d2b7c66efda2ee5f130d5cf544ba09c7be9dcdce9bf31370e34106`, 1 requested audits. This qualifies the exact current module; full architecture remains open.
