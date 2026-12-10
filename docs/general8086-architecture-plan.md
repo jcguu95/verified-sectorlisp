@@ -133,3 +133,5 @@ All six current real modules are [sealed](../evidence/general8086-six-module-own
 - Current RepeatRestart: [sealed real-module evidence](../evidence/general8086-repeatrestart-r5-sealed.json), source `ce610325b991e2e1fe654a3a95239743ec446e947934c707098e0b0559fa9b72`, 7 requested audits. This qualifies the exact current module; full architecture remains open.
 
 - Current ResetWait: [sealed real-module evidence](../evidence/general8086-resetwait-r5-sealed.json), source `5aa326d567838c0b3af0dffe1cf4e2e6ba1430e79f06a729782b5844b6655ce5`, 8 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current StatusSignals: [sealed real-module evidence](../evidence/general8086-statussignals-r5-sealed.json), source `99c4c7f90c21e43124f0e50cc735519707bc9b4684b2da67fb2c8e2b82f850a5`, 4 requested audits. This qualifies the exact current module; full architecture remains open.
