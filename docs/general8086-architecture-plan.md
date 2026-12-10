@@ -35,3 +35,5 @@ The original State/reset interface snapshot `920fa8…` completed remote host co
 - Current Instruction149: [sealed real-module evidence](../evidence/general8086-instruction-r3-sealed.json), source `1b8794d86196d03f59a6b32fe52c8c8894780882bd7e6089c39f894b11569963`, actual OD23:40:04 UTC−6, four fresh clean imports. This checks the typed instruction/form-validity definitions; no standalone axiom audits were requested. Decode458 and full architecture remain pending.
 
 - Current Arithmetic: [sealed real-module evidence](../evidence/general8086-arithmetic-r3-sealed.json), source `c390f798b6e3421b7f0f5c8ee2338e814eea0e85fb0df726dc4f75e5c114d7bc`, 5 requested audits. This qualifies the exact current module; full architecture remains open.
+
+- Current Decode: [sealed real-module evidence](../evidence/general8086-decode-r3-sealed.json), source `bc64d22119c0b9258b2bcb6df7da10197a9be1d1e66c040d64d02b44b96a26a9`, 0 requested audits. This qualifies the exact current module; full architecture remains open.
