@@ -96,6 +96,17 @@ def validateFullPointers (source : Image) : Result Unit := do
       source.initialHeap.any (fun (p,q) => !(valid p) || !(valid q)) then
     throw (.invalid "source pointer is outside the initial represented heap")
 
+def validateFullSegments (layout : Layout) (codeSegment : Nat) : Result Unit :=
+  if layout.segment*16+65536 > codeSegment*16 ||
+      codeSegment*16+65536 > 1048576 then
+    .error (.invalid "physical code and data segments overlap or wrap")
+  else .ok ()
+
+def validateFullHeapCapacity (source : Image) (layout : Layout) : Result Unit :=
+  if pointerWord (.cell source.initialHeap.size) ≥ layout.heapLimit-4 then
+    .error (.capacity "initial full-language heap leaves no runtime space")
+  else .ok ()
+
 /-- Apply one assembled relative-jump patch without changing runtime size. -/
 def patchRuntimeBytes (runtime : Array Nat) (base : Nat)
     (bytes : List Nat) : Array Nat :=
@@ -136,10 +147,8 @@ def compileImage (source : Image) : Result Image := do
   validateFullLayout layout
   validateFullPointers source
   validateFullSourceData source.dataBytes
-  if layout.segment*16+65536 > codeSegment*16 || codeSegment*16+65536 > 1048576 then
-    throw (.invalid "physical code and data segments overlap or wrap")
-  if pointerWord (.cell source.initialHeap.size) ≥ layout.heapLimit-4 then
-    throw (.capacity "initial full-language heap leaves no runtime space")
+  validateFullSegments layout codeSegment
+  validateFullHeapCapacity source layout
   let stack := stackGuard
   let mut asm : List Asm :=
     [.label 0,movImm .bx 2,movImm .ax (pointerWord source.sourceRoot),.call 4,.label 1,.bytes [0xc3],
@@ -245,9 +254,18 @@ def heapDataBytes (base : Nat) (heap : Array Cell) : List (Nat × Byte) :=
     (wordBytes (pointerWord cell.1) ++ wordBytes (pointerWord cell.2)).zipIdx.map
       (fun (b,j) => (base+4*i+j,BitVec.ofNat 8 b))).flatten
 
+def prepareCompiledSource (program : Program) (root : Ptr)
+    (heap : Array Cell) : Result Image := do
+  let source ← SlispCompiler.compile program
+  let data ← symbolBytes program source.layout
+  return {source with
+    initialHeap := heap
+    sourceRoot := root
+    dataBytes := data ++ heapDataBytes 32768 heap}
+
 /-- The caller may carry atom names between evaluations; each image gets a
     fresh source heap and empty dynamic environment. -/
-def compileWithSymbols (text : String) (initial : SymbolTable) : Result Image := do
+def prepareWithSymbols (text : String) (initial : SymbolTable) : Result Image := do
   let tokens ← tokenizeSource text
   let (sexp,rest) ← parseOne (tokens.length+1) tokens
   if !rest.isEmpty then throw (.invalid "expected a single source expression")
@@ -255,10 +273,11 @@ def compileWithSymbols (text : String) (initial : SymbolTable) : Result Image :=
   let (datum,table) ← (datumSource 2048 sexp).run initial
   let (root,build) ← (materializeDatum datum).run {}
   let program : Program := {functions := [],body := .nil,symbols := table.records}
-  let source ← SlispCompiler.compile program
-  let data ← symbolBytes program source.layout
-  let data := data ++ heapDataBytes 32768 build.heap
-  compileImage {source with initialHeap := build.heap,sourceRoot := root,dataBytes := data}
+  prepareCompiledSource program root build.heap
+
+def compileWithSymbols (text : String) (initial : SymbolTable) : Result Image := do
+  let source ← prepareWithSymbols text initial
+  compileImage source
 
 def compile (text : String) : Result Image := compileWithSymbols text initialSymbols
 

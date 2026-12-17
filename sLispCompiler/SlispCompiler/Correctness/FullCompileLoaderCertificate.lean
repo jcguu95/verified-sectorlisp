@@ -2,6 +2,7 @@ import SlispCompiler.Correctness.CompilerLoaderBridge
 import SlispCompiler.Correctness.CompilerInvariant
 import SlispCompiler.Correctness.PinnedDataInvariant
 import SlispCompiler.Correctness.RuntimePatchBounds
+import SlispCompiler.Correctness.SymbolBytesInvariant
 
 namespace SlispCompiler.Correctness
 
@@ -16,6 +17,13 @@ theorem validateFullLayout_codeStart {layout : Layout}
     471 ≤ layout.codeStart := by
   by_cases below : layout.codeStart < 471
   · simp [Full.validateFullLayout, below] at validated
+  · omega
+
+theorem validateFullHeapCapacity_bound {source : Image} {layout : Layout}
+    (validated : Full.validateFullHeapCapacity source layout = .ok ()) :
+    pointerWord (.cell source.initialHeap.size) < layout.heapLimit-4 := by
+  by_cases full : pointerWord (.cell source.initialHeap.size) ≥ layout.heapLimit-4
+  · simp [Full.validateFullHeapCapacity, full] at validated
   · omega
 
 theorem validateFullSourceData_offsets {data : List (Nat × Byte)}
@@ -114,6 +122,41 @@ theorem compileImage_sourceDataValidated {source image : Image}
   exact ⟨validateFullSourceData_offsets dataValidated,
     validateFullSourceData_agreement dataValidated⟩
 
+theorem compileImage_heapCapacity {source image : Image}
+    (compiled : Full.compileImage source = .ok image) :
+    pointerWord (.cell source.initialHeap.size) < source.layout.heapLimit-4 := by
+  let layout := {source.layout with codeLimit := 65536}
+  change (Full.validateFullLayout layout >>= fun _ =>
+    Full.validateFullPointers source >>= fun _ =>
+    Full.validateFullSourceData source.dataBytes >>= fun _ =>
+    Full.validateFullSegments layout 0x2000 >>= fun _ =>
+    Full.validateFullHeapCapacity source layout >>= fun _ => _) = .ok image at compiled
+  have capacityValidated : Full.validateFullHeapCapacity source layout = .ok () := by
+    cases layoutResult : Full.validateFullLayout layout with
+    | error failure => rw [layoutResult] at compiled; cases compiled
+    | ok value =>
+      cases value
+      rw [layoutResult] at compiled
+      cases pointerResult : Full.validateFullPointers source with
+      | error failure => rw [pointerResult] at compiled; cases compiled
+      | ok value =>
+        cases value
+        rw [pointerResult] at compiled
+        cases dataResult : Full.validateFullSourceData source.dataBytes with
+        | error failure => rw [dataResult] at compiled; cases compiled
+        | ok value =>
+          cases value
+          rw [dataResult] at compiled
+          cases segmentResult : Full.validateFullSegments layout 0x2000 with
+          | error failure => rw [segmentResult] at compiled; cases compiled
+          | ok value =>
+            cases value
+            rw [segmentResult] at compiled
+            cases capacityResult : Full.validateFullHeapCapacity source layout with
+            | error failure => rw [capacityResult] at compiled; cases compiled
+            | ok value => cases value; rfl
+  simpa [layout] using validateFullHeapCapacity_bound capacityValidated
+
 def CompileImageRuntimeShape (image : Image) : Prop :=
   ∃ runtime : Array Nat, runtime.size = 471 ∧
     image.runtimeCode = runtime.toList.zipIdx.map
@@ -147,7 +190,7 @@ set_option maxHeartbeats 1000000 in
 theorem compileImage_runtimeShape_satisfies (source : Image) :
     ResultSatisfies (Full.compileImage source) CompileImageRuntimeShape := by
   simp only [Full.compileImage, resultSatisfies_bind, resultSatisfies_pure,
-    resultSatisfies_true, resultSatisfies_ite, implies_true, and_true,
+    resultSatisfies_true,
     CompileImageRuntimeShape,
     buildRuntimeAndSymbolError_shape_satisfies]
 
@@ -182,7 +225,7 @@ def CompileImageDataShape (source image : Image) : Prop :=
 theorem compileImage_dataShape_satisfies (source : Image) :
     ResultSatisfies (Full.compileImage source) (CompileImageDataShape source) := by
   simp only [Full.compileImage, resultSatisfies_bind, resultSatisfies_pure,
-    resultSatisfies_true, resultSatisfies_ite, implies_true, and_true,
+    resultSatisfies_true,
     CompileImageDataShape, indexedByteWrites]
 
 theorem compileImage_dataShape {source image : Image}
@@ -195,6 +238,84 @@ structure FullCompileSourceFacts (source : Image) : Prop where
   dataSegment : source.layout.segment = 0x7c0
   dataUnique : OffsetUnique source.dataBytes
   dataBelowBoundary : ∀ write, write ∈ source.dataBytes → write.1 < 65532
+
+structure PreparedSourceFacts (source : Image) : Prop where
+  dataSegment : source.layout.segment = 0x7c0
+  heapLimit : source.layout.heapLimit = 65532
+  dataUnique : OffsetUnique source.dataBytes
+  dataRange : ∀ write, write ∈ source.dataBytes →
+    write.1 < 32768 ∨
+      (32768 ≤ write.1 ∧ write.1 < 32768 + 4 * source.initialHeap.size)
+
+theorem symbolBytes_post_satisfies (program : Program) (layout : Layout) :
+    ResultSatisfies (symbolBytes program layout) (fun writes =>
+      OffsetUnique writes ∧
+        ∀ write, write ∈ writes → write.1 < layout.symbolLimit) := by
+  rw [resultSatisfies_iff]
+  intro writes success
+  exact symbolBytes_post success
+
+theorem preparedSourceFacts_of_success {program : Program} {source : Image}
+    {symbols : List (Nat × Byte)} {heap : Array Cell} {root : Ptr}
+    (compiled : SlispCompiler.compile program = .ok source)
+    (written : symbolBytes program source.layout = .ok symbols) :
+    PreparedSourceFacts {source with
+      initialHeap := heap
+      sourceRoot := root
+      dataBytes := symbols ++ Full.heapDataBytes 32768 heap} := by
+  have layoutEq := compile_layout compiled
+  have symbolFacts := symbolBytes_post written
+  constructor
+  · simp [layoutEq]
+  · simp [layoutEq]
+  · apply OffsetUnique.append symbolFacts.1
+      (heapDataBytes_offsetUnique 32768 heap)
+    exact offsetDisjoint_of_ranges
+      (fun write member => by
+        have := symbolFacts.2 write member
+        simp [layoutEq] at this
+        omega)
+      (fun write member => (heapDataBytes_range member).1)
+  · intro write member
+    simp only [List.mem_append] at member
+    rcases member with symbolMember | heapMember
+    · left
+      have := symbolFacts.2 write symbolMember
+      simp [layoutEq] at this
+      omega
+    · right
+      exact heapDataBytes_range heapMember
+
+theorem prepareCompiledSource_facts_satisfies
+    (program : Program) (root : Ptr) (heap : Array Cell) :
+    ResultSatisfies (Full.prepareCompiledSource program root heap)
+      PreparedSourceFacts := by
+  simp only [Full.prepareCompiledSource, resultSatisfies_bind,
+    resultSatisfies_pure]
+  rw [resultSatisfies_iff]
+  intro source compiled
+  rw [resultSatisfies_iff]
+  intro symbols written
+  exact preparedSourceFacts_of_success compiled written
+
+theorem prepareWithSymbols_facts_satisfies (text : String) (initial : SymbolTable) :
+    ResultSatisfies (Full.prepareWithSymbols text initial) PreparedSourceFacts := by
+  simp only [Full.prepareWithSymbols, resultSatisfies_bind,
+    resultSatisfies_true, resultSatisfies_ite,
+    prepareCompiledSource_facts_satisfies, implies_true, and_true]
+
+theorem fullCompileSourceFacts_of_prepared {source : Image}
+    (prepared : PreparedSourceFacts source)
+    (capacity : pointerWord (.cell source.initialHeap.size) <
+      source.layout.heapLimit-4) :
+    FullCompileSourceFacts source where
+  dataSegment := prepared.dataSegment
+  dataUnique := prepared.dataUnique
+  dataBelowBoundary write member := by
+    rcases prepared.dataRange write member with symbolRange | heapRange
+    · omega
+    · simp [pointerWord, prepared.heapLimit] at capacity
+      omega
 
 theorem compileImage_dataUnique {source image : Image}
     (facts : FullCompileSourceFacts source)
@@ -276,9 +397,43 @@ theorem compileImage_loaderCertificate {source image : Image}
     runtimeBeforeCode := runtimeBefore }
   simpa [shape.1] using facts.dataSegment
 
+theorem compileWithSymbols_loaderCertificate {text : String}
+    {initial : SymbolTable} {image : Image}
+    (compiled : Full.compileWithSymbols text initial = .ok image) :
+    FullCompilerLoaderCertificate image := by
+  change (Full.prepareWithSymbols text initial >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text initial with
+  | error failure => rw [preparedResult] at compiled; cases compiled
+  | ok source =>
+    rw [preparedResult] at compiled
+    have prepared := resultSatisfies_of_eq_ok
+      (result := Full.prepareWithSymbols text initial) (output := source)
+      (post := PreparedSourceFacts)
+      (prepareWithSymbols_facts_satisfies text initial) preparedResult
+    have facts := fullCompileSourceFacts_of_prepared prepared
+      (compileImage_heapCapacity compiled)
+    exact compileImage_loaderCertificate facts compiled
+
+theorem fullCompile_loaderCertificate {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    FullCompilerLoaderCertificate image := by
+  exact compileWithSymbols_loaderCertificate compiled
+
+theorem compiledLoaderInvariantCorrect : CompiledLoaderInvariantCorrect :=
+  compiledLoaderInvariantCorrect_of_certificateProvider
+    (fun _ _ compiled => fullCompile_loaderCertificate compiled)
+
+theorem loaderCorrect : LoaderCorrect :=
+  loaderCorrect_of_certificateProvider
+    (fun _ _ compiled => fullCompile_loaderCertificate compiled)
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.compileImage_codeStart
 #print axioms SlispCompiler.Correctness.compileImage_runtimeUnique
 #print axioms SlispCompiler.Correctness.compileImage_runtimeBeforeCode
 #print axioms SlispCompiler.Correctness.compileImage_loaderCertificate
+#print axioms SlispCompiler.Correctness.fullCompile_loaderCertificate
+#print axioms SlispCompiler.Correctness.compiledLoaderInvariantCorrect
+#print axioms SlispCompiler.Correctness.loaderCorrect
