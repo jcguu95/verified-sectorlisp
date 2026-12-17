@@ -89,6 +89,7 @@ def CompileImageShape (source image : Image) : Prop :=
   image.layout = {source.layout with codeLimit := 65536} ∧
   image.codeSegment = 0x2000 ∧
   image.fullAssembly = true ∧
+  image.entry = source.layout.codeStart ∧
   image.initialHeap = source.initialHeap ∧
   image.initialEnvironment = source.initialEnvironment ∧
   image.sourceRoot = source.sourceRoot ∧
@@ -107,6 +108,78 @@ theorem compileImage_shape {source image : Image}
     (result := Full.compileImage source) (output := image)
     (post := CompileImageShape source)
     (compileImage_shape_satisfies source) compiled
+
+/-- The source-dependent assembly builder can only append after the fixed
+    entry block; it cannot replace or precede it. -/
+theorem buildNativeAssembly_prefix {source : Image} {layout : Layout}
+    {items : List Asm}
+    (built : Full.buildNativeAssembly source layout = .ok items) :
+    ∃ body, items = Full.nativeEntryAssembly source ++ body := by
+  unfold Full.buildNativeAssembly at built
+  cases bodyResult : Full.buildNativeAssemblyBody source layout with
+  | error failure =>
+    rw [bodyResult] at built
+    contradiction
+  | ok body =>
+    rw [bodyResult] at built
+    injection built with itemEq
+    exact ⟨body,itemEq.symm⟩
+
+/-- Concrete entry contract exported by every successful full image. -/
+def CompileImageNativeEntry (image : Image) : Prop :=
+  image.entry = image.layout.codeStart ∧
+  image.code.take (Full.nativeEntryBytes image).length =
+    Full.nativeEntryBytes image
+
+set_option maxHeartbeats 1000000 in
+theorem compileImage_nativeEntry_satisfies (source : Image) :
+    ResultSatisfies (Full.compileImage source)
+      CompileImageNativeEntry := by
+  simp only [Full.compileImage, Full.validateNativeEntry,
+    resultSatisfies_bind, resultSatisfies_pure, resultSatisfies_ite,
+    CompileImageNativeEntry]
+  simp_all [Full.nativeEntryBytes]
+
+theorem compileImage_nativeEntry {source image : Image}
+    (compiled : Full.compileImage source = .ok image) :
+    CompileImageNativeEntry image :=
+  resultSatisfies_of_eq_ok (compileImage_nativeEntry_satisfies source) compiled
+
+theorem compileWithSymbols_nativeEntry {text : String} {initial : SymbolTable}
+    {image : Image}
+    (compiled : Full.compileWithSymbols text initial = .ok image) :
+    CompileImageNativeEntry image := by
+  change (Full.prepareWithSymbols text initial >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text initial with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact compileImage_nativeEntry compiled
+
+theorem fullCompile_nativeEntry {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    CompileImageNativeEntry image :=
+  compileWithSymbols_nativeEntry compiled
+
+/-- The compiler's exact prefix certificate turns the loader's general native
+    byte invariant into bytes addressable from the actual initial IP. -/
+theorem nativeEntryBytesLoaded_of_code {image : Image} {machine : State}
+    (contract : CompileImageNativeEntry image)
+    (loaded : CodeBytesLoaded image machine) :
+    NativeEntryBytesLoaded image machine := by
+  intro i byte selected
+  rcases List.getElem?_eq_some_iff.1 selected with ⟨bound,value⟩
+  have prefixAt := congrArg (fun bytes : List Byte => bytes[i]?) contract.2
+  rw [List.getElem?_take, if_pos bound, selected] at prefixAt
+  rw [contract.1]
+  exact loaded i byte prefixAt
+
+theorem fullCompile_nativeEntryLoaded {text : String} {image : Image}
+    {machine : State} (compiled : Full.compile text = .ok image)
+    (loaded : CodeBytesLoaded image machine) :
+    NativeEntryBytesLoaded image machine :=
+  nativeEntryBytesLoaded_of_code (fullCompile_nativeEntry compiled) loaded
 
 def CompileImageCodeBound (image : Image) : Prop :=
   image.layout.codeStart + image.code.length ≤ image.layout.codeLimit
@@ -168,9 +241,21 @@ theorem compileImage_codeSegment {source image : Image}
     (compiled : Full.compileImage source = .ok image) :
     image.codeSegment = 0x2000 := (compileImage_shape compiled).2.1
 
+/-- Every successful full compilation starts at the first native byte. -/
+theorem compileImage_entry {source image : Image}
+    (compiled : Full.compileImage source = .ok image) :
+    image.entry = image.layout.codeStart := by
+  have shape := compileImage_shape compiled
+  exact shape.2.2.2.1.trans (congrArg Layout.codeStart shape.1).symm
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.compileImage_codeSegment
+#print axioms SlispCompiler.Correctness.compileImage_entry
+#print axioms SlispCompiler.Correctness.buildNativeAssembly_prefix
+#print axioms SlispCompiler.Correctness.compileImage_nativeEntry
+#print axioms SlispCompiler.Correctness.fullCompile_nativeEntry
+#print axioms SlispCompiler.Correctness.fullCompile_nativeEntryLoaded
 #print axioms SlispCompiler.Correctness.compileImage_shape
 #print axioms SlispCompiler.Correctness.compileImage_codeBound_satisfies
 #print axioms SlispCompiler.Correctness.compile_layout

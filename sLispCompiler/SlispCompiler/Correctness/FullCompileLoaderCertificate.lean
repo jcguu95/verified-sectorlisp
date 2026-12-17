@@ -428,6 +428,14 @@ theorem loaderCorrect : LoaderCorrect :=
   loaderCorrect_of_certificateProvider
     (fun _ _ compiled => fullCompile_loaderCertificate compiled)
 
+/-- The actual BIOS loader places the certified native entry prefix at the
+    compiler-selected CS:IP for every successful full compilation. -/
+theorem fullCompile_loadBiosImage_nativeEntry {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    NativeEntryBytesLoaded image (loadBiosImage image) := by
+  have loaded := loaderCorrect text image compiled
+  exact fullCompile_nativeEntryLoaded compiled loaded.2.2.2.2.2.2.1
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.compileImage_codeStart
@@ -437,3 +445,4 @@ end SlispCompiler.Correctness
 #print axioms SlispCompiler.Correctness.fullCompile_loaderCertificate
 #print axioms SlispCompiler.Correctness.compiledLoaderInvariantCorrect
 #print axioms SlispCompiler.Correctness.loaderCorrect
+#print axioms SlispCompiler.Correctness.fullCompile_loadBiosImage_nativeEntry
