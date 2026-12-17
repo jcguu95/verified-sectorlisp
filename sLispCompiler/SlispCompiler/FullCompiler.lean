@@ -70,26 +70,72 @@ def checkFullDecoded : Nat → List Nat → Result Unit
     if length == 0 || length > bs.length then throw (.invalid "invalid full instruction length")
     checkFullDecoded fuel (bs.drop length)
 
-/-- Compile a prepared source image; input pointers are data, never host code. -/
-def compileImage (source : Image) : Result Image := do
-  -- CS is disjoint from the data stack; use its whole remaining offset range.
-  let layout := {source.layout with codeLimit := 65536}
-  let codeSegment := 0x2000
+/-- Check that a source image layout is compatible with the full runtime. -/
+def validateFullLayout (layout : Layout) : Result Unit := do
   if layout.codeStart < 471 || layout.stackTop != 32768 || layout.heapStart != 32768 ||
       layout.symbolLimit > layout.stackBottom || layout.stackBottom ≥ layout.stackTop ||
       layout.heapLimit > 65532 || layout.heapLimit % 4 != 0 then
     throw (.invalid "incompatible full runtime memory layout")
+
+/-- Check source writes against the data segment and pinned runtime prefix. -/
+def validateFullSourceData : List (Nat × Byte) → Result Unit
+  | [] => .ok ()
+  | (offset,b)::rest =>
+    if offset ≥ 65536 then
+      .error (.invalid "data byte outside the data segment")
+    else if offset < 471 && b.toNat != Binary.bytes.toArray[offset]! then
+      .error (.invalid "source data changes the pinned runtime's atom view")
+    else validateFullSourceData rest
+
+/-- Check that every pointer in the prepared source image is represented. -/
+def validateFullPointers (source : Image) : Result Unit := do
   let valid : Ptr → Bool := fun p => match p with
     | Ptr.atom s => decide (s < 32768)
     | .cell i => decide (i < source.initialHeap.size)
   if !(valid source.sourceRoot) || !(valid source.initialEnvironment) ||
       source.initialHeap.any (fun (p,q) => !(valid p) || !(valid q)) then
     throw (.invalid "source pointer is outside the initial represented heap")
-  let original := Binary.bytes.toArray
-  for (offset,b) in source.dataBytes do
-    if offset ≥ 65536 then throw (.invalid "data byte outside the data segment")
-    if offset < 471 && b.toNat != original[offset]! then
-      throw (.invalid "source data changes the pinned runtime's atom view")
+
+/-- Apply one assembled relative-jump patch without changing runtime size. -/
+def patchRuntimeBytes (runtime : Array Nat) (base : Nat)
+    (bytes : List Nat) : Array Nat :=
+  bytes.zipIdx.foldl (fun runtime write =>
+    runtime.setIfInBounds (base+write.2) write.1) runtime
+
+/-- Resolve and apply runtime patches in source order. -/
+def patchRuntime (labels : List (Nat × Nat)) :
+    List (Nat × Nat × Nat) → Array Nat → Result (Array Nat)
+  | [], runtime => .ok runtime
+  | (offset,length,label)::patches, runtime => do
+    let target ← lookupLabel labels label
+    let bytes := [0xe9] ++ relativeBytes target (offset+3) ++
+      List.replicate (length-3) 0x90
+    patchRuntime labels patches (patchRuntimeBytes runtime offset bytes)
+
+def buildRuntime (labels : List (Nat × Nat)) : Result (Array Nat) :=
+  patchRuntime labels
+    [(409,6,4),(240,6,6),(304,4,7),(288,3,8),(86,4,9),(170,4,10),(189,3,12)]
+    (Binary.bytes.take 471 |>.toArray)
+
+def buildRuntimeAndSymbolError (labels : List (Nat × Nat)) :
+    Result (Array Nat × Nat) := do
+  let runtime ← buildRuntime labels
+  let symbolError ← lookupLabel labels 11
+  return (runtime,symbolError)
+
+def boundaryDataWrites (stackBottom heapLimit : Nat) : List (Nat × Byte) :=
+  [(65532,stackBottom+32),(65534,heapLimit-4)].flatMap fun (offset,value) =>
+    (wordBytes value).zipIdx.map fun (byte,index) =>
+      (offset+index,BitVec.ofNat 8 byte)
+
+/-- Compile a prepared source image; input pointers are data, never host code. -/
+def compileImage (source : Image) : Result Image := do
+  -- CS is disjoint from the data stack; use its whole remaining offset range.
+  let layout := {source.layout with codeLimit := 65536}
+  let codeSegment := 0x2000
+  validateFullLayout layout
+  validateFullPointers source
+  validateFullSourceData source.dataBytes
   if layout.segment*16+65536 > codeSegment*16 || codeSegment*16+65536 > 1048576 then
     throw (.invalid "physical code and data segments overlap or wrap")
   if pointerWord (.cell source.initialHeap.size) ≥ layout.heapLimit-4 then
@@ -156,20 +202,14 @@ def compileImage (source : Image) : Result Image := do
   let exit ← lookupLabel labels 1
   let heapError ← lookupLabel labels 2
   let stackError ← lookupLabel labels 3
-  let patches := [(409,6,4),(240,6,6),(304,4,7),(288,3,8),(86,4,9),(170,4,10),(189,3,12)]
-  let mut runtime := Binary.bytes.take 471 |>.toArray
-  for (offset,length,label) in patches do
-    let target ← lookupLabel labels label
-    let bs := [0xe9] ++ relativeBytes target (offset+3) ++ List.replicate (length-3) 0x90
-    for (b,j) in bs.zipIdx do runtime := runtime.set! (offset+j) b
-  let mut data := (Binary.bytes.take 471).zipIdx.map (fun (b,i) => (i,BitVec.ofNat 8 b)) ++ source.dataBytes
-  for (offset,value) in [(65532,layout.stackBottom+32),(65534,layout.heapLimit-4)] do
-    for (b,j) in (wordBytes value).zipIdx do data := data ++ [(offset+j,BitVec.ofNat 8 b)]
+  let data := (Binary.bytes.take 471).zipIdx.map (fun (b,i) => (i,BitVec.ofNat 8 b)) ++
+    source.dataBytes ++ boundaryDataWrites layout.stackBottom layout.heapLimit
+  let (runtime,symbolError) ← buildRuntimeAndSymbolError labels
   return {source with
     layout := layout
     codeSegment := codeSegment
     fullAssembly := true
-    symbolError := some (← lookupLabel labels 11)
+    symbolError := some symbolError
     entry := entry
     exit := exit
     code := code
@@ -199,6 +239,12 @@ def canonical (sexp : Sexp) : Result Sexp := do
 def initialSymbols : SymbolTable :=
   {records := builtinSymbols.filter (fun p => p.1 < 471) ++ [(471,"LAMBDA")],next := 478}
 
+/-- Data-segment writes for a materialized source heap, in cell and byte order. -/
+def heapDataBytes (base : Nat) (heap : Array Cell) : List (Nat × Byte) :=
+  (heap.toList.zipIdx.map fun (cell,i) =>
+    (wordBytes (pointerWord cell.1) ++ wordBytes (pointerWord cell.2)).zipIdx.map
+      (fun (b,j) => (base+4*i+j,BitVec.ofNat 8 b))).flatten
+
 /-- The caller may carry atom names between evaluations; each image gets a
     fresh source heap and empty dynamic environment. -/
 def compileWithSymbols (text : String) (initial : SymbolTable) : Result Image := do
@@ -210,10 +256,8 @@ def compileWithSymbols (text : String) (initial : SymbolTable) : Result Image :=
   let (root,build) ← (materializeDatum datum).run {}
   let program : Program := {functions := [],body := .nil,symbols := table.records}
   let source ← SlispCompiler.compile program
-  let mut data ← symbolBytes program source.layout
-  for ((p,q),i) in build.heap.toList.zipIdx do
-    for (b,j) in (wordBytes (pointerWord p) ++ wordBytes (pointerWord q)).zipIdx do
-      data := data ++ [(32768+4*i+j,BitVec.ofNat 8 b)]
+  let data ← symbolBytes program source.layout
+  let data := data ++ heapDataBytes 32768 build.heap
   compileImage {source with initialHeap := build.heap,sourceRoot := root,dataBytes := data}
 
 def compile (text : String) : Result Image := compileWithSymbols text initialSymbols
