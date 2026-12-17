@@ -6,6 +6,8 @@ namespace SlispCompiler.Correctness
 
 open SectorLisp.X86
 
+set_option maxRecDepth 16384
+
 private theorem pushBytes_toList (output : Array Byte) (bytes : List Nat) :
     (pushBytes output bytes).toList =
       output.toList ++ bytes.map (BitVec.ofNat 8) := by
@@ -287,6 +289,124 @@ theorem assemble_nativeEntry_stackGuard_bytes {source : Image} {layout : Layout}
           rw [finalEq,guardOutputEq]
           simp [entryLength]
 
+/-- Successful relocation keeps the short conditional prefix immediately
+    after the four-byte comparison.  The following near-jump bytes may depend
+    on label 3, but the decoded `JB +3` itself does not. -/
+theorem assemble_nativeEntry_stackGuard_trampoline_bytes {source : Image}
+    {layout : Layout} {body : List Asm} {external labels : List (Nat × Nat)}
+    {bytes : List Byte}
+    (assembled : assemble layout
+      (Full.nativeEntryAssembly source ++ (Full.stackGuard ++ body)) external =
+        .ok (bytes,labels)) :
+    (bytes.drop 13).take 12 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03,
+        BitVec.ofNat 8 0xe9,BitVec.ofNat 8 0x03,
+        BitVec.ofNat 8 0x00,BitVec.ofNat 8 0xe9,
+        BitVec.ofNat 8 0xf2,BitVec.ofNat 8 0xff] := by
+  unfold assemble at assembled
+  cases positioned : labelPositions layout.codeStart
+      (Full.nativeEntryAssembly source ++ (Full.stackGuard ++ body)) with
+  | error failure => simp [positioned] at assembled
+  | ok own =>
+    simp only [positioned] at assembled
+    by_cases collision : own.any (fun p => external.any (fun q => p.1 == q.1))
+    · simp [collision] at assembled
+    · simp [collision] at assembled
+      cases emitted : assembleBytes layout
+          (Full.nativeEntryAssembly source ++ (Full.stackGuard ++ body))
+          (own ++ external) with
+      | error failure => simp [emitted] at assembled
+      | ok result =>
+        rcases result with ⟨finalOffset,finalOutput⟩
+        simp [emitted] at assembled
+        by_cases overflow : finalOffset > layout.codeLimit
+        · simp [overflow] at assembled
+        · simp [overflow] at assembled
+          rcases assembled with ⟨rfl,rfl⟩
+          unfold assembleBytes at emitted
+          have entrySplit := assembleBytesFrom_append
+            (labels := own ++ external)
+            (front := Full.nativeEntryAssembly source)
+            (suffix := Full.stackGuard ++ body) emitted
+          obtain ⟨entryOffset,entryOutput,entryEmission,afterEntry⟩ := entrySplit
+          have entrySize := assembleBytesFrom_size entryEmission
+          have entryLength : entryOutput.toList.length = 13 := by
+            have arraySize : entryOutput.size = 13 := by
+              rw [entrySize.2]
+              simp [nativeEntryAssembly_size]
+            simpa using arraySize
+          have guardSplit := assembleBytesFrom_append
+            (labels := own ++ external)
+            (front := [Asm.bytes [0x3b,0x26,0xfc,0xff]])
+            (suffix := [.branch .below 3] ++ body) (by
+              simpa [Full.stackGuard] using afterEntry)
+          obtain ⟨guardOffset,guardOutput,guardEmission,afterGuard⟩ := guardSplit
+          have guardSize := assembleBytesFrom_size guardEmission
+          have entryOffsetEq : entryOffset = layout.codeStart+13 := by
+            rw [entrySize.1]
+            simp [nativeEntryAssembly_size]
+          have guardOffsetEq : guardOffset = layout.codeStart+17 := by
+            rw [guardSize.1,entryOffsetEq]
+            rfl
+          have guardOutputEq : guardOutput.toList = entryOutput.toList ++
+              [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+                BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] := by
+            simp [assembleBytesFrom] at guardEmission
+            rcases guardEmission with ⟨rfl,rfl⟩
+            exact pushBytes_toList _ _
+          have branchSplit := assembleBytesFrom_append
+            (labels := own ++ external)
+            (front := [.branch .below 3])
+            (suffix := body) afterGuard
+          obtain ⟨branchOffset,branchOutput,branchEmission,afterBranch⟩ := branchSplit
+          cases target : lookupLabel (own ++ external) 3 with
+          | error failure =>
+            simp [assembleBytesFrom,encodeAsm,target] at branchEmission
+          | ok address =>
+            have expectedTarget : lookupLabel (own ++ external) 3 =
+                .ok (layout.codeStart+11) :=
+              lookupLabel_append_of_ok
+                (labelPositions_nativeEntry_label3 positioned)
+            have addressEq : address = layout.codeStart+11 := by
+              rw [target] at expectedTarget
+              injection expectedTarget
+            let branchBytes := [0x72,3,0xe9,3,0,0xe9] ++
+              relativeBytes address (guardOffset+8)
+            have branchEncoded : encodeAsm (own ++ external) guardOffset
+                (.branch .below 3) = .ok branchBytes := by
+              simp [encodeAsm,target,branchBytes,branchOpcode]
+            by_cases invalid : branchBytes.any (fun byte => byte > 255)
+            · simp [assembleBytesFrom,branchEncoded,invalid] at branchEmission
+            · simp [assembleBytesFrom,branchEncoded,invalid] at branchEmission
+              rcases branchEmission with ⟨rfl,rfl⟩
+              have branchOutputEq :
+                  (pushBytes guardOutput branchBytes).toList =
+                    guardOutput.toList ++ branchBytes.map (BitVec.ofNat 8) :=
+                pushBytes_toList _ _
+              obtain ⟨tail,finalEq⟩ :=
+                assembleBytesFrom_output_prefix afterBranch
+              rw [finalEq,branchOutputEq,guardOutputEq]
+              simp [entryLength,branchBytes,relativeBytes,wordBytes,
+                guardOffsetEq,addressEq]
+
+/-- The first six bytes of the exact trampoline are the comparison and the
+    short conditional instruction. -/
+theorem assemble_nativeEntry_stackGuard_branch_bytes {source : Image}
+    {layout : Layout} {body : List Asm} {external labels : List (Nat × Nat)}
+    {bytes : List Byte}
+    (assembled : assemble layout
+      (Full.nativeEntryAssembly source ++ (Full.stackGuard ++ body)) external =
+        .ok (bytes,labels)) :
+    (bytes.drop 13).take 6 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03] := by
+  have whole := assemble_nativeEntry_stackGuard_trampoline_bytes assembled
+  have firstSix := congrArg (List.take 6) whole
+  simpa [List.take_take] using firstSix
+
 /-- The fixed guard bytes at native label 4 decode as the intended unsigned
     stack-pointer comparison against the absolute data word at `0xfffc`. -/
 theorem nativeLabel4_cmp_decode (suffix : List Nat) :
@@ -359,6 +479,35 @@ theorem buildNativeAssembly_stackGuard_bytes {source : Image} {layout : Layout}
   obtain ⟨body,rfl⟩ := buildNativeAssembly_stackGuard_prefix built
   exact assemble_nativeEntry_stackGuard_bytes assembled
 
+/-- Builder-level specialization including the `JB +3` bytes that immediately
+    follow the comparison. -/
+theorem buildNativeAssembly_stackGuard_branch_bytes {source : Image}
+    {layout : Layout} {items : List Asm} {external labels : List (Nat × Nat)}
+    {bytes : List Byte}
+    (built : Full.buildNativeAssembly source layout = .ok items)
+    (assembled : assemble layout items external = .ok (bytes,labels)) :
+    (bytes.drop 13).take 6 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03] := by
+  obtain ⟨body,rfl⟩ := buildNativeAssembly_stackGuard_prefix built
+  exact assemble_nativeEntry_stackGuard_branch_bytes assembled
+
+theorem buildNativeAssembly_stackGuard_trampoline_bytes {source : Image}
+    {layout : Layout} {items : List Asm} {external labels : List (Nat × Nat)}
+    {bytes : List Byte}
+    (built : Full.buildNativeAssembly source layout = .ok items)
+    (assembled : assemble layout items external = .ok (bytes,labels)) :
+    (bytes.drop 13).take 12 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03,
+        BitVec.ofNat 8 0xe9,BitVec.ofNat 8 0x03,
+        BitVec.ofNat 8 0x00,BitVec.ofNat 8 0xe9,
+        BitVec.ofNat 8 0xf2,BitVec.ofNat 8 0xff] := by
+  obtain ⟨body,rfl⟩ := buildNativeAssembly_stackGuard_prefix built
+  exact assemble_nativeEntry_stackGuard_trampoline_bytes assembled
+
 set_option maxHeartbeats 1000000 in
 theorem compileImage_stackGuardBytes_satisfies (source : Image) :
     ResultSatisfies (Full.compileImage source) (fun image =>
@@ -399,6 +548,98 @@ theorem fullCompile_stackGuardBytes {text : String} {image : Image}
     rw [preparedResult] at compiled
     exact compileImage_stackGuardBytes compiled
 
+set_option maxHeartbeats 1000000 in
+theorem compileImage_stackGuardBranchBytes_satisfies (source : Image) :
+    ResultSatisfies (Full.compileImage source) (fun image =>
+      (image.code.drop 13).take 6 =
+        [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+          BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03]) := by
+  simp only [Full.compileImage,resultSatisfies_bind,resultSatisfies_pure]
+  simp only [resultSatisfies_iff]
+  grind (gen := 30) (splits := 30) (ematch := 20) only
+    [→ buildNativeAssembly_stackGuard_branch_bytes]
+
+theorem compileImage_stackGuardBranchBytes {source image : Image}
+    (compiled : Full.compileImage source = .ok image) :
+    (image.code.drop 13).take 6 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03] :=
+  resultSatisfies_of_eq_ok
+    (post := fun output : Image =>
+      (output.code.drop 13).take 6 =
+        [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+          BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03])
+    (compileImage_stackGuardBranchBytes_satisfies source) compiled
+
+theorem fullCompile_stackGuardBranchBytes {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    (image.code.drop 13).take 6 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03] := by
+  change (Full.prepareWithSymbols text Full.initialSymbols >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text Full.initialSymbols with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact compileImage_stackGuardBranchBytes compiled
+
+set_option maxHeartbeats 1000000 in
+theorem compileImage_stackGuardTrampolineBytes_satisfies (source : Image) :
+    ResultSatisfies (Full.compileImage source) (fun image =>
+      (image.code.drop 13).take 12 =
+        [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+          BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03,
+          BitVec.ofNat 8 0xe9,BitVec.ofNat 8 0x03,
+          BitVec.ofNat 8 0x00,BitVec.ofNat 8 0xe9,
+          BitVec.ofNat 8 0xf2,BitVec.ofNat 8 0xff]) := by
+  simp only [Full.compileImage,resultSatisfies_bind,resultSatisfies_pure]
+  simp only [resultSatisfies_iff]
+  grind (gen := 30) (splits := 30) (ematch := 20) only
+    [→ buildNativeAssembly_stackGuard_trampoline_bytes]
+
+theorem compileImage_stackGuardTrampolineBytes {source image : Image}
+    (compiled : Full.compileImage source = .ok image) :
+    (image.code.drop 13).take 12 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03,
+        BitVec.ofNat 8 0xe9,BitVec.ofNat 8 0x03,
+        BitVec.ofNat 8 0x00,BitVec.ofNat 8 0xe9,
+        BitVec.ofNat 8 0xf2,BitVec.ofNat 8 0xff] :=
+  resultSatisfies_of_eq_ok
+    (post := fun output : Image =>
+      (output.code.drop 13).take 12 =
+        [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+          BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03,
+          BitVec.ofNat 8 0xe9,BitVec.ofNat 8 0x03,
+          BitVec.ofNat 8 0x00,BitVec.ofNat 8 0xe9,
+          BitVec.ofNat 8 0xf2,BitVec.ofNat 8 0xff])
+    (compileImage_stackGuardTrampolineBytes_satisfies source) compiled
+
+theorem fullCompile_stackGuardTrampolineBytes {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    (image.code.drop 13).take 12 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03,
+        BitVec.ofNat 8 0xe9,BitVec.ofNat 8 0x03,
+        BitVec.ofNat 8 0x00,BitVec.ofNat 8 0xe9,
+        BitVec.ofNat 8 0xf2,BitVec.ofNat 8 0xff] := by
+  change (Full.prepareWithSymbols text Full.initialSymbols >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text Full.initialSymbols with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact compileImage_stackGuardTrampolineBytes compiled
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.assemble_nativeEntry_stackGuard_bytes
@@ -408,3 +649,11 @@ end SlispCompiler.Correctness
 #print axioms SlispCompiler.Correctness.buildNativeAssembly_stackGuard_bytes
 #print axioms SlispCompiler.Correctness.compileImage_stackGuardBytes
 #print axioms SlispCompiler.Correctness.fullCompile_stackGuardBytes
+#print axioms SlispCompiler.Correctness.assemble_nativeEntry_stackGuard_branch_bytes
+#print axioms SlispCompiler.Correctness.buildNativeAssembly_stackGuard_branch_bytes
+#print axioms SlispCompiler.Correctness.compileImage_stackGuardBranchBytes
+#print axioms SlispCompiler.Correctness.fullCompile_stackGuardBranchBytes
+#print axioms SlispCompiler.Correctness.assemble_nativeEntry_stackGuard_trampoline_bytes
+#print axioms SlispCompiler.Correctness.buildNativeAssembly_stackGuard_trampoline_bytes
+#print axioms SlispCompiler.Correctness.compileImage_stackGuardTrampolineBytes
+#print axioms SlispCompiler.Correctness.fullCompile_stackGuardTrampolineBytes

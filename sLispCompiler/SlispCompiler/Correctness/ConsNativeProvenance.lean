@@ -335,16 +335,21 @@ theorem buildNativeAssembly_consHead {source : Image} {layout : Layout}
 
 /-- Successful assembly resolves native label 6 to the source-dependent Cons
     entry and emits the exact four-byte stack guard there. -/
-theorem assemble_nativeCons_label6_bytes {source : Image} {layout : Layout}
+theorem assemble_nativeCons_label6_guardBranch_bytes {source : Image} {layout : Layout}
     {items : List Asm} {external labels : List (Nat × Nat)}
     {bytes : List Byte}
     (built : Full.buildNativeAssembly source layout = .ok items)
     (assembled : assemble layout items external = .ok (bytes,labels)) :
     ∃ target, lookupLabel labels 6 = .ok target ∧
       layout.codeStart ≤ target ∧
-      (bytes.drop (target-layout.codeStart)).take 4 =
+      (bytes.drop (target-layout.codeStart)).take 6 =
         [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
-          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] := by
+          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+          BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03] ∧
+      (bytes.drop ((target-layout.codeStart)+
+        (Full.stackGuard.map Asm.size).sum)).take 4 =
+        [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x0e,
+          BitVec.ofNat 8 0xfe,BitVec.ofNat 8 0xff] := by
   obtain ⟨before,after,itemsEq⟩ := buildNativeAssembly_consHead built
   subst items
   obtain ⟨own,positioned,labelsEq⟩ := assemblerLabelsCorrect assembled
@@ -428,14 +433,77 @@ theorem assemble_nativeCons_label6_bytes {source : Image} {layout : Layout}
           simp [assembleBytesFrom] at guardEmission
           rcases guardEmission with ⟨rfl,rfl⟩
           exact pushBytes_toList_cons _ _
-        obtain ⟨tail,finalEq⟩ :=
-          assembleBytesFrom_output_prefix_cons afterGuard
-        rw [finalEq,guardOutputEq]
-        have targetDiff : target-layout.codeStart =
-            (before.map Asm.size).sum := by
-          simp [target]
-        rw [targetDiff]
-        simp [beforeLength]
+        have branchSplit := assembleBytesFrom_append_cons
+          (labels := own ++ external)
+          (front := [.branch .below 3])
+          (back := [.bytes [0x3b,0x0e,0xfe,0xff]] ++ after) afterGuard
+        obtain ⟨branchOffset,branchOutput,branchEmission,afterBranch⟩ := branchSplit
+        cases branchTarget : lookupLabel (own ++ external) 3 with
+        | error failure =>
+          simp [assembleBytesFrom,encodeAsm,branchTarget] at branchEmission
+        | ok address =>
+          let branchBytes := [0x72,3,0xe9,3,0,0xe9] ++
+            relativeBytes address (guardOffset+8)
+          have branchEncoded : encodeAsm (own ++ external) guardOffset
+              (.branch .below 3) = .ok branchBytes := by
+            simp [encodeAsm,branchTarget,branchBytes,branchOpcode]
+          by_cases invalid : branchBytes.any (fun byte => byte > 255)
+          · simp [assembleBytesFrom,branchEncoded,invalid] at branchEmission
+          · simp [assembleBytesFrom,branchEncoded,invalid] at branchEmission
+            rcases branchEmission with ⟨rfl,rfl⟩
+            have branchOutputEq :
+                (pushBytes guardOutput branchBytes).toList =
+                  guardOutput.toList ++ branchBytes.map (BitVec.ofNat 8) :=
+              pushBytes_toList_cons _ _
+            have heapSplit := assembleBytesFrom_append_cons
+              (labels := own ++ external)
+              (front := [.bytes [0x3b,0x0e,0xfe,0xff]])
+              (back := after) afterBranch
+            obtain ⟨heapOffset,heapOutput,heapEmission,afterHeap⟩ := heapSplit
+            have heapOutputEq : heapOutput.toList =
+                (pushBytes guardOutput branchBytes).toList ++
+                  [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x0e,
+                    BitVec.ofNat 8 0xfe,BitVec.ofNat 8 0xff] := by
+              simp [assembleBytesFrom] at heapEmission
+              rcases heapEmission with ⟨rfl,rfl⟩
+              exact pushBytes_toList_cons _ _
+            obtain ⟨tail,finalEq⟩ :=
+              assembleBytesFrom_output_prefix_cons afterHeap
+            have targetDiff : target-layout.codeStart =
+                (before.map Asm.size).sum := by
+              simp [target]
+            have branchOutputLength :
+                (pushBytes guardOutput branchBytes).toList.length =
+                  (before.map Asm.size).sum +
+                    (Full.stackGuard.map Asm.size).sum := by
+              rw [branchOutputEq,guardOutputEq]
+              simp [beforeLength,branchBytes,Full.stackGuard,Asm.size,
+                relativeBytes,wordBytes]
+            constructor
+            · rw [finalEq,heapOutputEq,branchOutputEq,guardOutputEq,targetDiff]
+              simp [beforeLength,branchBytes]
+            · rw [finalEq,heapOutputEq,targetDiff,← branchOutputLength]
+              simp
+
+theorem assemble_nativeCons_label6_bytes {source : Image} {layout : Layout}
+    {items : List Asm} {external labels : List (Nat × Nat)}
+    {bytes : List Byte}
+    (built : Full.buildNativeAssembly source layout = .ok items)
+    (assembled : assemble layout items external = .ok (bytes,labels)) :
+    ∃ target, lookupLabel labels 6 = .ok target ∧
+      layout.codeStart ≤ target ∧
+      (bytes.drop (target-layout.codeStart)).take 4 =
+        [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] := by
+  obtain ⟨target,found,bound,prefix6,_heap⟩ :=
+    assemble_nativeCons_label6_guardBranch_bytes built assembled
+  refine ⟨target,found,bound,?_⟩
+  have selected := congrArg (List.take 4) prefix6
+  calc
+    (bytes.drop (target-layout.codeStart)).take 4 =
+        ((bytes.drop (target-layout.codeStart)).take 6).take 4 := by
+          simp [List.take_take]
+    _ = _ := by simpa using selected
 
 def NativeConsCodeProvenance (image : Image) : Prop :=
   ∃ target, lookupLabel image.labels 6 = .ok target ∧
@@ -467,6 +535,63 @@ theorem fullCompile_nativeConsCode {text : String} {image : Image}
   | ok source =>
     rw [preparedResult] at compiled
     exact compileImage_nativeConsCode compiled
+
+def NativeConsGuardBranchCodeProvenance (image : Image) : Prop :=
+  ∃ target, lookupLabel image.labels 6 = .ok target ∧
+    image.layout.codeStart ≤ target ∧
+    (image.code.drop (target-image.layout.codeStart)).take 6 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03]
+
+set_option maxHeartbeats 1000000 in
+theorem compileImage_nativeConsGuardBranchCode_satisfies (source : Image) :
+    ResultSatisfies (Full.compileImage source)
+      NativeConsGuardBranchCodeProvenance := by
+  simp only [Full.compileImage,resultSatisfies_bind,resultSatisfies_pure]
+  simp only [resultSatisfies_iff,NativeConsGuardBranchCodeProvenance]
+  grind (gen := 30) (splits := 30) (ematch := 20) only
+    [→ assemble_nativeCons_label6_guardBranch_bytes]
+
+theorem fullCompile_nativeConsGuardBranchCode {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    NativeConsGuardBranchCodeProvenance image := by
+  change (Full.prepareWithSymbols text Full.initialSymbols >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text Full.initialSymbols with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact resultSatisfies_of_eq_ok
+      (compileImage_nativeConsGuardBranchCode_satisfies source) compiled
+
+def NativeConsHeapCmpCodeProvenance (image : Image) : Prop :=
+  ∃ target, lookupLabel image.labels 6 = .ok target ∧
+    image.layout.codeStart ≤ target ∧
+    (image.code.drop ((target-image.layout.codeStart)+
+      (Full.stackGuard.map Asm.size).sum)).take 4 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x0e,
+        BitVec.ofNat 8 0xfe,BitVec.ofNat 8 0xff]
+
+set_option maxHeartbeats 1000000 in
+theorem compileImage_nativeConsHeapCmpCode_satisfies (source : Image) :
+    ResultSatisfies (Full.compileImage source) NativeConsHeapCmpCodeProvenance := by
+  simp only [Full.compileImage,resultSatisfies_bind,resultSatisfies_pure]
+  simp only [resultSatisfies_iff,NativeConsHeapCmpCodeProvenance]
+  grind (gen := 30) (splits := 30) (ematch := 20) only
+    [→ assemble_nativeCons_label6_guardBranch_bytes]
+
+theorem fullCompile_nativeConsHeapCmpCode {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    NativeConsHeapCmpCodeProvenance image := by
+  change (Full.prepareWithSymbols text Full.initialSymbols >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text Full.initialSymbols with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact resultSatisfies_of_eq_ok
+      (compileImage_nativeConsHeapCmpCode_satisfies source) compiled
 
 def NativeConsGuardLoaded (image : Image) (machine : State)
     (target : Nat) : Prop :=
@@ -506,6 +631,68 @@ theorem nativeConsGuardLoaded_of_code {image : Image} {machine : State}
   have memoryByte := loaded ((target-image.layout.codeStart)+i) byte codeByte
   have address : image.layout.codeStart+
       ((target-image.layout.codeStart)+i) = target+i := by omega
+  simpa [address] using memoryByte
+
+def NativeConsGuardBranchLoaded (image : Image) (machine : State)
+    (target : Nat) : Prop :=
+  ∀ i byte,
+    [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+      BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+      BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03][i]? = some byte →
+    machine.memory (physical (BitVec.ofNat 16 image.executionSegment)
+      (BitVec.ofNat 16 (target+i))) = byte
+
+theorem nativeConsGuardBranchLoaded_of_code {image : Image} {machine : State}
+    {target : Nat}
+    (baseBound : image.layout.codeStart ≤ target)
+    (code : (image.code.drop (target-image.layout.codeStart)).take 6 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff,
+        BitVec.ofNat 8 0x72,BitVec.ofNat 8 0x03])
+    (loaded : CodeBytesLoaded image machine) :
+    NativeConsGuardBranchLoaded image machine target := by
+  intro i byte selected
+  have bound : i < 6 := by
+    have inside := (List.getElem?_eq_some_iff.mp selected).1
+    simpa using inside
+  have same := congrArg (fun bytes : List Byte => bytes[i]?) code
+  simp only [List.getElem?_take,bound,if_pos,List.getElem?_drop,selected] at same
+  have memoryByte := loaded ((target-image.layout.codeStart)+i) byte same
+  have address : image.layout.codeStart+
+      ((target-image.layout.codeStart)+i) = target+i := by omega
+  simpa [address] using memoryByte
+
+def NativeConsHeapCmpLoaded (image : Image) (machine : State)
+    (target : Nat) : Prop :=
+  ∀ i byte,
+    [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x0e,
+      BitVec.ofNat 8 0xfe,BitVec.ofNat 8 0xff][i]? = some byte →
+    machine.memory (physical (BitVec.ofNat 16 image.executionSegment)
+      (BitVec.ofNat 16
+        (target+(Full.stackGuard.map Asm.size).sum+i))) = byte
+
+theorem nativeConsHeapCmpLoaded_of_code {image : Image} {machine : State}
+    {target : Nat}
+    (baseBound : image.layout.codeStart ≤ target)
+    (code : (image.code.drop ((target-image.layout.codeStart)+
+      (Full.stackGuard.map Asm.size).sum)).take 4 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x0e,
+        BitVec.ofNat 8 0xfe,BitVec.ofNat 8 0xff])
+    (loaded : CodeBytesLoaded image machine) :
+    NativeConsHeapCmpLoaded image machine target := by
+  intro i byte selected
+  have bound : i < 4 := by
+    have inside := (List.getElem?_eq_some_iff.mp selected).1
+    simpa using inside
+  have same := congrArg (fun bytes : List Byte => bytes[i]?) code
+  simp only [List.getElem?_take,bound,if_pos,List.getElem?_drop,selected] at same
+  have memoryByte := loaded
+    ((target-image.layout.codeStart)+
+      (Full.stackGuard.map Asm.size).sum+i) byte same
+  have address : image.layout.codeStart+
+      ((target-image.layout.codeStart)+
+        (Full.stackGuard.map Asm.size).sum+i) =
+      target+(Full.stackGuard.map Asm.size).sum+i := by omega
   simpa [address] using memoryByte
 
 /-- The first instruction after native label 6 is exactly the shared unsigned
@@ -555,6 +742,117 @@ theorem nativeCons_label6_cmp_step {image : Image} {machine : State}
   exact ⟨.base nativeConsCmpInstruction,4,decoded,
     .base false nativeConsCmpInstruction 4 machine⟩
 
+theorem nativeCons_label6_guardBranch_decode (suffix : List Nat) :
+    ArchitectureCore.decode ([0x72,0x03] ++ suffix) =
+      some (.base (.base (.base (.core
+        (.branch .below (signedByte 0x03))))),2) := by
+  rfl
+
+def nativeConsGuardBranchInstruction : RuntimeCore.Instruction :=
+  .base (.base (.core (.branch .below (signedByte 0x03))))
+
+theorem fetch_nativeCons_guardBranch {image : Image} {machine : State}
+    {target : Nat}
+    (loaded : NativeConsGuardBranchLoaded image machine target)
+    (cs : machine.segments .cs = BitVec.ofNat 16 image.executionSegment)
+    (ip : machine.ip = BitVec.ofNat 16 (target+4)) :
+    (fetch machine).take 2 = [0x72,0x03] := by
+  unfold fetch
+  rw [← List.map_take]
+  have range : (List.range 6).take 2 = [0,1] := by decide
+  rw [range]
+  simp only [List.map_cons,List.map_nil]
+  rw [cs,ip]
+  have address (i : Nat) :
+      BitVec.ofNat 16 (target+4) + BitVec.ofNat 16 i =
+        BitVec.ofNat 16 (target+(4+i)) := by
+    rw [BitVec.ofNat_add_ofNat]
+    apply congrArg
+    omega
+  rw [address 0,address 1]
+  have b4 := loaded 4 (BitVec.ofNat 8 0x72) (by rfl)
+  have b5 := loaded 5 (BitVec.ofNat 8 0x03) (by rfl)
+  rw [b4,b5]
+  decide
+
+theorem nativeCons_label6_guardBranch_step {image : Image} {machine : State}
+    {target : Nat}
+    (loaded : NativeConsGuardBranchLoaded image machine target)
+    (cs : machine.segments .cs = BitVec.ofNat 16 image.executionSegment)
+    (ip : machine.ip = BitVec.ofNat 16 (target+4)) :
+    ArchitectureCore.Step machine
+      (RuntimeCore.execute false nativeConsGuardBranchInstruction 2 machine) := by
+  have fetched := fetch_nativeCons_guardBranch loaded cs ip
+  have decoded := nativeCons_label6_guardBranch_decode ((fetch machine).drop 2)
+  rw [← fetched,List.take_append_drop] at decoded
+  exact ⟨.base nativeConsGuardBranchInstruction,2,decoded,
+    .base false nativeConsGuardBranchInstruction 2 machine⟩
+
+theorem nativeCons_guardBranch_flags (machine : State) :
+    (RuntimeCore.execute false nativeConsGuardBranchInstruction 2 machine).flags =
+      machine.flags := by
+  by_cases taken : conditionHolds machine.flags .below = true <;>
+    simp [nativeConsGuardBranchInstruction,RuntimeCore.execute,LogicCore.execute,
+      FullCore.execute,SectorLisp.X86.execute,setIp,taken]
+
+theorem nativeCons_guardBranch_ip (machine : State) :
+    (RuntimeCore.execute false nativeConsGuardBranchInstruction 2 machine).ip =
+      if machine.flags.carry then machine.ip + 2 + signedByte 0x03
+      else machine.ip + 2 := by
+  cases carry : machine.flags.carry <;>
+    simp [nativeConsGuardBranchInstruction,RuntimeCore.execute,LogicCore.execute,
+      FullCore.execute,SectorLisp.X86.execute,conditionHolds,setIp,carry]
+
+theorem nativeCons_label6_heapCmp_decode (suffix : List Nat) :
+    ArchitectureCore.decode ([0x3b,0x0e,0xfe,0xff] ++ suffix) =
+      some (.base (.base (.base (.core (.alu .cmp (.reg .cx)
+        (.memory ⟨none,none,BitVec.ofNat 16 0xfffe,.ds⟩))))),4) := by
+  rfl
+
+def nativeConsHeapCmpInstruction : RuntimeCore.Instruction :=
+  .base (.base (.core (.alu .cmp (.reg .cx)
+    (.memory ⟨none,none,BitVec.ofNat 16 0xfffe,.ds⟩))))
+
+theorem fetch_nativeCons_heapCmp {image : Image} {machine : State}
+    {target : Nat}
+    (loaded : NativeConsHeapCmpLoaded image machine target)
+    (cs : machine.segments .cs = BitVec.ofNat 16 image.executionSegment)
+    (ip : machine.ip = BitVec.ofNat 16
+      (target+(Full.stackGuard.map Asm.size).sum)) :
+    (fetch machine).take 4 = [0x3b,0x0e,0xfe,0xff] := by
+  unfold fetch
+  rw [← List.map_take]
+  have range : (List.range 6).take 4 = [0,1,2,3] := by decide
+  rw [range]
+  simp only [List.map_cons,List.map_nil]
+  rw [cs,ip]
+  have address (i : Nat) :
+      BitVec.ofNat 16 (target+(Full.stackGuard.map Asm.size).sum) +
+          BitVec.ofNat 16 i =
+        BitVec.ofNat 16
+          (target+(Full.stackGuard.map Asm.size).sum+i) := by
+    rw [BitVec.ofNat_add_ofNat]
+  rw [address 0,address 1,address 2,address 3]
+  have b0 := loaded 0 (BitVec.ofNat 8 0x3b) (by rfl)
+  have b1 := loaded 1 (BitVec.ofNat 8 0x0e) (by rfl)
+  have b2 := loaded 2 (BitVec.ofNat 8 0xfe) (by rfl)
+  have b3 := loaded 3 (BitVec.ofNat 8 0xff) (by rfl)
+  simp only [b0,b1,b2,b3,BitVec.toNat_ofNat]
+
+theorem nativeCons_label6_heapCmp_step {image : Image} {machine : State}
+    {target : Nat}
+    (loaded : NativeConsHeapCmpLoaded image machine target)
+    (cs : machine.segments .cs = BitVec.ofNat 16 image.executionSegment)
+    (ip : machine.ip = BitVec.ofNat 16
+      (target+(Full.stackGuard.map Asm.size).sum)) :
+    ArchitectureCore.Step machine
+      (RuntimeCore.execute false nativeConsHeapCmpInstruction 4 machine) := by
+  have fetched := fetch_nativeCons_heapCmp loaded cs ip
+  have decoded := nativeCons_label6_heapCmp_decode ((fetch machine).drop 4)
+  rw [← fetched,List.take_append_drop] at decoded
+  exact ⟨.base nativeConsHeapCmpInstruction,4,decoded,
+    .base false nativeConsHeapCmpInstruction 4 machine⟩
+
 theorem fullCompile_nativeCons_label6_cmp_step {text : String} {image : Image}
     {machine : State}
     (compiled : Full.compile text = .ok image)
@@ -595,6 +893,101 @@ theorem fullCompile_loadBiosImage_consLabel6_cmp_step
     (nativeConsGuardLoaded_of_code found baseBound guard loadedState)
     csState rfl
 
+def fullCompileConsLabel6AfterCmp (image : Image) (target : Nat) : State :=
+  RuntimeCore.execute false nativeConsCmpInstruction 4
+    (fullCompileConsLabel6State image target)
+
+/-- The first two actual instructions at the compiled Cons entry are the
+    stack-limit CMP and its following `JB +3`.  The second output remains the
+    architectural conditional execution result; no branch outcome is assumed. -/
+theorem fullCompile_loadBiosImage_consLabel6_cmp_guardBranch_steps
+    {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    ∃ target, lookupLabel image.labels 6 = .ok target ∧
+      ArchitectureCore.Step (fullCompileConsLabel6State image target)
+        (fullCompileConsLabel6AfterCmp image target) ∧
+      ArchitectureCore.Step (fullCompileConsLabel6AfterCmp image target)
+        (RuntimeCore.execute false nativeConsGuardBranchInstruction 2
+          (fullCompileConsLabel6AfterCmp image target)) := by
+  have loader := loaderCorrect text image compiled
+  obtain ⟨target,found,baseBound,code⟩ :=
+    fullCompile_nativeConsGuardBranchCode compiled
+  let initial := fullCompileConsLabel6State image target
+  let afterCmp := fullCompileConsLabel6AfterCmp image target
+  have loadedInitial : CodeBytesLoaded image initial := by
+    intro i byte selected
+    simpa [initial,fullCompileConsLabel6State,setIp] using
+      loader.2.2.2.2.2.2.1 i byte selected
+  have sixInitial : NativeConsGuardBranchLoaded image initial target :=
+    nativeConsGuardBranchLoaded_of_code baseBound code loadedInitial
+  have code4 : (image.code.drop
+      (target-image.layout.codeStart)).take 4 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] := by
+    have selected := congrArg (List.take 4) code
+    calc
+      (image.code.drop (target-image.layout.codeStart)).take 4 =
+          ((image.code.drop (target-image.layout.codeStart)).take 6).take 4 := by
+            simp [List.take_take]
+      _ = _ := by simpa using selected
+  have fourInitial : NativeConsGuardLoaded image initial target :=
+    nativeConsGuardLoaded_of_code found baseBound code4 loadedInitial
+  have csInitial : initial.segments .cs =
+      BitVec.ofNat 16 image.executionSegment := by
+    simpa [initial,fullCompileConsLabel6State,setIp] using loader.2.1
+  have first : ArchitectureCore.Step initial afterCmp := by
+    change ArchitectureCore.Step initial
+      (RuntimeCore.execute false nativeConsCmpInstruction 4 initial)
+    exact nativeCons_label6_cmp_step fourInitial csInitial rfl
+  have sixAfter : NativeConsGuardBranchLoaded image afterCmp target := by
+    intro i byte selected
+    have old := sixInitial i byte selected
+    simpa [afterCmp,fullCompileConsLabel6AfterCmp,
+      nativeConsCmpInstruction,RuntimeCore.execute,LogicCore.execute,
+      FullCore.execute,SectorLisp.X86.execute,setIp,setFlags] using old
+  have csAfter : afterCmp.segments .cs =
+      BitVec.ofNat 16 image.executionSegment := by
+    simpa [afterCmp,fullCompileConsLabel6AfterCmp,
+      nativeConsCmpInstruction,RuntimeCore.execute,LogicCore.execute,
+      FullCore.execute,SectorLisp.X86.execute,setIp,setFlags] using csInitial
+  have ipAfter : afterCmp.ip = BitVec.ofNat 16 (target+4) := by
+    simp [afterCmp,fullCompileConsLabel6AfterCmp,initial,
+      fullCompileConsLabel6State,nativeConsCmpInstruction,
+      RuntimeCore.execute,LogicCore.execute,FullCore.execute,
+      SectorLisp.X86.execute,setIp,setFlags,BitVec.ofNat_add_ofNat]
+  refine ⟨target,found,first,?_⟩
+  exact nativeCons_label6_guardBranch_step sixAfter csAfter ipAfter
+
+def fullCompileConsLabel6HeapCmpState (image : Image) (target : Nat) : State :=
+  setIp (loadBiosImage image) (BitVec.ofNat 16
+    (target+(Full.stackGuard.map Asm.size).sum))
+
+/-- Independent loaded-code certificate for the heap-limit comparison after
+    the complete stack-guard encoding.  It deliberately does not claim that
+    the preceding branch trampoline reaches this state. -/
+theorem fullCompile_loadBiosImage_consLabel6_heapCmp_step
+    {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    ∃ target, lookupLabel image.labels 6 = .ok target ∧
+      ArchitectureCore.Step (fullCompileConsLabel6HeapCmpState image target)
+        (RuntimeCore.execute false nativeConsHeapCmpInstruction 4
+          (fullCompileConsLabel6HeapCmpState image target)) := by
+  have loader := loaderCorrect text image compiled
+  obtain ⟨target,found,baseBound,code⟩ :=
+    fullCompile_nativeConsHeapCmpCode compiled
+  refine ⟨target,found,?_⟩
+  have loadedState : CodeBytesLoaded image
+      (fullCompileConsLabel6HeapCmpState image target) := by
+    intro i byte selected
+    simpa [fullCompileConsLabel6HeapCmpState,setIp] using
+      loader.2.2.2.2.2.2.1 i byte selected
+  have csState :
+      (fullCompileConsLabel6HeapCmpState image target).segments .cs =
+        BitVec.ofNat 16 image.executionSegment := by
+    simpa [fullCompileConsLabel6HeapCmpState,setIp] using loader.2.1
+  exact nativeCons_label6_heapCmp_step
+    (nativeConsHeapCmpLoaded_of_code baseBound code loadedState) csState rfl
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.buildNativeAssemblyBody_consHead
@@ -606,3 +999,14 @@ end SlispCompiler.Correctness
 #print axioms SlispCompiler.Correctness.nativeCons_label6_cmp_step
 #print axioms SlispCompiler.Correctness.fullCompile_nativeCons_label6_cmp_step
 #print axioms SlispCompiler.Correctness.fullCompile_loadBiosImage_consLabel6_cmp_step
+#print axioms SlispCompiler.Correctness.assemble_nativeCons_label6_guardBranch_bytes
+#print axioms SlispCompiler.Correctness.fullCompile_nativeConsGuardBranchCode
+#print axioms SlispCompiler.Correctness.nativeCons_label6_guardBranch_decode
+#print axioms SlispCompiler.Correctness.nativeCons_label6_guardBranch_step
+#print axioms SlispCompiler.Correctness.nativeCons_guardBranch_flags
+#print axioms SlispCompiler.Correctness.nativeCons_guardBranch_ip
+#print axioms SlispCompiler.Correctness.fullCompile_loadBiosImage_consLabel6_cmp_guardBranch_steps
+#print axioms SlispCompiler.Correctness.fullCompile_nativeConsHeapCmpCode
+#print axioms SlispCompiler.Correctness.nativeCons_label6_heapCmp_decode
+#print axioms SlispCompiler.Correctness.nativeCons_label6_heapCmp_step
+#print axioms SlispCompiler.Correctness.fullCompile_loadBiosImage_consLabel6_heapCmp_step
