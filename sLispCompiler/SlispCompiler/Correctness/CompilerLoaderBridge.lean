@@ -40,7 +40,27 @@ theorem FullCompilerLoaderCertificate.loaderInvariant {image : Image}
   apply loaderImageInvariant_of_fullAddressFacts image certificate.addresses
   exact loadImageWritesConsistent_of_fullFacts certificate.writeFacts
 
+/-- A certificate for every successful full compilation discharges the sole
+    compiler-facing invariant required by the loader proof. -/
+theorem compiledLoaderInvariantCorrect_of_certificateProvider
+    (provider : ∀ text image, Full.compile text = .ok image →
+      FullCompilerLoaderCertificate image) :
+    CompiledLoaderInvariantCorrect := by
+  intro text image compiled
+  exact (provider text image compiled).loaderInvariant
+
+/-- The complete loader contract follows from a certificate provider for all
+    successful full compiler outputs. -/
+theorem loaderCorrect_of_certificateProvider
+    (provider : ∀ text image, Full.compile text = .ok image →
+      FullCompilerLoaderCertificate image) :
+    LoaderCorrect :=
+  loaderCorrect_of_compiledInvariant
+    (compiledLoaderInvariantCorrect_of_certificateProvider provider)
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.writesConsistent_of_offsetUnique
 #print axioms SlispCompiler.Correctness.FullCompilerLoaderCertificate.loaderInvariant
+#print axioms SlispCompiler.Correctness.compiledLoaderInvariantCorrect_of_certificateProvider
+#print axioms SlispCompiler.Correctness.loaderCorrect_of_certificateProvider

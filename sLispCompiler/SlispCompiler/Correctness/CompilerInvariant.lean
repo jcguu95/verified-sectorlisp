@@ -62,6 +62,27 @@ theorem resultSatisfies_iff {error value : Type}
       ∀ output, result = .ok output → post output := by
   cases result <;> simp [ResultSatisfies]
 
+/-- The source compiler returns the exact layout supplied by its caller. -/
+theorem compile_layout_satisfies (program : Program) (layout : Layout) :
+    ResultSatisfies (SlispCompiler.compile program layout)
+      (fun image => image.layout = layout) := by
+  simp only [SlispCompiler.compile,resultSatisfies_bind,resultSatisfies_pure,
+    resultSatisfies_true,resultSatisfies_ite,implies_true,and_true]
+
+theorem compile_layout {program : Program} {layout : Layout} {image : Image}
+    (compiled : SlispCompiler.compile program layout = .ok image) :
+    image.layout = layout := by
+  exact resultSatisfies_of_eq_ok
+    (result := SlispCompiler.compile program layout) (output := image)
+    (post := fun output => output.layout = layout)
+    (compile_layout_satisfies program layout) compiled
+
+/-- In particular, the default source compiler preserves its boot data segment. -/
+theorem compile_default_segment {program : Program} {image : Image}
+    (compiled : SlispCompiler.compile program = .ok image) :
+    image.layout.segment = 0x7c0 := by
+  rw [compile_layout compiled]
+
 /-- Fields fixed by the full-image constructor, independent of generated
     labels and patched byte values. -/
 def CompileImageShape (source image : Image) : Prop :=
@@ -152,3 +173,5 @@ end SlispCompiler.Correctness
 #print axioms SlispCompiler.Correctness.compileImage_codeSegment
 #print axioms SlispCompiler.Correctness.compileImage_shape
 #print axioms SlispCompiler.Correctness.compileImage_codeBound_satisfies
+#print axioms SlispCompiler.Correctness.compile_layout
+#print axioms SlispCompiler.Correctness.compile_default_segment

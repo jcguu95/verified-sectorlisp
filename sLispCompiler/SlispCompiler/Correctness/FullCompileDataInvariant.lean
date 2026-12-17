@@ -139,6 +139,12 @@ def fullHeapWrites (base : Nat) (heap : Array Cell) : List (Nat × Byte) :=
   (heap.toList.zipIdx.map fun (cell,index) =>
     fullHeapCellWrites base index cell).flatten
 
+/-- The proof-oriented heap-write normal form is definitionally equal to the
+    helper used by the production compiler. -/
+theorem heapDataBytes_eq_fullHeapWrites (base : Nat) (heap : Array Cell) :
+    Full.heapDataBytes base heap = fullHeapWrites base heap := by
+  rfl
+
 theorem fullHeapCellWrites_offset {base index offset : Nat} {cell : Cell}
     {byte : Byte} (member : (offset,byte) ∈ fullHeapCellWrites base index cell) :
     ∃ j, j < 4 ∧ offset = base+4*index+j := by
@@ -202,6 +208,20 @@ theorem fullHeapWrites_offsetUnique (base : Nat) (heap : Array Cell) :
   subst secondValue
   exact firstEq.symm.trans secondEq
 
+/-- Range theorem stated directly over the production heap-data helper. -/
+theorem heapDataBytes_range {base : Nat} {heap : Array Cell}
+    {offset : Nat} {byte : Byte}
+    (member : (offset,byte) ∈ Full.heapDataBytes base heap) :
+    base ≤ offset ∧ offset < base+4*heap.size := by
+  rw [heapDataBytes_eq_fullHeapWrites] at member
+  exact fullHeapWrites_range member
+
+/-- Offset uniqueness stated directly over the production heap-data helper. -/
+theorem heapDataBytes_offsetUnique (base : Nat) (heap : Array Cell) :
+    OffsetUnique (Full.heapDataBytes base heap) := by
+  rw [heapDataBytes_eq_fullHeapWrites]
+  exact fullHeapWrites_offsetUnique base heap
+
 /-- Symbol writes below the heap base compose with the four-byte-per-cell heap
     encoding without introducing a duplicate offset. -/
 theorem offsetUnique_symbol_append_heap {symbols : List (Nat × Byte)}
@@ -222,6 +242,96 @@ theorem fullCompileSourceData_offsetUnique {symbols : List (Nat × Byte)}
     OffsetUnique (symbols ++ fullHeapWrites 32768 heap) :=
   offsetUnique_symbol_append_heap symbolsUnique symbolsBelowHeap
 
+/-- The two bytes written by one iteration of `compileImage`'s final
+    boundary-word loop. -/
+def fullBoundaryWordWrites (offset value : Nat) : List (Nat × Byte) :=
+  (wordBytes value).zipIdx.map
+    (fun (byte,index) => (offset+index,BitVec.ofNat 8 byte))
+
+/-- Pure normal form of the two final boundary-word writes in `compileImage`. -/
+def fullBoundaryWrites (stackBottom heapLimit : Nat) : List (Nat × Byte) :=
+  fullBoundaryWordWrites 65532 (stackBottom+32) ++
+    fullBoundaryWordWrites 65534 (heapLimit-4)
+
+theorem boundaryDataWrites_eq_fullBoundaryWrites (stackBottom heapLimit : Nat) :
+    Full.boundaryDataWrites stackBottom heapLimit =
+      fullBoundaryWrites stackBottom heapLimit := by
+  simp [Full.boundaryDataWrites,fullBoundaryWrites,fullBoundaryWordWrites]
+
+theorem fullBoundaryWordWrites_range {base value offset : Nat} {byte : Byte}
+    (member : (offset,byte) ∈ fullBoundaryWordWrites base value) :
+    base ≤ offset ∧ offset < base+2 := by
+  simp only [fullBoundaryWordWrites,List.mem_map] at member
+  obtain ⟨pair,pairMember,pairEq⟩ := member
+  rcases pair with ⟨sourceByte,index⟩
+  have indexBound := List.snd_lt_of_mem_zipIdx pairMember
+  simp [wordBytes] at indexBound
+  simp only [Prod.mk.injEq] at pairEq
+  omega
+
+theorem fullBoundaryWordWrites_offsetUnique (base value : Nat) :
+    OffsetUnique (fullBoundaryWordWrites base value) := by
+  simpa [fullBoundaryWordWrites,indexedByteWrites,List.map_map,
+    Function.comp_def] using
+    (indexedByteWrites_offsetUnique (wordBytes value)).addBase base
+
+theorem fullBoundaryWrites_range {stackBottom heapLimit offset : Nat}
+    {byte : Byte} (member :
+      (offset,byte) ∈ fullBoundaryWrites stackBottom heapLimit) :
+    65532 ≤ offset ∧ offset < 65536 := by
+  simp only [fullBoundaryWrites,List.mem_append] at member
+  rcases member with stackMember|heapMember
+  · have range := fullBoundaryWordWrites_range stackMember
+    omega
+  · have range := fullBoundaryWordWrites_range heapMember
+    omega
+
+theorem fullBoundaryWrites_offsetUnique (stackBottom heapLimit : Nat) :
+    OffsetUnique (fullBoundaryWrites stackBottom heapLimit) := by
+  apply OffsetUnique.append
+    (fullBoundaryWordWrites_offsetUnique 65532 (stackBottom+32))
+    (fullBoundaryWordWrites_offsetUnique 65534 (heapLimit-4))
+  exact offsetDisjoint_of_ranges
+    (fun write member => (fullBoundaryWordWrites_range member).2)
+    (fun write member => (fullBoundaryWordWrites_range member).1)
+
+theorem boundaryDataWrites_range {stackBottom heapLimit offset : Nat}
+    {byte : Byte} (member :
+      (offset,byte) ∈ Full.boundaryDataWrites stackBottom heapLimit) :
+    65532 ≤ offset ∧ offset < 65536 := by
+  rw [boundaryDataWrites_eq_fullBoundaryWrites] at member
+  exact fullBoundaryWrites_range member
+
+theorem boundaryDataWrites_offsetUnique (stackBottom heapLimit : Nat) :
+    OffsetUnique (Full.boundaryDataWrites stackBottom heapLimit) := by
+  rw [boundaryDataWrites_eq_fullBoundaryWrites]
+  exact fullBoundaryWrites_offsetUnique stackBottom heapLimit
+
+/-- Source data strictly below the reserved final four bytes can be extended
+    with both boundary words without introducing a duplicate offset. -/
+theorem OffsetUnique.appendFullBoundaryWrites {source : List (Nat × Byte)}
+    {stackBottom heapLimit : Nat} (sourceUnique : OffsetUnique source)
+    (sourceBelow : ∀ write, write ∈ source → write.1 < 65532) :
+    OffsetUnique (source ++ fullBoundaryWrites stackBottom heapLimit) := by
+  apply OffsetUnique.append sourceUnique
+    (fullBoundaryWrites_offsetUnique stackBottom heapLimit)
+  exact offsetDisjoint_of_ranges sourceBelow
+    (fun write member => (fullBoundaryWrites_range member).1)
+
+/-- Every offset remains a 16-bit address after appending the two reserved
+    boundary words. -/
+theorem offset_lt_of_mem_append_fullBoundaryWrites
+    {source : List (Nat × Byte)} {stackBottom heapLimit offset : Nat}
+    {byte : Byte}
+    (sourceBelow : ∀ write, write ∈ source → write.1 < 65532)
+    (member : (offset,byte) ∈
+      source ++ fullBoundaryWrites stackBottom heapLimit) :
+    offset < 65536 := by
+  simp only [List.mem_append] at member
+  rcases member with sourceMember|boundaryMember
+  · exact Nat.lt_trans (sourceBelow (offset,byte) sourceMember) (by omega)
+  · exact (fullBoundaryWrites_range boundaryMember).2
+
 /-- Direct bridge from the stronger uniqueness property used here to the
     loader's public same-address/same-byte contract. -/
 theorem loadImageWritesConsistent_of_offsetUnique (image : Image)
@@ -238,6 +348,17 @@ end SlispCompiler.Correctness
 #print axioms SlispCompiler.Correctness.pinnedSource_offsetUnique
 #print axioms SlispCompiler.Correctness.fullHeapWrites_range
 #print axioms SlispCompiler.Correctness.fullHeapWrites_offsetUnique
+#print axioms SlispCompiler.Correctness.heapDataBytes_eq_fullHeapWrites
+#print axioms SlispCompiler.Correctness.heapDataBytes_range
+#print axioms SlispCompiler.Correctness.heapDataBytes_offsetUnique
 #print axioms SlispCompiler.Correctness.offsetUnique_symbol_append_heap
 #print axioms SlispCompiler.Correctness.fullCompileSourceData_offsetUnique
+#print axioms SlispCompiler.Correctness.fullBoundaryWordWrites_offsetUnique
+#print axioms SlispCompiler.Correctness.boundaryDataWrites_eq_fullBoundaryWrites
+#print axioms SlispCompiler.Correctness.boundaryDataWrites_range
+#print axioms SlispCompiler.Correctness.boundaryDataWrites_offsetUnique
+#print axioms SlispCompiler.Correctness.fullBoundaryWrites_range
+#print axioms SlispCompiler.Correctness.fullBoundaryWrites_offsetUnique
+#print axioms SlispCompiler.Correctness.OffsetUnique.appendFullBoundaryWrites
+#print axioms SlispCompiler.Correctness.offset_lt_of_mem_append_fullBoundaryWrites
 #print axioms SlispCompiler.Correctness.loadImageWritesConsistent_of_offsetUnique
