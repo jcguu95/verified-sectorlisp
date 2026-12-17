@@ -4,6 +4,8 @@ import SectorLisp.X86.BiosExecutionUntilCut
 
 namespace SectorLisp.X86
 
+open AssemblyConcrete
+
 set_option maxRecDepth 32768
 set_option maxHeartbeats 80000000
 
@@ -36,9 +38,10 @@ theorem runtime_pairlis_observed_first_return {halt : State → Prop}
   have calledNat := pairlis_prep_stack_nat (st := before) (by have lower := floor.1; omega)
   have endpoint : ((pairlisPrep5 before).regs .sp).toNat<(actual.regs .sp).toNat := by
     have stopped := bios_until_stopped observed
-    by_contra notAbove
-    have below : (actual.regs .sp).toNat≤ceiling := by rw [calledNat] at notAbove; omega
-    exact (excluded actual below) stopped
+    by_cases above : ((pairlisPrep5 before).regs .sp).toNat<(actual.regs .sp).toNat
+    · exact above
+    · have below : (actual.regs .sp).toNat≤ceiling := by rw [calledNat] at above; omega
+      exact False.elim ((excluded actual below) stopped)
   obtain ⟨consCount,remaining,returned,next,prefixEvents,tailEvents,cutCost,eventOrder,first,guarded,last⟩ :=
     bios_until_first_cut (cut := fun machine => ((pairlisPrep5 before).regs .sp).toNat<(machine.regs .sp).toNat)
       consSuffix endpoint

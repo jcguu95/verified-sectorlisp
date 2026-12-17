@@ -1,5 +1,5 @@
-import SectorLisp.X86.ResolveAssoc
-import SectorLisp.X86.ResolveDispatch
+import SectorLisp.X86.BuiltinApplyFrame
+import SectorLisp.X86.PairlisMachine
 
 namespace SectorLisp.X86
 
@@ -15,10 +15,6 @@ structure ResolvedApplyEntry (semantic : AssemblyLisp.EvalState) (before out : S
   functionBound : PtrInHeap semantic.data.next function
   arguments : out.regs .si = before.regs .si
   environment : out.regs .dx = before.regs .dx
-
-theorem resolved_entry_of_assoc {semantic : AssemblyLisp.EvalState} {before out : State} {function : Ptr}
-    (post : ResolveAssocPost semantic before out function) : ResolvedApplyEntry semantic before out function :=
-  ⟨post.tail,post.entry,post.functionWord,post.functionBound,post.arguments,post.environment⟩
 
 /-- A genuinely read-only prefix transports the resolved entry to its original
 caller. All source caller words survive, even though arithmetic flags change. -/
@@ -53,6 +49,5 @@ theorem resolved_entry_apply_post {input output : AssemblyLisp.EvalState} {befor
 
 end SectorLisp.X86
 
-#print axioms SectorLisp.X86.resolved_entry_of_assoc
 #print axioms SectorLisp.X86.resolved_entry_transport
 #print axioms SectorLisp.X86.resolved_entry_apply_post

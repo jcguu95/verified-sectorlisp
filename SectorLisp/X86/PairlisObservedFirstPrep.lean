@@ -112,7 +112,8 @@ theorem runtime_pairlis_observed_first_cons_entry {halt : State → Prop}
     rw [frame.2.1]
     apply BitVec.eq_of_toNat_eq
     have bound := (before.regs .sp).isLt
-    simp only [BitVec.toNat_sub,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_sub,BitVec.toNat_ofNat,two]
     omega
   have room := runtime_stack_room_child (output := semantic) (offset := 4) (childReserve := 0)
     parent.room (by simpa using covered) stack rfl

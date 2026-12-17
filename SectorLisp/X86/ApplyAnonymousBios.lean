@@ -74,7 +74,7 @@ theorem apply_anonymous_prefix_bios {semantic : AssemblyLisp.EvalState} {st : St
   have bios := bios_execution_append
     (bios_execution_base_steps (apply_dispatch_runtime loaded entry auxiliary) semantic.world)
     (bios_execution_base_steps (RuntimeCore.base_steps_lift (LogicCore.base_steps_lift suffix.1)) semantic.world)
-  exact ⟨by simpa only [List.nil_append] using bios,
+  exact ⟨by simpa only [List.nil_append,applyAnonymousPrefix] using bios,
     (apply_anonymous_execution rep functionCell tailCell functionWord loaded entry bx cs ss
       lower upper atomicBelow table separate auxiliary).2.1⟩
 
@@ -135,7 +135,7 @@ theorem apply_anonymous_body_bios {semantic : AssemblyLisp.EvalState} {st : Stat
   obtain ⟨out,suffixBios,post⟩ := continueRun (applyAnonymousPrefix false st) sourcePrefix.2
   have combined := bios_execution_append sourcePrefix.1 suffixBios
   refine ⟨rounds,out,?_,⟨applyAnonymousPrefix false st,sourcePrefix.2,post⟩⟩
-  simpa only [List.nil_append] using combined
+  simpa only [List.nil_append,pairlisFinalState] using combined
 
 /-- Real anonymous Apply followed by a genuine body Eval BIOS child. Counts
 include child firmware; extended DX, events, world and original caller survive.

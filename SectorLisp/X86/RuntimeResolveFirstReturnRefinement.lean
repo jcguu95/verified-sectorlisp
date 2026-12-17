@@ -35,11 +35,14 @@ theorem runtime_apply_resolve_first_return_of_callee {input output : AssemblyCon
   have fullPost := resolved_entry_apply_post setup childPost parent.room.upper
   have crossed : (before.regs .sp).toNat<(expected.regs .sp).toNat := by
     rw [fullPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_add,BitVec.toNat_ofNat,two]
     have upper := parent.room.upper
     omega
   obtain ⟨count,actual,after,actualEvents,countBound,firstTrace,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists fullBios crossed
+    bios_execution_first_stop_exists
+      (halt := fun current => (before.regs .sp).toNat<(current.regs .sp).toNat)
+      fullBios crossed
   obtain ⟨post,rep,eventSound,worldSound,cpu,bios⟩ :=
     runtime_apply_resolve_observed_goal_of_callee kind lookup calleeObserved
       before parent invariant count actual after actualEvents firstTrace

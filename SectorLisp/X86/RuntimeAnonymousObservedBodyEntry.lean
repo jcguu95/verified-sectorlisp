@@ -60,7 +60,7 @@ theorem runtime_apply_anonymous_observed_body_entry {input : RuntimeEvalState}
   have space : input.eval.data.next+2*rounds<8192 := by
     rw [←AssemblyLisp.pairlis_count_frontier counted]
     exact capacity
-  obtain ⟨auxiliary,pairlisCount,prefixCost,prefixUntil,prefix,prefixSpare,pairlisParent,
+  obtain ⟨auxiliary,pairlisCount,prefixCost,prefixUntil,observedPrefix,prefixSpare,pairlisParent,
       pairlisIp,parameterWord,argumentWord,savedTail,prefixStack,prefixSteps⟩ :=
     runtime_apply_anonymous_observed_entry (halt := halt) parent functionCell tailCell covered
       (Nat.le_refl _) excluded observed
@@ -92,7 +92,7 @@ theorem runtime_apply_anonymous_observed_body_entry {input : RuntimeEvalState}
     symbol_scan_to_table bodyEntry.representation.runtime.symbols
   have setup : ApplyBodyEntryPost input.eval before (evCadr3 middle) data functionTail parameters
       extended bodyTail body (runtimeNames input) input.finish :=
-    ⟨applyAnonymousPrefix auxiliary before,prefix,middle,bindingPost,bodyPost,currentTable⟩
+    ⟨applyAnonymousPrefix auxiliary before,observedPrefix,middle,bindingPost,bodyPost,currentTable⟩
   refine ⟨rounds,remaining,evCadr3 middle,?_,bodyUntil,setup,bodyEntry,currentInvariant⟩
   unfold AssemblyLisp.pairlisInstructionCount at pairlisCost
   omega

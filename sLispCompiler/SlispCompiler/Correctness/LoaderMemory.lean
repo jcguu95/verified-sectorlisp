@@ -24,6 +24,34 @@ def biosLoaderAddresses : List Address :=
     keyboardVector,keyboardVector+1,keyboardVector+2,keyboardVector+3,
     physical 0xf000 (BitVec.ofNat 16 256)]
 
+/-- Natural segment arithmetic agrees with the 8086 physical-address function
+    when neither component nor the 20-bit sum wraps. -/
+theorem physical_ofNat_no_wrap {segment offset : Nat}
+    (segmentBound : segment < 65536) (offsetBound : offset < 65536)
+    (physicalBound : 16*segment+offset < 1048576) :
+    physical (BitVec.ofNat 16 segment) (BitVec.ofNat 16 offset) =
+      BitVec.ofNat 20 (16*segment+offset) := by
+  apply BitVec.eq_of_toNat_eq
+  simp [physical,Nat.mod_eq_of_lt segmentBound,Nat.mod_eq_of_lt offsetBound,
+    Nat.mod_eq_of_lt physicalBound]
+
+/-- The loader's ordinary data/code regions lie strictly between the IVT
+    bytes and the high BIOS stubs. -/
+theorem biosLoaderAddresses_free_of_middle {address : Nat}
+    (aboveVectors : 91 < address) (belowStubs : address < 983296) :
+    BitVec.ofNat 20 address ∉ biosLoaderAddresses := by
+  intro member
+  have inRange : address < 1048576 := by omega
+  have addressNat : (BitVec.ofNat 20 address).toNat = address := by
+    simp [Nat.mod_eq_of_lt inRange]
+  simp [biosLoaderAddresses,physical] at member
+  rcases member with member | member | member | member | member |
+      member | member | member | member | member
+  all_goals
+    have equalNat := congrArg BitVec.toNat member
+    simp [addressNat] at equalNat
+    omega
+
 /-- Exact arithmetic and separation obligations needed to lift loader writes
     through 20-bit addressing and BIOS setup.  The compiler must prove this
     structure for every successfully produced full image. -/
@@ -54,6 +82,91 @@ structure LoaderImageInvariant (image : Image) : Prop where
   codeFree : ∀ index byte, image.code[index]? = some byte →
     physical (BitVec.ofNat 16 image.executionSegment)
       (BitVec.ofNat 16 (image.layout.codeStart+index)) ∉ biosLoaderAddresses
+
+/-- Numeric certificate sufficient for all address arithmetic and BIOS frame
+    clauses of `LoaderImageInvariant`. -/
+structure LoaderNumericInvariant (image : Image) : Prop where
+  consistent : LoadImageWritesConsistent image
+  dataSegment : image.layout.segment < 65536
+  dataAboveVectors : 91 < 16*image.layout.segment
+  dataBelowStubs : 16*image.layout.segment+65536 ≤ 983296
+  dataOffset : ∀ offset byte, (offset,byte) ∈ image.dataBytes → offset < 65536
+  codeSegment : image.executionSegment < 65536
+  codeAboveVectors : 91 < 16*image.executionSegment
+  codeBelowStubs : 16*image.executionSegment+65536 ≤ 983296
+  runtimeOffset : ∀ offset byte, (offset,byte) ∈ image.runtimeCode → offset < 65536
+  codeOffset : ∀ index byte, image.code[index]? = some byte →
+    image.layout.codeStart+index < 65536
+
+theorem LoaderNumericInvariant.toLoaderImageInvariant {image : Image}
+    (numeric : LoaderNumericInvariant image) : LoaderImageInvariant image where
+  consistent := numeric.consistent
+  dataRange offset byte member := by
+    have offsetBound := numeric.dataOffset offset byte member
+    have endBound := numeric.dataBelowStubs
+    omega
+  dataAddress offset byte member := by
+    apply physical_ofNat_no_wrap numeric.dataSegment
+      (numeric.dataOffset offset byte member)
+    have endBound := numeric.dataBelowStubs
+    have offsetBound := numeric.dataOffset offset byte member
+    omega
+  dataFree offset byte member := by
+    rw [physical_ofNat_no_wrap numeric.dataSegment
+      (numeric.dataOffset offset byte member) (by
+        have endBound := numeric.dataBelowStubs
+        have offsetBound := numeric.dataOffset offset byte member
+        omega)]
+    apply biosLoaderAddresses_free_of_middle
+    · have baseBound := numeric.dataAboveVectors
+      omega
+    · have endBound := numeric.dataBelowStubs
+      have offsetBound := numeric.dataOffset offset byte member
+      omega
+  runtimeRange offset byte member := by
+    have endBound := numeric.codeBelowStubs
+    have offsetBound := numeric.runtimeOffset offset byte member
+    omega
+  runtimeAddress offset byte member := by
+    apply physical_ofNat_no_wrap numeric.codeSegment
+      (numeric.runtimeOffset offset byte member)
+    have endBound := numeric.codeBelowStubs
+    have offsetBound := numeric.runtimeOffset offset byte member
+    omega
+  runtimeFree offset byte member := by
+    rw [physical_ofNat_no_wrap numeric.codeSegment
+      (numeric.runtimeOffset offset byte member) (by
+        have endBound := numeric.codeBelowStubs
+        have offsetBound := numeric.runtimeOffset offset byte member
+        omega)]
+    apply biosLoaderAddresses_free_of_middle
+    · have baseBound := numeric.codeAboveVectors
+      omega
+    · have endBound := numeric.codeBelowStubs
+      have offsetBound := numeric.runtimeOffset offset byte member
+      omega
+  codeRange index byte selected := by
+    have endBound := numeric.codeBelowStubs
+    have offsetBound := numeric.codeOffset index byte selected
+    omega
+  codeAddress index byte selected := by
+    simpa [Nat.add_assoc] using physical_ofNat_no_wrap numeric.codeSegment
+      (numeric.codeOffset index byte selected) (by
+        have endBound := numeric.codeBelowStubs
+        have offsetBound := numeric.codeOffset index byte selected
+        omega)
+  codeFree index byte selected := by
+    rw [physical_ofNat_no_wrap numeric.codeSegment
+      (numeric.codeOffset index byte selected) (by
+        have endBound := numeric.codeBelowStubs
+        have offsetBound := numeric.codeOffset index byte selected
+        omega)]
+    apply biosLoaderAddresses_free_of_middle
+    · have baseBound := numeric.codeAboveVectors
+      omega
+    · have endBound := numeric.codeBelowStubs
+      have offsetBound := numeric.codeOffset index byte selected
+      omega
 
 /-- A byte survives an ordered write list when every write to the same address
 agrees on its value. Duplicate identical writes are intentionally allowed. -/
@@ -214,6 +327,22 @@ theorem loadBiosImage_code (image : Image) (invariant : LoaderImageInvariant ima
   exact loadImage_memory_of_write image (invariant.codeRange index byte selected)
     writeMember invariant.consistent
 
+/-- The sole remaining compiler-facing obligation for the loader layer. -/
+def CompiledLoaderInvariantCorrect : Prop :=
+  ∀ text image, Full.compile text = .ok image → LoaderImageInvariant image
+
+/-- Once successful compiler output supplies the explicit separation
+    invariant, all register and byte clauses of `LoaderCorrect` follow. -/
+theorem loaderCorrect_of_compiledInvariant
+    (compilerInvariant : CompiledLoaderInvariantCorrect) : LoaderCorrect := by
+  intro text image compiled
+  have invariant := compilerInvariant text image compiled
+  rcases loadBiosImage_registers image with ⟨ip,cs,ds,sp,cx,dx⟩
+  exact ⟨ip,cs,ds,sp,cx,dx,
+    loadBiosImage_code image invariant,
+    loadBiosImage_runtime image invariant,
+    loadBiosImage_data image invariant⟩
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.applyWrites_get_of_mem_consistent
@@ -222,3 +351,4 @@ end SlispCompiler.Correctness
 #print axioms SlispCompiler.Correctness.loadBiosImage_data
 #print axioms SlispCompiler.Correctness.loadBiosImage_runtime
 #print axioms SlispCompiler.Correctness.loadBiosImage_code
+#print axioms SlispCompiler.Correctness.loaderCorrect_of_compiledInvariant

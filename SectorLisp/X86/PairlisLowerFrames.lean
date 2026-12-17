@@ -26,9 +26,9 @@ theorem pairlis_first_lower_frame {semantic : AssemblyLisp.EvalState} {before : 
     (lower : 516≤(before.regs .sp).toNat) (upper : (before.regs .sp).toNat+1<32768)
     (bounded : limit<32768) (floor : limit<(before.regs .sp).toNat-4) :
     RuntimeLowerFrame before (pairlisFirst before) limit := by
-  have prefix := pairlis_prep_lower_frame rep.heap.ds entry ss lower upper bounded floor
+  have actualPrefix := pairlis_prep_lower_frame rep.heap.ds entry ss lower upper bounded floor
   have layout := pairlis_first_cons_layout rep loaded entry room bx cs ss lower upper
-  exact runtime_lower_frame_trans prefix (cons_runtime_lower_frame layout bounded)
+  exact runtime_lower_frame_trans actualPrefix (cons_runtime_lower_frame layout bounded)
 
 theorem pairlis_second_prep_lower_frame {before : State} {limit : Nat}
     (ds : before.segments .ds=0x7c0) (entry : before.ip=358) (ss : before.segments .ss=0x7c0)
@@ -50,9 +50,9 @@ theorem pairlis_second_lower_frame {semantic : AssemblyLisp.EvalState} {before :
     (lower : 514≤(before.regs .sp).toNat) (upper : (before.regs .sp).toNat+1<32768)
     (bounded : limit<32768) (floor : limit<(before.regs .sp).toNat-2) :
     RuntimeLowerFrame before (pairlisSecond before) limit := by
-  have prefix := pairlis_second_prep_lower_frame rep.heap.ds entry ss lower upper bounded floor
+  have actualPrefix := pairlis_second_prep_lower_frame rep.heap.ds entry ss lower upper bounded floor
   have layout := pairlis_second_cons_layout rep loaded entry room bx cs ss lower upper
-  exact runtime_lower_frame_trans prefix (cons_runtime_lower_frame layout bounded)
+  exact runtime_lower_frame_trans actualPrefix (cons_runtime_lower_frame layout bounded)
 
 /-- The actual 23-instruction body protects the same limit through both
 Cons calls. First Cons returns at SP-2; the second CALL reuses SP-4. -/

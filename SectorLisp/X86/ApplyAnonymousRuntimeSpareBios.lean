@@ -87,12 +87,12 @@ theorem apply_anonymous_body_runtime_spare_bios {semantic : RuntimeEvalState} {b
   have table : SymbolTableRep before (runtimeNames semantic) semantic.finish := symbol_scan_to_table rep.runtime.symbols
   have ordered := rep.spare.ordered
   have separate : semantic.finish≤(before.regs .sp).toNat-6 := by omega
-  have prefix := apply_anonymous_prefix_bios rep.runtime.evaluation functionCell tailCell functionWord loaded entry bx cs ss
+  have actualPrefix := apply_anonymous_prefix_bios rep.runtime.evaluation functionCell tailCell functionWord loaded entry bx cs ss
     lower upper atomicBelow table separate false
   have prefixFrame := apply_anonymous_runtime_lower_frame rep.runtime.evaluation.heap.ds ss lower upper rep.spare.bounded (by omega) false
-  have prefixRep := runtime_lower_frame_rep (output := semantic) rep prefix.2.representation rfl rfl prefixFrame
+  have prefixRep := runtime_lower_frame_rep (output := semantic) rep actualPrefix.2.representation rfl rfl prefixFrame
   have stack : ((applyAnonymousPrefix false before).regs .sp).toNat=(before.regs .sp).toNat-2 := by
-    rw [prefix.2.stack]
+    rw [actualPrefix.2.stack]
     exact word_decrement_toNat (before.regs .sp) 2 (by omega)
   have nextAtomic : ∀ symbol car cdr, semantic.eval.atomicFields symbol=some (car,cdr) →
       symbol+3<((applyAnonymousPrefix false before).regs .sp).toNat-4 := by
@@ -101,14 +101,16 @@ theorem apply_anonymous_body_runtime_spare_bios {semantic : RuntimeEvalState} {b
     rw [stack]
     omega
   obtain ⟨out,suffixBios,post,represented⟩ := pairlis_count_body_runtime_spare_bios counted semantic rfl prefixRep
-    prefix.2.parameters (prefix.2.arguments.trans argumentWord) (prefix.2.environment.trans environmentWord)
-    environmentBound (prefix.2.direction.trans forward) prefix.2.code prefix.2.entry space (prefix.2.bx.trans bx)
-    ((congrFun prefix.2.segments .cs).trans cs) ((congrFun prefix.2.segments .ss).trans ss)
+    actualPrefix.2.parameters (actualPrefix.2.arguments.trans argumentWord)
+    (actualPrefix.2.environment.trans environmentWord)
+    environmentBound (actualPrefix.2.direction.trans forward) actualPrefix.2.code actualPrefix.2.entry space
+    (actualPrefix.2.bx.trans bx) ((congrFun actualPrefix.2.segments .cs).trans cs)
+    ((congrFun actualPrefix.2.segments .ss).trans ss)
     (by rw [stack]; omega) (by rw [stack]; omega) nextAtomic (by rw [stack]; omega)
-    prefix.2.savedTail currentTail currentBody
-  have bios := bios_execution_append prefix.1 suffixBios
-  exact ⟨rounds,out,by simpa only [List.nil_append] using bios,
-    ⟨applyAnonymousPrefix false before,prefix.2,post⟩,represented⟩
+    actualPrefix.2.savedTail currentTail currentBody
+  have bios := bios_execution_append actualPrefix.1 suffixBios
+  exact ⟨rounds,out,by simpa only [List.nil_append,runtimePairlis] using bios,
+    ⟨applyAnonymousPrefix false before,actualPrefix.2,post⟩,represented⟩
 
 /-- The anonymous case of the full concrete mutual refinement. Its actual
 prefix derives all body-entry/spare information. Only the recursive body Eval

@@ -31,8 +31,13 @@ theorem runtime_apply_resolve_dispatch_bios {semantic : AssemblyLisp.EvalState}
   have dispatchCode := (apply_dispatch_tail_frame rep code false).code
   have dispatchWord := (congrFun frame.registers .ax).trans word
   have dispatchIp := apply_atom_dispatch_ip word bounded entry false
-  have ips := resolve_dispatch_ips dispatchWord (builtin_resolve_kind_bound kind) bounded dispatchIp
-  have compareFrame := builtin_site_memory_frame .limit false (applyDispatch false before)
+  have ips := resolve_builtin_dispatch_ips dispatchWord
+    ((AssemblyLisp.builtin_dispatch_cases symbol).1.mp kind) bounded dispatchIp
+  have compareFrame : (builtinHeader1 (applyDispatch false before)).memory=
+        (applyDispatch false before).memory ∧
+      (builtinHeader1 (applyDispatch false before)).segments=(applyDispatch false before).segments := by
+    simpa only [builtinHeader1,builtinSiteLength] using
+      builtin_site_memory_frame .limit false (applyDispatch false before)
   have compareCode : RuntimeCodeLoaded (builtinHeader1 (applyDispatch false before)) := by
     intro index inside
     simpa only [compareFrame.1,compareFrame.2] using dispatchCode index inside
@@ -91,7 +96,8 @@ theorem runtime_apply_resolve_prefix_bios {semantic : AssemblyConcrete.RuntimeEv
     rw [setup.stack]
     apply BitVec.eq_of_toNat_eq
     have bound := ((applyResolvePrefix false before).regs .sp).isLt
-    simp only [BitVec.toNat_sub,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_sub,BitVec.toNat_ofNat,two]
     omega
   have calledRoom := runtime_stack_room_child (output := semantic) (offset := 4) (childReserve := 0)
     dispatchParent.room (by simpa using covered) calledStack rfl

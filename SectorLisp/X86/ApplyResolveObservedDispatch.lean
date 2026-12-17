@@ -21,11 +21,13 @@ theorem builtin_resolve_bounded_until {halt : State → Prop} {ceiling count sym
       BiosExecutionUntil halt remaining (builtinHeader2 before) actual world after events ∧
       RuntimeCodeLoaded (builtinHeader2 before) ∧ PairlisControlFrame before (builtinHeader2 before) ∧
       (builtinHeader2 before).ip=329 := by
-  have ips := resolve_dispatch_ips word high symbolBound entry
+  have ips := resolve_builtin_dispatch_ips word high symbolBound entry
   obtain ⟨count1,cost1,tail1⟩ := builtin_fixed_until_cpu_head code .limit entry (excluded _ bounded)
     (by decide) (by decide) (by decide) observed
   change BiosExecutionUntil halt count1 (builtinHeader1 before) actual world after events at tail1
-  have firstFrame := builtin_site_memory_frame .limit false before
+  have firstFrame : (builtinHeader1 before).memory=before.memory ∧
+      (builtinHeader1 before).segments=before.segments := by
+    simpa only [builtinHeader1,builtinSiteLength] using builtin_site_memory_frame .limit false before
   have firstCode : RuntimeCodeLoaded (builtinHeader1 before) := by
     intro index inside
     simpa only [firstFrame.1,firstFrame.2] using code index inside
@@ -33,7 +35,7 @@ theorem builtin_resolve_bounded_until {halt : State → Prop} {ceiling count sym
   obtain ⟨remaining,cost2,tail2⟩ := builtin_fixed_until_cpu_head firstCode .resolve ips.1
     (excluded _ (by simpa only [firstSp] using bounded)) (by decide) (by decide) (by decide) tail1
   change BiosExecutionUntil halt remaining (builtinHeader2 before) actual world after events at tail2
-  have frame := resolve_dispatch_frame before
+  have frame := resolve_builtin_control_frame before
   have outCode : RuntimeCodeLoaded (builtinHeader2 before) := by
     intro index inside
     simpa only [frame.memory,frame.segments] using code index inside
@@ -62,7 +64,8 @@ theorem apply_resolve_bounded_until {halt : State → Prop} {ceiling count symbo
   have dispatchSp := congrFun dispatchFrame.registers .sp
   have dispatchIp := apply_atom_dispatch_ip word symbolBound entry auxiliary
   obtain ⟨remaining,headerCost,tail,headerCode,headerFrame,headerIp⟩ :=
-    builtin_resolve_bounded_until dispatchWord (builtin_resolve_kind_bound kind) symbolBound dispatchCode dispatchIp
+    builtin_resolve_bounded_until dispatchWord ((AssemblyLisp.builtin_dispatch_cases symbol).1.mp kind)
+      symbolBound dispatchCode dispatchIp
       (by simpa only [dispatchSp] using bounded) excluded dispatchTail
   change BiosExecutionUntil halt remaining (applyResolvePrefix auxiliary before) actual world after events at tail
   rw [apply_resolve_prefix_auxiliary word symbolBound entry auxiliary] at tail

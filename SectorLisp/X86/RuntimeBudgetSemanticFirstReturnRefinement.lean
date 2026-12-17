@@ -4,7 +4,7 @@ import SectorLisp.AssemblyConcreteEvalProjection
 
 namespace SectorLisp.X86
 
-/-- Finite original-budget refinement at the represented routine entries.
+/- Finite original-budget refinement at the represented routine entries.
 The same policy, limit, reserve, evaluator states, pointers and ordered events
 are retained. Reader and PRINT firmware are independent environment inputs;
 all evaluator/reader machine IHs are discharged inside the imported recursors.
