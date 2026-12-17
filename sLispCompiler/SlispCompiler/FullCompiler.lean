@@ -139,20 +139,30 @@ def boundaryDataWrites (stackBottom heapLimit : Nat) : List (Nat × Byte) :=
     (wordBytes value).zipIdx.map fun (byte,index) =>
       (offset+index,BitVec.ofNat 8 byte)
 
-/-- Compile a prepared source image; input pointers are data, never host code. -/
-def compileImage (source : Image) : Result Image := do
-  -- CS is disjoint from the data stack; use its whole remaining offset range.
-  let layout := {source.layout with codeLimit := 65536}
-  let codeSegment := 0x2000
-  validateFullLayout layout
-  validateFullPointers source
-  validateFullSourceData source.dataBytes
-  validateFullSegments layout codeSegment
-  validateFullHeapCapacity source layout
+/-- The fixed native entry block.  Keeping it separate makes the entry label,
+    initial register setup and call into native Eval available to proofs without
+    duplicating the compiler's byte-generation logic. -/
+def nativeEntryAssembly (source : Image) : List Asm :=
+  [.label 0,movImm .bx 2,movImm .ax (pointerWord source.sourceRoot),.call 4,
+   .label 1,.bytes [0xc3],.label 2,.bytes [0xc3],.label 3,.bytes [0xc3],
+   .label 11,.bytes [0xc3],.label 4]
+
+/-- Exact bytes executed before entering native Eval.  Label 4 follows the
+    four one-byte return stubs, hence the fixed near-call displacement 4. -/
+def nativeEntryBytes (source : Image) : List Byte :=
+  ([0xbb] ++ wordBytes 2 ++ [0xb8] ++ wordBytes (pointerWord source.sourceRoot) ++
+    [0xe8,4,0]).map (BitVec.ofNat 8)
+
+/-- Certify the executable entry prefix before publishing a full image. -/
+def validateNativeEntry (source : Image) (code : List Byte) : Result Unit :=
+  if code.take (nativeEntryBytes source).length = nativeEntryBytes source then
+    .ok ()
+  else .error (.invalid "native entry bytes disagree with the entry contract")
+
+/-- Build the source-dependent body following `nativeEntryAssembly`. -/
+def buildNativeAssemblyBody (source : Image) (layout : Layout) : Result (List Asm) := do
   let stack := stackGuard
-  let mut asm : List Asm :=
-    [.label 0,movImm .bx 2,movImm .ax (pointerWord source.sourceRoot),.call 4,.label 1,.bytes [0xc3],
-     .label 2,.bytes [0xc3],.label 3,.bytes [0xc3],.label 11,.bytes [0xc3],.label 4] ++ stack
+  let mut asm : List Asm := stack
   -- Balanced dispatch preserves registers and avoids a linear scan per Eval.
   let nodes := List.range source.initialHeap.size
   asm := asm ++ [.jump (dispatchLabel nodes)] ++ (← dispatchTree (nodes.length+1) nodes)
@@ -202,12 +212,34 @@ def compileImage (source : Image) : Result Image := do
     .label 32,pushReg .ax,movReg .ax .di,aluReg .add .ax .cx,
     .branch .below 11,cmpAx layout.symbolLimit,.branch .above 11,
     popReg .ax,.bytes [0xf3,0xa4],.label 33,popReg .cx,.bytes [0xc3]]
+  return asm
+
+/-- Complete native assembly, with a syntactically fixed entry prefix. -/
+def buildNativeAssembly (source : Image) (layout : Layout) : Result (List Asm) := do
+  return nativeEntryAssembly source ++ (← buildNativeAssemblyBody source layout)
+
+/-- Compile a prepared source image; input pointers are data, never host code. -/
+def compileImage (source : Image) : Result Image := do
+  -- CS is disjoint from the data stack; use its whole remaining offset range.
+  let layout := {source.layout with codeLimit := 65536}
+  let codeSegment := 0x2000
+  validateFullLayout layout
+  validateFullPointers source
+  validateFullSourceData source.dataBytes
+  validateFullSegments layout codeSegment
+  validateFullHeapCapacity source layout
+  let asm ← buildNativeAssembly source layout
   let externals := [468,374,415,390,223,334,448,246,249,308,291,122,174,149].map
     (fun offset => (rawLabel offset,offset))
   let (code,labels) ← assemble layout asm externals
+  validateNativeEntry source code
   checkFullDecoded (code.length+1) (code.map BitVec.toNat)
   -- Full target decoder includes the explicit BIOS INT/IRET instructions.
-  let entry ← lookupLabel labels 0
+  -- Label 0 is the first assembly item, so its offset is definitionally the
+  -- beginning of the native code region.  Keep the lookup as a relocation
+  -- sanity check, while exposing the entry contract directly in the image.
+  let _entryLabel ← lookupLabel labels 0
+  let entry := layout.codeStart
   let exit ← lookupLabel labels 1
   let heapError ← lookupLabel labels 2
   let stackError ← lookupLabel labels 3

@@ -25,6 +25,12 @@ def CodeBytesLoaded (image : Image) (st : State) : Prop :=
     st.memory (physical (BitVec.ofNat 16 image.executionSegment)
       (BitVec.ofNat 16 (image.layout.codeStart+i))) = byte
 
+/-- The fixed native entry prefix, addressed at the compiler-selected entry. -/
+def NativeEntryBytesLoaded (image : Image) (st : State) : Prop :=
+  ∀ i byte, (Full.nativeEntryBytes image)[i]? = some byte →
+    st.memory (physical (BitVec.ofNat 16 image.executionSegment)
+      (BitVec.ofNat 16 (image.entry+i))) = byte
+
 /-- Exact patched runtime bytes at their declared offsets. -/
 def RuntimePatchesLoaded (image : Image) (st : State) : Prop :=
   ∀ offset byte, (offset,byte) ∈ image.runtimeCode →
