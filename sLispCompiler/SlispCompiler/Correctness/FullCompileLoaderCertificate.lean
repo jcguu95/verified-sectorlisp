@@ -162,6 +162,16 @@ def CompileImageRuntimeShape (image : Image) : Prop :=
     image.runtimeCode = runtime.toList.zipIdx.map
       (fun (byte,index) => (index,BitVec.ofNat 8 byte))
 
+/-- The runtime bytes retain their provenance from the labels assembled into
+    the same output image.  This stronger shape is needed for pointwise patch
+    certificates; size and list shape alone do not determine patched bytes. -/
+def CompileImageRuntimeBuiltShape (image : Image) : Prop :=
+  ∃ runtime : Array Nat,
+    Full.buildRuntime image.labels = .ok runtime ∧
+    runtime.size = 471 ∧
+    image.runtimeCode = runtime.toList.zipIdx.map
+      (fun (byte,index) => (index,BitVec.ofNat 8 byte))
+
 theorem buildRuntime_size_satisfies (labels : List (Nat × Nat)) :
     ResultSatisfies (Full.buildRuntime labels) (fun runtime => runtime.size = 471) := by
   rw [resultSatisfies_iff]
@@ -186,6 +196,19 @@ theorem buildRuntimeAndSymbolError_shape_satisfies (labels : List (Nat × Nat)) 
   intro output built
   exact ⟨output.1, buildRuntimeAndSymbolError_size built, rfl⟩
 
+theorem buildRuntimeAndSymbolError_built_satisfies (labels : List (Nat × Nat)) :
+    ResultSatisfies (Full.buildRuntimeAndSymbolError labels) (fun output =>
+      ∃ runtime : Array Nat,
+        Full.buildRuntime labels = .ok runtime ∧ runtime.size = 471 ∧
+        output.1.toList.zipIdx.map
+          (fun (byte,index) => (index,BitVec.ofNat 8 byte)) =
+        runtime.toList.zipIdx.map
+          (fun (byte,index) => (index,BitVec.ofNat 8 byte))) := by
+  rw [resultSatisfies_iff]
+  intro output built
+  exact ⟨output.1, buildRuntimeAndSymbolError_runtime built,
+    buildRuntimeAndSymbolError_size built, rfl⟩
+
 set_option maxHeartbeats 1000000 in
 theorem compileImage_runtimeShape_satisfies (source : Image) :
     ResultSatisfies (Full.compileImage source) CompileImageRuntimeShape := by
@@ -199,6 +222,49 @@ theorem compileImage_runtimeShape {source image : Image}
     CompileImageRuntimeShape image := by
   exact resultSatisfies_of_eq_ok
     (compileImage_runtimeShape_satisfies source) compiled
+
+set_option maxHeartbeats 1000000 in
+theorem compileImage_runtimeBuiltShape_satisfies (source : Image) :
+    ResultSatisfies (Full.compileImage source) CompileImageRuntimeBuiltShape := by
+  simp only [Full.compileImage, resultSatisfies_bind, resultSatisfies_pure,
+    resultSatisfies_true,
+    CompileImageRuntimeBuiltShape,
+    buildRuntimeAndSymbolError_built_satisfies]
+
+theorem compileImage_runtimeBuiltShape {source image : Image}
+    (compiled : Full.compileImage source = .ok image) :
+    CompileImageRuntimeBuiltShape image := by
+  exact resultSatisfies_of_eq_ok
+    (compileImage_runtimeBuiltShape_satisfies source) compiled
+
+/-- An exact runtime shape plus the loader's list-level invariant supplies a
+    total pointwise view of all actual post-patch runtime bytes. -/
+theorem patchedRuntimeCodeLoaded_of_shape {image : Image} {machine : State}
+    (shape : CompileImageRuntimeShape image)
+    (loaded : RuntimePatchesLoaded image machine) :
+    PatchedRuntimeCodeLoaded image machine := by
+  obtain ⟨runtime,size,runtimeEq⟩ := shape
+  let byte : Nat → Byte := fun offset =>
+    BitVec.ofNat 8 ((runtime.toList[offset]?).getD 0)
+  have member : ∀ offset, offset < 471 →
+      (offset,byte offset) ∈ image.runtimeCode := by
+    intro offset bound
+    rw [runtimeEq]
+    have listBound : offset < runtime.toList.length := by
+      simpa [size] using bound
+    have selected := List.getElem?_eq_getElem listBound
+    have zipped : (runtime.toList[offset],offset) ∈ runtime.toList.zipIdx :=
+      List.mk_mem_zipIdx_iff_getElem?.2 selected
+    apply List.mem_map.2
+    refine ⟨(runtime.toList[offset],offset),zipped,?_⟩
+    apply Prod.ext
+    · rfl
+    · change BitVec.ofNat 8 runtime.toList[offset] =
+        BitVec.ofNat 8 ((runtime.toList[offset]?).getD 0)
+      rw [selected]
+      rfl
+  exact ⟨byte,member,
+    fun offset bound => loaded offset (byte offset) (member offset bound)⟩
 
 theorem compileImage_runtimeUnique {source image : Image}
     (compiled : Full.compileImage source = .ok image) :
@@ -420,6 +486,28 @@ theorem fullCompile_loaderCertificate {text : String} {image : Image}
     FullCompilerLoaderCertificate image := by
   exact compileWithSymbols_loaderCertificate compiled
 
+theorem fullCompile_runtimeShape {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    CompileImageRuntimeShape image := by
+  change (Full.prepareWithSymbols text Full.initialSymbols >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text Full.initialSymbols with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact compileImage_runtimeShape compiled
+
+theorem fullCompile_runtimeBuiltShape {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    CompileImageRuntimeBuiltShape image := by
+  change (Full.prepareWithSymbols text Full.initialSymbols >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text Full.initialSymbols with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact compileImage_runtimeBuiltShape compiled
+
 theorem compiledLoaderInvariantCorrect : CompiledLoaderInvariantCorrect :=
   compiledLoaderInvariantCorrect_of_certificateProvider
     (fun _ _ compiled => fullCompile_loaderCertificate compiled)
@@ -436,6 +524,15 @@ theorem fullCompile_loadBiosImage_nativeEntry {text : String} {image : Image}
   have loaded := loaderCorrect text image compiled
   exact fullCompile_nativeEntryLoaded compiled loaded.2.2.2.2.2.2.1
 
+/-- The actual loader exposes all 471 post-patch runtime bytes without
+    identifying them with the unpatched historical binary. -/
+theorem fullCompile_loadBiosImage_patchedRuntime {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    PatchedRuntimeCodeLoaded image (loadBiosImage image) := by
+  have loaded := loaderCorrect text image compiled
+  exact patchedRuntimeCodeLoaded_of_shape (fullCompile_runtimeShape compiled)
+    loaded.2.2.2.2.2.2.2.1
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.compileImage_codeStart
@@ -446,3 +543,5 @@ end SlispCompiler.Correctness
 #print axioms SlispCompiler.Correctness.compiledLoaderInvariantCorrect
 #print axioms SlispCompiler.Correctness.loaderCorrect
 #print axioms SlispCompiler.Correctness.fullCompile_loadBiosImage_nativeEntry
+#print axioms SlispCompiler.Correctness.fullCompile_loadBiosImage_patchedRuntime
+#print axioms SlispCompiler.Correctness.fullCompile_runtimeBuiltShape
