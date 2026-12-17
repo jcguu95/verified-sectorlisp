@@ -4,6 +4,7 @@ defaultTargets = ["SlispCompiler"]
 
 [[lean_lib]]
 name = "SectorLisp"
+srcDir = ".."
 
 [[lean_lib]]
 name = "SlispCompiler"

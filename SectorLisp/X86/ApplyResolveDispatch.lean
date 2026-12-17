@@ -1,4 +1,5 @@
 import SectorLisp.X86.ResolveEntryFrame
+import SectorLisp.X86.ResolveDispatch
 
 namespace SectorLisp.X86
 
@@ -53,7 +54,7 @@ private theorem apply_resolve_dispatch_append {n m : Nat} {st middle out : State
 theorem apply_resolve_prefix_frame (st : State) (auxiliary : Bool) :
     PairlisControlFrame st (applyResolvePrefix auxiliary st) :=
   builtin_control_frame_trans (apply_dispatch_frame auxiliary st)
-    (resolve_dispatch_frame (applyDispatch auxiliary st))
+    (resolve_builtin_control_frame (applyDispatch auxiliary st))
 
 /-- Every observed actual four-step Apply334 TEST/JNS/CMP/JA prefix reaches
 the same resolve329 state. No AF choice is excluded from the observation. -/
@@ -68,11 +69,11 @@ theorem apply_resolve_prefix_execution {semantic : AssemblyLisp.EvalState} {st :
   have dispatch := apply_dispatch_tail_frame rep loaded false
   have control := apply_dispatch_frame false st
   have ip := apply_atom_dispatch_ip word bounded entry false
-  have high := builtin_resolve_kind_bound kind
-  have resolve := resolve_dispatch_steps ((congrFun control.registers .ax).trans word)
+  have high := (AssemblyLisp.builtin_dispatch_cases symbol).1.mp kind
+  have resolve := resolve_builtin_dispatch_execution ((congrFun control.registers .ax).trans word)
     high bounded dispatch.code ip
   refine ⟨apply_resolve_dispatch_append (apply_dispatch_steps loaded entry false) resolve.1,
-    (resolve_dispatch_ips ((congrFun control.registers .ax).trans word) high bounded ip).2,
+    (resolve_builtin_dispatch_ips ((congrFun control.registers .ax).trans word) high bounded ip).2,
     builtin_control_apply_tail_frame rep loaded (apply_resolve_prefix_frame st false),?_⟩
   intro actual observed
   obtain ⟨middle,observedDispatch,observedResolve⟩ := pairlis_architecture_split (n := 2) (m := 2) observed
@@ -81,9 +82,9 @@ theorem apply_resolve_prefix_execution {semantic : AssemblyLisp.EvalState} {st :
   have auxiliaryDispatch := apply_dispatch_tail_frame rep loaded auxiliary
   have auxiliaryControl := apply_dispatch_frame auxiliary st
   have auxiliaryIp := apply_atom_dispatch_ip word bounded entry auxiliary
-  have auxiliaryResolve := resolve_dispatch_steps ((congrFun auxiliaryControl.registers .ax).trans word)
+  have auxiliaryResolve := resolve_builtin_dispatch_execution ((congrFun auxiliaryControl.registers .ax).trans word)
     high bounded auxiliaryDispatch.code auxiliaryIp
-  exact (auxiliaryResolve.2 actual observedResolve).trans
+  exact (auxiliaryResolve.2.2.2 actual observedResolve).trans
     (apply_resolve_prefix_auxiliary word bounded entry auxiliary)
 
 end SectorLisp.X86

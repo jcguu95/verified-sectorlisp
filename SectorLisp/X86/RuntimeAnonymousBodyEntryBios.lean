@@ -3,6 +3,8 @@ import SectorLisp.X86.RuntimeRecursiveInvariant
 
 namespace SectorLisp.X86
 
+open AssemblyConcrete
+
 set_option maxRecDepth 32768
 set_option maxHeartbeats 80000000
 

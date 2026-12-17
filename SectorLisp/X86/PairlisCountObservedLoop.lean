@@ -12,8 +12,6 @@ private theorem observed_pairlis_runtime_same {semantic : RuntimeEvalState} {dat
     (same : semantic.eval.data=data) : runtimePairlis semantic data=semantic := by
   unfold runtimePairlis
   rw [←same]
-  cases semantic with
-  | mk evaluation records finish => cases evaluation; rfl
 
 private theorem observed_pairlis_runtime_binding (semantic : RuntimeEvalState)
     (p q environment : Ptr) (data : Lisp.State) :

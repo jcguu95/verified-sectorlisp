@@ -4,6 +4,8 @@ import SectorLisp.X86.RuntimeCarFirstReturnRefinement
 
 namespace SectorLisp.X86
 
+open AssemblyConcrete
+
 set_option maxRecDepth 32768
 set_option maxHeartbeats 80000000
 
@@ -33,7 +35,7 @@ theorem runtime_apply_anonymous_observed_goal_of_body {input output : AssemblyCo
   have childObserved :
       BiosExecutionUntil (fun current => (child.regs .sp).toNat<(current.regs .sp).toNat)
         remaining child actual (runtimePairlis input data).eval.world next actualEvents := by
-    simpa only [frame.stack] using tail
+    simpa only [frame.stack,AssemblyConcrete.runtimePairlis] using tail
   obtain ⟨bodyPost,spare,eventSound,worldSound,childCpu,childBios⟩ :=
     bodyObserved child entry middleInvariant remaining actual next actualEvents childObserved
   have post := apply_tail_post_compose frame bodyPost parent.room.upper

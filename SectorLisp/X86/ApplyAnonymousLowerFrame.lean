@@ -20,7 +20,7 @@ theorem apply_anonymous_runtime_lower_frame {before : State} {limit : Nat}
   have stack : (applyDispatch auxiliary before).regs .sp=before.regs .sp := congrFun dispatch.registers .sp
   have sourceLower : 518≤((applyDispatch auxiliary before).regs .sp).toNat := by rw [stack]; exact lower
   have sourceUpper : ((applyDispatch auxiliary before).regs .sp).toNat+1<32768 := by rw [stack]; exact upper
-  have prefix : RuntimeLowerFrame (applyDispatch auxiliary before) (applyAnonymousPrefix auxiliary before) limit := by
+  have actualPrefix : RuntimeLowerFrame (applyDispatch auxiliary before) (applyAnonymousPrefix auxiliary before) limit := by
     refine ⟨(apply_lambda_frame (applyDispatch auxiliary before)).2.2.2.2.2.2.1,?_⟩
     intro offset inside
     apply apply_lambda_byte_frame sourceSs sourceLower sourceUpper
@@ -28,7 +28,7 @@ theorem apply_anonymous_runtime_lower_frame {before : State} {limit : Nat}
     rw [sourceDs,physical_boot_toNat,stack]
     simp only [BitVec.toNat_ofNat]
     omega
-  exact runtime_lower_frame_trans (runtime_lower_frame_readonly (limit := limit) dispatch.memory dispatch.segments) prefix
+  exact runtime_lower_frame_trans (runtime_lower_frame_readonly (limit := limit) dispatch.memory dispatch.segments) actualPrefix
 
 end SectorLisp.X86
 

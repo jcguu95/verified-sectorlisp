@@ -2,6 +2,8 @@ import SectorLisp.X86.PairlisObservedFirstReturn
 
 namespace SectorLisp.X86
 
+open AssemblyConcrete
+
 set_option maxRecDepth 32768
 set_option maxHeartbeats 80000000
 
@@ -83,9 +85,10 @@ theorem runtime_pairlis_observed_second_return {halt : State → Prop}
     omega
   have endpoint : ((pairlisSecond3 before).regs .sp).toNat<(actual.regs .sp).toNat := by
     have stopped := bios_until_stopped observed
-    by_contra notAbove
-    have below : (actual.regs .sp).toNat≤ceiling := by rw [calledNat] at notAbove; omega
-    exact (excluded actual below) stopped
+    by_cases above : ((pairlisSecond3 before).regs .sp).toNat<(actual.regs .sp).toNat
+    · exact above
+    · have below : (actual.regs .sp).toNat≤ceiling := by rw [calledNat] at above; omega
+      exact False.elim ((excluded actual below) stopped)
   obtain ⟨consCount,remaining,returned,next,prefixEvents,tailEvents,cutCost,eventOrder,first,guarded,last⟩ :=
     bios_until_first_cut (cut := fun machine => ((pairlisSecond3 before).regs .sp).toNat<(machine.regs .sp).toNat)
       consSuffix endpoint

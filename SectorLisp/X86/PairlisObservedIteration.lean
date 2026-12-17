@@ -2,6 +2,8 @@ import SectorLisp.X86.PairlisObservedTail
 
 namespace SectorLisp.X86
 
+open AssemblyConcrete
+
 set_option maxRecDepth 32768
 set_option maxHeartbeats 80000000
 
@@ -51,6 +53,7 @@ theorem runtime_pairlis_body_bounded_until {halt : State → Prop}
   have returnedNat : ((pairlisSecond (pairlisFirst before)).regs .sp).toNat=(before.regs .sp).toNat-2 := by
     rw [secondPost.stack,firstNat]
   have offsetBound : (before.regs .sp-2).toNat+1<32768 := by
+    change (before.regs .sp-BitVec.ofNat 16 2).toNat+1<32768
     rw [word_decrement_toNat (before.regs .sp) 2 (by have lower := floor.1; omega)]
     have upper := parent.room.upper
     omega

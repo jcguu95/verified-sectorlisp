@@ -62,7 +62,7 @@ theorem pairlis_count_lower_frame {data finalData : Lisp.State}
     obtain ⟨auxiliary,equal,post⟩ := pairlis_iteration_actual_refines rep inputParameters inputArguments
       parameterWord argumentWord environmentWord environmentBound forward loaded entry currentRoom bx cs ss
       lower upper atomicBelow observedIteration
-    have prefix : RuntimeLowerFrame machine middle limit := by
+    have actualPrefix : RuntimeLowerFrame machine middle limit := by
       rw [equal]
       exact pairlis_iteration_lower_frame rep inputParameters inputArguments parameterWord argumentWord
         forward loaded entry currentRoom bx cs ss lower upper atomicBelow bounded floor auxiliary
@@ -81,7 +81,7 @@ theorem pairlis_count_lower_frame {data finalData : Lisp.State}
       (post.direction.trans forward) post.code post.entry nextSpace (post.bx.trans bx)
       ((congrFun post.segments .cs).trans cs) ((congrFun post.segments .ss).trans ss)
       nextLower nextUpper nextAtomic bounded nextFloor observedSuffix
-    exact runtime_lower_frame_trans prefix suffix
+    exact runtime_lower_frame_trans actualPrefix suffix
 
 end SectorLisp.X86
 

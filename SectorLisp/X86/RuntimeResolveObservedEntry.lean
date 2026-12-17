@@ -1,5 +1,6 @@
 import SectorLisp.X86.ApplyResolveObservedDispatch
 import SectorLisp.X86.ResolveObservedAssocEntry
+import SectorLisp.X86.ResolveReturn
 import SectorLisp.X86.AssocSemanticObservedFirstReturn
 import SectorLisp.X86.BiosExecutionUntilCut
 
@@ -129,7 +130,8 @@ theorem runtime_apply_resolve_observed_entry {semantic : AssemblyConcrete.Runtim
   have returnedIp : returned.ip=333 := assocPost.returned.trans setup.returnWord
   have returnedNat : (returned.regs .sp).toNat=(before.regs .sp).toNat-2 := by
     rw [assocPost.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_add,BitVec.toNat_ofNat,two]
     rw [calledNat]
     have lower := parent.room.lower
     have upper := parent.room.upper

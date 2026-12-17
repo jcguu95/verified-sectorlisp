@@ -3,6 +3,8 @@ import SectorLisp.X86.RuntimeNilFirstReturnRefinement
 
 namespace SectorLisp.X86
 
+open AssemblyConcrete
+
 set_option maxRecDepth 32768
 set_option maxHeartbeats 80000000
 
@@ -66,11 +68,14 @@ theorem runtime_apply_anonymous_first_stop_exists_of_uniform_body {input output 
     parent invariant functionCell tailCell bindings currentTail currentBody capacity bodyExists
   have crossed : (before.regs .sp).toNat<(expected.regs .sp).toNat := by
     rw [post.stack]
-    simp only [BitVec.toNat_add,BitVec.toNat_ofNat]
+    have two : (2 : Word).toNat=2 := by decide
+    simp only [BitVec.toNat_add,BitVec.toNat_ofNat,two]
     have upper := parent.room.upper
     omega
   obtain ⟨count,actual,after,actualEvents,countBound,first,firstCpu,firstBios⟩ :=
-    bios_execution_first_stop_exists execution crossed
+    bios_execution_first_stop_exists
+      (halt := fun current => (before.regs .sp).toNat<(current.regs .sp).toNat)
+      execution crossed
   exact ⟨count,actual,after,actualEvents,first,firstCpu,firstBios⟩
 
 end SectorLisp.X86
