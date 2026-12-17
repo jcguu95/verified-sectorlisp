@@ -24,6 +24,8 @@ structure CertifiedRunResources (image : Image)
   recursive : RuntimeRecursiveInvariant input
   spare : ReaderSpareBytes before input.finish limit
   room : RuntimeStackRoom input before limit reserve
+  /-- Two additional bytes cover the native entry's saved return address. -/
+  entryHeadroom : RuntimeStackRoom input before limit (reserve+2)
   readerCompatible : reader = readerMachineContext
   printerCompatible : printer = ⟨0,2⟩
   readerFirmware : ReaderFirmwareEnvironment

@@ -1,0 +1,410 @@
+import SlispCompiler.Correctness.FullNativeEntry
+import SlispCompiler.Correctness.NativeLabelProvenance
+import SlispCompiler.Correctness.AssemblerBounds
+
+namespace SlispCompiler.Correctness
+
+open SectorLisp.X86
+
+private theorem pushBytes_toList (output : Array Byte) (bytes : List Nat) :
+    (pushBytes output bytes).toList =
+      output.toList ++ bytes.map (BitVec.ofNat 8) := by
+  unfold pushBytes
+  induction bytes generalizing output with
+  | nil => simp
+  | cons byte bytes ih =>
+    simp only [List.foldl_cons,List.map_cons]
+    rw [ih]
+    simp
+
+private theorem assembleBytesFrom_output_prefix {labels : List (Nat × Nat)}
+    {items : List Asm} {offset finalOffset : Nat}
+    {output finalOutput : Array Byte}
+    (assembled : assembleBytesFrom labels items offset output =
+      .ok (finalOffset,finalOutput)) :
+    ∃ suffix, finalOutput.toList = output.toList ++ suffix := by
+  induction items generalizing offset output with
+  | nil =>
+    simp [assembleBytesFrom] at assembled
+    rcases assembled with ⟨rfl,rfl⟩
+    exact ⟨[],by simp⟩
+  | cons item items ih =>
+    cases encoded : encodeAsm labels offset item with
+    | error failure => simp [assembleBytesFrom,encoded] at assembled
+    | ok bytes =>
+      by_cases invalid : bytes.any (fun byte => byte > 255)
+      · simp [assembleBytesFrom,encoded,invalid] at assembled
+      · have tail := ih (by simpa [assembleBytesFrom,encoded,invalid] using assembled)
+        obtain ⟨suffix,equal⟩ := tail
+        refine ⟨bytes.map (BitVec.ofNat 8) ++ suffix,?_⟩
+        rw [equal,pushBytes_toList]
+        simp [List.append_assoc]
+
+private theorem assembleBytesFrom_append {labels : List (Nat × Nat)}
+    (front suffix : List Asm) {offset finalOffset : Nat}
+    {output finalOutput : Array Byte}
+    (assembled : assembleBytesFrom labels (front ++ suffix) offset output =
+      .ok (finalOffset,finalOutput)) :
+    ∃ middleOffset middleOutput,
+      assembleBytesFrom labels front offset output =
+          .ok (middleOffset,middleOutput) ∧
+      assembleBytesFrom labels suffix middleOffset middleOutput =
+          .ok (finalOffset,finalOutput) := by
+  induction front generalizing offset output with
+  | nil => exact ⟨offset,output,rfl,assembled⟩
+  | cons item front ih =>
+    cases encoded : encodeAsm labels offset item with
+    | error failure => simp [assembleBytesFrom,encoded] at assembled
+    | ok bytes =>
+      by_cases invalid : bytes.any (fun byte => byte > 255)
+      · simp [assembleBytesFrom,encoded,invalid] at assembled
+      · have tail : assembleBytesFrom labels (front ++ suffix)
+            (offset+item.size) (pushBytes output bytes) =
+            .ok (finalOffset,finalOutput) := by
+          simpa [assembleBytesFrom,encoded,invalid] using assembled
+        obtain ⟨middleOffset,middleOutput,first,second⟩ :=
+          ih tail
+        refine ⟨middleOffset,middleOutput,?_,second⟩
+        simpa [assembleBytesFrom,encoded,invalid] using first
+
+private theorem nativeEntryAssembly_size (source : Image) :
+    (Full.nativeEntryAssembly source |>.map Asm.size).sum = 13 := by
+  simp [Full.nativeEntryAssembly,movImm,wordBytes,Asm.size]
+
+private theorem except_map_eq_ok_iff {source : Result α} {f : α → β} {output : β} :
+    f <$> source = .ok output ↔
+      ∃ input, source = .ok input ∧ f input = output := by
+  cases source with
+  | error failure =>
+    rw [show f <$> (Except.error failure : Result α) =
+      (Except.error failure : Result β) by rfl]
+    simp
+  | ok input =>
+    rw [show f <$> (Except.ok input : Result α) =
+      (Except.ok (f input) : Result β) by rfl]
+    simp
+
+private theorem except_bind_eq_ok_iff {source : Result α}
+    {next : α → Result β} {output : β} :
+    (source >>= next) = .ok output ↔
+      ∃ input, source = .ok input ∧ next input = .ok output := by
+  cases source with
+  | error failure =>
+    rw [show ((Except.error failure : Result α) >>= next) =
+      (Except.error failure : Result β) by rfl]
+    simp
+  | ok input =>
+    rw [show ((Except.ok input : Result α) >>= next) = next input by rfl]
+    constructor
+    · intro success
+      exact ⟨input,rfl,success⟩
+    · rintro ⟨selected,same,success⟩
+      injection same with valueEq
+      subst selected
+      exact success
+
+private theorem forIn_preserves_asm_prefix {α : Type}
+    (front : List Asm) (items : List α)
+    (step : α → List Asm → Result (ForInStep (List Asm)))
+    {initial out : List Asm}
+    (initialPrefix : ∃ suffix, initial = front ++ suffix)
+    (stepFrame : ∀ item state control,
+      step item state = .ok control →
+      ∃ suffix, control.value = state ++ suffix)
+    (run : forIn' items initial (fun item _ state => step item state) = .ok out) :
+    ∃ suffix, out = front ++ suffix := by
+  induction items generalizing initial with
+  | nil =>
+    change Except.ok initial = Except.ok out at run
+    injection run with same
+    subst out
+    obtain ⟨suffix,rfl⟩ := initialPrefix
+    exact ⟨suffix,rfl⟩
+  | cons item items ih =>
+    rw [List.forIn'_cons] at run
+    cases stepped : step item initial with
+    | error failure =>
+      rw [stepped] at run
+      change Except.error failure = Except.ok out at run
+      contradiction
+    | ok control =>
+      obtain ⟨suffix,framed⟩ := stepFrame item initial control stepped
+      cases control with
+      | done next =>
+        rw [stepped] at run
+        change Except.ok next = Except.ok out at run
+        injection run with same
+        subst out
+        obtain ⟨tail,rfl⟩ := initialPrefix
+        exact ⟨tail ++ suffix,by simpa [List.append_assoc] using framed⟩
+      | yield next =>
+        rw [stepped] at run
+        change (forIn' items next (fun item _ state => step item state)) =
+          Except.ok out at run
+        apply ih (initial := next)
+        · obtain ⟨tail,rfl⟩ := initialPrefix
+          exact ⟨tail ++ suffix,by simpa [List.append_assoc] using framed⟩
+        · exact run
+
+private theorem append_preserves_asm_prefix {front initial : List Asm}
+    (evidence : ∃ suffix, initial = front ++ suffix) (rest : List Asm) :
+    ∃ suffix, initial ++ rest = front ++ suffix := by
+  obtain ⟨suffix,rfl⟩ := evidence
+  exact ⟨suffix ++ rest,by simp [List.append_assoc]⟩
+
+private theorem extension_preserves_asm_prefix {front initial whole : List Asm}
+    (evidence : ∃ suffix, initial = front ++ suffix)
+    (extension : ∃ rest, whole = initial ++ rest) :
+    ∃ suffix, whole = front ++ suffix := by
+  obtain ⟨rest,rfl⟩ := extension
+  exact append_preserves_asm_prefix evidence rest
+
+private def nativeHeapSuffix (x : SectorLisp.Cell × Nat) : List Asm :=
+  let ((head,tail),i) := x
+  let pointer := 32768+4*i
+  let reject := 10000+i
+  let common := [.label (1000+i),pushReg .si,movReg .si .ax,
+    load .ax .si,cmpAx (pointerWord head),.branch .notEqual reject,
+    load .ax .si 2,cmpAx (pointerWord tail),.branch .notEqual reject,
+    movImm .ax pointer,popReg .si]
+  let finish := [.label reject,movImm .ax pointer,popReg .si,.jump 5]
+  if head == .atom 12 then
+    common ++ [movImm .di (pointerWord tail),load .ax .di,.bytes [0xc3]] ++ finish
+  else if head == .atom 18 then
+    common ++ [movImm .di (pointerWord tail),.jump (Full.rawLabel 390)] ++ finish
+  else
+    common ++
+      [pushReg .dx,pushReg .cx,pushReg .ax,movImm .di (pointerWord tail),
+        .call (Full.rawLabel 223),movReg .si .ax,popReg .ax,
+        movImm .ax (pointerWord head),.call (Full.rawLabel 334),
+        .jump (Full.rawLabel 448)] ++ finish
+
+private def nativeHeapStep (x : SectorLisp.Cell × Nat) (state : List Asm) :
+    Result (ForInStep (List Asm)) :=
+  pure (.yield (state ++ nativeHeapSuffix x))
+
+private theorem nativeHeapStep_frame (x : SectorLisp.Cell × Nat) (state : List Asm)
+    (control : ForInStep (List Asm))
+    (stepped : nativeHeapStep x state = .ok control) :
+    ∃ suffix, control.value = state ++ suffix := by
+  unfold nativeHeapStep at stepped
+  injection stepped with same
+  subst control
+  exact ⟨nativeHeapSuffix x,rfl⟩
+
+private theorem compilerHeapStep_flat_eq_native (x : SectorLisp.Cell × Nat)
+    (state : List Asm) :
+    (if x.1.1 == .atom 12 then pure (.yield (state ++
+      [.label (1000+x.2),pushReg .si,movReg .si .ax,load .ax .si,
+        cmpAx (pointerWord x.1.1),.branch .notEqual (10000+x.2),
+        load .ax .si 2,cmpAx (pointerWord x.1.2),
+        .branch .notEqual (10000+x.2),movImm .ax (32768+4*x.2),popReg .si] ++
+      [movImm .di (pointerWord x.1.2),load .ax .di,.bytes [0xc3]] ++
+      [
+        .label (10000+x.2),movImm .ax (32768+4*x.2),popReg .si,.jump 5]))
+    else if x.1.1 == .atom 18 then pure (.yield (state ++
+      [.label (1000+x.2),pushReg .si,movReg .si .ax,load .ax .si,
+        cmpAx (pointerWord x.1.1),.branch .notEqual (10000+x.2),
+        load .ax .si 2,cmpAx (pointerWord x.1.2),
+        .branch .notEqual (10000+x.2),movImm .ax (32768+4*x.2),popReg .si] ++
+      [movImm .di (pointerWord x.1.2),.jump (Full.rawLabel 390)] ++
+      [
+        .label (10000+x.2),movImm .ax (32768+4*x.2),popReg .si,.jump 5]))
+    else pure (.yield (state ++
+      [.label (1000+x.2),pushReg .si,movReg .si .ax,load .ax .si,
+        cmpAx (pointerWord x.1.1),.branch .notEqual (10000+x.2),
+        load .ax .si 2,cmpAx (pointerWord x.1.2),
+        .branch .notEqual (10000+x.2),movImm .ax (32768+4*x.2),popReg .si] ++
+      [
+        pushReg .dx,pushReg .cx,pushReg .ax,movImm .di (pointerWord x.1.2),
+        .call (Full.rawLabel 223),movReg .si .ax,popReg .ax,
+        movImm .ax (pointerWord x.1.1),.call (Full.rawLabel 334),
+        .jump (Full.rawLabel 448)] ++
+      [.label (10000+x.2),
+        movImm .ax (32768+4*x.2),popReg .si,.jump 5]))) = nativeHeapStep x state := by
+  rcases x with ⟨⟨head,tail⟩,i⟩
+  by_cases quote : head == .atom 12
+  · simp [nativeHeapStep,nativeHeapSuffix,quote,List.append_assoc]
+  · by_cases conditional : head == .atom 18
+    · simp [nativeHeapStep,nativeHeapSuffix,quote,conditional,List.append_assoc]
+    · simp [nativeHeapStep,nativeHeapSuffix,quote,conditional,List.append_assoc]
+
+/-- Ordered assembly cannot move or replace the first raw stack-guard bytes
+    following the fixed thirteen-byte native entry block. -/
+theorem assemble_nativeEntry_stackGuard_bytes {source : Image} {layout : Layout}
+    {body : List Asm} {external labels : List (Nat × Nat)} {bytes : List Byte}
+    (assembled : assemble layout
+      (Full.nativeEntryAssembly source ++ (Full.stackGuard ++ body)) external =
+        .ok (bytes,labels)) :
+    (bytes.drop 13).take 4 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] := by
+  unfold assemble at assembled
+  cases positioned : labelPositions layout.codeStart
+      (Full.nativeEntryAssembly source ++ (Full.stackGuard ++ body)) with
+  | error failure => simp [positioned] at assembled
+  | ok own =>
+    simp only [positioned] at assembled
+    by_cases collision : own.any (fun p => external.any (fun q => p.1 == q.1))
+    · simp [collision] at assembled
+    · simp [collision] at assembled
+      cases emitted : assembleBytes layout
+          (Full.nativeEntryAssembly source ++ (Full.stackGuard ++ body))
+          (own ++ external) with
+      | error failure => simp [emitted] at assembled
+      | ok result =>
+        rcases result with ⟨finalOffset,finalOutput⟩
+        simp [emitted] at assembled
+        by_cases overflow : finalOffset > layout.codeLimit
+        · simp [overflow] at assembled
+        · simp [overflow] at assembled
+          rcases assembled with ⟨rfl,rfl⟩
+          unfold assembleBytes at emitted
+          have entrySplit := assembleBytesFrom_append
+            (labels := own ++ external)
+            (front := Full.nativeEntryAssembly source)
+            (suffix := Full.stackGuard ++ body) emitted
+          obtain ⟨entryOffset,entryOutput,entryEmission,afterEntry⟩ := entrySplit
+          have entrySize := assembleBytesFrom_size entryEmission
+          have entryLength : entryOutput.toList.length = 13 := by
+            have arraySize : entryOutput.size = 13 := by
+              rw [entrySize.2]
+              simp [nativeEntryAssembly_size]
+            simpa using arraySize
+          have guardSplit := assembleBytesFrom_append
+            (labels := own ++ external)
+            (front := [Asm.bytes [0x3b,0x26,0xfc,0xff]])
+            (suffix := [.branch .below 3] ++ body) (by
+              simpa [Full.stackGuard] using afterEntry)
+          obtain ⟨guardOffset,guardOutput,guardEmission,afterGuard⟩ := guardSplit
+          have guardOutputEq : guardOutput.toList = entryOutput.toList ++
+              [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+                BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] := by
+            simp [assembleBytesFrom] at guardEmission
+            rcases guardEmission with ⟨rfl,rfl⟩
+            exact pushBytes_toList _ _
+          obtain ⟨tail,finalEq⟩ := assembleBytesFrom_output_prefix afterGuard
+          rw [finalEq,guardOutputEq]
+          simp [entryLength]
+
+/-- The fixed guard bytes at native label 4 decode as the intended unsigned
+    stack-pointer comparison against the absolute data word at `0xfffc`. -/
+theorem nativeLabel4_cmp_decode (suffix : List Nat) :
+    ArchitectureCore.decode ([0x3b,0x26,0xfc,0xff] ++ suffix) =
+      some (.base (.base (.base (.core (.alu .cmp (.reg .sp)
+        (.memory ⟨none,none,BitVec.ofNat 16 0xfffc,.ds⟩))))),4) := by
+  rfl
+
+/-- The imperative heap loop only appends node cases, so every successful
+    source-dependent body retains its initial stack guard verbatim. -/
+theorem buildNativeAssemblyBody_stackGuard_prefix {source : Image} {layout : Layout}
+    {items : List Asm}
+    (built : Full.buildNativeAssemblyBody source layout = .ok items) :
+    ∃ body, items = Full.stackGuard ++ body := by
+  unfold Full.buildNativeAssemblyBody at built
+  simp only [List.length_range] at built
+  simp only [compilerHeapStep_flat_eq_native] at built
+  rw [except_bind_eq_ok_iff] at built
+  obtain ⟨dispatch,tree,mapped⟩ := built
+  rw [except_bind_eq_ok_iff] at mapped
+  obtain ⟨afterNodes,loop,itemsEq⟩ := mapped
+  injection itemsEq with finalEq
+  subst items
+  have preserved := forIn_preserves_asm_prefix
+    (front := Full.stackGuard)
+    (items := source.initialHeap.toList.zipIdx)
+    (step := nativeHeapStep)
+    (initial := Full.stackGuard ++
+      Asm.jump (Full.dispatchLabel (List.range source.initialHeap.size)) ::
+        (dispatch ++ [Asm.label 5,testReg .ax,.branch .equal (Full.rawLabel 468),
+          .branch .notSign (Full.rawLabel 374),.jump (Full.rawLabel 415)]))
+    (out := afterNodes)
+    (initialPrefix := ⟨_,rfl⟩)
+    (stepFrame := nativeHeapStep_frame)
+    (run := loop)
+  apply extension_preserves_asm_prefix preserved
+  simp only [List.append_assoc]
+  apply Exists.intro
+  rfl
+
+/-- The complete native assembly retains both fixed prefixes: the entry block,
+    followed immediately by the first stack guard. -/
+theorem buildNativeAssembly_stackGuard_prefix {source : Image} {layout : Layout}
+    {items : List Asm}
+    (built : Full.buildNativeAssembly source layout = .ok items) :
+    ∃ body, items = Full.nativeEntryAssembly source ++
+      (Full.stackGuard ++ body) := by
+  unfold Full.buildNativeAssembly at built
+  cases bodyResult : Full.buildNativeAssemblyBody source layout with
+  | error failure =>
+    rw [bodyResult] at built
+    contradiction
+  | ok nativeBody =>
+    rw [bodyResult] at built
+    injection built with itemsEq
+    obtain ⟨body,bodyEq⟩ :=
+      buildNativeAssemblyBody_stackGuard_prefix bodyResult
+    exact ⟨body,itemsEq.symm.trans (congrArg
+      (Full.nativeEntryAssembly source ++ ·) bodyEq)⟩
+
+/-- Every successful assembly emitted by the native builder contains the
+    exact four-byte comparison at the beginning of native label 4. -/
+theorem buildNativeAssembly_stackGuard_bytes {source : Image} {layout : Layout}
+    {items : List Asm} {external labels : List (Nat × Nat)} {bytes : List Byte}
+    (built : Full.buildNativeAssembly source layout = .ok items)
+    (assembled : assemble layout items external = .ok (bytes,labels)) :
+    (bytes.drop 13).take 4 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] := by
+  obtain ⟨body,rfl⟩ := buildNativeAssembly_stackGuard_prefix built
+  exact assemble_nativeEntry_stackGuard_bytes assembled
+
+set_option maxHeartbeats 1000000 in
+theorem compileImage_stackGuardBytes_satisfies (source : Image) :
+    ResultSatisfies (Full.compileImage source) (fun image =>
+      (image.code.drop 13).take 4 =
+        [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff]) := by
+  simp only [Full.compileImage,resultSatisfies_bind,resultSatisfies_pure]
+  simp only [resultSatisfies_iff]
+  grind (gen := 30) (splits := 30) (ematch := 20) only
+    [→ buildNativeAssembly_stackGuard_bytes]
+
+/-- Successful image compilation preserves the fixed label-4 guard in the
+    published native-code byte list. -/
+theorem compileImage_stackGuardBytes {source image : Image}
+    (compiled : Full.compileImage source = .ok image) :
+    (image.code.drop 13).take 4 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] :=
+  resultSatisfies_of_eq_ok
+    (post := fun output : Image =>
+      (output.code.drop 13).take 4 =
+        [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+          BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff])
+    (compileImage_stackGuardBytes_satisfies source) compiled
+
+/-- The same guard-byte certificate, lifted through source preparation to the
+    public full compiler. -/
+theorem fullCompile_stackGuardBytes {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    (image.code.drop 13).take 4 =
+      [BitVec.ofNat 8 0x3b,BitVec.ofNat 8 0x26,
+        BitVec.ofNat 8 0xfc,BitVec.ofNat 8 0xff] := by
+  change (Full.prepareWithSymbols text Full.initialSymbols >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text Full.initialSymbols with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact compileImage_stackGuardBytes compiled
+
+end SlispCompiler.Correctness
+
+#print axioms SlispCompiler.Correctness.assemble_nativeEntry_stackGuard_bytes
+#print axioms SlispCompiler.Correctness.nativeLabel4_cmp_decode
+#print axioms SlispCompiler.Correctness.buildNativeAssemblyBody_stackGuard_prefix
+#print axioms SlispCompiler.Correctness.buildNativeAssembly_stackGuard_prefix
+#print axioms SlispCompiler.Correctness.buildNativeAssembly_stackGuard_bytes
+#print axioms SlispCompiler.Correctness.compileImage_stackGuardBytes
+#print axioms SlispCompiler.Correctness.fullCompile_stackGuardBytes

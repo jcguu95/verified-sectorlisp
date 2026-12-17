@@ -163,6 +163,33 @@ theorem labelPositions_nativeEntry_label4 {source : Image} {body : List Asm}
     · simp [lookupLabel]
     · exact scanned
 
+/-- Label 1 is the one-byte return stub immediately following the nine-byte
+    native entry sequence. -/
+theorem labelPositions_nativeEntry_label1 {source : Image} {body : List Asm}
+    {base : Nat} {labels : List (Nat × Nat)}
+    (positioned : labelPositions base
+      (Full.nativeEntryAssembly source ++ body) = .ok labels) :
+    lookupLabel labels 1 = .ok (base+9) := by
+  rw [labelPositions_eq_scan] at positioned
+  simp only [Full.nativeEntryAssembly,List.cons_append,
+    List.nil_append] at positioned
+  simp [scanLabelPositions,movImm,wordBytes,Asm.size,registerCode] at positioned
+  cases scanned : scanLabelPositions body
+      (base+13,
+        [(4,base+13),(11,base+12),(3,base+11),(2,base+10),(1,base+9),(0,base)]) with
+  | error failure => rw [scanned] at positioned; contradiction
+  | ok out =>
+    rw [scanned] at positioned
+    injection positioned with labelsEq
+    subst labels
+    apply scanLabelPositions_preserves_lookup
+      (items := body)
+      (state := (base+13,
+        [(4,base+13),(11,base+12),(3,base+11),(2,base+10),(1,base+9),(0,base)]))
+      (out := out)
+    · simp [lookupLabel]
+    · exact scanned
+
 /-- Every successful assembly of a `buildNativeAssembly` result exposes the
     compiler's native-Eval label at the exact fixed-prefix offset. -/
 theorem buildNativeAssembly_label4 {source : Image} {layout : Layout}
@@ -175,6 +202,17 @@ theorem buildNativeAssembly_label4 {source : Image} {layout : Layout}
   obtain ⟨own,positioned,rfl⟩ := assemblerLabelsCorrect assembled
   exact lookupLabel_append_of_ok
     (labelPositions_nativeEntry_label4 positioned)
+
+theorem buildNativeAssembly_label1 {source : Image} {layout : Layout}
+    {items : List Asm} {external labels : List (Nat × Nat)}
+    {bytes : List Byte}
+    (built : Full.buildNativeAssembly source layout = .ok items)
+    (assembled : assemble layout items external = .ok (bytes,labels)) :
+    lookupLabel labels 1 = .ok (layout.codeStart+9) := by
+  obtain ⟨body,rfl⟩ := buildNativeAssembly_prefix built
+  obtain ⟨own,positioned,rfl⟩ := assemblerLabelsCorrect assembled
+  exact lookupLabel_append_of_ok
+    (labelPositions_nativeEntry_label1 positioned)
 
 theorem buildAndAssemble_native_label4_satisfies (source : Image)
     (layout : Layout) (external : List (Nat × Nat)) :
@@ -217,10 +255,41 @@ theorem fullCompile_label4 {text : String} {image : Image}
     rw [preparedResult] at compiled
     exact compileImage_label4 compiled
 
+set_option maxHeartbeats 1000000 in
+theorem compileImage_exit_satisfies (source : Image) :
+    ResultSatisfies (Full.compileImage source) (fun image =>
+      image.exit = image.entry+9) := by
+  simp only [Full.compileImage,resultSatisfies_bind,resultSatisfies_pure]
+  simp only [resultSatisfies_iff]
+  grind (gen := 30) (splits := 30) (ematch := 20) only
+    [→ buildNativeAssembly_label1]
+
+theorem compileImage_exit {source image : Image}
+    (compiled : Full.compileImage source = .ok image) :
+    image.exit = image.entry+9 :=
+  resultSatisfies_of_eq_ok
+    (post := fun output : Image =>
+      output.exit = output.entry+9)
+    (compileImage_exit_satisfies source) compiled
+
+theorem fullCompile_exit {text : String} {image : Image}
+    (compiled : Full.compile text = .ok image) :
+    image.exit = image.entry+9 := by
+  change (Full.prepareWithSymbols text Full.initialSymbols >>= Full.compileImage) =
+    .ok image at compiled
+  cases preparedResult : Full.prepareWithSymbols text Full.initialSymbols with
+  | error failure => rw [preparedResult] at compiled; contradiction
+  | ok source =>
+    rw [preparedResult] at compiled
+    exact compileImage_exit compiled
+
 end SlispCompiler.Correctness
 
 #print axioms SlispCompiler.Correctness.lookupLabel_append_of_ok
 #print axioms SlispCompiler.Correctness.labelPositions_nativeEntry_label4
+#print axioms SlispCompiler.Correctness.labelPositions_nativeEntry_label1
 #print axioms SlispCompiler.Correctness.buildNativeAssembly_label4
+#print axioms SlispCompiler.Correctness.buildNativeAssembly_label1
 #print axioms SlispCompiler.Correctness.compileImage_label4
 #print axioms SlispCompiler.Correctness.fullCompile_label4
+#print axioms SlispCompiler.Correctness.fullCompile_exit
