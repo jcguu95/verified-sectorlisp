@@ -68,11 +68,10 @@ def lookupLabel (labels : List (Nat × Nat)) (id : Nat) : Result Nat :=
 def relativeBytes (target next : Nat) : List Nat :=
   wordBytes ((target+65536-next) % 65536)
 
-def assemble (layout : Layout) (items : List Asm) (external : List (Nat × Nat) := []) : Result (List Byte × List (Nat × Nat)) := do
-  let own ← labelPositions layout.codeStart items
-  if own.any (fun p => external.any (fun q => p.1 == q.1)) then
-    throw (.invalid "external assembly label collision")
-  let labels := own ++ external
+/-- Emit instruction bytes after relocation labels have been fixed.  The
+    returned offset is used for the final code-region capacity check. -/
+def assembleBytes (layout : Layout) (items : List Asm) (labels : List (Nat × Nat)) :
+    Result (Nat × Array Byte) := do
   let mut offset := layout.codeStart
   let mut output : Array Byte := #[]
   for item in items do
@@ -91,8 +90,23 @@ def assemble (layout : Layout) (items : List Asm) (external : List (Nat × Nat) 
     if bs.any (fun b => b > 255) then throw (.invalid "non-byte instruction encoding")
     for b in bs do output := output.push (BitVec.ofNat 8 b)
     offset := offset + item.size
-  if offset > layout.codeLimit then throw (.capacity "code overlaps the stack region")
-  return (output.toList,labels)
+  return (offset,output)
+
+def assemble (layout : Layout) (items : List Asm) (external : List (Nat × Nat) := []) :
+    Result (List Byte × List (Nat × Nat)) :=
+  match labelPositions layout.codeStart items with
+  | .error failure => .error failure
+  | .ok own =>
+      if own.any (fun p => external.any (fun q => p.1 == q.1)) then
+        .error (.invalid "external assembly label collision")
+      else
+        let labels := own ++ external
+        match assembleBytes layout items labels with
+        | .error failure => .error failure
+        | .ok (offset,output) =>
+            if offset > layout.codeLimit then
+              .error (.capacity "code overlaps the stack region")
+            else .ok (output.toList,labels)
 
 /-- Executable validation using the unchanged target decoder, not an opcode
     whitelist. The returned count covers every emitted byte exactly once. -/

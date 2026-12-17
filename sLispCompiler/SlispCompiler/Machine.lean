@@ -8,14 +8,25 @@ open SectorLisp SectorLisp.X86
 
 def initialFlags : Flags := ⟨false,false,false,false,false,false,false,false,false⟩
 
-def loadImage (image : Image) : State := Id.run do
-  let bytes := image.code.zipIdx |>.map fun (b,i) => (image.layout.codeStart+i,b)
-  let base := 16*image.layout.segment
+/-- The exact ordered physical byte writes performed by `loadImage`.  Keeping
+    this list explicit lets the loader proof reason about the executable
+    implementation rather than a second, specification-only loader. -/
+def loadImageWrites (image : Image) : List (Nat × Byte) :=
+  let bytes := image.code.zipIdx.map fun (byte,index) =>
+    (image.layout.codeStart+index,byte)
+  let dataBase := 16*image.layout.segment
   let codeBase := 16*image.executionSegment
-  let mut table : Std.HashMap Nat Byte := {}
-  for (offset,b) in image.dataBytes do table := table.insert (base+offset) b
-  for (offset,b) in image.runtimeCode ++ bytes do table := table.insert (codeBase+offset) b
-  let memory : Memory := fun address => (table[address.toNat]?).getD 0
+  image.dataBytes.map (fun (offset,byte) => (dataBase+offset,byte)) ++
+    (image.runtimeCode ++ bytes).map (fun (offset,byte) => (codeBase+offset,byte))
+
+/-- Hash table obtained by applying `loadImageWrites` in order. -/
+def loadImageTable (image : Image) : Std.HashMap Nat Byte :=
+  (loadImageWrites image).foldl
+    (fun table write => table.insert write.1 write.2) {}
+
+def loadImage (image : Image) : State := Id.run do
+  let memory : Memory := fun address =>
+    ((loadImageTable image)[address.toNat]?).getD 0
   return {
     regs := fun r => match r with
       | .sp => BitVec.ofNat 16 image.layout.stackTop
