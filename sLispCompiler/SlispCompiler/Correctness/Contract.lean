@@ -37,6 +37,20 @@ def RuntimePatchesLoaded (image : Image) (st : State) : Prop :=
     st.memory (physical (BitVec.ofNat 16 image.executionSegment)
       (BitVec.ofNat 16 offset)) = byte
 
+/-- One explicit post-patch byte view and its image/memory evidence. -/
+def PatchedRuntimeView (image : Image) (st : State)
+    (byte : Nat → Byte) : Prop :=
+  (∀ offset, offset < 471 → (offset,byte offset) ∈ image.runtimeCode) ∧
+  ∀ offset, offset < 471 →
+    st.memory (physical (BitVec.ofNat 16 image.executionSegment)
+      (BitVec.ofNat 16 offset)) = byte offset
+
+/-- Total loaded-code view of the compiler-patched 471-byte runtime.  Unlike
+    `RuntimeCodeLoaded`, the witness records the actual post-patch byte at each
+    offset and therefore does not assert equality with the original binary. -/
+def PatchedRuntimeCodeLoaded (image : Image) (st : State) : Prop :=
+  ∃ byte : Nat → Byte, PatchedRuntimeView image st byte
+
 /-- Bytes supplied in the data image, including the source heap and names. -/
 def DataBytesLoaded (image : Image) (st : State) : Prop :=
   ∀ offset byte, (offset,byte) ∈ image.dataBytes →
