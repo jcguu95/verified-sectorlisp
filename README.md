@@ -1,6 +1,6 @@
 # Sector Lisp Prover — Proof Progress Tree
 
-Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source results and ordered observable behavior for the actual emitted program, including native code, patched runtime, GC, READ and PRINT, and constructs a legal execution to the declared exit under explicit environment and resource assumptions. This tree records the evidence available on 2026-12-20 (fixed UTC−6): a checked item is complete only within its stated scope; unchecked parents remain incomplete even when some children are checked, and item counts are not a completion percentage. The latest PRINT return-boundary and induction work (r228, `43ce6b00`) passed integration for 426 retained modules, 2107 build jobs and 851 public theorem axiom reports; r225 (`5b8d9e3c`) completed source-exact atom-head/NIL-tail output, while general recursive PRINT and the full goal remain incomplete. EVAL here is the language evaluator, rather than a separate Lisp-written metacircular evaluator. Work aided by Muse Spark and Codex.
+Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source results and ordered observable behavior for the actual emitted program, including native code, patched runtime, GC, READ and PRINT, and constructs a legal execution to the declared exit under explicit environment and resource assumptions. This tree records the evidence available on 2026-12-20 (fixed UTC−6): a checked item is complete only within its stated scope; unchecked parents remain incomplete even when some children are checked, and item counts are not a completion percentage. The complete mutual PRINT and original source Apply334 proof (r229, `ff611792`) passed integration for 440 retained modules, 2121 build jobs and 867 public theorem axiom reports, without `sorryAx`. It covers arbitrary finite objects, nested lists, dotted tails and both argument cases including NIL-marker CR/LF, with exact result/world/events and real caller return under the stated contracts. Full evaluator integration, uniform READ and the end-to-end goal remain incomplete. EVAL here is the language evaluator, rather than a separate Lisp-written metacircular evaluator. Work aided by Muse Spark and Codex.
 
 - [ ] **Complete the original end-to-end compiler correctness goal.** Acceptance: construct an execution of the actual compiled image to its declared exit with the source result, exact ordered events, final state representation and a justified instruction bound; discharge every project proof dependency rather than assuming a successful machine history.
   - [x] **Define the common proof contract and preserve its full scope.** Evidence: `sLispCompiler/SlispCompiler/Correctness/Contract.lean`.
@@ -115,7 +115,7 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
         - [x] Run combined integration over the retained proof scope plus the 16 current modules — r224 passed 2091 jobs.
         - [x] Audit every new public declaration by exact name; admit only the established standard axioms and no `sorryAx` — r224/r225 audits accepted.
         - [x] Save the r224 accepted source/version/log/artifact receipt, local proof commit and persistent readback — sealed `d1a6a6d6`; prior r223 preserved.
-      - [ ] **Complete general recursive list output.** Depends on the complete atom proof, current tail/close kernels and source object/list budgets.
+      - [x] **Complete general recursive list output.** Evidence: r229 `FullImagePrintMutualBudgetRefinement.lean`, `FullImagePrintObjectBudgetBiosEvents.lean`, and `sLispCompiler/docs/print-mutual-source-exact-g7.md`.
         - [x] Prove actual recursive PUSH124 under current execution resources, with the real saved tail and BIOS/code/data/caller frames; no DX environment role — r226.
         - [x] Prove actual MOV126 reads the source head under the same execution contract — r226.
         - [x] Compose the two-instruction cell prefix to128, retaining saved tail, source head, stack reserve and quiet control — r226.
@@ -125,23 +125,23 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
         - [x] Define uniform object/list machine induction contracts and prove the atom base for all legal entries — r228.
         - [x] Prove the proper-list constructor under its explicit uniform head induction hypothesis, with actual tail/close/caller execution — r228.
         - [x] Discharge that head hypothesis for arbitrary represented atom heads and markers, including CR/LF — r228.
-        - [ ] Connect that actual head entry to arbitrary recursive head execution.
-        - [ ] Prove recursive head printing for a cell-valued head, including nested lists.
-        - [ ] Compose saved-tail restoration with each actual source tail case.
-        - [ ] Prove nonempty cell-tail reentry124 without losing the current source state or caller.
-        - [ ] Prove space output and repeated proper-list element printing.
-        - [ ] Prove dotted marker MOV140/CALL142 and exact byte249 observation.
-        - [ ] Prove printing of the actual non-NIL atom tail and return145.
-        - [ ] Compose closing-parenthesis output for every list termination path.
-        - [ ] Recover strict recursive-entry resources from a returned boundary only when the actual parent caller-word bound supplies them.
-        - [ ] Close mutual `PrintObjectBudget`/`PrintListBudget` induction under the original reserve.
-        - [ ] Identify the complete request sequence, full returned registers and output state with the original source PRINT derivation.
+        - [x] Connect that actual head entry to arbitrary recursive head execution.
+        - [x] Prove recursive head printing for a cell-valued head, including nested lists.
+        - [x] Compose saved-tail restoration with each actual source tail case.
+        - [x] Prove nonempty cell-tail reentry124 without losing the current source state or caller.
+        - [x] Prove space output and repeated proper-list element printing.
+        - [x] Prove dotted marker MOV140/CALL142 and exact byte249 observation.
+        - [x] Prove printing of the actual non-NIL atom tail and return145.
+        - [x] Compose closing-parenthesis output for every list termination path.
+        - [x] Recover strict recursive-entry resources from a returned boundary only when the actual parent caller-word bound supplies them.
+        - [x] Close mutual `PrintObjectBudget`/`PrintListBudget` induction under the original reserve.
+        - [x] Identify the complete request sequence, full returned registers and output state with the original source PRINT derivation.
       - [ ] **Complete remaining builtin entry cases and package PRINT.**
-        - [ ] Prove direct atom/NIL first-argument builtin dispatch through the full Apply entry.
-        - [ ] Prove the empty-argument newline path with exact CR/LF behavior.
-        - [ ] Preserve actual symbol-table metadata, BP/cache and permitted BIOS effects across all cases.
-        - [ ] Prove the complete primitive implementation contract with actual caller return and legal execution.
-        - [ ] Connect the primitive theorem to `PrintEffect` and the full EVAL/Apply induction.
+        - [x] Prove direct atom/NIL first-argument builtin dispatch through the full Apply entry. — r229.
+        - [x] Prove the empty-argument newline path with exact CR/LF behavior. — r229.
+        - [x] Preserve actual symbol-table metadata, BP/cache and permitted BIOS effects across all cases. — r229.
+        - [x] Prove the complete primitive implementation contract with actual caller return and legal execution. — r229.
+        - [ ] Integrate the completed source PRINT theorem into the common full EVAL/Apply result; its source `PrintEffect` and output are already identified.
     - [ ] **READ — complete the general reader and its actual compiled primitive entry.** Acceptance: exact parsed value, consumed input/events, symbol metadata/cache/world, source state and actual caller return under explicit input and resource assumptions.
       - [x] **Define concrete reader semantics and resources.** Evidence: `SectorLisp/AssemblyRead*.lean`, `AssemblyReaderNameSpace.lean`, `AssemblyConcretePrimitiveState.lean`.
         - [x] Define tokens, recursive object/list reading and interned symbol-name records.
@@ -210,7 +210,8 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
       - [x] **Apply.car:** complete actual source branch; reuse the checked CAR module.
       - [x] **Apply.cdr:** complete actual source branch; reuse the checked CDR module.
       - [ ] **Apply.read:** discharge complete READ implementation and its state/event contract.
-      - [ ] **Apply.print:** discharge complete PRINT implementation and its state/event contract.
+      - [ ] **Apply.print:** integrate the completed source PRINT implementation into the same mutual result and resource interface.
+        - [x] Discharge actual Apply334 PRINT result/state/events/legal caller execution for both argument cases — r229 `FullImageApplyPrintSourceExactBiosEvents.lean`.
     - [ ] **Finish integration of the existing recursive composition modules.** Evidence: `sLispCompiler/docs/source-evlis-gc-live-g7.md`, `original-cond-resource-g7.md`, `application-ingress-total-g7.md`.
       - [x] Establish finite source Evlis indexing/completeness and local source-resource live-return composition.
       - [x] Establish general effectful COND composition for original nodes and both ingresses, relative to its explicit bounded Eval obligation.
@@ -305,6 +306,7 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
     - [x] Complete r226 recursive cell-prefix integration and public-axiom audit — 417 modules/2098 jobs/840 reports; no `sorryAx`.
     - [x] Complete r227 recursive head-entry integration and public-axiom audit — 420 modules/2101 jobs/843 reports; no `sorryAx`.
     - [x] Complete r228 atom-boundary/proper-induction integration and public-axiom audit — 426 modules/2107 jobs/851 reports; no `sorryAx`.
+    - [x] Complete r229 mutual PRINT/source Apply integration and public-axiom audit — 440 modules/2121 jobs/867 reports; seal sources, artifacts, versions and logs.
     - [ ] Validate the final retained proof scope on remote host with the pinned Lean4.35.0-rc3 and no Mathlib dependency.
     - [ ] Audit final public theorems and eliminate `sorryAx` and unproved project implementation assumptions.
     - [ ] Save complete source/version/validation logs, artifacts and exact environment receipts to remote host or persistent storage.
