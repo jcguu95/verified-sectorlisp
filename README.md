@@ -247,13 +247,24 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
         - [x] Cover every original/dynamic current QUOTE cell and both actual Eval ingresses — r237 `FullImageEvalIngressOriginalCurrentQuoteSourceFirmwareBiosEvents.lean`, `FullImageEvalIngressCurrentQuoteTotalSourceFirmwareBiosEvents.lean`.
         - [x] Discharge the strong QUOTE source implementation without a recursive implementation hypothesis; derive its bound from the represented heap — r237 `FullImageEvalIngressQuoteSourceFirmwareBiosImplementation.lean`.
       - [ ] **Eval.conditional:** discharge the remaining recursive Eval premise of the existing general COND/Evcon composition.
+        - [x] Carry complete RAM, original resources/data and loaded firmware through actual415/header/422/424/427 to Evcon390 — r238 `FullImageRuntimeCondEntryFirmwareBiosEvents.lean`.
+        - [x] Compose actual runtime415 COND with its specific firmware-bearing Evcon source goal to the source caller; expose the uniform corollary's open Eval duty — r238 `FullImageRuntimeCondLocalResourceFirmwareBiosEvents.lean`.
+        - [ ] Carry that firmware-bearing source return through both actual COND Eval ingresses and every original matching/rejected native guard outcome, then discharge the mutual child duties.
       - [ ] **Eval.application:** discharge Evlis/Apply children and compose allocation, collection, observations and return for every admitted application.
       - [ ] **Evlis.nil:** integrate the existing empty-argument execution and return proof.
         - [x] Prove the complete NIL source-resource firmware goal without any Eval implementation premise — r234 `FullImageEvlisNilResourceFirmwareBiosGoal.lean`; incorporation into the full mutual theorem remains open.
       - [ ] **Evlis.cons:** close arbitrary effectful head/tail induction with saved-tail semantics and real Cons allocation.
         - [x] Prove the full cons resource/firmware constructor using only its specific head Eval and tail Evlis hypotheses, including actual Cons14 and ordered events — r234 `FullImageEvlisConsChildResourceFirmwareBiosGoal.lean`; the full mutual theorem still must discharge those child hypotheses.
       - [ ] **Evcon.selected:** close predicate/body induction, current-heap rereads and selected tail transfer.
+        - [x] Construct PUSH390/MOV391/LODS393/CALL394 with loaded firmware, genuine patched Eval409, return397 and saved clauses — r238 `FullImageEvconPreludeFirmwareBiosEvents.lean`, `FullImageEvconPredicateCallFirmwareBiosEvents.lean`.
+        - [x] Invoke the specific patched source child and retain predicate value/state/events, saved clauses, original resources/data and firmware — r238 `FullImageEvconSourcePredicateReturnFirmwareBiosEvents.lean`.
+        - [x] Preserve complete RAM and firmware through actual POP397/TEST398/branch400/CDR388 and returned dispatch — r238 `FullImageEvconReturnReadonlyFirmwareBiosEvents.lean`, `FullImageEvconReturnFirmwareBiosEvents.lean`.
+        - [x] Re-read the current selected body, execute the real PUSH/read/POP/patch transfer and specific native child, returning the source caller with firmware — r238 `FullImageEvconSelectedFirmwareBiosEvents.lean`, `FullImageEvconSourceSelectedLocalResourceFirmwareBiosEvents.lean`.
+        - [x] Prove the original selected resource constructor using only its specific patched predicate/native body IHs and unchanged max-composed reserve — r238 `FullImageEvconChildResourceFirmwareBiosGoal.lean`; the full mutual theorem must discharge those IHs.
       - [ ] **Evcon.skipped:** close false-predicate/tail induction with current-heap rereads.
+        - [x] Resume actual Evcon390 from a NIL predicate, re-reading the current tail and restoring original SP/resources/firmware — r238 `FullImageEvconSourceSkipFirmwareBiosEvents.lean`.
+        - [x] Prove the original skipped resource constructor using only its specific patched predicate/recursive Evcon-tail IHs — r238 `FullImageEvconChildResourceFirmwareBiosGoal.lean`; full mutual closure remains open.
+        - [x] Construct general source-resource Evcon recursion with firmware and original reserves under the explicitly open uniform Eval firmware duty — r238 `FullImageEvconLocalResourceFirmwareBiosEvents.lean`.
       - [ ] **Apply.anonymous:** discharge body Eval after actual Pairlis, preserving parameters, current function fields and result.
       - [ ] **Apply.resolve:** complete lookup followed by recursive Apply to the resolved function.
       - [x] **Apply.eq:** complete actual source branch; reuse the checked EQ module.
@@ -367,6 +378,7 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
     - [x] Complete r235 actual runtime Apply/PRINT/padding/tight GC and typed429 source-collected application validation under its specific Evlis child duty — 483 modules/2164 jobs/920 standard-only reports; preserve r234 and all UNKNOWN records.
     - [x] Complete r236 all original/dynamic current PRINT Eval ingress and guard firmware validation under its specific Evlis child duty — 494 modules/2175 jobs/931 standard-only reports; seal sources/artifacts/logs and retain r235 and all UNKNOWN records.
     - [x] Complete r237 strong NIL/symbol/QUOTE source firmware implementation validation without child implementation hypotheses — 512 modules/2193 jobs/952 standard-only reports; seal all sources/artifacts/logs, retain r236 and all UNKNOWN records; full mutual closure remains open.
+    - [x] Complete r238 Evcon source-child/runtime COND firmware validation — 524 modules/2205 jobs/976 standard-only reports; seal sources/artifacts/logs, retain r237 and all UNKNOWN records; all COND ingresses and full mutual closure remain open.
     - [ ] Validate the final retained proof scope on remote host with the pinned Lean4.35.0-rc3 and no Mathlib dependency.
     - [ ] Audit final public theorems and eliminate `sorryAx` and unproved project implementation assumptions.
     - [ ] Save complete source/version/validation logs, artifacts and exact environment receipts to remote host or persistent storage.
