@@ -233,8 +233,19 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
       - [x] Establish actual symbolic Apply limit selection and all low-builtin comparisons.
     - [ ] **Close all 18 constructors in one mutual implementation proof.** Checked leaves below have their stated branch proofs; unchecked recursive cases still retain implementation dependencies or missing complete branches.
       - [ ] **Eval.nil:** integrate the existing NIL execution/return proof into the common mutual result.
+        - [x] Construct actual RET468/native NIL and both Eval ingress returns with unchanged RAM, original resources/data/caller and loaded firmware — r237 `FullImageNilRetFirmwareBiosEvents.lean`, `FullImageNativeNilEvalFirmwareBiosEvents.lean`, `FullImageEvalIngressNilFirmwareBiosEvents.lean`.
+        - [x] Discharge the strong NIL source implementation without a recursive implementation hypothesis — r237 `FullImageEvalIngressNilSourceFirmwareBiosImplementation.lean`.
       - [ ] **Eval.symbol:** integrate actual Assoc lookup/return and current representation for every admitted symbol case.
+        - [x] Induct over actual Assoc hit/miss execution and preserve complete RAM through finish/caller RET — r237 `FullImageAssocMemoryBiosEvents.lean`.
+        - [x] Compose native symbol and both Eval ingress returns with source result, original resources/data/caller and loaded firmware — r237 `FullImageNativeEvalSymbolFirmwareBiosEvents.lean`, `FullImageEvalIngressSymbolFirmwareBiosEvents.lean`.
+        - [x] Discharge strong symbol and both atomic source-resource implementation cases without a recursive implementation hypothesis — r237 `FullImageEvalIngressSymbolSourceFirmwareBiosImplementation.lean`, `FullImageEvalIngressAtomResourceFirmwareBiosImplementation.lean`.
       - [ ] **Eval.quoted:** integrate existing current-heap QUOTE native/fallback proofs for both ingresses.
+        - [x] Construct the actual422/385/387 runtime QUOTE source return with original resources/data/caller and loaded firmware — r237 `FullImageQuoteTailFirmwareBiosEvents.lean`, `FullImageRuntimeQuoteSourceFirmwareBiosEvents.lean`.
+        - [x] Compose both dynamic Eval ingresses/dispatch miss/current header with that source return — r237 `FullImageEvalIngressDynamicQuoteSourceFirmwareBiosEvents.lean`.
+        - [x] Preserve loaded firmware through the real native PUSH SI and matching fifteen-instruction QUOTE body — r237 `FullImageNativeSourceQuoteBoundaryFirmwareBiosEvents.lean`.
+        - [x] Construct label5/current QUOTE fallback and every original CAR/CDR guard outcome without a passed-guard premise — r237 `FullImageLabel5QuoteSourceFirmwareBiosEvents.lean`, `FullImageNativeCurrentQuoteTotalSourceFirmwareBiosEvents.lean`.
+        - [x] Cover every original/dynamic current QUOTE cell and both actual Eval ingresses — r237 `FullImageEvalIngressOriginalCurrentQuoteSourceFirmwareBiosEvents.lean`, `FullImageEvalIngressCurrentQuoteTotalSourceFirmwareBiosEvents.lean`.
+        - [x] Discharge the strong QUOTE source implementation without a recursive implementation hypothesis; derive its bound from the represented heap — r237 `FullImageEvalIngressQuoteSourceFirmwareBiosImplementation.lean`.
       - [ ] **Eval.conditional:** discharge the remaining recursive Eval premise of the existing general COND/Evcon composition.
       - [ ] **Eval.application:** discharge Evlis/Apply children and compose allocation, collection, observations and return for every admitted application.
       - [ ] **Evlis.nil:** integrate the existing empty-argument execution and return proof.
@@ -355,6 +366,7 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
     - [x] Complete r234 matching PRINT Eval ingresses, specific Evlis NIL/cons goals and queued runtime Evlis firmware validation — 478 modules/2159 jobs/915 reports; seal sources/artifacts/logs and preserve prior r233 and all UNKNOWN records.
     - [x] Complete r235 actual runtime Apply/PRINT/padding/tight GC and typed429 source-collected application validation under its specific Evlis child duty — 483 modules/2164 jobs/920 standard-only reports; preserve r234 and all UNKNOWN records.
     - [x] Complete r236 all original/dynamic current PRINT Eval ingress and guard firmware validation under its specific Evlis child duty — 494 modules/2175 jobs/931 standard-only reports; seal sources/artifacts/logs and retain r235 and all UNKNOWN records.
+    - [x] Complete r237 strong NIL/symbol/QUOTE source firmware implementation validation without child implementation hypotheses — 512 modules/2193 jobs/952 standard-only reports; seal all sources/artifacts/logs, retain r236 and all UNKNOWN records; full mutual closure remains open.
     - [ ] Validate the final retained proof scope on remote host with the pinned Lean4.35.0-rc3 and no Mathlib dependency.
     - [ ] Audit final public theorems and eliminate `sorryAx` and unproved project implementation assumptions.
     - [ ] Save complete source/version/validation logs, artifacts and exact environment receipts to remote host or persistent storage.
