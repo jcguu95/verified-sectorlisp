@@ -249,7 +249,13 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
       - [ ] **Eval.conditional:** discharge the remaining recursive Eval premise of the existing general COND/Evcon composition.
         - [x] Carry complete RAM, original resources/data and loaded firmware through actual415/header/422/424/427 to Evcon390 — r238 `FullImageRuntimeCondEntryFirmwareBiosEvents.lean`.
         - [x] Compose actual runtime415 COND with its specific firmware-bearing Evcon source goal to the source caller; expose the uniform corollary's open Eval duty — r238 `FullImageRuntimeCondLocalResourceFirmwareBiosEvents.lean`.
-        - [ ] Carry that firmware-bearing source return through both actual COND Eval ingresses and every original matching/rejected native guard outcome, then discharge the mutual child duties.
+        - [x] Compose both dynamic COND ingresses with the specific Evcon source goal, preserving exact results/state/events/caller/data/firmware — r239 `FullImageEvalIngressCondEntryFirmwareBiosEvents.lean`, `FullImageEvalIngressCondChildResourceSourceFirmwareBiosEvents.lean`.
+        - [x] Preserve firmware through the actual original native PUSH SI header and matching COND body, then return via the specific Evcon goal — r239 `FullImageNativeSourceCondBoundaryFirmwareBiosEvents.lean`, `FullImageNativeSourceCondChildResourceFirmwareBiosEvents.lean`.
+        - [x] Construct the genuine negative-cell label5/runtime415 COND source return under the same specific child goal — r239 `FullImageLabel5CondChildResourceSourceFirmwareBiosEvents.lean`.
+        - [x] Cover every original CAR/CDR guard rejection and acceptance without a passed-guard premise — r239 `FullImageNativeCurrentCondTotalChildResourceSourceFirmwareBiosEvents.lean`.
+        - [x] Compose actual native word search and both Eval ingresses for every original/dynamic current COND cell — r239 `FullImageEvalIngressOriginalCurrentCondChildResourceSourceFirmwareBiosEvents.lean`, `FullImageEvalIngressCurrentCondChildResourceSourceFirmwareBiosEvents.lean`.
+        - [x] Derive16≤reserve from the actual Evcon constructors and construct the strong conditional source implementation at its unchanged original reserve under the specific Evcon child goal — r239 `FullImageEvalIngressCondChildSourceFirmwareBiosImplementation.lean`.
+        - [ ] Discharge that specific Evcon child goal through genuine mutual Eval/Evlis/Evcon/Apply induction; path coverage under the child duty does not close the full evaluator.
       - [ ] **Eval.application:** discharge Evlis/Apply children and compose allocation, collection, observations and return for every admitted application.
       - [ ] **Evlis.nil:** integrate the existing empty-argument execution and return proof.
         - [x] Prove the complete NIL source-resource firmware goal without any Eval implementation premise — r234 `FullImageEvlisNilResourceFirmwareBiosGoal.lean`; incorporation into the full mutual theorem remains open.
@@ -379,6 +385,7 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
     - [x] Complete r236 all original/dynamic current PRINT Eval ingress and guard firmware validation under its specific Evlis child duty — 494 modules/2175 jobs/931 standard-only reports; seal sources/artifacts/logs and retain r235 and all UNKNOWN records.
     - [x] Complete r237 strong NIL/symbol/QUOTE source firmware implementation validation without child implementation hypotheses — 512 modules/2193 jobs/952 standard-only reports; seal all sources/artifacts/logs, retain r236 and all UNKNOWN records; full mutual closure remains open.
     - [x] Complete r238 Evcon source-child/runtime COND firmware validation — 524 modules/2205 jobs/976 standard-only reports; seal sources/artifacts/logs, retain r237 and all UNKNOWN records; all COND ingresses and full mutual closure remain open.
+    - [x] Complete r239 all current COND Eval ingress/guard firmware validation under the specific Evcon source child goal — 533 modules/2214 jobs/986 standard-only reports; seal sources/artifacts/failed drafts/logs, preserve r238 and all UNKNOWN records; full mutual closure remains open.
     - [ ] Validate the final retained proof scope on remote host with the pinned Lean4.35.0-rc3 and no Mathlib dependency.
     - [ ] Audit final public theorems and eliminate `sorryAx` and unproved project implementation assumptions.
     - [ ] Save complete source/version/validation logs, artifacts and exact environment receipts to remote host or persistent storage.
