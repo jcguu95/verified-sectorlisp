@@ -1,121 +1,291 @@
-# Sector Lisp Prover
+# Sector Lisp Prover — Proof Progress Tree
 
-A Lean 4 experiment connecting Sector Lisp heap behavior to Lisp semantics.
-The first milestone focuses on copying GC and the observable sharing boundary.
-See [findings and theorem scope](docs/first-stage.md).
-The current continuation is recorded in [the verification plan](docs/plan.md).
+Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source results and ordered observable behavior for the actual emitted program, including native code, patched runtime, GC, READ and PRINT, and constructs a legal execution to the declared exit under explicit environment and resource assumptions. This tree records the evidence available on 2026-12-20 (fixed UTC−6): a checked item is complete only within its stated scope; unchecked parents remain incomplete even when some children are checked, and item counts are not a completion percentage. The last sealed proof milestone is r223 (`04179b53`); r224 has 16 individually verified modules but no combined integration or public-axiom audit. EVAL here is the language evaluator, rather than a separate Lisp-written metacircular evaluator. Work aided by Muse Spark and Codex.
 
-- Upstream is pinned at `162c845c1dc3d0ac445951b6ef5af9f660682143`.
-- `SectorLisp/GC.lean`: representation, frame, copying preservation and relocation.
-- `SectorLisp/Copy.lean`: executable copier and a sharing counterexample.
-- `SectorLisp/Resources.lean`: sufficient fuel and an unfolded-tree allocation bound.
-- `SectorLisp/WordMove.lean`: C predecrement move, overlap and memory bounds.
-- `SectorLisp/Staging.lean`: negative-pointer layout and finite C arithmetic bounds.
-- `SectorLisp/StagingExample.lean`: a concrete overlapping physical-layout witness.
-- `SectorLisp/CopyRegion.lean`: output-region closure derived from copy execution.
-- `SectorLisp/RecursiveGC.lean`: live-memory recursive collection and an end-to-end tree theorem.
-- `SectorLisp/RecursiveExample.lean`: an original-source-to-compacted-tree witness.
-- `SectorLisp/Mirror.lean`: heap/tree symmetry for cdr-first abstract copying.
-- `SectorLisp/RightGC.lean`: cdr-first live-memory collection and tree preservation.
-- `SectorLisp/RightExample.lean`: comparison of both fixed orders on a shared DAG.
-- `SectorLisp/GcTrace.lean`: mixed-order execution, memory events and recursive depth.
-- `SectorLisp/MixedGC.lean`: refinement of every finite mixed-order execution.
-- `SectorLisp/GcBounds.lean`: per-access RAM bounds and parameterized frame budgets.
-- `SectorLisp/MixedExample.lean`: a sixteen-event mixed-order source-to-tree witness.
-- `SectorLisp/GcPolicy.lean`: totality of arbitrary path/state order-selection policies.
-- `SectorLisp/GcInt32.lean`: per-frame arithmetic and per-event int32 certificates.
-- `SectorLisp/GcFinite.lean`: combined totality, finite resources and tree preservation.
-- `SectorLisp/EvalHeap.lean`: immutable allocation, old closure and finite representation.
-- `SectorLisp/HeapCompact.lean`: the complete compacted heap and its word-memory layout.
-- `SectorLisp/GcBoundary.lean`: whole-heap and caller-root restoration after GC.
-- `SectorLisp/GcBoundaryExample.lean`: shared-result identity and subsequent allocation.
-- `tests/gc_probe.c`: probes against the unmodified upstream C reference.
-- `evidence/`: logs, source-bound remote host receipts and artifact evidence.
-
-Lean checks must run on remote host, never on the local Mac. This project has no Mathlib
-or other package dependency. The toolchain is Lean `4.35.0-rc3`; runtime archive
-and compiler pins are recorded in `scripts/prepare-runtime.sh`. The compiler
-launcher sets the complete environment and checks its compiler binary hash.
-Follow `the remote verification setup`; see [remote host notes](docs/remote-notes.md).
-
-After syncing a genuine committed checkout and preparing its pinned runtime:
-
-```sh
-export SECTORLISP_REMOTE_SESSION=slispprover-01a247da-restore-01de877c484004ab
-the remote verification setup compute submit --session "$SECTORLISP_REMOTE_SESSION" \
-  --job-id UNIQUE_ID --project /path/to/verification \
-  --kind lean --work-class research -- \
-  /path/to/verification \
-  -o .lake/build/lib/lean/SectorLisp/GC.olean SectorLisp/GC.lean
-```
-
-Compile in order: GC, Copy, Resources, WordMove, Staging, StagingExample,
-CopyRegion, RecursiveGC, RecursiveExample, Mirror, RightGC, RightExample,
-GcTrace, MixedGC, GcBounds, MixedExample, GcPolicy, GcInt32, GcFinite,
-EvalHeap, HeapCompact, GcBoundary, GcBoundaryExample, LogicalGc, LispSemantics,
-LispBasic, LogicalProperties, EvalInvariant, WordMemory, WordProcedures,
-WordBasic, WordRefinement, WordExample, AtomBounds, EvalAtoms, HeapTreeBounds,
-GcHeapBudget, WordAtoms, AllocationMeter, MeteredWord, WordMeterBounds,
-MeterCoverage, MeterExample, GcActualBounds, MoveEvents, WordAccessBounds,
-GcMoveChecks, MeterBudgets, then SectorLisp.lean.
-The launcher verifies source pins and only the imported artifacts
-required for the selected source, so this order also works for a fresh checkout. Use a new job ID for changed inputs. Collect status,
-log and receipt using `python3 scripts/retired-run-helper UNIQUE_ID` on the Mac; this
-only controls remote host and never executes Lean locally. Pull the artifact with
-`remote-runner connect pull --job-id UNIQUE_ID` to verify the receipt's artifact hash.
-
-The C observation probe can be run with `scripts/check-c.sh`. It uses the
-upstream K&R C definitions, so the compiler emits deprecated-prototype warnings.
-The C epilogue has a checked word-memory model; compiled C and the 8086 binary
-remain unverified. See [the staging milestone](docs/c-staging.md).
-The [recursive collector bridge](docs/recursive-gc.md) supplies the staging
-conditions from live memory under an explicit car-before-cdr argument order.
-The [two-order milestone](docs/gc-orders.md) checks cdr-first recursion as well;
-the [mixed-order trace milestone](docs/gc-traces.md) adds universal finite-run
-preservation and per-access RAM checks, followed by policy totality and explicit
-integer-value/arithmetic certificates. Actual ABI/machine stack lowering remains open.
-The [evaluator heap foundation](docs/evaluator-heap.md) restores a complete heap
-after collection and preserves caller roots. The [heap-aware Lisp model](docs/lisp-evaluator-invariants.md)
-has checked evaluator invariants, and the [signed-word evaluator](docs/word-evaluator.md)
-refines its finite executions with exact result identities and object I/O events.
-The [atom and pre-call resource layer](docs/evaluator-resources.md) records
-bounded atoms and conservative heap-derived GC budgets. The [allocation meter](docs/allocation-meter.md)
-records cumulative whole-run charges, including scratch, and bounds every
-recorded frontier. The [actual access layer](docs/actual-access-bounds.md)
-connects collector/move events and local Field/Cons checks to these bounds.
-The [traced evaluator](docs/access-traces.md) retains every rule and adds checked
-helper read/write traces while preserving each execution's allocation meter.
-Complete evaluator event/scalar and recursion budget lowering,
-symbols/character I/O and fixed 8086 refinement remain open.
-
-The [Lean server experiment](docs/lean-server.md) demonstrates goal lookup,
-in-memory proof edits and diagnostics in one remote server process. Submit
-`/usr/bin/python3.9 scripts/lsp_probe.py` using `remote-runner compute --kind python`;
-this is remote computation even though Python controls the protocol.
-
-The active [machine refinement plan](docs/machine-refinement.md) starts from the
-committed [512-byte image](machine/sectorlisp.bin), with source-bound remote host build
-evidence and exact byte certificates. `SectorLisp/X86.lean` audits the initial
-8086 state and Cons instruction decoder. Run `python3 scripts/verify-machine-evidence.py`
-to check the retained evidence without executing Lean. `X86/ConsAudit` also
-audits conditional six-step Cons execution from the loaded image, four-byte
-fields, code/return preservation and derived resource separation; check it with
-`python3 scripts/verify-machine-cons-evidence.py`. `X86/HeapRep` now connects
-four-byte cells to the existing Lisp heap and proves conditional Cons allocation
-and value refinement; check with `python3 scripts/verify-machine-heap-evidence.py`.
-The GC body now has checked CMP/JB, memory PUSH and ADD/SUB decoding and defined
-status-flag updates in the same CPU model. `X86/Gc` proves the atom/old-cell
-branch executes four fetched instructions, returns the encoded original pointer
-and preserves the heap and memory under explicit return-stack bounds.
-`X86/GcAudit` checks the current dependency closure; run
-`python3 scripts/verify-machine-gc-evidence.py` for its archived evidence.
-Earlier machine audits describe their immutable source revisions. Recursive GC,
-forward byte compaction, the remaining instruction subset, evaluator and
-environment obligations remain open.
-
-`X86/GcStaging` now preserves source/scratch pointer formats through actual Cons
-and proves the fetched SUB/ADD/RET adjustment tail. `X86/GcStack` derives stack
-store separation and heap/code frames for actual PUSH/CALL. Their retained
-evidence is checked by `scripts/verify-machine-gc-staging-evidence.py` (default
-staging phase; pass `machine-gc-stack` for stack proofs). Recursive composition,
-forward byte compaction and complete GC/evaluator refinement remain open.
+- [ ] **Complete the original end-to-end compiler correctness goal.** Acceptance: construct an execution of the actual compiled image to its declared exit with the source result, exact ordered events, final state representation and a justified instruction bound; discharge every project proof dependency rather than assuming a successful machine history.
+  - [x] **Define the common proof contract and preserve its full scope.** Evidence: `sLispCompiler/SlispCompiler/Correctness/Contract.lean`.
+    - [x] Define `InitialImageRep` using the actual `loadBiosImage` state, source heap/frontier, pointer bounds and BIOS world.
+    - [x] Define native-code, native-entry, immutable-data and patched-runtime byte views.
+    - [x] Distinguish the actual post-patch runtime from the original unpatched binary.
+    - [x] Define `ExitPost` with declared CS:IP, result word, restored stack, semantic representation, world and surviving code.
+    - [x] Define `MachineReachesExit` using actual `BiosExecution`, rather than reconstructed output text.
+    - [x] Define `RunResources` with source termination and resource bounds, without assuming a machine endpoint.
+    - [x] Separate assembler/decoder, loader, event, compiler and bounded-exit obligations in `ProofBundle`.
+  - [ ] **Finish the seven primitive implementations and their integration with EVAL.** The five checked primitive modules below have complete actual Apply-to-caller proofs under their explicit contracts; integration into the full evaluator is tracked separately.
+    - [x] **ATOM — complete source branch and actual caller return.** Completed 2026-12-20 04:03:04 UTC−6; commit `35adf904`; evidence: `sLispCompiler/docs/full-atom-g7.md`.
+      - [x] Derive the selected builtin and first argument from the actual source resource constructor.
+      - [x] Execute the genuine Apply334 header and ATOM dispatch.
+      - [x] Prove the atom case returns the encoded truth value, including NIL and represented noncanonical atoms.
+      - [x] Prove the cell case returns the encoded false value through the real XOR/RET path.
+      - [x] Preserve independent permitted auxiliary flag choices.
+      - [x] Construct one complete machine/Core/BIOS execution with the exact source result and no observations.
+      - [x] Return to the actual original SS:SP caller word with SP increased by 2.
+      - [x] Preserve the module's source representation, data, caller words and resource contract.
+    - [x] **CAR — complete source branch and actual caller return.** Completed 2026-12-20 04:51:25 UTC−6; commit `5488c2dd`; evidence: `sLispCompiler/docs/car-source-g7.md`.
+      - [x] Derive symbol34 and both current source fetches from the source constructor.
+      - [x] Execute all preceding builtin comparisons, rather than assume the selected branch.
+      - [x] Derive the real DS:DI field word from current heap/atomic-field representation.
+      - [x] Execute fresh or genuinely queued MOV385 and RET387.
+      - [x] Return the encoded source car with its current pointer bound.
+      - [x] Construct the complete execution with no observations and an unchanged BIOS world.
+      - [x] Preserve source resources/data/caller words and return to the real caller.
+    - [x] **CDR — complete source branch and actual caller return.** Completed 2026-12-20 04:59:10 UTC−6; commit `0820be62`; evidence: `sLispCompiler/docs/cdr-source-g7.md`.
+      - [x] Cover every tag selected by the source CDR interval, including noncanonical tags.
+      - [x] Execute the complete builtin selection prefix.
+      - [x] Execute real SCASW384 with the actual ES-word read, flags and direction-controlled DI advance.
+      - [x] Keep the ES comparison value arbitrary; do not equate it with DS memory.
+      - [x] Derive the second DS field from current source representation.
+      - [x] Reuse the actual queued MOV385/RET387 tail.
+      - [x] Return the exact encoded cdr with no observations, preserved resources and the actual caller.
+    - [x] **EQ — complete source branch and actual caller return.** Completed 2026-12-20 05:30:21 UTC−6; commit `c34a4a40`; evidence: `sLispCompiler/docs/eq-source-g7.md`.
+      - [x] Cover every source tag selected by the EQ interval.
+      - [x] Execute the actual binary-argument prefix and identify both arguments by fetch determinism.
+      - [x] Prove word encoding preserves source pointer identity under current capacity/pointer bounds.
+      - [x] Execute XOR281/JNE283 with genuine code fetches and queues.
+      - [x] Execute the real truth MOV285/RET287 or false XOR371/RET373 tail.
+      - [x] Preserve independent permitted flag choices and exact high-byte behavior.
+      - [x] Return the source EQ result with no observations, current resources and the actual caller.
+    - [x] **CONS — complete source branch and actual caller return.** Completed 2026-12-20 05:43:23 UTC−6; commit `d85632f0`; evidence: `sLispCompiler/docs/cons-source-g7.md`.
+      - [x] Derive symbol42 and both actual arguments from the source constructor.
+      - [x] Execute the binary-argument prefix to the genuine patched allocator entry.
+      - [x] Execute the native allocator, its real stack/heap guards, stores and RET.
+      - [x] Identify the output with source `runtimeAlloc` and the encoded new cell.
+      - [x] Derive the allocator's native reserve from the original source reserve envelope.
+      - [x] Preserve the image-indexed static heap frontier through source evaluation and allocation.
+      - [x] Construct the complete execution with unchanged BIOS world and no observations.
+      - [x] Restore the module's resource contract and qualified caller-word frame at the real return.
+    - [ ] **PRINT — complete all source objects and builtin cases on the actual compiled runtime.** Acceptance: exact source result/state and ordered teletype requests, legal execution, caller return and original resource budgets for every admitted PRINT derivation.
+      - [x] **Define the source PRINT contract.** Evidence: `SectorLisp/AssemblyPrint*.lean` and `SectorLisp/AssemblyConcretePrimitiveState.lean`.
+        - [x] Describe symbol names through the carried runtime name table.
+        - [x] Describe recursive object/list printing and builtin argument behavior.
+        - [x] Retain the original argument marker and actual first word.
+        - [x] Retain the raw returned word instead of forcing the assembly result to NIL.
+        - [x] Retain complete AX/DX roles, page/color, world changes and ordered requests.
+        - [x] Define object/list stack budgets and the primitive resource interface.
+      - [x] **Construct actual PRINT entry and cell opening.** Evidence: r208–r219; `sLispCompiler/docs/print-entry-source-g7.md`, `print-source-head-route-g7.md`.
+        - [x] Execute the actual Apply334 PRINT selection and argument-marker route.
+        - [x] Cross the compiler's real patched PRINT170 entry.
+        - [x] Execute native label10, stack guard, TEST SI and sign/near-jump routing.
+        - [x] Derive the real cell/head and save the source tail on the actual stack.
+        - [x] Preserve BIOS vectors/stubs through real PUSH124 and CALL128/CALL167 stores.
+        - [x] Construct the opening parenthesis request, byte40/page0/color2.
+        - [x] Execute its real INT151/firmware/IRET continuation and source return170.
+        - [x] Track the actual AX/DX exchange instead of requiring DX to remain the environment.
+        - [x] Reenter the native PRINT route with the original child reserve.
+      - [x] **Construct complete character output.** Evidence: r216/r221/r222; `sLispCompiler/docs/interrupt-return-events-g7.md`, `put-character-execution-g7.md`, `print-character-reentry-g7.md`.
+        - [x] Execute the actual software INT entry, service action and IRET under the explicit BIOS model.
+        - [x] Cover every admitted byte, rather than sampled characters.
+        - [x] Cover CR13 and its exact CR/LF event expansion.
+        - [x] Execute CMP153, JE155, XCHG157 and RET158 with actual fetched bytes.
+        - [x] Return to the saved170 caller and construct native reentry174.
+        - [x] Preserve original resources, current heap representation, caller words and BIOS bytes.
+      - [x] **Complete uniform symbol-name output.** Evidence: sealed r223 `04179b53`; `sLispCompiler/docs/print-name-induction-g7.md`.
+        - [x] Execute LODSB174 from represented DS:SI RAM, TEST175 and JNE177.
+        - [x] Preserve full AX with the actual low-byte replacement.
+        - [x] Derive the advanced SI bound from the actual symbol-name bound.
+        - [x] Induct over every remaining name suffix, including an empty suffix.
+        - [x] Compose each nonzero byte with CALL167/PutChar/native reentry.
+        - [x] Admit CR bytes and retain their exact expanded requests.
+        - [x] Execute the true NUL termination and RET179 to the actual saved caller.
+        - [x] Match source `nameRequests` and `nameRegisters` exactly.
+        - [x] Adapt the complete atom proof to original `PrintObjectBudget.atom` resources.
+        - [x] Compose cell opening plus an arbitrary atom head and return131, with the saved tail still available.
+      - [ ] **Integrate and seal the current tail/close work.** Current r224: all 16 modules have individual remote host target success; combined integration and public-axiom audit remain pending.
+        - [x] Prove MOV AL32 at131 and the actual MOV sites140/145 under current execution resources — individual targets accepted.
+        - [x] Prove queued POP SI133 restores the actual saved tail and stack resources — individual targets accepted.
+        - [x] Prove fresh TEST SI134 yields the actual sign/zero flags — individual target accepted.
+        - [x] Prove JS136 and JE138 with their actual taken/untaken fetch queues — individual target accepted.
+        - [x] Compose the real tail route to124,145 or140 — individual target accepted.
+        - [x] Compose MOV131/POP133/TEST134/branches into the full tail dispatcher — individual target accepted.
+        - [x] Prove fresh/queued XOR AL7 at147 and its real following queue — individual target accepted.
+        - [x] Compose MOV145/XOR147/queued PutChar149 into closing parenthesis byte41 — individual target accepted.
+        - [x] Identify the original SP+1 versus stronger returned-frame SP+3 contract mismatch.
+        - [x] Prove the boundary witness at SP32766 and define the actual returned resource contract — individual target accepted.
+        - [x] Prove actual RET and PutChar returned-boundary resource preservation without strengthening the original source precondition — individual targets accepted.
+        - [x] Prove single queued PutChar and closing-parenthesis returned-boundary compositions — individual targets accepted.
+        - [x] Compose the original source cell with arbitrary atom head and NIL tail: opening + head requests + closing, actual caller and original reserve — individual target accepted.
+        - [ ] Identify that derived print-budget output with the original builtin source result, state and observation indices.
+        - [ ] Run combined integration over the retained proof scope plus the 16 current modules.
+        - [ ] Audit every new public declaration by exact name; admit only the established standard axioms and no `sorryAx`.
+        - [ ] Save the accepted source/version/log/artifact receipt, local proof commit and persistent readback for this milestone.
+      - [ ] **Complete general recursive list output.** Depends on the complete atom proof, current tail/close kernels and source object/list budgets.
+        - [ ] Prove recursive head printing for a cell-valued head, including nested lists.
+        - [ ] Compose saved-tail restoration with each actual source tail case.
+        - [ ] Prove nonempty cell-tail reentry124 without losing the current source state or caller.
+        - [ ] Prove space output and repeated proper-list element printing.
+        - [ ] Prove dotted marker MOV140/CALL142 and exact byte249 observation.
+        - [ ] Prove printing of the actual non-NIL atom tail and return145.
+        - [ ] Compose closing-parenthesis output for every list termination path.
+        - [ ] Recover strict recursive-entry resources from a returned boundary only when the actual parent caller-word bound supplies them.
+        - [ ] Close mutual `PrintObjectBudget`/`PrintListBudget` induction under the original reserve.
+        - [ ] Identify the complete request sequence, full returned registers and output state with the original source PRINT derivation.
+      - [ ] **Complete remaining builtin entry cases and package PRINT.**
+        - [ ] Prove direct atom/NIL first-argument builtin dispatch through the full Apply entry.
+        - [ ] Prove the empty-argument newline path with exact CR/LF behavior.
+        - [ ] Preserve actual symbol-table metadata, BP/cache and permitted BIOS effects across all cases.
+        - [ ] Prove the complete primitive implementation contract with actual caller return and legal execution.
+        - [ ] Connect the primitive theorem to `PrintEffect` and the full EVAL/Apply induction.
+    - [ ] **READ — complete the general reader and its actual compiled primitive entry.** Acceptance: exact parsed value, consumed input/events, symbol metadata/cache/world, source state and actual caller return under explicit input and resource assumptions.
+      - [x] **Define concrete reader semantics and resources.** Evidence: `SectorLisp/AssemblyRead*.lean`, `AssemblyReaderNameSpace.lean`, `AssemblyConcretePrimitiveState.lean`.
+        - [x] Define tokens, recursive object/list reading and interned symbol-name records.
+        - [x] Carry the name records and frontier in `RuntimeEvalState` rather than invent them from an unrelated state.
+        - [x] Define outer READ lookahead from the actual BP low byte.
+        - [x] Retain READ's actual unconditional argument fetch.
+        - [x] Define finite reader stack, heap, namespace and scratch contracts.
+        - [x] Define `ReadEffect` and its semantic projection without claiming that projection proves machine execution.
+      - [x] **Establish partial compiled GetToken/keyboard/echo bridges.** Evidence: `FullImageGetTokenEntry.lean`, `FullImageGetTokenNative9.lean`, `FullImageGetTokenBodyEvents.lean`, `FullImageGetTokenEchoRegisters.lean`.
+        - [x] Prove the patched GetToken entry reaches the real native label9.
+        - [x] Establish the relevant native keyboard-block bytes and relocated CALL149 provenance.
+        - [x] Establish explicit keyboard-service and teletype execution boundaries.
+        - [x] Prove the non-CR echo return's caller-visible register pair and BP frame under its explicit firmware witness.
+        - [x] Preserve native bytes across the proved teletype/IRET frame.
+      - [ ] **Close the uniform reader machine proof.** Evidence of the gap: `SectorLisp/X86/RuntimeReadKindFirstReturnRefinement.lean` defines the pending `ReaderUniformObservedRefinement` duty.
+        - [ ] Prove that duty uniformly for every admitted finite reader certificate, rather than assume it as an environment property.
+        - [ ] Complete token scanning with actual character fetches, delimiter decisions and lookahead transitions.
+        - [ ] Complete whitespace, token termination and actual scratch writes under their bounds.
+        - [ ] Complete lookup/reuse of existing interned names with exact symbol identity.
+        - [ ] Complete new-name interning, append-only metadata and namespace-frontier updates.
+        - [ ] Complete recursive list reading and each actual allocation/return continuation.
+        - [ ] Preserve the exact ordered keyboard and echo events, including CR/LF where applicable.
+        - [ ] Establish the first return and source result/state without supplying a successful machine endpoint.
+      - [ ] **Adapt and package the reader for the full compiled image.**
+        - [ ] Use actual CS0x2000/native/patched code, not the legacy CS0x07c0 runtime contract.
+        - [ ] Prove complete READ builtin selection and entry from Apply334.
+        - [ ] Compose the complete reader with actual primitive caller return.
+        - [ ] Preserve current heap, symbol records/frontier, cache, code and original resource budgets.
+        - [ ] Connect the primitive implementation to `ReadEffect` and the full EVAL/Apply induction.
+    - [ ] **Integrate all seven primitive contracts into the same evaluator execution.**
+      - [ ] Reconcile each primitive's actual caller/resource postcondition with the common recursive Eval/Apply interface.
+      - [ ] Preserve one concrete runtime state across successive calls; do not choose independent existential states at each projection.
+      - [ ] Preserve ordered observations and world transitions across primitive calls and surrounding evaluation.
+      - [ ] Eliminate every remaining READ/PRINT implementation parameter from the final evaluator theorem.
+  - [ ] **EVAL — prove the complete language evaluator on the actual compiler output.** Acceptance: close the full mutual source-resource implementation and preserve its result, state, observations and actual return for both native and patched entry paths.
+    - [x] **Define the evaluator and its modular semantic boundary.** Evidence: `SectorLisp/AssemblyEval.lean`, `AssemblyConcreteEval.lean`, `AssemblyConcreteEffectProjection.lean`.
+      - [x] Define mutual Eval/Evlis/Evcon/Apply relations.
+      - [x] Separate READ/PRINT through `PrimitiveEffects` while defining the pure builtin branches directly.
+      - [x] Model NIL, symbol lookup, QUOTE, COND and application explicitly.
+      - [x] Model anonymous application, symbol resolution and primitive dispatch explicitly.
+      - [x] Retain saved argument tails, post-predicate rereads, allocation order and source collection.
+      - [x] Retain concrete symbol metadata and BIOS worlds through the concrete evaluator.
+      - [x] Define the 18 mutual resource-rule constructors in `SectorLisp/X86/RuntimeResourceBudget.lean`.
+    - [x] **Establish actual native/runtime entry and dispatch building blocks.** Evidence: current native entry/guard/relocation and builtin dispatch modules.
+      - [x] Establish compiled native block/label and source-pointer provenance.
+      - [x] Execute actual fresh and queued CALLs, stack stores, decoding and retirement.
+      - [x] Execute the compiler's current-header CAR/CDR guards and reject routes.
+      - [x] Preserve saved SI, actual return words, current data and source resources along those routes.
+      - [x] Establish source-node dispatch for original nodes and runtime fallback for allocated nodes.
+      - [x] Establish actual symbolic Apply limit selection and all low-builtin comparisons.
+    - [ ] **Close all 18 constructors in one mutual implementation proof.** Checked leaves below have their stated branch proofs; unchecked recursive cases still retain implementation dependencies or missing complete branches.
+      - [ ] **Eval.nil:** integrate the existing NIL execution/return proof into the common mutual result.
+      - [ ] **Eval.symbol:** integrate actual Assoc lookup/return and current representation for every admitted symbol case.
+      - [ ] **Eval.quoted:** integrate existing current-heap QUOTE native/fallback proofs for both ingresses.
+      - [ ] **Eval.conditional:** discharge the remaining recursive Eval premise of the existing general COND/Evcon composition.
+      - [ ] **Eval.application:** discharge Evlis/Apply children and compose allocation, collection, observations and return for every admitted application.
+      - [ ] **Evlis.nil:** integrate the existing empty-argument execution and return proof.
+      - [ ] **Evlis.cons:** close arbitrary effectful head/tail induction with saved-tail semantics and real Cons allocation.
+      - [ ] **Evcon.selected:** close predicate/body induction, current-heap rereads and selected tail transfer.
+      - [ ] **Evcon.skipped:** close false-predicate/tail induction with current-heap rereads.
+      - [ ] **Apply.anonymous:** discharge body Eval after actual Pairlis, preserving parameters, current function fields and result.
+      - [ ] **Apply.resolve:** complete lookup followed by recursive Apply to the resolved function.
+      - [x] **Apply.eq:** complete actual source branch; reuse the checked EQ module.
+      - [x] **Apply.cons:** complete actual source branch; reuse the checked CONS module.
+      - [x] **Apply.atom:** complete actual source branch; reuse the checked ATOM module.
+      - [x] **Apply.car:** complete actual source branch; reuse the checked CAR module.
+      - [x] **Apply.cdr:** complete actual source branch; reuse the checked CDR module.
+      - [ ] **Apply.read:** discharge complete READ implementation and its state/event contract.
+      - [ ] **Apply.print:** discharge complete PRINT implementation and its state/event contract.
+    - [ ] **Finish integration of the existing recursive composition modules.** Evidence: `sLispCompiler/docs/source-evlis-gc-live-g7.md`, `original-cond-resource-g7.md`, `application-ingress-total-g7.md`.
+      - [x] Establish finite source Evlis indexing/completeness and local source-resource live-return composition.
+      - [x] Establish general effectful COND composition for original nodes and both ingresses, relative to its explicit bounded Eval obligation.
+      - [x] Establish anonymous application for all actual original-header guard outcomes and both ingresses, relative to its explicit mutual Eval obligation.
+      - [x] Establish native application saved-register/argument/call/GC/caller composition under the same explicit child contracts.
+      - [ ] Implement `FullImageEvalLocalResourceBiosRefine` rather than pass it as an unproved universal hypothesis.
+      - [ ] Carry the image-indexed static-frontier invariant through every applicable recursive interface.
+      - [ ] Reconcile parent/child reserve changes and consumed return slots for every recursive path.
+      - [ ] Preserve one execution endpoint across RunControl, RuntimeCore, ArchitectureCore and BIOS views wherever required.
+      - [ ] Prove the uniform evaluator result/state/events/return theorem with all primitive implementations supplied.
+  - [ ] **GC — retain the completed collector core and finish all evaluator integration.** The core is a completed module; its use at every source evaluation boundary is part of the open EVAL proof.
+    - [x] **Complete the collector core under its explicit source/representation/resource contracts.** Evidence: accepted GC collection/fuel/move proofs and `sLispCompiler/docs/gc-tight-capacity-g7.md`.
+      - [x] Define the source copying/collection relation and live-memory representation.
+      - [x] Prove stopped leaves allocate no cell and retain the required representation.
+      - [x] Prove recursive copy execution by source/fuel induction.
+      - [x] Construct real recursive CALL entries, child returns and parent finishes.
+      - [x] Preserve the source value under the model's copying/relocation semantics.
+      - [x] Construct the actual byte move/compaction execution and its memory frames.
+      - [x] Identify actual and prescribed source collection through uniqueness.
+      - [x] Prove the tight root capacity from the source allocation structure, removing the unnecessary extra-cell requirement.
+      - [x] Preserve code/data, source/runtime/spare resources and the proved caller-word frames.
+      - [x] Construct actual GC caller return instead of assuming a successful collection history.
+    - [x] **Compose GC into existing local application proofs.** Evidence: `sLispCompiler/docs/native-application-source-gc-g7.md`.
+      - [x] Reach direct GC448 using the actual native application continuation.
+      - [x] Recover the source mark/environment from real saved stack words.
+      - [x] Compose collection, byte move and actual original caller return.
+      - [x] Preserve arbitrary source observations/worlds relative to the stated child implementation contracts.
+      - [x] Restore the proved application parent reserve and caller frame.
+    - [ ] **Finish GC integration for every general evaluator path.**
+      - [ ] Derive each GC entry's representation, source mark/root and resources from the completed mutual evaluator proof.
+      - [ ] Supply real READ/PRINT post-states to any subsequent collection.
+      - [ ] Preserve actual source identity/relocation behavior and live roots across the complete evaluation.
+      - [ ] Reconcile all final parent stack/caller contracts with the full compiler exit contract.
+  - [ ] **Compiler — prove semantic preservation for every admitted successful full compilation.** Existing byte/layout/dispatch certificates do not by themselves establish this parent item.
+    - [x] Establish successful full-compiler runtime size/shape, actual patch provenance and validated data/layout facts.
+    - [x] Establish source pointer encoding agreement with the 16-bit machine encoding.
+    - [x] Establish original-node bounds and emitted native-block/label provenance used by the local proofs.
+    - [x] Preserve original atom-name bytes in DS while executing patched/native code in the separate CS segment.
+    - [ ] Derive the complete initial semantic/runtime representation required by the evaluator from the actual successful compiler and loader state.
+    - [ ] Execute the actual native entry, call into the completed evaluator and return to the image's declared exit.
+    - [ ] Compose every original-node native route and every allocated/read-code fallback with the uniform evaluator theorem.
+    - [ ] Prove `CompilerCorrect` for the actual `Full.compile` output, including GC, READ and PRINT.
+  - [ ] **Assembler/decoder — finish their whole-program use while retaining completed contract theorems.** Evidence: `sLispCompiler/SlispCompiler/Correctness/Decoder.lean`, `AssemblerLabels.lean`, assembler provenance modules.
+    - [x] Prove the accepted assembler decoder checker supplies a complete positive-length runtime decode stream.
+    - [x] Prove the accepted full decoder checker supplies an architecture decode stream, including INT/IRET.
+    - [x] Prove successful assembler label tables arise from declared labels and externals.
+    - [x] Prove successful assembly's native-code capacity and emitted-byte/label facts used by current native blocks.
+    - [x] Establish the actual instruction bytes, branch displacements and CALL relocations used by accepted local executions.
+    - [ ] Connect emitted bytes/targets/decoder behavior to every path in the completed whole-program execution.
+    - [ ] Discharge any remaining assembler/decoder dependencies exposed by full READ/PRINT/EVAL composition.
+  - [ ] **8086 events and BIOS — finish whole-program composition under the explicit environment model.**
+    - [x] Prove `EventExecutionCorrect`: `BiosExecution` erases to architecture steps and folds the same ordered BIOS events.
+    - [x] Establish actual bus/code-fetch/queue/retirement bridges for the instruction families used in accepted local proofs.
+    - [x] Establish real software INT/IRET execution for the current PRINT character paths.
+    - [x] Preserve modeled BIOS vector/stub bytes through the proved stack and firmware frames.
+    - [ ] Derive all keyboard/teletype environment premises from one explicit whole-run BIOS/input specification.
+    - [ ] Compose changing BIOS worlds and exact events through complete READ/PRINT/EVAL execution.
+    - [ ] Eliminate project implementation hypotheses while retaining only declared platform/environment assumptions.
+    - [ ] Document the final theorem's precise 8086 event/BIOS model scope and its admitted environmental choices.
+  - [ ] **Loader — compose the completed image-loading theorem with execution and final representation.** Evidence: `sLispCompiler/SlispCompiler/Correctness/FullCompileLoaderCertificate.lean` proves `loaderCorrect`; this supersedes older documents that still list its compiler certificate as open.
+    - [x] **Complete `LoaderCorrect` for every successful `Full.compile`.**
+      - [x] Prove data-write uniqueness, offsets and source-data validation facts.
+      - [x] Prove runtime-write uniqueness, fixed 471-byte shape and separation from native code.
+      - [x] Prove native-code capacity and disjoint physical address ranges.
+      - [x] Construct `FullCompilerLoaderCertificate` from actual successful compilation.
+      - [x] Derive the loader invariant without an unproved certificate-provider premise.
+      - [x] Prove actual initial IP, CS, DS, SP, CX and DX.
+      - [x] Prove exact loaded native-code, patched-runtime and data bytes.
+      - [x] Prove the actual native entry and complete post-patch byte view at `loadBiosImage`.
+    - [ ] Connect loader registers/memory to the whole-run semantic input and resource certificate.
+    - [ ] Preserve loaded executable bytes and semantic representation through the complete execution.
+    - [ ] Show the final returned state satisfies every `ExitPost` field.
+  - [ ] **Results, observations and legal agreed exit — assemble the final theorem.**
+    - [ ] Supply one explicit compatible source/reader/printer/BIOS contract for the full program.
+    - [ ] Derive sufficient stack, heap, namespace, scratch and instruction bounds from the admitted source resource certificate.
+    - [ ] Prove required environment/resource assumptions can describe admissible executions; do not hide a successful machine run in those assumptions.
+    - [ ] Construct a finite actual execution from `loadBiosImage` to `image.exit`.
+    - [ ] Prove AX encodes the exact source result and the final live heap represents the source output.
+    - [ ] Prove the exact ordered keyboard/teletype events and final BIOS world.
+    - [ ] Prove restored final SP and the declared CS:IP exit.
+    - [ ] Prove native code and patched-runtime bytes survive at the final state.
+    - [ ] Justify the instruction bound used by `EndToEndCorrect`; an arbitrary supplied number is not sufficient evidence.
+    - [ ] Assemble a fully proved `ProofBundle` with no pending project implementation parameters.
+  - [ ] **Validation and durable evidence — seal the final proof without losing prior work.**
+    - [x] Recover and preserve original sources, precise Lean/runtime/cache pins and the generation7 baseline.
+    - [x] Preserve all earlier COMPLETE receipts and original UNKNOWN handles without replaying unknown work.
+    - [x] Seal r223 with 394 retained modules, 2075 integration jobs and 813 exact-name public standard-axiom reports.
+    - [x] Independently read back r223 source/artifact/archive custody; preserve its original commit and receipts.
+    - [x] Preserve r224 sources/logs and the later continuation delta with 16 individually verified modules.
+    - [ ] Complete the pending r224 combined integration/public-axiom audit before marking that milestone sealed.
+    - [ ] Validate the final retained proof scope on remote host with the pinned Lean4.35.0-rc3 and no Mathlib dependency.
+    - [ ] Audit final public theorems and eliminate `sorryAx` and unproved project implementation assumptions.
+    - [ ] Save complete source/version/validation logs, artifacts and exact environment receipts to remote host or persistent storage.
+    - [ ] Read back final custody hashes and reconcile this tree with the final theorem statements.
+    - [ ] Mark the overall goal complete only after the final result/event/legal-exit theorem and all required checks are accepted.
