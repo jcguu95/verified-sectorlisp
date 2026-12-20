@@ -1,6 +1,6 @@
 # Sector Lisp Prover — Proof Progress Tree
 
-Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source results and ordered observable behavior for the actual emitted program, including native code, patched runtime, GC, READ and PRINT, and constructs a legal execution to the declared exit under explicit environment and resource assumptions. This tree records the evidence available on 2026-12-20 (fixed UTC−6): a checked item is complete only within its stated scope; unchecked parents remain incomplete even when some children are checked, and item counts are not a completion percentage. The latest recursive PRINT cell-prefix work (r226, `f6a852c2`) passed integration for 417 retained modules, 2098 build jobs and 840 public theorem axiom reports; r225 (`5b8d9e3c`) completed source-exact atom-head/NIL-tail output, while general recursive PRINT and the full goal remain incomplete. EVAL here is the language evaluator, rather than a separate Lisp-written metacircular evaluator. Work aided by Muse Spark and Codex.
+Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source results and ordered observable behavior for the actual emitted program, including native code, patched runtime, GC, READ and PRINT, and constructs a legal execution to the declared exit under explicit environment and resource assumptions. This tree records the evidence available on 2026-12-20 (fixed UTC−6): a checked item is complete only within its stated scope; unchecked parents remain incomplete even when some children are checked, and item counts are not a completion percentage. The latest recursive PRINT head-entry work (r227, `b6c42ed3`) passed integration for 420 retained modules, 2101 build jobs and 843 public theorem axiom reports; r225 (`5b8d9e3c`) completed source-exact atom-head/NIL-tail output, while general recursive PRINT and the full goal remain incomplete. EVAL here is the language evaluator, rather than a separate Lisp-written metacircular evaluator. Work aided by Muse Spark and Codex.
 
 - [ ] **Complete the original end-to-end compiler correctness goal.** Acceptance: construct an execution of the actual compiled image to its declared exit with the source result, exact ordered events, final state representation and a justified instruction bound; discharge every project proof dependency rather than assuming a successful machine history.
   - [x] **Define the common proof contract and preserve its full scope.** Evidence: `sLispCompiler/SlispCompiler/Correctness/Contract.lean`.
@@ -116,7 +116,10 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
         - [x] Prove actual recursive PUSH124 under current execution resources, with the real saved tail and BIOS/code/data/caller frames; no DX environment role — r226.
         - [x] Prove actual MOV126 reads the source head under the same execution contract — r226.
         - [x] Compose the two-instruction cell prefix to128, retaining saved tail, source head, stack reserve and quiet control — r226.
-        - [ ] Compose actual CALL128/marker167/PutChar/native170 with arbitrary recursive head execution.
+        - [x] Compose actual CALL128 after the general cell prefix, retaining the real131 return and saved tail — r227.
+        - [x] Prove actual marker output through CALL167/all-byte PutChar, including CR/LF and exact source AX/DX — r227.
+        - [x] Compose patched/native PRINT170 to head entry122/174, preserving exact observations and resources — r227.
+        - [ ] Connect that actual head entry to arbitrary recursive head execution.
         - [ ] Prove recursive head printing for a cell-valued head, including nested lists.
         - [ ] Compose saved-tail restoration with each actual source tail case.
         - [ ] Prove nonempty cell-tail reentry124 without losing the current source state or caller.
@@ -294,6 +297,7 @@ Prove in Lean that the existing Sector Lisp → 8086 compiler preserves source r
     - [x] Complete r224 combined integration/public-axiom audit — passed; original general structural PRINT scope remains incomplete.
     - [x] Complete r225 source-exact PRINT integration and public-axiom audit — 413 modules/2094 jobs/836 reports; no `sorryAx`.
     - [x] Complete r226 recursive cell-prefix integration and public-axiom audit — 417 modules/2098 jobs/840 reports; no `sorryAx`.
+    - [x] Complete r227 recursive head-entry integration and public-axiom audit — 420 modules/2101 jobs/843 reports; no `sorryAx`.
     - [ ] Validate the final retained proof scope on remote host with the pinned Lean4.35.0-rc3 and no Mathlib dependency.
     - [ ] Audit final public theorems and eliminate `sorryAx` and unproved project implementation assumptions.
     - [ ] Save complete source/version/validation logs, artifacts and exact environment receipts to remote host or persistent storage.
