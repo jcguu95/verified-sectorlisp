@@ -43,6 +43,13 @@ The direct browser interpreter is implemented and tested. Its complete formal co
     - [x] Prove the full non-close prefix reaches the exact cons continuation — [read_list_cons_prefix](../wasm-interpreter-proof/SectorLispWasm/ReadListConsPrefix.lean#L8). No child execution is assumed by this prefix theorem.
     - [x] Construct saved head/tail locals, ordered cons arguments and native allocation/caller return — [read_cons_composition](../wasm-interpreter-proof/SectorLispWasm/ReadConsComposition.lean#L9). This composition retains explicit head/tail child-run duties.
     - [x] Construct the original opening-token object29 branch and early caller return — [read_object_list_composition](../wasm-interpreter-proof/SectorLispWasm/ReadObjectList.lean#L9). This composition retains an explicit list30 child-run duty.
+    - [x] Derive finite source-only tick costs for every original READ/object/list derivation — [read_cost_exists](../wasm-interpreter-proof/SectorLispWasm/ReadCost.lean#L40).
+    - [x] Prove source-cost erasure and exact input-prefix, ordered I/O and monotone heap/frontier observations — [read_source_observations](../wasm-interpreter-proof/SectorLispWasm/ReadCostProperties.lean#L136).
+    - [x] Define one source-capacity and actual-state simulation contract — [ReaderInputs](../wasm-interpreter-proof/SectorLispWasm/ReadSimulation.lean#L15).
+    - [x] Prove concrete host replies and actual runs retain the input buffer and mutation configuration — [browser_run_reader_frame](../wasm-interpreter-proof/SectorLispWasm/ReadHostFrame.lean#L35).
+    - [x] Discharge the complete atomic branch against the shared postcondition — [read_atom_simulation](../wasm-interpreter-proof/SectorLispWasm/ReadAtomSimulation.lean#L9).
+    - [x] Discharge the complete NIL branch against the shared postcondition — [read_nil_simulation](../wasm-interpreter-proof/SectorLispWasm/ReadNilSimulation.lean#L10).
+    - [x] Compose opening-object entry/tick/list call/return from the uniform list induction hypothesis — [read_opening_simulation](../wasm-interpreter-proof/SectorLispWasm/ReadOpeningSimulation.lean#L9). The list induction hypothesis remains; full mutual READ is open.
     - [ ] Discharge all recursive child-run duties by mutual Read/ReadObject/ReadList source induction, with a common representation and sufficient finite resources.
     - [ ] Prove read_value31’s pending reset matches the source entry contract; exact instruction decoding is already available at [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L365).
   - [ ] Prove Eval/Evlis/Evcon/Apply and table dispatch, integrating GC, READ and PRINT.
@@ -51,4 +58,4 @@ The direct browser interpreter is implemented and tested. Its complete formal co
   - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
   - [ ] Compose the final finite-source interpreter correctness theorem.
 
-Latest root verification: 2,239 build jobs and 710 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/read-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
+Latest root verification: 2,257 build jobs and 739 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/read-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.

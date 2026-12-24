@@ -38,7 +38,7 @@ theorem read_scan_refines (env : ReadRuntime) (bounds : ScanBounds) (b : HostBin
       w'.position=w.position+result.consumed ∧
       w'.output=w.output++(AssemblyReader.scanRequests browserReaderContext st result).map (fun r=>extendedByte r.character) ∧
       w'.events=w.events++(AssemblyReader.scanEvents browserReaderContext st result).map projectedReaderEvent ∧
-      w'.mutations=w.mutations := by
+      w'.mutations=w.mutations ∧ lengthMem m≤lengthMem m' := by
   obtain ⟨actions,s',m',w',run,scanState,scanMemory',token,effects,input',position,frame,storeFrame,growth⟩:=
     scan_refines env.toScanRuntime bounds b st.eval.data.next st.pending [] st.eval.world.keys result source
       s caller m w fuel steps (BitVec.ofNat 32 st.eval.cache.toNat) state.toScanRuntimeState scanMemory
@@ -48,7 +48,7 @@ theorem read_scan_refines (env : ReadRuntime) (bounds : ScanBounds) (b : HostBin
   have memory':=memory.memory.afterScan frame growth frontier table heapBelow
   have nonzero : NoNul result.token:=scan_token_no_nul st.pending [] st.eval.world.keys result
     (by intro i bound; simp at bound) source
-  refine ⟨actions,s',m',w',?_,?_,?_,scanMemory',token,nonzero,?_,position,?_,?_,effects.mutations⟩
+  refine ⟨actions,s',m',w',?_,?_,?_,scanMemory',token,nonzero,?_,position,?_,?_,effects.mutations,growth⟩
   · simpa only [List.length_nil,BitVec.ofNat_eq_ofNat] using run
   · simpa only [AssemblyReader.scanState] using state'
   · exact ⟨memory.records,memory'⟩

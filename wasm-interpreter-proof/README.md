@@ -141,7 +141,7 @@ Remaining work includes complete READ, PRINT integration with Eval/Apply, mutual
 - `ReadObjectAtom.lean` and `ReadObjectRefinement.lean`: complete actual native object29 atomic branch and refinement of every non-opening derivation of the existing source `ReadObject`, including exact symbol/records/frontier/cache/pending and heap representation. No recursive callee execution is assumed.
 - `ReadScanner.lean` and `ReadListNil.lean`: complete native scanner from a represented original reader state, projected ordered input/echo/events, and complete list30 NIL branch from native invocation through scanner/test/hit30/early caller return.
 
-The current remote host root build passes 2239 jobs and 710 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). General mutually recursive READ cons/list branches, read_value31 pending-reset compatibility, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
+The current remote host root build passes 2257 jobs and 739 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). General mutually recursive READ cons/list branches, read_value31 pending-reset compatibility, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
 
 ## Integrated READ allocation and recursive-path support
 
@@ -154,4 +154,16 @@ The current remote host root build passes 2239 jobs and 710 owned theorem axiom 
 - `ReadListPrefix.lean` proves full native list30 entry/tick/scanner/length-save with exact source reader state, represented names/heap and ordered observations.
 - `ReadListConsPrefix.lean` additionally executes the non-close comparison and reaches the original cons continuation, without a child-execution hypothesis.
 
-All are integrated into the 2239-job, 710-theorem root audit. Complete mutual READ, read_value31 entry compatibility, Eval/Apply integration and module initialization remain open. Composition lemmas do not by themselves establish complete recursive READ.
+All are integrated into the 2257-job, 739-theorem root audit. Complete mutual READ, read_value31 entry compatibility, Eval/Apply integration and module initialization remain open. Composition lemmas do not by themselves establish complete recursive READ.
+
+
+## Uniform finite READ simulation
+
+- `ReadCost.lean` constructs source-only finite tick certificates for every original finite `Read`, `ReadObject` and `ReadList` derivation. `ReadCostProperties.lean` erases them back to the original relations without axioms, and proves exact source input-prefix consumption, ordered I/O and monotone heap/frontier bounds.
+- `ReadSimulation.lean` defines `ReaderInputs` and `ReaderResult`: common actual runtime/memory/host contracts, final source-capacity bounds, finite fuel and exact state/result/I/O postconditions. No future machine execution is an input.
+- `ReadInternMemory.lean` proves interning retains page budget, capacity and the host input state. Scanner/NIL/list-prefix results also retain nondecreasing memory capacity.
+- `ReadHostFrame.lean` derives input-buffer and mutation-configuration preservation from every concrete normal host reply and actual run.
+- `ReadAtomSimulation.lean` and `ReadNilSimulation.lean` completely discharge the atomic and NIL source branches against the shared simulation contract.
+- `ReadOpeningSimulation.lean` composes actual object29 entry/tick, opening test, hit29, list30 call and caller return from the child's **uniform list simulation**. The list induction hypothesis remains; complete cons and mutual READ induction are still open.
+
+The integrated root passes 2257 jobs and 739 standard-only theorem axiom audits. This milestone does not establish complete interpreter correctness; the [progress tree](../progtree/interpreter-wasm.md) retains all remaining duties.
