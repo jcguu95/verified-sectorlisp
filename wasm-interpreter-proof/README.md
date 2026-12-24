@@ -141,7 +141,7 @@ Remaining work includes complete READ, PRINT integration with Eval/Apply, mutual
 - `ReadObjectAtom.lean` and `ReadObjectRefinement.lean`: complete actual native object29 atomic branch and refinement of every non-opening derivation of the existing source `ReadObject`, including exact symbol/records/frontier/cache/pending and heap representation. No recursive callee execution is assumed.
 - `ReadScanner.lean` and `ReadListNil.lean`: complete native scanner from a represented original reader state, projected ordered input/echo/events, and complete list30 NIL branch from native invocation through scanner/test/hit30/early caller return.
 
-The current remote host root build passes 2267 jobs and 752 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). Supplying READ entry compatibility from Eval/Apply, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
+The current remote host root build passes 2273 jobs and 763 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). Supplying READ entry compatibility from Eval/Apply, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
 
 ## Integrated READ allocation and recursive-path support
 
@@ -154,7 +154,7 @@ The current remote host root build passes 2267 jobs and 752 owned theorem axiom 
 - `ReadListPrefix.lean` proves full native list30 entry/tick/scanner/length-save with exact source reader state, represented names/heap and ordered observations.
 - `ReadListConsPrefix.lean` additionally executes the non-close comparison and reaches the original cons continuation, without a child-execution hypothesis.
 
-All are integrated into the 2267-job, 752-theorem root audit. Complete mutual READ, read_value31 entry compatibility, Eval/Apply integration and module initialization remain open. Composition lemmas do not by themselves establish complete recursive READ.
+All are integrated into the 2273-job, 763-theorem root audit. Complete mutual READ, read_value31 entry compatibility, Eval/Apply integration and module initialization remain open. Composition lemmas do not by themselves establish complete recursive READ.
 
 
 ## Uniform finite READ simulation
@@ -175,7 +175,7 @@ The integrated root passes 2263 jobs and 747 standard-only theorem axiom audits.
 - `ReadConsSimulation.lean` composes actual scanner/non-close prefix, hit31, head object29, saved locals, tail list30, alloc12 and caller return, with exact source cons state/result, tick cost, represented heap/names, ordered consumed input/I/O and memory growth.
 - `ReadMutualCorrect.lean` discharges all native object29/list30 recursive duties by mutual source-cost induction. `read_object_simulation` and `read_list_simulation` cover every finite original `AssemblyReader.ReadObject` and `AssemblyReader.ReadList` derivation under explicit representation and sufficient finite resources.
 
-The 2267-job root and all 752 owned theorem axiom audits pass with standard axioms only. Outermost read_value31 pending/cache entry compatibility, Eval/Apply integration, whole-module initialization/validation/instantiation and final interpreter correctness remain open. These object/list theorems do not assert termination for arbitrary input.
+The 2273-job root and all 763 owned theorem axiom audits pass with standard axioms only. Outermost read_value31 pending/cache entry compatibility, Eval/Apply integration, whole-module initialization/validation/instantiation and final interpreter correctness remain open. These object/list theorems do not assert termination for arbitrary input.
 
 
 ## Complete native read_value31
@@ -185,3 +185,12 @@ The 2267-job root and all 752 owned theorem axiom audits pass with standard axio
 - `ReadValueSimulation` retains the explicit raw-cache/pending entry compatibility and common concrete runtime/resource contract. Supplying the entry contract from Eval/Apply and the initialized module remains separate work.
 
 All 752 owned theorem axiom audits and the 2267-job root pass. Native READ is proved in the stated scope; full interpreter correctness remains *not established* until Eval/Apply integration and whole-module initialization/validation/instantiation are proved.
+
+
+## Native Eval and Evlis NIL branches
+
+- `EvalBody.lean` records the complete original native eval22 and evlis17 instruction bodies, including their recursive calls and table dispatch. Both bodies are kernel-decoded; `Binary.eval_decoded` and `Binary.evlis_decoded` connect them to exact byte slices of the pinned interpreter.
+- `EvalNilControl.lean` executes get-local/eqz/if selection, the original hit bookkeeping and early return through both native labels.
+- `EvalRuntime.lean` supplies concrete evaluator closures while retaining the existing reader/tick state. `eval_nil_correct` and `evlis_nil_correct` realize the original NIL source rules from native invocation through tick/check/hit/caller return. Heap, names, cache, pending and memory retain their represented state; fuel decreases by exactly one. No successful callee or future machine execution is supplied.
+
+The full root passes 2273 jobs and all 763 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/eval-nil-support-proof.json). Only NIL execution paths are proved here. Symbol, QUOTE, COND, application, complete Apply/table dispatch and whole-module initialization remain open; full interpreter correctness remains *not established*.
