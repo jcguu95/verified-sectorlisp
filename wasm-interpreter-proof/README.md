@@ -194,3 +194,12 @@ All 752 owned theorem axiom audits and the 2267-job root pass. Native READ is pr
 - `EvalRuntime.lean` supplies concrete evaluator closures while retaining the existing reader/tick state. `eval_nil_correct` and `evlis_nil_correct` realize the original NIL source rules from native invocation through tick/check/hit/caller return. Heap, names, cache, pending and memory retain their represented state; fuel decreases by exactly one. No successful callee or future machine execution is supplied.
 
 The full root passes 2273 jobs and all 763 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/eval-nil-support-proof.json). Only NIL execution paths are proved here. Symbol, QUOTE, COND, application, complete Apply/table dispatch and whole-module initialization remain open; full interpreter correctness remains *not established*.
+
+
+## Native environment lookup and binding support
+
+- `BindingBody.lean` records the complete assoc13 and pairlis14 instructions, including guards, field reads, branch bookkeeping, both allocations and recursive calls. `Binary.assoc_decoded` and `Binary.pairlis_decoded` kernel-decode exact slices [776,866) and [866,960) of the pinned interpreter; its bytes are unchanged.
+- `BindingCost.lean` derives finite source-only costs for every original `AssemblyLisp.Assoc` and `AssemblyLisp.Pairlis` derivation and erases the certificates back to those relations. These certificates contain no machine-run or callee-correctness premise. Pairlis cost also determines its exact number of bindings and allocated cells.
+- `PairlisNil.lean` records exact native closures and proves `pairlis_nil_correct`: original NIL parameters return the unchanged environment through actual native invocation, tick, hit20, environment load and early caller return. Fuel decreases by one; heap, memory and represented reader state are unchanged. This proof assumes concrete runtime/state/resources, and no future callee execution.
+
+The integrated root passes 2279 jobs and all 778 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/binding-support-proof.json). Complete recursive assoc/Pairlis and Eval/Apply integration, module initialization/validation/instantiation and final interpreter correctness remain open. Full interpreter correctness is *not established*.
