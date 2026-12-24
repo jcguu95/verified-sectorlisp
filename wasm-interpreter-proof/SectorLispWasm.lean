@@ -64,3 +64,5 @@ import SectorLispWasm.ReadValueCorrect
 import SectorLispWasm.EvalRuntime
 
 import SectorLispWasm.PairlisNil
+
+import SectorLispWasm.AssocCorrect
