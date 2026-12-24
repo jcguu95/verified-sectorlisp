@@ -1,3 +1,5 @@
+[Play the demo](https://jcguu95.github.io/verified-sectorlisp/) · [Project README](https://github.com/jcguu95/verified-sectorlisp#readme)
+
 # Sector Lisp WASM interpreter
 
 Download [sectorlisp.html](sectorlisp.html) using GitHub’s **Download raw file**,
