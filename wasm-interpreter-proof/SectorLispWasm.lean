@@ -74,3 +74,5 @@ import SectorLispWasm.EvalMemory
 import SectorLispWasm.EvalDynamicControl
 import SectorLispWasm.EvalIndexControl
 import SectorLispWasm.InterpreterLayout
+
+import SectorLispWasm.EvalQuoteCorrect
