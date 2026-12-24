@@ -30,6 +30,10 @@ The direct browser interpreter is implemented and tested. Its complete formal co
     - [x] Object PRINT — [print_object_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCorrect.lean#L11).
     - [x] List PRINT — [print_list_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCorrect.lean#L45).
     - [x] Make represented memory and uniform finite resource bounds explicit — [PrintSimulation](../wasm-interpreter-proof/SectorLispWasm/PrintSimulation.lean#L14).
+    - [x] Derive finite PRINT tick costs independently of represented machine memory — [print_object_cost_exists](../wasm-interpreter-proof/SectorLispWasm/PrintCost.lean#L66), [print_list_cost_exists](../wasm-interpreter-proof/SectorLispWasm/PrintCost.lean#L88) and [print_builtin_cost_exists](../wasm-interpreter-proof/SectorLispWasm/PrintCost.lean#L163). The certificates erase back to the original finite source specifications.
+    - [x] Construct actual object34/list35 executions from those exact cost certificates, discharging all children — [print_object_cost_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCost.lean#L179) and [print_list_cost_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCost.lean#L208).
+    - [x] Compose the actual argument-marker PRINT fragment, including put32 initial CR for NIL arguments and object34, with exact cost and ordered requests — [print_arguments_cost_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCost.lean#L247). Apply19 dispatch/finaldecode are separate open duties.
+    - [ ] Retain every evaluator/reader global through PRINT and complete Apply19 dispatch/finaldecode against PrintBuiltin.
   - [x] Prove complete native READ against the existing finite source reader, under explicit raw-cache/pending entry compatibility and representation/resource premises.
     - [x] Key input/cache/echo/events — [read_key_refines](../wasm-interpreter-proof/SectorLispWasm/ReadKeyRefinement.lean#L62).
     - [x] Complete recursive scanner — [scan_refines](../wasm-interpreter-proof/SectorLispWasm/ScanRefinement.lean#L9).
@@ -137,4 +141,4 @@ The direct browser interpreter is implemented and tested. Its complete formal co
   - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
   - [ ] Compose the final finite-source interpreter correctness theorem.
 
-Latest root verification: 2,341 build jobs and 944 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/source-trace-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
+Latest root verification: 2,343 build jobs and 955 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/print-cost-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.

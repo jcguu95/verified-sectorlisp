@@ -306,3 +306,12 @@ This is a proved observation/resource bridge. Full evaluator recursion must stil
 `evaluation_remaining_input` combines this source result with actual `EvaluationEffects` to derive the final browser input queue, without assuming final input compatibility. Connecting reader metadata to the evaluator's primitive interfaces, proving every child machine execution, and preserving the full shared representation remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2341 jobs/944 owned theorem audits, standard axioms only; [receipt](evidence/source-trace-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+
+
+## Independent PRINT costs and argument-marker execution
+
+`PrintCost.lean` derives finite tick certificates for every original PrintObject/PrintList/PrintArguments/PrintBuiltin derivation, independently of machine memory or executions. Each certificate erases to the original source specification. Cost-indexed mutual induction constructs full actual object34/list35 simulations with that same exact cost under the existing represented-memory, concrete runtime and finite host-resource premises.
+
+`print_arguments_cost_simulation` includes the actual put32 initial CR when arguments are NIL, then calls object34; the CR adds no tick. It retains exact requested output/events, input, mutation configuration, memory and ListRuntimeState. The Apply19 dispatch and final result decode, retention of every reader/evaluator global, and full mutual evaluator correctness remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2343 jobs/955 owned theorem audits, standard axioms only; [receipt](evidence/print-cost-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
