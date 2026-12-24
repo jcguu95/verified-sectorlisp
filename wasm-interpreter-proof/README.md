@@ -425,3 +425,13 @@ Root integration: 2427 jobs/1125 owned theorem audits, standard axioms only; [re
 `ApplicationControl` constructs native20 without an entry tick, hit4, the SAVED pre-Evlis heap frontier, Evlis17 arguments, saved values/original function+environment for Apply19, and saved frontier/result for collect16. `evaluation_application_prefix` composes both uniform Evlis/Apply hypotheses to the REAL collect16 instruction under the original native20 caller. It derives every later child's resource/input contract from source and actual effects and retains exact counters, full state/memory/names/pages, encoding, growth and ordered I/O. It does not execute collect16. The collector's full common post-state/source-compatible identity, ordinary Eval22/native21 outer wrapper, mutual child discharge, source capacity/metadata coherence and initialization remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2433 jobs/1132 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-application-support-proof.json). Runtime bytes and runtime tests are unchanged.
+
+## Ordinary Eval outer wrapper and exact collector ticks
+
+`EvaluationOrdinary` executes BOTH actual QUOTE12/COND18 skipped comparisons for every encodable non-special original function, source field reads, native21/dynamic11 and application20 transfer. `evaluation_ordinary_wrapper` constructs complete native22/tick/cell/index/static skip and both original caller returns using ONE SAME-contract full application20 hypothesis. That hypothesis includes the collector and remains open; no particular future machine execution is assumed.
+
+`CopyExactTicks.copy_correct_exact_ticks` constructs every actual native15 child/allocation and proves exact used = 1 + 3 × newly copied cells. It derives the global frame from actual ticks/allocations. `CollectExactTicks` composes the complete movement/compaction/count update/native16 invocation/return, retaining exact ticks and every global outside heap count1/fuel3/steps4. `collect_exact_source_cost` constructs a canonical car-first source collector and original source cost with the SAME actual result/frontier/heap/ticks and CollectedState. This does not equate arbitrary mixed-order source identities.
+
+The collector still needs the FULL common EvaluationState, EvalMemory, ordered names/pages, protected atomic domain and source I/O contract, followed by complete application/GC integration, all uniform child discharge, source capacities/metadata coherence and initialization. Full interpreter correctness is *not established*.
+
+Root integration: 2439 jobs/1140 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-collector-support-proof.json). Runtime bytes and runtime tests are unchanged.
