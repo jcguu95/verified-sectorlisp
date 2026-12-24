@@ -389,3 +389,15 @@ Root integration: 2369 jobs/1024 owned theorem audits, standard axioms only; [re
 Full EvalMemory preservation through READ (atomic fields, allocated domain, encodable children and physical fetch capacities), Apply READ23/source metadata linkage, initial name compatibility, shared evaluator induction and actual module initialization remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2373 jobs/1032 owned theorem audits, standard axioms only; [receipt](evidence/read-frame-support-proof.json). Runtime bytes and runtime tests are unchanged.
+
+## READ source invariants and allocated-cell representation
+
+`ReadSourceInvariant` proves by mutual induction over every original finite READ/object/list source-cost branch that the allocated domain, encoded stored children, encoded name offsets/result and unchanged partial atomic-field map are retained. The initial source invariant and final source resource bounds are explicit; no machine state or future execution chooses the semantic result.
+
+`ReadSourceResources` derives the initial invariant from existing EvalMemory and the actual builtin/dynamic name representation. Final source pointer widths follow from the existing heap-limit/scratch layout and resource contract. `ReadHeapMemory.afterReadHeap` combines these facts with the constructed reader's exact heap and memory growth to derive final AssocMemory, including every physical field capacity.
+
+`evaluator_read_heap_correct` constructs complete native31, all scanner/object/list children and caller return, now with full evaluator state, final allocated-cell representation, encoded result and SOURCE atomic-map equality, in addition to exact heap/names/pages/growth and ordered I/O. No future representation or child run is assumed.
+
+The PHYSICAL atomic halfword memory frame remains open. Source atomic-map equality does not establish it; full EvalMemory, Apply READ23/source metadata linkage, initialization and the complete interpreter theorem remain *not established*.
+
+Root integration: 2379 jobs/1047 owned theorem audits, standard axioms only; [receipt](evidence/read-heap-support-proof.json). Runtime bytes and runtime tests are unchanged.
