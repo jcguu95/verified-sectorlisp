@@ -10,3 +10,4 @@ import SectorLispWasm.Tick
 import SectorLispWasm.AllocArithmetic
 import SectorLispWasm.AllocTail
 import SectorLispWasm.EnsureResult
+import SectorLispWasm.AllocFull
