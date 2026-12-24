@@ -1,32 +1,46 @@
 ## Semantics
 
-1. **Sector Lisp evaluation, GC and I/O.**
+1. ✅ **Sector Lisp evaluation, GC and I/O.**
    We formalize the original 8086 implementation’s Lisp behavior: Eval/Evlis/Evcon/Apply, primitives, car-first garbage collection, and ordered READ/PRINT effects. The specification records results, state changes and BIOS events. See [concrete evaluation](SectorLisp/AssemblyConcreteEval.lean), [car-first evaluation](SectorLisp/AssemblyCarFirstEval.lean), [READ](SectorLisp/AssemblyRead.lean) and [PRINT](SectorLisp/AssemblyPrint.lean).
 
-2. **8086 machine execution.**
+2. ✅ **8086 machine execution.**
    The [8086 model](SectorLisp/Intel8086) describes registers, memory, instruction execution and control flow, including modeled interrupt behavior. The original interpreter and the compiler’s patched runtime are concrete machine code executed within this model. Their correctness connects machine execution to the Sector Lisp specification, under explicit representation, resource and BIOS/RAM assumptions.
 
-3. **WebAssembly machine and runtime semantics.**
+3. 🚧 **WebAssembly machine and runtime semantics.**
    Formal Wasm execution semantics and a simulation connecting the Wasm runtime to the Sector Lisp specification are *not established*. The existing [Wasm contract](sLispCompiler/SlispCompiler/Wasm/Contract.lean) and [backend documentation](sLispCompiler/docs/wasm-backend.md) describe the intended observations and instruction subset; they are not a completed formal machine semantics or runtime correctness proof.
 
 ## Proofs
 
-1. **Sector Lisp 8086 interpreter, verified.**
+1. ✅ **Sector Lisp 8086 interpreter, verified.**
 
    We start with the original [Sector Lisp interpreter](https://github.com/jart/sectorlisp), written in [8086 assembly](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S). We pin its source revision and build configuration, then assemble and link it into a 512-byte binary. The exact bytes are represented by `Binary.bytes` in [Binary.lean](SectorLisp/X86/Binary.lean).
 
    Using our 8086 machine semantics and Sector Lisp semantics, we prove that these instructions evaluate Lisp expressions as specified: **the interpreter returns a pointer to the expected Lisp value in memory, with the specified state changes and ordered input/output events.**
 
-   The central theorem is [`runtime_eval_budget_semantic_first_return_refines`](SectorLisp/X86/RuntimeBudgetSemanticFirstReturnRefinement.lean#L17). Under its finite-evaluation, resource, initial-state and BIOS contracts, it establishes a legal execution from the Eval procedure entry to its caller, together with correctness of the result, final state and events. The proofs include GC copying and movement, READ input consumption and PRINT output. They do not establish correctness of the entire boot process or termination for arbitrary input.
+   - ✅ **Correctness proof.** The central theorem is [`runtime_eval_budget_semantic_first_return_refines`](SectorLisp/X86/RuntimeBudgetSemanticFirstReturnRefinement.lean#L17). Under its finite-evaluation, resource, initial-state and BIOS contracts, it establishes a legal execution from the Eval procedure entry to its caller, together with correctness of the result, final state and events. The proofs include GC copying and movement, READ input consumption and PRINT output. They do not establish correctness of the entire boot process or termination for arbitrary input.
 
-2. **Our Sector Lisp → 8086 compiler, written in Lean, verified.**
+2. ✅ **Our Sector Lisp → 8086 compiler, written in Lean, verified.**
 
-   Our [compiler](sLispCompiler) translates Sector Lisp source into native code together with a patched version of the original runtime. The separate end-to-end theorem `eventBiosCompleteValueCorrect`, with retained successful Lean verification evidence, establishes that, when compilation succeeds and the source evaluation satisfies the stated resource and environment contracts, the loaded program has a legal execution that produces the expected Lisp value and observable I/O, and reaches the agreed exit. This includes native code, runtime, GC, READ/PRINT and loader interfaces. The theorem’s source is retained in `FullImageEventBiosCompleteValueContract.lean`; publication of that file to this repository is pending.
+   Our [compiler](sLispCompiler) translates Sector Lisp source into native code together with a patched version of the original runtime.
 
-3. **Our direct Sector Lisp interpreter, written in Lean.**
-   The independent [sLispInterpreter](sLispInterpreter) evaluates source directly, with a REPL, dynamic bindings, GC, READ and PRINT; it uses neither the compiler nor a CPU simulator. It has passed finite comparisons against the original 8086 implementation; formal correctness is *not established*. The compiler also contains the smaller [SourceEval](sLispCompiler/SlispCompiler/SourceEval.lean) reference interpreter for a limited subset; a correctness theorem connecting that executable evaluator to the formal evaluation relation is *not established*.
+   - ✅ **End-to-end correctness proof.** The theorem `eventBiosCompleteValueCorrect`, with retained successful Lean verification evidence, establishes that, when compilation succeeds and the source evaluation satisfies the stated resource and environment contracts, the loaded program has a legal execution that produces the expected Lisp value and observable I/O, and reaches the agreed exit. This includes native code, runtime, GC, READ/PRINT and loader interfaces.
+   - 🚧 **Public theorem source.** The theorem’s source is retained in `FullImageEventBiosCompleteValueContract.lean`; publication of that file to this repository is pending.
 
-4. **Our Sector Lisp → WebAssembly compiler backend, written in Lean.**
-   The [Wasm backend](sLispCompiler/docs/wasm-backend.md) emits WebAssembly text, which is encoded to binary and executed in Wasmtime, with its own runtime for evaluation, GC, READ and PRINT. Retained validation records show 780 program comparisons against our Lean interpreter and the original 8086 interpreter, covering 40 declared semantic rule families and 32 additional unit/CLI checks. These are finite tests; formal Wasm compiler and runtime correctness are *not established*. The 8086 correctness theorem does not establish Wasm correctness. Browser UI integration remains future work.
+3. ✅ **Our direct Sector Lisp interpreter, written in Lean.**
+
+   The independent [sLispInterpreter](sLispInterpreter) evaluates source directly, with a REPL, dynamic bindings, GC, READ and PRINT; it uses neither the compiler nor a CPU simulator.
+
+   - ✅ **Finite validation.** Comparisons against the original 8086 implementation have passed. These tests are not a formal correctness proof.
+   - 🚧 **Formal correctness proof.** Correctness of the executable interpreter against the formal evaluation relation is *not established*.
+   - ✅ **Limited reference interpreter.** The compiler also contains [SourceEval](sLispCompiler/SlispCompiler/SourceEval.lean) for a limited subset.
+     - 🚧 **Formal correctness proof.** A theorem connecting this executable reference evaluator to the formal evaluation relation is *not established*.
+
+4. ✅ **Our Sector Lisp → WebAssembly compiler backend, written in Lean.**
+
+   The [Wasm backend](sLispCompiler/docs/wasm-backend.md) emits WebAssembly text, which is encoded to binary and executed in Wasmtime, with its own runtime for evaluation, GC, READ and PRINT.
+
+   - ✅ **Finite validation.** Retained records show 780 program comparisons against our Lean interpreter and the original 8086 interpreter, covering 40 declared semantic rule families and 32 additional unit/CLI checks. These are finite tests, not a formal correctness proof.
+   - 🚧 **Formal compiler and runtime correctness proofs.** Wasm correctness is *not established*. The 8086 correctness theorem does not establish Wasm correctness.
+   - 🚧 **Browser UI integration.** A browser interface remains future work.
 
 *Work aided by Muse Spark, Codex, Claude.*
