@@ -12,3 +12,5 @@ import SectorLispWasm.AllocTail
 import SectorLispWasm.EnsureResult
 import SectorLispWasm.AllocFull
 import SectorLispWasm.HostImports
+import SectorLispWasm.CopyAtom
+import SectorLispWasm.CopyCall
