@@ -435,3 +435,13 @@ Root integration: 2433 jobs/1132 owned theorem audits, standard axioms only; [re
 The collector still needs the FULL common EvaluationState, EvalMemory, ordered names/pages, protected atomic domain and source I/O contract, followed by complete application/GC integration, all uniform child discharge, source capacities/metadata coherence and initialization. Full interpreter correctness is *not established*.
 
 Root integration: 2439 jobs/1140 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-collector-support-proof.json). Runtime bytes and runtime tests are unchanged.
+
+## Actual collector bytes, names and evaluator globals
+
+`CopyByteFrame` derives ensure/cell-store preservation below65536 and memory growth from current copy resources. `MoveByteFrame` constructs both actual word stores, every finite loop iteration and complete compaction with the same low-byte frame. `CopyExactTicks` and `CollectExactTicks` thread those properties and no-source-I/O effects through every actual copy child/allocation/move and native16 return.
+
+`CollectorMemory.collect_exact_reader_memory` returns unchanged ordered builtin/dynamic names/frontier and atom capacity from actual low bytes/growth and the represented returned heap. `CollectedState.toAssocMemory` derives domain/physical width/address/capacity; child pointer encoding remains an explicit SOURCE invariant duty. `EvalMemory.afterCollector` restores atomic halfword loads using actual low bytes and source atomic-map equality, with allocated-cell representation kept as that separate duty.
+
+`EvaluatorCopyProfile` records concrete instance/functions/templates/limits correspondence without execution fields. `EvaluatorState.afterCollector` derives every common reader/evaluator global from actual CollectedState/global frame; `ScanMemory.afterCollector` derives pages/type/maximum for the same declared capacity. Deriving the profile and initial CopyRuntimeState from common inputs, relocated-child SOURCE encoding, full EvaluationState/application/GC compatibility and complete mutual/initialization proof remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2447 jobs/1151 owned theorem audits, standard axioms only; [receipt](evidence/collector-memory-support-proof.json). Runtime bytes and runtime tests are unchanged.

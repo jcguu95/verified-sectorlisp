@@ -152,3 +152,8 @@ import SectorLispWasm.EvaluationApplicationPrefix
 import SectorLispWasm.EvaluationOrdinary
 import SectorLispWasm.CopyExactTicks
 import SectorLispWasm.CollectExactTicks
+
+import SectorLispWasm.CopyByteFrame
+import SectorLispWasm.MoveByteFrame
+import SectorLispWasm.CollectorMemory
+import SectorLispWasm.CollectorEvaluatorState

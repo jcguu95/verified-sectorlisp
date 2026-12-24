@@ -1,5 +1,7 @@
 import SectorLispWasm.CopyCorrect
 import SectorLispWasm.PairlisMemory
+import SectorLispWasm.CopyByteFrame
+import SectorLispWasm.EvaluationEffects
 
 namespace SectorLisp.WasmBridge
 open Wasm SlispCompiler.Wasm
@@ -29,7 +31,7 @@ theorem copy_correct_exact_ticks {env : CopyRuntime} {src : Heap} {mark base : N
         ⟨s',caller,[const32 (runtimeWord (mapPtr (C.renumber mark base) r.root))],w'⟩ ∧
       CopyRuntimeState env src r.heap mark base r.next (fuel-used)
         (steps+BitVec.ofNat 32 used) s' m' ∧
-      1 ≤ used ∧ used ≤ 3*v.cells+1 ∧ next ≤ r.next ∧ r.next ≤ next+v.cells ∧ used=1+3*(r.next-next) ∧ PairlisStoreFrame s s' := by
+      1 ≤ used ∧ used ≤ 3*v.cells+1 ∧ next ≤ r.next ∧ r.next ≤ next+v.cells ∧ used=1+3*(r.next-next) ∧ PairlisStoreFrame s s' ∧ lengthMem m≤lengthMem m' ∧ ScanPreserves m m' 65536 ∧ EvaluationEffects world w' [] := by
   induction represented generalizing heap next fuel steps s m sourceFuel caller world with
   | atom atom =>
     cases sourceFuel with
@@ -42,7 +44,7 @@ theorem copy_correct_exact_ticks {env : CopyRuntime} {src : Heap} {mark base : N
       · simpa only [mapPtr] using run
       · simpa only [BitVec.ofNat_eq_ofNat,BitVec.ofNat_one] using post
       · simp [Value.cells]
-      · refine ⟨?_,?_,copy_tick_global_frame env s fuel steps⟩
+      · refine ⟨?_,?_,copy_tick_global_frame env s fuel steps,Nat.le_refl _,ScanPreserves.refl m 65536,EvaluationEffects.hit world 22⟩
         · simp [Value.cells]
         · simp
   | @cons index p q x y found hp hq ihp ihq =>
@@ -61,7 +63,7 @@ theorem copy_correct_exact_ticks {env : CopyRuntime} {src : Heap} {mark base : N
         · constructor
           · change next ≤ next+(Value.cons x y).cells
             omega
-          · exact ⟨by simp,copy_tick_global_frame env s fuel steps⟩
+          · exact ⟨by simp,copy_tick_global_frame env s fuel steps,Nat.le_refl _,ScanPreserves.refl m 65536,EvaluationEffects.hit world 23⟩
       · have children := validSource index p q found
         have source : index < base := children.1
         have hfx : x.depth < sf := by
@@ -85,13 +87,13 @@ theorem copy_correct_exact_ticks {env : CopyRuntime} {src : Heap} {mark base : N
           (copyCallFrame env.inst (BitVec.ofNat 32 mark) (BitVec.ofNat 32 base) (runtimeWord (.cell index)))
           index p q (BitVec.ofNat 32 mark) (BitVec.ofNat 32 base)
           (by simp [copyCallFrame]) (by simp [copyCallFrame]) (by simp [copyCallFrame,nZeros])
-        obtain ⟨rp,up,sp,mp,wp,ap,copyP,callP,stateP,upPositive,upBound,npLower,npBound,ticksP,frameP⟩ :=
+        obtain ⟨rp,up,sp,mp,wp,ap,copyP,callP,stateP,upPositive,upBound,npLower,npBound,ticksP,frameP,growthP,bytesP,effectsP⟩ :=
           ihp children.2.1 heap next (fuel-1) (steps+1) (copyTickStore env s fuel steps) m ticked sf hfx
             (by rw [sizes] at budget; omega) (by rw [sizes] at space; omega) f fInstance w0
         let pr := mapPtr (C.renumber mark base) rp.root
         let f1 := setLocalFrame f 5 (.int32 (runtimeWord pr))
         have f1Instance : f1.inst = env.inst := rfl
-        obtain ⟨rq,uq,sq,mq,wq,aq,copyQ,callQ,stateQ,uqPositive,uqBound,nqLower,nqBound,ticksQ,frameQ⟩ :=
+        obtain ⟨rq,uq,sq,mq,wq,aq,copyQ,callQ,stateQ,uqPositive,uqBound,nqLower,nqBound,ticksQ,frameQ,growthQ,bytesQ,effectsQ⟩ :=
           ihq children.2.2 rp.heap rp.next (fuel-1-up) (steps+1+BitVec.ofNat 32 up) sp mp stateP sf hfy
             (by rw [sizes] at budget; omega) (by rw [sizes] at space; omega) f1 f1Instance wp
         have lastFuel : 0 < fuel-1-up-uq := by rw [sizes] at budget; omega
@@ -132,10 +134,13 @@ theorem copy_correct_exact_ticks {env : CopyRuntime} {src : Heap} {mark base : N
         · dsimp [result]; omega
         · constructor
           · rw [sizes]; dsimp [result]; omega
-          · refine ⟨?_,?_⟩
+          · refine ⟨?_,?_,?_,?_,?_⟩
             · dsimp [used,result]; omega
             · have allocated:=pairlis_allocation_frame sq env.inst mq rq.next ctx pr qr rfl rfl rfl
               exact (copy_tick_global_frame env s fuel steps).trans (frameP.trans (frameQ.trans allocated))
+            · exact Nat.le_trans growthP (Nat.le_trans growthQ (copy_allocation_byte_frame stateQ lastRoom pr qr).2)
+            · exact bytesP.trans (bytesQ.trans (copy_allocation_byte_frame stateQ lastRoom pr qr).1)
+            · simpa only [List.nil_append] using (EvaluationEffects.hit world 24).trans (effectsP.trans effectsQ)
 
 
 end SectorLisp.WasmBridge
