@@ -9,6 +9,7 @@ structure MoveResult (snapshot : Heap) (mark base count : Nat)
   memory : s'.mems[0]? = some m'
   stored : HeapStored (movedHeap snapshot mark base count) (base+count) (memoryView m'.data)
   length : lengthMem m' = lengthMem m
+  typeEq : m'.type = m.type
   globals : s'.globals = s.globals
   funcs : s'.funcs = s.funcs
   tables : s'.tables = s.tables
@@ -36,7 +37,7 @@ theorem move_loop_correct (snapshot : Heap) (mark base count remaining : Nat)
     have same : i = count := by omega
     subst i
     refine ⟨s,f,m,move_loop_finish s f count savedCursor savedCount,?_⟩
-    exact ⟨memory,stored,rfl,rfl,rfl,rfl,rfl,rfl,savedCursor,fun _ _ _ _ => rfl⟩
+    exact ⟨memory,stored,rfl,rfl,rfl,rfl,rfl,rfl,rfl,savedCursor,fun _ _ _ _ => rfl⟩
   | succ remaining ih =>
     have before : i < count := by omega
     obtain ⟨body,post,length⟩ := move_iteration_execution s f m snapshot mark base count i
@@ -63,6 +64,7 @@ theorem move_loop_correct (snapshot : Heap) (mark base count remaining : Nat)
       memory := result.memory
       stored := result.stored
       length := result.length.trans length
+      typeEq := result.typeEq
       globals := result.globals
       funcs := result.funcs
       tables := result.tables
