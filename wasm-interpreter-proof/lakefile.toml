@@ -1,0 +1,42 @@
+name = "sectorlisp-wasm-proof"
+defaultTargets = ["SectorLispWasm"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "iris-wasm"
+git = "https://github.com/elefthei/iris-wasm-lean"
+rev = "cbda7a8c9fb39f89b1e3ddcff22400fde26fd1ad"
+
+[[require]]
+name = "iris"
+git = "https://github.com/leanprover-community/iris-lean"
+rev = "40e6418437a794dcd0429bfbe4d6b60fdafb2ecd"
+subDir = "Iris"
+
+[[require]]
+name = "ctrees"
+git = "https://github.com/elefthei/ctrees-lean"
+rev = "9df35772cf46620e0647b615c4b29ae067c10ffa"
+
+[[require]]
+name = "batteries"
+git = "https://github.com/leanprover-community/batteries"
+rev = "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+
+[[require]]
+name = "Qq"
+git = "https://github.com/leanprover-community/quote4"
+rev = "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+
+[[lean_lib]]
+name = "SectorLisp"
+srcDir = "../sLispCompiler"
+
+[[lean_lib]]
+name = "SlispCompiler"
+srcDir = "../sLispCompiler"
+
+[[lean_lib]]
+name = "SectorLispWasm"
