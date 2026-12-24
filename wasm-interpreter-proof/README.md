@@ -270,3 +270,12 @@ Root verification: 2327 jobs/872 owned theorem audits, standard axioms only; [re
 The actual binary was rebuilt reproducibly from the pinned sealed module with only require15 removed. It passes780seeded/733live/54example/24host/19UI tests. A seeded memory regression based on the Lean source counterexample now returnsNIL in four ticks; this does not prove that synthetic state is reachable from the browser initial state. The packaged demo carries the exact repaired binary.
 
 Root integration: 2331 jobs/911 owned theorem audits, standard axioms only; [receipt](evidence/evcon-repair-support-proof.json). Full mutually recursive Eval/Evlis/Evcon/Apply correctness, source-compatible GC/READ/PRINT integration and module initialization remain open. Full interpreter correctness is *not established*.
+
+
+## Actual Evlis saved-tail control
+
+`EvlisControl.evlis_head_call_prefix` constructs native17 invocation/tick, the non-NIL branch, hit6, and both original field reads to actual head Eval22. It saves the original expression and argument tail before the head runs. `evlis_saved_tail_arguments` uses that saved tail for recursive17 in any post-head store, without re-fetching the heap. `evlis_allocation_arguments` saves the returned tail and passes saved head/returned tail to alloc12 in source order.
+
+These proofs assume concrete runtime/state, represented original fetches and positive entry fuel; they assume no future head/tail/allocation execution. The source mutual induction must still supply those child runs, preserve shared state, and complete allocation/caller return. Full Evlis and full interpreter correctness are *not established*.
+
+Root integration: 2333 jobs/917 owned theorem audits, standard axioms only; [receipt](evidence/evlis-support-proof.json). The shipped4,604byte runtime and its existing test receipts are unchanged.
