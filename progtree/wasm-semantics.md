@@ -6,11 +6,11 @@ Partial proof foundation. Full module initialization and complete interpreter si
 
 - [ ] Complete the exact-module machine/runtime connection.
   - [x] Select and pin [Iris-Wasm Lean](https://github.com/elefthei/iris-wasm-lean/tree/cbda7a8c9fb39f89b1e3ddcff22400fde26fd1ad) as the underlying Wasm semantics.
-  - [x] Represent the shipped 4,612-byte module — [Binary.bytes](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L244) and [byte_count](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L247).
+  - [x] Represent the shipped 4,612-byte module — [Binary.bytes](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L245) and [byte_count](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L248).
   - [x] Decode selected exact function windows with the kernel.
-    - [x] Allocation, copy and collection — [alloc_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L267), [copy_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L321), [collect_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L333).
-    - [x] Scanner, intern and READ29/30/31 — [scan_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L422), [intern_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L400), [readObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L389), [readList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L378), [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L367).
-    - [x] Object/list PRINT — [printObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L467) and [printList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L478).
+    - [x] Allocation, copy and collection — [alloc_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L268), [copy_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L322), [collect_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L334).
+    - [x] Scanner, intern and READ29/30/31 — [scan_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L423), [intern_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L401), [readObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L390), [readList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L379), [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L368).
+    - [x] Object/list PRINT — [printObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L468) and [printList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L479).
   - [x] Construct execution using the underlying reduction semantics.
     - [x] Instruction contexts and actual stores — [reduce_append](../wasm-interpreter-proof/SectorLispWasm/Execution.lean#L7) and [cell_store_execution](../wasm-interpreter-proof/SectorLispWasm/Execution.lean#L75).
     - [x] Finite linear-memory updates — [memoryView](../wasm-interpreter-proof/SectorLispWasm/Memory.lean#L7) and [update_lookup_other](../wasm-interpreter-proof/SectorLispWasm/Memory.lean#L26).
@@ -18,6 +18,12 @@ Partial proof foundation. Full module initialization and complete interpreter si
   - [x] Define explicit host observations and continuations.
     - [x] Input, output and events — [HostWorld](../wasm-interpreter-proof/SectorLispWasm/HostModel.lean#L20) and [browserReply](../wasm-interpreter-proof/SectorLispWasm/HostModel.lean#L61).
     - [x] Lift native execution into the host model — [browser_call_native_execution](../wasm-interpreter-proof/SectorLispWasm/HostNative.lean#L8).
+  - [x] Kernel-decode all remaining evaluator body windows — [Evcon18](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L588), [Apply19](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L598), [Application20](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L608) and [Dynamic21](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L618).
+  - [x] Connect exact global/table sections to their typed declarations.
+    - [x] Decode actual globals212..280, including immutable initial-count0 and dynamic counter11 — [globals_binary_decoded](../wasm-interpreter-proof/SectorLispWasm/InterpreterLayout.lean#L47).
+    - [x] Decode actual table section199..203: one empty table — [tables_binary_decoded](../wasm-interpreter-proof/SectorLispWasm/InterpreterLayout.lean#L52).
+    - [x] Identify the immutable-zero initial-count declaration — [initial_count_zero](../wasm-interpreter-proof/SectorLispWasm/InterpreterLayout.lean#L43).
+    - [ ] Derive these values and concrete bindings in the actual instantiated store. Declaration decoding is not instantiation correctness.
   - [ ] Prove complete module decoding, validation and instantiation against this semantics. The executable [Decoder.decode](../wasm-interpreter-proof/SectorLispWasm/Decoder.lean#L126) is present; that alone is not a validation/instantiation theorem.
   - [ ] Derive the initial memory, globals, tables, function bindings and name representation from the instantiated module.
   - [ ] Resolve the original reader’s 31 initial name records versus the runtime’s 12-entry builtin table.

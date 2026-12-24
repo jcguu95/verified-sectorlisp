@@ -1,3 +1,4 @@
+import SectorLispWasm.EvalCallBody
 import SectorLispWasm.EvalBody
 import SectorLispWasm.BindingBody
 import SectorLispWasm.ReadBody
@@ -579,6 +580,58 @@ theorem pairlis_decoded : Wasm.Binary.complete
   rw [pairlis_slice]
   exact BindingBody.pairlis_decoded
 
+theorem evcon_slice : bytes.extract 1265 1353 = EvalCallBody.evconBytes := by
+  have small : block19.extract 49 137 ++ block20.extract 0 73 ++ block21.extract 0 9 = EvalCallBody.evconBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem evcon_binary_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 1265 1353).toByteSlice = .ok (#[ (4,ValueType.i32) ],EvalCallBody.evcon) := by
+  rw [evcon_slice]; exact EvalCallBody.evcon_decoded
+
+theorem apply_slice : bytes.extract 1353 1634 = EvalCallBody.applyBytes := by
+  have small : block21.extract 9 290 ++ block22.extract 0 226 ++ block23.extract 0 162 ++ block24.extract 0 98 ++ block25.extract 0 34 = EvalCallBody.applyBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem apply_binary_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 1353 1634).toByteSlice = .ok (#[ (7,ValueType.i32) ],EvalCallBody.apply) := by
+  rw [apply_slice]; exact EvalCallBody.apply_decoded
+
+theorem application_slice : bytes.extract 1634 1671 = EvalCallBody.applicationBytes := by
+  have small : block25.extract 34 71 ++ block26.extract 0 7 = EvalCallBody.applicationBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem application_binary_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 1634 1671).toByteSlice = .ok (#[ (3,ValueType.i32) ],EvalCallBody.application) := by
+  rw [application_slice]; exact EvalCallBody.application_decoded
+
+theorem dynamic_slice : bytes.extract 1671 1739 = EvalCallBody.dynamicBytes := by
+  have small : block26.extract 7 75 ++ block27.extract 0 11 = EvalCallBody.dynamicBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem dynamic_binary_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 1671 1739).toByteSlice = .ok (#[ (2,ValueType.i32) ],EvalCallBody.dynamic) := by
+  rw [dynamic_slice]; exact EvalCallBody.dynamic_decoded
+
+def interpreterGlobalsBytes : ByteArray := ⟨#[12,127,0,65,0,11,127,1,65,0,11,127,1,65,222,3,11,127,1,65,192,132,61,11,127,1,65,0,11,127,1,65,192,132,61,11,127,1,65,128,128,2,11,127,1,65,0,11,127,1,65,0,11,127,1,65,0,11,127,1,65,0,11,127,1,65,0,11]⟩
+theorem interpreterGlobals_slice : bytes.extract 212 280=interpreterGlobalsBytes := by
+  have small : block3.extract 20 88 ++ block4.extract 0 24=interpreterGlobalsBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+def interpreterTablesBytes : ByteArray := ⟨#[1,112,0,0]⟩
+theorem interpreterTables_slice : bytes.extract 199 203=interpreterTablesBytes := by
+  have small : block3.extract 7 11=interpreterTablesBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
 end SectorLisp.WasmBridge.Binary
 #print axioms SectorLisp.WasmBridge.Binary.byte_count
 
@@ -664,3 +717,14 @@ end SectorLisp.WasmBridge.Binary
 #print axioms SectorLisp.WasmBridge.Binary.pairlis_slice
 
 #print axioms SectorLisp.WasmBridge.Binary.pairlis_decoded
+
+#print axioms SectorLisp.WasmBridge.Binary.evcon_slice
+#print axioms SectorLisp.WasmBridge.Binary.evcon_binary_decoded
+#print axioms SectorLisp.WasmBridge.Binary.apply_slice
+#print axioms SectorLisp.WasmBridge.Binary.apply_binary_decoded
+#print axioms SectorLisp.WasmBridge.Binary.application_slice
+#print axioms SectorLisp.WasmBridge.Binary.application_binary_decoded
+#print axioms SectorLisp.WasmBridge.Binary.dynamic_slice
+#print axioms SectorLisp.WasmBridge.Binary.dynamic_binary_decoded
+#print axioms SectorLisp.WasmBridge.Binary.interpreterGlobals_slice
+#print axioms SectorLisp.WasmBridge.Binary.interpreterTables_slice
