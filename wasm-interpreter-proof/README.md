@@ -238,3 +238,12 @@ The root passes 2301 jobs and all 817 owned theorem axiom audits with standard a
 - `InterpreterLayout.lean` kernel-decodes the shipped globals212..280 and table199..203 sections. The direct interpreter declares immutable initial-count0 and one empty table. `EvalIndexControl.eval_zero_index_check` proves the actual unsigned-index check skips table dispatch under that zero value. Complete cell eval22 composition and derivation of concrete globals/closures from module instantiation are still open.
 
 The root passes 2311 jobs and all 844 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/evaluator-support-proof.json). Full Eval/Evlis/Evcon/Apply, GC/READ/PRINT integration, pending/cache compatibility and whole validation/instantiation/initial representation remain open. Full interpreter correctness is *not established*.
+
+
+## Complete actual QUOTE evaluation
+
+`EvalCellControl.eval_cell_after_tick` constructs actual nonzero/tag checks, native addr9 from source allocation bounds, local2 arithmetic and zero-count table skip through native dynamic21 arguments. `EvalQuote.dynamic_quote_correct` constructs the complete dynamic21 procedure: real global11 increment, both source-derived node fields, QUOTE12 selection, hit2, actual argument car10 and original caller return.
+
+`EvalQuoteCorrect.eval_quote_correct` composes the full actual eval22 invocation and original `AssemblyLisp.Eval.quoted` rule from the same two source fetch premises. It proves the represented result and original caller return, unchanged source Lisp state/heap, exactly one tick and dynamic increment, preserved reader/global representation and no source I/O. Concrete runtime bindings, represented memory, zero initial-count and positive fuel remain explicit; no future callee execution is assumed. Whole module initialization and the other recursive Eval/Evlis/Evcon/Apply branches remain open.
+
+Latest root verification: 2317 jobs/854 owned theorem audits, standard axioms only. See [the receipt](evidence/eval-quote-support-proof.json). Full interpreter correctness is *not established*.

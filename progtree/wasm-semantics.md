@@ -24,6 +24,7 @@ Partial proof foundation. Full module initialization and complete interpreter si
     - [x] Decode actual table section199..203: one empty table — [tables_binary_decoded](../wasm-interpreter-proof/SectorLispWasm/InterpreterLayout.lean#L52).
     - [x] Identify the immutable-zero initial-count declaration — [initial_count_zero](../wasm-interpreter-proof/SectorLispWasm/InterpreterLayout.lean#L43).
     - [ ] Derive these values and concrete bindings in the actual instantiated store. Declaration decoding is not instantiation correctness.
+  - [x] Connect full cell Eval address/index/static-skip instructions to represented source cells — [eval_cell_after_tick](../wasm-interpreter-proof/SectorLispWasm/EvalCellControl.lean#L55). QUOTE now reaches the original caller; full recursive interpreter and initialization remain open.
   - [ ] Prove complete module decoding, validation and instantiation against this semantics. The executable [Decoder.decode](../wasm-interpreter-proof/SectorLispWasm/Decoder.lean#L126) is present; that alone is not a validation/instantiation theorem.
   - [ ] Derive the initial memory, globals, tables, function bindings and name representation from the instantiated module.
   - [ ] Resolve the original reader’s 31 initial name records versus the runtime’s 12-entry builtin table.
