@@ -517,3 +517,13 @@ Root integration: 2505 jobs/1261 owned theorem audits, standard axioms only; [re
 `CertifiedCorrectness.certified_eval_correctness` states original Eval AND the full actual native22 caller result; corresponding Evlis/Evcon/Apply theorems are included. These are readable conditional intermediate theorems. Source certificate existence/propagation, original existential metadata annotation completeness, intended mixed-GC refinement, initialized original31/runtime12 records/atomic map and whole4604-byte decoding/validation/instantiation remain open. The complete interpreter proof is *not established*.
 
 Root integration: 2513 jobs/1281 owned theorem audits, standard axioms only; [receipt](evidence/certified-mutual-support-proof.json). Runtime bytes are unchanged.
+
+## Complete candidate module typing and instantiation
+
+`ModuleImage` records the complete explicit AST produced by the owned decoder probe. `ByteProvenance.current_bytes` proves its flat input equals the preserved72-block4604-byte image. An exact native decoder-to-AST comparison returns true; this is test evidence. The formal whole-binary decoding equality is still open.
+
+`ModuleValidation` proves executable validation and the foundation's declarative module typing of the candidate AST. `ModuleShape` proves all section counts, i32 memory min1/max2048, globals/table declarations, no implicit start/elements, and three data payloads of478/48/0 bytes at0/32768/65536. `ModuleImports` proves the actual five ordered import signatures have canonical typed host closures and all constant global/data offset expressions evaluate. `ModuleAllocation.module_instantiates` proves there exists a foundation Instantiate of that same complete candidate AST, including concrete allocation, bounds and data memory initialization. These proofs assume no future execution; host behavior remains the existing explicit browser model.
+
+The direct whole-decoding kernel attempt exceeded roughly57GiB RSS and was intentionally stopped; section/body certificates are the next approach. Browser setup separately invokes run36 to initialize scratch. That warm-up, concrete runtime profiles/name records/atomic map, original-scope source certificate/annotation completeness, mixed-GC refinement and the final initialized whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
+
+Root integration: 2,533 jobs / 1,302 owned theorem axiom audits, standard axioms only, no sorryAx.
