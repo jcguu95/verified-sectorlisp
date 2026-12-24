@@ -1,0 +1,87 @@
+# Sector Lisp WASM interpreter
+
+Download [sectorlisp.html](sectorlisp.html) using GitHub’s **Download raw file**,
+open it in a browser, and press **Run**. The file embeds the
+WASM module and Worker; it needs no server, extension, Lean installation or
+network connection. Each run starts a fresh interpreter. Browser file loading
+and rendering have not yet been manually verified in Chrome or Firefox.
+
+The original [runtime-core.wat](../SlispCompiler/Wasm/runtime-core.wat) and
+[runtime-io.wat](../SlispCompiler/Wasm/runtime-io.wat) were support code for our
+Lean Sector Lisp → WASM compiler. The former contains generic Eval/Apply,
+primitives, dynamic environments and car-first copying GC. The latter contains
+READ, token scanning, symbol interning, keyboard echo and PRINT. Compiler output
+previously specialized source expression entries and called this runtime.
+
+This interpreter starts with an empty expression table. It exports the existing
+WASM reader and evaluator: source text → WASM READ → heap expression → WASM Eval.
+JavaScript validates source structure, supplies a separate ASCII stream for
+program READ, displays results and controls a Worker. It does not evaluate Lisp.
+Optional PROGRAM shorthand uses the compiler's existing lowering into ordinary
+anonymous application and quoted function values. It is disabled by default.
+
+The seven primitives are ATOM, EQ, CAR, CDR, CONS, READ and PRINT. QUOTE, COND
+and dynamic function application are supported. Symbols are case-sensitive;
+numbers and apostrophes are ordinary symbols. READ needs a following delimiter.
+PRINT retains the original raw return behavior; it does not necessarily return
+the object printed. The result panel renders the returned value without calling
+PRINT. Output bytes use CP437 for display.
+
+To serve it to another computer on your LAN, see [LAN instructions](README-LAN.md).
+The browser code and WASM binary are self-contained; Python is needed only for
+the optional static server.
+
+## Validation
+
+Run on remote host with existing Python and Node; no additional dependency is needed:
+
+```sh
+python3 build.py
+python3 test-corpus.py
+python3 package.py
+node test.js
+node test-extra.js
+node test-ui.js
+```
+
+- All 780 sealed cases pass through the generic runtime, with exact comparison
+  of termination, result word, memory, GC, READ/PRINT, ordered events, remaining
+  input, reader cache, resource frontier, steps and rule observations.
+- All 733 cases without test-only raw header overrides or memory mutations pass
+  through direct text input. Compare values, termination, program output,
+  events and input consumption; parsing has its own allocation and fuel costs.
+  These include the compiler's explicitly enabled PROGRAM shorthand.
+- The other 47 cases are covered in the 780-case materialized suite; they need
+  fixture-specific raw fields or memory mutations, rather than plain text.
+- All 40 runtime rule families are covered.
+- 24 additional host/resource/packaged Worker tests pass.
+- 11 UI logic tests pass, including all six examples, errors, Stop, Reset and
+  keyboard execution. These use a DOM shim and real Node Workers, and do not
+  establish browser rendering or browser file/Worker policy compatibility.
+
+The browser defaults to one million fuel units, 65,536 heap cells, a ten-second
+Worker deadline and bounded source/input/output sizes. Stop terminates the
+Worker. Engine recursion or memory traps are reported as errors.
+
+A correctness proof of this WASM interpreter is *not established*. Existing
+8086 proof results are separate and preserved. Passing finite tests does not
+replace a proof of WASM semantics or interpreter correctness.
+
+## Reproducible runtime reuse
+
+The base module is the NIL program in the previously sealed compiler acceptance
+archive (`../evidence/wasm-acceptance-01-artifacts.tar.gz`, SHA-256
+`6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389`).
+It has no specialized expression functions and an empty expression table.
+`build.py` checks that both complete WAT runtime files occur in the archived WAT,
+then extends only the binary export section with `read` and `evaluate`. Every
+instruction, data and memory section is unchanged. This avoids introducing
+another compiler dependency. `interpreter.wat` records the equivalent exports.
+The build receipt records base/module hashes and each unchanged section.
+
+Pinned repository source: `jcguu95/verified-sectorlisp` at
+`45be75630e878fd16ff3ec7938252671a2100f0a`. Based on the original
+[Sector Lisp](https://github.com/jart/sectorlisp) and its
+[ABC garbage collector](https://justine.lol/sectorlisp2/).
+
+*Work aided by Muse Spark, Codex, Claude.*
