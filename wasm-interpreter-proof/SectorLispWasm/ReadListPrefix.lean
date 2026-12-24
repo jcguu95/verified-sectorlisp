@@ -41,12 +41,12 @@ theorem read_list_scan_prefix (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
       w'.position=w.position+result.consumed ∧
       w'.output=w.output++(AssemblyReader.scanRequests browserReaderContext st result).map (fun r=>extendedByte r.character) ∧
       w'.events=w.events++(AssemblyReader.scanEvents browserReaderContext st result).map projectedReaderEvent ∧
-      w'.mutations=w.mutations ∧ lengthMem m≤lengthMem m' ∧ ReaderStoreFrame s s' := by
+      w'.mutations=w.mutations ∧ lengthMem m≤lengthMem m' ∧ ReaderStoreFrame s s' ∧ ScanPreserves m m' st.finish := by
   have positive : 0<fuel := by omega
   let f:=readListFrame env
   let s1:=scanTickStore env.toScanRuntime s fuel steps
   obtain ⟨entry,state1⟩:=state.listEntry positive caller instanceEq
-  obtain ⟨scanActions,s',m',w',scan,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations,growth,globalsFrame⟩:=
+  obtain ⟨scanActions,s',m',w',scan,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations,growth,globalsFrame,bytesFrame⟩:=
     read_scan_refines env bounds b st result source s1 f m w (fuel-1) (steps+1) dynamic state1 memory scanMemory
       scratchCapacity budget (by omega) rfl input valid noMutations outRoom eventRoom frontier table heapBelow
   let f1:=setLocalFrame f 0 (.int32 (BitVec.ofNat 32 result.token.length))
@@ -70,7 +70,7 @@ theorem read_list_scan_prefix (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
   obtain ⟨entryActions,entryRun,_⟩:=browser_run_of_reduceTrans entry b w
   have full:=browser_run_trans entryRun nested
   refine ⟨entryActions++(scanActions++[.internal]),s',m',w',?_,state',memory',scanMemory',stored,
-    nonzero,input',position,output,events,mutations,growth,(reader_tick_frame env s fuel steps).trans (ReaderStoreFrame.ofScan globalsFrame)⟩
+    nonzero,input',position,output,events,mutations,growth,(reader_tick_frame env s fuel steps).trans (ReaderStoreFrame.ofScan globalsFrame),bytesFrame⟩
   simpa only [f,s1,rest,f1,readScannedListFrame,nativeBrowserConfig,labelBrowserConfig] using full
 
 end SectorLisp.WasmBridge

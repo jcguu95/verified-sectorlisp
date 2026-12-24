@@ -40,7 +40,7 @@ theorem read_cons_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : Host
   have lengthFits : result.token.length<4294967296 := by have bound:=bounds.addressBound; omega
   have enough : st.eval.world.keys.length+1≤fuel := by have bound:=inputs.enough; omega
   obtain ⟨prefixActions,sScan,mScan,wScan,prefixRun,scanState,scanMemory,scanPages,stored,nonzero,
-      scanInput,position,output,events,mutations,scanGrowth,prefixGlobals⟩:=
+      scanInput,position,output,events,mutations,scanGrowth,prefixGlobals,prefixBytes⟩:=
     read_list_cons_prefix env bounds b st result parsed closing lengthFits s caller m w fuel steps dynamic
       inputs.state inputs.representation inputs.scanMemory inputs.scratchCapacity inputs.queueBound enough
       inputs.instanceEq inputs.input inputs.valid inputs.noMutations inputs.outputRoom inputs.eventRoom frontier table heapBelow
@@ -68,7 +68,7 @@ theorem read_cons_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : Host
   have headInputs:=inputs.afterPrefix scanSource scanEffectsHit initialHeadState scanMemory scanPages scanGrowth
     (childCaller:=f) (childCost:=headCost) rfl (by omega) headHeap headAtom
   obtain ⟨headActions,sHead,mHead,wHead,dynamicHead,nHead,headRun,headFinal,headMemory,headPages,
-      headGrowth,headEffectsSource,headEffects,headInput,headGlobals⟩:=
+      headGrowth,headEffectsSource,headEffects,headInput,headGlobals,headBytes⟩:=
     headChild sScan f mScan wHeadEntry (fuel-(1+result.consumed))
       (steps+BitVec.ofNat 32 (1+result.consumed)) dynamic headInputs stored nonzero tokenBound
   obtain ⟨throughHeadSource,throughHeadEffects⟩:=read_effects_trans scanSource headEffectsSource scanEffectsHit headEffects
@@ -85,7 +85,7 @@ theorem read_cons_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : Host
     (Nat.le_trans scanGrowth headGrowth) (childCaller:=fHead) (childCost:=tailCost) rfl (by omega)
     allocSource.heap allocSource.frontier
   obtain ⟨tailActions,sTail,mTail,wTail,dynamicTail,nTail,tailRun,tailFinal,tailMemory,tailPages,
-      tailGrowth,tailEffectsSource,tailEffects,tailInput,tailGlobals⟩:=
+      tailGrowth,tailEffectsSource,tailEffects,tailInput,tailGlobals,tailBytes⟩:=
     tailChild sHead fHead mHead wHead (fuel-(1+result.consumed+headCost))
       (steps+BitVec.ofNat 32 (1+result.consumed+headCost)) dynamicHead tailInputs
   have positive : 0<fuel-(1+result.consumed+headCost)-tailCost := by have h:=inputs.enough; omega
@@ -100,7 +100,7 @@ theorem read_cons_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : Host
   have headRun' : BrowserRun b headActions
       ⟨sScan,f,[const32 (BitVec.ofNat 32 result.token.length),.basic (.call 29)],hitWorld wScan 31⟩
       ⟨sHead,f,[const32 (runtimeWord head)],wHead⟩ := headRun
-  obtain ⟨suffixActions,sFinal,mFinal,suffixRun,stateFinal,memoryFinal,pagesFinal,allocGrowth,allocGlobals⟩:=
+  obtain ⟨suffixActions,sFinal,mFinal,suffixRun,stateFinal,memoryFinal,pagesFinal,allocGrowth,allocGlobals,allocBytes⟩:=
     read_cons_composition env bounds b sScan sHead sTail f caller wScan wHead wTail
       (BitVec.ofNat 32 result.token.length) head tail headActions tailActions saved
       (by simp [f,readScannedListFrame,setLocalFrame,readListFrame]) rfl
@@ -122,10 +122,14 @@ theorem read_cons_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : Host
     rw [BitVec.add_assoc,←BitVec.ofNat_add,BitVec.add_assoc,←BitVec.ofNat_add]
     congr 2; omega
   refine ⟨prefixActions++suffixActions,sFinal,mFinal,wTail,dynamicTail,result.consumed+nHead+nTail,
-    ?_,?_,memoryFinal,pagesFinal,?_,finalSource,throughTailEffects,tailInput,((prefixGlobals.trans headGlobals).trans tailGlobals).trans allocGlobals⟩
+    ?_,?_,memoryFinal,pagesFinal,?_,finalSource,throughTailEffects,tailInput,((prefixGlobals.trans headGlobals).trans tailGlobals).trans allocGlobals,?_⟩
   · exact browser_run_trans prefixRun suffixRun
   · simpa only [finalFuel,finalSteps] using stateFinal
   · exact Nat.le_trans (Nat.le_trans (Nat.le_trans scanGrowth headGrowth) tailGrowth) allocGrowth
+
+  · have headFrontier : st.finish≤headState.finish := headSource.frontier
+    have tailFrontier : st.finish≤tailState.finish := Nat.le_trans headFrontier tailSource.frontier
+    exact ((prefixBytes.trans headBytes).trans (tailBytes.restrict headFrontier)).trans (allocBytes.restrict tailFrontier)
 
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.read_cons_simulation

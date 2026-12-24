@@ -52,12 +52,12 @@ theorem evaluator_read_heap_correct (env : EvaluatorRuntime) (bounds : ScanBound
       ReaderMemory env.toReadRuntime out dynamic' m' ∧ ScanMemory bounds m' ∧ lengthMem m≤lengthMem m' ∧
       ReadSourceEffects browserReaderContext (readRawState st) out events consumed ∧
       ScanEffects w w' ((readRawState st).eval.world.keys.take consumed) ∧ ScanInput w' out.eval.world.keys ∧
-      ReaderStoreFrame s s' := by
-  obtain ⟨actions,s',m',w',dynamic',consumed,run,result,names,pages,growth,sourceEffects,effects,input',frame⟩:=
+      ReaderStoreFrame s s' ∧ ScanPreserves m m' st.finish := by
+  obtain ⟨actions,s',m',w',dynamic',consumed,run,result,names,pages,growth,sourceEffects,effects,input',frame,bytesFrame⟩:=
     evaluator_read_correct env bounds b source s caller m w fuel steps hits dynamic state inputs
   obtain ⟨heap,encoded,atomic⟩:=inputs.afterReadHeap memory source names growth
   exact ⟨actions,s',m',w',dynamic',consumed,run,result,heap,encoded,atomic,names,pages,growth,
-    sourceEffects,effects,input',frame⟩
+    sourceEffects,effects,input',frame,bytesFrame⟩
 
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.ReaderInputs.afterReadHeap

@@ -23,7 +23,7 @@ theorem read_opening_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : H
     · simpa only [w1,hitWorld] using inputs.noMutations
     · simpa only [w1,hitWorld] using inputs.outputRoom
     · simpa only [w1,hitWorld] using inputs.eventRoom
-  obtain ⟨actions,s',m',w',dynamic',consumed,run,state',memory',scanMemory',growth,sourceEffects,effects,input',childGlobals⟩:=
+  obtain ⟨actions,s',m',w',dynamic',consumed,run,state',memory',scanMemory',growth,sourceEffects,effects,input',childGlobals,childBytes⟩:=
     child s1 f m w1 (fuel-1) (steps+1) dynamic childInputs
   have childRun : BrowserRun b actions ⟨s1,f,[.basic (.call 30)],w1⟩
       ⟨s',f,[const32 (runtimeWord value)],w'⟩ := run
@@ -35,7 +35,7 @@ theorem read_opening_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : H
   have fuelEq : fuel-1-cost=fuel-(1+cost) := by omega
   have stepsEq : steps+1+BitVec.ofNat 32 cost=steps+BitVec.ofNat 32 (1+cost) := by
     rw [Nat.add_comm 1 cost]; exact scan_steps_succ steps cost
-  refine ⟨allActions,s',m',w',dynamic',consumed,?_,?_,memory',scanMemory',growth,sourceEffects,?_,input',(reader_tick_frame env s fuel steps).trans childGlobals⟩
+  refine ⟨allActions,s',m',w',dynamic',consumed,?_,?_,memory',scanMemory',growth,sourceEffects,?_,input',(reader_tick_frame env s fuel steps).trans childGlobals,childBytes⟩
   · simpa only [List.length_singleton,BitVec.ofNat_eq_ofNat] using allRun
   · simpa only [fuelEq,stepsEq] using state'
   · simpa only [List.nil_append] using (ScanEffects.hit w 29).trans effects

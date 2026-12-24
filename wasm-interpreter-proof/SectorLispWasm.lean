@@ -112,3 +112,6 @@ import SectorLispWasm.EvaluatorReadState
 import SectorLispWasm.ReadSourceInvariant
 import SectorLispWasm.ReadSourceResources
 import SectorLispWasm.ReadHeapMemory
+
+import SectorLispWasm.ReadAtomicFrame
+import SectorLispWasm.ReadEvalMemory
