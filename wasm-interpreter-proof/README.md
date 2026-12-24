@@ -485,3 +485,13 @@ Root integration: 2469 jobs/1190 owned theorem audits, standard axioms only; [re
 These local results do not establish all-node metadata induction, completeness of annotations for the original existential primitive interfaces, original31/runtime12 initialized name compatibility, mixed-GC identity refinement or whole binary validation/instantiation. The complete interpreter proof is *not established*.
 
 Root integration: 2477 jobs/1211 owned theorem audits, standard axioms only; [receipt](evidence/source-names-support-proof.json). Runtime bytes are unchanged.
+
+## Annotated source evaluation and all seven actual primitives
+
+`NamedSourceCost` adds source name boundaries to all18 original Eval/Evlis/Evcon/Apply constructors, sharing child boundaries in execution order. It retains saved Evlis tails, current-state refetch, Pairlis changes, both original GC choices, exact costs/results/events and interval dispatch. Named READ keeps the original boundary witness and exact reader metadata; named PRINT uses current spelling and retains metadata. `NamedSourceProperties` proves cost erasure and name extension through all four mutual source recursors, then derives original-spec erasure, spelling persistence and original ordered I/O/input traces.
+
+`NamedPrimitiveSource` consumes those concrete READ/PRINT witnesses to construct complete actual Apply19 executions with fixed source metadata and exact original dispatch tags. `NamedUniformPrimitives` constructs ATOM/EQ/CAR/CDR/CONS retaining their source boundary, and `named_uniform_primitive` discharges all seven source primitive branches under the same full named uniform machine contract. No primitive/callee/recursive IH is assumed for these branches. Source final capacities, the original PRINT heap window and concrete bindings remain explicit; resolve is a recursive child duty.
+
+Erasure is not annotation completeness. Coherent annotations for arbitrary original existential interfaces, actual original31/runtime12 initialization, every-node capacity/ordering/live-mark certificates, full actual mutual simulation, mixed-GC identity refinement and whole binary validation/instantiation remain open. The complete interpreter proof is *not established*.
+
+Root integration: 2485 jobs/1245 owned theorem audits, standard axioms only; [receipt](evidence/named-source-support-proof.json). Runtime bytes are unchanged.
