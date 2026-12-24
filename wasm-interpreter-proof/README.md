@@ -141,4 +141,17 @@ Remaining work includes complete READ, PRINT integration with Eval/Apply, mutual
 - `ReadObjectAtom.lean` and `ReadObjectRefinement.lean`: complete actual native object29 atomic branch and refinement of every non-opening derivation of the existing source `ReadObject`, including exact symbol/records/frontier/cache/pending and heap representation. No recursive callee execution is assumed.
 - `ReadScanner.lean` and `ReadListNil.lean`: complete native scanner from a represented original reader state, projected ordered input/echo/events, and complete list30 NIL branch from native invocation through scanner/test/hit30/early caller return.
 
-The current remote host root build passes 2225 jobs and 691 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). General mutually recursive READ cons/list branches, read_value31 pending-reset compatibility, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
+The current remote host root build passes 2239 jobs and 710 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). General mutually recursive READ cons/list branches, read_value31 pending-reset compatibility, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
+
+## Integrated READ allocation and recursive-path support
+
+- `ReadRuntime.lean` now records the two additional alloc12 locals decoded from the actual module.
+- `ReadAllocation.lean` derives the complete native allocation context from shared reader state and finite memory bounds; it constructs ensure, cell stores, count update and caller return.
+- `ReadAllocationMemory.lean` proves `reader_alloc_correct`: exact original source `allocState`, preserved ordered names/frontier/cache/pending, represented cons heap, finite page budget and nondecreasing memory capacity. No allocation-callee execution or correctness is assumed.
+- `ReadConsControl.lean` constructs the actual saved head/tail locals, ordered allocation arguments and non-close token selection.
+- `ReadConsComposition.lean` constructs the native cons suffix through allocation and original caller return. **Head and tail child executions remain explicit mutual-induction duties.**
+- `ReadObjectList.lean` constructs object29 entry/tick, the opening-token comparison, hit29, actual list30 call and early caller return. **The list child execution remains an explicit mutual-induction duty.**
+- `ReadListPrefix.lean` proves full native list30 entry/tick/scanner/length-save with exact source reader state, represented names/heap and ordered observations.
+- `ReadListConsPrefix.lean` additionally executes the non-close comparison and reaches the original cons continuation, without a child-execution hypothesis.
+
+All are integrated into the 2239-job, 710-theorem root audit. Complete mutual READ, read_value31 entry compatibility, Eval/Apply integration and module initialization remain open. Composition lemmas do not by themselves establish complete recursive READ.

@@ -2,7 +2,7 @@
 
 [All progress trees](README.md) · [Project README](../README.md)
 
-The direct browser interpreter is implemented and tested. Its complete formal correctness proof is *not established*. Proof work is currently paused at the owner’s request; completed subproofs remain useful code-navigation landmarks.
+The direct browser interpreter is implemented and tested. Its complete formal correctness proof is *not established*. Completed subproofs remain useful code-navigation landmarks.
 
 - [x] Implement direct source evaluation in Wasm.
   - [x] Reuse the native runtime — [eval](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L191), [apply](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L135), [collect](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L96).
@@ -37,8 +37,13 @@ The direct browser interpreter is implemented and tested. Its complete formal co
     - [x] Source reader memory/state and full scanner connection — [ReaderMemory](../wasm-interpreter-proof/SectorLispWasm/ReadObjectRefinement.lean#L8) and [read_scan_refines](../wasm-interpreter-proof/SectorLispWasm/ReadScanner.lean#L10).
     - [x] Complete atomic object29 READ — [read_object_atom_refines](../wasm-interpreter-proof/SectorLispWasm/ReadObjectRefinement.lean#L16).
     - [x] Complete close-token/NIL list30 branch — [read_list_nil_correct](../wasm-interpreter-proof/SectorLispWasm/ReadListNil.lean#L48).
-    - [ ] Integrate and publish the locally checked allocation-closure correction: the actual alloc12 function has two additional locals. Preserve this correction when completing READ allocation state proofs.
-    - [ ] Complete list cons recursion, child-call/allocation state preservation and mutual Read/ReadObject/ReadList induction. Locally checked continuation/allocation work is not yet root-integrated or published.
+    - [x] Correct the concrete alloc12 closure to its two additional locals — [allocClosure](../wasm-interpreter-proof/SectorLispWasm/ReadRuntime.lean#L36).
+    - [x] Prove native allocation and exact source cons/name/heap/page-state preservation — [reader_alloc_correct](../wasm-interpreter-proof/SectorLispWasm/ReadAllocationMemory.lean#L62).
+    - [x] Prove actual list30 entry, complete scanner and token-length save — [read_list_scan_prefix](../wasm-interpreter-proof/SectorLispWasm/ReadListPrefix.lean#L12).
+    - [x] Prove the full non-close prefix reaches the exact cons continuation — [read_list_cons_prefix](../wasm-interpreter-proof/SectorLispWasm/ReadListConsPrefix.lean#L8). No child execution is assumed by this prefix theorem.
+    - [x] Construct saved head/tail locals, ordered cons arguments and native allocation/caller return — [read_cons_composition](../wasm-interpreter-proof/SectorLispWasm/ReadConsComposition.lean#L9). This composition retains explicit head/tail child-run duties.
+    - [x] Construct the original opening-token object29 branch and early caller return — [read_object_list_composition](../wasm-interpreter-proof/SectorLispWasm/ReadObjectList.lean#L9). This composition retains an explicit list30 child-run duty.
+    - [ ] Discharge all recursive child-run duties by mutual Read/ReadObject/ReadList source induction, with a common representation and sufficient finite resources.
     - [ ] Prove read_value31’s pending reset matches the source entry contract; exact instruction decoding is already available at [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L365).
   - [ ] Prove Eval/Evlis/Evcon/Apply and table dispatch, integrating GC, READ and PRINT.
     - [ ] Discharge every recursive child-execution duty from source induction.
@@ -46,4 +51,4 @@ The direct browser interpreter is implemented and tested. Its complete formal co
   - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
   - [ ] Compose the final finite-source interpreter correctness theorem.
 
-Published proof baseline: `7066e84fe5e430508b4a4796e9a22e12515e28f9`, 2,225 root build jobs and 691 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/read-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
+Latest root verification: 2,239 build jobs and 710 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/read-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.

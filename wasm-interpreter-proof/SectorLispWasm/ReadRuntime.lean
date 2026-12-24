@@ -33,7 +33,7 @@ structure ReadRuntime extends ScanRuntime where
   valueBinding : inst.funcs[31]? = some valueAddress
   valueClosure : funcs[valueAddress]? = some (.funcNative inst (.tf [] [.i32]) [] ReadBody.valueBody)
   allocBinding : inst.funcs[12]? = some allocAddress
-  allocClosure : funcs[allocAddress]? = some (.funcNative inst (.tf [.i32,.i32] [.i32]) [.i32] AllocBody.body)
+  allocClosure : funcs[allocAddress]? = some (.funcNative inst (.tf [.i32,.i32] [.i32]) [.i32,.i32] AllocBody.body)
   frontierBinding : inst.globs[2]? = some 2
   atomBinding : inst.globs[6]? = some 6
   heapLimitBinding : inst.globs[5]? = some 5
