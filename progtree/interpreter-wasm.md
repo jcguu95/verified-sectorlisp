@@ -125,7 +125,13 @@ The direct browser interpreter is implemented and tested. Its complete formal co
     - [ ] Supply the raw-cache/pending READ entry compatibility from Eval/Apply and the initialized module. The reader theorem explicitly assumes it; arbitrary source pending is not preserved.
     - [ ] Discharge every recursive child-execution duty from source induction.
     - [ ] Preserve the common heap/name/cache/fuel state and ordered observations across all calls.
+      - [x] Unify READ keyboard/echo and PRINT requests in one ordered source event contract — [EvaluationEffects](../wasm-interpreter-proof/SectorLispWasm/EvaluationEffects.lean#L19), with proved bridges from both existing observation theorems. Host hit bookkeeping remains outside source BIOS events.
+      - [x] Derive remaining input from the source keyboard prefix and completed host effects — [remainingInput](../wasm-interpreter-proof/SectorLispWasm/EvaluationEffects.lean#L80) and [evaluation_reader_effects](../wasm-interpreter-proof/SectorLispWasm/EvaluationEffects.lean#L89). No post-child input compatibility is assumed.
+      - [x] Derive remaining output/event capacities from the full source event budget after an executed prefix — [remainingRoom](../wasm-interpreter-proof/SectorLispWasm/EvaluationEffects.lean#L107).
+      - [x] Compose Evlis entry hit6 and both child event lists in source order — [evaluation_evlis_effects](../wasm-interpreter-proof/SectorLispWasm/EvaluationEffects.lean#L120). Child observation proofs still belong to the mutual induction.
+      - [ ] Supply every child observation and common machine/source post-state from the full Eval/Evlis/Evcon/Apply induction, including GC/READ/PRINT.
+
   - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
   - [ ] Compose the final finite-source interpreter correctness theorem.
 
-Latest root verification: 2,337 build jobs and 920 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/evlis-allocation-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
+Latest root verification: 2,339 build jobs and 933 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/evaluation-effects-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.

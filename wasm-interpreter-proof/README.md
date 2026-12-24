@@ -288,3 +288,12 @@ Root integration: 2333 jobs/917 owned theorem audits, standard axioms only; [rec
 `EvlisComposition.evlis_cons_composition` connects native17 entry and the two child calls to the independently proved allocation and original caller return. It supplies the exact original Evlis.cons rule from the same source fetch/head/tail derivations. Head/tail machine runs and their post-source representation/resources remain explicit source-mutual-induction duties. Full Evlis and full interpreter correctness are *not established*.
 
 Root integration: 2337 jobs/920 owned theorem audits, standard axioms only; [receipt](evidence/evlis-allocation-support-proof.json). The runtime bytes and prior runtime test receipts are unchanged.
+
+
+## Shared evaluator observations and child host resources
+
+`EvaluationEffects.lean` keeps keyboard events and teletype requests in the same ordered source event list, with exact output bytes, projected host events, input position and unchanged buffers. Existing completed READ and PRINT observation theorems imply this common contract; host hit bookkeeping does not become a source BIOS event.
+
+`remainingInput` derives the next child's queue compatibility from the source keyboard prefix and executed effects. `remainingRoom` derives the next child's output/event capacity from the full source budget, rather than assuming a future host post-state. `evaluation_reader_effects` bridges the original reader's source effects, actual completed observations and final input compatibility; `evaluation_evlis_effects` composes entry hit6 and both child lists in source order.
+
+This is a proved observation/resource bridge. Full evaluator recursion must still supply each child's execution, observation proof and common source/machine state; full interpreter correctness is *not established*. Root integration: 2339 jobs/933 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-effects-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
