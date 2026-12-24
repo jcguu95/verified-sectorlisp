@@ -48,7 +48,7 @@ theorem list_head_atom (env : ListRuntime) (b : HostBindings) (s : StoreRecord) 
   have eventTail : (characterWorld w (extendedByte marker)).events.length+
       (AssemblyPrinter.nameRequests browserPrintContext name).length ≤ 524288 := by
     simpa only [characterWorld,hitWorld,List.length_append,List.length_map,length] using eventRoom
-  obtain ⟨childActs,s',child,finalState⟩ := list_atom_correct env b s f m count fuel steps offset
+  obtain ⟨childActs,s',child,finalState,_⟩ := list_atom_correct env b s f m count fuel steps offset
     (AssemblyPrinter.putCharacter registers marker) name (characterWorld w (extendedByte marker)) state instEq
     stored nonzero atom capacity enough noMutations outTail eventTail
   have body := browser_run_trans (browser_run_trans args putExpanded')

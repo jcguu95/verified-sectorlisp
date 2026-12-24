@@ -31,7 +31,7 @@ theorem print_dotted_simulation (env : ListRuntime) (b : HostBindings) (semantic
   refine ⟨by omega,?_⟩
   intro fuel steps s caller w state instEq enough noMutations outRoom eventRoom
   simp only [List.length_append,print_character_249_length,print_character_41_length] at outRoom eventRoom
-  obtain ⟨headActs,s1,w1,headRun,state1,headEffects⟩ := print_head_phase env b semantic names m memory index head
+  obtain ⟨headActs,s1,w1,headRun,state1,headEffects,headFrame⟩ := print_head_phase env b semantic names m memory index head
     (.atom tailOffset) marker registers middle headRequests headCost (1+tailRequests.length+1) fuel steps s caller w found headSim
     state instEq (by omega) noMutations (by omega) (by omega)
   let ready := listPrintAfterHead env index marker registers middle head (.atom tailOffset)
@@ -47,7 +47,7 @@ theorem print_dotted_simulation (env : ListRuntime) (b : HostBindings) (semantic
     rw [beforeTail.events_length,headEffects.events_length]
     simp only [List.nil_append,List.length_append,print_character_249_length]
     omega
-  obtain ⟨childActs,s',w',child,finalState,tailEffects⟩ := tailSim.2 (fuel-(headCost+1))
+  obtain ⟨childActs,s',w',child,finalState,tailEffects,tailFrame⟩ := tailSim.2 (fuel-(headCost+1))
     (steps+BitVec.ofNat 32 (headCost+1)) s1 ready w2 state1 rfl (by omega)
     (beforeTail.mutations.trans (headEffects.mutations.trans noMutations)) (by omega) (by omega)
   have outStart : w1.output.length+1 ≤ 262144 := by
@@ -85,7 +85,7 @@ theorem print_dotted_simulation (env : ListRuntime) (b : HostBindings) (semantic
     rw [print_steps_compose,show headCost+1+tailCost = headCost+tailCost+1 by omega]
   rw [fuelEq,stepsEq] at finalState
   have allEffects := ((headEffects.trans beforeTail).trans tailEffects).trans (PrintEffects.character w' 41)
-  refine ⟨headActs ++ tailActs,s',characterWorld w' (extendedByte 41),browser_run_trans headRun tailRun,finalState,?_⟩
+  refine ⟨headActs ++ tailActs,s',characterWorld w' (extendedByte 41),browser_run_trans headRun tailRun,finalState,?_,headFrame.trans tailFrame⟩
   simpa only [List.nil_append] using allEffects
 
 end SectorLisp.WasmBridge

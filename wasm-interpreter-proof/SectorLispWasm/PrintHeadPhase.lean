@@ -41,7 +41,7 @@ theorem print_head_phase (env : ListRuntime) (b : HostBindings) (semantic : Asse
     ∃ acts s' w', BrowserRun b acts ⟨s,caller,listPrintCode index marker registers,w⟩
       ⟨s',caller,[.local 1 (listPrintAfterHead env index marker registers middle head tail) [.label 1 [] listPrintSuffix]],w'⟩ ∧
       ListRuntimeState env semantic.data.next (fuel-(headCost+1)) (steps+BitVec.ofNat 32 (headCost+1)) s' m ∧
-      PrintEffects w w' (AssemblyPrinter.characterRequests browserPrintContext marker ++ headRequests) := by
+      PrintEffects w w' (AssemblyPrinter.characterRequests browserPrintContext marker ++ headRequests) ∧ PrintStoreFrame s s' := by
   let entry := listPrintEntry env index marker registers
   let ready := listFields entry head tail
   let s1 := printTickStore env.toPrintRuntime s fuel steps
@@ -62,7 +62,7 @@ theorem print_head_phase (env : ListRuntime) (b : HostBindings) (semantic : Asse
     change (characterWorld w (extendedByte marker)).events.length+headRequests.length ≤ _
     rw [markerEffects.events_length]
     omega
-  obtain ⟨childActs,s',w',child,finalState,effects⟩ := headSim.2 (fuel-1) (steps+1) s1 ready w1 state1 rfl
+  obtain ⟨childActs,s',w',child,finalState,effects,frame⟩ := headSim.2 (fuel-1) (steps+1) s1 ready w1 state1 rfl
     (by omega) noMutations outChild eventChild
   have markerLength : (characterBytes (extendedByte marker)).length =
       (AssemblyPrinter.characterRequests browserPrintContext marker).length := by
@@ -84,7 +84,7 @@ theorem print_head_phase (env : ListRuntime) (b : HostBindings) (semantic : Asse
   have path := browser_run_trans pre wrapped'
   have fuelEq : fuel-1-headCost = fuel-(headCost+1) := by omega
   rw [fuelEq,name_steps_add] at finalState
-  exact ⟨preActs ++ headActs,s',w',path,finalState,markerEffects.trans effects⟩
+  exact ⟨preActs ++ headActs,s',w',path,finalState,markerEffects.trans effects,(PrintStoreFrame.tick env.toPrintRuntime s fuel steps).trans frame⟩
 
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.list_print_saved_tail

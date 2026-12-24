@@ -69,7 +69,7 @@ theorem object_atom_correct_frame (env : ObjectRuntime) (b : HostBindings) (s : 
       ⟨s',caller,[const32 (registerWord (AssemblyPrinter.nameRegisters name registers))],
         nameWorld (hitWorld w 34) name⟩ ∧
       PrintRuntimeState env.toPrintRuntime (fuel-(name.length+2))
-        (steps+BitVec.ofNat 32 (name.length+2)) s' m ∧ s'.globals[1]? = s.globals[1]? := by
+        (steps+BitVec.ofNat 32 (name.length+2)) s' m ∧ s'.globals[1]? = s.globals[1]? ∧ PrintStoreFrame s s' := by
   let p := BitVec.ofNat 32 offset
   let entry : Frame := {inst := env.inst,locs := [.int32 p,.int32 (registerWord registers)]}
   let s1 := printTickStore env.toPrintRuntime s fuel steps
@@ -112,7 +112,7 @@ theorem object_atom_correct_frame (env : ObjectRuntime) (b : HostBindings) (s : 
   obtain ⟨argsActs,args,_⟩ := browser_run_of_reduceTrans
     (object_name_arguments s1 entry p (registerWord registers) savedP savedRegisters) b (hitWorld w 34)
   have argsRun := browser_run_trans hitRest args
-  obtain ⟨nameActs,s',nameRun,finalState,nameCount⟩ := name_correct_frame env.toPrintRuntime b s1 entry m (fuel-1)
+  obtain ⟨nameActs,s',nameRun,finalState,nameCount,nameFrame⟩ := name_correct_frame env.toPrintRuntime b s1 entry m (fuel-1)
     (steps+1) offset registers name (hitWorld w 34) state1 rfl stored nonzero atom capacity
     (by omega) noMutations outputRoom eventRoom
   have body := browser_run_trans argsRun (browser_run_append nameRun [.basic .return_])
@@ -131,7 +131,7 @@ theorem object_atom_correct_frame (env : ObjectRuntime) (b : HostBindings) (s : 
   have stepsEq : steps+1+BitVec.ofNat 32 (name.length+1) = steps+BitVec.ofNat 32 (name.length+2) := by
     simpa only [Nat.add_assoc] using name_steps_add steps (name.length+1)
   rw [fuelEq,stepsEq] at finalState
-  exact ⟨_,s',result,finalState,nameCount.trans (print_tick_count env.toPrintRuntime s fuel steps)⟩
+  exact ⟨_,s',result,finalState,nameCount.trans (print_tick_count env.toPrintRuntime s fuel steps),(PrintStoreFrame.tick env.toPrintRuntime s fuel steps).trans nameFrame⟩
 
 /-- Original atom interface, retaining all previous conclusions and assumptions. -/
 theorem object_atom_correct (env : ObjectRuntime) (b : HostBindings) (s : StoreRecord) (caller : Frame)
@@ -149,7 +149,7 @@ theorem object_atom_correct (env : ObjectRuntime) (b : HostBindings) (s : StoreR
         nameWorld (hitWorld w 34) name⟩ ∧
       PrintRuntimeState env.toPrintRuntime (fuel-(name.length+2))
         (steps+BitVec.ofNat 32 (name.length+2)) s' m := by
-  obtain ⟨acts,s',run,finalState,_⟩ := object_atom_correct_frame env b s caller m fuel steps offset registers name w
+  obtain ⟨acts,s',run,finalState,_,_⟩ := object_atom_correct_frame env b s caller m fuel steps offset registers name w
     state instanceEq stored nonzero atom capacity enoughFuel noMutations outputRoom eventRoom
   exact ⟨acts,s',run,finalState⟩
 
