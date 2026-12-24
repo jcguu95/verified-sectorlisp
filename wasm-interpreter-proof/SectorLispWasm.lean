@@ -115,3 +115,6 @@ import SectorLispWasm.ReadHeapMemory
 
 import SectorLispWasm.ReadAtomicFrame
 import SectorLispWasm.ReadEvalMemory
+
+import SectorLispWasm.ApplyReadDispatch
+import SectorLispWasm.ApplyReadCorrect
