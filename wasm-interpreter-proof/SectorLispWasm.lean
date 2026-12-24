@@ -26,3 +26,4 @@ import SectorLispWasm.OutputRefinement
 import SectorLispWasm.PutRefinement
 import SectorLispWasm.NameEmpty
 import SectorLispWasm.NameCorrect
+import SectorLispWasm.ObjectAtom
