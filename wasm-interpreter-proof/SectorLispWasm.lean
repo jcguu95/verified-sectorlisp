@@ -157,3 +157,6 @@ import SectorLispWasm.CopyByteFrame
 import SectorLispWasm.MoveByteFrame
 import SectorLispWasm.CollectorMemory
 import SectorLispWasm.CollectorEvaluatorState
+
+import SectorLispWasm.CollectorPointers
+import SectorLispWasm.CollectorInitial
