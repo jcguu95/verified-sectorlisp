@@ -22,3 +22,4 @@ import SectorLispWasm.CopyCorrect
 import SectorLispWasm.MoveLoop
 import SectorLispWasm.MoveCompact
 import SectorLispWasm.CollectRefinement
+import SectorLispWasm.OutputRefinement
