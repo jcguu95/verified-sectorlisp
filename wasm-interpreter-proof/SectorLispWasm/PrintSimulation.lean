@@ -18,7 +18,7 @@ def PrintSimulation (env : ListRuntime) (b : HostBindings) (count : Nat) (m : Me
     ListRuntimeState env count fuel steps s m → caller.inst = env.inst → cost ≤ fuel → w.mutations = [] →
     w.output.length+requests.length ≤ 262144 → w.events.length+requests.length ≤ 524288 →
     ∃ acts s' w', BrowserRun b acts ⟨s,caller,code,w⟩ ⟨s',caller,[const32 (registerWord out)],w'⟩ ∧
-      ListRuntimeState env count (fuel-cost) (steps+BitVec.ofNat 32 cost) s' m ∧ PrintEffects w w' requests
+      ListRuntimeState env count (fuel-cost) (steps+BitVec.ofNat 32 cost) s' m ∧ PrintEffects w w' requests ∧ PrintStoreFrame s s'
 
 theorem PrintMemory.list_allocated {semantic : AssemblyLisp.EvalState} {names : X86.SymbolNames} {m : Memory}
     (memory : PrintMemory semantic names m) {index : Nat} {marker : X86.Byte}
@@ -40,11 +40,11 @@ theorem print_atom_simulation (env : ListRuntime) (b : HostBindings) (semantic :
       (name.length+2) := by
   refine ⟨by omega,?_⟩
   intro fuel steps s caller w state instEq enough noMutations outRoom eventRoom
-  obtain ⟨acts,s',run,finalState⟩ := list_atom_correct env b s caller m semantic.data.next fuel steps offset
+  obtain ⟨acts,s',run,finalState,frame⟩ := list_atom_correct env b s caller m semantic.data.next fuel steps offset
     registers name w state instEq (memory.nameStored offset name lookup) nonzero
     (memory.nameBound offset name lookup) (memory.nameCapacity offset name lookup) enough noMutations outRoom eventRoom
   have effects := (PrintEffects.hit w 34).trans (PrintEffects.name (hitWorld w 34) name)
-  refine ⟨acts,s',nameWorld (hitWorld w 34) name,?_,finalState,?_⟩
+  refine ⟨acts,s',nameWorld (hitWorld w 34) name,?_,finalState,?_,frame⟩
   · simpa only [objectPrintCode,runtimeWord,SlispCompiler.pointerWord] using run
   · simpa only [List.nil_append] using effects
 
@@ -60,7 +60,7 @@ theorem print_object_cell_simulation (env : ListRuntime) (b : HostBindings) (sem
   let entry : Frame := {inst := env.inst,locs := [.int32 (runtimeWord (.cell index)),.int32 (registerWord registers)]}
   let s1 := printTickStore env.toPrintRuntime s fuel steps
   have positive : 0 < fuel := by omega
-  obtain ⟨childActs,s',w',run,finalState,effects⟩ := child.2 (fuel-1) (steps+1) s1 entry w
+  obtain ⟨childActs,s',w',run,finalState,effects,frame⟩ := child.2 (fuel-1) (steps+1) s1 entry w
     (state.afterTick positive) rfl (by omega) noMutations outRoom eventRoom
   have run' : BrowserRun b childActs
       ⟨s1,entry,[const32 (runtimeWord (.cell index)),const32 40,const32 (registerWord registers),.basic (.call 35)],w⟩
@@ -72,7 +72,7 @@ theorem print_object_cell_simulation (env : ListRuntime) (b : HostBindings) (sem
   have fuelEq : fuel-1-cost = fuel-(cost+1) := by omega
   have stepsEq := name_steps_add steps cost
   rw [fuelEq,stepsEq] at finalState
-  exact ⟨acts,s',w',path,finalState,effects⟩
+  exact ⟨acts,s',w',path,finalState,effects,(PrintStoreFrame.tick env.toPrintRuntime s fuel steps).trans frame⟩
 
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.PrintMemory.list_allocated

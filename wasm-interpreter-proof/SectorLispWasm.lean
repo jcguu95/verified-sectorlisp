@@ -90,3 +90,5 @@ import SectorLispWasm.EvaluationEffects
 import SectorLispWasm.SourceTraceEffects
 
 import SectorLispWasm.PrintCost
+
+import SectorLispWasm.EvaluatorPrintState

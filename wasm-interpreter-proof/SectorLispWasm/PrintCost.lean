@@ -269,7 +269,7 @@ theorem print_arguments_cost_simulation (env : ListRuntime) (b : HostBindings) (
       rw [before.output_length]; omega
     have childEvents : (characterWorld w (extendedByte 13)).events.length+requests.length≤524288 := by
       rw [before.events_length]; omega
-    obtain ⟨childActions,s',w',run,final,effects⟩:=sim.2 fuel steps s caller
+    obtain ⟨childActions,s',w',run,final,effects,frame⟩:=sim.2 fuel steps s caller
       (characterWorld w (extendedByte 13)) state instanceEq enough
       (before.mutations.trans noMutations) childOutput childEvents
     have prepared:=browser_run_append (browser_run_values put [.int32 (runtimeWord first)]) [.basic (.call 34)]
@@ -278,7 +278,7 @@ theorem print_arguments_cost_simulation (env : ListRuntime) (b : HostBindings) (
         ⟨s,caller,objectPrintCode first (AssemblyPrinter.putCharacter registers 13),characterWorld w (extendedByte 13)⟩ := by
       simpa only [argumentsPrintCode,ite_eq_left rfl,ite_true,objectPrintCode,valuesBrowserConfig,appendBrowserConfig,
         vToEList,List.map_cons,List.map_nil,List.cons_append,List.nil_append,const32] using prepared
-    exact ⟨_,s',w',browser_run_trans prepared' run,final,before.trans effects⟩
+    exact ⟨_,s',w',browser_run_trans prepared' run,final,before.trans effects,frame⟩
 
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.print_object_cost_exists

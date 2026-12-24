@@ -17,7 +17,7 @@ theorem name_correct_frame (env : PrintRuntime) (b : HostBindings) (s : StoreRec
     ∃ acts s', BrowserRun b acts
       ⟨s,caller,[const32 (BitVec.ofNat 32 offset),const32 (registerWord registers),.basic (.call 33)],w⟩
       ⟨s',caller,[const32 (registerWord (AssemblyPrinter.nameRegisters name registers))],nameWorld w name⟩ ∧
-      PrintRuntimeState env (fuel-(name.length+1)) (steps+BitVec.ofNat 32 (name.length+1)) s' m ∧ s'.globals[1]? = s.globals[1]? := by
+      PrintRuntimeState env (fuel-(name.length+1)) (steps+BitVec.ofNat 32 (name.length+1)) s' m ∧ s'.globals[1]? = s.globals[1]? ∧ PrintStoreFrame s s' := by
   induction name generalizing s caller fuel steps offset registers w with
   | nil =>
     have address : (BitVec.ofNat 32 offset).toNat = offset := Nat.mod_eq_of_lt (by omega)
@@ -26,7 +26,7 @@ theorem name_correct_frame (env : PrintRuntime) (b : HostBindings) (s : StoreRec
       (by rw [address]; simpa using atom) (by rw [address]; simpa using capacity)
       (by rw [address]; simpa using stored.nul)
     obtain ⟨acts,path,_⟩ := browser_run_of_reduceTrans run b w
-    exact ⟨acts,_,path,state1,print_tick_count env s fuel steps⟩
+    exact ⟨acts,_,path,state1,print_tick_count env s fuel steps,PrintStoreFrame.tick env s fuel steps⟩
   | cons byte name ih =>
     have positive : 0 < fuel := by simp only [List.length_cons] at enoughFuel; omega
     have address : (BitVec.ofNat 32 offset).toNat = offset := Nat.mod_eq_of_lt (by omega)
@@ -86,7 +86,7 @@ theorem name_correct_frame (env : PrintRuntime) (b : HostBindings) (s : StoreRec
       dsimp only [w1,characterWorld,hitWorld]
       simp only [List.length_append,List.length_map,charLength]
       omega
-    obtain ⟨childActs,s',childRun,childState,childCount⟩ := ih (s := s1) (caller := ready) (fuel := fuel-1)
+    obtain ⟨childActs,s',childRun,childState,childCount,childFrame⟩ := ih (s := s1) (caller := ready) (fuel := fuel-1)
       (steps := steps+1) (offset := offset+1) (registers := AssemblyPrinter.putCharacter registers byte)
       (w := w1) state1 rfl stored.tail (by intro x hx; exact nonzero x (by simp [hx]))
       (by simp only [List.length_cons] at atom; omega)
@@ -120,7 +120,7 @@ theorem name_correct_frame (env : PrintRuntime) (b : HostBindings) (s : StoreRec
         steps+BitVec.ofNat 32 ((byte::name).length+1) := by
       rw [name_steps_add]; rfl
     rw [fuelEqual,stepsEqual] at childState
-    exact ⟨_,s',path,childState,childCount.trans (print_tick_count env s fuel steps)⟩
+    exact ⟨_,s',path,childState,childCount.trans (print_tick_count env s fuel steps),(PrintStoreFrame.tick env s fuel steps).trans childFrame⟩
 
 /-- The original name-correctness interface follows from the stronger frame theorem. -/
 theorem name_correct (env : PrintRuntime) (b : HostBindings) (s : StoreRecord) (caller : Frame)
@@ -136,7 +136,7 @@ theorem name_correct (env : PrintRuntime) (b : HostBindings) (s : StoreRecord) (
       ⟨s,caller,[const32 (BitVec.ofNat 32 offset),const32 (registerWord registers),.basic (.call 33)],w⟩
       ⟨s',caller,[const32 (registerWord (AssemblyPrinter.nameRegisters name registers))],nameWorld w name⟩ ∧
       PrintRuntimeState env (fuel-(name.length+1)) (steps+BitVec.ofNat 32 (name.length+1)) s' m := by
-  obtain ⟨acts,s',run,finalState,_⟩ := name_correct_frame env b s caller m fuel steps offset registers name w
+  obtain ⟨acts,s',run,finalState,_,_⟩ := name_correct_frame env b s caller m fuel steps offset registers name w
     state instanceEq stored nonzero atom capacity enoughFuel noMutations outputRoom eventRoom
   exact ⟨acts,s',run,finalState⟩
 

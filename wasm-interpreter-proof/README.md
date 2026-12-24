@@ -312,6 +312,17 @@ Root integration: 2341 jobs/944 owned theorem audits, standard axioms only; [rec
 
 `PrintCost.lean` derives finite tick certificates for every original PrintObject/PrintList/PrintArguments/PrintBuiltin derivation, independently of machine memory or executions. Each certificate erases to the original source specification. Cost-indexed mutual induction constructs full actual object34/list35 simulations with that same exact cost under the existing represented-memory, concrete runtime and finite host-resource premises.
 
-`print_arguments_cost_simulation` includes the actual put32 initial CR when arguments are NIL, then calls object34; the CR adds no tick. It retains exact requested output/events, input, mutation configuration, memory and ListRuntimeState. The Apply19 dispatch and final result decode, retention of every reader/evaluator global, and full mutual evaluator correctness remain open. Full interpreter correctness is *not established*.
+`print_arguments_cost_simulation` includes the actual put32 initial CR when arguments are NIL, then calls object34; the CR adds no tick. It retains exact requested output/events, input, mutation configuration, memory and ListRuntimeState. The Apply19 dispatch and final result decode, and full mutual evaluator correctness remain open. Every reader/evaluator global outside fuel/steps is now retained by the derived store frame described below. Full interpreter correctness is *not established*.
 
 Root integration: 2343 jobs/955 owned theorem audits, standard axioms only; [receipt](evidence/print-cost-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+
+
+## PRINT preserves the shared evaluator state
+
+`PrintStoreFrame` follows the actual store through complete name33, atom/object34, list35 and argument-marker executions. It preserves all memory instances and every global outside fuel3/steps4. The existing full `PrintSimulation` and cost-indexed simulations now return this stronger postcondition; no frame or successful future child run is an entry premise.
+
+`EvaluatorState.afterPrint` derives retained cache/pending/scratch/frontier/limits/initial0/dynamic11 from that frame and the printer's actual final counters. `evaluation_print_arguments` constructs the real fragment and returns the full evaluator state, original printed-state memory representation, ordered source observations and store frame. The printer/evaluator views have explicit shared instance, closure-store and counter-template bindings, still to be supplied by module instantiation.
+
+Apply19 dispatch/finaldecode, full evaluator/GC/READ integration and initialization remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2345 jobs/962 owned theorem audits, standard axioms only; [receipt](evidence/print-frame-support-proof.json). Runtime bytes and runtime test receipts are unchanged.

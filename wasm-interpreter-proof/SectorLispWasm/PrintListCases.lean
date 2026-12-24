@@ -18,7 +18,7 @@ theorem print_proper_simulation (env : ListRuntime) (b : HostBindings) (semantic
   refine ⟨by omega,?_⟩
   intro fuel steps s caller w state instEq enough noMutations outRoom eventRoom
   simp only [List.length_append,print_character_41_length] at outRoom eventRoom
-  obtain ⟨headActs,s',w',headRun,finalState,effects⟩ := print_head_phase env b semantic names m memory index head
+  obtain ⟨headActs,s',w',headRun,finalState,effects,frame⟩ := print_head_phase env b semantic names m memory index head
     (.atom 0) marker registers middle headRequests headCost 1 fuel steps s caller w found headSim
     state instEq enough noMutations (by omega) (by omega)
   let ready := listPrintAfterHead env index marker registers middle head (.atom 0)
@@ -35,7 +35,7 @@ theorem print_proper_simulation (env : ListRuntime) (b : HostBindings) (semantic
     (effects.mutations.trans noMutations) outTail eventTail
   have tailEffects := (PrintEffects.hit w' 35).trans (PrintEffects.character (hitWorld w' 35) 41)
   have allEffects := effects.trans tailEffects
-  refine ⟨headActs ++ tailActs,s',characterWorld (hitWorld w' 35) (extendedByte 41),?_,finalState,?_⟩
+  refine ⟨headActs ++ tailActs,s',characterWorld (hitWorld w' 35) (extendedByte 41),?_,finalState,?_,frame⟩
   · exact browser_run_trans headRun tailRun
   · simpa only [List.nil_append] using allEffects
 
@@ -53,7 +53,7 @@ theorem print_cons_simulation (env : ListRuntime) (b : HostBindings) (semantic :
   refine ⟨by omega,?_⟩
   intro fuel steps s caller w state instEq enough noMutations outRoom eventRoom
   simp only [List.length_append] at outRoom eventRoom
-  obtain ⟨headActs,s1,w1,headRun,state1,headEffects⟩ := print_head_phase env b semantic names m memory index head
+  obtain ⟨headActs,s1,w1,headRun,state1,headEffects,headFrame⟩ := print_head_phase env b semantic names m memory index head
     (.cell tailIndex) marker registers middle headRequests headCost tailRequests.length fuel steps s caller w found headSim
     state instEq (by omega) noMutations (by omega) (by omega)
   let ready := listPrintAfterHead env index marker registers middle head (.cell tailIndex)
@@ -65,7 +65,7 @@ theorem print_cons_simulation (env : ListRuntime) (b : HostBindings) (semantic :
     change w1.events.length+tailRequests.length ≤ _
     rw [headEffects.events_length,List.length_append]
     omega
-  obtain ⟨childActs,s',w',child,finalState,tailEffects⟩ := tailSim.2 (fuel-(headCost+1))
+  obtain ⟨childActs,s',w',child,finalState,tailEffects,tailFrame⟩ := tailSim.2 (fuel-(headCost+1))
     (steps+BitVec.ofNat 32 (headCost+1)) s1 ready (hitWorld w1 36) state1 rfl (by omega)
     (headEffects.mutations.trans noMutations) outTail eventTail
   have child' : BrowserRun b childActs
@@ -82,7 +82,7 @@ theorem print_cons_simulation (env : ListRuntime) (b : HostBindings) (semantic :
     rw [print_steps_compose,show headCost+1+tailCost = headCost+tailCost+1 by omega]
   rw [fuelEq,stepsEq] at finalState
   have allEffects := headEffects.trans ((PrintEffects.hit w1 36).trans tailEffects)
-  refine ⟨headActs ++ tailActs,s',w',browser_run_trans headRun tailRun,finalState,?_⟩
+  refine ⟨headActs ++ tailActs,s',w',browser_run_trans headRun tailRun,finalState,?_,headFrame.trans tailFrame⟩
   simpa only [List.nil_append] using allEffects
 
 end SectorLisp.WasmBridge
