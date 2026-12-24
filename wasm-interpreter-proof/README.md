@@ -495,3 +495,15 @@ Root integration: 2477 jobs/1211 owned theorem audits, standard axioms only; [re
 Erasure is not annotation completeness. Coherent annotations for arbitrary original existential interfaces, actual original31/runtime12 initialization, every-node capacity/ordering/live-mark certificates, full actual mutual simulation, mixed-GC identity refinement and whole binary validation/instantiation remain open. The complete interpreter proof is *not established*.
 
 Root integration: 2485 jobs/1245 owned theorem audits, standard axioms only; [receipt](evidence/named-source-support-proof.json). Runtime bytes are unchanged.
+
+## Recursive machine branches retain source metadata
+
+`NamedEvaluationBase` constructs native NIL calls, Eval22/Evlis17 NIL, finite symbol lookup and full QUOTE with unchanged source boundaries and no child IH. `NamedEvaluationResolve` and `NamedEvaluationAnonymous` construct lookup or full Pairlis/current body refetch before one uniform named child hypothesis. `NamedEvaluationEvlis` composes actual head22, saved old tail17, alloc12 and caller with two named IHs, passing before→middle→after metadata through the children and retaining it after allocation.
+
+`NamedEvaluationEvcon` constructs guardless entry, predicate22 and current-state clause/tail refetch, returning full named middle state and later inputs. Both selected body22 and skipped current-tail18 branches construct their actual hits and original return labels with two named IHs. `NamedEvaluationConditional` composes native22/cell/native21/dynamic-counter/COND18 and both caller returns with one named Evcon IH.
+
+`NamedEvaluationApplicationPrefix` executes native20 with both named Evlis/Apply children and saves the pre-Evlis GC mark, deriving actual collector inputs and retaining the fixed returned metadata. `NamedEvaluationApplicationCollected` composes the proved source-cost collector16 and original native return, retaining the same records/dynamic names and full common state/counters/encoding/ordered I/O/input; no third collector IH is assumed. `NamedEvaluationOrdinary` and `ordinary_collected` construct Eval22/native21/application20 and both caller returns, retaining only the two original named child IHs.
+
+All18 actual branch shapes now share the named full contract in the stated certified scope. The four complete actual mutual simulations remain open: child IHs and every-node source capacity/ordering/live-mark/represented-copy/car-first certificates still need discharge. Original mixed-GC identity compatibility, source annotation completeness/conservative original-interface compatibility, initialized original31/runtime12 records and whole binary validation/instantiation also remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2505 jobs/1261 owned theorem audits, standard axioms only; [receipt](evidence/named-recursion-support-proof.json). Runtime bytes are unchanged.
