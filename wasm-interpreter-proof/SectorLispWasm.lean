@@ -200,3 +200,12 @@ import SectorLispWasm.CertifiedCorrectness
 
 import SectorLispWasm.ModuleAllocation
 import SectorLispWasm.ByteProvenance
+
+import SectorLispWasm.ParserComposition
+import SectorLispWasm.ParserWindows
+import SectorLispWasm.CodePayload
+import SectorLispWasm.ModuleFields
+import SectorLispWasm.RunBody
+import SectorLispWasm.CodeFields
+import SectorLispWasm.CodeWindows
+import SectorLispWasm.SectionPayloads
