@@ -357,3 +357,15 @@ Root integration: 2353 jobs/986 owned theorem audits, standard axioms only; [rec
 These results assume the concrete EvaluatorRuntime/State and EvalMemory, positive fuel, caller instance binding and the original source dispatch/fetches. They assume no successor execution or final state and introduce no canonical CDR-tag restriction. EQ, CONS, READ primitive linkage, resolve/anonymous recursion, shared mutual evaluation and whole module initialization remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2359 jobs/1003 owned theorem audits, standard axioms only; [receipt](evidence/apply-field-support-proof.json). Runtime bytes and runtime tests are unchanged.
+
+## Complete actual Apply EQ and CONS branches
+
+`ApplyLateControl.lean` derives CONS42 and every original EQ43..49 interval tag, executes all earlier dispatch checks, and constructs both unconditional argument fetches. The second fetch includes native car10, saved local8, native cdr11 and its discarded result. No canonical EQ-tag restriction is introduced.
+
+`ApplyEqCorrect.apply_eq_correct` constructs complete native19 entry/tick, both fetches, hit11, actual pointer equality, typed truth-or-NIL result and normal caller return. Exact source result, full evaluator/reader state, unchanged memory, one tick and no source I/O are retained.
+
+`ApplyConsCorrect.apply_cons_correct` constructs complete native19 entry/tick, both fetches, hit12, actual alloc12, memory growth/stores and both early-return labels. The independent allocator proof supplies its run and all postconditions: exact original heap/result, full evaluator state, names/pages, memory capacity, pointer encoding and two ticks. No allocation success, future execution or post-state is assumed. The same original fetches supply the EQ and CONS source Apply rules.
+
+Explicit CONS premises include concrete runtime/representation, at least two ticks, available heap space, reader name/page representation and physical heap/scratch layout. READ primitive metadata/cache linkage, resolve/anonymous recursion, complete shared source induction and actual module initialization remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2365 jobs/1017 owned theorem audits, standard axioms only; [receipt](evidence/apply-late-support-proof.json). Runtime bytes and runtime tests are unchanged.
