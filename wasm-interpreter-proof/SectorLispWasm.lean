@@ -46,3 +46,5 @@ import SectorLispWasm.ScanNames
 import SectorLispWasm.InternSearch
 
 import SectorLispWasm.InternNewTail
+
+import SectorLispWasm.InternCorrect
