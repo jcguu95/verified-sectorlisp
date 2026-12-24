@@ -347,3 +347,13 @@ Root integration: 2349 jobs/976 owned theorem audits, standard axioms only; [rec
 Explicit premises include the original source argument fetch, EvalMemory/PrintMemory, concrete common evaluator/printer instance and closures, normal host output/event capacity and the original next ≤ 8192 heap window for16-bit result narrowing. Whole module instantiation must still derive those concrete bindings and initialized representation. This completes the PRINT28 branch of Apply19; full Eval/Evlis/Evcon/Apply mutual recursion, READ/GC integration and final interpreter initialization/execution remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2353 jobs/986 owned theorem audits, standard axioms only; [receipt](evidence/apply-print-support-proof.json). Runtime bytes and prior runtime tests are unchanged.
+
+## Complete actual Apply CAR, CDR and ATOM branches
+
+`ApplyLowControl.lean` derives the original dispatch window and exact CAR tag from `builtinKind`, while retaining all CDR interval tags, including noncanonical low symbols. It executes both preceding anonymous/resolve checks and the unconditional argument field reads. `ApplyFieldCorrect.apply_low_call_prefix` constructs the shared native19 invocation/tick and saves locals6/7.
+
+`apply_car_correct` and `apply_cdr_correct` construct every instruction from native19 invocation to the original caller, including all preceding tag checks, hit14/hit15 and complete field10/field11 calls. `ApplyAtomCorrect.apply_atom_correct` additionally executes the original unsigned tag test and typed truth-or-NIL result block. Each theorem retains the exact original result, full evaluator/reader state and one-tick counters, unchanged memory and no source I/O. The same exact fetch premises construct the original source Apply rules.
+
+These results assume the concrete EvaluatorRuntime/State and EvalMemory, positive fuel, caller instance binding and the original source dispatch/fetches. They assume no successor execution or final state and introduce no canonical CDR-tag restriction. EQ, CONS, READ primitive linkage, resolve/anonymous recursion, shared mutual evaluation and whole module initialization remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2359 jobs/1003 owned theorem audits, standard axioms only; [receipt](evidence/apply-field-support-proof.json). Runtime bytes and runtime tests are unchanged.
