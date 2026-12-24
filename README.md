@@ -30,7 +30,7 @@
 
 ### Interpreters
 
-1. ✅ **Sector Lisp 8086 interpreter, verified in Lean.**
+1. ✅ **Original Sector Lisp interpreter, written in 8086, verified in Lean.**
 
    We start with the original [Sector Lisp interpreter](https://github.com/jart/sectorlisp), written in [8086 assembly](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S). We pin its source revision and build configuration, then assemble and link it into a 512-byte binary. The exact bytes are represented by `Binary.bytes` in [Binary.lean](SectorLisp/X86/Binary.lean).
 
@@ -38,7 +38,7 @@
 
    - ✅ **Correctness proof.** The central theorem is [`runtime_eval_budget_semantic_first_return_refines`](SectorLisp/X86/RuntimeBudgetSemanticFirstReturnRefinement.lean#L17). Under its finite-evaluation, resource, initial-state and BIOS contracts, it establishes a legal execution from the Eval procedure entry to its caller, together with correctness of the result, final state and events. The proofs include GC copying and movement, READ input consumption and PRINT output. They do not establish correctness of the entire boot process or termination for arbitrary input.
 
-2. ✅ **Our direct Sector Lisp interpreter, written in Lean.**
+2. ✅ **Our Sector Lisp interpreter, written in Lean.**
 
    The independent [sLispInterpreter](sLispInterpreter) evaluates source directly, with a REPL, dynamic bindings, GC, READ and PRINT; it uses neither the compiler nor a CPU simulator.
 
@@ -47,7 +47,7 @@
    - ✅ **Limited reference interpreter.** The compiler also contains [SourceEval](sLispCompiler/SlispCompiler/SourceEval.lean) for a limited subset.
      - 🚧 **Formal correctness proof.** A theorem connecting this executable reference evaluator to the formal evaluation relation is *not established*.
 
-3. ✅ **Our Sector Lisp interpreter, running in WebAssembly.**
+3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.**
 
    The [browser interpreter](sLispCompiler/browser-interpreter/README.md) reads and evaluates Sector Lisp source directly in the browser. It reuses `runtime-core.wat` and `runtime-io.wat` for evaluation, primitives, car-first GC, READ and PRINT. It does not require running the Lean compiler in the browser.
 
