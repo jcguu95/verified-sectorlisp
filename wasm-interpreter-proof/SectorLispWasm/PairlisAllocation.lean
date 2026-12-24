@@ -74,16 +74,17 @@ theorem pairlis_allocations (env : AssocRuntime) (bounds : ScanBounds) (b : Host
         [const32 (runtimeWord ps),const32 (runtimeWord qs),const32 (runtimeWord (.cell (st.next+1))),.basic (.call 14)],w⟩ ∧
       ReadRuntimeState env.toReadRuntime out.next (fuel-2) finish (steps+2) cache pending (BitVec.ofNat 32 bounds.scratch) s' m' ∧
       AssocMemory out.heap out.next m' ∧ ReadMemory env.toReadRuntime out.heap out.next finish dynamic m' ∧
-      ScanMemory bounds m' ∧ lengthMem m≤lengthMem m' ∧ Encodable (.cell (st.next+1)) := by
+      ScanMemory bounds m' ∧ lengthMem m≤lengthMem m' ∧ Encodable (.cell (st.next+1)) ∧
+      PairlisStoreFrame s s' ∧ ScanPreserves m m' 65536 := by
   dsimp only
   let f:=pairlisFieldsFrame env.inst parameters arguments environment p ps q qs
   let ready:=pairlisAllocatedFrame env.inst parameters arguments environment p ps q qs (.cell st.next)
   have firstArgs:=pairlis_first_arguments s f p q (by simp [f,pairlisFieldsFrame]) (by simp [f,pairlisFieldsFrame])
-  obtain ⟨a1,s1,m1,alloc1,state1,memory1,names1,pages1,growth1,bindingEncoded,internal1⟩:=
+  obtain ⟨a1,s1,m1,alloc1,state1,memory1,names1,pages1,growth1,bindingEncoded,internal1,frame1,bytes1⟩:=
     pairlis_alloc_correct env bounds b st fuel finish steps cache pending s m f w dynamic p q state memory names pages
       (by omega) (by omega) layout rfl hp hq
   have save:=pairlis_second_arguments s1 env.inst parameters arguments environment p ps q qs (.cell st.next)
-  obtain ⟨a2,s2,m2,alloc2,state2,memory2,names2,pages2,growth2,envEncoded,internal2⟩:=
+  obtain ⟨a2,s2,m2,alloc2,state2,memory2,names2,pages2,growth2,envEncoded,internal2,frame2,bytes2⟩:=
     pairlis_alloc_correct env bounds b (Lisp.alloc st p q) (fuel-1) finish (steps+1) cache pending s1 m1 ready w dynamic
       (.cell st.next) environment state1 memory1 names1 pages1 (by omega) (by dsimp only [Lisp.alloc]; omega)
       layout rfl bindingEncoded he
@@ -94,7 +95,7 @@ theorem pairlis_allocations (env : AssocRuntime) (bounds : ScanBounds) (b : Host
       (s2,ready,[const32 (runtimeWord ps),const32 (runtimeWord qs),const32 (runtimeWord (.cell (st.next+1))),.basic (.call 14)]) := by
     simpa only [ReduceTrans,ReduceTuple,toEList,List.map_append,List.cons_append,List.nil_append,List.append_assoc,Lisp.alloc] using run
   obtain ⟨actions,browser,_⟩:=browser_run_of_reduceTrans full b w
-  refine ⟨actions,s2,m2,browser,?_,memory2,names2,pages2,Nat.le_trans growth1 growth2,?_⟩
+  refine ⟨actions,s2,m2,browser,?_,memory2,names2,pages2,Nat.le_trans growth1 growth2,?_,frame1.trans frame2,bytes1.trans bytes2⟩
   · have fuelEq : fuel-1-1=fuel-2 := by omega
     have stepsEq : steps+1+1=steps+(2:I32) := by rw [BitVec.add_assoc]; rfl
     simpa only [fuelEq,stepsEq] using state2

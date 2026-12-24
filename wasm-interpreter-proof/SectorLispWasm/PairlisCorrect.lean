@@ -43,7 +43,7 @@ def PairlisSimulation (env : AssocRuntime) (bounds : ScanBounds) (st : Lisp.Stat
       ReadRuntimeState env.toReadRuntime out.next (fuel-cost) finish (steps+BitVec.ofNat 32 cost) cache pending
         (BitVec.ofNat 32 bounds.scratch) s' m' ∧
       AssocMemory out.heap out.next m' ∧ ReadMemory env.toReadRuntime out.heap out.next finish dynamic m' ∧
-      ScanMemory bounds m' ∧ lengthMem m≤lengthMem m' ∧ ScanEffects w w' []
+      ScanMemory bounds m' ∧ lengthMem m≤lengthMem m' ∧ ScanEffects w w' [] ∧ PairlisStoreFrame s s' ∧ ScanPreserves m m' 65536
 
 /-- Source induction constructs every actual recursive call14 and both allocations in
 source order. The returned heap, result, counters, names and source I/O are exact. -/
@@ -57,7 +57,7 @@ theorem pairlis_cost_simulation (env : AssocRuntime) (bounds : ScanBounds)
     have positive : 0<fuel := by omega
     obtain ⟨actions,run⟩:=pairlis_nil_call env b st.next fuel finish steps cache pending
       (BitVec.ofNat 32 bounds.scratch) s m caller w arguments environment state positive instanceEq
-    refine ⟨actions,scanTickStore env.toScanRuntime s fuel steps,m,hitWorld w 20,?_,?_,memory,names,pages,Nat.le_refl _,ScanEffects.hit w 20⟩
+    refine ⟨actions,scanTickStore env.toScanRuntime s fuel steps,m,hitWorld w 20,?_,?_,memory,names,pages,Nat.le_refl _,ScanEffects.hit w 20,pairlis_tick_frame env.toReadRuntime s fuel steps,ScanPreserves.refl _ _⟩
     · exact run
     · exact state.afterTick positive
   | @binding st out parameters arguments environment p ps q qs result cost hp hq child ih =>
@@ -77,17 +77,17 @@ theorem pairlis_cost_simulation (env : AssocRuntime) (bounds : ScanBounds)
     obtain ⟨entryActions,entryRun⟩:=pairlis_binding_entry env b st fuel finish steps cache pending
       (BitVec.ofNat 32 bounds.scratch) s m caller w parameters arguments environment p ps q qs
       state memory positive instanceEq hp hq
-    obtain ⟨allocActions,s2,m2,allocRun,state2,memory2,names2,pages2,growth2,envEncoded⟩:=
+    obtain ⟨allocActions,s2,m2,allocRun,state2,memory2,names2,pages2,growth2,envEncoded,frame2,bytes2⟩:=
       pairlis_allocations env bounds b st (fuel-1) finish (steps+1) cache pending s1 m (hitWorld w 21)
         parameters arguments environment p ps q qs dynamic state1 memory names pages
         (by omega) room layout ep eq encoded
-    obtain ⟨childActions,s3,m3,w3,childRun,state3,memory3,names3,pages3,growth3,effects3⟩:=
+    obtain ⟨childActions,s3,m3,w3,childRun,state3,memory3,names3,pages3,growth3,effects3,frame3,bytes3⟩:=
       ih (fuel-1-2) finish (steps+1+2) cache pending s2 m2 ready b (hitWorld w 21) dynamic
         state2 memory2 names2 pages2 layout capacity envEncoded (by omega) rfl
     have body:=browser_run_trans allocRun childRun
     have returned:=browser_native_return b s1 s3 caller f ready (hitWorld w 21) w3 (allocActions++childActions)
       (toEList (pairlisAllocFirst++pairlisAllocRest)) (runtimeWord result) body
-    refine ⟨_,s3,m3,w3,browser_run_trans entryRun returned,?_,memory3,names3,pages3,Nat.le_trans growth2 growth3,?_⟩
+    refine ⟨_,s3,m3,w3,browser_run_trans entryRun returned,?_,memory3,names3,pages3,Nat.le_trans growth2 growth3,?_,(pairlis_tick_frame env.toReadRuntime s fuel steps).trans (frame2.trans frame3),bytes2.trans bytes3⟩
     · have fuelEq : fuel-1-2-cost=fuel-(3+cost) := by omega
       have stepsEq : steps+1+2+BitVec.ofNat 32 cost=steps+BitVec.ofNat 32 (3+cost) := by
         have three : (1:I32)+2=BitVec.ofNat 32 3 := rfl
