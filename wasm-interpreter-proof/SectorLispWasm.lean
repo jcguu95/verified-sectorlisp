@@ -128,3 +128,8 @@ import SectorLispWasm.ApplyResolveControl
 import SectorLispWasm.AssocEvaluator
 import SectorLispWasm.ApplyResolveLookup
 import SectorLispWasm.ApplyResolveComposition
+
+import SectorLispWasm.PairlisEvaluator
+import SectorLispWasm.ApplyAnonymousControl
+import SectorLispWasm.ApplyAnonymousBinding
+import SectorLispWasm.ApplyAnonymousComposition

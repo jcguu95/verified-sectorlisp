@@ -4,6 +4,36 @@ import SectorLispWasm.ReadAllocationMemory
 namespace SectorLisp.WasmBridge
 open Wasm SlispCompiler.Wasm
 
+/-- Pairlis writes only heap count1 and tick counters3/4; every other actual
+runtime global, including evaluator0/11, is retained. -/
+def PairlisStoreFrame (s s' : StoreRecord) : Prop :=
+  ∀ index, index≠1 → index≠3 → index≠4 → s'.globals[index]?=s.globals[index]?
+
+theorem PairlisStoreFrame.trans {s s' s'' : StoreRecord}
+    (first : PairlisStoreFrame s s') (next : PairlisStoreFrame s' s'') : PairlisStoreFrame s s'' := by
+  intro index h1 h3 h4
+  exact (next index h1 h3 h4).trans (first index h1 h3 h4)
+
+theorem pairlis_tick_frame (env : ReadRuntime) (s : StoreRecord) (fuel : Nat) (steps : I32) :
+    PairlisStoreFrame s (scanTickStore env.toScanRuntime s fuel steps) := by
+  intro index _ h3 h4
+  exact assoc_tick_frame env s fuel steps index h3 h4
+
+/-- The proved full allocation store itself supplies the global frame. -/
+theorem pairlis_allocation_frame (s : StoreRecord) (inst : Instance) (m : Memory) (count : Nat)
+    (h : AllocContext s inst m count) (p q : Ptr)
+    (countIndex : h.countIndex=1) (fuelIndex : h.fuelIndex=3) (stepsIndex : h.stepsIndex=4) :
+    PairlisStoreFrame s (fullAllocStore s m count h p q) := by
+  intro index h1 h3 h4
+  change (writeGlobal _ h.countIndex h.countGlobal _).globals[index]?=s.globals[index]?
+  rw [global_write_other _ h.countIndex index _ _ (by omega)]
+  change (ensureStore (tickStore s h.fuelIndex h.stepsIndex h.fuelGlobal h.stepsGlobal h.fuel h.steps)
+    m (allocEnd count)).globals[index]?=s.globals[index]?
+  rw [(ensureStore_fields _ m (allocEnd count)).2.2]
+  unfold tickStore
+  rw [global_write_other _ h.stepsIndex index _ _ (by omega),
+    global_write_other _ h.fuelIndex index _ _ (by omega)]
+
 /-- The common allocated-domain/encoding invariant survives the actual ensure/two-store update.
 Future capacity is derived from the real grown memory, not assumed as a successful state. -/
 theorem AssocMemory.afterAlloc {heap : Heap} {count : Nat} {m : Memory}
@@ -58,7 +88,8 @@ theorem pairlis_alloc_correct (env : AssocRuntime) (bounds : ScanBounds) (b : Ho
       ReadMemory env.toReadRuntime (Lisp.alloc st p q).heap (Lisp.alloc st p q).next finish dynamic m' ∧
       ScanMemory bounds m' ∧ lengthMem m≤lengthMem m' ∧ Encodable (.cell st.next) ∧
       ReduceTrans (s,caller,[const32 (runtimeWord p),const32 (runtimeWord q),.basic (.call 12)])
-        (s',caller,[const32 (runtimeWord (.cell st.next))]) := by
+        (s',caller,[const32 (runtimeWord (.cell st.next))]) ∧
+      PairlisStoreFrame s s' ∧ ScanPreserves m m' 65536 := by
   let h:=state.allocContext pages positive room layout
   obtain ⟨run,state',stored⟩:=state.allocExecution pages positive room layout st.heap memory.stored p q caller instanceEq
   obtain ⟨actions,browser,same⟩:=browser_run_of_reduceTrans run b w
@@ -71,7 +102,7 @@ theorem pairlis_alloc_correct (env : AssocRuntime) (bounds : ScanBounds) (b : Ho
   have encoded : Encodable (.cell st.next) := by
     change 32768+4*st.next<4294967296
     unfold cellAddress at endBound; omega
-  refine ⟨actions,fullAllocStore s m st.next h p q,cellMemory (ensuredMemory m (allocEnd st.next)) st.next p q,?_,?_,?_,?_,pages.afterAlloc st.next p q below,?_,encoded,run⟩
+  refine ⟨actions,fullAllocStore s m st.next h p q,cellMemory (ensuredMemory m (allocEnd st.next)) st.next p q,?_,?_,?_,?_,pages.afterAlloc st.next p q below,?_,encoded,run,?_,?_⟩
   · simpa only [same] using browser
   · simpa only [Lisp.alloc] using state'
   · dsimp only [Lisp.alloc,SectorLisp.write]
@@ -79,6 +110,9 @@ theorem pairlis_alloc_correct (env : AssocRuntime) (bounds : ScanBounds) (b : Ho
   · dsimp only [Lisp.alloc,SectorLisp.write]
     exact names.afterAlloc p q state.finishBound capacity
   · rw [cellMemory_length _ _ _ _ capacity]; exact ensuredMemory_length_mono _ _
+
+  · exact pairlis_allocation_frame s env.inst m st.next h p q rfl rfl rfl
+  · exact read_allocation_atom_frame m st.next p q capacity
 
 /-- Pairlis costs are positive and bound its monotone source allocations. -/
 theorem pairlis_cost_bounds {st out : Lisp.State} {parameters arguments environment result : Ptr} {cost : Nat}
@@ -90,3 +124,7 @@ end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.AssocMemory.afterAlloc
 #print axioms SectorLisp.WasmBridge.pairlis_alloc_correct
 #print axioms SectorLisp.WasmBridge.pairlis_cost_bounds
+
+#print axioms SectorLisp.WasmBridge.PairlisStoreFrame.trans
+#print axioms SectorLisp.WasmBridge.pairlis_tick_frame
+#print axioms SectorLisp.WasmBridge.pairlis_allocation_frame
