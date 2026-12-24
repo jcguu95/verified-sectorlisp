@@ -1,4 +1,5 @@
-import SectorLispWasm.ScanPreserves
+import SectorLispWasm.ScanStoreFrame
+import SectorLispWasm.ReadMemoryFrame
 
 namespace SectorLisp.WasmBridge
 open Wasm
@@ -18,7 +19,7 @@ def ScanSimulation (env : ScanRuntime) (bounds : ScanBounds) (b : HostBindings) 
       ⟨s',caller,[const32 (BitVec.ofNat 32 result.token.length)],w'⟩ ∧
       ScanRuntimeState env count (fuel-result.consumed) (steps+BitVec.ofNat 32 result.consumed)
         (BitVec.ofNat 32 result.cache.word.toNat) (extendedByte result.pending) (BitVec.ofNat 32 bounds.scratch) s' m' ∧
-      ScanMemory bounds m' ∧ TokenStored m' bounds.scratch result.token ∧ ScanEffects w w' (keys.take result.consumed) ∧ ScanPreserves m m' bounds.scratch
+      ScanMemory bounds m' ∧ TokenStored m' bounds.scratch result.token ∧ ScanEffects w w' (keys.take result.consumed) ∧ ScanPreserves m m' bounds.scratch ∧ ScanStoreFrame s s' ∧ lengthMem m≤lengthMem m'
 
 /-- Full recursive actual native scan26 correctness against the EXISTING successful scanToken.
 The source input-list induction supplies every recursive call and discharges both repeat helpers.
@@ -71,7 +72,7 @@ theorem scan_correct (env : ScanRuntime) (bounds : ScanBounds) (b : HostBindings
         cases same
         let rule : I32 := if pending.toNat≤32 then 25 else 26
         let w2:=hitWorld w1 rule
-        obtain ⟨childActs,s',m',w',child,state',memory',stored',effects',frame'⟩:=
+        obtain ⟨childActs,s',m',w',child,state',memory',stored',effects',frame',storeFrame',growth'⟩:=
           (ih _ _ _ nextSource) s1 f1 m1 w2 (fuel-1) (steps+1) (BitVec.ofNat 32 key.word.toNat)
             state1 memory1 stored1 appendedBound (by simp only [List.length_cons] at enough; omega) inst1
             (input1.hit rule) validRest mutations1 outRest eventRest
@@ -105,9 +106,11 @@ theorem scan_correct (env : ScanRuntime) (bounds : ScanBounds) (b : HostBindings
         have fullEffects := (effects1.trans (ScanEffects.hit w1 rule)).trans effects'
         have fuelEq : fuel-1-next.consumed=fuel-(next.consumed+1) := by omega
         rw [fuelEq,scan_steps_succ] at state'
-        refine ⟨prefixActs++suffixActs,s',m',w',browser_run_trans prefixRun suffixRun,state',memory',stored',?_,?_⟩
+        refine ⟨prefixActs++suffixActs,s',m',w',browser_run_trans prefixRun suffixRun,state',memory',stored',?_,?_,?_,?_⟩
         · simpa only [List.take_succ_cons,List.singleton_append] using fullEffects
         · exact (ScanPreserves.prepared bounds m token pending memory fits).trans frame'
+        · exact (scan_next_store_frame env s m fuel bounds.scratch steps cache pending token key).trans storeFrame'
+        · exact Nat.le_trans (scan_prepared_length_mono bounds m token pending memory fits) growth'
     · rw [X86.scan_token_stop pending token key rest more] at source
       have same:=Option.some.inj source
       cases same
@@ -122,7 +125,7 @@ theorem scan_correct (env : ScanRuntime) (bounds : ScanBounds) (b : HostBindings
         (extendedByte (X86.normalizeEchoByte key.ascii)) inst1 state1.funcs length1 old1 key1
         (scan_token_length_nonzero bounds _ positiveToken tokenFits) nonspace stop
       have fullEffects:=effects1.trans (ScanEffects.hit w1 27)
-      refine ⟨prefixActs++suffixActs,s1,m1,hitWorld w1 27,browser_run_trans prefixRun suffixRun,?_,memory1,stored1,?_,ScanPreserves.prepared bounds m token pending memory fits⟩
+      refine ⟨prefixActs++suffixActs,s1,m1,hitWorld w1 27,browser_run_trans prefixRun suffixRun,?_,memory1,stored1,?_,ScanPreserves.prepared bounds m token pending memory fits,scan_next_store_frame env s m fuel bounds.scratch steps cache pending token key,scan_prepared_length_mono bounds m token pending memory fits⟩
       · simpa only [BitVec.ofNat_eq_ofNat] using state1
       · simpa only [List.take,List.singleton_append,List.append_nil] using fullEffects
 

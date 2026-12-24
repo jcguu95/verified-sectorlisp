@@ -1,0 +1,60 @@
+import SectorLispWasm.ReadRuntime
+import SectorLispWasm.ReadMemoryFrame
+
+namespace SectorLisp.WasmBridge
+open Wasm SlispCompiler.Wasm
+
+/-- Reader memory represents the old ordered names and independent source cons heap. -/
+structure ReadMemory (env : ReadRuntime) (heap : SectorLisp.Heap) (count finish : Nat)
+    (dynamic : List (Nat × List X86.Byte)) (m : Memory) : Prop where
+  builtinNames : InternNamesStored m 0 env.builtins
+  dynamicNames : InternDynamicStored m 478 finish dynamic
+  builtinBefore : ∀ (j offset : Nat) (name : List X86.Byte), env.builtins[j]?= some (offset,name) → offset+name.length<finish
+  heap : HeapStored heap count (memoryView m.data)
+  atomMemory : 65536≤lengthMem m
+
+/-- Intern's source frontier and records have an exact physical representation, preserving the heap. -/
+theorem ReadMemory.afterIntern {env : ReadRuntime} {heap : SectorLisp.Heap} {count finish : Nat}
+    {dynamic : List (Nat × List X86.Byte)} {m : Memory} (memory : ReadMemory env heap count finish dynamic m)
+    (token : List X86.Byte) (nonzero : NoNul token)
+    (newBound : X86.firstInitialName token (env.builtins++dynamic)=none → finish+token.length+1≤32768) :
+    ∃ dynamicResult,
+      (X86.internName token (env.builtins++dynamic) finish).records=env.builtins++dynamicResult ∧
+      ReadMemory env heap count (X86.internName token (env.builtins++dynamic) finish).finish dynamicResult
+        (internResultMemory m token (env.builtins++dynamic) finish) := by
+  cases lookup : X86.firstInitialName token (env.builtins++dynamic) with
+  | some symbol =>
+    exact ⟨dynamic,by simp only [X86.internName,lookup],
+      by simpa only [internResultMemory,X86.internName,lookup] using memory⟩
+  | none =>
+    have atom := newBound lookup
+    have room : finish+token.length+1≤lengthMem m := by have page:=memory.atomMemory; omega
+    refine ⟨dynamic++[(finish,token)],?_,?_⟩
+    · simp only [X86.internName,lookup,List.append_assoc]
+    · simp only [internResultMemory,X86.internName,lookup]
+      refine ⟨memory.builtinNames.created finish token memory.builtinBefore room atom,
+        memory.dynamicNames.appendCreated token nonzero room atom,?_,
+        intern_created_heap memory.heap finish token room atom,?_⟩
+      · intro j offset name found
+        have before:=memory.builtinBefore j offset name found; omega
+      · rw [internCreatedMemory_length m finish token room]; exact memory.atomMemory
+
+/-- Complete scanner preservation retains names, pointer table, heap and initial atom capacity.
+The frame and capacity properties are proved by scan_correct from actual scanner execution. -/
+theorem ReadMemory.afterScan {env : ReadRuntime} {heap : SectorLisp.Heap} {count finish scratch : Nat}
+    {dynamic : List (Nat × List X86.Byte)} {m m' : Memory}
+    (memory : ReadMemory env heap count finish dynamic m) (frame : ScanPreserves m m' scratch)
+    (growth : lengthMem m≤lengthMem m') (frontier : finish≤scratch)
+    (table : 32768+4*env.builtins.length≤scratch)
+    (heapBelow : ∀ index, index<count → cellAddress index+8≤scratch) :
+    ReadMemory env heap count finish dynamic m' := by
+  refine ⟨memory.builtinNames.afterScan frame (by omega) ?_,memory.dynamicNames.afterScan frame frontier,
+    memory.builtinBefore,frame.heap memory.heap heapBelow,?_⟩
+  · intro j offset name found
+    have below:=memory.builtinBefore j offset name found; omega
+  · exact Nat.le_trans memory.atomMemory growth
+
+end SectorLisp.WasmBridge
+#print axioms SectorLisp.WasmBridge.ReadMemory.afterIntern
+
+#print axioms SectorLisp.WasmBridge.ReadMemory.afterScan
