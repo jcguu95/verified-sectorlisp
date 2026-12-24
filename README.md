@@ -6,3 +6,6 @@
 
 3. **Our direct Sector Lisp interpreter, written in Lean.**
    The independent [sLispInterpreter](sLispInterpreter) evaluates source directly, with a REPL, dynamic bindings, GC, READ and PRINT; it uses neither the compiler nor a CPU simulator. It has passed finite comparisons against the original 8086 implementation, but those tests are not a formal correctness proof. The compiler also contains the smaller [SourceEval](sLispCompiler/SlispCompiler/SourceEval.lean) reference interpreter for a limited subset; no correctness theorem connecting that executable evaluator to the formal evaluation relation has been established.
+
+4. **Our Sector Lisp → WebAssembly compiler backend, written in Lean.**
+   The [Wasm backend](sLispCompiler/docs/wasm-backend.md) emits WebAssembly text, which is encoded to binary and executed in Wasmtime, with its own runtime for evaluation, GC, READ and PRINT. Retained validation records show 780 program comparisons against our Lean interpreter and the original 8086 interpreter, covering 40 declared semantic rule families and 32 additional unit/CLI checks. These are finite tests, not a formal correctness proof; the 8086 correctness theorem does not establish Wasm correctness. Browser UI integration remains future work.
