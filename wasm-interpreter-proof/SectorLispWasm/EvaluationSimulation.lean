@@ -81,14 +81,14 @@ def applyCall (function arguments environment : Ptr) (_caller : Frame) : List Ad
 /-- A no-I/O actual prefix derives child host resources and exact remaining input. -/
 theorem EvaluationInputs.afterSilent {env : EvaluatorRuntime} {bounds : ScanBounds}
     {st : AssemblyLisp.EvalState} {events : List X86.BiosEvent} {cost childCost fuel finish used : Nat} {ceiling : EvaluationCeiling}
-    {steps pending hits : I32} {s s' : StoreRecord} {m : Memory} {caller childCaller : Frame}
+    {steps pending hits pending' hits' : I32} {s s' : StoreRecord} {m : Memory} {caller childCaller : Frame}
     {w w' : HostWorld} {dynamic : List (Nat × List X86.Byte)}
     (inputs : EvaluationInputs env bounds st events cost ceiling fuel finish steps pending hits s caller m w dynamic)
     (state : EvaluationState env bounds st (fuel-used) finish (steps+BitVec.ofNat 32 used)
-      pending hits s' m dynamic) (effects : EvaluationEffects w w' [])
+      pending' hits' s' m dynamic) (effects : EvaluationEffects w w' [])
     (budget : used+childCost≤cost) (instanceEq : childCaller.inst=env.inst) :
     EvaluationInputs env bounds st events childCost ceiling (fuel-used) finish
-      (steps+BitVec.ofNat 32 used) pending hits s' childCaller m w' dynamic := by
+      (steps+BitVec.ofNat 32 used) pending' hits' s' childCaller m w' dynamic := by
   have enough:=inputs.enough
   have output : w'.output=w.output := by simpa using effects.output
   have eventsEq : w'.events=w.events := by simpa using effects.events

@@ -144,3 +144,7 @@ import SectorLispWasm.EvaluationEvlis
 
 import SectorLispWasm.EvaluationEvcon
 import SectorLispWasm.EvaluationEvconCases
+
+import SectorLispWasm.EvaluationConditional
+import SectorLispWasm.ApplicationControl
+import SectorLispWasm.EvaluationApplicationPrefix
