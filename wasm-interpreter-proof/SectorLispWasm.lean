@@ -171,3 +171,8 @@ import SectorLispWasm.ReadPendingAny
 import SectorLispWasm.EvaluationReadValue
 import SectorLispWasm.EvaluationApplyRead
 import SectorLispWasm.EvaluationApplyPrint
+
+import SectorLispWasm.SourceNames
+import SectorLispWasm.ReadNameExtension
+import SectorLispWasm.NamedEvaluation
+import SectorLispWasm.NamedApplyRead
