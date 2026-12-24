@@ -409,3 +409,11 @@ Root integration: 2379 jobs/1047 owned theorem audits, standard axioms only; [re
 `EvaluationEvlis.evaluation_evlis_cons` uses the same full uniform contract for both children. It constructs actual native17/tick/hit6, head22, recursive17 using the original SAVED tail, alloc12 and original caller return, preserving exact source result/state/counters, memory/names/pages/growth and ordered I/O. The source allocation ceiling and both uniform child hypotheses remain explicit; the full source-capacity certificate and mutual recursors must discharge them. Both Evcon cases, conditional/application, remaining primitive lifting, collector/metadata coherence and module initialization remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2423 jobs/1121 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-evlis-support-proof.json). Runtime bytes and runtime tests are unchanged.
+
+## Shared current Evcon selected and skipped branches
+
+`EvaluationEvcon.evaluation_evcon_predicate` constructs the current guardless native18 entry/tick, predicate Eval22 and CURRENT post-predicate clause/tail refetch. Its uniform predicate hypothesis returns the same full evaluator state; source keyboard-prefix and actual ordered I/O derive every later-child resource. `EvaluationInputs.afterHit` derives the unchanged input contract across actual host-only bookkeeping.
+
+`evaluation_evcon_selected` derives nonzero encoding from the source non-NIL predicate, reads CURRENT body fields, executes hit7/body22 and returns through the original native caller. `evaluation_evcon_skipped` executes NIL selection, hit8/CURRENT tail18 and both early-return labels to the original caller. Both retain exact source result/state/fuel/steps, full memory/names/pages/growth, encoding, ordered I/O and remaining input. Each still uses two SAME-contract uniform child hypotheses; the complete source mutual recursors must discharge them. Conditional/application, remaining primitive lifting, source-capacity/metadata/GC coherence, whole module initialization and final interpreter correctness remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2427 jobs/1125 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-evcon-support-proof.json). Runtime bytes and runtime tests are unchanged.

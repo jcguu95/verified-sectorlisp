@@ -141,3 +141,6 @@ import SectorLispWasm.EvaluationBase
 
 import SectorLispWasm.EvaluationPrefix
 import SectorLispWasm.EvaluationEvlis
+
+import SectorLispWasm.EvaluationEvcon
+import SectorLispWasm.EvaluationEvconCases
