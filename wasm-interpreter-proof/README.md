@@ -203,3 +203,12 @@ The full root passes 2273 jobs and all 763 owned theorem axiom audits with stand
 - `PairlisNil.lean` records exact native closures and proves `pairlis_nil_correct`: original NIL parameters return the unchanged environment through actual native invocation, tick, hit20, environment load and early caller return. Fuel decreases by one; heap, memory and represented reader state are unchanged. This proof assumes concrete runtime/state/resources, and no future callee execution.
 
 The integrated root passes 2279 jobs and all 778 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/binding-support-proof.json). Complete recursive assoc/Pairlis and Eval/Apply integration, module initialization/validation/instantiation and final interpreter correctness remain open. Full interpreter correctness is *not established*.
+
+
+## Complete native environment lookup
+
+- `AssocMemory.lean` defines a common represented heap with allocated domain, encoded fields and physical capacity. Successful original source fetches derive cell tags and complete native car10/cdr11 execution; no callee-correctness premise is supplied.
+- `BindingControl.lean` constructs the actual require5 guards, four field calls and saved locals. `AssocSelection.lean` proves represented pointer comparison, first-match hit18/early return, and miss19 with the original recursive arguments.
+- `AssocCorrect.lean` proves `assoc_simulation` for every finite original successful `AssemblyLisp.Assoc` derivation. Source-cost induction constructs all recursive native calls and caller returns, with exact result/fuel/steps, unchanged linear memory, all globals outside the two tick counters, and unchanged ordered input/output/events. Concrete closures, represented heap/domain/encoding/capacity and sufficient finite fuel remain explicit. Absent bindings have no successful source derivation and are outside this theorem's domain.
+
+All 793 owned theorem axiom audits and the 2287-job root pass with standard axioms only; see [the integration receipt](evidence/assoc-support-proof.json). Complete recursive Pairlis, Eval/Apply integration, initialization/validation/instantiation and the final interpreter theorem remain open. Full interpreter correctness is *not established*.
