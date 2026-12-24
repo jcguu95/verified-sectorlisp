@@ -82,3 +82,5 @@ import SectorLispWasm.EvconSkipped
 import SectorLispWasm.EvconRepairBinary
 
 import SectorLispWasm.EvlisControl
+
+import SectorLispWasm.EvlisComposition

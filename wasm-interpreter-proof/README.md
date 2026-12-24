@@ -279,3 +279,12 @@ Root integration: 2331 jobs/911 owned theorem audits, standard axioms only; [rec
 These proofs assume concrete runtime/state, represented original fetches and positive entry fuel; they assume no future head/tail/allocation execution. The source mutual induction must still supply those child runs, preserve shared state, and complete allocation/caller return. Full Evlis and full interpreter correctness are *not established*.
 
 Root integration: 2333 jobs/917 owned theorem audits, standard axioms only; [receipt](evidence/evlis-support-proof.json). The shipped4,604byte runtime and its existing test receipts are unchanged.
+
+
+## Evlis allocation and native return composition
+
+`EvaluatorAllocation.evaluator_alloc_correct` constructs the full actual alloc12 execution and proves its exact source heap/result, atomic fields, allocated-domain encoding, ordered names, reader globals, evaluator initial-count/dynamic bookkeeping and memory-growth budget. Only count/fuel/steps globals change; this frame follows from the actual final store, not a supplied machine post-state.
+
+`EvlisComposition.evlis_cons_composition` connects native17 entry and the two child calls to the independently proved allocation and original caller return. It supplies the exact original Evlis.cons rule from the same source fetch/head/tail derivations. Head/tail machine runs and their post-source representation/resources remain explicit source-mutual-induction duties. Full Evlis and full interpreter correctness are *not established*.
+
+Root integration: 2337 jobs/920 owned theorem audits, standard axioms only; [receipt](evidence/evlis-allocation-support-proof.json). The runtime bytes and prior runtime test receipts are unchanged.
