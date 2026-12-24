@@ -1,5 +1,8 @@
 # Sector Lisp Wasm interpreter proof
 
+Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Concrete runtime profile initialization, the separate browser warm-up, original-scope source certificate/metadata/GC obligations and the final interpreter theorem remain open. Earlier sections record milestones; later sections supersede their earlier open duties. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/whole-binary-decoding-support-proof.json).
+
+
 Current shipped interpreter: **4,604 bytes**, SHA-256 `0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`. `EvconRepairBinary.lean` represents these bytes and kernel-connects33 function/declaration windows. `Binary.lean` and the historical milestones below retain the earlier4,612byte module; its bytes are preserved at `evidence/legacy-interpreter-4612.wasm`. The source-incompatible Evcon require15 was removed; no other function body or memory/data/table declaration changed.
 
 
@@ -520,11 +523,11 @@ Root integration: 2513 jobs/1281 owned theorem audits, standard axioms only; [re
 
 ## Complete candidate module typing and instantiation
 
-`ModuleImage` records the complete explicit AST produced by the owned decoder probe. `ByteProvenance.current_bytes` proves its flat input equals the preserved72-block4604-byte image. An exact native decoder-to-AST comparison returns true; this is test evidence. The formal whole-binary decoding equality is still open.
+`ModuleImage` records the complete explicit AST produced by the owned decoder probe. `ByteProvenance.current_bytes` proves its flat input equals the preserved72-block4604-byte image. An exact native decoder-to-AST comparison returns true; this is test evidence. The formal whole-binary decoding equality is now proved by `WholeModule.shipped_decoded`.
 
 `ModuleValidation` proves executable validation and the foundation's declarative module typing of the candidate AST. `ModuleShape` proves all section counts, i32 memory min1/max2048, globals/table declarations, no implicit start/elements, and three data payloads of478/48/0 bytes at0/32768/65536. `ModuleImports` proves the actual five ordered import signatures have canonical typed host closures and all constant global/data offset expressions evaluate. `ModuleAllocation.module_instantiates` proves there exists a foundation Instantiate of that same complete candidate AST, including concrete allocation, bounds and data memory initialization. These proofs assume no future execution; host behavior remains the existing explicit browser model.
 
-The direct whole-decoding kernel attempt exceeded roughly57GiB RSS and was intentionally stopped; section/body certificates are the next approach. Browser setup separately invokes run36 to initialize scratch. That warm-up, concrete runtime profiles/name records/atomic map, original-scope source certificate/annotation completeness, mixed-GC refinement and the final initialized whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
+The direct whole-decoding kernel attempt exceeded roughly57GiB RSS and was intentionally stopped; the compositional section/body proof below now closes whole decoding. Browser setup separately invokes run36 to initialize scratch. That warm-up, concrete runtime profiles/name records/atomic map, original-scope source certificate/annotation completeness, mixed-GC refinement and the final initialized whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,533 jobs / 1,302 owned theorem axiom audits, standard axioms only, no sorryAx.
 
@@ -534,6 +537,22 @@ Root integration: 2,533 jobs / 1,302 owned theorem axiom audits, standard axioms
 
 `SectionPayloads` proves all eight complete noncode payload decodings and exact current-byte provenance. `RunBody` adds the previously uncovered native36 wrapper: it sets scratch to65536+8×max(heap_limit,initial_count), then invokes Eval22(0,0). The legacy33-window receipt remains unchanged (31 functions plus2 declarations); the separately proved wrapper reaches all32 functions. `CodeFields` identifies all candidate bodies/locals and type-index pairing with the independently verified named code, by definitional equality.
 
-Whole code-vector/section-fold decoding, isolated-to-global-window transport, concrete initialization/warm-up, original source certificate/metadata/mixed-GC refinement and the final whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
+Whole code-vector/section-fold decoding and exact global-window composition are now proved below. Concrete runtime profile initialization/warm-up, original source certificate/metadata/mixed-GC refinement and the final whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,549 jobs / 1,386 owned theorem axiom audits; 84 new audits, standard axioms only, no sorryAx.
+
+## Whole shipped-binary decoding, validation and instantiation
+
+`ScalarDecoder` supplies exact actual const/numeric parser equations. `ModuleCursor` and `CodeCursor` preserve the original backing ByteArray and absolute clamped byte/take cursors. `RawCodeWindows` proves all32 raw code successes and their exact next cursors in that full buffer; `CodeVector.decoded` composes them into the actual complete code vector. `GlobalSections` proves all8 complete noncode payloads at their actual global windows. `CustomSection` retains the debug suffix permitted by the custom name reader.
+
+`FoldReader.fold_reader` is definitionally the foundation's `foldSections`, including header, section order, framing and errors. `SectionFold` supplies all9 actual callbacks. `WholeModule.reader_decoded` consumes every byte; `WholeModule.folded` transfers that result to the foundation fold; exact type/code counts and pairing yield `WholeModule.shipped_decoded`:
+
+```lean
+Decoder.decode EvconRepairBinary.bytes = .ok ModuleImage.module
+```
+
+`DecodedModule.instantiates` joins that exact shipped decoding to executable validation, declarative module typing and foundation instantiation of the SAME module, using canonical modeled imports, evaluated initializers, bounds and initial data writes. It assumes no successful whole decoding or future interpreter execution.
+
+The separate JavaScript-triggered native36 scratch warm-up and concrete runtime profiles/name records/atomic map still need proof. Original-scope source certificate/metadata annotation completeness, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is *not established*.
+
+Root integration: 2,571 jobs / 1,495 owned theorem axiom audits; 109 new audits, standard axioms only, no sorryAx. Runtime bytes and the original104 source pins are unchanged. [Receipt](evidence/whole-binary-decoding-support-proof.json).
