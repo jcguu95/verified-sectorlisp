@@ -17,3 +17,4 @@ import SectorLispWasm.CopyCall
 import SectorLispWasm.CopyPointer
 import SectorLispWasm.CopyReady
 import SectorLispWasm.CopyStageAlloc
+import SectorLispWasm.CopyStateEntry
