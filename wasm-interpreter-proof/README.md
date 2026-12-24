@@ -1,5 +1,8 @@
 # Sector Lisp Wasm interpreter proof
 
+Current shipped interpreter: **4,604 bytes**, SHA-256 `0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`. `EvconRepairBinary.lean` represents these bytes and kernel-connects33 function/declaration windows. `Binary.lean` and the historical milestones below retain the earlier4,612byte module; its bytes are preserved at `evidence/legacy-interpreter-4612.wasm`. The source-incompatible Evcon require15 was removed; no other function body or memory/data/table declaration changed.
+
+
 Work in progress. This separate Lean 4.36.0 project uses pinned Iris-Wasm semantics and reuses our pointer representation modules. The existing 8086 proof project is unchanged.
 
 Run `lake build SectorLispWasm` from this directory. The foundation and four transitive source revisions are pinned in `lakefile.toml`. The recorded remote host validation used an offline dependency-route overlay with identical owned Lean sources; public Git dependency fetching was not independently repeated.
@@ -258,3 +261,12 @@ Latest root verification: 2317 jobs/854 owned theorem audits, standard axioms on
 `EvconGuardAudit.evcon_nil_source_exists` gives a finite original Evcon derivation with NIL clauses and an explicit atomic map; it uses neither READ nor PRINT. `evcon_nil_guard_input` shows the actual post-tick require15 receives zero for that input. The counterexample is not proved reachable from the shipped browser initial state and is not evidence of a browser bug. It establishes that finite original source evaluation alone cannot justify guard success. The final theorem must derive a reachable-state invariant or repair the check, while retaining the requested scope.
 
 Root verification: 2327 jobs/872 owned theorem audits, standard axioms only; [receipt](evidence/evcon-support-proof.json). Full interpreter correctness is *not established*.
+
+
+## Repaired actual Evcon runtime
+
+`EvconRepair.evcon_repair_test_call_prefix` constructs native18 invocation/tick and all four source-derived field calls to predicate Eval22 for every represented source fetch, including NIL clauses. No non-NIL or successor execution premise is assumed. `CurrentEvaluatorRuntime` binds the repaired body in the actual function store; `EvaluatorRuntime` records its Evcon code explicitly, so QUOTE and other unchanged subproofs can be used with the current closure. The legacy guarded prefix remains under its explicit legacy-code premise.
+
+The actual binary was rebuilt reproducibly from the pinned sealed module with only require15 removed. It passes780seeded/733live/54example/24host/19UI tests. A seeded memory regression based on the Lean source counterexample now returnsNIL in four ticks; this does not prove that synthetic state is reachable from the browser initial state. The packaged demo carries the exact repaired binary.
+
+Root integration: 2331 jobs/911 owned theorem audits, standard axioms only; [receipt](evidence/evcon-repair-support-proof.json). Full mutually recursive Eval/Evlis/Evcon/Apply correctness, source-compatible GC/READ/PRINT integration and module initialization remain open. Full interpreter correctness is *not established*.

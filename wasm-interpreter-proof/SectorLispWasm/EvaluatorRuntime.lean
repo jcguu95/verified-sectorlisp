@@ -13,8 +13,9 @@ structure EvaluatorRuntime extends AssocRuntime where
   applicationAddress : Nat
   dynamicAddress : Nat
   evconBinding : inst.funcs[18]?=some evconAddress
+  evconCode : Wasm.Expr := EvalCallBody.evcon
   evconClosure : funcs[evconAddress]?=some (.funcNative inst (.tf [.i32,.i32] [.i32])
-    [.i32,.i32,.i32,.i32] EvalCallBody.evcon)
+    [.i32,.i32,.i32,.i32] evconCode)
   applyBinding : inst.funcs[19]?=some applyAddress
   applyClosure : funcs[applyAddress]?=some (.funcNative inst (.tf [.i32,.i32,.i32] [.i32])
     [.i32,.i32,.i32,.i32,.i32,.i32,.i32] EvalCallBody.apply)

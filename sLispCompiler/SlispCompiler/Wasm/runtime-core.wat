@@ -120,7 +120,6 @@
 (func $evcon (param $clauses i32) (param $env i32) (result i32)
   (local $clause i32) (local $test i32) (local $predicate i32) (local $tail i32)
   (call $tick)
-  (call $require (local.get $clauses) (i32.const 15) (i32.const 0))
   (local.set $clause (call $car (local.get $clauses)))
   (drop (call $cdr (local.get $clauses)))
   (local.set $test (call $car (local.get $clause)))

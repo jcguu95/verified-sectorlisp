@@ -6,7 +6,8 @@ Partial proof foundation. Full module initialization and complete interpreter si
 
 - [ ] Complete the exact-module machine/runtime connection.
   - [x] Select and pin [Iris-Wasm Lean](https://github.com/elefthei/iris-wasm-lean/tree/cbda7a8c9fb39f89b1e3ddcff22400fde26fd1ad) as the underlying Wasm semantics.
-  - [x] Represent the shipped 4,612-byte module — [Binary.bytes](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L245) and [byte_count](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L248).
+  - [x] Represent the shipped 4,604-byte repaired module — [EvconRepairBinary.bytes](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L223) and [byte_count](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L225). The legacy4,612bytes and decoding proofs remain preserved in `Binary.lean`.
+  - [x] Kernel-connect33 current body/declaration windows, including repaired Evcon18 — [evcon_decoded](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L395). The older individual window proofs below refer to retained legacy offsets; current window equalities transport the unchanged body arrays.
   - [x] Decode selected exact function windows with the kernel.
     - [x] Allocation, copy and collection — [alloc_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L268), [copy_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L322), [collect_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L334).
     - [x] Scanner, intern and READ29/30/31 — [scan_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L423), [intern_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L401), [readObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L390), [readList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L379), [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L368).

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Expose the existing generic WAT runtime, without a new toolchain dependency.
 
-The sealed NIL module has no compiled expression entries. Only the export
-section is extended; instruction, memory and data sections are byte-identical.
+The sealed NIL module has no compiled expression entries. The export section is extended and Evcon's source-incompatible require15 is removed.
+All other function bodies, memory, data and table sections are preserved.
 """
 from pathlib import Path
 import hashlib,json,tarfile
@@ -26,11 +26,31 @@ def sections(data):
  while pos<len(data):
   kind=data[pos];n,start=uint(data,pos+1);yield kind,data[start:start+n];pos=start+n
  assert pos==len(data)
+def repair_evcon(base):
+ result=base[:8];changed=[]
+ for kind,payload in sections(base):
+  if kind==10:
+   count,pos=uint(payload,0);bodies=[]
+   for index in range(count):
+    length,start=uint(payload,pos);body=payload[start:start+length];pos=start+length
+    if index==13:  # Five host imports, so native body13 is function18 Evcon.
+     assert body[:5]==bytes([1,4,127,16,6])
+     assert body[5:13]==bytes([32,0,65,15,65,0,16,5])
+     body=body[:5]+body[13:];changed.append(dict(function=18,removed_bytes=8))
+    bodies.append(leb(len(body))+body)
+   assert pos==len(payload);payload=leb(count)+b''.join(bodies)
+  result+=bytes([kind])+leb(len(payload))+payload
+ assert len(changed)==1
+ return result,changed
 def main():
  archive=ROOT.parent/'evidence/wasm-acceptance-01-artifacts.tar.gz';assert hashlib.sha256(archive.read_bytes()).hexdigest()==ARCHIVE_SHA
  with tarfile.open(archive) as t:
   base=t.extractfile('build/wasm-results/full-nil_lisp.wasm').read()
   wat=t.extractfile('build/wasm-results/full-nil_lisp.wat').read().decode()
+ sealed_base_sha256=hashlib.sha256(base).hexdigest()
+ base,repairs=repair_evcon(base)
+ guard="  (call $require (local.get $clauses) (i32.const 15) (i32.const 0))\n"
+ assert wat.count(guard)==1;wat=wat.replace(guard,"")
  names={}
  for kind,payload in sections(base):
   if kind!=0:continue
@@ -56,7 +76,8 @@ def main():
   source=ROOT.parent/'SlispCompiler/Wasm'/('runtime-'+name+'.wat');body=source.read_text();assert body in wat
  wat=wat.rstrip();assert wat.endswith(')')
  wat=wat[:-1]+''.join('\n(export "'+label+'" (func $'+fn+'))' for label,fn in exports.items())+'\n)\n'
+ assert hashlib.sha256(result).hexdigest()=='0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52'
  (ROOT/'interpreter.wat').write_text(wat);(ROOT/'interpreter.wasm').write_bytes(result)
- receipt=dict(base_archive_sha256=ARCHIVE_SHA,base_module_sha256=hashlib.sha256(base).hexdigest(),module_sha256=hashlib.sha256(result).hexdigest(),bytes=len(result),unchanged_sections=checks,exports=exports)
+ receipt=dict(base_archive_sha256=ARCHIVE_SHA,sealed_base_sha256=sealed_base_sha256,runtime_repairs=repairs,base_module_sha256=hashlib.sha256(base).hexdigest(),module_sha256=hashlib.sha256(result).hexdigest(),bytes=len(result),unchanged_sections=checks,exports=exports)
  (ROOT/'evidence/build.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':main()
