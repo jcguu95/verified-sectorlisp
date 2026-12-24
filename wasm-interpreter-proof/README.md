@@ -247,3 +247,14 @@ The root passes 2311 jobs and all 844 owned theorem axiom audits with standard a
 `EvalQuoteCorrect.eval_quote_correct` composes the full actual eval22 invocation and original `AssemblyLisp.Eval.quoted` rule from the same two source fetch premises. It proves the represented result and original caller return, unchanged source Lisp state/heap, exactly one tick and dynamic increment, preserved reader/global representation and no source I/O. Concrete runtime bindings, represented memory, zero initial-count and positive fuel remain explicit; no future callee execution is assumed. Whole module initialization and the other recursive Eval/Evlis/Evcon/Apply branches remain open.
 
 Latest root verification: 2317 jobs/854 owned theorem audits, standard axioms only. See [the receipt](evidence/eval-quote-support-proof.json). Full interpreter correctness is *not established*.
+
+
+## COND/Evcon control and a checked guard obligation
+
+`EvalCondControl.dynamic_cond_call_prefix` constructs actual dynamic21 field/counter work, the false QUOTE test, COND18 selection, hit3 and real Evcon18 transfer arguments. `EvconPrefix.evcon_test_call_prefix` constructs actual Evcon18 entry/tick/require15 and four complete field calls to predicate Eval22, under explicit non-NIL clauses.
+
+`EvconRefetch.evcon_refetch_correct` saves/uses the current post-predicate state and overwrites the old clause with real current car/cdr reads. The selected path constructs hit7, current-clause cdr11, body car10 and actual Eval22 arguments. `EvconSkipped.evcon_skipped_call_prefix` constructs NIL predicate selection, hit8 and recursive Evcon18 arguments with the original early-return continuation. Predicate/body/skipped child execution and complete mutual source induction remain open; these are completed control prefixes, not a completed COND theorem.
+
+`EvconGuardAudit.evcon_nil_source_exists` gives a finite original Evcon derivation with NIL clauses and an explicit atomic map; it uses neither READ nor PRINT. `evcon_nil_guard_input` shows the actual post-tick require15 receives zero for that input. The counterexample is not proved reachable from the shipped browser initial state and is not evidence of a browser bug. It establishes that finite original source evaluation alone cannot justify guard success. The final theorem must derive a reachable-state invariant or repair the check, while retaining the requested scope.
+
+Root verification: 2327 jobs/872 owned theorem audits, standard axioms only; [receipt](evidence/evcon-support-proof.json). Full interpreter correctness is *not established*.
