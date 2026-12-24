@@ -1,0 +1,59 @@
+import SectorLispWasm.CollectorInitial
+import SectorLispWasm.CollectSourceBudget
+
+namespace SectorLisp.WasmBridge
+open Wasm SlispCompiler.Wasm
+
+/-- A given original car-first SOURCE collection/cost determines exact native16
+fuel, root and heap. Every actual copier/move/caller run is constructed from the
+SAME common evaluator input. Source ordering/tree capacity remain separate duties;
+no conservative tree-size fuel or future collector state is assumed. -/
+theorem collect_source_simulation {env : EvaluatorRuntime} {bounds : ScanBounds}
+    (profile : EvaluatorCopyProfile env) (maximum : profile.runtime.maxPages=bounds.maxPages)
+    {st : AssemblyLisp.EvalState} {fuel finish mark gcCost next : Nat} {p root : Ptr} {out : Heap}
+    {ceiling : EvaluationCeiling} {steps pending hits : I32} {s : StoreRecord} {m : Memory}
+    {caller : Frame} {w : HostWorld} {dynamic : List (Nat × List X86.Byte)}
+    (inputs : EvaluationInputs env bounds st [] gcCost ceiling fuel finish steps pending hits s caller m w dynamic)
+    (source : AssemblyLisp.CarFirstHeapCollect mark st.data.heap st.data.next p out next root)
+    (costSpec : HeapCollectCost mark st.data.heap st.data.next p out next root gcCost)
+    (ordered : HeapOrdered st.data.heap) (order : mark≤st.data.next) (encoded : Encodable p)
+    {v : Value} (represented : Represents st.data.heap p v)
+    (capacity : st.data.next+v.cells≤ceiling.heap)
+    (b : HostBindings) (address : Nat) (binding : profile.runtime.inst.funcs[16]?=some address)
+    (closure : profile.runtime.funcs[address]?=some
+      (.funcNative profile.runtime.inst (.tf [.i32,.i32] [.i32]) [.i32,.i32,.i32,.i32,.i32,.i32] CollectBody.body)) :
+    ∃ actions s' m' w',
+      BrowserRun b actions ⟨s,caller,[const32 (BitVec.ofNat 32 mark),const32 (runtimeWord p),.basic (.call 16)],w⟩
+        ⟨s',caller,[const32 (runtimeWord root)],w'⟩ ∧
+      EvaluationState env bounds (AssemblyLisp.collect st out next) (fuel-gcCost) finish
+        (steps+BitVec.ofNat 32 gcCost) pending hits s' m' dynamic ∧ Encodable root ∧
+      lengthMem m≤lengthMem m' ∧ EvaluationEffects w w' [] ∧ ScanInput w' st.world.keys := by
+  obtain ⟨tree,expected,treeRep,sourceCopy,heapEq,nextEq,rootEq⟩:=AssemblyLisp.car_first_heap_collect_result source
+  have treeEq : tree=v := represents_unique treeRep represented
+  subst tree
+  have initial:=inputs.collectorInitial profile maximum order
+  have validSource:=inputs.state.memory.toAssocMemory.copySourceValid ordered
+  have valid:=inputs.state.memory.toAssocMemory.representedCopyPtr represented encoded
+  have space : st.data.next+v.cells≤profile.runtime.limit := by
+    rw [profile.limitEq]; exact Nat.le_trans capacity inputs.heapSpace
+  have costTicks:=heap_collect_cost_ticks costSpec
+  have budget : 1+3*(expected.next-st.data.next)≤fuel := by
+    have enough:=inputs.enough
+    rw [nextEq] at costTicks
+    omega
+  have same : caller.inst=profile.runtime.inst := inputs.instanceEq.trans profile.instanceEq.symm
+  obtain ⟨r,used,s',m',w',actions,copied,run,post,usedLower,usedUpper,lower,upper,ticks,globals,growth,bytes,effects⟩:=
+    collect_source_budget represented validSource valid fuel steps s m initial (v.depth+1) (by omega)
+      expected sourceCopy budget space b caller same w address binding closure
+  have sameCopy : expected=r := Option.some.inj (sourceCopy.symm.trans copied)
+  subst expected
+  have sameCost : used=gcCost := by rw [nextEq] at costTicks; omega
+  rw [sameCost] at post
+  obtain ⟨state,rootValid⟩:=inputs.state.afterCollectorCopy profile maximum copied validSource valid order
+    (Nat.le_trans upper space) post globals growth bytes
+  rw [←heapEq,←nextEq] at state
+  rw [←rootEq] at rootValid run
+  exact ⟨actions,s',m',w',run,state,rootValid,growth,effects,effects.remainingInput inputs.input (by simp)⟩
+
+end SectorLisp.WasmBridge
+#print axioms SectorLisp.WasmBridge.collect_source_simulation
