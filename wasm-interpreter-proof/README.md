@@ -141,7 +141,7 @@ Remaining work includes complete READ, PRINT integration with Eval/Apply, mutual
 - `ReadObjectAtom.lean` and `ReadObjectRefinement.lean`: complete actual native object29 atomic branch and refinement of every non-opening derivation of the existing source `ReadObject`, including exact symbol/records/frontier/cache/pending and heap representation. No recursive callee execution is assumed.
 - `ReadScanner.lean` and `ReadListNil.lean`: complete native scanner from a represented original reader state, projected ordered input/echo/events, and complete list30 NIL branch from native invocation through scanner/test/hit30/early caller return.
 
-The current remote host root build passes 2257 jobs and 739 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). General mutually recursive READ cons/list branches, read_value31 pending-reset compatibility, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
+The current remote host root build passes 2263 jobs and 747 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). Outermost read_value31 pending-reset compatibility, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
 
 ## Integrated READ allocation and recursive-path support
 
@@ -154,7 +154,7 @@ The current remote host root build passes 2257 jobs and 739 owned theorem axiom 
 - `ReadListPrefix.lean` proves full native list30 entry/tick/scanner/length-save with exact source reader state, represented names/heap and ordered observations.
 - `ReadListConsPrefix.lean` additionally executes the non-close comparison and reaches the original cons continuation, without a child-execution hypothesis.
 
-All are integrated into the 2257-job, 739-theorem root audit. Complete mutual READ, read_value31 entry compatibility, Eval/Apply integration and module initialization remain open. Composition lemmas do not by themselves establish complete recursive READ.
+All are integrated into the 2263-job, 747-theorem root audit. Complete mutual READ, read_value31 entry compatibility, Eval/Apply integration and module initialization remain open. Composition lemmas do not by themselves establish complete recursive READ.
 
 
 ## Uniform finite READ simulation
@@ -164,6 +164,15 @@ All are integrated into the 2257-job, 739-theorem root audit. Complete mutual RE
 - `ReadInternMemory.lean` proves interning retains page budget, capacity and the host input state. Scanner/NIL/list-prefix results also retain nondecreasing memory capacity.
 - `ReadHostFrame.lean` derives input-buffer and mutation-configuration preservation from every concrete normal host reply and actual run.
 - `ReadAtomSimulation.lean` and `ReadNilSimulation.lean` completely discharge the atomic and NIL source branches against the shared simulation contract.
-- `ReadOpeningSimulation.lean` composes actual object29 entry/tick, opening test, hit29, list30 call and caller return from the child's **uniform list simulation**. The list induction hypothesis remains; complete cons and mutual READ induction are still open.
+- `ReadOpeningSimulation.lean` composes actual object29 entry/tick, opening test, hit29, list30 call and caller return from the child's **uniform list simulation**. ReadMutualCorrect now discharges the list induction hypothesis and every cons child duty; outermost read_value31 remains open.
 
-The integrated root passes 2257 jobs and 739 standard-only theorem axiom audits. This milestone does not establish complete interpreter correctness; the [progress tree](../progtree/interpreter-wasm.md) retains all remaining duties.
+The integrated root passes 2263 jobs and 747 standard-only theorem axiom audits. This milestone does not establish complete interpreter correctness; the [progress tree](../progtree/interpreter-wasm.md) retains all remaining duties.
+
+
+## Complete mutual object/list READ
+
+- `ReadChildResources.lean` proves original scan token bounds and derives every recursive child's finite fuel, scratch/memory capacity, valid input and remaining output/event resources from source-prefix effects and the common representation. No successful future machine state is supplied.
+- `ReadConsSimulation.lean` composes actual scanner/non-close prefix, hit31, head object29, saved locals, tail list30, alloc12 and caller return, with exact source cons state/result, tick cost, represented heap/names, ordered consumed input/I/O and memory growth.
+- `ReadMutualCorrect.lean` discharges all native object29/list30 recursive duties by mutual source-cost induction. `read_object_simulation` and `read_list_simulation` cover every finite original `AssemblyReader.ReadObject` and `AssemblyReader.ReadList` derivation under explicit representation and sufficient finite resources.
+
+The 2263-job root and all 747 owned theorem axiom audits pass with standard axioms only. Outermost read_value31 pending/cache entry compatibility, Eval/Apply integration, whole-module initialization/validation/instantiation and final interpreter correctness remain open. These object/list theorems do not assert termination for arbitrary input.
