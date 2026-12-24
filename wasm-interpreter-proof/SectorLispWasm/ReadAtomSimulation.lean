@@ -40,7 +40,7 @@ theorem read_atom_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : Host
   have effects:=read_intern_effects w token st.records
   refine ⟨actions,_,m',w',dynamic',0,run,?_,memory',
     inputs.scanMemory.afterIntern token st.records st.finish physicalRoom,?_,
-    ReadSourceEffects.intern browserReaderContext st token,?_,?_,reader_atom_frame env s m fuel st.finish steps (BitVec.ofNat 32 st.eval.cache.toNat) token dynamic⟩
+    ReadSourceEffects.intern browserReaderContext st token,?_,?_,reader_atom_frame env s m fuel st.finish steps (BitVec.ofNat 32 st.eval.cache.toNat) token dynamic,intern_result_memory_preserves m token st.records st.finish physicalRoom⟩
   · simpa only [BitVec.ofNat_eq_ofNat] using state'
   · exact Nat.le_of_eq memoryBound.symm
   · simpa only [List.take_zero] using effects

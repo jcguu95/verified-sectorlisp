@@ -80,7 +80,8 @@ theorem reader_alloc_correct (env : ReadRuntime) (bounds : ScanBounds) (b : Host
       (cellMemory (ensuredMemory m (allocEnd st.eval.data.next)) st.eval.data.next p q) ∧
     ScanMemory bounds (cellMemory (ensuredMemory m (allocEnd st.eval.data.next)) st.eval.data.next p q) ∧
     lengthMem m≤lengthMem (cellMemory (ensuredMemory m (allocEnd st.eval.data.next)) st.eval.data.next p q) ∧
-    ReaderStoreFrame s (fullAllocStore s m st.eval.data.next h p q) := by
+    ReaderStoreFrame s (fullAllocStore s m st.eval.data.next h p q) ∧
+    ScanPreserves m (cellMemory (ensuredMemory m (allocEnd st.eval.data.next)) st.eval.data.next p q) st.finish := by
   dsimp only
   let h:=state.allocContext scanMemory positive room layout
   obtain ⟨run,state',heap'⟩:=state.allocExecution scanMemory positive room layout st.eval.data.heap memory.memory.heap p q caller instanceEq
@@ -90,7 +91,7 @@ theorem reader_alloc_correct (env : ReadRuntime) (bounds : ScanBounds) (b : Host
   have capacity : cellAddress st.eval.data.next+8≤lengthMem (ensuredMemory m (allocEnd st.eval.data.next)) := by
     rw [←finish]; exact ensuredMemory_covers m (allocEnd st.eval.data.next) h.old h.wholePages
   have below : cellAddress st.eval.data.next+8≤bounds.scratch := by unfold cellAddress at layout ⊢; omega
-  refine ⟨actions,?_,?_,memory.afterAlloc p q state.finishBound capacity,scanMemory.afterAlloc _ p q below,?_,?_⟩
+  refine ⟨actions,?_,?_,memory.afterAlloc p q state.finishBound capacity,scanMemory.afterAlloc _ p q below,?_,?_,?_⟩
   · simpa only [same] using browser
   · simpa only [AssemblyReader.allocState,AssemblyLisp.alloc,Lisp.alloc] using state'
   · rw [cellMemory_length _ _ _ _ capacity]; exact ensuredMemory_length_mono _ _
@@ -98,6 +99,8 @@ theorem reader_alloc_correct (env : ReadRuntime) (bounds : ScanBounds) (b : Host
   · intro index h1 _ h3 h4 _ _
     exact reader_allocation_global_frame s env.inst m st.eval.data.next h p q index
       (by change 1≠index; exact h1.symm) (by change 3≠index; exact h3.symm) (by change 4≠index; exact h4.symm)
+
+  · exact (read_allocation_atom_frame m st.eval.data.next p q capacity).restrict (by have h:=state.finishBound; omega)
 
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.read_allocation_atom_frame

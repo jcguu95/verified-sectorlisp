@@ -36,11 +36,11 @@ theorem evaluator_read_correct (env : EvaluatorRuntime) (bounds : ScanBounds) (b
       ReaderMemory env.toReadRuntime out dynamic' m' ∧ ScanMemory bounds m' ∧ lengthMem m≤lengthMem m' ∧
       ReadSourceEffects browserReaderContext (readRawState st) out events consumed ∧
       ScanEffects w w' ((readRawState st).eval.world.keys.take consumed) ∧ ScanInput w' out.eval.world.keys ∧
-      ReaderStoreFrame s s' := by
-  obtain ⟨actions,s',m',w',dynamic',consumed,run,result,memory',pages',growth,sourceEffects,effects,input',frame⟩:=
+      ReaderStoreFrame s s' ∧ ScanPreserves m m' st.finish := by
+  obtain ⟨actions,s',m',w',dynamic',consumed,run,result,memory',pages',growth,sourceEffects,effects,input',frame,bytesFrame⟩:=
     read_value_reset_cost_simulation env.toReadRuntime bounds b source s caller m w fuel steps dynamic inputs
   exact ⟨actions,s',m',w',dynamic',consumed,run,state.afterRead result frame,
-    memory',pages',growth,sourceEffects,effects,input',frame⟩
+    memory',pages',growth,sourceEffects,effects,input',frame,bytesFrame⟩
 
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.EvaluatorState.afterRead

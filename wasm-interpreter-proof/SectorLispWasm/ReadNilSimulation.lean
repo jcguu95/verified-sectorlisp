@@ -17,7 +17,7 @@ theorem read_nil_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : HostB
   have sourceEffects:=ReadSourceEffects.scan browserReaderContext st result source
   obtain ⟨frontier,table,heapBelow⟩:=inputs.scanLayout sourceEffects
   have enough : st.eval.world.keys.length+1≤fuel := by have h:=inputs.enough; omega
-  obtain ⟨actions,s',m',w',run,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations,growth,globalsFrame⟩:=
+  obtain ⟨actions,s',m',w',run,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations,growth,globalsFrame,bytesFrame⟩:=
     read_list_nil_correct env bounds b st result source closing s caller m w fuel steps dynamic
       inputs.state inputs.representation inputs.scanMemory inputs.scratchCapacity inputs.queueBound enough
       inputs.instanceEq inputs.input inputs.valid inputs.noMutations inputs.outputRoom inputs.eventRoom frontier table heapBelow
@@ -30,7 +30,7 @@ theorem read_nil_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : HostB
   have fuelEq : fuel-1-result.consumed=fuel-(1+result.consumed) := by omega
   have stepsEq : steps+1+BitVec.ofNat 32 result.consumed=steps+BitVec.ofNat 32 (1+result.consumed) := by
     rw [Nat.add_comm 1 result.consumed]; exact scan_steps_succ steps result.consumed
-  refine ⟨actions,s',m',w',dynamic,result.consumed,?_,?_,memory',scanMemory',growth,sourceEffects,effects,input',globalsFrame⟩
+  refine ⟨actions,s',m',w',dynamic,result.consumed,?_,?_,memory',scanMemory',growth,sourceEffects,effects,input',globalsFrame,bytesFrame⟩
   · simpa only [runtimeWord,SlispCompiler.pointerWord,BitVec.ofNat_eq_ofNat] using run
   · simpa only [fuelEq,stepsEq] using state'
 
