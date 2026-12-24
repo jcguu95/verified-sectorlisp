@@ -1,0 +1,49 @@
+# Our Sector Lisp interpreter, written in WebAssembly
+
+[All progress trees](README.md) · [Project README](../README.md)
+
+The direct browser interpreter is implemented and tested. Its complete formal correctness proof is *not established*. Proof work is currently paused at the owner’s request; completed subproofs remain useful code-navigation landmarks.
+
+- [x] Implement direct source evaluation in Wasm.
+  - [x] Reuse the native runtime — [eval](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L191), [apply](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L135), [collect](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L96).
+  - [x] Read source directly and print values — [read_value](../sLispCompiler/SlispCompiler/Wasm/runtime-io.wat#L93) and [print_object](../sLispCompiler/SlispCompiler/Wasm/runtime-io.wat#L111).
+  - [x] Keep browser JavaScript as source preparation, host callbacks and presentation — [sourceText](../sLispCompiler/browser-interpreter/interpreter.js#L10), [Wasm instance](../sLispCompiler/browser-interpreter/interpreter.js#L52), [Worker entry](../sLispCompiler/browser-interpreter/worker.js#L3).
+- [x] Deliver a usable standalone demo.
+  - [x] Embed runtime/Worker/examples in one HTML file — [packager](../sLispCompiler/browser-interpreter/package.py#L5).
+  - [x] Include 14 indented examples, including metacircular evaluation, Church arithmetic, differentiation and list/tree operations — [example list](../sLispCompiler/browser-interpreter/package.py#L8).
+  - [x] Enable Matrix rain and PROGRAM shorthand by default; remove the requested explanatory blocks/settings — [Matrix drawing](../sLispCompiler/browser-interpreter/matrix-rain.js#L18) and [default source preparation](../sLispCompiler/browser-interpreter/worker.js#L7).
+  - [x] Publish [GitHub Pages demo](https://jcguu95.github.io/verified-sectorlisp/) and link it from the README.
+- [x] Run finite tests and Chrome interaction checks.
+  - [x] 780 sealed runtime cases and 733 direct-text cases across 40 declared families — [validation details](../sLispCompiler/browser-interpreter/README.md#L40).
+  - [x] Additional resource/host, packaged Worker, UI and example tests.
+  - [x] Four advanced examples and Canvas drawing in headless Chrome.
+- [ ] Complete updated browser acceptance.
+  - [ ] Verify the updated LAN deployment and Firefox/file-loading behavior. Earlier user success with the demo does not certify every later revision.
+- [ ] Prove the complete actual Wasm interpreter correct.
+  - [x] Establish the [selected-instruction/linear-memory/call/host foundation](wasm-semantics.md).
+  - [x] Prove allocation and car-first GC under explicit representations/resources.
+    - [x] Allocation call execution — [alloc_call_execution](../wasm-interpreter-proof/SectorLispWasm/AllocFull.lean#L168).
+    - [x] Complete recursive copy — [copy_correct](../wasm-interpreter-proof/SectorLispWasm/CopyCorrect.lean#L9).
+    - [x] Actual movement/compaction — [move_compact_correct](../wasm-interpreter-proof/SectorLispWasm/MoveCompact.lean#L33).
+    - [x] Complete native collect and source/value preservation — [collect_correct](../wasm-interpreter-proof/SectorLispWasm/CollectCorrect.lean#L87) and [collect_refines_value](../wasm-interpreter-proof/SectorLispWasm/CollectRefinement.lean#L50).
+  - [x] Prove complete mutually recursive object/list PRINT.
+    - [x] Object PRINT — [print_object_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCorrect.lean#L11).
+    - [x] List PRINT — [print_list_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCorrect.lean#L45).
+    - [x] Make represented memory and uniform finite resource bounds explicit — [PrintSimulation](../wasm-interpreter-proof/SectorLispWasm/PrintSimulation.lean#L14).
+  - [ ] Prove complete READ against the existing source reader.
+    - [x] Key input/cache/echo/events — [read_key_refines](../wasm-interpreter-proof/SectorLispWasm/ReadKeyRefinement.lean#L62).
+    - [x] Complete recursive scanner — [scan_refines](../wasm-interpreter-proof/SectorLispWasm/ScanRefinement.lean#L9).
+    - [x] Complete name interning and record representation — [intern_correct](../wasm-interpreter-proof/SectorLispWasm/InternCorrect.lean#L29) and [intern_result_representation](../wasm-interpreter-proof/SectorLispWasm/InternCorrect.lean#L91).
+    - [x] Source reader memory/state and full scanner connection — [ReaderMemory](../wasm-interpreter-proof/SectorLispWasm/ReadObjectRefinement.lean#L8) and [read_scan_refines](../wasm-interpreter-proof/SectorLispWasm/ReadScanner.lean#L10).
+    - [x] Complete atomic object29 READ — [read_object_atom_refines](../wasm-interpreter-proof/SectorLispWasm/ReadObjectRefinement.lean#L16).
+    - [x] Complete close-token/NIL list30 branch — [read_list_nil_correct](../wasm-interpreter-proof/SectorLispWasm/ReadListNil.lean#L48).
+    - [ ] Integrate and publish the locally checked allocation-closure correction: the actual alloc12 function has two additional locals. Preserve this correction when completing READ allocation state proofs.
+    - [ ] Complete list cons recursion, child-call/allocation state preservation and mutual Read/ReadObject/ReadList induction. Locally checked continuation/allocation work is not yet root-integrated or published.
+    - [ ] Prove read_value31’s pending reset matches the source entry contract; exact instruction decoding is already available at [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L365).
+  - [ ] Prove Eval/Evlis/Evcon/Apply and table dispatch, integrating GC, READ and PRINT.
+    - [ ] Discharge every recursive child-execution duty from source induction.
+    - [ ] Preserve the common heap/name/cache/fuel state and ordered observations across all calls.
+  - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
+  - [ ] Compose the final finite-source interpreter correctness theorem.
+
+Published proof baseline: `7066e84fe5e430508b4a4796e9a22e12515e28f9`, 2,225 root build jobs and 691 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/read-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
