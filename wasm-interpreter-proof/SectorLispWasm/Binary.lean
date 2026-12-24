@@ -1,3 +1,4 @@
+import SectorLispWasm.FieldBody
 import SectorLispWasm.PrintBody
 import SectorLispWasm.IoBody
 import SectorLispWasm.AllocBody
@@ -408,6 +409,51 @@ theorem printList_decoded : Wasm.Binary.complete
   rw [printList_slice]
   exact PrintBody.list_decoded
 
+
+theorem field_decode_slice : bytes.extract 527 552 = FieldBody.decodeBytes := by
+  have small : block8.extract 15 40 = FieldBody.decodeBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem field_decode_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 527 552).toByteSlice = .ok (#[],FieldBody.decode) := by
+  rw [field_decode_slice]
+  exact FieldBody.decode_decoded
+
+theorem field_addr_slice : bytes.extract 552 640 = FieldBody.addrBytes := by
+  have small : block8.extract 40 128 ++ block9.extract 0 64 = FieldBody.addrBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem field_addr_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 552 640).toByteSlice = .ok (#[ (1,ValueType.i32) ],FieldBody.addr) := by
+  rw [field_addr_slice]
+  exact FieldBody.addr_decoded
+
+theorem field_car_slice : bytes.extract 640 672 = FieldBody.carBytes := by
+  have small : block10.extract 0 32 = FieldBody.carBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem field_car_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 640 672).toByteSlice = .ok (#[ (1,ValueType.i32) ],FieldBody.car) := by
+  rw [field_car_slice]
+  exact FieldBody.car_decoded
+
+theorem field_cdr_slice : bytes.extract 672 704 = FieldBody.cdrBytes := by
+  have small : block10.extract 32 64 = FieldBody.cdrBytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem field_cdr_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 672 704).toByteSlice = .ok (#[ (1,ValueType.i32) ],FieldBody.cdr) := by
+  rw [field_cdr_slice]
+  exact FieldBody.cdr_decoded
+
 def decoded : Except DecodeError Module := Decoder.decode bytes
 
 /-- Runtime syntax remains optional until complete decoding is proved. -/
@@ -459,3 +505,15 @@ end SectorLisp.WasmBridge.Binary
 
 #print axioms SectorLisp.WasmBridge.Binary.printList_slice
 #print axioms SectorLisp.WasmBridge.Binary.printList_decoded
+
+#print axioms SectorLisp.WasmBridge.Binary.field_decode_slice
+#print axioms SectorLisp.WasmBridge.Binary.field_decode_decoded
+
+#print axioms SectorLisp.WasmBridge.Binary.field_addr_slice
+#print axioms SectorLisp.WasmBridge.Binary.field_addr_decoded
+
+#print axioms SectorLisp.WasmBridge.Binary.field_car_slice
+#print axioms SectorLisp.WasmBridge.Binary.field_car_decoded
+
+#print axioms SectorLisp.WasmBridge.Binary.field_cdr_slice
+#print axioms SectorLisp.WasmBridge.Binary.field_cdr_decoded
