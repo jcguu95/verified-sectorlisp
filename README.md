@@ -57,7 +57,7 @@
    - ✅ **Chrome interaction check.** Four advanced examples, Canvas drawing pass in headless Chrome with the demo HTML loaded in memory.
    - 🚧 **Browser acceptance.** Deployment of the updated demo to the LAN server and Firefox/file-loading behavior are pending verification.
    - 🚧 **Formal interpreter correctness proof.** Correctness against the Sector Lisp specification is *not established*.
-     - ✅ **GC and partial PRINT.** [Lean proofs](wasm-interpreter-proof) cover complete native car-first collect/value preservation, character and symbol-name output, atom objects, and proper cells with atom heads.
-     - 🚧 **Complete interpreter theorem.** General recursive PRINT, READ/cache, mutual Eval and module instantiation remain open. The 8086 proof does not supply Wasm execution correctness.
+     - ✅ **GC and object/list PRINT.** [Lean proofs](wasm-interpreter-proof) cover complete native car-first collect/value preservation, character and symbol-name output, and complete mutually recursive object/list PRINT under explicit finite-evaluation, representation and resource assumptions.
+     - 🚧 **Complete interpreter theorem.** READ/cache, PRINT integration with Eval/Apply, mutual Eval and module instantiation remain open. The 8086 proof does not supply Wasm execution correctness.
 
 *Work aided by Muse Spark, Codex, Claude.*
