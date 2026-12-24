@@ -1,0 +1,2 @@
+(CONS (QUOTE HELLO)
+      (QUOTE WORLD))

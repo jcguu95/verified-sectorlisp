@@ -1,0 +1,23 @@
+(PROGRAM
+ ((FORM3 (OP A B)
+    (CONS OP (CONS A (CONS B NIL))))
+  (DIFF (E V)
+    (COND
+     ((ATOM E)
+      (COND
+       ((EQ E V)  (QUOTE 1))
+       ((QUOTE T) (QUOTE 0))))
+     ((EQ (CAR E) (QUOTE PLUS))
+      (FORM3 (QUOTE PLUS)
+             (DIFF (CAR (CDR E)) V)
+             (DIFF (CAR (CDR (CDR E))) V)))
+     ((EQ (CAR E) (QUOTE TIMES))
+      (FORM3 (QUOTE PLUS)
+             (FORM3 (QUOTE TIMES)
+                    (DIFF (CAR (CDR E)) V)
+                    (CAR (CDR (CDR E))))
+             (FORM3 (QUOTE TIMES)
+                    (CAR (CDR E))
+                    (DIFF (CAR (CDR (CDR E))) V))))
+     ((QUOTE T) (QUOTE UNKNOWN)))))
+ (DIFF (QUOTE (TIMES X X)) (QUOTE X)))

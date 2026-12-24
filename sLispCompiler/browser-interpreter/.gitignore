@@ -2,3 +2,4 @@ __pycache__/
 worker-bundle.js
 evidence/corpus.json
 evidence/build-output.json
+evidence/chrome-*

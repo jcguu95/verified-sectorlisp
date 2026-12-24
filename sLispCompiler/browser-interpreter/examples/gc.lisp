@@ -1,0 +1,5 @@
+((LAMBDA (Y)
+   (EQ (CAR Y) (CDR Y)))
+ ((LAMBDA (X)
+    (CONS X X))
+  (CONS (QUOTE A) NIL)))

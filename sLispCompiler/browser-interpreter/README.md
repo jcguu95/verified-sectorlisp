@@ -3,8 +3,8 @@
 Download [sectorlisp.html](sectorlisp.html) using GitHub’s **Download raw file**,
 open it in a browser, and press **Run**. The file embeds the
 WASM module and Worker; it needs no server, extension, Lean installation or
-network connection. Each run starts a fresh interpreter. Browser file loading
-and rendering have not yet been manually verified in Chrome or Firefox.
+network connection. Each run starts a fresh interpreter. The new demo has passed Chrome rendering and interaction checks with the HTML
+loaded in memory; LAN deployment and Firefox acceptance remain unverified.
 
 The original [runtime-core.wat](../SlispCompiler/Wasm/runtime-core.wat) and
 [runtime-io.wat](../SlispCompiler/Wasm/runtime-io.wat) were support code for our
@@ -27,6 +27,10 @@ PRINT retains the original raw return behavior; it does not necessarily return
 the object printed. The result panel renders the returned value without calling
 PRINT. Output bytes use CP437 for display.
 
+A decorative Matrix-style Canvas background can be switched off. It pauses
+when the page is hidden and respects reduced-motion preferences. The animation
+runs in JavaScript; all Lisp evaluation remains in WASM.
+
 To serve it to another computer on your LAN, see [LAN instructions](README-LAN.md).
 The browser code and WASM binary are self-contained; Python is needed only for
 the optional static server.
@@ -42,6 +46,7 @@ python3 package.py
 node test.js
 node test-extra.js
 node test-ui.js
+node test-examples.js
 ```
 
 - All 780 sealed cases pass through the generic runtime, with exact comparison
@@ -55,9 +60,14 @@ node test-ui.js
   fixture-specific raw fields or memory mutations, rather than plain text.
 - All 40 runtime rule families are covered.
 - 24 additional host/resource/packaged Worker tests pass.
-- 11 UI logic tests pass, including all six examples, errors, Stop, Reset and
+- 19 UI logic tests pass, including all fourteen examples, errors, Stop, Reset and
   keyboard execution. These use a DOM shim and real Node Workers, and do not
-  establish browser rendering or browser file/Worker policy compatibility.
+  establish browser file/Worker policy compatibility. Separate headless Chrome
+  checks verified four advanced examples, Canvas drawing and the rain switch.
+
+54 example tests cover numerals zero through three, successor, addition and
+multiplication, metacircular evaluation, tree/list operations and symbolic
+differentiation. See [examples](examples/README.md).
 
 The browser defaults to one million fuel units, 65,536 heap cells, a ten-second
 Worker deadline and bounded source/input/output sizes. Stop terminates the
