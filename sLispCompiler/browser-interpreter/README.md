@@ -97,3 +97,6 @@ Pinned repository source: `jcguu95/verified-sectorlisp` at
 [ABC garbage collector](https://justine.lol/sectorlisp2/).
 
 *Work aided by Muse Spark, Codex, Claude.*
+
+
+The current4,604byte runtime removes Evcon's require15 guard, which the original full-fetch source relation does not require. All other instruction bodies/declarations are unchanged. `evidence/guard-repair-build.json` records exact old/current hashes; `guard-repair-regression.json` records a seeded source counterexample returningNIL after four ticks in the repaired runtime. The prior4,612byte module and proof receipts are preserved. Current decoding and guardless-entry proofs are linked from the [progress tree](../../progtree/interpreter-wasm.md); complete interpreter correctness is *not established*.

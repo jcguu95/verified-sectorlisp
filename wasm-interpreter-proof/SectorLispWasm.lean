@@ -78,3 +78,5 @@ import SectorLispWasm.InterpreterLayout
 import SectorLispWasm.EvalQuoteCorrect
 
 import SectorLispWasm.EvconSkipped
+
+import SectorLispWasm.EvconRepairBinary

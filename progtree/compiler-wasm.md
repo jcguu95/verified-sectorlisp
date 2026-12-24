@@ -11,7 +11,7 @@ Implemented and tested in Lean. Formal compiler/runtime correctness is *not esta
   - [x] Define pointer encoding and cell layout — [Encodable](../sLispCompiler/SlispCompiler/Wasm/Representation.lean#L9), [cellAddress](../sLispCompiler/SlispCompiler/Wasm/Representation.lean#L14), [decode_pointerWord](../sLispCompiler/SlispCompiler/Wasm/Representation.lean#L46).
 - [x] Supply a native Wasm runtime.
   - [x] Allocation and collection — [alloc](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L39), [copy](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L77), [collect](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L96).
-  - [x] Evaluation and primitive dispatch — [apply](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L135) and [eval](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L191).
+  - [x] Evaluation and primitive dispatch — [apply](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L134) and [eval](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L190).
   - [x] Reader and printer — [read_value](../sLispCompiler/SlispCompiler/Wasm/runtime-io.wat#L93) and [print_object](../sLispCompiler/SlispCompiler/Wasm/runtime-io.wat#L111).
 - [x] Run finite acceptance tests.
   - [x] Retained 780 comparisons, 40 declared semantic rule families and 32 additional unit/CLI checks — [backend documentation](../sLispCompiler/docs/wasm-backend.md).

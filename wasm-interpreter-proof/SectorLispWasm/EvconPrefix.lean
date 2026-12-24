@@ -83,7 +83,8 @@ theorem evcon_test_call_prefix (env : EvaluatorRuntime) (st : AssemblyLisp.EvalS
     (state : EvaluatorState env st.data.next fuel finish steps cache pending scratch hits s m)
     (memory : EvalMemory st m) (positive : 0<fuel) (instanceEq : caller.inst=env.inst)
     (nonzero : clauses≠.atom 0) (node : AssemblyLisp.fetch st clauses=some (clause,rest))
-    (found : AssemblyLisp.fetch st clause=some (test,payload)) :
+    (found : AssemblyLisp.fetch st clause=some (test,payload))
+    (codeEq : env.evconCode=EvalCallBody.evcon) :
     ReduceTrans (s,caller,[const32 (runtimeWord clauses),const32 (runtimeWord environment),.basic (.call 18)])
       (scanTickStore env.toScanRuntime s fuel steps,caller,
         [.local 1 (evconTestFrame env.inst clauses environment clause test)
@@ -93,7 +94,7 @@ theorem evcon_test_call_prefix (env : EvaluatorRuntime) (st : AssemblyLisp.EvalS
   let s1:=scanTickStore env.toScanRuntime s fuel steps
   have native:=read_native_tick_entry state.toReadRuntimeState positive caller instanceEq 18 env.evconAddress
     [.i32,.i32] [.i32,.i32,.i32,.i32] [.int32 (runtimeWord clauses),.int32 (runtimeWord environment)]
-    (evconHead++evconTestCall++evconAfterTest) env.evconBinding env.evconClosure rfl
+    (evconHead++evconTestCall++evconAfterTest) env.evconBinding (by simpa only [codeEq,evcon_head_exact,List.append_assoc] using env.evconClosure) rfl
   have entered : ReduceTrans (s,caller,[const32 (runtimeWord clauses),const32 (runtimeWord environment),.basic (.call 18)])
       (s1,caller,[.local 1 f [.label 1 [] (toEList (evconHead++evconTestCall++evconAfterTest))]]) := by
     simpa [s1,f,vToEList,nZeros,evconEntryFrame,const32,Int.zero,bitzero] using native
