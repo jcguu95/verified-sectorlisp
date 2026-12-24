@@ -160,3 +160,8 @@ import SectorLispWasm.CollectorEvaluatorState
 
 import SectorLispWasm.CollectorPointers
 import SectorLispWasm.CollectorInitial
+
+import SectorLispWasm.CopySourceBudget
+import SectorLispWasm.CollectSourceBudget
+import SectorLispWasm.CollectorSimulation
+import SectorLispWasm.EvaluationApplicationCollected
