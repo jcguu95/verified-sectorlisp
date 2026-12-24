@@ -1,4 +1,4 @@
-import Wasm.MemoryList
+import Wasm.Operations
 
 namespace SectorLisp.WasmBridge
 open Wasm
@@ -39,6 +39,18 @@ theorem update_view_other {m m' : MemoryList} {a j : Nat} {b : Byte}
     memoryView m' j = memoryView m j := by
   simp only [memoryView, update_lookup_other h hj]
 
+/-- The actual Wasm little-endian serializer/deserializer roundtrip for i32. -/
+theorem i32_roundtrip (w : I32) :
+    wasmDeserialise (bits (.int32 w)) .i32 = .int32 w := by
+  have h0 : (0 : Int) ≤ w.toNat := by omega
+  have hlt : (w.toNat : Int) < 2 ^ (8 * 4) := by
+    have hb := w.isLt
+    change w.toNat < 4294967296 at hb
+    omega
+  simp only [wasmDeserialise, bits, serialiseI32,
+    decode_encode_int_of_lt h0 hlt]
+  simp
+
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.update_exists
 #print axioms SectorLisp.WasmBridge.update_length
@@ -46,3 +58,5 @@ end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.update_lookup_other
 #print axioms SectorLisp.WasmBridge.update_view_same
 #print axioms SectorLisp.WasmBridge.update_view_other
+
+#print axioms SectorLisp.WasmBridge.i32_roundtrip
