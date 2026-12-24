@@ -118,3 +118,8 @@ import SectorLispWasm.ReadEvalMemory
 
 import SectorLispWasm.ApplyReadDispatch
 import SectorLispWasm.ApplyReadCorrect
+
+import SectorLispWasm.CollectorCost
+import SectorLispWasm.EvaluationCost
+import SectorLispWasm.EvaluationCostProperties
+import SectorLispWasm.PrimitiveCostConcrete
