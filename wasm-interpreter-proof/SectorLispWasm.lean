@@ -123,3 +123,8 @@ import SectorLispWasm.CollectorCost
 import SectorLispWasm.EvaluationCost
 import SectorLispWasm.EvaluationCostProperties
 import SectorLispWasm.PrimitiveCostConcrete
+
+import SectorLispWasm.ApplyResolveControl
+import SectorLispWasm.AssocEvaluator
+import SectorLispWasm.ApplyResolveLookup
+import SectorLispWasm.ApplyResolveComposition
