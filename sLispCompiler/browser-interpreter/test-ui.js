@@ -3,7 +3,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),{Worker}=require('worker_threads');
 const html=fs.readFileSync(__dirname+'/sectorlisp.html','utf8');
-const code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const code=html.match(/<script id="app">([\s\S]*?)<\/script>/)[1];
 const elements=new Map();
 function element(id){if(!elements.has(id))elements.set(id,{value:'',checked:false,disabled:false,textContent:'',listeners:{},addEventListener(name,fn){this.listeners[name]=fn;}});return elements.get(id);}
 element('examples').value='cons';element('source').value='(CONS (QUOTE HELLO) (QUOTE WORLD))';
@@ -18,8 +18,8 @@ function event(id,name='click',data={}){element(id).listeners[name](data);}
 async function finished(){const start=Date.now();while(element('run').disabled){if(Date.now()-start>5000)throw Error('UI run timed out');await new Promise(r=>setTimeout(r,10));}}
 (async()=>{
  assert.equal(vm.runInContext('outputText([249, 130])',context),'∙é');tests.push('CP437 output display');
- const expected={cons:'(HELLO . WORLD)',lambda:'A',cond:'YES',gc:'NIL',recursive:'(A (B C) D)'};
- for(const key of ['cons','lambda','cond','read','gc','recursive']){
+ const expected={cons:'(HELLO . WORLD)',lambda:'A',cond:'YES',gc:'NIL',recursive:'(A (B C) D)',metacircular:'A',church:'((T T T T T) (T T T T T T))',reverse:'(D C B A)',differentiate:'(PLUS (TIMES 1 X) (TIMES X 1))',flatten:'(A B C D E)',lookup:'SECOND',map:'((A) (B) (C))',filter:'(A A)'};
+ for(const key of ['cons','lambda','cond','read','gc','recursive','metacircular','church','reverse','differentiate','flatten','lookup','map','filter']){
   element('examples').value=key;event('examples','change');event('run');assert(element('run').disabled);assert(!element('stop').disabled);await finished();
   assert.equal(element('status').textContent,'Finished',key+': '+element('status').textContent);
   if(expected[key])assert.equal(element('result').textContent,expected[key]);
