@@ -30,7 +30,7 @@ The direct browser interpreter is implemented and tested. Its complete formal co
     - [x] Object PRINT — [print_object_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCorrect.lean#L11).
     - [x] List PRINT — [print_list_simulation](../wasm-interpreter-proof/SectorLispWasm/PrintCorrect.lean#L45).
     - [x] Make represented memory and uniform finite resource bounds explicit — [PrintSimulation](../wasm-interpreter-proof/SectorLispWasm/PrintSimulation.lean#L14).
-  - [ ] Prove complete READ against the existing source reader.
+  - [x] Prove complete native READ against the existing finite source reader, under explicit raw-cache/pending entry compatibility and representation/resource premises.
     - [x] Key input/cache/echo/events — [read_key_refines](../wasm-interpreter-proof/SectorLispWasm/ReadKeyRefinement.lean#L62).
     - [x] Complete recursive scanner — [scan_refines](../wasm-interpreter-proof/SectorLispWasm/ScanRefinement.lean#L9).
     - [x] Complete name interning and record representation — [intern_correct](../wasm-interpreter-proof/SectorLispWasm/InternCorrect.lean#L29) and [intern_result_representation](../wasm-interpreter-proof/SectorLispWasm/InternCorrect.lean#L91).
@@ -54,11 +54,14 @@ The direct browser interpreter is implemented and tested. Its complete formal co
     - [x] Compose the complete actual cons branch with exact state/result/I/O, saved locals and allocation — [read_cons_simulation](../wasm-interpreter-proof/SectorLispWasm/ReadConsSimulation.lean#L8).
     - [x] Discharge every native object29 child duty by mutual source induction — [read_object_simulation](../wasm-interpreter-proof/SectorLispWasm/ReadMutualCorrect.lean#L53).
     - [x] Discharge every native list30 child duty by the same mutual source induction — [read_list_simulation](../wasm-interpreter-proof/SectorLispWasm/ReadMutualCorrect.lean#L63).
-    - [ ] Prove read_value31’s pending reset matches the source entry contract; exact instruction decoding is already available at [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L365).
+    - [x] Prove the actual mask equals the raw cache low byte — [reader_cache_low_byte](../wasm-interpreter-proof/SectorLispWasm/ReadValueEntry.lean#L15).
+    - [x] Execute native read_value31 entry and reset under pending=low-byte(cache) — [read_value_entry](../wasm-interpreter-proof/SectorLispWasm/ReadValueEntry.lean#L31).
+    - [x] Compose the complete original finite Read derivation through call31, scanner, mutual object reader and caller return — [read_value_simulation](../wasm-interpreter-proof/SectorLispWasm/ReadValueCorrect.lean#L69).
   - [ ] Prove Eval/Evlis/Evcon/Apply and table dispatch, integrating GC, READ and PRINT.
+    - [ ] Supply the raw-cache/pending READ entry compatibility from Eval/Apply and the initialized module. The reader theorem explicitly assumes it; arbitrary source pending is not preserved.
     - [ ] Discharge every recursive child-execution duty from source induction.
     - [ ] Preserve the common heap/name/cache/fuel state and ordered observations across all calls.
   - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
   - [ ] Compose the final finite-source interpreter correctness theorem.
 
-Latest root verification: 2,263 build jobs and 747 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/read-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
+Latest root verification: 2,267 build jobs and 752 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/read-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
