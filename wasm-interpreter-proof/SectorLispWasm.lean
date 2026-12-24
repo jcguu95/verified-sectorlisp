@@ -181,3 +181,14 @@ import SectorLispWasm.NamedSourceCost
 import SectorLispWasm.NamedSourceProperties
 import SectorLispWasm.NamedPrimitiveSource
 import SectorLispWasm.NamedUniformPrimitives
+
+import SectorLispWasm.NamedEvaluationBase
+import SectorLispWasm.NamedEvaluationResolve
+import SectorLispWasm.NamedEvaluationAnonymous
+import SectorLispWasm.NamedEvaluationConditional
+import SectorLispWasm.NamedEvaluationEvlis
+import SectorLispWasm.NamedEvaluationEvcon
+import SectorLispWasm.NamedEvaluationEvconCases
+import SectorLispWasm.NamedEvaluationApplicationPrefix
+import SectorLispWasm.NamedEvaluationOrdinary
+import SectorLispWasm.NamedEvaluationApplicationCollected
