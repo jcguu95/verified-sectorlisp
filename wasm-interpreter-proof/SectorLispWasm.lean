@@ -197,3 +197,6 @@ import SectorLispWasm.CertifiedSourceCost
 import SectorLispWasm.CertifiedSourceProperties
 import SectorLispWasm.CertifiedMutualSimulation
 import SectorLispWasm.CertifiedCorrectness
+
+import SectorLispWasm.ModuleAllocation
+import SectorLispWasm.ByteProvenance
