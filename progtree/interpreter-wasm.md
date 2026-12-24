@@ -97,7 +97,17 @@ The direct browser interpreter is implemented and tested. Its complete formal co
       - [x] Construct the complete cell Eval continuation: nonzero/tag checks, actual addr9 guard from source allocation bounds, local2 index calculation, zero-count table skip and call21 arguments — [eval_cell_after_tick](../wasm-interpreter-proof/SectorLispWasm/EvalCellControl.lean#L55).
       - [x] Prove the full original QUOTE rule through actual eval22 and dynamic21 with source-derived argument car, hit2 and both caller returns — [eval_quote_correct](../wasm-interpreter-proof/SectorLispWasm/EvalQuoteCorrect.lean#L9). Source Lisp state/heap remain unchanged; actual fuel/steps/global11 are tracked, and no source I/O occurs. Concrete initialization/representation remain premises.
         - [x] Prove QUOTE12 selection and complete dynamic procedure, without future successor/callee execution assumptions — [dynamic_quote_correct](../wasm-interpreter-proof/SectorLispWasm/EvalQuote.lean#L79).
-      - [ ] Compose all remaining source COND/application branches and recursive Evlis/Evcon/Apply.
+      - [ ] Complete COND/Evcon source induction, including all child runs and caller returns.
+        - [x] Construct actual dynamic21 QUOTE-skip/COND18 selection, hit3 and saved Evcon18 transfer arguments — [dynamic_cond_call_prefix](../wasm-interpreter-proof/SectorLispWasm/EvalCondControl.lean#L96). No Evcon successor is assumed.
+        - [x] Construct actual Evcon18 entry/tick/guard and four complete native field calls to predicate Eval22 — [evcon_test_call_prefix](../wasm-interpreter-proof/SectorLispWasm/EvconPrefix.lean#L80). Non-NIL clauses remain an explicit contract duty.
+        - [x] Save predicate and re-read the CURRENT clause/tail from the post-predicate machine/source state — [evcon_refetch_correct](../wasm-interpreter-proof/SectorLispWasm/EvconRefetch.lean#L25). The old clause pointer is overwritten; no pre-predicate fetch is reused.
+        - [x] Construct hit7/current-clause cdr11/body car10 and real selected-body Eval22 arguments — [evcon_selected_body_prefix](../wasm-interpreter-proof/SectorLispWasm/EvconRefetch.lean#L64).
+        - [x] Construct NIL predicate selection, hit8 and real recursive Evcon18 arguments/early-return continuation — [evcon_skipped_call_prefix](../wasm-interpreter-proof/SectorLispWasm/EvconSkipped.lean#L27).
+        - [x] Audit the non-NIL guard implication with a Lean counterexample — [evcon_nil_source_exists](../wasm-interpreter-proof/SectorLispWasm/EvconGuardAudit.lean#L19) and [evcon_nil_guard_input](../wasm-interpreter-proof/SectorLispWasm/EvconGuardAudit.lean#L41). Finite original Evcon alone permits NIL clauses under an explicit atomic map; this is not proved reachable from the shipped browser initial state.
+        - [ ] Derive the non-NIL guard from reachable source state or repair the defensive runtime check. Do not assume guard success or silently exclude source cases.
+        - [ ] Discharge predicate/body/skipped-tail executions by the full original mutual source induction and preserve common post-state/resource/I/O contracts.
+      - [ ] Compose application and recursive Evlis/Apply, with source-compatible GC/READ/PRINT.
+
 
     - [ ] Supply the raw-cache/pending READ entry compatibility from Eval/Apply and the initialized module. The reader theorem explicitly assumes it; arbitrary source pending is not preserved.
     - [ ] Discharge every recursive child-execution duty from source induction.
@@ -105,4 +115,4 @@ The direct browser interpreter is implemented and tested. Its complete formal co
   - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
   - [ ] Compose the final finite-source interpreter correctness theorem.
 
-Latest root verification: 2,317 build jobs and 854 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/eval-quote-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
+Latest root verification: 2,327 build jobs and 872 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/evcon-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
