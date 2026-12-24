@@ -41,3 +41,5 @@ Partial proof foundation. Full module initialization and complete interpreter si
   - [ ] Compose every interpreter procedure — see [Wasm interpreter](interpreter-wasm.md).
 
 The current theorems use concrete closure/global bindings, finite nonwrapping memory and resources, and normal modeled host replies. Chrome/Firefox engines and the JavaScript callback implementation are not themselves proved.
+
+- [x] Derive actual later-child resources after arbitrary source I/O and compose Evlis cons under the common full evaluator contract — [EvaluationInputs.afterPrefix](../wasm-interpreter-proof/SectorLispWasm/EvaluationPrefix.lean#L26) and [evaluation_evlis_cons](../wasm-interpreter-proof/SectorLispWasm/EvaluationEvlis.lean#L10). Two uniform child hypotheses and the source allocation ceiling remain explicit; complete mutual correctness is *not established*.

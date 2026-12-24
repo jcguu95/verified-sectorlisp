@@ -138,3 +138,6 @@ import SectorLispWasm.EvaluationSimulation
 import SectorLispWasm.EvaluationResolve
 import SectorLispWasm.EvaluationAnonymous
 import SectorLispWasm.EvaluationBase
+
+import SectorLispWasm.EvaluationPrefix
+import SectorLispWasm.EvaluationEvlis
