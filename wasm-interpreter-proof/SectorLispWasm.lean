@@ -70,3 +70,7 @@ import SectorLispWasm.AssocCorrect
 import SectorLispWasm.PairlisCorrect
 
 import SectorLispWasm.EvalMemory
+
+import SectorLispWasm.EvalDynamicControl
+import SectorLispWasm.EvalIndexControl
+import SectorLispWasm.InterpreterLayout
