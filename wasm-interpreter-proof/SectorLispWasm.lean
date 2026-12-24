@@ -42,3 +42,5 @@ import SectorLispWasm.EqTokenRefinement
 
 import SectorLispWasm.InternEntry
 import SectorLispWasm.ScanNames
+
+import SectorLispWasm.InternSearch
