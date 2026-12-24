@@ -35,7 +35,7 @@ Partial proof foundation. Full module initialization and complete interpreter si
   - [x] Execute the actual native19 resolve prefix, including all Assoc13 lookup children, and reach the real recursive Apply19 instruction — [apply_resolve_lookup](../wasm-interpreter-proof/SectorLispWasm/ApplyResolveLookup.lean#L12). Lookup result encoding and the full evaluator/memory/I-O frame are derived. The remaining recursive Apply duty and complete interpreter simulation remain open.
   - [x] Execute actual anonymous Apply19 through complete Pairlis14 and CURRENT post-Pairlis body refetch to the real Eval22 instruction — [apply_anonymous_binding](../wasm-interpreter-proof/SectorLispWasm/ApplyAnonymousBinding.lean#L50). Full evaluator state/memory and result encoding are derived; the remaining Eval child and shared interpreter proof remain open.
   - [x] Discharge actual Eval NIL/symbol/QUOTE and Evlis NIL against one full caller/state/memory/ordered-I-O contract — [evaluation_symbol_simulation](../wasm-interpreter-proof/SectorLispWasm/EvaluationBase.lean#L44). Resolve and anonymous branches now consume the same uniform child contract; complete mutual child discharge/source-capacity certificates/metadata initialization remain open.
-  - [ ] Prove complete module decoding, validation and instantiation against this semantics. The executable [Decoder.decode](../wasm-interpreter-proof/SectorLispWasm/Decoder.lean#L126) is present; that alone is not a validation/instantiation theorem.
+  - [ ] Prove complete module decoding, validation and instantiation against this semantics. The executable [Decoder.decode](../wasm-interpreter-proof/SectorLispWasm/Decoder.lean#L128) is present; that alone is not a validation/instantiation theorem.
   - [ ] Derive the initial memory, globals, tables, function bindings and name representation from the instantiated module.
   - [ ] Resolve the original reader’s 31 initial name records versus the runtime’s 12-entry builtin table.
   - [ ] Compose every interpreter procedure — see [Wasm interpreter](interpreter-wasm.md).
@@ -78,3 +78,57 @@ The current theorems use concrete closure/global bindings, finite nonwrapping me
   - [ ] Prove the WHOLE actual binary decodes to this candidate AST. The monolithic kernel attempt was stopped after roughly57GiB RSS; next compose section/body certificates. Existing33 window certificates are not yet a whole decode theorem.
   - [ ] Prove the separate JavaScript-triggered run36 scratch warm-up and derive concrete current evaluator/collector/printer bindings, initial atomic map and original31/runtime12 names. No implicit module start performs that warm-up.
   - [ ] Connect initialized binary facts and original-scope source certificates/annotation/mixed-GC refinement to the final whole interpreter theorem. Complete interpreter correctness is *not established*.
+
+- [ ] Compose whole-binary decoding from verified section/body certificates.
+  - [x] Preserve complete-parser errors and trailing-byte checks under pure mapping — [ParserComposition.complete_map](../wasm-interpreter-proof/SectorLispWasm/ParserComposition.lean#L6).
+  - [x] Prove the actual section reader composition laws for all ten supported section kinds — [ParserComposition.section_types](../wasm-interpreter-proof/SectorLispWasm/ParserComposition.lean#L16), [ParserComposition.section_code](../wasm-interpreter-proof/SectorLispWasm/ParserComposition.lean#L80) and [ParserComposition.section_data](../wasm-interpreter-proof/SectorLispWasm/ParserComposition.lean#L88).
+  - [x] Retain exact underlying bytes AND absolute start/stop cursors — [ParserWindows.key_injective](../wasm-interpreter-proof/SectorLispWasm/ParserWindows.lean#L7) and [ParserWindows.eq_iff_key](../wasm-interpreter-proof/SectorLispWasm/ParserWindows.lean#L19); compose raw bind success — [ParserWindows.bind_success](../wasm-interpreter-proof/SectorLispWasm/ParserWindows.lean#L22). Content-only slice comparison is insufficient.
+  - [x] Prove the inner reader is definitionally the foundation codeBody — [CodePayload.body_reader](../wasm-interpreter-proof/SectorLispWasm/CodePayload.lean#L22); construct actual raw code success — [CodePayload.code_raw](../wasm-interpreter-proof/SectorLispWasm/CodePayload.lean#L35); reuse existing complete body certificates — [CodePayload.inner_of_complete](../wasm-interpreter-proof/SectorLispWasm/CodePayload.lean#L59).
+  - [x] Prove exact small views of ALL noncode candidate fields — [ModuleFields.types_eq](../wasm-interpreter-proof/SectorLispWasm/ModuleFields.lean#L16) and [ModuleFields.functionTypes_eq](../wasm-interpreter-proof/SectorLispWasm/ModuleFields.lean#L657). These equalities require no axioms.
+  - [x] Decode the entire types payload to its candidate field and prove current-binary provenance — [SectionPayloads.types_decoded](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L28) and [SectionPayloads.types_slice](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L21).
+  - [x] Decode the entire imports payload to its candidate field and prove current-binary provenance — [SectionPayloads.imports_decoded](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L42) and [SectionPayloads.imports_slice](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L35).
+  - [x] Decode the entire functions payload to its candidate field and prove current-binary provenance — [SectionPayloads.functions_decoded](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L56) and [SectionPayloads.functions_slice](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L49).
+  - [x] Decode the entire tables payload to its candidate field and prove current-binary provenance — [SectionPayloads.tables_decoded](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L70) and [SectionPayloads.tables_slice](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L63).
+  - [x] Decode the entire memories payload to its candidate field and prove current-binary provenance — [SectionPayloads.memories_decoded](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L84) and [SectionPayloads.memories_slice](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L77).
+  - [x] Decode the entire globals payload to its candidate field and prove current-binary provenance — [SectionPayloads.globals_decoded](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L98) and [SectionPayloads.globals_slice](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L91).
+  - [x] Decode the entire exports payload to its candidate field and prove current-binary provenance — [SectionPayloads.exports_decoded](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L112) and [SectionPayloads.exports_slice](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L105).
+  - [x] Decode the entire data payload to its candidate field and prove current-binary provenance — [SectionPayloads.data_decoded](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L126) and [SectionPayloads.data_slice](../wasm-interpreter-proof/SectorLispWasm/SectionPayloads.lean#L119).
+  - [x] Decode the previously uncovered native36 wrapper and connect its exact current bytes/candidate body — [RunBody.decoded](../wasm-interpreter-proof/SectorLispWasm/RunBody.lean#L21), [RunBody.current_slice](../wasm-interpreter-proof/SectorLispWasm/RunBody.lean#L27) and [RunBody.candidate_body](../wasm-interpreter-proof/SectorLispWasm/RunBody.lean#L31). It sets scratch to65536+8×max(heap_limit,initial_count), then invokes Eval22(0,0); this is a separate warm-up, not a READ driver. Together with the older31 function windows, ALL32 function windows are covered.
+  - [x] Connect ALL32 named bodies/locals and type-index pairing to the complete candidate AST — [CodeFields.module_code](../wasm-interpreter-proof/SectorLispWasm/CodeFields.lean#L41) and [CodeFields.module_functions](../wasm-interpreter-proof/SectorLispWasm/CodeFields.lean#L43). Both equalities require no axioms.
+  - [x] Collect all32 actual current-window Decoder.code successes in code-vector order — [CodeWindows.all_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L229). Each entry reuses its existing function certificate and current byte provenance; exact global-cursor vector composition remains open.
+    - [x] require — [CodeWindows.require_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L8).
+    - [x] tick — [CodeWindows.tick_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L15).
+    - [x] ensure — [CodeWindows.ensure_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L22).
+    - [x] field_decode — [CodeWindows.field_decode_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L29).
+    - [x] field_addr — [CodeWindows.field_addr_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L36).
+    - [x] field_car — [CodeWindows.field_car_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L43).
+    - [x] field_cdr — [CodeWindows.field_cdr_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L50).
+    - [x] alloc — [CodeWindows.alloc_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L57).
+    - [x] assoc — [CodeWindows.assoc_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L64).
+    - [x] pairlis — [CodeWindows.pairlis_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L71).
+    - [x] copy — [CodeWindows.copy_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L78).
+    - [x] collect — [CodeWindows.collect_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L85).
+    - [x] evlis — [CodeWindows.evlis_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L92).
+    - [x] evcon — [CodeWindows.evcon_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L99).
+    - [x] apply — [CodeWindows.apply_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L104).
+    - [x] application — [CodeWindows.application_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L111).
+    - [x] dynamic — [CodeWindows.dynamic_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L118).
+    - [x] eval — [CodeWindows.eval_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L125).
+    - [x] emitByte — [CodeWindows.emitByte_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L132).
+    - [x] emitCharacter — [CodeWindows.emitCharacter_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L139).
+    - [x] readKey — [CodeWindows.readKey_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L146).
+    - [x] scan — [CodeWindows.scan_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L153).
+    - [x] eqToken — [CodeWindows.eqToken_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L160).
+    - [x] intern — [CodeWindows.intern_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L167).
+    - [x] readObject — [CodeWindows.readObject_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L174).
+    - [x] readList — [CodeWindows.readList_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L181).
+    - [x] readValue — [CodeWindows.readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L188).
+    - [x] put — [CodeWindows.put_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L195).
+    - [x] printName — [CodeWindows.printName_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L202).
+    - [x] printObject — [CodeWindows.printObject_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L209).
+    - [x] printList — [CodeWindows.printList_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L216).
+    - [x] run — [CodeWindows.run_decoded](../wasm-interpreter-proof/SectorLispWasm/CodeWindows.lean#L223).
+  - [ ] Transport isolated successful payload certificates to the actual global byte windows and construct all32 exact raw code successes.
+  - [ ] Compose the entire code vector, module header, ordered section envelopes and custom name section through the actual foundation foldSections; prove Decoder.decode of the exact shipped binary.
+  - [ ] Connect that decoding equality to the proved candidate typing/instantiation and derive concrete initialized runtime profiles and separate run36 warm-up.
+  - [ ] Finish the original-scope source certificate/metadata/GC obligations and final initialized interpreter theorem. Complete correctness is *not established*.

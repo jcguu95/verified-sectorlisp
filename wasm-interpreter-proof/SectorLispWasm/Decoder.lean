@@ -47,19 +47,19 @@ private def nameBytes : Reader Name := do
   let text ← name
   return text.toUTF8.data.toList.map (fun b => BitVec.ofNat 8 b.toNat)
 
-private def importFunction : Reader ModuleImport := do
+def importFunction : Reader ModuleImport := do
   let mod ← nameBytes
   let field ← nameBytes
   expect 0
   return ⟨mod,field,.func (← u32)⟩
 
-private def table : Reader ModuleTable := do
+def table : Reader ModuleTable := do
   expect 0x70
   let (aw,lim) ← limits
   if aw != .i32 then failure "only i32 table indices are supported"
   return ⟨⟨lim,.funcref⟩⟩
 
-private def global : Reader ModuleGlob := do
+def global : Reader ModuleGlob := do
   let t ← inlineType
   let mutability ← byte
   let mut_ ← match mutability with
@@ -68,7 +68,7 @@ private def global : Reader ModuleGlob := do
     | _ => failure "invalid mutability"
   return ⟨⟨mut_,t⟩,← expression⟩
 
-private def readExport : Reader ModuleExport := do
+def readExport : Reader ModuleExport := do
   let field ← nameBytes
   let kind ← byte
   let index ← u32
@@ -80,12 +80,12 @@ private def readExport : Reader ModuleExport := do
     | _ => failure "invalid export kind"
   return ⟨field,desc⟩
 
-private def code : Reader CodeFunc := do
+def code : Reader CodeFunc := do
   let (groups,body) ← codeBody inlineType expression
   let locals := groups.toList.flatMap fun (n,t) => List.replicate n t
   return ⟨locals,body⟩
 
-private def dataSegment : Reader ModuleData := do
+def dataSegment : Reader ModuleData := do
   let flag ← u32
   let index ← match flag with
     | 0 => pure 0
@@ -96,18 +96,20 @@ private def dataSegment : Reader ModuleData := do
   return ⟨.memidx index, offset,
     payload.toByteArray.data.toList.map (fun b => BitVec.ofNat 8 b.toNat)⟩
 
-private def element : Reader ModuleElement := do
+def element : Reader ModuleElement := do
   expect 0
   let offset ← expression
   let functions ← vector u32
   return ⟨.tableidx 0,offset,functions.toList.map Funcidx.funcidx⟩
 
-private structure Acc where
+/-- Section-fold state shared with the segmented decoding proof. -/
+structure Acc where
   module : Module := ⟨[],[],[],[],[],[],[],none,[],[]⟩
   functionTypes : List Nat := []
   code : List CodeFunc := []
 
-private def readSection (a : Acc) : Section → Reader Acc
+/-- Actual section reader exposed for compositional decoding certificates. -/
+def readSection (a : Acc) : Section → Reader Acc
   | .types => do return {a with module := {a.module with types := (← vector functionType).toList}}
   | .imports => do return {a with module := {a.module with imports := (← vector importFunction).toList}}
   | .functions => do return {a with functionTypes := (← vector u32).toList}

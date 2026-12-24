@@ -527,3 +527,13 @@ Root integration: 2513 jobs/1281 owned theorem audits, standard axioms only; [re
 The direct whole-decoding kernel attempt exceeded roughly57GiB RSS and was intentionally stopped; section/body certificates are the next approach. Browser setup separately invokes run36 to initialize scratch. That warm-up, concrete runtime profiles/name records/atomic map, original-scope source certificate/annotation completeness, mixed-GC refinement and the final initialized whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,533 jobs / 1,302 owned theorem axiom audits, standard axioms only, no sorryAx.
+
+## Segmented binary decoding
+
+`ParserComposition` proves complete-parser mapping and ten actual section reader composition laws, retaining errors and trailing-byte checks. `ParserWindows` retains exact underlying bytes and absolute cursors; content-only slice comparison cannot supply those equalities. `CodePayload` is definitionally the same inner codeBody reader and composes raw code successes and existing complete certificates. `ModuleFields` provides small exact field views to avoid reducing the unrelated full AST.
+
+`SectionPayloads` proves all eight complete noncode payload decodings and exact current-byte provenance. `RunBody` adds the previously uncovered native36 wrapper: it sets scratch to65536+8×max(heap_limit,initial_count), then invokes Eval22(0,0). The legacy33-window receipt remains unchanged (31 functions plus2 declarations); the separately proved wrapper reaches all32 functions. `CodeFields` identifies all candidate bodies/locals and type-index pairing with the independently verified named code, by definitional equality.
+
+Whole code-vector/section-fold decoding, isolated-to-global-window transport, concrete initialization/warm-up, original source certificate/metadata/mixed-GC refinement and the final whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
+
+Root integration: 2,549 jobs / 1,386 owned theorem axiom audits; 84 new audits, standard axioms only, no sorryAx.
