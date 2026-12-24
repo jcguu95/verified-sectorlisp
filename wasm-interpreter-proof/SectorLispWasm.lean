@@ -14,3 +14,4 @@ import SectorLispWasm.AllocFull
 import SectorLispWasm.HostImports
 import SectorLispWasm.CopyAtom
 import SectorLispWasm.CopyCall
+import SectorLispWasm.CopyPointer
