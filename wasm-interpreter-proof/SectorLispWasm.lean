@@ -176,3 +176,8 @@ import SectorLispWasm.SourceNames
 import SectorLispWasm.ReadNameExtension
 import SectorLispWasm.NamedEvaluation
 import SectorLispWasm.NamedApplyRead
+
+import SectorLispWasm.NamedSourceCost
+import SectorLispWasm.NamedSourceProperties
+import SectorLispWasm.NamedPrimitiveSource
+import SectorLispWasm.NamedUniformPrimitives
