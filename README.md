@@ -7,7 +7,7 @@
    The [8086 model](SectorLisp/Intel8086) describes registers, memory, instruction execution and control flow, including modeled interrupt behavior. The original interpreter and the compiler’s patched runtime are concrete machine code executed within this model. Their correctness connects machine execution to the Sector Lisp specification, under explicit representation, resource and BIOS/RAM assumptions.
 
 3. 🚧 **WebAssembly machine and runtime semantics.**
-   Formal Wasm execution semantics and a simulation connecting the Wasm runtime to the Sector Lisp specification are *not established*. The existing [Wasm contract](sLispCompiler/SlispCompiler/Wasm/Contract.lean) and [backend documentation](sLispCompiler/docs/wasm-backend.md) describe the intended observations and instruction subset; they are not a completed formal machine semantics or runtime correctness proof.
+   We use pinned Iris-Wasm Lean semantics for actual instructions, linear memory, globals, calls and browser host continuations. Our [Wasm proof project](wasm-interpreter-proof) connects selected exact interpreter binary windows to these semantics and proves their execution against the Sector Lisp specification. Complete module decoding/validation/instantiation and the full interpreter simulation are *not established*. The existing [Wasm contract](sLispCompiler/SlispCompiler/Wasm/Contract.lean) and [backend documentation](sLispCompiler/docs/wasm-backend.md) describe the intended observations and instruction subset; they are not a completed formal machine semantics or runtime correctness proof.
 
 ## Implementations
 
@@ -57,5 +57,7 @@
    - ✅ **Chrome interaction check.** Four advanced examples, Canvas drawing pass in headless Chrome with the demo HTML loaded in memory.
    - 🚧 **Browser acceptance.** Deployment of the updated demo to the LAN server and Firefox/file-loading behavior are pending verification.
    - 🚧 **Formal interpreter correctness proof.** Correctness against the Sector Lisp specification is *not established*.
+     - ✅ **GC and partial PRINT.** [Lean proofs](wasm-interpreter-proof) cover complete native car-first collect/value preservation, character and symbol-name output, atom objects, and proper cells with atom heads.
+     - 🚧 **Complete interpreter theorem.** General recursive PRINT, READ/cache, mutual Eval and module instantiation remain open. The 8086 proof does not supply Wasm execution correctness.
 
 *Work aided by Muse Spark, Codex, Claude.*

@@ -55,7 +55,7 @@ theorem object_name_arguments (s : StoreRecord) (f : Frame) (p registers : I32)
 
 /-- Full actual native object34 atom execution, including tick, hit34, recursive name and early return.
 No object/name body execution premise is assumed. The list branch remains a separate obligation. -/
-theorem object_atom_correct (env : ObjectRuntime) (b : HostBindings) (s : StoreRecord) (caller : Frame)
+theorem object_atom_correct_frame (env : ObjectRuntime) (b : HostBindings) (s : StoreRecord) (caller : Frame)
     (m : Memory) (fuel : Nat) (steps : I32) (offset : Nat) (registers : AssemblyPrinter.PrintRegisters)
     (name : List X86.Byte) (w : HostWorld) (state : PrintRuntimeState env.toPrintRuntime fuel steps s m)
     (instanceEq : caller.inst = env.inst) (stored : NameStored m offset name)
@@ -69,7 +69,7 @@ theorem object_atom_correct (env : ObjectRuntime) (b : HostBindings) (s : StoreR
       ⟨s',caller,[const32 (registerWord (AssemblyPrinter.nameRegisters name registers))],
         nameWorld (hitWorld w 34) name⟩ ∧
       PrintRuntimeState env.toPrintRuntime (fuel-(name.length+2))
-        (steps+BitVec.ofNat 32 (name.length+2)) s' m := by
+        (steps+BitVec.ofNat 32 (name.length+2)) s' m ∧ s'.globals[1]? = s.globals[1]? := by
   let p := BitVec.ofNat 32 offset
   let entry : Frame := {inst := env.inst,locs := [.int32 p,.int32 (registerWord registers)]}
   let s1 := printTickStore env.toPrintRuntime s fuel steps
@@ -112,7 +112,7 @@ theorem object_atom_correct (env : ObjectRuntime) (b : HostBindings) (s : StoreR
   obtain ⟨argsActs,args,_⟩ := browser_run_of_reduceTrans
     (object_name_arguments s1 entry p (registerWord registers) savedP savedRegisters) b (hitWorld w 34)
   have argsRun := browser_run_trans hitRest args
-  obtain ⟨nameActs,s',nameRun,finalState⟩ := name_correct env.toPrintRuntime b s1 entry m (fuel-1)
+  obtain ⟨nameActs,s',nameRun,finalState,nameCount⟩ := name_correct_frame env.toPrintRuntime b s1 entry m (fuel-1)
     (steps+1) offset registers name (hitWorld w 34) state1 rfl stored nonzero atom capacity
     (by omega) noMutations outputRoom eventRoom
   have body := browser_run_trans argsRun (browser_run_append nameRun [.basic .return_])
@@ -131,7 +131,27 @@ theorem object_atom_correct (env : ObjectRuntime) (b : HostBindings) (s : StoreR
   have stepsEq : steps+1+BitVec.ofNat 32 (name.length+1) = steps+BitVec.ofNat 32 (name.length+2) := by
     simpa only [Nat.add_assoc] using name_steps_add steps (name.length+1)
   rw [fuelEq,stepsEq] at finalState
-  exact ⟨_,s',result,finalState⟩
+  exact ⟨_,s',result,finalState,nameCount.trans (print_tick_count env.toPrintRuntime s fuel steps)⟩
+
+/-- Original atom interface, retaining all previous conclusions and assumptions. -/
+theorem object_atom_correct (env : ObjectRuntime) (b : HostBindings) (s : StoreRecord) (caller : Frame)
+    (m : Memory) (fuel : Nat) (steps : I32) (offset : Nat) (registers : AssemblyPrinter.PrintRegisters)
+    (name : List X86.Byte) (w : HostWorld) (state : PrintRuntimeState env.toPrintRuntime fuel steps s m)
+    (instanceEq : caller.inst = env.inst) (stored : NameStored m offset name)
+    (nonzero : ∀ byte ∈ name, byte ≠ 0) (atom : offset+name.length < 32768)
+    (capacity : offset+name.length+1 ≤ lengthMem m) (enoughFuel : name.length+2 ≤ fuel)
+    (noMutations : w.mutations = [])
+    (outputRoom : w.output.length+(AssemblyPrinter.nameRequests browserPrintContext name).length ≤ 262144)
+    (eventRoom : w.events.length+(AssemblyPrinter.nameRequests browserPrintContext name).length ≤ 524288) :
+    ∃ acts s', BrowserRun b acts
+      ⟨s,caller,[const32 (BitVec.ofNat 32 offset),const32 (registerWord registers),.basic (.call 34)],w⟩
+      ⟨s',caller,[const32 (registerWord (AssemblyPrinter.nameRegisters name registers))],
+        nameWorld (hitWorld w 34) name⟩ ∧
+      PrintRuntimeState env.toPrintRuntime (fuel-(name.length+2))
+        (steps+BitVec.ofNat 32 (name.length+2)) s' m := by
+  obtain ⟨acts,s',run,finalState,_⟩ := object_atom_correct_frame env b s caller m fuel steps offset registers name w
+    state instanceEq stored nonzero atom capacity enoughFuel noMutations outputRoom eventRoom
+  exact ⟨acts,s',run,finalState⟩
 
 /-- Full atom object execution implements the original PrintObject atom rule and exact requests. -/
 theorem object_atom_refines (env : ObjectRuntime) (b : HostBindings) (s : StoreRecord) (caller : Frame)
@@ -169,3 +189,5 @@ end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.object_atom_correct
 
 #print axioms SectorLisp.WasmBridge.object_atom_refines
+
+#print axioms SectorLisp.WasmBridge.object_atom_correct_frame

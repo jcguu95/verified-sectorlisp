@@ -30,3 +30,4 @@ import SectorLispWasm.ObjectAtom
 import SectorLispWasm.DecodeGuard
 import SectorLispWasm.FieldRefinement
 import SectorLispWasm.FieldAtom
+import SectorLispWasm.ListDottedComposition
