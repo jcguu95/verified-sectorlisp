@@ -3,7 +3,7 @@ import SectorLispWasm.Decoder
 namespace SectorLisp.WasmBridge.AllocBody
 open Wasm
 
-/-- Length-delimited alloc body extracted from the pinned module at byte offsets 704–776. Whole-module slice correspondence is a separate duty. -/
+/-- Length-delimited alloc body extracted from the pinned module at byte offsets 704–776. The exact slice correspondence is proved by Binary.alloc_slice. -/
 def bytes : ByteArray := ⟨#[71, 1, 2, 127, 16, 6, 35, 1, 33, 2, 32, 2, 35, 5, 73, 65, 2, 65, 0, 16, 5, 65, 128, 128, 4, 32, 2, 65, 8, 108, 106, 33, 3, 32, 3, 65, 8, 106, 16, 7, 32, 3, 32, 0, 54, 2, 0, 32, 3, 32, 1, 54, 2, 4, 32, 2, 65, 1, 106, 36, 1, 65, 128, 128, 2, 32, 2, 65, 4, 108, 106, 11]⟩
 
 def body : Wasm.Expr :=

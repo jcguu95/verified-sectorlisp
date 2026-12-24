@@ -6,3 +6,6 @@ import SectorLispWasm.Execution
 import SectorLispWasm.Decoder
 import SectorLispWasm.Binary
 import SectorLispWasm.AllocRefinement
+import SectorLispWasm.Tick
+import SectorLispWasm.AllocArithmetic
+import SectorLispWasm.AllocTail
