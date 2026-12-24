@@ -36,7 +36,15 @@ The direct browser interpreter is implemented and tested. Its complete formal co
     - [x] Derive all-memory and all-global preservation outside fuel3/steps4 from the actual name/atom/list/argument executions — [PrintStoreFrame](../wasm-interpreter-proof/SectorLispWasm/PrintFrame.lean#L13). The complete PRINT simulation returns this frame; no frame premise is added.
     - [x] Restore the full evaluator state after PRINT from that frame and actual printer counters — [EvaluatorState.afterPrint](../wasm-interpreter-proof/SectorLispWasm/EvaluatorPrintState.lean#L31). Cache, pending, scratch, frontier, limits, initial0 and dynamic11 are derived.
     - [x] Construct the full argument-marker fragment with common evaluator state, original memory representation and ordered effects — [evaluation_print_arguments](../wasm-interpreter-proof/SectorLispWasm/EvaluatorPrintState.lean#L63). The concrete views share [EvaluatorPrintBindings](../wasm-interpreter-proof/SectorLispWasm/EvaluatorPrintState.lean#L11), still to be derived from module instantiation.
-    - [ ] Complete Apply19 dispatch/finaldecode against PrintBuiltin.
+    - [ ] Complete the full native Apply19 PRINT branch and original caller return.
+      - [x] Prove exact AX low-word masking and original16bit/runtime32bit result identity under the explicit original8192-cell heap window — [register_low_word](../wasm-interpreter-proof/SectorLispWasm/PrintReturn.lean#L49) and [runtime_word16](../wasm-interpreter-proof/SectorLispWasm/PrintReturn.lean#L10). PrintBuiltin need not return NIL.
+      - [x] Prove the exact original environment-register initialization for all pointers — [print_initial_registers](../wasm-interpreter-proof/SectorLispWasm/PrintReturn.lean#L42).
+      - [x] Execute actual mask/decode8/require5 and decoder caller return from the original represented result — [print_result_decode](../wasm-interpreter-proof/SectorLispWasm/PrintReturn.lean#L80).
+      - [x] Construct the entire finite PrintBuiltin primitive fragment with typed result/full state/memory/events — [evaluation_print_builtin](../wasm-interpreter-proof/SectorLispWasm/PrintReturn.lean#L112). This code fragment excludes preceding Apply dispatch/local controls.
+      - [x] Execute all preceding Apply anonymous/resolve/ATOM/READ checks and both unconditional original argument field calls before selecting PRINT28 — [apply_print_dispatch](../wasm-interpreter-proof/SectorLispWasm/ApplyPrintDispatch.lean#L81). No PRINT child run is assumed.
+      - [x] Construct actual native19 invocation/tick and PRINT entry block — [apply_print_call_prefix](../wasm-interpreter-proof/SectorLispWasm/ApplyPrintDispatch.lean#L125).
+      - [ ] Connect register-local initialization, optional-CR locals, object34 arguments and return inside the actual PRINT branch to the proved primitive fragment and full Apply caller return.
+
 
   - [x] Prove complete native READ against the existing finite source reader, under explicit raw-cache/pending entry compatibility and representation/resource premises.
     - [x] Key input/cache/echo/events — [read_key_refines](../wasm-interpreter-proof/SectorLispWasm/ReadKeyRefinement.lean#L62).
@@ -145,4 +153,4 @@ The direct browser interpreter is implemented and tested. Its complete formal co
   - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
   - [ ] Compose the final finite-source interpreter correctness theorem.
 
-Latest root verification: 2,345 build jobs and 962 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/print-frame-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
+Latest root verification: 2,349 build jobs and 976 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/print-return-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
