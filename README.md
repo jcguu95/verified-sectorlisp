@@ -58,6 +58,7 @@
    - 🚧 **Browser acceptance.** Deployment of the updated demo to the LAN server and Firefox/file-loading behavior are pending verification.
    - 🚧 **Formal interpreter correctness proof.** Correctness against the Sector Lisp specification is *not established*.
      - ✅ **GC and object/list PRINT.** [Lean proofs](wasm-interpreter-proof) cover complete native car-first collect/value preservation, character and symbol-name output, and complete mutually recursive object/list PRINT under explicit finite-evaluation, representation and resource assumptions.
-     - 🚧 **Complete interpreter theorem.** READ/cache, PRINT integration with Eval/Apply, mutual Eval and module instantiation remain open. The 8086 proof does not supply Wasm execution correctness.
+     - ✅ **READ key step.** [`read_key_refines`](wasm-interpreter-proof/SectorLispWasm/ReadKeyRefinement.lean) proves the complete native key read, raw cache, normalized pending byte, input consumption and keyboard-before-echo events under explicit ASCII/host assumptions. Scanner decisions and its terminal suffix are also proved; recursive scanning, intern and complete READ remain open.
+     - 🚧 **Complete interpreter theorem.** Complete READ, PRINT integration with Eval/Apply, mutual Eval and module instantiation remain open. The 8086 proof does not supply Wasm execution correctness.
 
 *Work aided by Muse Spark, Codex, Claude.*
