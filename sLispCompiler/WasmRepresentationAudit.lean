@@ -1,0 +1,25 @@
+import SlispCompiler.Wasm.MemoryRepresentation
+#print axioms SlispCompiler.Wasm.pointerWord_lt_u32
+#print axioms SlispCompiler.Wasm.atom_tag
+#print axioms SlispCompiler.Wasm.cell_tag
+#print axioms SlispCompiler.Wasm.cell_index
+#print axioms SlispCompiler.Wasm.cell_alignment
+#print axioms SlispCompiler.Wasm.decode_pointerWord
+#print axioms SlispCompiler.Wasm.pointerWord_injective
+#print axioms SlispCompiler.Wasm.runtimeWord_toNat
+#print axioms SlispCompiler.Wasm.runtimeWord_injective
+#print axioms SlispCompiler.Wasm.decode_runtimeWord
+#print axioms SlispCompiler.Wasm.cell_address_from_pointer
+#print axioms SlispCompiler.Wasm.cell_address_injective
+#print axioms SlispCompiler.Wasm.cell_fields_disjoint
+#print axioms SlispCompiler.Wasm.store32_outside
+#print axioms SlispCompiler.Wasm.load32_store32
+#print axioms SlispCompiler.Wasm.load32_store32_disjoint
+#print axioms SlispCompiler.Wasm.load_storeCell_car
+#print axioms SlispCompiler.Wasm.load_storeCell_cdr
+#print axioms SlispCompiler.Wasm.storeCell_outside
+#print axioms SlispCompiler.Wasm.storeCell_other
+#print axioms SlispCompiler.Wasm.heapStored_empty
+#print axioms SlispCompiler.Wasm.heapStored_alloc
+#print axioms SlispCompiler.Wasm.heapStored_fetch
+#print axioms SlispCompiler.Wasm.storeCell_atomic_area
