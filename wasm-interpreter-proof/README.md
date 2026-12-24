@@ -369,3 +369,13 @@ Root integration: 2359 jobs/1003 owned theorem audits, standard axioms only; [re
 Explicit CONS premises include concrete runtime/representation, at least two ticks, available heap space, reader name/page representation and physical heap/scratch layout. READ primitive metadata/cache linkage, resolve/anonymous recursion, complete shared source induction and actual module initialization remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2365 jobs/1017 owned theorem audits, standard axioms only; [receipt](evidence/apply-late-support-proof.json). Runtime bytes and runtime tests are unchanged.
+
+## Actual READ entry for arbitrary old pending
+
+`ReadValueReset.read_value_reset_entry` constructs the actual native31 invocation, cache low-byte mask and pending8 assignment for any old pending, ending at the real scanner/object body. The assignment derives the new ReadRuntimeState and retains evaluator initial0/dynamic11; memory, closures, all other reader globals and counters are unchanged.
+
+`ReadValueResetCorrect.read_value_body_cost_simulation` constructs every scanner/object/list child from a finite original READ derivation. `ReaderInputs.afterPendingReset` derives its entry resources from the original state. `read_value_reset_simulation` composes the real prefix once, the complete body and normal caller return, with exact original result/state/cost/memory/pages and ordered I/O. The old theorem requiring pending=raw low-byte(cache) is retained, but this new full native31 theorem allows arbitrary old pending. Its source Read starts at `readRawState`, the raw-cache metadata boundary; this does not change the original Read relation.
+
+Complete reader preservation of evaluator globals0/11, source metadata linkage at Apply READ23, original31/runtime12 initial name compatibility, shared evaluator induction and whole module initialization remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2369 jobs/1024 owned theorem audits, standard axioms only; [receipt](evidence/read-reset-support-proof.json). Runtime bytes and runtime tests are unchanged.
