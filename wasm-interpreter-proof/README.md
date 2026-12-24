@@ -507,3 +507,13 @@ Root integration: 2485 jobs/1245 owned theorem audits, standard axioms only; [re
 All18 actual branch shapes now share the named full contract in the stated certified scope. The four complete actual mutual simulations remain open: child IHs and every-node source capacity/ordering/live-mark/represented-copy/car-first certificates still need discharge. Original mixed-GC identity compatibility, source annotation completeness/conservative original-interface compatibility, initialized original31/runtime12 records and whole binary validation/instantiation also remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2505 jobs/1261 owned theorem audits, standard axioms only; [receipt](evidence/named-recursion-support-proof.json). Runtime bytes are unchanged.
+
+## Complete mutual construction under explicit source certificates
+
+`SourceNodeResources` states source final heap and atom capacities. `SourceGcCompatibility` separately states source car-first identity compatibility, source heap ordering, saved-mark order and represented copying capacity. `CertifiedSourceCost` retains all18 original annotated source constructors with these explicit source conditions, necessary pointer/binding certificates and the original PRINT window. Original mixed HeapCollectCost remains a separate premise. None of these certificates contains an actual machine state, execution, callee correctness or IH. Their existence for the intended original scope remains open.
+
+`CertifiedSourceProperties` erases each certified relation to the exact annotated source relation, exposes its source capacities and proves the original specification. `CertifiedMutualSimulation` then uses all four source recursors to discharge every recursive machine IH: it constructs all18 actual branches, all child and original caller executions, and the proved GC/READ/PRINT paths. Every result retains the same fixed source names, full represented state, encoded result, exact counters, growth, ordered I/O and remaining input. Concrete instance/profile/closure bindings remain explicit.
+
+`CertifiedCorrectness.certified_eval_correctness` states original Eval AND the full actual native22 caller result; corresponding Evlis/Evcon/Apply theorems are included. These are readable conditional intermediate theorems. Source certificate existence/propagation, original existential metadata annotation completeness, intended mixed-GC refinement, initialized original31/runtime12 records/atomic map and whole4604-byte decoding/validation/instantiation remain open. The complete interpreter proof is *not established*.
+
+Root integration: 2513 jobs/1281 owned theorem audits, standard axioms only; [receipt](evidence/certified-mutual-support-proof.json). Runtime bytes are unchanged.
