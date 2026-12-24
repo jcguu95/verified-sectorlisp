@@ -27,7 +27,12 @@ structure InternBuiltinState (f : Frame) (inst : Instance) (token : List X86.Byt
   instanceEq : f.inst = inst
   length : f.locs[0]? = some (.int32 (BitVec.ofNat 32 token.length))
   cursor : f.locs[1]? = some (.int32 (BitVec.ofNat 32 i))
-  locals : 2 < f.locs.length
+  fullLocals : 3 < f.locs.length
+
+/-- The native intern frame retains its end local as well as all search locals. -/
+theorem InternBuiltinState.locals {f : Frame} {inst : Instance} {token : List X86.Byte} {i : Nat}
+    (state : InternBuiltinState f inst token i) : 2 < f.locs.length := by
+  have bound := state.fullLocals; omega
 
 /-- The real table load changes only the saved spelling offset. -/
 theorem InternBuiltinState.afterOffset {f : Frame} {inst : Instance} {token : List X86.Byte} {i offset : Nat}
@@ -36,7 +41,7 @@ theorem InternBuiltinState.afterOffset {f : Frame} {inst : Instance} {token : Li
   refine ⟨state.instanceEq,?_,?_,?_⟩
   · simpa only [setLocalFrame_other _ 2 0 _ (by decide)] using state.length
   · simpa only [setLocalFrame_other _ 2 1 _ (by decide)] using state.cursor
-  · simpa [setLocalFrame] using state.locals
+  · simpa [setLocalFrame] using state.fullLocals
 
 /-- The real back-edge assignment advances exactly one entry. -/
 theorem InternBuiltinState.afterAdvance {f : Frame} {inst : Instance} {token : List X86.Byte} {i : Nat}
@@ -45,7 +50,7 @@ theorem InternBuiltinState.afterAdvance {f : Frame} {inst : Instance} {token : L
   refine ⟨state.instanceEq,?_,?_,?_⟩
   · simpa only [setLocalFrame_other _ 1 0 _ (by decide)] using state.length
   · simpa only [setLocalFrame] using List.getElem?_set_self (by have h:=state.locals; omega : 1 < f.locs.length)
-  · simpa [setLocalFrame] using state.locals
+  · simpa [setLocalFrame] using state.fullLocals
 
 /-- One complete original search prefix: bound, real pointer load, native eq_token, and if selection. -/
 theorem intern_builtin_head (s : StoreRecord) (f : Frame) (inst : Instance) (m : Memory)
@@ -119,3 +124,5 @@ end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.intern_builtin_head
 
 #print axioms SectorLisp.WasmBridge.intern_builtin_hit
+
+#print axioms SectorLisp.WasmBridge.InternBuiltinState.locals
