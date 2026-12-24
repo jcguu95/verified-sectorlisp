@@ -27,7 +27,7 @@ theorem read_value_body_cost_simulation (env : ReadRuntime) (bounds : ScanBounds
     have allSource:=scanSource.trans childSource
     obtain ⟨frontier,table,heapBelow⟩:=inputs.scanLayout allSource
     obtain ⟨scanActions,sScan,mScan,wScan,scanRun,scanState,scanMemory,scanPages,stored,nonzero,
-        scanInput,position,output,events,mutations,growth⟩:=
+        scanInput,position,output,events,mutations,growth,scanGlobals⟩:=
       read_scan_refines env bounds b st result parsed s f m w fuel steps dynamic inputs.state inputs.representation
         inputs.scanMemory inputs.scratchCapacity inputs.queueBound (by have h:=inputs.enough; omega)
         inputs.instanceEq inputs.input inputs.valid inputs.noMutations inputs.outputRoom inputs.eventRoom frontier table heapBelow
@@ -44,7 +44,7 @@ theorem read_value_body_cost_simulation (env : ReadRuntime) (bounds : ScanBounds
     have childInputs:=inputs.afterPrefix scanSource scanEffects scanState scanMemory scanPages growth
       (childCaller:=f) (childCost:=childCost) inputs.instanceEq (Nat.le_refl _) (Nat.le_refl _) (Nat.le_refl _)
     obtain ⟨childActions,s',m',w',dynamic',nChild,childRun,state',memory',pages',childGrowth,
-        childEffectsSource,childEffects,input'⟩:=
+        childEffectsSource,childEffects,input',childGlobals⟩:=
       (read_object_cost_simulation env bounds b childBudget) sScan f mScan wScan (fuel-result.consumed)
         (steps+BitVec.ofNat 32 result.consumed) dynamic childInputs stored nonzero tokenBound
     have body : BrowserRun b (scanActions++childActions)
@@ -56,7 +56,7 @@ theorem read_value_body_cost_simulation (env : ReadRuntime) (bounds : ScanBounds
     have stepsEq : steps+BitVec.ofNat 32 result.consumed+BitVec.ofNat 32 childCost=
         steps+BitVec.ofNat 32 (result.consumed+childCost) := by rw [BitVec.add_assoc,←BitVec.ofNat_add]
     refine ⟨scanActions++childActions,s',m',w',dynamic',result.consumed+nChild,?_,?_,memory',pages',
-      Nat.le_trans growth childGrowth,sourceEffects,effects,input'⟩
+      Nat.le_trans growth childGrowth,sourceEffects,effects,input',(ReaderStoreFrame.ofScan scanGlobals).trans childGlobals⟩
     · simpa only [toEList,List.map_cons,List.map_nil,const32,f] using body
     · simpa only [fuelEq,stepsEq] using state'
 
@@ -101,14 +101,18 @@ theorem read_value_reset_cost_simulation (env : ReadRuntime) (bounds : ScanBound
   have resetInputs:=inputs.afterPendingReset
   have bodyInputs : ReaderInputs env bounds (readRawState st) out cost reset f m w fuel steps dynamic :=
     {resetInputs with instanceEq:=rfl}
-  obtain ⟨bodyActions,s',m',w',dynamic',consumed,body,state',memory',pages',growth,sourceEffects,effects,input'⟩:=
+  obtain ⟨bodyActions,s',m',w',dynamic',consumed,body,state',memory',pages',growth,sourceEffects,effects,input',bodyGlobals⟩:=
     read_value_body_cost_simulation env bounds b source reset f m w fuel steps dynamic bodyInputs
   have returned:=browser_native_return b reset s' caller f f w w' _ _ (runtimeWord value) body
   have entered:=read_value_reset_entry env st s caller m fuel steps bounds.scratch inputs.state inputs.instanceEq
   obtain ⟨entryActions,entryRun,_⟩:=browser_run_of_reduceTrans entered b w
   have full:=browser_run_trans entryRun returned
-  exact ⟨entryActions++(bodyActions++[.internal,.internal]),s',m',w',dynamic',consumed,
-    full,state',memory',pages',growth,sourceEffects,effects,input'⟩
+  refine ⟨entryActions++(bodyActions++[.internal,.internal]),s',m',w',dynamic',consumed,
+    full,state',memory',pages',growth,sourceEffects,effects,input',?_⟩
+  intro index h1 h2 h3 h4 h7 h8
+  rw [bodyGlobals index h1 h2 h3 h4 h7 h8]
+  exact global_write_other s 8 index {env.pendingTemplate with val:=.int32 (extendedByte st.pending)}
+    (.int32 (extendedByte (readRawState st).pending)) h8.symm
 
 /-- The original finite READ supplies its own cost at the raw-byte call boundary. -/
 theorem read_value_reset_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : HostBindings)

@@ -36,7 +36,7 @@ theorem read_cons_composition (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
         (extendedByte (AssemblyReader.allocState stTail head tail).pending)
         (BitVec.ofNat 32 bounds.scratch) sFinal mFinal ∧
       ReaderMemory env (AssemblyReader.allocState stTail head tail) dynamic mFinal ∧
-      ScanMemory bounds mFinal ∧ lengthMem mTail≤lengthMem mFinal := by
+      ScanMemory bounds mFinal ∧ lengthMem mTail≤lengthMem mFinal ∧ ReaderStoreFrame sTail sFinal := by
   let f1:=setLocalFrame f 1 (.int32 (runtimeWord head))
   let f2:=setLocalFrame f1 2 (.int32 (runtimeWord tail))
   obtain ⟨hitActions,hit⟩:=browser_hit_call b s f w env.hitAddress 31
@@ -54,7 +54,7 @@ theorem read_cons_composition (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
   have locals1 : 2<f1.locs.length := by simpa only [f1,setLocalFrame,List.length_set] using locals
   have prepare:=read_cons_tail_arguments sTail f1 head tail head1 locals1
   obtain ⟨prepareActions,prepareRun,_⟩:=browser_run_of_reduceTrans prepare b wTail
-  obtain ⟨allocActions,alloc,stateFinal,memoryFinal,scanFinal,capacity⟩:=reader_alloc_correct env bounds b
+  obtain ⟨allocActions,alloc,stateFinal,memoryFinal,scanFinal,capacity,allocFrame⟩:=reader_alloc_correct env bounds b
     stTail sTail f2 mTail wTail fuel steps dynamic head tail state memory scanMemory positive room layout
     (by simpa only [f2,f1,setLocalFrame] using instanceEq)
   have suffix:=browser_run_trans children (browser_run_trans prepareRun alloc)
@@ -66,7 +66,7 @@ theorem read_cons_composition (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
     simpa only [read_cons_body_exact,toEList,List.map_append,List.map_cons,List.map_nil,
       List.cons_append,List.nil_append,appendBrowserConfig,const32,f1,f2] using full
   have returned:=browser_native_return b s _ caller f f2 w wTail _ _ _ body
-  exact ⟨_,_,_,returned,stateFinal,memoryFinal,scanFinal,capacity⟩
+  exact ⟨_,_,_,returned,stateFinal,memoryFinal,scanFinal,capacity,allocFrame⟩
 
 end SectorLisp.WasmBridge
 #print axioms SectorLisp.WasmBridge.read_cons_composition

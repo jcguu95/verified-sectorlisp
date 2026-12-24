@@ -26,7 +26,7 @@ theorem read_value_cost_simulation (env : ReadRuntime) (bounds : ScanBounds) (b 
     have allSource:=scanSource.trans childSource
     obtain ⟨frontier,table,heapBelow⟩:=inputs.scanLayout allSource
     obtain ⟨scanActions,sScan,mScan,wScan,scanRun,scanState,scanMemory,scanPages,stored,nonzero,
-        scanInput,position,output,events,mutations,growth⟩:=
+        scanInput,position,output,events,mutations,growth,scanGlobals⟩:=
       read_scan_refines env bounds b st result parsed s f m w fuel steps dynamic inputs.state inputs.representation
         inputs.scanMemory inputs.scratchCapacity inputs.queueBound (by have h:=inputs.enough; omega)
         rfl inputs.input inputs.valid inputs.noMutations inputs.outputRoom inputs.eventRoom frontier table heapBelow
@@ -43,7 +43,7 @@ theorem read_value_cost_simulation (env : ReadRuntime) (bounds : ScanBounds) (b 
     have childInputs:=inputs.afterPrefix scanSource scanEffects scanState scanMemory scanPages growth
       (childCaller:=f) (childCost:=childCost) rfl (Nat.le_refl _) (Nat.le_refl _) (Nat.le_refl _)
     obtain ⟨childActions,s',m',w',dynamic',nChild,childRun,state',memory',pages',childGrowth,
-        childEffectsSource,childEffects,input'⟩:=
+        childEffectsSource,childEffects,input',childGlobals⟩:=
       (read_object_cost_simulation env bounds b childBudget) sScan f mScan wScan (fuel-result.consumed)
         (steps+BitVec.ofNat 32 result.consumed) dynamic childInputs stored nonzero tokenBound
     have body : BrowserRun b (scanActions++childActions)
@@ -59,7 +59,7 @@ theorem read_value_cost_simulation (env : ReadRuntime) (bounds : ScanBounds) (b 
     have stepsEq : steps+BitVec.ofNat 32 result.consumed+BitVec.ofNat 32 childCost=
         steps+BitVec.ofNat 32 (result.consumed+childCost) := by rw [BitVec.add_assoc,←BitVec.ofNat_add]
     refine ⟨entryActions++(scanActions++childActions++[.internal,.internal]),s',m',w',dynamic',result.consumed+nChild,?_,?_,memory',pages',
-      Nat.le_trans growth childGrowth,sourceEffects,effects,input'⟩
+      Nat.le_trans growth childGrowth,sourceEffects,effects,input',(ReaderStoreFrame.ofScan scanGlobals).trans childGlobals⟩
     · simpa only [toEList,List.map_cons,List.map_nil,const32,f] using full
     · simpa only [fuelEq,stepsEq] using state'
 

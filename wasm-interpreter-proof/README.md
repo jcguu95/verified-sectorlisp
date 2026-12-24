@@ -379,3 +379,13 @@ Root integration: 2365 jobs/1017 owned theorem audits, standard axioms only; [re
 Complete reader preservation of evaluator globals0/11, source metadata linkage at Apply READ23, original31/runtime12 initial name compatibility, shared evaluator induction and whole module initialization remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2369 jobs/1024 owned theorem audits, standard axioms only; [receipt](evidence/read-reset-support-proof.json). Runtime bytes and runtime tests are unchanged.
+
+## Complete reader global frame and evaluator state
+
+`ReadFrame.ReaderStoreFrame` confines complete READ writes to heap count1, atom frontier2, fuel3, steps4, cache7 and pending8. The actual scanner frame, complete intern store and allocation store derive this property. Object/list mutual source induction composes it across every recursive child; both native31 theorems return it, including the arbitrary-old-pending reset theorem. No execution-frame premise was added to the complete reader simulation.
+
+`EvaluatorReadState.afterRead` derives initial0 and dynamic11 from that frame and combines them with the actual final reader state. `evaluator_read_correct` constructs complete native31, all scanner/object/list children and caller return with the full evaluator state, exact source result/cost, heap/names/pages/capacity, ordered I/O and remaining input.
+
+Full EvalMemory preservation through READ (atomic fields, allocated domain, encodable children and physical fetch capacities), Apply READ23/source metadata linkage, initial name compatibility, shared evaluator induction and actual module initialization remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2373 jobs/1032 owned theorem audits, standard axioms only; [receipt](evidence/read-frame-support-proof.json). Runtime bytes and runtime tests are unchanged.

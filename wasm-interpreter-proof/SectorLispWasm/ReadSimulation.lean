@@ -44,7 +44,7 @@ def ReaderResult (env : ReadRuntime) (bounds : ScanBounds) (b : HostBindings)
       (BitVec.ofNat 32 out.eval.cache.toNat) (extendedByte out.pending) (BitVec.ofNat 32 bounds.scratch) s' m' ∧
     ReaderMemory env out dynamic' m' ∧ ScanMemory bounds m' ∧ lengthMem m≤lengthMem m' ∧
     ReadSourceEffects browserReaderContext st out events consumed ∧
-    ScanEffects w w' (st.eval.world.keys.take consumed) ∧ ScanInput w' out.eval.world.keys
+    ScanEffects w w' (st.eval.world.keys.take consumed) ∧ ScanInput w' out.eval.world.keys ∧ ReaderStoreFrame s s'
 
 def ReadObjectSimulation (env : ReadRuntime) (bounds : ScanBounds) (b : HostBindings)
     (token : List X86.Byte) (st out : AssemblyReader.ReaderState)
