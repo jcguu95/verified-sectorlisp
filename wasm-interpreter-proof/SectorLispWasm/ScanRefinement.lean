@@ -22,12 +22,12 @@ theorem scan_refines (env : ScanRuntime) (bounds : ScanBounds) (b : HostBindings
       ScanRuntimeState env count (fuel-result.consumed) (steps+BitVec.ofNat 32 result.consumed)
         (BitVec.ofNat 32 result.cache.word.toNat) (extendedByte result.pending) (BitVec.ofNat 32 bounds.scratch) s' m' ∧
       ScanMemory bounds m' ∧ TokenStored m' bounds.scratch result.token ∧ ScanEffects w w' (keys.take result.consumed) ∧
-      ScanInput w' result.remaining ∧ w'.position=w.position+result.consumed ∧ ScanPreserves m m' bounds.scratch := by
-  obtain ⟨acts,s',m',w',run,state',memory',stored',effects,frame⟩:=
+      ScanInput w' result.remaining ∧ w'.position=w.position+result.consumed ∧ ScanPreserves m m' bounds.scratch ∧ ScanStoreFrame s s' ∧ lengthMem m≤lengthMem m' := by
+  obtain ⟨acts,s',m',w',run,state',memory',stored',effects,frame,storeFrame,growth⟩:=
     (scan_correct env bounds b count pending token keys result source) s caller m w fuel steps cache
       state memory stored budget enough instEq input valid noMutations outRoom eventRoom
   obtain ⟨_,consumedBound,remaining⟩:=X86.scan_token_consumed source
-  refine ⟨acts,s',m',w',run,state',memory',stored',effects,?_,?_,frame⟩
+  refine ⟨acts,s',m',w',run,state',memory',stored',effects,?_,?_,frame,storeFrame,growth⟩
   · rw [remaining]; exact input.afterEffects effects consumedBound
   · rw [effects.position,List.length_take,Nat.min_eq_left consumedBound]
 
