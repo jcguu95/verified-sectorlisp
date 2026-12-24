@@ -165,3 +165,9 @@ import SectorLispWasm.CopySourceBudget
 import SectorLispWasm.CollectSourceBudget
 import SectorLispWasm.CollectorSimulation
 import SectorLispWasm.EvaluationApplicationCollected
+
+import SectorLispWasm.EvaluationPrimitives
+import SectorLispWasm.ReadPendingAny
+import SectorLispWasm.EvaluationReadValue
+import SectorLispWasm.EvaluationApplyRead
+import SectorLispWasm.EvaluationApplyPrint
