@@ -192,3 +192,8 @@ import SectorLispWasm.NamedEvaluationEvconCases
 import SectorLispWasm.NamedEvaluationApplicationPrefix
 import SectorLispWasm.NamedEvaluationOrdinary
 import SectorLispWasm.NamedEvaluationApplicationCollected
+
+import SectorLispWasm.CertifiedSourceCost
+import SectorLispWasm.CertifiedSourceProperties
+import SectorLispWasm.CertifiedMutualSimulation
+import SectorLispWasm.CertifiedCorrectness
