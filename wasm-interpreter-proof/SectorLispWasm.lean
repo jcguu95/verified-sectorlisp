@@ -1,2 +1,8 @@
 import SectorLispWasm.Primitives
 import SectorLispWasm.Memory
+import SectorLispWasm.WordMemory
+import SectorLispWasm.CellMemory
+import SectorLispWasm.Execution
+import SectorLispWasm.Decoder
+import SectorLispWasm.Binary
+import SectorLispWasm.AllocRefinement
