@@ -94,3 +94,5 @@ import SectorLispWasm.PrintCost
 import SectorLispWasm.EvaluatorPrintState
 
 import SectorLispWasm.ApplyPrintDispatch
+import SectorLispWasm.ApplyPrintLocal
+import SectorLispWasm.ApplyPrintCorrect

@@ -337,3 +337,13 @@ Root integration: 2345 jobs/962 owned theorem audits, standard axioms only; [rec
 Connecting that entry block's actual local/register operations to the proved primitive fragment and completing the full Apply caller return remain open. Full evaluator/GC/READ integration and initialization remain open; full interpreter correctness is *not established*.
 
 Root integration: 2349 jobs/976 owned theorem audits, standard axioms only; [receipt](evidence/print-return-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+
+## Complete actual Apply19 PRINT branch
+
+`ApplyPrintLocal.lean` executes the original local register packing and optional CR branch, saving the actual native32 result in local9. The complete local argument/object34 execution is constructed from every finite original PrintArguments certificate, including all recursive object/list children and exact state/frame/ordered output preservation.
+
+`ApplyPrintCorrect.apply_print_correct` composes native19 entry/tick, every preceding dispatch check, both unconditional argument field reads, hit17, local packet initialization, optional CR, object/list output, low16 mask, decoder8/require5 and both return labels to the original caller. It retains the original represented result and memory, full evaluator state, ordered events and exact fuel/steps. `apply_print_refines` obtains a positive finite budget from every original PrintBuiltin derivation; no cost certificate or recursive machine execution is an input premise.
+
+Explicit premises include the original source argument fetch, EvalMemory/PrintMemory, concrete common evaluator/printer instance and closures, normal host output/event capacity and the original next ≤ 8192 heap window for16-bit result narrowing. Whole module instantiation must still derive those concrete bindings and initialized representation. This completes the PRINT28 branch of Apply19; full Eval/Evlis/Evcon/Apply mutual recursion, READ/GC integration and final interpreter initialization/execution remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2353 jobs/986 owned theorem audits, standard axioms only; [receipt](evidence/apply-print-support-proof.json). Runtime bytes and prior runtime tests are unchanged.
