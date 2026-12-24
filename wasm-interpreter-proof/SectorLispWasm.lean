@@ -209,3 +209,15 @@ import SectorLispWasm.RunBody
 import SectorLispWasm.CodeFields
 import SectorLispWasm.CodeWindows
 import SectorLispWasm.SectionPayloads
+
+import SectorLispWasm.ScalarDecoder
+import SectorLispWasm.ModuleCursor
+import SectorLispWasm.RawCodeWindows
+import SectorLispWasm.GlobalSections
+import SectorLispWasm.CustomSection
+import SectorLispWasm.FoldReader
+import SectorLispWasm.CodeCursor
+import SectorLispWasm.CodeVector
+import SectorLispWasm.SectionFold
+import SectorLispWasm.WholeModule
+import SectorLispWasm.DecodedModule
