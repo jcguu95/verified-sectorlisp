@@ -401,3 +401,11 @@ Root integration: 2373 jobs/1032 owned theorem audits, standard axioms only; [re
 The PHYSICAL atomic halfword memory frame remains open. Source atomic-map equality does not establish it; full EvalMemory, Apply READ23/source metadata linkage, initialization and the complete interpreter theorem remain *not established*.
 
 Root integration: 2379 jobs/1047 owned theorem audits, standard axioms only; [receipt](evidence/read-heap-support-proof.json). Runtime bytes and runtime tests are unchanged.
+
+## Shared arbitrary-I/O prefix and Evlis cons
+
+`EvaluationInputs.tracePrefix` restricts a parent source trace budget. `EvaluationInputs.afterPrefix` uses source keyboard-prefix effects, actual ordered I/O and the full post-state from a uniform child hypothesis to derive every later child input: remaining input, queue/fuel/scratch, heap/atom ceilings and normal host capacity. It assumes no particular later child execution.
+
+`EvaluationEvlis.evaluation_evlis_cons` uses the same full uniform contract for both children. It constructs actual native17/tick/hit6, head22, recursive17 using the original SAVED tail, alloc12 and original caller return, preserving exact source result/state/counters, memory/names/pages/growth and ordered I/O. The source allocation ceiling and both uniform child hypotheses remain explicit; the full source-capacity certificate and mutual recursors must discharge them. Both Evcon cases, conditional/application, remaining primitive lifting, collector/metadata coherence and module initialization remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2423 jobs/1121 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-evlis-support-proof.json). Runtime bytes and runtime tests are unchanged.
