@@ -58,14 +58,20 @@ The direct browser interpreter is implemented and tested. Its complete formal co
     - [x] Execute native read_value31 entry and reset under pending=low-byte(cache) — [read_value_entry](../wasm-interpreter-proof/SectorLispWasm/ReadValueEntry.lean#L31).
     - [x] Compose the complete original finite Read derivation through call31, scanner, mutual object reader and caller return — [read_value_simulation](../wasm-interpreter-proof/SectorLispWasm/ReadValueCorrect.lean#L69).
   - [ ] Prove Eval/Evlis/Evcon/Apply and table dispatch, integrating GC, READ and PRINT.
-    - [x] Connect exact eval22 and evlis17 bodies to the pinned binary and kernel-decode them — [Binary.eval_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L553).
+    - [x] Connect exact eval22 and evlis17 bodies to the pinned binary and kernel-decode them — [Binary.eval_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L554).
     - [x] Prove actual NIL test, branch bookkeeping and early native return — [eval_nil_after_tick](../wasm-interpreter-proof/SectorLispWasm/EvalNilControl.lean#L28).
     - [x] Prove original Eval NIL rule through complete native eval22 with exact one-tick state — [eval_nil_correct](../wasm-interpreter-proof/SectorLispWasm/EvalRuntime.lean#L48).
     - [x] Prove original Evlis NIL rule through complete native evlis17 with exact one-tick state — [evlis_nil_correct](../wasm-interpreter-proof/SectorLispWasm/EvalRuntime.lean#L67).
+    - [x] Kernel-decode the full native assoc13 and pairlis14 bodies and exact binary slices — [Binary.assoc_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L565) and [Binary.pairlis_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L576).
+    - [x] Derive source-only finite lookup/binding costs for every original derivation, with erasure back to the original specification — [assoc_cost_exists](../wasm-interpreter-proof/SectorLispWasm/BindingCost.lean#L27) and [pairlis_cost_exists](../wasm-interpreter-proof/SectorLispWasm/BindingCost.lean#L47). These are source certificates, not assumed machine executions.
+    - [x] Derive the exact Pairlis allocation count from its source cost — [pairlis_cost_allocation_count](../wasm-interpreter-proof/SectorLispWasm/BindingCost.lean#L64).
+    - [x] Prove the original Pairlis NIL rule through complete native call14/tick/hit20/environment-load/caller return — [pairlis_nil_correct](../wasm-interpreter-proof/SectorLispWasm/PairlisNil.lean#L74). No allocation, source I/O or future callee execution is assumed.
+    - [ ] Prove complete native assoc13 hit/miss recursion from source lookup induction, including concrete field guards and common state/resources.
+    - [ ] Prove complete native pairlis14 binding recursion, including both actual allocations and the original binding precedence.
     - [ ] Supply the raw-cache/pending READ entry compatibility from Eval/Apply and the initialized module. The reader theorem explicitly assumes it; arbitrary source pending is not preserved.
     - [ ] Discharge every recursive child-execution duty from source induction.
     - [ ] Preserve the common heap/name/cache/fuel state and ordered observations across all calls.
   - [ ] Prove complete module validation/instantiation and initial representation — [machine/runtime tree](wasm-semantics.md).
   - [ ] Compose the final finite-source interpreter correctness theorem.
 
-Latest root verification: 2,273 build jobs and 763 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/eval-nil-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.
+Latest root verification: 2,279 build jobs and 778 owned theorem axiom audits; [receipt](../wasm-interpreter-proof/evidence/binding-support-proof.json). The completed subproofs use finite source derivations, concrete runtime bindings, represented memory, nonwrapping addresses, resource bounds and normal modeled host replies. They are not a proof of the JavaScript engine or physical browser. The 8086 theorem supplies no Wasm execution proof.

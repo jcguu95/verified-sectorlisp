@@ -6,11 +6,11 @@ Partial proof foundation. Full module initialization and complete interpreter si
 
 - [ ] Complete the exact-module machine/runtime connection.
   - [x] Select and pin [Iris-Wasm Lean](https://github.com/elefthei/iris-wasm-lean/tree/cbda7a8c9fb39f89b1e3ddcff22400fde26fd1ad) as the underlying Wasm semantics.
-  - [x] Represent the shipped 4,612-byte module — [Binary.bytes](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L243) and [byte_count](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L246).
+  - [x] Represent the shipped 4,612-byte module — [Binary.bytes](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L244) and [byte_count](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L247).
   - [x] Decode selected exact function windows with the kernel.
-    - [x] Allocation, copy and collection — [alloc_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L266), [copy_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L320), [collect_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L332).
-    - [x] Scanner, intern and READ29/30/31 — [scan_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L421), [intern_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L399), [readObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L388), [readList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L377), [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L366).
-    - [x] Object/list PRINT — [printObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L466) and [printList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L477).
+    - [x] Allocation, copy and collection — [alloc_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L267), [copy_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L321), [collect_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L333).
+    - [x] Scanner, intern and READ29/30/31 — [scan_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L422), [intern_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L400), [readObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L389), [readList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L378), [readValue_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L367).
+    - [x] Object/list PRINT — [printObject_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L467) and [printList_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L478).
   - [x] Construct execution using the underlying reduction semantics.
     - [x] Instruction contexts and actual stores — [reduce_append](../wasm-interpreter-proof/SectorLispWasm/Execution.lean#L7) and [cell_store_execution](../wasm-interpreter-proof/SectorLispWasm/Execution.lean#L75).
     - [x] Finite linear-memory updates — [memoryView](../wasm-interpreter-proof/SectorLispWasm/Memory.lean#L7) and [update_lookup_other](../wasm-interpreter-proof/SectorLispWasm/Memory.lean#L26).
