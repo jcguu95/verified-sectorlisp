@@ -297,3 +297,12 @@ Root integration: 2337 jobs/920 owned theorem audits, standard axioms only; [rec
 `remainingInput` derives the next child's queue compatibility from the source keyboard prefix and executed effects. `remainingRoom` derives the next child's output/event capacity from the full source budget, rather than assuming a future host post-state. `evaluation_reader_effects` bridges the original reader's source effects, actual completed observations and final input compatibility; `evaluation_evlis_effects` composes entry hit6 and both child lists in source order.
 
 This is a proved observation/resource bridge. Full evaluator recursion must still supply each child's execution, observation proof and common source/machine state; full interpreter correctness is *not established*. Root integration: 2339 jobs/933 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-effects-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+
+
+## Original source event induction
+
+`SourceTraceEffects.lean` proves that every finite original Eval/Evlis/Evcon/Apply derivation consumes exactly its event list's keyboard prefix and appends exactly its full teletype requests, retaining character/page/color data. The shared induction covers all18 source branches; it assumes only the explicitly stated READ/PRINT source observation contracts, with no child machine execution or observation premise. Original finite READ and PRINT derivations supply their respective observation contracts.
+
+`evaluation_remaining_input` combines this source result with actual `EvaluationEffects` to derive the final browser input queue, without assuming final input compatibility. Connecting reader metadata to the evaluator's primitive interfaces, proving every child machine execution, and preserving the full shared representation remain open. Full interpreter correctness is *not established*.
+
+Root integration: 2341 jobs/944 owned theorem audits, standard axioms only; [receipt](evidence/source-trace-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
