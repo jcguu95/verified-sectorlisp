@@ -2,9 +2,8 @@
 (function () {
  'use strict';
  const canvas = document.getElementById('matrix-rain');
- const toggle = document.getElementById('rain-toggle');
  const context = canvas.getContext('2d');
- if (!context) {toggle.checked = false; toggle.disabled = true; return;}
+ if (!context) return;
  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
  const glyphs = '0123456789NILATOMCONSCARCDRQUOTEｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿ';
  const size = 18; let width = 0, height = 0, drops = [], frame = null, last = 0;
@@ -18,14 +17,14 @@
  }
  function draw(time) {
   frame = null;
-  if (!toggle.checked || document.hidden) return;
-  if (time - last >= 50) {
+  if (document.hidden) return;
+  if (time - last >= (reducedMotion.matches ? 150 : 50)) {
    last = time;
    context.fillStyle = 'rgba(10, 18, 13, 0.10)'; context.fillRect(0, 0, width, height);
    for (let i = 0; i < drops.length; i++) {
     context.fillStyle = Math.random() < 0.06 ? '#c5ffdc' : '#35c76b';
     context.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, drops[i] * size);
-    drops[i] += 0.65;
+    drops[i] += reducedMotion.matches ? 0.2 : 0.65;
     if (drops[i] * size > height && Math.random() < 0.025) drops[i] = -Math.random() * 20;
    }
   }
@@ -33,12 +32,10 @@
  }
  function update() {
   if (frame !== null) cancelAnimationFrame(frame); frame = null;
-  if (toggle.checked && !document.hidden) frame = requestAnimationFrame(draw);
+  if (!document.hidden) frame = requestAnimationFrame(draw);
   else context.clearRect(0, 0, width, height);
  }
- toggle.checked = !reducedMotion.matches;
- toggle.addEventListener('change', update);
- reducedMotion.addEventListener('change', () => {toggle.checked = !reducedMotion.matches; update();});
+ reducedMotion.addEventListener('change', update);
  document.addEventListener('visibilitychange', update);
  window.addEventListener('resize', () => {resize(); update();});
  resize(); update();
