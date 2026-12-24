@@ -38,8 +38,8 @@ theorem read_list_cons_prefix (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
       w'.position=w.position+result.consumed ∧
       w'.output=w.output++(AssemblyReader.scanRequests browserReaderContext st result).map (fun r=>extendedByte r.character) ∧
       w'.events=w.events++(AssemblyReader.scanEvents browserReaderContext st result).map projectedReaderEvent ∧
-      w'.mutations=w.mutations := by
-  obtain ⟨prefixActions,s',m',w',prefixRun,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations⟩:=
+      w'.mutations=w.mutations ∧ lengthMem m≤lengthMem m' := by
+  obtain ⟨prefixActions,s',m',w',prefixRun,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations,growth⟩:=
     read_list_scan_prefix env bounds b st result source s caller m w fuel steps dynamic state memory scanMemory
       scratchCapacity budget enough instanceEq input valid noMutations outRoom eventRoom frontier table heapBelow
   let f:=readScannedListFrame env (BitVec.ofNat 32 result.token.length)
@@ -54,7 +54,7 @@ theorem read_list_cons_prefix (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
     (reduceTrans_native_context selection caller 1) b w'
   have full:=browser_run_trans prefixRun selected
   refine ⟨prefixActions++selectionActions,s',m',w',?_,state',memory',scanMemory',stored,nonzero,
-    input',position,output,events,mutations⟩
+    input',position,output,events,mutations,growth⟩
   simpa only [f] using full
 
 end SectorLisp.WasmBridge
