@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sector Lisp · WASM interpreter</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:#101815;color:#dae8de}*{box-sizing:border-box}body{max-width:960px;margin:3rem auto;padding:0 1.3rem}h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.2;color:#b2f3c8}p{color:#a8bdb0}a{color:#a2e9ba}label{display:block;margin:1rem 0 .45rem}textarea,pre,select{background:#17241d;border:1px solid #385341;border-radius:7px;color:inherit}textarea{width:100%;resize:vertical;min-height:140px;padding:1rem;font:inherit}#input{min-height:75px}button,select{font:inherit;padding:.6rem .9rem}button{border:1px solid #577762;border-radius:6px;background:#284c35;color:#edfff3;cursor:pointer}button:disabled{opacity:.45;cursor:default}.controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}.controls label{margin:0;font-size:.85rem}pre{min-height:55px;padding:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}#status{min-height:1.6rem;color:#acd7b7}details{margin:1rem 0;color:#a8bdb0}summary{cursor:pointer}footer{margin:2.5rem 0;color:#a8bdb0;font-size:.85rem}.badge{font-size:.8rem;border:1px solid #385341;border-radius:40px;padding:.3rem .7rem}#stats{font-size:.85rem}input[type=checkbox]{accent-color:#93d9a8}
+</style>
+<h1>Sector Lisp <span class="badge">WASM interpreter</span></h1>
+<p>A tiny Lisp, running in your browser. Try a program, edit it, and run it again.</p>
+<label for="examples">Examples</label>
+<select id="examples"><option value="cons">Build a pair</option><option value="lambda">Apply a function</option><option value="cond">Choose a branch</option><option value="read">Read and print</option><option value="gc">Copying GC and identity</option><option value="recursive">Recursive list copy (PROGRAM shorthand)</option></select>
+<label for="source">Sector Lisp program</label>
+<textarea id="source" spellcheck="false" aria-label="Sector Lisp program">(CONS (QUOTE HELLO) (QUOTE WORLD))</textarea>
+<label for="input">Input for READ</label><textarea id="input" spellcheck="false" aria-label="Input for READ" placeholder="For example: (A B) — include a trailing space or newline"></textarea>
+<div class="controls"><button id="run" type="button">Run</button><button id="stop" type="button" disabled>Stop</button><button id="reset" type="button">Reset</button><label><input id="program" type="checkbox"> Enable PROGRAM shorthand</label></div>
+<div id="status" role="status" aria-live="polite">Ready. No network connection needed.</div>
+<label for="result">Result</label><pre id="result" aria-live="polite">—</pre>
+<label for="output">READ echo / PRINT output</label><pre id="output">—</pre>
+<div id="stats"></div>
+<details><summary>How to use it</summary><p>Use uppercase primitives: ATOM, EQ, CAR, CDR, CONS, READ and PRINT, plus QUOTE, COND and anonymous function application. Symbols are case-sensitive. Use (QUOTE A), rather than quote shorthand. Numbers are symbols. A dot in input is an ordinary symbol; CONS can produce dotted pairs.</p><p>READ echoes its input and needs a following delimiter. Source text and READ input are separate streams. Each Run starts a fresh interpreter. PROGRAM is optional convenience syntax lowered to ordinary lambda application, as in our compiler.</p><p>PRINT preserves the original implementation’s return behavior; its return value may differ from the object printed. The result panel is a host display of the returned value; it does not call the Lisp PRINT primitive.</p></details>
+<details><summary>Implementation and status</summary><p>The evaluator, primitives, reader, printer and car-first garbage collector execute in the existing runtime-core.wat and runtime-io.wat. JavaScript supplies input, displays output, and controls a Worker. This demo is tested software; a correctness proof for this WASM interpreter is <em>not established</em>.</p><p>Runs have a fuel bound, a heap bound, output limits and a ten-second deadline. Stop terminates the Worker. This single file uses no extensions, external scripts or network requests.</p><p>Based on <a href="https://github.com/jart/sectorlisp">jart’s Sector Lisp</a> and its <a href="https://justine.lol/sectorlisp2/">ABC garbage collector</a>.</p></details>
+<footer><em>Work aided by Muse Spark, Codex, Claude.</em></footer>
+<script>
+'use strict';
+const workerSource = __WORKER_SOURCE__;
+const examples = {
+ cons:['(CONS (QUOTE HELLO) (QUOTE WORLD))','',false],
+ lambda:['((LAMBDA (X) (CAR X)) (QUOTE (A B)))','',false],
+ cond:['(COND (NIL (QUOTE NO)) ((QUOTE T) (QUOTE YES)))','',false],
+ read:['(PRINT (READ))','(A B) ',false],
+ gc:['((LAMBDA (Y) (EQ (CAR Y) (CDR Y))) ((LAMBDA (X) (CONS X X)) (CONS (QUOTE A) NIL)))','',false],
+ recursive:['(PROGRAM ((COPY (X) (COND ((ATOM X) X) ((QUOTE T) (CONS (COPY (CAR X)) (COPY (CDR X))))))) (COPY (QUOTE (A (B C) D))))','',true]
+};
+const el=id=>document.getElementById(id); let worker=null,timer=null,serial=0,active=0;
+function end(){if(worker)worker.terminate();worker=null;clearTimeout(timer);el('run').disabled=false;el('stop').disabled=true;}
+function cancel(message){active=++serial;end();el('status').textContent=message;}
+const cp437="\u00c7\u00fc\u00e9\u00e2\u00e4\u00e0\u00e5\u00e7\u00ea\u00eb\u00e8\u00ef\u00ee\u00ec\u00c4\u00c5\u00c9\u00e6\u00c6\u00f4\u00f6\u00f2\u00fb\u00f9\u00ff\u00d6\u00dc\u00a2\u00a3\u00a5\u20a7\u0192\u00e1\u00ed\u00f3\u00fa\u00f1\u00d1\u00aa\u00ba\u00bf\u2310\u00ac\u00bd\u00bc\u00a1\u00ab\u00bb\u2591\u2592\u2593\u2502\u2524\u2561\u2562\u2556\u2555\u2563\u2551\u2557\u255d\u255c\u255b\u2510\u2514\u2534\u252c\u251c\u2500\u253c\u255e\u255f\u255a\u2554\u2569\u2566\u2560\u2550\u256c\u2567\u2568\u2564\u2565\u2559\u2558\u2552\u2553\u256b\u256a\u2518\u250c\u2588\u2584\u258c\u2590\u2580\u03b1\u00df\u0393\u03c0\u03a3\u03c3\u00b5\u03c4\u03a6\u0398\u03a9\u03b4\u221e\u03c6\u03b5\u2229\u2261\u00b1\u2265\u2264\u2320\u2321\u00f7\u2248\u00b0\u2219\u00b7\u221a\u207f\u00b2\u25a0\u00a0";
+function outputText(bytes){return bytes.map(b=>b>=128?cp437[b-128]:String.fromCharCode(b)).join('');}
+function run(){
+ cancel('Running…');const id=++serial;active=id;el('result').textContent='—';el('output').textContent='—';el('stats').textContent='';
+ try{
+  const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
+  try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+  worker.onmessage=({data})=>{if(data.id!==active)return;end();el('status').textContent=data.error?'Stopped: '+data.error:'Finished';el('result').textContent=data.rendered??'—';el('output').textContent=outputText(data.output)||'—';el('stats').textContent=data.steps+' runtime steps · '+data.cells+' live cells · '+data.dynamicHits+' dynamic evaluations';};
+  worker.onerror=e=>{if(id!==active)return;end();el('status').textContent='Worker error: '+e.message;};
+  el('run').disabled=true;el('stop').disabled=false;
+  timer=setTimeout(()=>cancel('Stopped: ten-second time limit'),10000);
+  worker.postMessage({id,source:el('source').value,input:el('input').value,program:el('program').checked});
+ }catch(e){end();el('status').textContent='Unable to start: '+e.message;}
+}
+el('run').addEventListener('click',run);el('stop').addEventListener('click',()=>cancel('Stopped'));
+function loadExample(){cancel('Ready');const [source,input,program]=examples[el('examples').value];el('source').value=source;el('input').value=input;el('program').checked=program;el('result').textContent='—';el('output').textContent='—';el('stats').textContent='';}
+el('examples').addEventListener('change',loadExample);el('reset').addEventListener('click',loadExample);
+el('source').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}});
+</script>
+</html>
