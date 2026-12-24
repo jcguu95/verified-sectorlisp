@@ -108,3 +108,7 @@ import SectorLispWasm.ReadValueResetCorrect
 
 import SectorLispWasm.ReadFrame
 import SectorLispWasm.EvaluatorReadState
+
+import SectorLispWasm.ReadSourceInvariant
+import SectorLispWasm.ReadSourceResources
+import SectorLispWasm.ReadHeapMemory
