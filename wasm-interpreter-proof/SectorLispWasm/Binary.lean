@@ -1,3 +1,4 @@
+import SectorLispWasm.InternBody
 import SectorLispWasm.EqTokenBody
 import SectorLispWasm.ScanBody
 import SectorLispWasm.FieldBody
@@ -355,6 +356,17 @@ theorem emitCharacter_decoded : Wasm.Binary.complete
   rw [emitCharacter_slice]
   exact IoBody.emitCharacter_decoded
 
+theorem intern_slice : bytes.extract 2125 2352 = InternBody.bytes := by
+  have small : block33.extract 13 240 ++ block34.extract 0 176 ++ block35.extract 0 112 ++ block36.extract 0 48 = InternBody.bytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem intern_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 2125 2352).toByteSlice = .ok (#[ (3,ValueType.i32) ],InternBody.body) := by
+  rw [intern_slice]
+  exact InternBody.decoded
+
 theorem eqToken_slice : bytes.extract 2043 2125 = EqTokenBody.bytes := by
   have small : block31.extract 59 141 ++ block32.extract 0 77 ++ block33.extract 0 13 = EqTokenBody.bytes := by decide +kernel
   rw [← small]
@@ -547,3 +559,6 @@ end SectorLisp.WasmBridge.Binary
 
 #print axioms SectorLisp.WasmBridge.Binary.eqToken_slice
 #print axioms SectorLisp.WasmBridge.Binary.eqToken_decoded
+
+#print axioms SectorLisp.WasmBridge.Binary.intern_slice
+#print axioms SectorLisp.WasmBridge.Binary.intern_decoded

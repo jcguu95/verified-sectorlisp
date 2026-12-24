@@ -39,3 +39,6 @@ import SectorLispWasm.ScanRepeat
 import SectorLispWasm.ScanRefinement
 
 import SectorLispWasm.EqTokenRefinement
+
+import SectorLispWasm.InternEntry
+import SectorLispWasm.ScanNames
