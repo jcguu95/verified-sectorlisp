@@ -96,3 +96,6 @@ import SectorLispWasm.EvaluatorPrintState
 import SectorLispWasm.ApplyPrintDispatch
 import SectorLispWasm.ApplyPrintLocal
 import SectorLispWasm.ApplyPrintCorrect
+import SectorLispWasm.ApplyLowControl
+import SectorLispWasm.ApplyFieldCorrect
+import SectorLispWasm.ApplyAtomCorrect
