@@ -24,3 +24,4 @@ import SectorLispWasm.MoveCompact
 import SectorLispWasm.CollectRefinement
 import SectorLispWasm.OutputRefinement
 import SectorLispWasm.PutRefinement
+import SectorLispWasm.NameEmpty
