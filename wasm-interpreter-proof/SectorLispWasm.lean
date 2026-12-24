@@ -133,3 +133,8 @@ import SectorLispWasm.PairlisEvaluator
 import SectorLispWasm.ApplyAnonymousControl
 import SectorLispWasm.ApplyAnonymousBinding
 import SectorLispWasm.ApplyAnonymousComposition
+
+import SectorLispWasm.EvaluationSimulation
+import SectorLispWasm.EvaluationResolve
+import SectorLispWasm.EvaluationAnonymous
+import SectorLispWasm.EvaluationBase
