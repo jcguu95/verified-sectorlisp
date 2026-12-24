@@ -1,0 +1,143 @@
+import SectorLispWasm.CopyCorrect
+import SectorLispWasm.PairlisMemory
+
+namespace SectorLisp.WasmBridge
+open Wasm SlispCompiler.Wasm
+
+/-- Copier ticks preserve every actual global outside heap/fuel/steps. -/
+theorem copy_tick_global_frame (env : CopyRuntime) (s : StoreRecord) (fuel : Nat) (steps : I32) :
+    PairlisStoreFrame s (copyTickStore env s fuel steps) := by
+  intro index _ h3 h4
+  unfold copyTickStore tickStore
+  rw [global_write_other _ 4 index _ _ h4.symm,global_write_other _ 3 index _ _ h3.symm]
+
+/-- Construct the actual copier with EXACT native ticks from its allocated
+frontier growth. This strengthens the existing upper-bound simulation; every
+child execution and allocation is constructed by the same source-tree induction. -/
+theorem copy_correct_exact_ticks {env : CopyRuntime} {src : Heap} {mark base : Nat} {p : Ptr} {v : Value}
+    (represented : Represents src p v) (validSource : CopySourceValid src base)
+    (valid : CopyPtrValid base p) (heap : Heap) (next fuel : Nat) (steps : I32)
+    (s : StoreRecord) (m : Memory) (state : CopyRuntimeState env src heap mark base next fuel steps s m)
+    (sourceFuel : Nat) (depth : v.depth < sourceFuel)
+    (budget : 3*v.cells+1 ≤ fuel) (space : next+v.cells ≤ env.limit)
+    (b : HostBindings) (caller : Frame) (sameInstance : caller.inst = env.inst) (world : HostWorld) :
+    ∃ r : CopyResult, ∃ used : Nat, ∃ s' : StoreRecord, ∃ m' : Memory, ∃ w' : HostWorld, ∃ acts,
+      copy src mark sourceFuel heap next p = some r ∧
+      BrowserRun b acts
+        ⟨s,caller,[const32 (BitVec.ofNat 32 mark),const32 (BitVec.ofNat 32 base),
+          const32 (runtimeWord p),.basic (.call 15)],world⟩
+        ⟨s',caller,[const32 (runtimeWord (mapPtr (C.renumber mark base) r.root))],w'⟩ ∧
+      CopyRuntimeState env src r.heap mark base r.next (fuel-used)
+        (steps+BitVec.ofNat 32 used) s' m' ∧
+      1 ≤ used ∧ used ≤ 3*v.cells+1 ∧ next ≤ r.next ∧ r.next ≤ next+v.cells ∧ used=1+3*(r.next-next) ∧ PairlisStoreFrame s s' := by
+  induction represented generalizing heap next fuel steps s m sourceFuel caller world with
+  | atom atom =>
+    cases sourceFuel with
+    | zero => simp [Value.depth] at depth
+    | succ sf =>
+      have positive : 0 < fuel := by simp only [Value.cells] at budget; omega
+      obtain ⟨⟨acts,run⟩,post⟩ := state.atomExecution positive b caller sameInstance world atom valid
+      refine ⟨⟨heap,next,.atom atom⟩,1,copyTickStore env s fuel steps,m,
+        {world with rules := if (22 : I32) ∈ world.rules then world.rules else 22::world.rules},acts,rfl,?_,?_,by omega,?_,Nat.le_refl next,?_⟩
+      · simpa only [mapPtr] using run
+      · simpa only [BitVec.ofNat_eq_ofNat,BitVec.ofNat_one] using post
+      · simp [Value.cells]
+      · refine ⟨?_,?_,copy_tick_global_frame env s fuel steps⟩
+        · simp [Value.cells]
+        · simp
+  | @cons index p q x y found hp hq ihp ihq =>
+    cases sourceFuel with
+    | zero => simp [Value.depth] at depth
+    | succ sf =>
+      have positive : 0 < fuel := by omega
+      by_cases old : index < mark
+      · obtain ⟨⟨acts,run⟩,post⟩ := state.oldExecution positive b caller sameInstance world index old
+        refine ⟨⟨heap,next,.cell index⟩,1,copyTickStore env s fuel steps,m,
+          {world with rules := if (23 : I32) ∈ world.rules then world.rules else 23::world.rules},acts,?_,?_,?_,by omega,?_,Nat.le_refl next,?_⟩
+        · simp [copy,old]
+        · simpa only [mapPtr,C.renumber,ite_eq_left old] using run
+        · simpa only [BitVec.ofNat_eq_ofNat,BitVec.ofNat_one] using post
+        · omega
+        · constructor
+          · change next ≤ next+(Value.cons x y).cells
+            omega
+          · exact ⟨by simp,copy_tick_global_frame env s fuel steps⟩
+      · have children := validSource index p q found
+        have source : index < base := children.1
+        have hfx : x.depth < sf := by
+          have hm := Nat.le_max_left x.depth y.depth
+          simp only [Value.depth] at depth
+          omega
+        have hfy : y.depth < sf := by
+          have hm := Nat.le_max_right x.depth y.depth
+          simp only [Value.depth] at depth
+          omega
+        have sizes : (Value.cons x y).cells = x.cells+y.cells+1 := rfl
+        obtain ⟨⟨prefixActs,prefixRun⟩,ticked⟩ := state.recursiveEntry positive b caller sameInstance world
+          index p q (by omega) source found
+        let f := copyReadyFrame (copyCallFrame env.inst (BitVec.ofNat 32 mark)
+          (BitVec.ofNat 32 base) (runtimeWord (.cell index))) index p q
+        let w0 : HostWorld := {world with rules := if (24 : I32) ∈ world.rules then world.rules else 24::world.rules}
+        have fInstance : f.inst = env.inst := rfl
+        have localCount : 7 < f.locs.length := by
+          simp [f,copyReadyFrame,copyFieldsFrame,setLocalFrame,copyCallFrame,nZeros]
+        obtain ⟨marker,limit,head,tail⟩ := copy_ready_locals
+          (copyCallFrame env.inst (BitVec.ofNat 32 mark) (BitVec.ofNat 32 base) (runtimeWord (.cell index)))
+          index p q (BitVec.ofNat 32 mark) (BitVec.ofNat 32 base)
+          (by simp [copyCallFrame]) (by simp [copyCallFrame]) (by simp [copyCallFrame,nZeros])
+        obtain ⟨rp,up,sp,mp,wp,ap,copyP,callP,stateP,upPositive,upBound,npLower,npBound,ticksP,frameP⟩ :=
+          ihp children.2.1 heap next (fuel-1) (steps+1) (copyTickStore env s fuel steps) m ticked sf hfx
+            (by rw [sizes] at budget; omega) (by rw [sizes] at space; omega) f fInstance w0
+        let pr := mapPtr (C.renumber mark base) rp.root
+        let f1 := setLocalFrame f 5 (.int32 (runtimeWord pr))
+        have f1Instance : f1.inst = env.inst := rfl
+        obtain ⟨rq,uq,sq,mq,wq,aq,copyQ,callQ,stateQ,uqPositive,uqBound,nqLower,nqBound,ticksQ,frameQ⟩ :=
+          ihq children.2.2 rp.heap rp.next (fuel-1-up) (steps+1+BitVec.ofNat 32 up) sp mp stateP sf hfy
+            (by rw [sizes] at budget; omega) (by rw [sizes] at space; omega) f1 f1Instance wp
+        have lastFuel : 0 < fuel-1-up-uq := by rw [sizes] at budget; omega
+        have lastRoom : rq.next < env.limit := by rw [sizes] at space; omega
+        obtain ⟨⟨suffixActs,suffix⟩,post⟩ := stateQ.recursiveSuffix lastFuel lastRoom
+          b (copyTickStore env s fuel steps) sp f.locs w0 wp wq ap aq p q rp.root rq.root
+          marker limit head tail localCount callP callQ
+        let ctx := stateQ.allocContext lastFuel lastRoom
+        let qr := mapPtr (C.renumber mark base) rq.root
+        let result : CopyResult := ⟨write rq.heap rq.next (rp.root,rq.root),rq.next+1,.cell rq.next⟩
+        let used := 1+up+uq+1
+        have endState : CopyRuntimeState env src result.heap mark base result.next
+            (fuel-used) (steps+BitVec.ofNat 32 used)
+            (fullAllocStore sq mq rq.next ctx pr qr)
+            (cellMemory (ensuredMemory mq (allocEnd rq.next)) rq.next pr qr) := by
+          simpa [result,used,Nat.sub_sub,Nat.add_assoc,BitVec.ofNat_add,
+            BitVec.add_assoc,ctx,pr,qr] using post
+        have suffix' : BrowserRun b suffixActs
+            ⟨copyTickStore env s fuel steps,f,toEList (CopyBody.recurseCode.drop 20),w0⟩
+            ⟨fullAllocStore sq mq rq.next ctx pr qr,
+              setLocalFrame (copyAfterCallsFrame f pr qr) 7 (.int32 (BitVec.ofNat 32 rq.next)),
+              [const32 (runtimeWord (mapPtr (C.renumber mark base) result.root))],wq⟩ := by
+          have frame : (⟨f.locs,env.inst⟩ : Frame) = f := by
+            simpa only [fInstance] using (show (⟨f.locs,f.inst⟩ : Frame) = f from rfl)
+          simpa only [frame,result] using suffix
+        have returned := browser_native_return b (copyTickStore env s fuel steps)
+          (fullAllocStore sq mq rq.next ctx pr qr) caller f
+          (setLocalFrame (copyAfterCallsFrame f pr qr) 7 (.int32 (BitVec.ofNat 32 rq.next)))
+          w0 wq suffixActs (toEList (CopyBody.recurseCode.drop 20))
+          (runtimeWord (mapPtr (C.renumber mark base) result.root)) suffix'
+        have whole := browser_run_trans prefixRun returned
+        refine ⟨result,used,_,_,wq,_,?_,whole,endState,?_,?_,?_,?_⟩
+        · have fresh : rq.heap rq.next = none := stateQ.fresh _ (Nat.le_refl _)
+          have order : mark ≤ rq.next := by have a := state.order; have c := stateQ.lower; omega
+          simp [copy,old,found,copyP,copyQ,fresh,order,result]
+        · dsimp [used]; omega
+        · rw [sizes]; dsimp [used]; omega
+        · dsimp [result]; omega
+        · constructor
+          · rw [sizes]; dsimp [result]; omega
+          · refine ⟨?_,?_⟩
+            · dsimp [used,result]; omega
+            · have allocated:=pairlis_allocation_frame sq env.inst mq rq.next ctx pr qr rfl rfl rfl
+              exact (copy_tick_global_frame env s fuel steps).trans (frameP.trans (frameQ.trans allocated))
+
+
+end SectorLisp.WasmBridge
+#print axioms SectorLisp.WasmBridge.copy_correct_exact_ticks
+#print axioms SectorLisp.WasmBridge.copy_tick_global_frame

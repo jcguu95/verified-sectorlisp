@@ -148,3 +148,7 @@ import SectorLispWasm.EvaluationEvconCases
 import SectorLispWasm.EvaluationConditional
 import SectorLispWasm.ApplicationControl
 import SectorLispWasm.EvaluationApplicationPrefix
+
+import SectorLispWasm.EvaluationOrdinary
+import SectorLispWasm.CopyExactTicks
+import SectorLispWasm.CollectExactTicks
