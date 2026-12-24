@@ -475,3 +475,13 @@ Root integration: 2459 jobs/1172 owned theorem audits, standard axioms only; [re
 `EvaluationApplyPrint` derives NUL-terminated spelling representation from current builtin/dynamic records and PrintMemory from current common state plus pure source spelling/record correspondence. It composes complete actual Apply19 PRINT28 with full state/encoded result/exact counters/ordered I/O/remaining input. Concrete reader/printer bindings, original16-bit PRINT heap window, source record/spelling and heap/atom capacity coherence at every evaluator node are explicit remaining duties. Full mutual source induction, mixed-GC identity compatibility, module initialization/binary validation and final interpreter theorem remain open. Full correctness is *not established*.
 
 Root integration: 2469 jobs/1190 owned theorem audits, standard axioms only; [receipt](evidence/primitive-common-support-proof.json). Runtime bytes are unchanged.
+
+## Source names retained by actual READ and PRINT
+
+`SourceNames` separates source records/frontier from EvalState, which does not contain them. First-offset spelling preserves every previously visible name when records append, even with duplicate offsets. `ReadNameExtension` proves append/frontier preservation through every original scanner, object/list reader, intern and allocation branch, then lifts the result to the original finite Read/ReadObject/ReadList relations. Existing spellings survive every such READ.
+
+`NamedEvaluationState` retains current source metadata alongside the full common represented state and derives PrintMemory without an extra per-call spelling/record certificate. Actual tick and pending reset preserve the metadata. `NamedEvaluationResult` erases to the existing common result. `evaluation_read_value_named` constructs the actual native31 reset/body/caller with the exact returned source records/frontier; `evaluation_apply_read_named` composes the complete Apply19 READ23 and both native return labels. `evaluation_apply_print_named` constructs complete Apply19 PRINT28 retaining the same metadata. All results keep full memory/names/pages/protected atoms, exact counters, encoded result, ordered I/O and remaining input. Source final capacities, concrete bindings and the original PRINT heap window remain explicit.
+
+These local results do not establish all-node metadata induction, completeness of annotations for the original existential primitive interfaces, original31/runtime12 initialized name compatibility, mixed-GC identity refinement or whole binary validation/instantiation. The complete interpreter proof is *not established*.
+
+Root integration: 2477 jobs/1211 owned theorem audits, standard axioms only; [receipt](evidence/source-names-support-proof.json). Runtime bytes are unchanged.
