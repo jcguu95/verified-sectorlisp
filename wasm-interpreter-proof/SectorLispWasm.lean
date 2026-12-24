@@ -50,3 +50,7 @@ import SectorLispWasm.InternNewTail
 import SectorLispWasm.InternCorrect
 
 import SectorLispWasm.ReadListNil
+
+import SectorLispWasm.ReadConsControl
+
+import SectorLispWasm.ReadListConsPrefix

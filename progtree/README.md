@@ -13,4 +13,4 @@ A checked node means its stated scope is complete. An unchecked parent remains o
 - [Our Lean interpreter](interpreter-lean.md)
 - [Our WebAssembly interpreter](interpreter-wasm.md)
 
-The complete Wasm interpreter proof is paused at the owner’s request. No proof work was restarted to prepare these documents.
+The complete Wasm interpreter proof is in progress. Its current completed branches and remaining obligations are recorded in the Wasm interpreter tree.
