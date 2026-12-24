@@ -1,5 +1,6 @@
 import SectorLispWasm.AllocBody
 import SectorLispWasm.GuardBody
+import SectorLispWasm.EnsureBody
 import Init.Data.ByteArray.Lemmas
 
 set_option maxRecDepth 10000
@@ -287,6 +288,19 @@ theorem tick_decoded : Wasm.Binary.complete
   rw [tick_slice]
   exact GuardBody.tick_decoded
 
+/-- Exact ensure function window in the shipped interpreter. -/
+theorem ensure_slice : bytes.extract 482 527 = EnsureBody.bytes := by
+  have small : block7.extract 34 79 ++ block8.extract 0 15 = EnsureBody.bytes := by decide +kernel
+  rw [← small]
+  simp [bytes,ByteArray.extract_append,ByteArray.size_append,
+    block0_size,block1_size,block2_size,block3_size,block4_size,block5_size,block6_size,block7_size,block8_size,block9_size,block10_size,block11_size,block12_size,block13_size,block14_size,block15_size,block16_size,block17_size,block18_size,block19_size,block20_size,block21_size,block22_size,block23_size,block24_size,block25_size,block26_size,block27_size,block28_size,block29_size,block30_size,block31_size,block32_size,block33_size,block34_size,block35_size,block36_size,block37_size,block38_size,block39_size,block40_size,block41_size,block42_size,block43_size,block44_size,block45_size,block46_size,block47_size,block48_size,block49_size,block50_size,block51_size,block52_size,block53_size,block54_size,block55_size,block56_size,block57_size,block58_size,block59_size,block60_size,block61_size,block62_size,block63_size,block64_size,block65_size,block66_size,block67_size,block68_size,block69_size,block70_size,block71_size,extract_after_size]
+
+theorem ensure_decoded : Wasm.Binary.complete
+    (Wasm.Binary.codeBody Decoder.inlineType Decoder.expression)
+    (bytes.extract 482 527).toByteSlice = .ok (#[ (2,ValueType.i32) ],EnsureBody.body) := by
+  rw [ensure_slice]
+  exact EnsureBody.decoded
+
 def decoded : Except DecodeError Module := Decoder.decode bytes
 
 /-- Runtime syntax remains optional until complete decoding is proved. -/
@@ -308,3 +322,6 @@ end SectorLisp.WasmBridge.Binary
 
 #print axioms SectorLisp.WasmBridge.Binary.tick_slice
 #print axioms SectorLisp.WasmBridge.Binary.tick_decoded
+
+#print axioms SectorLisp.WasmBridge.Binary.ensure_slice
+#print axioms SectorLisp.WasmBridge.Binary.ensure_decoded
