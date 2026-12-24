@@ -2,7 +2,7 @@
 
 Choose an example in the demo, then press Run. All examples are embedded in the
 single HTML file, with indentation; no network fetch is needed. Indentation and
-newlines are ordinary whitespace. The larger examples enable PROGRAM shorthand.
+newlines are ordinary whitespace. PROGRAM shorthand is enabled automatically in the browser.
 
 - [Build a pair](cons.lisp): `(HELLO . WORLD)`.
 - [Apply a function](lambda.lisp): `A`.

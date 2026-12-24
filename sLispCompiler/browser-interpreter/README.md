@@ -18,7 +18,7 @@ WASM reader and evaluator: source text → WASM READ → heap expression → WAS
 JavaScript validates source structure, supplies a separate ASCII stream for
 program READ, displays results and controls a Worker. It does not evaluate Lisp.
 Optional PROGRAM shorthand uses the compiler's existing lowering into ordinary
-anonymous application and quoted function values. It is disabled by default.
+anonymous application and quoted function values. It is always enabled in the browser; no setting is required.
 
 The seven primitives are ATOM, EQ, CAR, CDR, CONS, READ and PRINT. QUOTE, COND
 and dynamic function application are supported. Symbols are case-sensitive;
@@ -27,8 +27,8 @@ PRINT retains the original raw return behavior; it does not necessarily return
 the object printed. The result panel renders the returned value without calling
 PRINT. Output bytes use CP437 for display.
 
-A decorative Matrix-style Canvas background can be switched off. It pauses
-when the page is hidden and respects reduced-motion preferences. The animation
+A decorative Matrix-style Canvas background runs automatically. It pauses
+when the page is hidden and slows down for reduced-motion preferences. The animation
 runs in JavaScript; all Lisp evaluation remains in WASM.
 
 To serve it to another computer on your LAN, see [LAN instructions](README-LAN.md).
@@ -63,7 +63,7 @@ node test-examples.js
 - 19 UI logic tests pass, including all fourteen examples, errors, Stop, Reset and
   keyboard execution. These use a DOM shim and real Node Workers, and do not
   establish browser file/Worker policy compatibility. Separate headless Chrome
-  checks verified four advanced examples, Canvas drawing and the rain switch.
+  checks verified four advanced examples, Canvas drawing.
 
 54 example tests cover numerals zero through three, successor, addition and
 multiplication, metacircular evaluation, tree/list operations and symbolic

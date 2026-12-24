@@ -4,7 +4,7 @@ self.onmessage = ({data}) => {
  let runtime, result = null, error = null, rendered = null;
  try {
   runtime = new SectorLispAPI.SectorLisp(wasmModule, {fuel: data.fuel ?? 1000000, heap_limit: data.heap_limit ?? 65536, atom_limit: data.atom_limit ?? 32768});
-  const root = runtime.parse(data.source, !!data.program);
+  const root = runtime.parse(data.source, true);
   result = runtime.evaluate(root, data.input || '');
  } catch (e) {error = e.message || String(e);}
  if (runtime && result !== null) try {rendered = runtime.render(result, true);} catch (e) {rendered = '#<raw '+result+'> ('+e.message+')';}
