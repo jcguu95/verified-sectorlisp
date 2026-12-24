@@ -102,3 +102,6 @@ import SectorLispWasm.ApplyAtomCorrect
 import SectorLispWasm.ApplyLateControl
 import SectorLispWasm.ApplyEqCorrect
 import SectorLispWasm.ApplyConsCorrect
+
+import SectorLispWasm.ReadValueReset
+import SectorLispWasm.ReadValueResetCorrect
