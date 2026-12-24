@@ -221,3 +221,8 @@ import SectorLispWasm.CodeVector
 import SectorLispWasm.SectionFold
 import SectorLispWasm.WholeModule
 import SectorLispWasm.DecodedModule
+
+import SectorLispWasm.InitializationFrames
+import SectorLispWasm.AllocatedProfile
+import SectorLispWasm.InitialRuntime
+import SectorLispWasm.InitializedStore

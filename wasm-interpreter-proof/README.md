@@ -1,6 +1,6 @@
 # Sector Lisp Wasm interpreter proof
 
-Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Concrete runtime profile initialization, the separate browser warm-up, original-scope source certificate/metadata/GC obligations and the final interpreter theorem remain open. Earlier sections record milestones; later sections supersede their earlier open duties. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/whole-binary-decoding-support-proof.json).
+Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization now supply READ/Eval machine state and initialized Eval22 NIL execution. Full source memory/name representation, higher mutual evaluator/collector/printer profiles, separate browser warm-up, original-scope source certificate/metadata/GC obligations and the final interpreter theorem remain open. Earlier sections record milestones; later sections supersede their earlier open duties. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/initialized-runtime-support-proof.json).
 
 
 Current shipped interpreter: **4,604 bytes**, SHA-256 `0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`. `EvconRepairBinary.lean` represents these bytes and kernel-connects33 function/declaration windows. `Binary.lean` and the historical milestones below retain the earlier4,612byte module; its bytes are preserved at `evidence/legacy-interpreter-4612.wasm`. The source-incompatible Evcon require15 was removed; no other function body or memory/data/table declaration changed.
@@ -556,3 +556,15 @@ Decoder.decode EvconRepairBinary.bytes = .ok ModuleImage.module
 The separate JavaScript-triggered native36 scratch warm-up and concrete runtime profiles/name records/atomic map still need proof. Original-scope source certificate/metadata annotation completeness, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,571 jobs / 1,495 owned theorem axiom audits; 109 new audits, standard axioms only, no sorryAx. Runtime bytes and the original104 source pins are unchanged. [Receipt](evidence/whole-binary-decoding-support-proof.json).
+
+## Actual allocation and initialized READ/Eval state
+
+`InitializationFrames` proves every actual successful data write preserves native closures, tables, globals and memory lengths/types. `AllocatedProfile` derives identity function/global addresses, all32 native closures, one-page memory/full declared type, the empty table and exact evaluated global values/mutability from actual allocation.
+
+`InitialRuntime.runtime` constructs concrete READ/Eval bindings and closures from that allocation. Builtin spelling data remains a length12 parameter; constructing this machine runtime does not prove its physical spelling representation or original source correspondence.
+
+`InitializedStore.store` is the deterministic result of actual data initialization. Its fallback is proved unreachable, and this SAME store satisfies foundation Instantiate. `reader_state` derives the actual READ/Eval entry contract at count0/fuel1000000/frontier478/steps0/cache0/pending0/scratch0. `eval_nil` constructs complete actual Eval22 NIL execution and caller return from that store, with one tick/hit0. It assumes no future successful execution and is not the separate native36/browser warm-up.
+
+Actual builtin spellings/pointer table, original31/runtime12/source atomic-map/metadata correspondence, higher mutual evaluator/collector/printer profiles, separate browser configuration/warm-up/restoration, original-scope source certificates/mixed-GC refinement and final finite initialized interpreter correctness remain open. Complete interpreter correctness is *not established*.
+
+Root integration: 2,579 jobs / 1,522 owned declaration axiom audits; 26 new theorem audits and one runtime-constructor audit, standard axioms only, no sorryAx. Original104 source pins and shipped bytes are unchanged. [Receipt](evidence/initialized-runtime-support-proof.json).
