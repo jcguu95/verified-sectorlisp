@@ -326,3 +326,14 @@ Root integration: 2343 jobs/955 owned theorem audits, standard axioms only; [rec
 Apply19 dispatch/finaldecode, full evaluator/GC/READ integration and initialization remain open. Full interpreter correctness is *not established*.
 
 Root integration: 2345 jobs/962 owned theorem audits, standard axioms only; [receipt](evidence/print-frame-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+
+
+## PRINT result decode and actual Apply dispatch
+
+`PrintReturn.lean` proves the actual65535 mask extracts AX, constructs decoder8/require5 and its caller return, and supplies the exact typed result of the original finite PrintBuiltin certificate. Original16bit/runtime32bit result identity uses the explicit original heap-window bound of8192cells. The environment-register low-word initialization is proved for every pointer. PRINT is not assumed to return NIL.
+
+`evaluation_print_builtin` constructs the complete primitive fragment, including optional CR, all recursive output, narrowing/decoder, full evaluator state, original memory and ordered events. `ApplyPrintDispatch.apply_print_call_prefix` independently constructs actual native19 invocation/tick and the preceding anonymous/resolve/ATOM/READ checks with both original argument reads, reaching the PRINT entry block without a future PRINT execution premise.
+
+Connecting that entry block's actual local/register operations to the proved primitive fragment and completing the full Apply caller return remain open. Full evaluator/GC/READ integration and initialization remain open; full interpreter correctness is *not established*.
+
+Root integration: 2349 jobs/976 owned theorem audits, standard axioms only; [receipt](evidence/print-return-support-proof.json). Runtime bytes and runtime test receipts are unchanged.

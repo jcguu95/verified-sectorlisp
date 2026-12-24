@@ -92,3 +92,5 @@ import SectorLispWasm.SourceTraceEffects
 import SectorLispWasm.PrintCost
 
 import SectorLispWasm.EvaluatorPrintState
+
+import SectorLispWasm.ApplyPrintDispatch
