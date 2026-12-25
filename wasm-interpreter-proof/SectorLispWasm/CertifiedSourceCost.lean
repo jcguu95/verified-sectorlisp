@@ -19,13 +19,14 @@ structure SourceNodeResources (ceiling : EvaluationCeiling) (out : AssemblyLisp.
 /-- SOURCE GC COMPATIBILITY and representation, distinct from resource bounds.
 The original mixed-order cost is retained separately in the source constructor.
 This certificate requires matching car-first identities, not an assumed actual
-collector execution; deriving it for the original scope remains open. -/
+collector execution; the copied peak frontier is bounded exactly, without charging old subtrees.
+Deriving certificates for the original scope remains open. -/
 structure SourceGcCompatibility (ceiling : EvaluationCeiling) (mark : Nat)
     (st : AssemblyLisp.EvalState) (result : Ptr) (heap : Heap) (next : Nat) (root : Ptr) : Prop where
   collected : AssemblyLisp.CarFirstHeapCollect mark st.data.heap st.data.next result heap next root
   ordered : HeapOrdered st.data.heap
   markBound : mark≤st.data.next
-  copy : ∃ v : Value, Represents st.data.heap result v ∧ st.data.next+v.cells≤ceiling.heap
+  copy : ∃ v : Value, Represents st.data.heap result v ∧ st.data.next+(next-mark)≤ceiling.heap
 
 /- These are the ALL18 original SOURCE cost shapes with explicit SOURCE resource,
 encoding and GC compatibility certificates. No machine/run/child-correctness field.

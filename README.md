@@ -15,6 +15,8 @@ Original READ now derives its own heap shape: every finite Read/ReadObject/ReadL
 
 Finite original car-first Eval, Evlis, Evcon and Apply now derive heap validity, live results, preservation of the initial prefix and finite returned trees from initial heap/environment properties. Every finite car-first derivation also refines the original fixed-assembly source semantics and has an original source-only cost annotation. The same certificates used by the existing actual-WASM simulations imply these source heap postconditions. Ordinary application certificates now derive post-Apply shape and representation from initial invariants and two child certificates; scalar copying space remains explicit. **Verify every entry:** [WASM heap and source refinement](audit.md#wasm-heap-and-source-refinement). Finite original READ and typed PRINT now construct their primitive Apply certificates directly, retaining their existing metadata and scalar bounds; no primitive cost annotation is an input. Certificate existence for the whole intended scope, every-node primitive name/memory coherence, newly interned atom field coverage and resource/failure duties remain open. These results do not complete interpreter correctness.
 
+The shared GC source certificate and both mutual interpreter simulations now use the exact copying peak, rather than charging the full result tree. The staging peak is the post-Apply frontier plus the compacted collector growth; old pointers return without allocating their subtrees. Complete native copier/collector executions and restoration of the evaluator state are proved under this exact space bound. The original application parent step also constructs its source certificate from two child certificates, initial heap/environment invariants and its actual source collection, deriving GC compatibility and ticks. **Verify the entries:** [WASM exact GC capacity](audit.md#wasm-exact-gc-capacity). Global child-certificate construction, primitive metadata/memory coherence and remaining resource/failure duties are still open.
+
 ## Implementations
 
 ### Compilers
@@ -68,7 +70,7 @@ Finite original car-first Eval, Evlis, Evcon and Apply now derive heap validity,
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **82 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **88 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 

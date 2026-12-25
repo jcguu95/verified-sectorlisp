@@ -1,6 +1,6 @@
 import SectorLispWasm.NamedEvaluationOrdinary
 import SectorLispWasm.NamedEvaluationApplicationPrefix
-import SectorLispWasm.CollectorSimulation
+import SectorLispWasm.CollectorPeakSimulation
 import SectorLispWasm.EvaluationOrdinary
 
 namespace SectorLisp.WasmBridge
@@ -25,7 +25,7 @@ theorem named_evaluation_application_collected (env : EvaluatorRuntime) (bounds 
     (gcSource : HeapCollectCost st.data.next st2.data.heap st2.data.next result out next root gcCost)
     (ordered : HeapOrdered st2.data.heap) (order : st.data.next≤st2.data.next)
     (v : Value) (represented : Represents st2.data.heap result v)
-    (capacity : st2.data.next+v.cells≤ceiling.heap) (heapBound : next≤ceiling.heap)
+    (capacity : st2.data.next+(next-st.data.next)≤ceiling.heap) (heapBound : next≤ceiling.heap)
     (firstIH : NamedEvaluationSimulation env bounds b st st1 before middle values first firstCost ceiling
       (evaluationCall 17 arguments environment))
     (secondIH : NamedEvaluationSimulation env bounds b st1 st2 middle after result second secondCost ceiling
@@ -40,7 +40,7 @@ theorem named_evaluation_application_collected (env : EvaluatorRuntime) (bounds 
   let f:=setLocalFrame (applicationValuesFrame env.inst function arguments environment st.data.next values)
     5 (.int32 (runtimeWord result))
   obtain ⟨gcActs,sFinal,mFinal,wFinal,gcRun,finalState,rootValid,growthGc,effectsGc,inputFinal⟩:=
-    collect_source_simulation profile maximum gcInputs collected gcSource ordered order encoded represented capacity
+    collect_source_peak_simulation profile maximum gcInputs collected gcSource ordered order encoded represented capacity
       b address binding closure
   have returned:=browser_native_return b s2 sFinal caller f f w2 wFinal gcActs
     [const32 (BitVec.ofNat 32 st.data.next),const32 (runtimeWord result),.basic (.call 16)]
@@ -74,7 +74,7 @@ theorem named_evaluation_ordinary_collected (env : EvaluatorRuntime) (bounds : S
     (gcSource : HeapCollectCost st.data.next st2.data.heap st2.data.next result out next root gcCost)
     (ordered : HeapOrdered st2.data.heap) (order : st.data.next≤st2.data.next)
     (v : Value) (represented : Represents st2.data.heap result v)
-    (capacity : st2.data.next+v.cells≤ceiling.heap) (heapBound : next≤ceiling.heap)
+    (capacity : st2.data.next+(next-st.data.next)≤ceiling.heap) (heapBound : next≤ceiling.heap)
     (firstIH : NamedEvaluationSimulation env bounds b st st1 before middle values first firstCost ceiling
       (evaluationCall 17 arguments environment))
     (secondIH : NamedEvaluationSimulation env bounds b st1 st2 middle after result second secondCost ceiling

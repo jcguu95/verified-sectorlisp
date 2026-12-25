@@ -70,7 +70,7 @@ theorem source_exists {st : AssemblyLisp.EvalState} {p : Ptr} {v : Value}
   have original:=AssemblyLisp.car_first_heap_collect_erases collected
   obtain ⟨cost,costed⟩:=heap_collect_cost_exists original
   have ticks:=heap_collect_cost_ticks costed
-  refine ⟨_,_,_,cost,⟨collected,ordered,order,v,represented,space⟩,costed,original,ticks.1,?_,ticks.2,?_⟩
+  refine ⟨_,_,_,cost,⟨collected,ordered,order,v,represented,by omega⟩,costed,original,ticks.1,?_,ticks.2,?_⟩
   · omega
   · omega
 
