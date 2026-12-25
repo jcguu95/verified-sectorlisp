@@ -2487,26 +2487,64 @@ lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.Repaire
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Apply
   ```
 
-- **eval annotation** — [`SectorLisp.WasmBridge.RecordConcrete.eval_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
+- **eval annotation** — [`SectorLisp.WasmBridge.RecordConcrete.eval_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface, including exact decoded raw AX PRINT results, constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.eval_annotation
   ```
 
-- **evlis annotation** — [`SectorLisp.WasmBridge.RecordConcrete.evlis_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
+- **evlis annotation** — [`SectorLisp.WasmBridge.RecordConcrete.evlis_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface, including exact decoded raw AX PRINT results, constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.evlis_annotation
   ```
 
-- **evcon annotation** — [`SectorLisp.WasmBridge.RecordConcrete.evcon_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
+- **evcon annotation** — [`SectorLisp.WasmBridge.RecordConcrete.evcon_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface, including exact decoded raw AX PRINT results, constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.evcon_annotation
   ```
 
-- **apply annotation** — [`SectorLisp.WasmBridge.RecordConcrete.apply_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
+- **apply annotation** — [`SectorLisp.WasmBridge.RecordConcrete.apply_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface, including exact decoded raw AX PRINT results, constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.apply_annotation
+  ```
+
+### WASM exact raw AX PRINT decoding
+
+- **decode print word fits** — [`SectorLisp.WasmBridge.RepairedReader.decode_print_word_fits`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintWordDecode.lean). Every 16-bit decoder result fits the existing canonical PRINT width; this alone is not an encoding round-trip or liveness theorem. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintWordDecode SectorLisp.WasmBridge.RepairedReader.decode_print_word_fits
+  ```
+
+- **decode print pointer** — [`SectorLisp.WasmBridge.RepairedReader.decode_print_pointer`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintWordDecode.lean). Every valid original AX alias decodes to the unique canonical live pointer in the same heap, preserving the exact AX word. No global heap-window restriction or result-fit premise. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintWordDecode SectorLisp.WasmBridge.RepairedReader.decode_print_pointer
+  ```
+
+- **print builtin word decode** — [`SectorLisp.WasmBridge.RepairedReader.print_builtin_word_decode`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintWordDecode.lean). The decoded result is admitted by the exact original PRINT source execution/cost/state/events; its width is derived. No result-fit, machine-run or post-state premise. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintWordDecode SectorLisp.WasmBridge.RepairedReader.print_builtin_word_decode
+  ```
+
+- **word fits** — [`SectorLisp.WasmBridge.RecordConcrete.PrintEffect.word_fits`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteSource.lean). Every corrected carried-source PRINT result derives canonical width from its raw-word decoding; no per-PRINT width premise or whole-heap bound. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.PrintEffect.word_fits
+  ```
+
+- **decodePrintWord** — [`SectorLisp.WasmBridge.RepairedReader.decodePrintWord`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintWordDecode.lean). Specification definition of the typed raw AX decoder. Unaligned raw cell words/failure behavior are not claimed to round-trip; the pointer theorem supplies exact encoding for admitted original results. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintWordDecode SectorLisp.WasmBridge.RepairedReader.decodePrintWord
+  ```
+
+- **PrintEffect** — [`SectorLisp.WasmBridge.RecordConcrete.PrintEffect`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteSource.lean). Specification definition. PRINT uses its actual carried names and original recursive source execution, then returns the explicit typed decode of AX rather than an arbitrary encoding alias. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.PrintEffect
   ```

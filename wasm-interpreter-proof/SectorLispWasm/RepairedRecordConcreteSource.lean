@@ -1,6 +1,7 @@
 import SectorLispWasm.RepairedRecordNamedSourceProperties
 import SectorLisp.AssemblyConcretePrimitiveState
 import SectorLisp.AssemblyCarFirstGc
+import SectorLispWasm.RepairedPrintWordDecode
 
 namespace SectorLisp.WasmBridge.RecordConcrete
 open AssemblyConcrete
@@ -23,6 +24,28 @@ inductive ReadEffect (context : AssemblyReader.ReaderContext) :
       AssemblyLisp.fetch st.eval arguments=some (first,rest) →
       AssemblyReader.ReadFields context (readerInput st) out result events →
       ReadEffect context st arguments first environment (readerOutput out) result events
+
+/-- PRINT returns the typed interpretation of its actual raw AX word. All
+original recursive printing, state, events and carried names are retained.
+The original source relation still permits larger encoding aliases; this
+interface decodes the word rather than returning an arbitrary alias. -/
+inductive PrintEffect (context : AssemblyPrinter.PrintContext) :
+    RuntimeEvalState → Ptr → Ptr → Ptr → RuntimeEvalState → Ptr → List BiosEvent → Prop where
+  | realized {st output arguments first environment pointer events} :
+      AssemblyPrinter.PrintBuiltin context (runtimeNames st) st.eval
+        arguments first environment output pointer events →
+      PrintEffect context st arguments first environment {st with eval:=output}
+        (RepairedReader.decodePrintWord (encodePtr pointer)) events
+
+/-- Every concrete source PRINT derives its canonical result width. No
+result-fit premise or global heap window restriction is added. -/
+theorem PrintEffect.word_fits {context : AssemblyPrinter.PrintContext}
+    {st out : RuntimeEvalState} {arguments first environment result : Ptr}
+    {events : List BiosEvent}
+    (source : PrintEffect context st arguments first environment out result events) :
+    RepairedReader.PrintResultFits result := by
+  cases source
+  exact RepairedReader.decode_print_word_fits _
 
 mutual
   /-- Structural semantics of the fixed assembly. Only the ordinary
@@ -127,3 +150,5 @@ mutual
 end
 
 end SectorLisp.WasmBridge.RecordConcrete
+
+#print axioms SectorLisp.WasmBridge.RecordConcrete.PrintEffect.word_fits

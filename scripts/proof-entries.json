@@ -3867,7 +3867,7 @@
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Eval",
     "title": "Eval carried source specification",
     "group": "WASM carried source annotation existence",
-    "scope": "Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness."
+    "scope": "Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness. PRINT now returns the explicit typed decode of its actual raw AX word; recursive execution, cost, state/events and actual source names are retained, and canonical result width is derived."
   },
   {
     "key": "wasm-carried-source-spec-evlis",
@@ -3877,7 +3877,7 @@
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Evlis",
     "title": "Evlis carried source specification",
     "group": "WASM carried source annotation existence",
-    "scope": "Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness."
+    "scope": "Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness. PRINT now returns the explicit typed decode of its actual raw AX word; recursive execution, cost, state/events and actual source names are retained, and canonical result width is derived."
   },
   {
     "key": "wasm-carried-source-spec-evcon",
@@ -3887,7 +3887,7 @@
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Evcon",
     "title": "Evcon carried source specification",
     "group": "WASM carried source annotation existence",
-    "scope": "Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness."
+    "scope": "Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness. PRINT now returns the explicit typed decode of its actual raw AX word; recursive execution, cost, state/events and actual source names are retained, and canonical result width is derived."
   },
   {
     "key": "wasm-carried-source-spec-apply",
@@ -3897,7 +3897,7 @@
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Apply",
     "title": "Apply carried source specification",
     "group": "WASM carried source annotation existence",
-    "scope": "Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness."
+    "scope": "Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness. PRINT now returns the explicit typed decode of its actual raw AX word; recursive execution, cost, state/events and actual source names are retained, and canonical result width is derived."
   },
   {
     "key": "wasm-carried-source-eval_annotation",
@@ -3907,7 +3907,7 @@
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.eval_annotation",
     "title": "eval_annotation",
     "group": "WASM carried source annotation existence",
-    "scope": "Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open."
+    "scope": "Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open. PRINT now returns the explicit typed decode of its actual raw AX word; recursive execution, cost, state/events and actual source names are retained, and canonical result width is derived."
   },
   {
     "key": "wasm-carried-source-evlis_annotation",
@@ -3917,7 +3917,7 @@
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.evlis_annotation",
     "title": "evlis_annotation",
     "group": "WASM carried source annotation existence",
-    "scope": "Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open."
+    "scope": "Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open. PRINT now returns the explicit typed decode of its actual raw AX word; recursive execution, cost, state/events and actual source names are retained, and canonical result width is derived."
   },
   {
     "key": "wasm-carried-source-evcon_annotation",
@@ -3927,7 +3927,7 @@
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.evcon_annotation",
     "title": "evcon_annotation",
     "group": "WASM carried source annotation existence",
-    "scope": "Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open."
+    "scope": "Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open. PRINT now returns the explicit typed decode of its actual raw AX word; recursive execution, cost, state/events and actual source names are retained, and canonical result width is derived."
   },
   {
     "key": "wasm-carried-source-apply_annotation",
@@ -3937,6 +3937,66 @@
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.apply_annotation",
     "title": "apply_annotation",
     "group": "WASM carried source annotation existence",
-    "scope": "Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open."
+    "scope": "Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open. PRINT now returns the explicit typed decode of its actual raw AX word; recursive execution, cost, state/events and actual source names are retained, and canonical result width is derived."
+  },
+  {
+    "key": "wasm-decoded-print-decode_print_word_fits",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintWordDecode",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.decode_print_word_fits",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintWordDecode SectorLisp.WasmBridge.RepairedReader.decode_print_word_fits",
+    "title": "decode_print_word_fits",
+    "scope": "Every 16-bit decoder result fits the existing canonical PRINT width; this alone is not an encoding round-trip or liveness theorem. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.",
+    "group": "WASM exact raw AX PRINT decoding"
+  },
+  {
+    "key": "wasm-decoded-print-decode_print_pointer",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintWordDecode",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.decode_print_pointer",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintWordDecode SectorLisp.WasmBridge.RepairedReader.decode_print_pointer",
+    "title": "decode_print_pointer",
+    "scope": "Every valid original AX alias decodes to the unique canonical live pointer in the same heap, preserving the exact AX word. No global heap-window restriction or result-fit premise. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.",
+    "group": "WASM exact raw AX PRINT decoding"
+  },
+  {
+    "key": "wasm-decoded-print-print_builtin_word_decode",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintWordDecode",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.print_builtin_word_decode",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintWordDecode SectorLisp.WasmBridge.RepairedReader.print_builtin_word_decode",
+    "title": "print_builtin_word_decode",
+    "scope": "The decoded result is admitted by the exact original PRINT source execution/cost/state/events; its width is derived. No result-fit, machine-run or post-state premise. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.",
+    "group": "WASM exact raw AX PRINT decoding"
+  },
+  {
+    "key": "wasm-decoded-print-source-width",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordConcreteSource",
+    "declaration": "SectorLisp.WasmBridge.RecordConcrete.PrintEffect.word_fits",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.PrintEffect.word_fits",
+    "title": "word_fits",
+    "scope": "Every corrected carried-source PRINT result derives canonical width from its raw-word decoding; no per-PRINT width premise or whole-heap bound. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.",
+    "group": "WASM exact raw AX PRINT decoding"
+  },
+  {
+    "key": "wasm-decoded-print-spec-decoder",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintWordDecode",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.decodePrintWord",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintWordDecode SectorLisp.WasmBridge.RepairedReader.decodePrintWord",
+    "title": "decodePrintWord",
+    "scope": "Specification definition of the typed raw AX decoder. Unaligned raw cell words/failure behavior are not claimed to round-trip; the pointer theorem supplies exact encoding for admitted original results. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.",
+    "group": "WASM exact raw AX PRINT decoding"
+  },
+  {
+    "key": "wasm-decoded-print-spec-effect",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordConcreteSource",
+    "declaration": "SectorLisp.WasmBridge.RecordConcrete.PrintEffect",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.PrintEffect",
+    "title": "PrintEffect",
+    "scope": "Specification definition. PRINT uses its actual carried names and original recursive source execution, then returns the explicit typed decode of AX rather than an arbitrary encoding alias. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.",
+    "group": "WASM exact raw AX PRINT decoding"
   }
 ]

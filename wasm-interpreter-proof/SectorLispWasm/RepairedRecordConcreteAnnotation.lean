@@ -41,9 +41,10 @@ private theorem print_annotation {st out : RuntimeEvalState} {arguments first en
   cases source with
   | realized printed =>
     obtain ⟨cost,costed⟩ := print_builtin_cost_exists browserPrintContext (runtimeNames st) printed
+    have decoded := RepairedReader.print_builtin_word_decode costed
     refine ⟨cost,rfl,True.intro,?_⟩
     rw [spelling_eq]
-    exact costed
+    exact decoded.1
 
 /-- Full all18 carried-state Eval derives exact named cost, preserving source
 states, returned pointers and events. No annotation/cost, machine execution,
