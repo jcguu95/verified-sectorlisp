@@ -1,13 +1,18 @@
 ## Semantics
 
 1. ✅ **Sector Lisp evaluation, GC and I/O.** [Progress and code map](progtree/sectorlisp-semantics.md)
-   We formalize the original 8086 implementation’s Lisp behavior: Eval/Evlis/Evcon/Apply, primitives, car-first garbage collection ([ABC garbage collector](https://justine.lol/sectorlisp2/)), and ordered READ/PRINT effects. The specification records results, state changes and BIOS events. See [concrete evaluation](SectorLisp/AssemblyConcreteEval.lean), [car-first evaluation](SectorLisp/AssemblyCarFirstEval.lean), [READ](SectorLisp/AssemblyRead.lean) and [PRINT](SectorLisp/AssemblyPrint.lean).
 
-2. ✅ **8086 machine execution.** [Progress and code map](progtree/8086-semantics.md)
-   The [8086 model](SectorLisp/Intel8086) describes registers, memory, instruction execution and control flow, including modeled interrupt behavior. The original interpreter and the compiler’s patched runtime are concrete machine code executed within this model. Their correctness connects machine execution to the Sector Lisp specification, under explicit representation, resource and BIOS/RAM assumptions.
+   - **Evaluation.** [Eval/Evlis/Evcon/Apply](SectorLisp/AssemblyCarFirstEval.lean).
+   - **GC.** [Car-first collection](SectorLisp/AssemblyCarFirstGc.lean).
+   - **I/O.** [READ](SectorLisp/AssemblyRead.lean) and [PRINT](SectorLisp/AssemblyPrint.lean).
 
-3. 🚧 **WebAssembly machine and runtime semantics.** [Progress and code map](progtree/wasm-semantics.md)
-   We use pinned Iris-Wasm Lean semantics for actual instructions, linear memory, globals, calls and browser host continuations. Our [Wasm proof project](wasm-interpreter-proof) connects selected exact interpreter binary windows to these semantics and proves their execution against the Sector Lisp specification. Whole shipped-module decoding, validation and canonical-import instantiation are connected in Lean, together with the initialized READ/Eval machine state. The full interpreter simulation remains *not established*. The existing [Wasm contract](sLispCompiler/SlispCompiler/Wasm/Contract.lean) and [backend documentation](sLispCompiler/docs/wasm-backend.md) describe the intended observations and instruction subset; they are not a completed formal machine semantics or runtime correctness proof.
+2. ✅ **8086 machine model.** [Progress and code map](progtree/8086-semantics.md)
+
+   - **Model.** [Registers, memory, instructions and interrupts](SectorLisp/Intel8086).
+
+3. ✅ **WebAssembly machine model.** [Progress and code map](progtree/wasm-semantics.md)
+
+   - **Model.** Reused from [Iris-Wasm](https://github.com/elefthei/iris-wasm-lean), with [pinned dependencies](wasm-interpreter-proof/lakefile.toml).
 
 ## Implementations
 
