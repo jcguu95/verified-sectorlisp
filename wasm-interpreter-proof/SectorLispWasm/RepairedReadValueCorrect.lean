@@ -31,7 +31,7 @@ theorem read_value_cost_simulation (env : ReadRuntime) (bounds : ScanBounds) (b 
     obtain ⟨scanActions,sScan,mScan,wScan,scanRun,scanState,scanMemory,scanPages,stored,nonzero,
         scanInput,position,output,events,mutations,growth,scanGlobals,scanBytes⟩:=
       read_scan_refines env bounds b st result parsed s f m w fuel steps dynamic inputs.state inputs.representation
-        inputs.scanMemory inputs.scratchCapacity inputs.queueBound (by have h:=inputs.enough; omega)
+        inputs.scanMemory inputs.queueBound (by have h:=inputs.enough; omega)
         rfl inputs.input inputs.valid inputs.noMutations inputs.outputRoom inputs.eventRoom frontier table heapBelow
     have scanFrame:=browser_run_reader_frame scanRun
     have scanEffects : ScanEffects w wScan (st.eval.world.keys.take result.consumed) := by

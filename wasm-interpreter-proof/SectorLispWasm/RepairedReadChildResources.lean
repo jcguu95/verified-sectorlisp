@@ -51,7 +51,7 @@ theorem ReaderInputs.afterPrefix {env : ReadRuntime} {bounds : ScanBounds}
       (steps+BitVec.ofNat 32 used) dynamic' := by
   have queue : middle.eval.world.keys.length≤st.eval.world.keys.length := by
     rw [sourceEffects.keys,List.length_drop]; omega
-  refine ⟨state,memory,scanMemory,Nat.le_trans inputs.scratchCapacity growth,inputs.limits,
+  refine ⟨state,memory,scanMemory,inputs.limits,
     Nat.le_trans heapBound inputs.heapSpace,Nat.le_trans atomBound inputs.atomSpace,
     Nat.le_trans queue inputs.queueBound,?_,instanceEq,?_,?_,?_,?_,?_⟩
   · have enough:=inputs.enough; omega

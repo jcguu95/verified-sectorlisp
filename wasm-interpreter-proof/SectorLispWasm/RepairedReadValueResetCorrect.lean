@@ -32,7 +32,7 @@ theorem read_value_body_cost_simulation (env : ReadRuntime) (bounds : ScanBounds
     obtain ⟨scanActions,sScan,mScan,wScan,scanRun,scanState,scanMemory,scanPages,stored,nonzero,
         scanInput,position,output,events,mutations,growth,scanGlobals,scanBytes⟩:=
       read_scan_refines env bounds b st result parsed s f m w fuel steps dynamic inputs.state inputs.representation
-        inputs.scanMemory inputs.scratchCapacity inputs.queueBound (by have h:=inputs.enough; omega)
+        inputs.scanMemory inputs.queueBound (by have h:=inputs.enough; omega)
         inputs.instanceEq inputs.input inputs.valid inputs.noMutations inputs.outputRoom inputs.eventRoom frontier table heapBelow
     have scanFrame:=browser_run_reader_frame scanRun
     have scanEffects : ScanEffects w wScan (st.eval.world.keys.take result.consumed) := by
@@ -75,7 +75,6 @@ theorem ReaderInputs.afterPendingReset {env : ReadRuntime} {bounds : ScanBounds}
     state:=inputs.state.afterPendingReset
     representation:=⟨inputs.representation.records,inputs.representation.memory⟩
     scanMemory:=inputs.scanMemory
-    scratchCapacity:=inputs.scratchCapacity
     limits:=inputs.limits
     heapSpace:=inputs.heapSpace
     atomSpace:=inputs.atomSpace

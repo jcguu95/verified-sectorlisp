@@ -22,7 +22,7 @@ theorem read_nil_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : HostB
   have enough : st.eval.world.keys.length+1≤fuel := by have h:=inputs.enough; omega
   obtain ⟨actions,s',m',w',run,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations,growth,globalsFrame,bytesFrame⟩:=
     read_list_nil_correct env bounds b st result source closing s caller m w fuel steps dynamic
-      inputs.state inputs.representation inputs.scanMemory inputs.scratchCapacity inputs.queueBound enough
+      inputs.state inputs.representation inputs.scanMemory inputs.queueBound enough
       inputs.instanceEq inputs.input inputs.valid inputs.noMutations inputs.outputRoom inputs.eventRoom frontier table heapBelow
   have hostFrame:=browser_run_reader_frame run
   have effects : ScanEffects w w' (st.eval.world.keys.take result.consumed) := by
