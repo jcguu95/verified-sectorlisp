@@ -24,7 +24,7 @@
    - ✅ **Compiler correctness, assuming successful compilation.** [`eventBiosCompleteValueCorrect`](sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean#L46).
    - 🚧 **Proof that every supported program within capacity limits compiles successfully.**
 
-2. ✅ **Our Sector Lisp → WebAssembly compiler, written in Lean.** ([progtree](progtree/compiler-wasm.md))
+2. ✅ **Our Sector Lisp → WebAssembly compiler, [written in Lean](sLispCompiler/SlispCompiler/Wasm).** ([progtree](progtree/compiler-wasm.md))
 
    - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispCompiler/scripts/wasm-check.py) and [unit tests](sLispCompiler/scripts/wasm-unit-check.py); [rerun instructions](sLispCompiler/docs/wasm-backend.md#reproduce-the-compiler-validation).
    - 🚧 **Formal compiler and runtime correctness proofs.**
@@ -42,7 +42,7 @@
    - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispInterpreter/scripts/source-check.py), [unit tests](sLispInterpreter/SourceTests.lean), and [CLI/REPL tests](sLispInterpreter/scripts/source-main-tests.py); [rerun instructions](sLispInterpreter/docs/sectorlisp-interpreter.md#independent-verification).
    - 🚧 **Formal correctness proof.**
 
-3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.** ([progtree](progtree/interpreter-wasm.md), [web demo](https://jcguu95.github.io/verified-sectorlisp/))
+3. ✅ **Our Sector Lisp interpreter, [written in WebAssembly](sLispCompiler/browser-interpreter).** ([progtree](progtree/interpreter-wasm.md), [web demo](https://jcguu95.github.io/verified-sectorlisp/))
 
    - ✅ **Tests.** Passed [runtime comparisons](sLispCompiler/browser-interpreter/test.js), [host/resource tests](sLispCompiler/browser-interpreter/test-extra.js), and [example tests](sLispCompiler/browser-interpreter/test-examples.js); [rerun instructions](sLispCompiler/browser-interpreter/README.md#validation).
    - 🚧 **Formal correctness proof.**
