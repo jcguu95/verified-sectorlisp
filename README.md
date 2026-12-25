@@ -73,7 +73,7 @@ Complete current READ now derives every atom-region byte from the original order
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **177 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **188 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 
@@ -88,3 +88,5 @@ The complete READ Apply19 wrapper now constructs its tick, dispatch, argument fe
 The actual shipped initial state now establishes the corrected record-field invariant. All 18 corrected car-first source constructors preserve heap validity, result liveness, the initial cell prefix and atom-valued fields; finite parsed Eval derives its result tree and GC certificate with explicit mark/capacity bounds. **Check these source and initialization results:** [initialized state and source heap/GC](audit.md#corrected-initialized-state-and-source-heap-gc). Original firmware proofs now cover actual IP35→40 PUSH/key restoration and IP40→47 stack restoration/decoded IRET: [keyboard return and exit](audit.md#original-keyboard-return-and-exit). Complete mutual machine correctness and full keyboard service/ABI/availability remain open.
 
 The slim native regression suite passed all 256 differential checks and its layout/capacity boundary tests on remote host (Lean 4.35.0-rc3). Its tested compiler/runtime and test sources are unchanged by these proof-only updates. These tests are separate from the Lean correctness claims above.
+
+Actual original IP12→28 now loads the input segment, reads its RAM word, restores private DS and commits the key/cursor with the same stack depth: [input pipeline](audit.md#original-keyboard-input-pipeline). Corrected NIL, symbol and QUOTE calls now return the full shared recursive contract: [recursive base calls](audit.md#corrected-recursive-contract-and-base-calls). The remaining recursive constructors, per-node certificates and full firmware ABI/availability are still open.

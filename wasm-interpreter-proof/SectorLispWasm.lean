@@ -372,3 +372,6 @@ import SectorLispWasm.RepairedRecordInitialized
 import SectorLispWasm.RepairedRecordHeapInvariant
 import SectorLispWasm.RepairedRecordEvalHeapInvariant
 import SectorLispWasm.RepairedRecordParsedEvalHeap
+
+import SectorLispWasm.RepairedRecordEvaluationSimulation
+import SectorLispWasm.RepairedRecordUniformBase

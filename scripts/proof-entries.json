@@ -1768,5 +1768,115 @@
     "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_gc_exists",
     "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-continuation-SectorLisp-X86-FirmwareKeyboardPrivateDsAfterKey-private_ds_after_key_actual",
+    "title": "private_ds_after_key_actual",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardPrivateDsAfterKeyKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardPrivateDsAfterKey.private_ds_after_key_actual",
+    "scope": "Actual IP18-20 instructions restore DS from the real stack; service, ABI and availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPrivateDsAfterKeyKernelCheck SectorLisp.X86.FirmwareKeyboardPrivateDsAfterKey.private_ds_after_key_actual",
+    "group": "Original keyboard input pipeline"
+  },
+  {
+    "key": "record-continuation-SectorLisp-X86-FirmwareKeyboardInputSegment-input_segment_actual",
+    "title": "input_segment_actual",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputSegmentKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputSegment.input_segment_actual",
+    "scope": "Actual IP12-17 instructions load DS from real stack RAM; full queue/RAM compatibility remains open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSegmentKernelCheck SectorLisp.X86.FirmwareKeyboardInputSegment.input_segment_actual",
+    "group": "Original keyboard input pipeline"
+  },
+  {
+    "key": "record-continuation-SectorLisp-X86-FirmwareKeyboardInputReadPipeline-input_read_commit_actual",
+    "title": "input_read_commit_actual",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputReadPipelineKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputReadPipeline.input_read_commit_actual",
+    "scope": "Complete actual IP12-28 pipeline commits the word read from real post-segment-load RAM and advances its cursor. Full firmware service, ABI and queue/RAM compatibility remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputReadPipelineKernelCheck SectorLisp.X86.FirmwareKeyboardInputReadPipeline.input_read_commit_actual",
+    "group": "Original keyboard input pipeline"
+  },
+  {
+    "key": "record-continuation-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationInputs",
+    "title": "RecordEvaluationInputs",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs",
+    "scope": "Specification definition for the full record-coherent recursive contract; this is not a correctness proof.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationSimulation SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs",
+    "group": "Corrected recursive contract and base calls"
+  },
+  {
+    "key": "record-continuation-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationResult",
+    "title": "RecordEvaluationResult",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationResult",
+    "scope": "Specification definition for the full record-coherent recursive contract; this is not a correctness proof.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationSimulation SectorLisp.WasmBridge.RepairedReader.RecordEvaluationResult",
+    "group": "Corrected recursive contract and base calls"
+  },
+  {
+    "key": "record-continuation-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationSimulation",
+    "title": "RecordEvaluationSimulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationSimulation",
+    "scope": "Specification definition for the full record-coherent recursive contract; this is not a correctness proof.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationSimulation SectorLisp.WasmBridge.RepairedReader.RecordEvaluationSimulation",
+    "group": "Corrected recursive contract and base calls"
+  },
+  {
+    "key": "record-continuation-SectorLisp-WasmBridge-RepairedReader-record_uniform_nil",
+    "title": "record_uniform_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_uniform_nil",
+    "scope": "Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_nil",
+    "group": "Corrected recursive contract and base calls"
+  },
+  {
+    "key": "record-continuation-SectorLisp-WasmBridge-RepairedReader-record_uniform_eval_nil",
+    "title": "record_uniform_eval_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_uniform_eval_nil",
+    "scope": "Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_eval_nil",
+    "group": "Corrected recursive contract and base calls"
+  },
+  {
+    "key": "record-continuation-SectorLisp-WasmBridge-RepairedReader-record_uniform_evlis_nil",
+    "title": "record_uniform_evlis_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_uniform_evlis_nil",
+    "scope": "Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_evlis_nil",
+    "group": "Corrected recursive contract and base calls"
+  },
+  {
+    "key": "record-continuation-SectorLisp-WasmBridge-RepairedReader-record_uniform_symbol",
+    "title": "record_uniform_symbol",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_uniform_symbol",
+    "scope": "Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_symbol",
+    "group": "Corrected recursive contract and base calls"
+  },
+  {
+    "key": "record-continuation-SectorLisp-WasmBridge-RepairedReader-record_uniform_quote",
+    "title": "record_uniform_quote",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_uniform_quote",
+    "scope": "Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_quote",
+    "group": "Corrected recursive contract and base calls"
   }
 ]
