@@ -39,7 +39,7 @@
 
 2. ✅ **Our Sector Lisp interpreter, [written in Lean](sLispInterpreter).** [Progress and code map](progtree/interpreter-lean.md)
 
-   - ✅ **Tests.** Passed 128 fixture cases, 636 generated cases, 16 reader-boundary cases, 41 unit tests, and 24 CLI/REPL checks.
+   - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispInterpreter/scripts/source-check.py), [unit tests](sLispInterpreter/SourceTests.lean), and [CLI/REPL tests](sLispInterpreter/scripts/source-main-tests.py); [rerun instructions](sLispInterpreter/docs/sectorlisp-interpreter.md#independent-verification).
    - 🚧 **Formal correctness proof.**
 
 3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.** [Progress and code map](progtree/interpreter-wasm.md)
