@@ -3002,3 +3002,117 @@ A separate finite diagnostic exposes existing native23/24 only through added exp
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.call_native_failed_execution
   ```
+
+## WASM PRINT mutation failure execution
+
+`PrintFailureBridge` constructs the real byte-write/hit prefixes and composes a constructed failed event through complete native23, native24 and put32, preserving their LF/register/caller suffixes. These are composition helpers. `PrintMutationFailure` constructs the concrete full put32→emit24→emit23→event2 path from initial count/memory/capacity/mutation inputs: an earlier admitted write survives a later outside-heap or outside-memory mutation fault, and the byte and selected hit38/39 survive. The failing event is not appended; no LF, packed return value or caller continuation executes. Full put32 output/event-limit failures are also proved. No future run, failure store or child execution is a premise of these concrete entries.
+
+`InitializedPutFailure` derives the native/import bindings from the current restored shipped module for put32 output/event-limit failure. Accumulated initial output/events and no mutations for event-limit cases are explicit. It does not assert that an arbitrary preceding source program reaches those capacities. The general two-mutation theorems cover stores with a live first cell; that is a later heap state, not the empty restored heap.
+
+`HostMutationBounds` proves that both fields of every live cell fit memory when the whole live heap does, excludes a single admitted mutation's outside-memory fault under that invariant, and equates the signed/unsigned count when bounded by an accepted heap limit. This prevents treating the general outside-memory theorem as evidence that this fault is reachable in a coherent heap. `HostMutationsMemorySafety` also derives the single-write global/memory-length frame and excludes outside-memory failure for every ordered mutation list, including skipped events and any number of earlier writes, from the initial full live-heap capacity. Preservation of those invariants through the full interpreter remains open; the signed-count theorem is arithmetic, not a JavaScript-language semantics proof.
+
+A separate finite real-WASM diagnostic exposes existing native12 and32 only through additional exports, leaving all nine non-export sections byte-identical. It first allocates a real cell from initialized fuel9/heap_limit1, then runs put32 with two configured mutations: the first writes42 at65536, the second rejects cell1 outside count1. Byte13/hit38/the first memory write survive; the event and LF are not appended/executed, and globals remain at their post-allocation fuel8/steps1 state. Two other put32 limit cases confirm the corresponding retained observations. No arbitrary heap-count assignment or forged instance is used. These three finite cases are separate evidence from the general Lean theorem scope.
+
+Remaining recursive PRINT/name/list, READ/Eval/Apply/GC failures, other guards, later recursive fuel exhaustion, raw-field/original metadata/mixed-GC correspondence and the final full-scope theorem remain open.
+
+- **`SectorLisp.WasmBridge.initialized_put_output_limit_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedPutFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedPutFailure SectorLisp.WasmBridge.initialized_put_output_limit_failure
+  ```
+
+- **`SectorLisp.WasmBridge.initialized_put_event_limit_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedPutFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedPutFailure SectorLisp.WasmBridge.initialized_put_event_limit_failure
+  ```
+
+- **`SectorLisp.WasmBridge.put_mutation_heap_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintMutationFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_mutation_heap_failure
+  ```
+
+- **`SectorLisp.WasmBridge.put_mutation_memory_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintMutationFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_mutation_memory_failure
+  ```
+
+- **`SectorLisp.WasmBridge.put_output_limit_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintMutationFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_output_limit_failure
+  ```
+
+- **`SectorLisp.WasmBridge.put_event_limit_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintMutationFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_event_limit_failure
+  ```
+
+- **`SectorLisp.WasmBridge.host_live_mutation_room`** — [source](wasm-interpreter-proof/SectorLispWasm/HostMutationBounds.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationBounds SectorLisp.WasmBridge.host_live_mutation_room
+  ```
+
+- **`SectorLisp.WasmBridge.host_mutation_memory_fault_impossible`** — [source](wasm-interpreter-proof/SectorLispWasm/HostMutationBounds.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationBounds SectorLisp.WasmBridge.host_mutation_memory_fault_impossible
+  ```
+
+- **`SectorLisp.WasmBridge.bounded_heap_count_signed_value`** — [source](wasm-interpreter-proof/SectorLispWasm/HostMutationBounds.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationBounds SectorLisp.WasmBridge.bounded_heap_count_signed_value
+  ```
+
+- **`SectorLisp.WasmBridge.emit_byte_event_prefix`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintFailureBridge.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.emit_byte_event_prefix
+  ```
+
+- **`SectorLisp.WasmBridge.emit_character_byte_prefix`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintFailureBridge.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.emit_character_byte_prefix
+  ```
+
+- **`SectorLisp.WasmBridge.put_character_prefix`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintFailureBridge.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.put_character_prefix
+  ```
+
+- **`SectorLisp.WasmBridge.emit_byte_from_event_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintFailureBridge.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.emit_byte_from_event_failure
+  ```
+
+- **`SectorLisp.WasmBridge.emit_character_from_byte_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintFailureBridge.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.emit_character_from_byte_failure
+  ```
+
+- **`SectorLisp.WasmBridge.put_from_character_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/PrintFailureBridge.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.put_from_character_failure
+  ```
+
+- **`SectorLisp.WasmBridge.host_mutation_heap_frame`** — [source](wasm-interpreter-proof/SectorLispWasm/HostMutationsMemorySafety.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationsMemorySafety SectorLisp.WasmBridge.host_mutation_heap_frame
+  ```
+
+- **`SectorLisp.WasmBridge.host_mutations_memory_fault_impossible`** — [source](wasm-interpreter-proof/SectorLispWasm/HostMutationsMemorySafety.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationsMemorySafety SectorLisp.WasmBridge.host_mutations_memory_fault_impossible
+  ```
