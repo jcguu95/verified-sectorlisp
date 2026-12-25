@@ -4,6 +4,7 @@ This tree records the current proof status. Each completed item links to its pro
 
 ## Completed finite successful-execution proof
 
+- [x] Extend READ's actual field representation to every typed decoder-admitted atom/cell pair and derive native31 READ and CAR10/CDR11 calls from actual final RAM — [RepairedRawFieldView](../wasm-interpreter-proof/SectorLispWasm/RepairedRawFieldView.lean). The decoder domain matches native8 exactly, and all earlier atom-only fields are retained. Threading this wider map through all Eval/GC certificates remains open.
 - [x] Derive exact READ/PRINT input/output observations directly through all18 carried-state rules, and retain both READ and Eval source traces in the program main — [RepairedRecordSourceObservations](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordSourceObservations.lean) and [source_program](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordSourceProgram.lean). Canonical PRINT results satisfy the original PRINT relation; refreshing READ fields retains original parsing, result, heap, cache, names and I/O.
 - [x] Decode every section and all32 functions of the current4603-byte shipped binary — [RepairedWholeModule.decoded](../wasm-interpreter-proof/SectorLispWasm/RepairedWholeModule.lean).
 - [x] Validate and instantiate that same module with deterministic imports/data writes — [RepairedData.shipped_instantiates](../wasm-interpreter-proof/SectorLispWasm/RepairedData.lean).
