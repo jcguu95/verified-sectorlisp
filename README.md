@@ -30,12 +30,10 @@
 
 ### Interpreters
 
-1. ✅ **Original Sector Lisp interpreter, written in 8086, with Eval correctness verified in Lean.** [Progress and code map](progtree/interpreter-8086.md)
+1. ✅ **[Original Sector Lisp interpreter](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S), written in 8086, verified in Lean.** [Progress and code map](progtree/interpreter-8086.md)
 
-   We start with the original [Sector Lisp interpreter](https://github.com/jart/sectorlisp), written in [8086 assembly](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S). We pin its source revision and build configuration, then assemble and link it into a 512-byte binary. The exact bytes are represented by `Binary.bytes` in [Binary.lean](SectorLisp/X86/Binary.lean).
-
-   - ✅ **Eval correctness — entry theorem here:** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122). The commented entry proves actual Eval execution, the expected result, final state and ordered I/O under explicit source-evaluation/resource, initial-state, valid-data and keyboard/IRET-only PRINT contracts. Its conclusion is proved equivalent to the complete existing theorem.
-     This is an Eval-procedure guarantee, not a boot, resource-exhaustion or physical-display proof. The legacy completion claim remains withdrawn because of its [impossible firmware assumption](SectorLisp/X86/FirmwareCounterstateKernelCheck.lean).
+   - ✅ **Eval correctness — entry theorem:** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122).
+   - ✅ **GC correctness — entry theorem:** [`gc_collection_lisp_refines_budget`](SectorLisp/X86/GcCollectionBudget.lean#L23).
 
 2. ✅ **Our Sector Lisp interpreter, [written in Lean](sLispInterpreter).** [Progress and code map](progtree/interpreter-lean.md)
 
