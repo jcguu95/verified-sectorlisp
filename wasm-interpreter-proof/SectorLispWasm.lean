@@ -422,3 +422,4 @@ import SectorLispWasm.RepairedRecordGcCertificate
 import SectorLispWasm.RepairedRecordCallBudgets
 import SectorLispWasm.RepairedPrintCanonicalSource
 import SectorLispWasm.RepairedReadSourceCertificate
+import SectorLispWasm.RepairedRecordNodeResources

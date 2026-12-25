@@ -2404,3 +2404,59 @@ lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.Repaire
 ```sh
 lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadSourceCertificate SectorLisp.WasmBridge.finite_read_source_certificate
 ```
+
+### WASM recursive source node resource construction
+
+- **record eval node resources** — [`SectorLisp.WasmBridge.record_eval_node_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The Eval entry cost and final name frontier derive both endpoint resources; no final heap-resource premise. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.record_eval_node_resources
+  ```
+
+- **record evlis node resources** — [`SectorLisp.WasmBridge.record_evlis_node_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The Evlis entry cost and final name frontier derive both endpoint resources; no final heap-resource premise. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.record_evlis_node_resources
+  ```
+
+- **record evcon node resources** — [`SectorLisp.WasmBridge.record_evcon_node_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The Evcon entry cost and final name frontier derive both endpoint resources; no final heap-resource premise. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.record_evcon_node_resources
+  ```
+
+- **record apply node resources** — [`SectorLisp.WasmBridge.record_apply_node_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The Apply entry cost and final name frontier derive both endpoint resources; no final heap-resource premise. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.record_apply_node_resources
+  ```
+
+- **evlis cons source resources** — [`SectorLisp.WasmBridge.evlis_cons_source_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The Evlis parent cost derives both child budgets, the intermediate name bound, both child resources and the final allocation resource. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.evlis_cons_source_resources
+  ```
+
+- **evcon selected source resources** — [`SectorLisp.WasmBridge.evcon_selected_source_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The selected Evcon parent cost derives both actual Eval child budgets, their name bounds and return resources. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.evcon_selected_source_resources
+  ```
+
+- **evcon skipped source resources** — [`SectorLisp.WasmBridge.evcon_skipped_source_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The skipped Evcon parent cost derives the actual Eval/Evcon child budgets, intermediate name bound and return resources. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.evcon_skipped_source_resources
+  ```
+
+- **anonymous apply source resources** — [`SectorLisp.WasmBridge.anonymous_apply_source_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The anonymous Apply parent cost derives the Pairlis binding frontier, body budget, binding-state resource and final body resource. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.anonymous_apply_source_resources
+  ```
+
+- **application child source resources** — [`SectorLisp.WasmBridge.application_child_source_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNodeResources.lean). The application parent cost and final name bound derive both child return resources and the collected-state resource; exact GC compatibility is a separate duty. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.application_child_source_resources
+  ```
