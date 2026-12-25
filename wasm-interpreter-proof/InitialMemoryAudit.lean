@@ -1,0 +1,30 @@
+import SectorLispWasm.InitialBuiltins
+
+#print axioms SectorLisp.WasmBridge.InitialData.declarations
+#print axioms SectorLisp.WasmBridge.InitialData.sizes
+#print axioms SectorLisp.WasmBridge.InitialData.fresh_length
+#print axioms SectorLisp.WasmBridge.InitialData.names_length
+#print axioms SectorLisp.WasmBridge.InitialData.memory_length
+#print axioms SectorLisp.WasmBridge.InitialData.splice_empty
+#print axioms SectorLisp.WasmBridge.InitialData.first_write
+#print axioms SectorLisp.WasmBridge.InitialData.table_write
+#print axioms SectorLisp.WasmBridge.InitialData.empty_write
+#print axioms SectorLisp.WasmBridge.InitialData.store_memory
+#print axioms SectorLisp.WasmBridge.InitialData.memory_lookup
+#print axioms SectorLisp.WasmBridge.InitialData.splice_view
+#print axioms SectorLisp.WasmBridge.InitialData.fresh_view
+#print axioms SectorLisp.WasmBridge.InitialData.byte_view
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.count
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.lookup_ascii_filter
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.original_ascii_records
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.initial_lookup_ascii
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.original_prefix
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.lambda_suffix
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.original_layout
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.original_names
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.layout
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.names
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.pointer
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.stored
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.read_memory
+#print axioms SectorLisp.WasmBridge.InitialBuiltins.initial_reader
