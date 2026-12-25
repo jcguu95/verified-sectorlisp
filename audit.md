@@ -3281,3 +3281,60 @@ Complete interpreter success-and-failure correctness and original raw-field/meta
   ```sh
   lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEvalCorrect SectorLisp.X86.OriginalInterpreter.original_interpreter_eval_correct
   ```
+
+
+## WASM carried-source primitive observations
+
+The main `source_program` now derives source input/output traces for both its initialized READ and Eval. The corrected READ retains original parsing; canonical PRINT satisfies the original PRINT relation. Raw-field and full source correspondence remain open.
+
+- **PrintEffect-original** — The decoded PRINT AX pointer satisfies the original concrete PRINT relation with the same state, raw word and events; liveness is derived from PRINT.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceObservations SectorLisp.WasmBridge.RecordConcrete.PrintEffect.original
+  ```
+
+- **ReadEffect-original_frame** — The refreshed READ boundary retains original parsing, exact result, heap/cache/name records/frontier/pending and ordered I/O; atom-field equality to the frozen model is not asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceObservations SectorLisp.WasmBridge.RecordConcrete.ReadEffect.original_frame
+  ```
+
+- **ReadEffect-source_trace** — Direct carried-state READ source input/output observation law.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceObservations SectorLisp.WasmBridge.RecordConcrete.ReadEffect.source_trace
+  ```
+
+- **PrintEffect-source_trace** — Direct canonical PRINT source input/output observation law.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceObservations SectorLisp.WasmBridge.RecordConcrete.PrintEffect.source_trace
+  ```
+
+- **eval_source_trace** — Direct all18 carried-source mutual induction derives exact keyboard prefix consumption and appended teletype requests without cost or machine-run premises.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceObservations SectorLisp.WasmBridge.RecordConcrete.eval_source_trace
+  ```
+
+- **read_fields_source_trace** — Full field-refreshed READ retains exact original source input/output observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceObservations SectorLisp.WasmBridge.RecordConcrete.read_fields_source_trace
+  ```
+
+## Original 8086 joint-entry witness
+
+This witness checks all four main premises together for one concrete NIL evaluation with nonempty input; it does not replace the general theorem.
+
+- **joint_hypotheses** — One concrete NIL source/machine entry at IP409/BX2 satisfies all four readable original-main hypotheses jointly with a nonempty keyboard queue. Inhabitability witness, not all-program completeness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEntryWitness SectorLisp.X86.OriginalInterpreter.EntryWitness.joint_hypotheses
+  ```
+
+- **actual_eval_execution** — Apply the existing general original interpreter main to that jointly admitted concrete NIL entry to construct its full execution/result/state/I/O conclusion.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEntryWitness SectorLisp.X86.OriginalInterpreter.EntryWitness.actual_eval_execution
+  ```

@@ -1,5 +1,6 @@
 import SectorLispWasm.RepairedRecordSourceCertificates
 import SectorLispWasm.RepairedRecordParsedProgram
+import SectorLispWasm.RepairedRecordSourceObservations
 
 namespace SectorLisp.WasmBridge.RecordConcrete
 open Wasm SlispCompiler.Wasm RepairedReader RepairedReader.SourceHeap
@@ -23,6 +24,9 @@ theorem source_program (options : BrowserWarmup.Options) (maxToken : Nat) (fits 
         parsed root readEvents readCost ∧
       RecordNamedEvalCost carriedMetadata (ParseBoundary.source parsed.eval replacement) root (.atom 0) out.eval result events
         evalCost (.ofReader parsed) (names out) ∧
+      SourceTraceEffects (readRawState (AssemblyReader.refreshFields (InitialSource.reader world))).eval
+        parsed.eval readEvents ∧
+      SourceTraceEffects (ParseBoundary.source parsed.eval replacement) out.eval events ∧
       ∀ ceiling : EvaluationCeiling, parsed.eval.data.next+evalCost ≤ ceiling.heap →
         (names out).finish ≤ ceiling.atoms → ceiling.atoms ≤ 32768 → SourceWordCeilingFits ceiling →
         RecordParsedProgram.Conditions options maxToken world parsed readCost replacement events evalCost ceiling →
@@ -33,7 +37,7 @@ theorem source_program (options : BrowserWarmup.Options) (maxToken : Nat) (fits 
           out.eval (names out) result events evalCost ceiling caller := by
   obtain ⟨readCost,readCosted⟩ := read_fields_cost_exists read
   obtain ⟨evalCost,named,certificate⟩ := eval_source_certificate_exists source
-  refine ⟨readCost,evalCost,readCosted,named,?_⟩
+  refine ⟨readCost,evalCost,readCosted,named,read_fields_source_trace read,eval_source_trace source,?_⟩
   intro ceiling budget atoms space words conditions b caller instanceEq
   obtain ⟨added,records,frontier⟩ := record_named_eval_cost_extension named
   have parsedLimit : parsed.finish ≤ 32768 := by

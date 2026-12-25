@@ -1,4 +1,5 @@
 import SectorLisp.X86.OriginalInterpreterEvalCorrect
+import SectorLisp.X86.OriginalInterpreterEntryWitness
 import SectorLisp.GC
 import SectorLisp.Copy
 import SectorLisp.Resources
