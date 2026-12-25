@@ -20,6 +20,8 @@ This tree records the current machine/runtime connection. [The interpreter tree]
 
 - [x] Retain output/event appends and earlier mutation writes at actual pending host failures, preserve all normal replies and prove absence of normal continuation — [HostFaultModel](../wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean), [HostFaultExecution](../wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean). This extends the existing BrowserRun host observations rather than supplying exception return values.
 
+- [x] Connect actual alloc12 capacity failure to terminal abort4, preserving its one-tick fuel/step changes and unchanged heap count/memory, with initialized zero-capacity bindings derived — [InitializedAllocFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedAllocFailure.lean).
+
 ## Remaining full-scope connection
 
 - [ ] Connect all interpreter failure triggers and exact failed host observations to this same machine semantics.

@@ -4418,5 +4418,65 @@
     "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.event_memory_failure_execution",
     "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-alloc-failure-alloc-limit-failure-abort",
+    "title": "alloc_limit_failure_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AllocFailure",
+    "declaration": "SectorLisp.WasmBridge.alloc_limit_failure_abort",
+    "scope": "Actual capacity abort after one real tick; no memory writes/count increment, exact updated fuel/steps and terminal native call.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.alloc_limit_failure_abort",
+    "group": "WASM allocator capacity failure"
+  },
+  {
+    "key": "wasm-alloc-failure-alloc-body-capacity-abort",
+    "title": "alloc_body_capacity_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AllocFailure",
+    "declaration": "SectorLisp.WasmBridge.alloc_body_capacity_abort",
+    "scope": "Actual capacity abort after one real tick; no memory writes/count increment, exact updated fuel/steps and terminal native call.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.alloc_body_capacity_abort",
+    "group": "WASM allocator capacity failure"
+  },
+  {
+    "key": "wasm-alloc-failure-alloc-call-capacity-terminal",
+    "title": "alloc_call_capacity_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AllocFailure",
+    "declaration": "SectorLisp.WasmBridge.alloc_call_capacity_terminal",
+    "scope": "Actual capacity abort after one real tick; no memory writes/count increment, exact updated fuel/steps and terminal native call.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.alloc_call_capacity_terminal",
+    "group": "WASM allocator capacity failure"
+  },
+  {
+    "key": "wasm-alloc-failure-AllocFailureContext-ticked-observations",
+    "title": "AllocFailureContext.ticked_observations",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AllocFailure",
+    "declaration": "SectorLisp.WasmBridge.AllocFailureContext.ticked_observations",
+    "scope": "Actual capacity abort after one real tick; no memory writes/count increment, exact updated fuel/steps and terminal native call.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.AllocFailureContext.ticked_observations",
+    "group": "WASM allocator capacity failure"
+  },
+  {
+    "key": "wasm-alloc-failure-initialized-alloc-zero-capacity",
+    "title": "initialized_alloc_zero_capacity",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedAllocFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_alloc_zero_capacity",
+    "scope": "Actual capacity abort after one real tick; no memory writes/count increment, exact updated fuel/steps and terminal native call.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedAllocFailure SectorLisp.WasmBridge.initialized_alloc_zero_capacity",
+    "group": "WASM allocator capacity failure"
+  },
+  {
+    "key": "wasm-alloc-failure-initialized-alloc-capacity-observations",
+    "title": "initialized_alloc_capacity_observations",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedAllocFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_alloc_capacity_observations",
+    "scope": "Actual capacity abort after one real tick; no memory writes/count increment, exact updated fuel/steps and terminal native call.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedAllocFailure SectorLisp.WasmBridge.initialized_alloc_capacity_observations",
+    "group": "WASM allocator capacity failure"
   }
 ]

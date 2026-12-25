@@ -2826,3 +2826,45 @@ Four finite checks also exercise the unchanged interpreter.js import closures fo
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.browser_fault_pending_terminal
   ```
+
+## WASM allocator capacity failure
+
+These entries construct the complete alloc12 capacity-failure path: one actual tick, saved heap count, unsigned limit comparison, native require5 and terminal abort4 with code2/detail0. Fuel decreases and steps increases exactly once. The heap count, limit and entire memory remain unchanged; neither memory.grow nor new-cell writes execute. Concrete closure/global bindings and nonzero fuel are explicit; no successful allocation, body execution, future failure state or source certificate is supplied.
+
+The initialized main derives those bindings from the current restored shipped module with configured heap_limit0 and positive fuel, and accepts arbitrary raw car/cdr words. A finite check separately executes the same existing alloc12 bytes: a test-only export exposes index12, with all other binary sections byte-identical. It confirms fuel9→8, steps0→1, unchanged whole memory/count/other globals and unchanged output/events. This fixture does not alter the public binary. Other guards, later recursive exhaustion, full failure integration and original-specification correspondence remain open.
+
+- **`SectorLisp.WasmBridge.initialized_alloc_zero_capacity`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedAllocFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedAllocFailure SectorLisp.WasmBridge.initialized_alloc_zero_capacity
+  ```
+
+- **`SectorLisp.WasmBridge.initialized_alloc_capacity_observations`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedAllocFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedAllocFailure SectorLisp.WasmBridge.initialized_alloc_capacity_observations
+  ```
+
+- **`SectorLisp.WasmBridge.alloc_limit_failure_abort`** — [source](wasm-interpreter-proof/SectorLispWasm/AllocFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.alloc_limit_failure_abort
+  ```
+
+- **`SectorLisp.WasmBridge.alloc_body_capacity_abort`** — [source](wasm-interpreter-proof/SectorLispWasm/AllocFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.alloc_body_capacity_abort
+  ```
+
+- **`SectorLisp.WasmBridge.alloc_call_capacity_terminal`** — [source](wasm-interpreter-proof/SectorLispWasm/AllocFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.alloc_call_capacity_terminal
+  ```
+
+- **`SectorLisp.WasmBridge.AllocFailureContext.ticked_observations`** — [source](wasm-interpreter-proof/SectorLispWasm/AllocFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.AllocFailureContext.ticked_observations
+  ```
