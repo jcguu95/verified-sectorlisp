@@ -663,3 +663,164 @@ These are actual decoded handler steps and RAM facts used toward a concrete keyb
   ```sh
   lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardCommitKeyKernelCheck SectorLisp.X86.FirmwareKeyboardCommitKey.commit_key_actual
   ```
+
+
+## Corrected READ source interface
+
+The corrected READ interface refreshes atom fields from its complete final source records. The actual native31 proof and all five non-I/O primitive executions retain the record-coherent evaluator state. Source-only costs cover all four parameterized source families; full mutual WASM correctness and original firmware availability remain open.
+
+- **refresh_fields_frame** — [`SectorLisp.AssemblyReader.refresh_fields_frame`](SectorLisp/AssemblyReadFields.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.AssemblyReadFields SectorLisp.AssemblyReader.refresh_fields_frame
+  ```
+
+- **read_fields_of_read** — [`SectorLisp.AssemblyReader.read_fields_of_read`](SectorLisp/AssemblyReadFields.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.AssemblyReadFields SectorLisp.AssemblyReader.read_fields_of_read
+  ```
+
+- **read_fields_atomic** — [`SectorLisp.AssemblyReader.read_fields_atomic`](SectorLisp/AssemblyReadFields.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.AssemblyReadFields SectorLisp.AssemblyReader.read_fields_atomic
+  ```
+
+- **read_fields_source** — [`SectorLisp.AssemblyReader.read_fields_source`](SectorLisp/AssemblyReadFields.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.AssemblyReadFields SectorLisp.AssemblyReader.read_fields_source
+  ```
+
+
+
+## Corrected READ evaluator integration
+
+The corrected READ interface refreshes atom fields from its complete final source records. The actual native31 proof and all five non-I/O primitive executions retain the record-coherent evaluator state. Source-only costs cover all four parameterized source families; full mutual WASM correctness and original firmware availability remain open.
+
+- **source_record_byte** — [`SectorLisp.WasmBridge.RepairedReader.source_record_byte`](wasm-interpreter-proof/SectorLispWasm/RepairedReadFieldSemantics.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.source_record_byte
+  ```
+
+- **source_record_fields** — [`SectorLisp.WasmBridge.RepairedReader.source_record_fields`](wasm-interpreter-proof/SectorLispWasm/RepairedReadFieldSemantics.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.source_record_fields
+  ```
+
+- **refreshed_eval_memory** — [`SectorLisp.WasmBridge.RepairedReader.ReaderMemory.refreshed_eval_memory`](wasm-interpreter-proof/SectorLispWasm/RepairedReadFieldSemantics.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.ReaderMemory.refreshed_eval_memory
+  ```
+
+- **refreshed_domain_not_protected** — [`SectorLisp.WasmBridge.RepairedReader.ReaderMemory.refreshed_domain_not_protected`](wasm-interpreter-proof/SectorLispWasm/RepairedReadFieldSemantics.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.ReaderMemory.refreshed_domain_not_protected
+  ```
+
+- **read_fields_evaluator_correct** — [`SectorLisp.WasmBridge.RepairedReader.read_fields_evaluator_correct`](wasm-interpreter-proof/SectorLispWasm/RepairedReadFieldSemantics.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.read_fields_evaluator_correct
+  ```
+
+- **native_fields** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.native_fields`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationState.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationState SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.native_fields
+  ```
+
+- **read_fields_record_state** — [`SectorLisp.WasmBridge.RepairedReader.read_fields_record_state`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationState.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationState SectorLisp.WasmBridge.RepairedReader.read_fields_record_state
+  ```
+
+- **afterTick** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.afterTick`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitives.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.afterTick
+  ```
+
+- **record_apply_atom_correct** — [`SectorLisp.WasmBridge.RepairedReader.record_apply_atom_correct`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitives.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_atom_correct
+  ```
+
+- **record_apply_eq_correct** — [`SectorLisp.WasmBridge.RepairedReader.record_apply_eq_correct`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitives.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_eq_correct
+  ```
+
+- **record_apply_car_correct** — [`SectorLisp.WasmBridge.RepairedReader.record_apply_car_correct`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitives.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_car_correct
+  ```
+
+- **record_apply_cdr_correct** — [`SectorLisp.WasmBridge.RepairedReader.record_apply_cdr_correct`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitives.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_cdr_correct
+  ```
+
+- **record_apply_cons_correct** — [`SectorLisp.WasmBridge.RepairedReader.record_apply_cons_correct`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitives.lean). Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_cons_correct
+  ```
+
+- **record_primitive_cost_spec** — [`SectorLisp.WasmBridge.record_primitive_cost_spec`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveCost.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_primitive_cost_spec
+  ```
+
+- **record_eval_cost_exists** — [`SectorLisp.WasmBridge.record_eval_cost_exists`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveCost.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_eval_cost_exists
+  ```
+
+- **record_evlis_cost_exists** — [`SectorLisp.WasmBridge.record_evlis_cost_exists`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveCost.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_evlis_cost_exists
+  ```
+
+- **record_evcon_cost_exists** — [`SectorLisp.WasmBridge.record_evcon_cost_exists`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveCost.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_evcon_cost_exists
+  ```
+
+- **record_apply_cost_exists** — [`SectorLisp.WasmBridge.record_apply_cost_exists`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveCost.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_apply_cost_exists
+  ```
+
+- **record_primitive_source_effects** — [`SectorLisp.WasmBridge.record_primitive_source_effects`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveCost.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_primitive_source_effects
+  ```
+
+- **read_fields_cost_erases** — [`SectorLisp.WasmBridge.read_fields_cost_erases`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveCost.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.read_fields_cost_erases
+  ```
+
+- **read_fields_cost_exists** — [`SectorLisp.WasmBridge.read_fields_cost_exists`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveCost.lean). Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.read_fields_cost_exists
+  ```

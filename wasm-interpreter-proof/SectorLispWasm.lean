@@ -358,3 +358,7 @@ import SectorLispWasm.CollectorPeakSimulation
 import SectorLispWasm.RepairedApplicationPeakCertificate
 import SectorLispWasm.InternAtomicView
 import SectorLispWasm.RepairedReadAtomicView
+import SectorLispWasm.RepairedReadFieldSemantics
+import SectorLispWasm.RepairedRecordEvaluationState
+import SectorLispWasm.RepairedRecordPrimitives
+import SectorLispWasm.RepairedRecordPrimitiveCost
