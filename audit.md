@@ -2898,3 +2898,107 @@ A separate finite check exposes existing function9 with a test-only export. All 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailure SectorLisp.WasmBridge.addr_atom_call_failure_terminal
   ```
+
+## WASM accumulated host failure execution
+
+`HostFaultContext` preserves the same failed-import observation through actual saved suffixes, labels, native frames and preceding Core/normal-host execution. Its general rules compose constructed paths; they are not a substitute for constructing a full interpreter run. No failed import is turned into a successful reply or synthetic error return. `browser_fault_pending_terminal` applies at the resulting boundary and rules out every later normal continuation.
+
+`EmitFailure` constructs full native23/24 output-limit and event-limit paths using those rules. An output-limit exception retains the newly appended byte before the event call. An event-limit exception retains the prior byte and appended event. Native24 also retains the selected hit38/39 and suspends its optional LF and caller continuation. `InitializedEmitFailure` derives the bindings from the current restored shipped module. The pre-existing accumulated output/event state and capacities are explicit initial inputs; these entries do not claim that a particular earlier source program necessarily reaches those capacities. Event-limit entries assume no configured mutations; ordered mutation-failure observations remain in the earlier host-failure group and require further whole-interpreter integration.
+
+A separate finite diagnostic exposes existing native23/24 only through added exports, with all nine non-export binary sections byte-identical. Four real WASM/JavaScript cases (CR, each native, each limit) retain exactly the expected output/event lengths and hit38; no LF executes and memory/globals are unchanged. These are finite execution checks, separate from the theorem scope. READ/Eval/Apply/GC and remaining PRINT paths, later recursive exhaustion, other guard triggers and original raw-field/mixed-GC correspondence remain open.
+
+- **`SectorLisp.WasmBridge.initialized_emit_character_output_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedEmitFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedEmitFailure SectorLisp.WasmBridge.initialized_emit_character_output_failure
+  ```
+
+- **`SectorLisp.WasmBridge.initialized_emit_character_event_limit_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedEmitFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedEmitFailure SectorLisp.WasmBridge.initialized_emit_character_event_limit_failure
+  ```
+
+- **`SectorLisp.WasmBridge.emit_byte_output_failure_body`** — [source](wasm-interpreter-proof/SectorLispWasm/EmitFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_byte_output_failure_body
+  ```
+
+- **`SectorLisp.WasmBridge.emit_byte_event_limit_failure_body`** — [source](wasm-interpreter-proof/SectorLispWasm/EmitFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_byte_event_limit_failure_body
+  ```
+
+- **`SectorLisp.WasmBridge.emit_byte_output_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/EmitFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_byte_output_failure
+  ```
+
+- **`SectorLisp.WasmBridge.emit_byte_event_limit_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/EmitFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_byte_event_limit_failure
+  ```
+
+- **`SectorLisp.WasmBridge.emit_character_output_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/EmitFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_character_output_failure
+  ```
+
+- **`SectorLisp.WasmBridge.emit_character_event_limit_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/EmitFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_character_event_limit_failure
+  ```
+
+- **`SectorLisp.WasmBridge.BrowserFaultAt.append`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFaultAt.append
+  ```
+
+- **`SectorLisp.WasmBridge.BrowserFaultAt.label`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFaultAt.label
+  ```
+
+- **`SectorLisp.WasmBridge.BrowserFaultAt.native`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFaultAt.native
+  ```
+
+- **`SectorLisp.WasmBridge.BrowserFailedExecution.before`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFailedExecution.before
+  ```
+
+- **`SectorLisp.WasmBridge.BrowserFailedExecution.append`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFailedExecution.append
+  ```
+
+- **`SectorLisp.WasmBridge.BrowserFailedExecution.label`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFailedExecution.label
+  ```
+
+- **`SectorLisp.WasmBridge.BrowserFailedExecution.native`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFailedExecution.native
+  ```
+
+- **`SectorLisp.WasmBridge.call_native_failed_execution`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.call_native_failed_execution
+  ```

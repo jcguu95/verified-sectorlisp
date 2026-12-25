@@ -24,10 +24,22 @@ This tree records the current machine/runtime connection. [The interpreter tree]
 
 - [x] Execute atomic field-span overflow through the actual addr9 branch/block/native call to abort4, before either field load; derive current restored initialized bindings and preserve store/caller/world — [AddrFailure](../wasm-interpreter-proof/SectorLispWasm/AddrFailure.lean), [InitializedAddrFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedAddrFailure.lean). [Verify the entries](../audit.md#wasm-atomic-address-failure).
 
+- [x] Preserve accumulated host faults through actual suffix/label/native contexts and successful prefixes; construct complete emit23/24 output/event-limit paths with retained byte/event/hit observations and initialized bindings — [HostFaultContext](../wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean), [EmitFailure](../wasm-interpreter-proof/SectorLispWasm/EmitFailure.lean), [InitializedEmitFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedEmitFailure.lean). [Verify these entries](../audit.md#wasm-accumulated-host-failure-execution). Full READ/Eval/Apply/GC/PRINT failure integration remains below.
+
 ## Remaining full-scope connection
 
-- [ ] Connect all interpreter failure triggers and exact failed host observations to this same machine semantics.
-- [ ] Complete raw-field/original-specification correspondence, including corrected READ/PRINT and the older metadata/mixed-GC scope, through the full interpreter theorem.
-- [ ] Verify final full-scope correctness against the actual shipped module and its stated host contract. The finite carried-source result above does not complete those remaining requirements.
+These children expose the existing connection work. The [interpreter tree](interpreter-wasm.md#remaining-full-scope-requirements) gives the concrete caller/source breakdown.
+
+- [ ] Connect all interpreter failures and exact failed host observations to this same machine semantics.
+  - [ ] Cover later recursive fuel exhaustion and remaining native guards, including atom/cell/field/input/binding/GC/PRINT failures — [interpreter failure breakdown](interpreter-wasm.md#remaining-full-scope-requirements).
+  - [ ] Compose failed observations through full READ/Eval/Apply/GC/PRINT prefixes and saved contexts — [HostFaultContext](../wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean) proves the general rules; complete concrete integration remains open.
+  - [ ] Establish admitted host count/mutation bounds and preserve all earlier output/events/writes at the complete interpreter boundary — [HostFaultModel](../wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean), [HostFaultExecution](../wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean).
+- [ ] Complete raw-field/original-specification correspondence through the full interpreter theorem.
+  - [ ] Connect corrected READ and original metadata beyond the finite carried-source interface — [RepairedReadFieldSemantics](../wasm-interpreter-proof/SectorLispWasm/RepairedReadFieldSemantics.lean).
+  - [ ] Cover raw PRINT words and large-heap aliases — [RepairedPrintWordDecode](../wasm-interpreter-proof/SectorLispWasm/RepairedPrintWordDecode.lean).
+  - [ ] Cover older metadata and allowed mixed-GC outcomes through recursive callers — [RepairedRecordCertifiedMutualSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedMutualSimulation.lean).
+- [ ] Verify final full-scope correctness against the actual shipped module and host contract.
+  - [ ] Combine full success/failure source correspondence with actual binary decoding/initialization and complete state/ordered observations.
+  - [ ] Audit the final declaration and assumptions and expose a reproducible [audit.md](../audit.md) entry. The finite carried-source main does not complete these remaining requirements.
 
 The existing host model constrains normal replies of the actual imports. A proof of a browser engine or unrestricted JavaScript is outside this machine model; failed host observations needed by the interpreter contract remain listed above. [audit.md](../audit.md) records exact declarations, assumptions and checked commands; [the verification archive](../docs/verification-archive.md) preserves earlier evidence.

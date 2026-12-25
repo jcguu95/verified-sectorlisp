@@ -4518,5 +4518,165 @@
     "scope": "Actual restored shipped addr9 rejects atomic field-span overflow before loads; initialized code/import bindings derived and store/caller/world preserved with terminal continuation.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedAddrFailure SectorLisp.WasmBridge.initialized_addr_atom_failure",
     "group": "WASM atomic address failure"
+  },
+  {
+    "key": "wasm-host-fault-context-BrowserFaultAt-append",
+    "title": "BrowserFaultAt.append",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFaultAt.append",
+    "scope": "Composes actual BrowserRun prefixes and saved native/label/suffix contexts without resuming a failed import or changing its accumulated observation; helper rules, not a full interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFaultAt.append",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-host-fault-context-BrowserFaultAt-label",
+    "title": "BrowserFaultAt.label",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFaultAt.label",
+    "scope": "Composes actual BrowserRun prefixes and saved native/label/suffix contexts without resuming a failed import or changing its accumulated observation; helper rules, not a full interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFaultAt.label",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-host-fault-context-BrowserFaultAt-native",
+    "title": "BrowserFaultAt.native",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFaultAt.native",
+    "scope": "Composes actual BrowserRun prefixes and saved native/label/suffix contexts without resuming a failed import or changing its accumulated observation; helper rules, not a full interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFaultAt.native",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-host-fault-context-BrowserFailedExecution-before",
+    "title": "BrowserFailedExecution.before",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFailedExecution.before",
+    "scope": "Composes actual BrowserRun prefixes and saved native/label/suffix contexts without resuming a failed import or changing its accumulated observation; helper rules, not a full interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFailedExecution.before",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-host-fault-context-BrowserFailedExecution-append",
+    "title": "BrowserFailedExecution.append",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFailedExecution.append",
+    "scope": "Composes actual BrowserRun prefixes and saved native/label/suffix contexts without resuming a failed import or changing its accumulated observation; helper rules, not a full interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFailedExecution.append",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-host-fault-context-BrowserFailedExecution-label",
+    "title": "BrowserFailedExecution.label",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFailedExecution.label",
+    "scope": "Composes actual BrowserRun prefixes and saved native/label/suffix contexts without resuming a failed import or changing its accumulated observation; helper rules, not a full interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFailedExecution.label",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-host-fault-context-BrowserFailedExecution-native",
+    "title": "BrowserFailedExecution.native",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFailedExecution.native",
+    "scope": "Composes actual BrowserRun prefixes and saved native/label/suffix contexts without resuming a failed import or changing its accumulated observation; helper rules, not a full interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.BrowserFailedExecution.native",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-host-fault-context-call-native-failed-execution",
+    "title": "call_native_failed_execution",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultContext",
+    "declaration": "SectorLisp.WasmBridge.call_native_failed_execution",
+    "scope": "Composes actual BrowserRun prefixes and saved native/label/suffix contexts without resuming a failed import or changing its accumulated observation; helper rules, not a full interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultContext SectorLisp.WasmBridge.call_native_failed_execution",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-emit-failure-emit-byte-output-failure-body",
+    "title": "emit_byte_output_failure_body",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EmitFailure",
+    "declaration": "SectorLisp.WasmBridge.emit_byte_output_failure_body",
+    "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_byte_output_failure_body",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-emit-failure-emit-byte-event-limit-failure-body",
+    "title": "emit_byte_event_limit_failure_body",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EmitFailure",
+    "declaration": "SectorLisp.WasmBridge.emit_byte_event_limit_failure_body",
+    "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_byte_event_limit_failure_body",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-emit-failure-emit-byte-output-failure",
+    "title": "emit_byte_output_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EmitFailure",
+    "declaration": "SectorLisp.WasmBridge.emit_byte_output_failure",
+    "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_byte_output_failure",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-emit-failure-emit-byte-event-limit-failure",
+    "title": "emit_byte_event_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EmitFailure",
+    "declaration": "SectorLisp.WasmBridge.emit_byte_event_limit_failure",
+    "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_byte_event_limit_failure",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-emit-failure-emit-character-output-failure",
+    "title": "emit_character_output_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EmitFailure",
+    "declaration": "SectorLisp.WasmBridge.emit_character_output_failure",
+    "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_character_output_failure",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-emit-failure-emit-character-event-limit-failure",
+    "title": "emit_character_event_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EmitFailure",
+    "declaration": "SectorLisp.WasmBridge.emit_character_event_limit_failure",
+    "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EmitFailure SectorLisp.WasmBridge.emit_character_event_limit_failure",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-initialized-emit-failure-initialized-emit-character-output-failure",
+    "title": "initialized_emit_character_output_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedEmitFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_emit_character_output_failure",
+    "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedEmitFailure SectorLisp.WasmBridge.initialized_emit_character_output_failure",
+    "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-initialized-emit-failure-initialized-emit-character-event-limit-failure",
+    "title": "initialized_emit_character_event_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedEmitFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_emit_character_event_limit_failure",
+    "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedEmitFailure SectorLisp.WasmBridge.initialized_emit_character_event_limit_failure",
+    "group": "WASM accumulated host failure execution"
   }
 ]
