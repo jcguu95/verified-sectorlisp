@@ -1133,3 +1133,79 @@ These entries derive actual initialized record coherence or complete corrected s
   ```sh
   lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardExitKernelCheck SectorLisp.X86.FirmwareKeyboardExit.exit_actual
   ```
+
+
+## Original keyboard input pipeline
+
+The complete interpreter proof and concrete original firmware availability remain open.
+
+- **private_ds_after_key_actual** — [`SectorLisp.X86.FirmwareKeyboardPrivateDsAfterKey.private_ds_after_key_actual`](SectorLisp/X86/KeyboardPrivateDsAfterKeyKernelCheck.lean). Actual IP18-20 instructions restore DS from the real stack; service, ABI and availability remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPrivateDsAfterKeyKernelCheck SectorLisp.X86.FirmwareKeyboardPrivateDsAfterKey.private_ds_after_key_actual
+  ```
+
+- **input_segment_actual** — [`SectorLisp.X86.FirmwareKeyboardInputSegment.input_segment_actual`](SectorLisp/X86/KeyboardInputSegmentKernelCheck.lean). Actual IP12-17 instructions load DS from real stack RAM; full queue/RAM compatibility remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSegmentKernelCheck SectorLisp.X86.FirmwareKeyboardInputSegment.input_segment_actual
+  ```
+
+- **input_read_commit_actual** — [`SectorLisp.X86.FirmwareKeyboardInputReadPipeline.input_read_commit_actual`](SectorLisp/X86/KeyboardInputReadPipelineKernelCheck.lean). Complete actual IP12-28 pipeline commits the word read from real post-segment-load RAM and advances its cursor. Full firmware service, ABI and queue/RAM compatibility remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputReadPipelineKernelCheck SectorLisp.X86.FirmwareKeyboardInputReadPipeline.input_read_commit_actual
+  ```
+
+
+## Corrected recursive contract and base calls
+
+The complete interpreter proof and concrete original firmware availability remain open.
+
+- **RecordEvaluationInputs** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationSimulation.lean). Specification definition for the full record-coherent recursive contract; this is not a correctness proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationSimulation SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs
+  ```
+
+- **RecordEvaluationResult** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationResult`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationSimulation.lean). Specification definition for the full record-coherent recursive contract; this is not a correctness proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationSimulation SectorLisp.WasmBridge.RepairedReader.RecordEvaluationResult
+  ```
+
+- **RecordEvaluationSimulation** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationSimulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationSimulation.lean). Specification definition for the full record-coherent recursive contract; this is not a correctness proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationSimulation SectorLisp.WasmBridge.RepairedReader.RecordEvaluationSimulation
+  ```
+
+- **record_uniform_nil** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_nil`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformBase.lean). Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_nil
+  ```
+
+- **record_uniform_eval_nil** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_eval_nil`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformBase.lean). Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_eval_nil
+  ```
+
+- **record_uniform_evlis_nil** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_evlis_nil`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformBase.lean). Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_evlis_nil
+  ```
+
+- **record_uniform_symbol** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_symbol`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformBase.lean). Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_symbol
+  ```
+
+- **record_uniform_quote** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_quote`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformBase.lean). Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_quote
+  ```
