@@ -6,7 +6,7 @@ Native28 also searches the original NUL-delimited image from offset zero after
 the fast builtin table misses. All other bodies, memory, data and tables are preserved.
 """
 from pathlib import Path
-import hashlib,json,tarfile
+import argparse,hashlib,json,tarfile
 ROOT=Path(__file__).resolve().parent
 ARCHIVE_SHA='6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389'
 def leb(n):
@@ -44,7 +44,10 @@ def repair_evcon(base):
  assert len(changed)==1
  return result,changed
 def main():
- archive=ROOT.parent/'evidence/wasm-acceptance-01-artifacts.tar.gz';assert hashlib.sha256(archive.read_bytes()).hexdigest()==ARCHIVE_SHA
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--archive',type=Path,default=ROOT.parent/'evidence/wasm-acceptance-01-artifacts.tar.gz',help='Sealed runtime archive, retained outside Git after evidence cleanup')
+ archive=parser.parse_args().archive
+ assert hashlib.sha256(archive.read_bytes()).hexdigest()==ARCHIVE_SHA
  with tarfile.open(archive) as t:
   base=t.extractfile('build/wasm-results/full-nil_lisp.wasm').read()
   wat=t.extractfile('build/wasm-results/full-nil_lisp.wat').read().decode()
@@ -85,5 +88,6 @@ def main():
  wat=wat.replace(name_entry,'(local.set $offset (i32.const 0))')
  (ROOT/'interpreter.wat').write_text(wat);(ROOT/'interpreter.wasm').write_bytes(result)
  receipt=dict(base_archive_sha256=ARCHIVE_SHA,sealed_base_sha256=sealed_base_sha256,runtime_repairs=repairs,base_module_sha256=hashlib.sha256(base).hexdigest(),module_sha256=hashlib.sha256(result).hexdigest(),bytes=len(result),unchanged_sections=checks,exports=exports)
+ (ROOT/'evidence').mkdir(exist_ok=True)
  (ROOT/'evidence/build.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':main()

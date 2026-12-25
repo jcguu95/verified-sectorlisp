@@ -68,31 +68,62 @@ def lookupLabel (labels : List (Nat × Nat)) (id : Nat) : Result Nat :=
 def relativeBytes (target next : Nat) : List Nat :=
   wordBytes ((target+65536-next) % 65536)
 
-def assemble (layout : Layout) (items : List Asm) (external : List (Nat × Nat) := []) : Result (List Byte × List (Nat × Nat)) := do
-  let own ← labelPositions layout.codeStart items
-  if own.any (fun p => external.any (fun q => p.1 == q.1)) then
-    throw (.invalid "external assembly label collision")
-  let labels := own ++ external
-  let mut offset := layout.codeStart
-  let mut output : Array Byte := #[]
-  for item in items do
-    let bs ← match item with
-      | .label _ => pure []
-      | .bytes bs => pure bs
-      | .jump id => do
-        let target ← lookupLabel labels id
-        pure ([0xe9] ++ relativeBytes target (offset+3))
-      | .call id => do
-        let target ← lookupLabel labels id
-        pure ([0xe8] ++ relativeBytes target (offset+3))
-      | .branch cond id => do
-        let target ← lookupLabel labels id
-        pure ([branchOpcode cond,3,0xe9,3,0,0xe9] ++ relativeBytes target (offset+8))
-    if bs.any (fun b => b > 255) then throw (.invalid "non-byte instruction encoding")
-    for b in bs do output := output.push (BitVec.ofNat 8 b)
-    offset := offset + item.size
-  if offset > layout.codeLimit then throw (.capacity "code overlaps the stack region")
-  return (output.toList,labels)
+/-- Encode one assembly item after relocation labels have been fixed. -/
+def encodeAsm (labels : List (Nat × Nat)) (offset : Nat) : Asm → Result (List Nat)
+  | .label _ => pure []
+  | .bytes bytes => pure bytes
+  | .jump id =>
+      match lookupLabel labels id with
+      | .error failure => .error failure
+      | .ok target => .ok ([0xe9] ++ relativeBytes target (offset+3))
+  | .call id =>
+      match lookupLabel labels id with
+      | .error failure => .error failure
+      | .ok target => .ok ([0xe8] ++ relativeBytes target (offset+3))
+  | .branch condition id =>
+      match lookupLabel labels id with
+      | .error failure => .error failure
+      | .ok target => .ok ([branchOpcode condition,3,0xe9,3,0,0xe9] ++
+          relativeBytes target (offset+8))
+
+def pushBytes (output : Array Byte) (bytes : List Nat) : Array Byte :=
+  bytes.foldl (fun output byte => output.push (BitVec.ofNat 8 byte)) output
+
+/-- Ordered byte emission from an arbitrary accumulator. -/
+def assembleBytesFrom (labels : List (Nat × Nat)) :
+    List Asm → Nat → Array Byte → Result (Nat × Array Byte)
+  | [], offset, output => .ok (offset,output)
+  | item::items, offset, output =>
+      match encodeAsm labels offset item with
+      | .error failure => .error failure
+      | .ok bytes =>
+          if bytes.any (fun byte => byte > 255) then
+            .error (.invalid "non-byte instruction encoding")
+          else
+            let output := pushBytes output bytes
+            assembleBytesFrom labels items (offset+item.size) output
+
+/-- Emit instruction bytes after relocation labels have been fixed.  The
+    returned offset is used for the final code-region capacity check. -/
+def assembleBytes (layout : Layout) (items : List Asm) (labels : List (Nat × Nat)) :
+    Result (Nat × Array Byte) :=
+  assembleBytesFrom labels items layout.codeStart #[]
+
+def assemble (layout : Layout) (items : List Asm) (external : List (Nat × Nat) := []) :
+    Result (List Byte × List (Nat × Nat)) :=
+  match labelPositions layout.codeStart items with
+  | .error failure => .error failure
+  | .ok own =>
+      if own.any (fun p => external.any (fun q => p.1 == q.1)) then
+        .error (.invalid "external assembly label collision")
+      else
+        let labels := own ++ external
+        match assembleBytes layout items labels with
+        | .error failure => .error failure
+        | .ok (offset,output) =>
+            if offset > layout.codeLimit then
+              .error (.capacity "code overlaps the stack region")
+            else .ok (output.toList,labels)
 
 /-- Executable validation using the unchanged target decoder, not an opcode
     whitelist. The returned count covers every emitted byte exactly once. -/

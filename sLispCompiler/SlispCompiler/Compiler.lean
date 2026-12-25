@@ -229,20 +229,36 @@ def compileRuntime (layout : Layout) : Build Unit := do
     load .ax .di 2, .bytes [0xc3], .label lookupNext,
     load .si .si 2, .jump lookupLoop]
 
+abbrev SymbolBytesAcc := List (Nat × Byte) × List Nat × Nat
+
+/-- Explicit recursive form of one symbol-record byte loop. -/
+def writeSymbolBytes : List UInt8 → SymbolBytesAcc → Result SymbolBytesAcc
+  | [], acc => .ok acc
+  | byte::bytes, (written,offsets,index) =>
+      if offsets.contains index then
+        .error (.invalid "overlapping symbol records")
+      else
+        writeSymbolBytes bytes
+          ((index,byte.toBitVec)::written,index::offsets,index+1)
+
+/-- Explicit recursive form of symbol-record emission. -/
+def writeSymbolRecords (layout : Layout) :
+    List (Nat × String) → (List (Nat × Byte) × List Nat) →
+      Result (List (Nat × Byte) × List Nat)
+  | [], acc => .ok acc
+  | (offset,name)::records, (written,offsets) =>
+      let bytes := name.toUTF8.toList
+      if name.isEmpty || bytes.any (fun b => b == 0 || b > 127) then
+        .error (.invalid "symbols must be nonempty ASCII names without NUL")
+      else if offset+bytes.length+1 > layout.symbolLimit then
+        .error (.capacity "symbol table overlaps code")
+      else do
+        let (written,offsets,_) ←
+          writeSymbolBytes (bytes ++ [0]) (written,offsets,offset)
+        writeSymbolRecords layout records (written,offsets)
+
 def symbolBytes (program : Program) (layout : Layout) : Result (List (Nat × Byte)) := do
-  let mut written : List (Nat × Byte) := []
-  let mut offsets : List Nat := []
-  for (offset,name) in program.symbols do
-    let bytes := name.toUTF8.toList
-    if name.isEmpty || bytes.any (fun b => b == 0 || b > 127) then
-      throw (.invalid "symbols must be nonempty ASCII names without NUL")
-    if offset+bytes.length+1 > layout.symbolLimit then throw (.capacity "symbol table overlaps code")
-    let mut i := offset
-    for b in bytes ++ [0] do
-      if offsets.contains i then throw (.invalid "overlapping symbol records")
-      offsets := i::offsets
-      written := (i,BitVec.ofNat 8 b.toNat)::written
-      i := i+1
+  let (written,_) ← writeSymbolRecords layout program.symbols ([],[])
   return written.reverse
 
 def compile (program : Program) (layout : Layout := {}) : Result Image := do

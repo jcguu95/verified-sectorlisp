@@ -79,7 +79,7 @@ hashes and verify model and image/snapshot hashes. The receipts do not register
 an artifact path, so this is explicit hash/report verification rather than
 receipt-registered artifact verification. No Lean executes during these local
 checks. Integration identities are recorded in
-[`evidence/compiler-interpreter-import.json`](../evidence/compiler-interpreter-import.json).
+[`evidence/compiler-interpreter-import.json`](verification-archive.md#historical-records).
 
 Historical evidence retains the original repository-root layout. To recheck it,
 create an original-source worktree from the preserved Git history:

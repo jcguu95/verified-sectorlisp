@@ -50,5 +50,5 @@ This checks 780 snapshot hashes, 20 source hashes, all 382 model hashes, corpus
 equality, branch coverage and CLI reports against the successful remote host receipt.
 
 See [the interpreter contract](docs/sectorlisp-interpreter.md) and
-[collected evidence](evidence/README.md). The compiler's CPU simulator is
+[collected evidence](../docs/verification-archive.md#historical-records). The compiler's CPU simulator is
 [archived separately](../sLispCompiler/docs/archived-8086-simulator.md).

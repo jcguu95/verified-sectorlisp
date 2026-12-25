@@ -4,7 +4,7 @@
 
 The current4603-byte runtime repairs original initial-name lookup after long READ. The fast twelve-name table remains; fallback scanning now starts at byte0, so non-ASCII pending bytes derived from the raw reader cache can resolve original instruction-byte names. `(CONS (READ NIL) (READ NIL))` with187 ASCII `A` characters and two spaces now returns the original atom55 as its second value.
 
-[Repair, regression and Lean evidence](../../wasm-interpreter-proof/evidence/intern-fallback-repair-proof.json). The preserved4604-byte whole-module proof is a baseline, while repaired-function decoding, suffix entry and full name lookup/physical-chain facts are proved separately. Rebinding the full simulation and module initialization to this repaired binary remains open; complete interpreter correctness is not established.
+[Repair, regression and Lean evidence](../../docs/verification-archive.md#historical-records). The whole current 4,603-byte module decoding, canonical initialization and source-certified runtime profiles are rebound to this repaired binary. Complete interpreter correctness remains open.
 
 Work aided by Muse Spark and Codex.
 
@@ -12,7 +12,7 @@ Download [sectorlisp.html](sectorlisp.html) using GitHub’s **Download raw file
 open it in a browser, and press **Run**. The file embeds the
 WASM module and Worker; it needs no server, extension, Lean installation or
 network connection. Each run starts a fresh interpreter. The new demo has passed Chrome rendering and interaction checks with the HTML
-loaded in memory; LAN deployment and Firefox acceptance remain unverified.
+loaded in memory; The demo is deployed on GitHub Pages; Firefox behavior has not been separately verified.
 
 The original [runtime-core.wat](../SlispCompiler/Wasm/runtime-core.wat) and
 [runtime-io.wat](../SlispCompiler/Wasm/runtime-io.wat) were support code for our
@@ -93,11 +93,15 @@ The base module is the NIL program in the previously sealed compiler acceptance
 archive (`../evidence/wasm-acceptance-01-artifacts.tar.gz`, SHA-256
 `6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389`).
 It has no specialized expression functions and an empty expression table.
-`build.py` checks that both complete WAT runtime files occur in the archived WAT,
-then extends only the binary export section with `read` and `evaluate`. Every
-instruction, data and memory section is unchanged. This avoids introducing
-another compiler dependency. `interpreter.wat` records the equivalent exports.
-The build receipt records base/module hashes and each unchanged section.
+`build.py` checks that both complete WAT runtime files occur in the archived WAT. It adds `read` and `evaluate` exports, removes the eight-byte source-incompatible native18 Evcon guard, and repairs native28's name-search fallback from offset 478 to offset zero. The current module is 4,603 bytes. Other instruction bodies, data, memory and table declarations are preserved. `interpreter.wat` records the corresponding source changes.
+
+The sealed archive is historical input, retained outside tracked `evidence/` directories. Supply it explicitly after downloading or restoring it from the archive:
+
+```sh
+python3 build.py --archive /path/to/wasm-acceptance-01-artifacts.tar.gz
+```
+
+The original SHA-256 pin is checked before use. The generated build receipt is written into ignored `evidence/`; proof rechecking does not require that receipt. See the [verification archive](../../docs/verification-archive.md).
 
 Pinned repository source: `jcguu95/verified-sectorlisp` at
 `45be75630e878fd16ff3ec7938252671a2100f0a`. Based on the original
@@ -107,4 +111,4 @@ Pinned repository source: `jcguu95/verified-sectorlisp` at
 *Work aided by Muse Spark, Codex, Claude.*
 
 
-The current4,604byte runtime removes Evcon's require15 guard, which the original full-fetch source relation does not require. All other instruction bodies/declarations are unchanged. `evidence/guard-repair-build.json` records exact old/current hashes; `guard-repair-regression.json` records a seeded source counterexample returningNIL after four ticks in the repaired runtime. The prior4,612byte module and proof receipts are preserved. Current decoding and guardless-entry proofs are linked from the [progress tree](../../progtree/interpreter-wasm.md); complete interpreter correctness is *not established*.
+The current shipped module, formal repaired image and browser-embedded artifact have SHA-256 `2fca2f930861acf87e53770812472554bfa756c199e4ef1effc7aa278ac35f37`. Whole-module decoding and canonical initialization are proved, while complete WASM interpreter correctness remains open. The proof exposed the native18 guard mismatch and native28 name-search defect; these are distinct from the impossible BIOS premise in the legacy 8086 theorem.

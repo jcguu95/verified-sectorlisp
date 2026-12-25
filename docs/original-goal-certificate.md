@@ -10,8 +10,8 @@ The required [current used-instruction architectural source review](current-used
 
 Evidence:
 
-- [Exact formal receipt](../evidence/slisp-complete-original-r675-v1-receipt.json) and [closure archive](../evidence/slisp-complete-original-r675-v1-archive.json).
+- [Exact formal receipt](verification-archive.md#historical-records) and [closure archive](verification-archive.md#historical-records).
 - [Independent full root review](../.lake/drafts/sectorlisp-complete-original1454-sealed798imports-full-goal25-root-independent-r1939.json).
-- [Current eighteen-case ledger](../.lake/drafts/original-resource-frontier18-r680.json) and [machine-readable certificate](../evidence/original-goal-certificate.json).
+- [Current eighteen-case ledger](../.lake/drafts/original-resource-frontier18-r680.json) and [machine-readable certificate](verification-archive.md#historical-records).
 
 Main remains **83/118**, the historical pending-module frontier; it is not a percentage of this completed scoped objective.

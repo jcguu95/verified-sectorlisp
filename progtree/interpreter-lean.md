@@ -12,7 +12,7 @@ Implemented and finitely tested. Formal correctness against the evaluation relat
   - [x] Allocation and car-first GC — [allocate](../sLispInterpreter/SlispInterpreter/Core.lean#L79), [copy](../sLispInterpreter/SlispInterpreter/Core.lean#L240), [collect](../sLispInterpreter/SlispInterpreter/Core.lean#L254).
   - [x] READ and PRINT — [readValue](../sLispInterpreter/SlispInterpreter/Core.lean#L175) and [printObject](../sLispInterpreter/SlispInterpreter/Core.lean#L197).
   - [x] Interactive REPL and test API — [repl](../sLispInterpreter/SlispInterpreter/Interactive.lean#L69) and [runFixture](../sLispInterpreter/SlispInterpreter/API.lean#L105).
-- [x] Compare against the original 8086 implementation in finite tests — [validation records](../sLispInterpreter/evidence/README.md).
+- [x] Compare against the original 8086 implementation in finite tests — [validation records](../docs/verification-archive.md#historical-records).
 - [ ] Prove the direct executable conforms to the [formal evaluation/GC/I/O specification](sectorlisp-semantics.md).
   - [ ] Establish a state representation and a finite-execution/resource contract.
   - [ ] Prove recursive evaluation, collection and I/O correspondence.
