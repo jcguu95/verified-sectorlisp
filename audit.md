@@ -3116,3 +3116,55 @@ Remaining recursive PRINT/name/list, READ/Eval/Apply/GC failures, other guards, 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationsMemorySafety SectorLisp.WasmBridge.host_mutations_memory_fault_impossible
   ```
+
+## WASM recursive name failure execution
+
+`NameFailureContext` lifts actual failed imports and abort paths through the constant-value prefixes left by native33. These are composition helpers. `NameFuelFailure.name_recursive_fuel_failure` constructs complete recursive native33 execution for every finite stored non-NUL name when fuel≤name length: exactly the first fuel name characters are emitted, including each CR/LF expansion, before abort1/0. Earlier store updates, ordered output/events and hit observations survive. The exhausted store is computed from actual tick updates; no child run, recursive certificate or future failure store is a concrete-main premise.
+
+`InitializedNameFuelFailure.initialized_builtin_name_fuel_failure` derives the memory representation and native/import bindings for all twelve actual initialized builtin names, including appended LAMBDA, from the decoded module and proved restored constructor. Initial host output/event capacity and absence of configured mutations are explicit; competing host failures and remaining recursive object/list/READ/Eval/Apply/GC paths are separate obligations. The general name theorem also requires the initial stored name, non-NUL bytes, atomic span and memory capacity.
+
+Thirteen finite real-WASM diagnostic cases expose only existing native33 in the export section; all nine non-export sections stay byte-identical. Original initialized LAMBDA is checked at fuel0…7, including the extra NUL tick required for normal return. A separate explicit pre-call memory fixture A-CR-B is checked at fuel0…4; it is not original builtin data. Prefix bytes/events, CR/LF expansion, hits, fuel/steps and unchanged memory/other globals match in every case. These finite cases are separate evidence from the general Lean theorem.
+
+Complete interpreter success-and-failure correctness and original raw-field/metadata/mixed-GC correspondence remain open.
+
+- **`SectorLisp.WasmBridge.BrowserFaultAt.values`** — [source](wasm-interpreter-proof/SectorLispWasm/NameFailureContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFailureContext SectorLisp.WasmBridge.BrowserFaultAt.values
+  ```
+
+- **`SectorLisp.WasmBridge.BrowserFailedExecution.values`** — [source](wasm-interpreter-proof/SectorLispWasm/NameFailureContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFailureContext SectorLisp.WasmBridge.BrowserFailedExecution.values
+  ```
+
+- **`SectorLisp.WasmBridge.AbortPath.failed_execution`** — [source](wasm-interpreter-proof/SectorLispWasm/NameFailureContext.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFailureContext SectorLisp.WasmBridge.AbortPath.failed_execution
+  ```
+
+- **`SectorLisp.WasmBridge.print_exhausted_state`** — [source](wasm-interpreter-proof/SectorLispWasm/NameFuelFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.print_exhausted_state
+  ```
+
+- **`SectorLisp.WasmBridge.name_zero_fuel_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/NameFuelFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.name_zero_fuel_failure
+  ```
+
+- **`SectorLisp.WasmBridge.name_recursive_fuel_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/NameFuelFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.name_recursive_fuel_failure
+  ```
+
+- **`SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedNameFuelFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedNameFuelFailure SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure
+  ```

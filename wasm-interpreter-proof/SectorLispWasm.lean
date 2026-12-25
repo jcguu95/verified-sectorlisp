@@ -436,3 +436,4 @@ import SectorLispWasm.InitializedAddrFailure
 import SectorLispWasm.InitializedEmitFailure
 import SectorLispWasm.InitializedPutFailure
 import SectorLispWasm.HostMutationsMemorySafety
+import SectorLispWasm.InitializedNameFuelFailure

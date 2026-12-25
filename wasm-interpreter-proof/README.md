@@ -638,3 +638,7 @@ The mutual `read_cost`, `object_cost` and `list_cost` proofs cover every finite 
 The invariant explicitly requires ASCII pending and remaining keys (and an ASCII supplied object token). The initial pending byte is zero. This does not establish raw-cache pending ASCII after every evaluator/READ entry: that coherence, projected physical representation, PRINT metadata, source certificate existence, later READ growth and mixed-GC refinement remain open. Complete interpreter correctness is **not established**.
 
 [Source-bound root build and twenty theorem audits](../docs/verification-archive.md#historical-records). Work aided by Muse Spark and Codex.
+
+## Recursive name fuel failure
+
+The complete native33 fuel-exhaustion proof constructs all recursive calls and exact earlier prefix observations for every finite stored non-NUL name. The initialized entry derives memory and runtime bindings for each of the twelve actual builtin spellings. Fuel≤name length and host capacities/no mutations are explicit. [Checked entries and assumptions](../audit.md#wasm-recursive-name-failure-execution). Remaining object/list/READ/Eval/Apply/GC failures and the full interpreter theorem stay open.

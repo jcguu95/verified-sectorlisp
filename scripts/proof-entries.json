@@ -4848,5 +4848,75 @@
     "scope": "Normal admitted writes preserve globals and selected memory length; arbitrary ordered mutation lists and skipped events cannot produce outsideMemory under initial full live-heap capacity. Runtime-wide invariant preservation remains open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationsMemorySafety SectorLisp.WasmBridge.host_mutations_memory_fault_impossible",
     "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-name-failure-context-BrowserFaultAt-values",
+    "title": "BrowserFaultAt.values",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameFailureContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFaultAt.values",
+    "scope": "Real failed-import constant-prefix lifting and conversion of constructed abort paths to the existing failed host observations. General context helpers, not a complete interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFailureContext SectorLisp.WasmBridge.BrowserFaultAt.values",
+    "group": "WASM recursive name failure execution"
+  },
+  {
+    "key": "wasm-name-failure-context-BrowserFailedExecution-values",
+    "title": "BrowserFailedExecution.values",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameFailureContext",
+    "declaration": "SectorLisp.WasmBridge.BrowserFailedExecution.values",
+    "scope": "Real failed-import constant-prefix lifting and conversion of constructed abort paths to the existing failed host observations. General context helpers, not a complete interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFailureContext SectorLisp.WasmBridge.BrowserFailedExecution.values",
+    "group": "WASM recursive name failure execution"
+  },
+  {
+    "key": "wasm-name-failure-context-AbortPath-failed-execution",
+    "title": "AbortPath.failed_execution",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameFailureContext",
+    "declaration": "SectorLisp.WasmBridge.AbortPath.failed_execution",
+    "scope": "Real failed-import constant-prefix lifting and conversion of constructed abort paths to the existing failed host observations. General context helpers, not a complete interpreter theorem.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFailureContext SectorLisp.WasmBridge.AbortPath.failed_execution",
+    "group": "WASM recursive name failure execution"
+  },
+  {
+    "key": "wasm-name-fuel-failure-print-exhausted-state",
+    "title": "print_exhausted_state",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameFuelFailure",
+    "declaration": "SectorLisp.WasmBridge.print_exhausted_state",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.print_exhausted_state",
+    "group": "WASM recursive name failure execution"
+  },
+  {
+    "key": "wasm-name-fuel-failure-name-zero-fuel-failure",
+    "title": "name_zero_fuel_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameFuelFailure",
+    "declaration": "SectorLisp.WasmBridge.name_zero_fuel_failure",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.name_zero_fuel_failure",
+    "group": "WASM recursive name failure execution"
+  },
+  {
+    "key": "wasm-name-fuel-failure-name-recursive-fuel-failure",
+    "title": "name_recursive_fuel_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameFuelFailure",
+    "declaration": "SectorLisp.WasmBridge.name_recursive_fuel_failure",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.name_recursive_fuel_failure",
+    "group": "WASM recursive name failure execution"
+  },
+  {
+    "key": "wasm-initialized-name-fuel-failure-builtin",
+    "title": "initialized_builtin_name_fuel_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedNameFuelFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure",
+    "scope": "Complete native33 fuel exhaustion for all twelve actual initialized builtin names; original decoded memory and restored runtime derived, exact prefix observations and exhausted store. Initial fuel\u2264name length and host capacities/no mutations explicit; full interpreter failure correctness remains open.",
+    "group": "WASM recursive name failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedNameFuelFailure SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure"
   }
 ]
