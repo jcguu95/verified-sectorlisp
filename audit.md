@@ -90,6 +90,18 @@ Specification definitions are labeled as such. Finite tests, a working implement
   lean --run scripts/CheckProof.lean root SectorLisp.X86.AdmittedCompleteOriginalKernelCheck SectorLisp.X86.FixedBinaryResourceCorrectnessCurrentDraft.fixed_binary_eval_from_initial_state
   ```
 
+- **Constructed firmware: fixed_binary_eval_from_initial_state** — [`SectorLisp.X86.FixedBinaryConcreteFirmware.fixed_binary_eval_from_initial_state`](SectorLisp/X86/OriginalMainFirmwareKernelCheck.lean). Construct a complete original Eval machine execution and source refinement using proved firmware transport and both availability interfaces. Initial physical/RAM compatibility, machine representation, recursive invariant and finite resource budget remain explicit. The IRET-only PRINT profile is not an arbitrary physical BIOS claim.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalMainFirmwareKernelCheck SectorLisp.X86.FixedBinaryConcreteFirmware.fixed_binary_eval_from_initial_state
+  ```
+
+- **Constructed firmware: fixed_binary_eval_every_actual_first_return** — [`SectorLisp.X86.FixedBinaryConcreteFirmware.fixed_binary_eval_every_actual_first_return`](SectorLisp/X86/OriginalMainFirmwareKernelCheck.lean). Every actual admitted first-return original Eval execution has the specified result, state frame and BIOS event history under the same explicit finite resources and initialized firmware profile. Generic firmware availability/transport are constructed, not premises.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalMainFirmwareKernelCheck SectorLisp.X86.FixedBinaryConcreteFirmware.fixed_binary_eval_every_actual_first_return
+  ```
+
 ### WASM interpreter proofs
 
 - **Whole shipped WASM module decoding** — [`SectorLisp.WasmBridge.RepairedWholeModule.decoded`](wasm-interpreter-proof/SectorLispWasm/RepairedWholeModule.lean). Decodes the complete current 4,603-byte artifact.
@@ -2039,4 +2051,120 @@ lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalCursorAbi
 
 ```sh
 lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalQueueCallKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalQueueCall.original_queue_call_exists
+```
+
+## Original 8086 constructed firmware and main entries
+
+- **site_action_data** — [`SectorLisp.X86.FirmwareKeyboardActionData.site_action_data`](SectorLisp/X86/KeyboardActionDataKernelCheck.lean). Every AF choice at the same decoded keyboard site retains the same registers, segments, IP, memory and DF; complete status flags are not equated.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardActionDataKernelCheck SectorLisp.X86.FirmwareKeyboardActionData.site_action_data
+```
+
+- **site_data_flags** — [`SectorLisp.X86.FirmwareKeyboardActionData.site_data_flags`](SectorLisp/X86/KeyboardActionDataKernelCheck.lean). Changing status flags while retaining DF preserves every keyboard site data result; the full flags remain in the architecture.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardActionDataKernelCheck SectorLisp.X86.FirmwareKeyboardActionData.site_data_flags
+```
+
+- **site_actions_congr** — [`SectorLisp.X86.FirmwareKeyboardActionData.site_actions_congr`](SectorLisp/X86/KeyboardActionDataKernelCheck.lean). Actual keyboard actions preserve equal observed data from equal incoming data, without an expected endpoint premise.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardActionDataKernelCheck SectorLisp.X86.FirmwareKeyboardActionData.site_actions_congr
+```
+
+- **first_iret_comparison** — [`SectorLisp.X86.FirmwareKeyboardSiteTrace.first_iret_comparison`](SectorLisp/X86/KeyboardSiteTraceKernelCheck.lean). Compare an actual labelled non-IRET path with ANY first-outer-IRET trace and derive equal counts and observed endpoints.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSiteTraceKernelCheck SectorLisp.X86.FirmwareKeyboardSiteTrace.first_iret_comparison
+```
+
+- **phase_site_path** — [`SectorLisp.X86.FirmwareKeyboardPhaseSiteTrace.phase_site_path`](SectorLisp/X86/KeyboardPhaseSiteTraceKernelCheck.lean). Derive labelled actual site paths and code/segment/frame preservation from the existing exact-site phase conditions.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseSiteTraceKernelCheck SectorLisp.X86.FirmwareKeyboardPhaseSiteTrace.phase_site_path
+```
+
+- **body_return_site_path_exists** — [`SectorLisp.X86.FirmwareKeyboardBodySiteTrace.body_return_site_path_exists`](SectorLisp/X86/KeyboardBodySiteTraceKernelCheck.lean). Construct the actual25-step labelled keyboard body with protected bytes, private cursor increment and all prior return/ABI prerequisites.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBodySiteTraceKernelCheck SectorLisp.X86.FirmwareKeyboardBodySiteTrace.body_return_site_path_exists
+```
+
+- **any_body_effects** — [`SectorLisp.X86.FirmwareKeyboardAnyBody.any_body_effects`](SectorLisp/X86/KeyboardAnyBodyKernelCheck.lean). Every actual initialized first-IRET keyboard body is exactly25 steps and preserves protected bytes while advancing the real private cursor by2.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardAnyBodyKernelCheck SectorLisp.X86.FirmwareKeyboardAnyBody.any_body_effects
+```
+
+- **original_any_body_effects** — [`SectorLisp.X86.FirmwareKeyboardAnyBody.original_any_body_effects`](SectorLisp/X86/KeyboardAnyBodyKernelCheck.lean). Original INT vector entry plus ANY actual first-IRET body derives protected-memory and private-cursor effects; no expected endpoint or completed service is assumed.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardAnyBodyKernelCheck SectorLisp.X86.FirmwareKeyboardAnyBody.original_any_body_effects
+```
+
+- **any_keyboard_call** — [`SectorLisp.X86.FirmwareKeyboardAnyCall.any_keyboard_call`](SectorLisp/X86/KeyboardAnyCallKernelCheck.lean). ANY admitted keyboard call under loaded firmware, full RAM queue and DF=false has27 steps and preserves whole-queue compatibility.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardAnyCallKernelCheck SectorLisp.X86.FirmwareKeyboardAnyCall.any_keyboard_call
+```
+
+- **ready_queue_cpu** — [`SectorLisp.X86.FirmwareKeyboardAnyCall.ready_queue_cpu`](SectorLisp/X86/KeyboardAnyCallKernelCheck.lean). Actual CPU steps preserve firmware, whole-queue compatibility and forward DF under the existing outside-interpreter write frame.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardAnyCallKernelCheck SectorLisp.X86.FirmwareKeyboardAnyCall.ready_queue_cpu
+```
+
+- **ready_queue_keyboard** — [`SectorLisp.X86.FirmwareKeyboardAnyCall.ready_queue_keyboard`](SectorLisp/X86/KeyboardAnyCallKernelCheck.lean). ANY admitted keyboard call preserves the same initial physical/RAM/DF compatibility for subsequent calls.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardAnyCallKernelCheck SectorLisp.X86.FirmwareKeyboardAnyCall.ready_queue_keyboard
+```
+
+- **ready_queue_availability** — [`SectorLisp.X86.FirmwareKeyboardAnyCall.ready_queue_availability`](SectorLisp/X86/KeyboardAnyCallKernelCheck.lean). Construct original-main keyboard availability from loaded firmware and whole-queue RAM compatibility.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardAnyCallKernelCheck SectorLisp.X86.FirmwareKeyboardAnyCall.ready_queue_availability
+```
+
+- **teletype_queue** — [`SectorLisp.X86.FirmwareOriginalTransport.teletype_queue`](SectorLisp/X86/OriginalFirmwareTransportKernelCheck.lean). Under the existing IRET-only PRINT profile, ANY admitted teletype call has2 steps and preserves keyboard queue/cursor compatibility. Physical display behavior is not claimed.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalFirmwareTransportKernelCheck SectorLisp.X86.FirmwareOriginalTransport.teletype_queue
+```
+
+- **original_transport** — [`SectorLisp.X86.FirmwareOriginalTransport.original_transport`](SectorLisp/X86/OriginalFirmwareTransportKernelCheck.lean). Construct the full original-main CPU and service transport over the SAME admitted traces, all AF choices and both keyboard/teletype events. Initial keyboard and IRET-only PRINT profiles remain explicit.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalFirmwareTransportKernelCheck SectorLisp.X86.FirmwareOriginalTransport.original_transport
+```
+
+- **original_keyboard_availability** — [`SectorLisp.X86.FirmwareOriginalTransport.original_keyboard_availability`](SectorLisp/X86/OriginalFirmwareTransportKernelCheck.lean). Supply the exact original-main keyboard availability interface from the combined initial physical/RAM firmware compatibility.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalFirmwareTransportKernelCheck SectorLisp.X86.FirmwareOriginalTransport.original_keyboard_availability
+```
+
+- **original_teletype_availability** — [`SectorLisp.X86.FirmwareOriginalTransport.original_teletype_availability`](SectorLisp/X86/OriginalFirmwareTransportKernelCheck.lean). Supply the exact original-main teletype availability interface from the existing IRET-only PRINT profile and valid original request layout.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalFirmwareTransportKernelCheck SectorLisp.X86.FirmwareOriginalTransport.original_teletype_availability
+```
+
+- **fixed_binary_eval_from_initial_state** — [`SectorLisp.X86.FixedBinaryConcreteFirmware.fixed_binary_eval_from_initial_state`](SectorLisp/X86/OriginalMainFirmwareKernelCheck.lean). Construct a complete original Eval machine execution and source refinement using proved firmware transport and both availability interfaces. Initial physical/RAM compatibility, machine representation, recursive invariant and finite resource budget remain explicit. The IRET-only PRINT profile is not an arbitrary physical BIOS claim.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalMainFirmwareKernelCheck SectorLisp.X86.FixedBinaryConcreteFirmware.fixed_binary_eval_from_initial_state
+```
+
+- **fixed_binary_eval_every_actual_first_return** — [`SectorLisp.X86.FixedBinaryConcreteFirmware.fixed_binary_eval_every_actual_first_return`](SectorLisp/X86/OriginalMainFirmwareKernelCheck.lean). Every actual admitted first-return original Eval execution has the specified result, state frame and BIOS event history under the same explicit finite resources and initialized firmware profile. Generic firmware availability/transport are constructed, not premises.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalMainFirmwareKernelCheck SectorLisp.X86.FixedBinaryConcreteFirmware.fixed_binary_eval_every_actual_first_return
+```
+
+- **nonempty_compatible** — [`SectorLisp.X86.FirmwareOriginalInhabited.nonempty_compatible`](SectorLisp/X86/OriginalFirmwareInhabitedKernelCheck.lean). For every processed BIOS key, construct an initial physical memory with the exact fixed interpreter code, keyboard handler, both vectors, IRET-only PRINT profile and a nonempty compatible RAM queue. This verifies firmware-condition nonvacuity; it does not claim an arbitrary Eval resource budget exists.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalFirmwareInhabitedKernelCheck SectorLisp.X86.FirmwareOriginalInhabited.nonempty_compatible
 ```
