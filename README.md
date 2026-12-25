@@ -4,7 +4,7 @@
    We formalize the original 8086 implementation’s Lisp behavior: Eval/Evlis/Evcon/Apply, primitives, car-first garbage collection ([ABC garbage collector](https://justine.lol/sectorlisp2/)), and ordered READ/PRINT effects. The specification records results, state changes and BIOS events. See [concrete evaluation](SectorLisp/AssemblyConcreteEval.lean), [car-first evaluation](SectorLisp/AssemblyCarFirstEval.lean), [READ](SectorLisp/AssemblyRead.lean) and [PRINT](SectorLisp/AssemblyPrint.lean).
 
 2. ✅ **8086 machine execution.** [Progress and code map](progtree/8086-semantics.md)
-   The [8086 model](SectorLisp/Intel8086) describes registers, memory, instruction execution and control flow, including modeled interrupt behavior. The original interpreter and the compiler’s patched runtime are concrete machine code executed within this model. Their correctness connects machine execution to the Sector Lisp specification, under explicit representation, resource and BIOS/RAM assumptions.
+   The [8086 model](SectorLisp/Intel8086) describes registers, memory, instruction execution and control flow, including modeled interrupt behavior. The original interpreter and the compiler’s patched runtime are concrete machine code executed within this model. Instruction and procedure proofs use explicit representation, resource and BIOS/RAM assumptions. The legacy original-interpreter central contract has the firmware defect described below; complete usable correctness is not established.
 
 3. 🚧 **WebAssembly machine and runtime semantics.** [Progress and code map](progtree/wasm-semantics.md)
    We use pinned Iris-Wasm Lean semantics for actual instructions, linear memory, globals, calls and browser host continuations. Our [Wasm proof project](wasm-interpreter-proof) connects selected exact interpreter binary windows to these semantics and proves their execution against the Sector Lisp specification. Whole current shipped-module decoding, validation and deterministic canonical-import/data initialization are connected in Lean. Current reader profiles and full finite READ simulation are proved under explicit representation/resource bounds. Current warm-up and initialized full READ are proved with explicit finite input/resource and host bounds, including first-scan memory growth. Current evaluator/printer/copier profiles and four mutual source-certified simulations are now integrated, including initialized Eval. Actual initialized parsing now supplies the full state for Eval(root,NIL), including the host cache/pending reset, separate source/runtime READ streams and exact combined fuel/steps. Canonical GC outcomes and ordinary application GC certificates are now derived from finite tree/heap invariants; native16 retains full evaluator state. Global child-certificate existence, complete primitive annotations, representation invariants and remaining resource/failure obligations remain open. The full interpreter simulation remains *not established*. The existing [Wasm contract](sLispCompiler/SlispCompiler/Wasm/Contract.lean) and [backend documentation](sLispCompiler/docs/wasm-backend.md) describe the intended observations and instruction subset; they are not a completed formal machine semantics or runtime correctness proof.
@@ -34,13 +34,18 @@ Original READ now derives its own heap shape: every finite Read/ReadObject/ReadL
 
 ### Interpreters
 
-1. ✅ **Original Sector Lisp interpreter, written in 8086, verified in Lean.** [Progress and code map](progtree/interpreter-8086.md)
+1. 🚧 **Original Sector Lisp interpreter, written in 8086, with Lean proof work.** [Progress and code map](progtree/interpreter-8086.md)
 
    We start with the original [Sector Lisp interpreter](https://github.com/jart/sectorlisp), written in [8086 assembly](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S). We pin its source revision and build configuration, then assemble and link it into a 512-byte binary. The exact bytes are represented by `Binary.bytes` in [Binary.lean](SectorLisp/X86/Binary.lean).
 
-   Using our 8086 machine semantics and Sector Lisp semantics, we prove that these instructions evaluate Lisp expressions as specified: **the interpreter returns a pointer to the expected Lisp value in memory, with the specified state changes and ordered input/output events.**
+   We model the exact interpreter bytes and retain instruction, GC, READ and PRINT subproofs. Complete usable interpreter correctness is **not established**: the legacy central theorem requires an impossible global PRINT firmware assumption.
 
-   - ✅ **Correctness proof.** The central theorem is [`runtime_eval_budget_semantic_first_return_refines`](SectorLisp/X86/RuntimeBudgetSemanticFirstReturnRefinement.lean#L17). Under its finite-evaluation, resource, initial-state and BIOS contracts, it establishes a legal execution from the Eval procedure entry to its caller, together with correctness of the result, final state and events. The proofs include GC copying and movement, READ input consumption and PRINT output. They do not establish correctness of the entire boot process or termination for arbitrary input.
+   - 🚧 **Legacy conditional theorem.** [`runtime_eval_budget_semantic_first_return_refines`](SectorLisp/X86/RuntimeBudgetSemanticFirstReturnRefinement.lean) has a global `PrintObservedFirmwareEnvironment` premise. The [counterstate proof](SectorLisp/X86/FirmwareCounterstateKernelCheck.lean) shows this environment has no inhabitant: its supply condition demands successful BIOS handling even for memory with an undecodable handler. The theorem therefore cannot be instantiated for an actual interpreter execution. This is a contract defect, not a kernel inconsistency; the firmware compatibility boundary and the central theorem need repair.
+   - **Verify the counterstate from the repository root:**
+
+     ```sh
+     lake build SectorLisp.X86.FirmwareCounterstateKernelCheck
+     ```
 
 2. ✅ **Our Sector Lisp interpreter, written in Lean.** [Progress and code map](progtree/interpreter-lean.md)
 

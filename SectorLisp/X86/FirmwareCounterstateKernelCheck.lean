@@ -1,10 +1,11 @@
+import SectorLisp.X86.PrintObservedFirmwareEnvironment
 import SectorLisp.X86.RuntimeCode
 import SectorLisp.X86.PrintFirmwareEnvironment
 import SectorLisp.X86.InterruptFrame
 
-namespace SectorLisp.X86.FirmwareCounterstateDraft
+namespace SectorLisp.X86.FirmwareCounterstate
 
-/-- Source-only draft. No compiler/kernel result or firmware contradiction. -/
+/-- Concrete memory satisfying the global PRINT supply preconditions while its BIOS target cannot decode. -/
 def badMemory (address : Address) : Byte :=
   if 31744 ≤ address.toNat ∧ address.toNat < 31744+471 then
     BitVec.ofNat 8 (binaryByte (address.toNat-31744))
@@ -58,7 +59,7 @@ theorem bad_runtime_code : RuntimeCodeLoaded badState := by
     rw [addressNat]
     omega
   unfold badMemory
-  rw [if_pos codeRange,index]
+  rw [ite_eq_left codeRange,index]
   change binaryByte offset % 256=binaryByte offset
   exact Nat.mod_eq_of_lt (binaryByte_lt256 offset)
 
@@ -85,11 +86,11 @@ theorem bad_vector_bytes :
       badMemory (BitVec.ofNat 20 66)=BitVec.ofNat 8 0 ∧
       badMemory (BitVec.ofNat 20 67)=BitVec.ofNat 8 16 := by decide
 
-end SectorLisp.X86.FirmwareCounterstateDraft
+end SectorLisp.X86.FirmwareCounterstate
 
-namespace SectorLisp.X86.FirmwareCounterstateDraft
+namespace SectorLisp.X86.FirmwareCounterstate
 
-/-- Source-only proof candidates below: no compiler/kernel result claimed. -/
+/-- Exact handler and decoder facts used to refute the global supply assumption. -/
 theorem unsupported_fifteen_six :
     ArchitectureCore.decode [15,15,15,15,15,15]=none := by decide
 
@@ -105,7 +106,7 @@ private theorem request_sp : (putCharRequestState badState).regs .sp=BitVec.ofNa
   exact ((put_char_request_frame badState).2.2.2.2.2 .sp (by decide)).trans (by decide)
 
 /-- INT writes only boot-stack32338..32343; actual IVT64..67 remains.
-The simp proof is proposed source, not an observed elaboration result. -/
+The interrupt stack writes preserve the IVT bytes. -/
 theorem bad_interrupt_target (image : Word) :
     (interruptData (putCharRequestState badState) (BitVec.ofNat 8 16) 2 image).segments .cs=
         BitVec.ofNat 16 4096 ∧
@@ -170,7 +171,7 @@ theorem bad_interrupt_target (image : Word) :
     decide
 
 /-- Actual target65536..65541 is outside code/IVT/stack ranges for every
-saved FLAGS image. Exact fetch proof remains compiler-unverified. -/
+saved FLAGS image. The fetch is independent of the saved FLAGS image. -/
 theorem bad_interrupt_fetch (image : Word) :
     fetch (interruptData (putCharRequestState badState) (BitVec.ofNat 8 16) 2 image)=
       [15,15,15,15,15,15] := by
@@ -216,8 +217,7 @@ theorem decode_available_of_finite_iret_b
     obtain ⟨instruction,length,decoded,action⟩ := step
     exact ⟨instruction,length,decoded⟩
 
-/-- Conditional derivation in an uncompiled source draft, not a verified
-firmware-environment inconsistency or main-goal closure claim. -/
+/-- No finite actual handler path can reach the required decoded IRET. -/
 theorem bad_teletype_no_witness (world : BiosWorld) :
     ¬ Nonempty (TeletypeFirmwareWitness (putCharRequestState badState) world) := by
   rintro ⟨witness⟩
@@ -230,26 +230,39 @@ theorem bad_teletype_no_witness (world : BiosWorld) :
   rw [missing] at decoded
   cases decoded
 
-end SectorLisp.X86.FirmwareCounterstateDraft
+end SectorLisp.X86.FirmwareCounterstate
 
-namespace SectorLisp.X86.FirmwareCounterstateDraft
+namespace SectorLisp.X86.FirmwareCounterstate
 
-/-- UNCOMPILED draft corollary. No established inconsistency is claimed. -/
-theorem print_environment_unavailable_draft : ¬ PrintFirmwareEnvironment := by
+/-- The unrestricted global PRINT supply condition is impossible. This diagnoses
+the old interpreter contract; it does not repair its firmware boundary. -/
+theorem print_environment_unavailable : ¬ PrintFirmwareEnvironment := by
   intro environment
   let world : BiosWorld := ⟨[],[]⟩
   obtain ⟨code,ip,cs,ss,lower,upper⟩ := bad_print_entry
   exact bad_teletype_no_witness world
     (environment.teletype badState world code ip cs ss lower upper)
 
-end SectorLisp.X86.FirmwareCounterstateDraft
+end SectorLisp.X86.FirmwareCounterstate
 
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.binaryByte_lt256
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.bad_runtime_code
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.bad_print_entry
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.unsupported_fifteen_six
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.bad_interrupt_target
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.bad_interrupt_fetch
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.decode_available_of_finite_iret_b
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.bad_teletype_no_witness
-#print axioms SectorLisp.X86.FirmwareCounterstateDraft.print_environment_unavailable_draft
+#print axioms SectorLisp.X86.FirmwareCounterstate.binaryByte_lt256
+#print axioms SectorLisp.X86.FirmwareCounterstate.bad_runtime_code
+#print axioms SectorLisp.X86.FirmwareCounterstate.bad_print_entry
+#print axioms SectorLisp.X86.FirmwareCounterstate.unsupported_fifteen_six
+#print axioms SectorLisp.X86.FirmwareCounterstate.bad_interrupt_target
+#print axioms SectorLisp.X86.FirmwareCounterstate.bad_interrupt_fetch
+#print axioms SectorLisp.X86.FirmwareCounterstate.decode_available_of_finite_iret_b
+#print axioms SectorLisp.X86.FirmwareCounterstate.bad_teletype_no_witness
+#print axioms SectorLisp.X86.FirmwareCounterstate.print_environment_unavailable
+
+namespace SectorLisp.X86.FirmwareCounterstate
+
+/-- The public interpreter entry requires this stronger environment, which
+contains the impossible global PRINT supply condition. -/
+theorem print_observed_environment_unavailable : ¬ PrintObservedFirmwareEnvironment := by
+  intro environment
+  exact print_environment_unavailable environment.supply
+
+end SectorLisp.X86.FirmwareCounterstate
+
+#print axioms SectorLisp.X86.FirmwareCounterstate.print_observed_environment_unavailable
