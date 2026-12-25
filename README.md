@@ -30,12 +30,12 @@
 
 ### Interpreters
 
-1. 🚧 **Original Sector Lisp interpreter, written in 8086, with Lean proof work.** [Progress and code map](progtree/interpreter-8086.md)
+1. ✅ **Original Sector Lisp interpreter, written in 8086, with Eval correctness verified in Lean.** [Progress and code map](progtree/interpreter-8086.md)
 
    We start with the original [Sector Lisp interpreter](https://github.com/jart/sectorlisp), written in [8086 assembly](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S). We pin its source revision and build configuration, then assemble and link it into a 512-byte binary. The exact bytes are represented by `Binary.bytes` in [Binary.lean](SectorLisp/X86/Binary.lean).
 
-   - ✅ **Scoped correctness proof.** [`fixed_binary_eval_from_initial_state`](SectorLisp/X86/OriginalMainFirmwareKernelCheck.lean) proves Eval execution, result, state and ordered I/O under explicit initial-state, resource and keyboard/IRET-only PRINT contracts.
-   - 🚧 **Full interpreter correctness.** The legacy theorem has an [impossible firmware assumption](SectorLisp/X86/FirmwareCounterstateKernelCheck.lean); its completion claim is withdrawn. Full unannotated resource/failure coverage and arbitrary physical BIOS correctness remain unproved.
+   - ✅ **Eval correctness — entry theorem here:** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122). The commented entry proves actual Eval execution, the expected result, final state and ordered I/O under explicit source-evaluation/resource, initial-state, valid-data and keyboard/IRET-only PRINT contracts. Its conclusion is proved equivalent to the complete existing theorem.
+     This is an Eval-procedure guarantee, not a boot, resource-exhaustion or physical-display proof. The legacy completion claim remains withdrawn because of its [impossible firmware assumption](SectorLisp/X86/FirmwareCounterstateKernelCheck.lean).
 
 2. ✅ **Our Sector Lisp interpreter, written in Lean.** [Progress and code map](progtree/interpreter-lean.md)
 
