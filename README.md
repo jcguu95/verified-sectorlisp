@@ -15,8 +15,8 @@
 
 1. ✅ **Our Sector Lisp → 8086 compiler, [written in Lean](sLispCompiler), verified in Lean.** [Progress and code map](progtree/compiler-8086.md)
 
-   - ✅ **Correctness of successfully compiled programs.** [`eventBiosCompleteValueCorrect`](sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean#L46).
-   - 🚧 **Compilation success.**
+   - ✅ **Compiler correctness, assuming successful compilation.** [`eventBiosCompleteValueCorrect`](sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean#L46).
+   - 🚧 **Proof that every supported program within capacity limits compiles successfully.**
 
 2. ✅ **Our Sector Lisp → WebAssembly compiler, written in Lean.** [Progress and code map](progtree/compiler-wasm.md)
 
