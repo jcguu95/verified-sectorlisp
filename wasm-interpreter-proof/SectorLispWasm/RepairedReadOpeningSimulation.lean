@@ -19,7 +19,7 @@ theorem read_opening_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : H
   let w1:=hitWorld w 29
   let f:=readObjectFrame env 1
   have childInputs : ReaderInputs env bounds st out cost s1 f m w1 (fuel-1) (steps+1) dynamic := by
-    refine ⟨inputs.state.afterTick positive,inputs.representation,inputs.scanMemory,inputs.scratchCapacity,
+    refine ⟨inputs.state.afterTick positive,inputs.representation,inputs.scanMemory,
       inputs.limits,inputs.heapSpace,inputs.atomSpace,inputs.queueBound,?_,rfl,?_,inputs.valid,?_,?_,?_⟩
     · have enough:=inputs.enough; omega
     · simpa only [ScanInput,w1,hitWorld] using inputs.input

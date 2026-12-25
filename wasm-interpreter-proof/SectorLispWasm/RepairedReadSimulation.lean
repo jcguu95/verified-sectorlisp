@@ -24,7 +24,6 @@ structure ReaderInputs (env : ReadRuntime) (bounds : ScanBounds)
     (extendedByte st.pending) (BitVec.ofNat 32 bounds.scratch) s m
   representation : ReaderMemory env st dynamic m
   scanMemory : ScanMemory bounds m
-  scratchCapacity : bounds.scratch≤lengthMem m
   limits : ReadLimits env bounds
   heapSpace : out.eval.data.next≤env.heapLimit
   atomSpace : out.finish≤env.atomLimit

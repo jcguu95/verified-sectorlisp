@@ -242,3 +242,4 @@ import SectorLispWasm.RepairedData
 import SectorLispWasm.RepairedInternModule
 
 import SectorLispWasm.RepairedReaderModule
+import SectorLispWasm.RepairedColdRead

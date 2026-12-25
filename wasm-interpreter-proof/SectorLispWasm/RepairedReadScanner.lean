@@ -1,3 +1,4 @@
+import SectorLispWasm.ColdScanRefinement
 import SectorLispWasm.RepairedReadRuntime
 import SectorLispWasm.RepairedReadObjectRefinement
 import SectorLispWasm.ScanNames
@@ -20,7 +21,6 @@ theorem read_scan_refines (env : ReadRuntime) (bounds : ScanBounds) (b : HostBin
     (state : ReadRuntimeState env st.eval.data.next fuel st.finish steps
       (BitVec.ofNat 32 st.eval.cache.toNat) (extendedByte st.pending) (BitVec.ofNat 32 bounds.scratch) s m)
     (memory : ReaderMemory env st dynamic m) (scanMemory : ScanMemory bounds m)
-    (scratchCapacity : bounds.scratch≤lengthMem m)
     (budget : st.eval.world.keys.length≤bounds.maxToken) (enough : st.eval.world.keys.length≤fuel)
     (instanceEq : caller.inst=env.inst) (input : ScanInput w st.eval.world.keys)
     (valid : ∀ key∈st.eval.world.keys, key.scan=0 ∧ key.ascii.toNat≤127) (noMutations : w.mutations=[])
@@ -45,9 +45,9 @@ theorem read_scan_refines (env : ReadRuntime) (bounds : ScanBounds) (b : HostBin
       w'.events=w.events++(AssemblyReader.scanEvents browserReaderContext st result).map projectedReaderEvent ∧
       w'.mutations=w.mutations ∧ lengthMem m≤lengthMem m' ∧ ScanStoreFrame s s' ∧ ScanPreserves m m' st.finish := by
   obtain ⟨actions,s',m',w',run,scanState,scanMemory',token,effects,input',position,frame,storeFrame,growth⟩:=
-    scan_refines env.toScanRuntime bounds b st.eval.data.next st.pending [] st.eval.world.keys result source
+    ColdScanner.scan_refines env.toScanRuntime bounds b st.eval.data.next st.pending [] st.eval.world.keys result source
       s caller m w fuel steps (BitVec.ofNat 32 st.eval.cache.toNat) state.toScanRuntimeState scanMemory
-      (TokenStored.empty m bounds.scratch scratchCapacity)
+      (ColdScanner.TokenStored.empty m bounds.scratch)
       (by simpa only [List.length_nil,Nat.zero_add] using budget) enough instanceEq input valid noMutations outRoom eventRoom
   have state':=state.afterScan scanState storeFrame
   have memory':=memory.memory.afterScan frame growth frontier table heapBelow

@@ -140,7 +140,7 @@ theorem initial_reader (options : BrowserWarmup.Options) :
 /-- Every finite original READ derivation supplies the cost for actual native31
 with current closures, raw pending reset, complete names and exact I/O/state.
 The uniform represented resource contract remains explicit. This does NOT prove
-that browser warm-up supplies that contract or the cold scratch-growth case. -/
+that browser warm-up supplies all source/host/resource contracts. -/
 theorem shipped_read (options : BrowserWarmup.Options) (bounds : ScanBounds) (b : HostBindings)
     {st out : AssemblyReader.ReaderState} {value : Ptr} {events : List X86.BiosEvent}
     (source : AssemblyReader.Read browserReaderContext (readRawState st) out value events) :

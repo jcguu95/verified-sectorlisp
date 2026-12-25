@@ -17,7 +17,6 @@ theorem read_list_cons_prefix (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
     (state : ReadRuntimeState env st.eval.data.next fuel st.finish steps
       (BitVec.ofNat 32 st.eval.cache.toNat) (extendedByte st.pending) (BitVec.ofNat 32 bounds.scratch) s m)
     (memory : ReaderMemory env st dynamic m) (scanMemory : ScanMemory bounds m)
-    (scratchCapacity : bounds.scratch≤lengthMem m)
     (budget : st.eval.world.keys.length≤bounds.maxToken) (enough : st.eval.world.keys.length+1≤fuel)
     (instanceEq : caller.inst=env.inst) (input : ScanInput w st.eval.world.keys)
     (valid : ∀ key∈st.eval.world.keys, key.scan=0 ∧ key.ascii.toNat≤127) (noMutations : w.mutations=[])
@@ -44,7 +43,7 @@ theorem read_list_cons_prefix (env : ReadRuntime) (bounds : ScanBounds) (b : Hos
       w'.mutations=w.mutations ∧ lengthMem m≤lengthMem m' ∧ ReaderStoreFrame s s' ∧ ScanPreserves m m' st.finish := by
   obtain ⟨prefixActions,s',m',w',prefixRun,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations,growth,globalsFrame,bytesFrame⟩:=
     read_list_scan_prefix env bounds b st result source s caller m w fuel steps dynamic state memory scanMemory
-      scratchCapacity budget enough instanceEq input valid noMutations outRoom eventRoom frontier table heapBelow
+      budget enough instanceEq input valid noMutations outRoom eventRoom frontier table heapBelow
   let f:=readScannedListFrame env (BitVec.ofNat 32 result.token.length)
   have saved : f.locs[0]?=some (.int32 (BitVec.ofNat 32 result.token.length)) := by
     simpa only [f,readScannedListFrame,setLocalFrame] using

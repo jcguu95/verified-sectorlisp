@@ -45,7 +45,7 @@ theorem read_cons_simulation (env : ReadRuntime) (bounds : ScanBounds) (b : Host
   obtain ⟨prefixActions,sScan,mScan,wScan,prefixRun,scanState,scanMemory,scanPages,stored,nonzero,
       scanInput,position,output,events,mutations,scanGrowth,prefixGlobals,prefixBytes⟩:=
     read_list_cons_prefix env bounds b st result parsed closing lengthFits s caller m w fuel steps dynamic
-      inputs.state inputs.representation inputs.scanMemory inputs.scratchCapacity inputs.queueBound enough
+      inputs.state inputs.representation inputs.scanMemory inputs.queueBound enough
       inputs.instanceEq inputs.input inputs.valid inputs.noMutations inputs.outputRoom inputs.eventRoom frontier table heapBelow
   have prefixFrame:=browser_run_reader_frame prefixRun
   have scanEffects : ScanEffects w wScan (st.eval.world.keys.take result.consumed) := by
