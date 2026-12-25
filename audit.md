@@ -2600,3 +2600,37 @@ The finite carried-source main entry is `source_program`. It constructs actual R
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceCorrectness SectorLisp.WasmBridge.RecordConcrete.parsed_source_eval_simulation
   ```
+
+### WASM abort and failed require execution
+
+The actual require5 failure reaches abort4 through Core machine instructions; the pending host call has no normal resumption. These results complement the finite successful-source main theorem. The current host relation models normal replies, not JavaScript exception objects or the mutated output/event arrays after a limit exception. Interpreter-wide failure triggering and exception observations remain open.
+
+- **browser failure step impossible** — [`SectorLisp.WasmBridge.browser_failure_step_impossible`](wasm-interpreter-proof/SectorLispWasm/HostFailure.lean). At an actual pending host value, the exact browserReply returning none excludes both Core reduction and normal host resumption. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFailure SectorLisp.WasmBridge.browser_failure_step_impossible
+  ```
+
+- **browser run terminal** — [`SectorLisp.WasmBridge.browser_run_terminal`](wasm-interpreter-proof/SectorLispWasm/HostFailure.lean). A configuration with no BrowserStep has only the empty BrowserRun back to itself. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFailure SectorLisp.WasmBridge.browser_run_terminal
+  ```
+
+- **browser abort terminal** — [`SectorLisp.WasmBridge.browser_abort_terminal`](wasm-interpreter-proof/SectorLispWasm/HostFailure.lean). Abort import4, with its actual reason/detail and arbitrary real caller context, has no normal continuation. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFailure SectorLisp.WasmBridge.browser_abort_terminal
+  ```
+
+- **require zero body** — [`SectorLisp.WasmBridge.require_zero_body`](wasm-interpreter-proof/SectorLispWasm/RequireFailure.lean). Executes the actual decoded require body with zero condition through both argument reads and native host dispatch, retaining reason/detail and the pending unreachable continuation. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RequireFailure SectorLisp.WasmBridge.require_zero_body
+  ```
+
+- **require zero call terminal** — [`SectorLisp.WasmBridge.require_zero_call_terminal`](wasm-interpreter-proof/SectorLispWasm/RequireFailure.lean). Executes the complete actual native require5 call with zero condition to abort4, then proves every continuation is empty and ends in that same configuration. Concrete native/host bindings are explicit; no future run or post-state is a premise. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RequireFailure SectorLisp.WasmBridge.require_zero_call_terminal
+  ```
