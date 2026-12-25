@@ -3088,5 +3088,65 @@
     "scope": "Actual shipped outer READ and all18 original mixed-order named Eval(root,NIL) derive post-heap validity, a live result, atom widths and a finite represented tree. Final name-space bound and existing exact named source derivation are explicit; source annotation/certificate existence and machine correctness remain open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMixedParsedInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_source_invariants",
     "group": "WASM original mixed-order source heap invariants"
+  },
+  {
+    "key": "keyboard-protected-main-site_memory",
+    "title": "site_memory",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardProtectedMemoryKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardProtectedMemory.site_memory",
+    "scope": "Every actual non-IRET instruction preserves addresses outside the full boot write interval and three private scratch words, for all AF choices. Both firmware images, IVT and input RAM are covered; actual loaded code and private-store segment conditions are explicit.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardProtectedMemoryKernelCheck SectorLisp.X86.FirmwareKeyboardProtectedMemory.site_memory",
+    "group": "Original 8086 protected memory and guarded keyboard availability"
+  },
+  {
+    "key": "keyboard-protected-main-phase_protected",
+    "title": "phase_protected",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardPhaseProtectedMemoryKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardPhaseProtected.phase_protected",
+    "scope": "Every finite exact-site actual phase composes protected-byte preservation with code/segment preservation and a path with no earlier IRET.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseProtectedMemoryKernelCheck SectorLisp.X86.FirmwareKeyboardPhaseProtected.phase_protected",
+    "group": "Original 8086 protected memory and guarded keyboard availability"
+  },
+  {
+    "key": "keyboard-protected-main-body_return_protected_exists",
+    "title": "body_return_protected_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardBodyProtectedFrameKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardBodyProtectedFrame.body_return_protected_exists",
+    "scope": "Construct all25 actual handler instructions, input-word result, saved return frame, register preservation and protected bytes. No completed body or desired RAM output is assumed.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBodyProtectedFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBodyProtectedFrame.body_return_protected_exists",
+    "group": "Original 8086 protected memory and guarded keyboard availability"
+  },
+  {
+    "key": "keyboard-protected-main-original_protected_abi_exists",
+    "title": "original_protected_abi_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardOriginalProtectedAbiKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardOriginalProtectedAbi.original_protected_abi_exists",
+    "scope": "Original INT plus constructed25-step body derives the independent full keyboard ABI, call-entry input word and protected memory under loaded vector/handler, original layout/segments and a valid saved flag image.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalProtectedAbiKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalProtectedAbi.original_protected_abi_exists",
+    "group": "Original 8086 protected memory and guarded keyboard availability"
+  },
+  {
+    "key": "keyboard-protected-main-original_witness_exists",
+    "title": "original_witness_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardOriginalAvailabilityKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_witness_exists",
+    "scope": "Construct the exact original-main guarded keyboard witness from actual body, ABI, service and protected memory. Initial queue-head RAM compatibility and loaded firmware are explicit. Canonical FLAGS is an allowed model witness, not a physical reserved-bit assertion.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalAvailabilityKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_witness_exists",
+    "group": "Original 8086 protected memory and guarded keyboard availability"
+  },
+  {
+    "key": "keyboard-protected-main-original_keyboard_availability",
+    "title": "original_keyboard_availability",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardOriginalAvailabilityKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_keyboard_availability",
+    "scope": "Derive the exact guarded keyboard availability interface from loaded vector/handler and current queue-head RAM compatibility. Global CPU/service transport, following queue entries and complete original main correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalAvailabilityKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_keyboard_availability",
+    "group": "Original 8086 protected memory and guarded keyboard availability"
   }
 ]

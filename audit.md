@@ -1956,3 +1956,43 @@ These are original mixed-order source invariants. They do not establish machine 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMixedParsedInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_source_invariants
   ```
+
+## Original 8086 protected memory and guarded keyboard availability
+
+These constructed firmware results supply the existing guarded keyboard interface. Initial RAM/queue compatibility remains explicit; global compatibility transport and complete usable original interpreter correctness are not established.
+
+- **site_memory** — [`SectorLisp.X86.FirmwareKeyboardProtectedMemory.site_memory`](SectorLisp/X86/KeyboardProtectedMemoryKernelCheck.lean). Every actual non-IRET instruction preserves addresses outside the full boot write interval and three private scratch words, for all AF choices. Both firmware images, IVT and input RAM are covered; actual loaded code and private-store segment conditions are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardProtectedMemoryKernelCheck SectorLisp.X86.FirmwareKeyboardProtectedMemory.site_memory
+  ```
+
+- **phase_protected** — [`SectorLisp.X86.FirmwareKeyboardPhaseProtected.phase_protected`](SectorLisp/X86/KeyboardPhaseProtectedMemoryKernelCheck.lean). Every finite exact-site actual phase composes protected-byte preservation with code/segment preservation and a path with no earlier IRET.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseProtectedMemoryKernelCheck SectorLisp.X86.FirmwareKeyboardPhaseProtected.phase_protected
+  ```
+
+- **body_return_protected_exists** — [`SectorLisp.X86.FirmwareKeyboardBodyProtectedFrame.body_return_protected_exists`](SectorLisp/X86/KeyboardBodyProtectedFrameKernelCheck.lean). Construct all25 actual handler instructions, input-word result, saved return frame, register preservation and protected bytes. No completed body or desired RAM output is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBodyProtectedFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBodyProtectedFrame.body_return_protected_exists
+  ```
+
+- **original_protected_abi_exists** — [`SectorLisp.X86.FirmwareKeyboardOriginalProtectedAbi.original_protected_abi_exists`](SectorLisp/X86/KeyboardOriginalProtectedAbiKernelCheck.lean). Original INT plus constructed25-step body derives the independent full keyboard ABI, call-entry input word and protected memory under loaded vector/handler, original layout/segments and a valid saved flag image.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalProtectedAbiKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalProtectedAbi.original_protected_abi_exists
+  ```
+
+- **original_witness_exists** — [`SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_witness_exists`](SectorLisp/X86/KeyboardOriginalAvailabilityKernelCheck.lean). Construct the exact original-main guarded keyboard witness from actual body, ABI, service and protected memory. Initial queue-head RAM compatibility and loaded firmware are explicit. Canonical FLAGS is an allowed model witness, not a physical reserved-bit assertion.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalAvailabilityKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_witness_exists
+  ```
+
+- **original_keyboard_availability** — [`SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_keyboard_availability`](SectorLisp/X86/KeyboardOriginalAvailabilityKernelCheck.lean). Derive the exact guarded keyboard availability interface from loaded vector/handler and current queue-head RAM compatibility. Global CPU/service transport, following queue entries and complete original main correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalAvailabilityKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_keyboard_availability
+  ```
