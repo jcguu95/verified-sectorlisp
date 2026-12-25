@@ -356,3 +356,5 @@ import SectorLispWasm.CollectSourcePeakBudget
 import SectorLispWasm.RepairedCollectorPeakSimulation
 import SectorLispWasm.CollectorPeakSimulation
 import SectorLispWasm.RepairedApplicationPeakCertificate
+import SectorLispWasm.InternAtomicView
+import SectorLispWasm.RepairedReadAtomicView

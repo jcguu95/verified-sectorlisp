@@ -16,10 +16,13 @@ theorem ReadMemory.afterCollector {env : ReadRuntime} {heap out : Heap} {count n
     (frontier : finish≤65536) : ReadMemory env out next finish dynamic m' := by
   have table : 32768+4*env.builtins.length≤65536 := by rw [env.builtinCount]; omega
   refine ⟨memory.builtinNames.afterScan frame (by simpa only [Nat.zero_add] using table) ?_,memory.dynamicNames.afterScan frame frontier,
-    memory.builtinBefore,stored,Nat.le_trans memory.atomMemory growth,?_⟩
+    memory.builtinBefore,stored,Nat.le_trans memory.atomMemory growth,?_,?_⟩
   · intro j offset name found
     exact Nat.lt_of_lt_of_le (memory.builtinBefore j offset name found) frontier
   · intro index before; unfold cellAddress at covers ⊢; omega
+  · intro address afterEnd below
+    rw [frame address (by omega)]
+    exact memory.atomTail address afterEnd below
 
 /-- Actual CollectedState supplies domain/width/address/capacity from the returned
 fresh heap and finite physical memory. Child pointer encoding is an explicit SOURCE
