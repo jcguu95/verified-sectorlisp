@@ -18,6 +18,8 @@ This tree records the current machine/runtime connection. [The interpreter tree]
 
 - [x] Construct the permitted failed memory.grow path through complete ensure7 and current restored initialization — [InitializedEnsureFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedEnsureFailure.lean). Successful growth can coexist in the existing semantics; no deterministic-growth claim is made.
 
+- [x] Retain output/event appends and earlier mutation writes at actual pending host failures, preserve all normal replies and prove absence of normal continuation — [HostFaultModel](../wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean), [HostFaultExecution](../wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean). This extends the existing BrowserRun host observations rather than supplying exception return values.
+
 ## Remaining full-scope connection
 
 - [ ] Connect all interpreter failure triggers and exact failed host observations to this same machine semantics.

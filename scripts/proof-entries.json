@@ -4298,5 +4298,125 @@
     "scope": "Constructs a permitted failing growth-arm execution with exact code18/end detail; does not assert growth must fail.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedEnsureFailure SectorLisp.WasmBridge.initialized_ensure_growth_failure",
     "group": "WASM memory-growth failure"
+  },
+  {
+    "key": "wasm-host-fault-host-mutation-normal-projection",
+    "title": "host_mutation_normal_projection",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultModel",
+    "declaration": "SectorLisp.WasmBridge.host_mutation_normal_projection",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.host_mutation_normal_projection",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-host-mutations-normal-projection",
+    "title": "host_mutations_normal_projection",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultModel",
+    "declaration": "SectorLisp.WasmBridge.host_mutations_normal_projection",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.host_mutations_normal_projection",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-browser-outcome-normal-projection",
+    "title": "browser_outcome_normal_projection",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultModel",
+    "declaration": "SectorLisp.WasmBridge.browser_outcome_normal_projection",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.browser_outcome_normal_projection",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-browser-output-limit-observation",
+    "title": "browser_output_limit_observation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultModel",
+    "declaration": "SectorLisp.WasmBridge.browser_output_limit_observation",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.browser_output_limit_observation",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-browser-event-limit-observation",
+    "title": "browser_event_limit_observation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultModel",
+    "declaration": "SectorLisp.WasmBridge.browser_event_limit_observation",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.browser_event_limit_observation",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-browser-mutation-fault-observation",
+    "title": "browser_mutation_fault_observation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultModel",
+    "declaration": "SectorLisp.WasmBridge.browser_mutation_fault_observation",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.browser_mutation_fault_observation",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-browser-fault-no-normal-reply",
+    "title": "browser_fault_no_normal_reply",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultExecution",
+    "declaration": "SectorLisp.WasmBridge.browser_fault_no_normal_reply",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.browser_fault_no_normal_reply",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-browser-fault-pending-terminal",
+    "title": "browser_fault_pending_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultExecution",
+    "declaration": "SectorLisp.WasmBridge.browser_fault_pending_terminal",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.browser_fault_pending_terminal",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-write-limit-failed-execution",
+    "title": "write_limit_failed_execution",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultExecution",
+    "declaration": "SectorLisp.WasmBridge.write_limit_failed_execution",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.write_limit_failed_execution",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-event-mutation-failure-execution",
+    "title": "event_mutation_failure_execution",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultExecution",
+    "declaration": "SectorLisp.WasmBridge.event_mutation_failure_execution",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.event_mutation_failure_execution",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-event-limit-after-write-execution",
+    "title": "event_limit_after_write_execution",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultExecution",
+    "declaration": "SectorLisp.WasmBridge.event_limit_after_write_execution",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.event_limit_after_write_execution",
+    "group": "WASM failed host observations"
+  },
+  {
+    "key": "wasm-host-fault-event-memory-failure-execution",
+    "title": "event_memory_failure_execution",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFaultExecution",
+    "declaration": "SectorLisp.WasmBridge.event_memory_failure_execution",
+    "scope": "Extends admitted browser host observations with exception state; existing normal replies preserved. Full JS-language correspondence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.event_memory_failure_execution",
+    "group": "WASM failed host observations"
   }
 ]
