@@ -2,7 +2,7 @@
 
 [All progress trees](README.md) · [Project README](../README.md)
 
-Complete usable interpreter refinement is not established. The legacy central theorem assumes an impossible global PRINT firmware environment; its conditional proof cannot establish an actual interpreter execution. The original implementation is [jart/sectorlisp](https://github.com/jart/sectorlisp).
+Full unannotated resource/failure coverage and arbitrary physical BIOS refinement are not established. The legacy central theorem assumes an impossible global PRINT firmware environment and remains withdrawn. A separate resource-bounded entry now constructs firmware transport and availability for an explicit initialized keyboard and IRET-only PRINT profile. The original implementation is [jart/sectorlisp](https://github.com/jart/sectorlisp).
 
 - [x] Fix the concrete implementation being proved.
   - [x] Pin the [original assembly source](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S) and build configuration.
@@ -27,3 +27,13 @@ The kernel-checked [firmware counterstate](../SectorLisp/X86/FirmwareCounterstat
 A separate [scoped original-interpreter entry](../SectorLisp/X86/AdmittedCompleteOriginalKernelCheck.lean) uses explicit BIOS compatibility, guarded availability, initial representation and finite resource hypotheses. Its current source build passed on remote host with Lean 4.35.0-rc3. This conditional result does not establish a concrete physical-firmware instance or complete usable correctness.
 
 The counterstate and separate scoped entry commands are listed in [audit.md](../audit.md#original-8086-interpreter-proofs).
+
+- [x] Construct the guarded original firmware profile and its main entries.
+  - [x] Compare the actual25-step keyboard body with ANY first-outer-IRET path, retaining all AF choices — [first_iret_comparison](../SectorLisp/X86/KeyboardSiteTraceKernelCheck.lean) and [original_any_body_effects](../SectorLisp/X86/KeyboardAnyBodyKernelCheck.lean).
+  - [x] Preserve the whole remaining RAM queue and private cursor across every admitted keyboard call — [any_keyboard_call](../SectorLisp/X86/KeyboardAnyCallKernelCheck.lean).
+  - [x] Construct CPU/service transport over the SAME admitted traces, with the existing IRET-only PRINT profile — [original_transport](../SectorLisp/X86/OriginalFirmwareTransportKernelCheck.lean).
+  - [x] Construct both guarded keyboard and teletype availability interfaces — [availability](../SectorLisp/X86/OriginalFirmwareTransportKernelCheck.lean).
+  - [x] Construct fixed interpreter code and the initialized profile with a nonempty compatible queue — [nonempty_compatible](../SectorLisp/X86/OriginalFirmwareInhabitedKernelCheck.lean). This checks firmware nonvacuity, not arbitrary Eval budget existence.
+  - [x] Instantiate the fixed-binary Eval execution and every-actual-first-return theorems — [main entries](../SectorLisp/X86/OriginalMainFirmwareKernelCheck.lean).
+
+These new entries retain explicit initial physical/RAM compatibility, machine representation, recursive invariant and finite resource budget. They do not use the impossible global PRINT environment, assert arbitrary physical BIOS behavior or establish unannotated resource/failure coverage. Verify the exact commands in [audit.md](../audit.md#original-8086-constructed-firmware-and-main-entries).
