@@ -56,7 +56,6 @@
    - ✅ **Finite validation.** All 780 sealed runtime cases and 733 direct-text cases pass, covering all 40 declared runtime rule families. Additional host/resource, packaged Worker and UI logic tests pass. These are finite tests, not a formal correctness proof.
    - ✅ **Chrome interaction check.** Four advanced examples, Canvas drawing pass in headless Chrome with the demo HTML loaded in memory.
    - ✅ **GitHub Pages deployment.** The updated demo is published at [GitHub Pages](https://jcguu95.github.io/verified-sectorlisp/), with a successful deployment workflow.
-   - 🚧 **Browser compatibility.** Firefox and direct file-loading behavior remain pending verification.
    - 🚧 **Formal interpreter correctness proof.** Correctness against the Sector Lisp specification is *not established*.
 
 *Work aided by Muse Spark, Codex, Claude.*
