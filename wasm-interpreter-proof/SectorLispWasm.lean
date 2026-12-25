@@ -412,3 +412,4 @@ import SectorLispWasm.RepairedRecordEvalAtomWidth
 import SectorLispWasm.RepairedMixedGcHeapInvariant
 import SectorLispWasm.RepairedRecordMixedEvalHeapInvariant
 import SectorLispWasm.RepairedRecordMixedParsedInvariant
+import SectorLispWasm.RepairedRecordWordEncoding

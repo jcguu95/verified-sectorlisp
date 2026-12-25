@@ -3408,5 +3408,65 @@
     "scope": "For every processed BIOS key, construct an initial physical memory with the exact fixed interpreter code, keyboard handler, both vectors, IRET-only PRINT profile and a nonempty compatible RAM queue. This verifies firmware-condition nonvacuity; it does not claim an arbitrary Eval resource budget exists.",
     "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalFirmwareInhabitedKernelCheck SectorLisp.X86.FirmwareOriginalInhabited.nonempty_compatible",
     "group": "Original 8086 constructed firmware and main entries"
+  },
+  {
+    "key": "wasm-word-live_pointer_encodable",
+    "title": "live_pointer_encodable",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordWordEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.live_pointer_encodable",
+    "scope": "Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.live_pointer_encodable",
+    "group": "WASM derived word encodings"
+  },
+  {
+    "key": "wasm-word-heap_fields_encodable",
+    "title": "heap_fields_encodable",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordWordEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.heap_fields_encodable",
+    "scope": "Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.heap_fields_encodable",
+    "group": "WASM derived word encodings"
+  },
+  {
+    "key": "wasm-word-fetch_fields_encodable",
+    "title": "fetch_fields_encodable",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordWordEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.fetch_fields_encodable",
+    "scope": "Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.fetch_fields_encodable",
+    "group": "WASM derived word encodings"
+  },
+  {
+    "key": "wasm-word-record_parsed_word_encodings",
+    "title": "record_parsed_word_encodings",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordWordEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_word_encodings",
+    "scope": "Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_word_encodings",
+    "group": "WASM derived word encodings"
+  },
+  {
+    "key": "wasm-word-scan_memory_heap_fits",
+    "title": "scan_memory_heap_fits",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordWordEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.scan_memory_heap_fits",
+    "scope": "Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.scan_memory_heap_fits",
+    "group": "WASM derived word encodings"
+  },
+  {
+    "key": "wasm-word-record_parsed_result_word",
+    "title": "record_parsed_result_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordWordEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_result_word",
+    "scope": "Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_result_word",
+    "group": "WASM derived word encodings"
   }
 ]
