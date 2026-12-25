@@ -73,7 +73,7 @@ Complete current READ now derives every atom-region byte from the original order
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **188 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **197 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 
@@ -90,3 +90,5 @@ The actual shipped initial state now establishes the corrected record-field inva
 The slim native regression suite passed all 256 differential checks and its layout/capacity boundary tests on remote host (Lean 4.35.0-rc3). Its tested compiler/runtime and test sources are unchanged by these proof-only updates. These tests are separate from the Lean correctness claims above.
 
 Actual original IP12→28 now loads the input segment, reads its RAM word, restores private DS and commits the key/cursor with the same stack depth: [input pipeline](audit.md#original-keyboard-input-pipeline). Corrected NIL, symbol and QUOTE calls now return the full shared recursive contract: [recursive base calls](audit.md#corrected-recursive-contract-and-base-calls). The remaining recursive constructors, per-node certificates and full firmware ABI/availability are still open.
+
+Corrected recursive machine composition now covers COND, Evlis cons and both Evcon choices, including saved tails, current-state refetch, actual allocation and original returns: [recursive branches](audit.md#corrected-recursive-machine-branches). Child contracts and source capacity bounds are explicit; the complete mutual theorem and certificate existence remain open.
