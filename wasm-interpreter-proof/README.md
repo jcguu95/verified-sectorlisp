@@ -1,6 +1,6 @@
 # Sector Lisp Wasm interpreter proof
 
-Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization supply READ/Eval machine state. The same initialized memory now supplies all twelve builtin names and pointer-table entries, initial ReadMemory and ASCII initial-name lookup compatibility with the original records plus LAMBDA. Initial source atomic fields, every-node source metadata, higher mutual evaluator/collector/printer profiles, separate browser warm-up and original-scope source certificate/GC obligations still prevent the final interpreter theorem. Complete interpreter correctness is not established. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/initial-memory-support-proof.json).
+Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization supply READ/Eval machine state. The same initialized memory now supplies all twelve builtin names and pointer-table entries, initial ReadMemory and ASCII initial-name lookup compatibility with the original records plus LAMBDA. The concrete initial protected atomic domain now supplies source EvalMemory and its READ preservation bound. Full evaluator/printer/copier profiles and their actual entry states are now derived from the same allocation. Every-node source metadata, shared execution invariants, separate browser warm-up and original-scope source certificate/GC obligations still prevent the final interpreter theorem. Complete interpreter correctness is not established. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/initial-source-support-proof.json).
 
 
 Current shipped interpreter: **4,604 bytes**, SHA-256 `0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`. `EvconRepairBinary.lean` represents these bytes and kernel-connects33 function/declaration windows. `Binary.lean` and the historical milestones below retain the earlier4,612byte module; its bytes are preserved at `evidence/legacy-interpreter-4612.wasm`. The source-incompatible Evcon require15 was removed; no other function body or memory/data/table declaration changed.
@@ -578,3 +578,23 @@ Root integration: 2,579 jobs / 1,522 owned declaration axiom audits; 26 new theo
 The initial source atomic map, every-node metadata/certificates, native36/browser warm-up, higher shared mutual profiles, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is **not established**.
 
 Verification uses the existing pinned Iris-Wasm model and Lean 4.36.0 on remote host. Interactive edits use one private Lean language server; the final root is compiled separately. [Source-bound build and axiom receipt](evidence/initial-memory-support-proof.json). Work aided by Muse Spark and Codex.
+
+## Original initial atomic fields
+
+`InitialSource.bytes` uses the original 471-byte runtime prefix and appended LAMBDA independently of Wasm memory. It equals the actual initialized data. Every protected halfword load agrees with this source image.
+
+At an empty original heap, representable pointer fields are atoms. `atomic_fields_iff` characterizes all offsets below frontier478 whose two source halfwords have such representations; `atomic_fields_complete` proves every protected physical read with original empty-heap pointer bounds belongs to this domain. The definition does not select only builtin examples. `builtin_domain` additionally certifies all twelve builtin offsets.
+
+`eval_memory` derives the empty source heap and all defined atomic field loads, while `reader_atomic_below` establishes the existing READ byte-frame precondition. `initial_representation` combines these with actual initialized READ state and memory. It does not equate the original32-record reader list with the runtime12-record table or supply every-node metadata/certificates. Native36 warm-up, higher runtime profiles, mixed-GC refinement and full interpreter correctness remain open.
+
+[Source-bound root build and ten theorem audits](evidence/initial-source-support-proof.json). Work aided by Muse Spark and Codex.
+
+## Full evaluator, printer and copier profiles
+
+`InitialProfiles.evaluator` derives all evaluator helper closures from the same allocated module, including repaired Evcon18. `printer` supplies mutually recursive object34/list35 and their field/decoder/output helpers. `copier` supplies copy15/alloc12/tick6 and the declared 2048-page capacity, with its finite address/page bounds proved.
+
+`printer_bindings` and `copyProfile` establish all shared templates/closures/indices required by existing simulations. `collector_binding` supplies the actual collect16 body and six locals. `evaluator_state` reads the immutable initial0 and dynamic11 globals from the actual initialized store; `printer_state` follows from the common state. `initial_representation` combines full machine state with original source EvalMemory and its protected atomic domain.
+
+These concrete runtime inputs are discharged. Every-node source/name/memory invariants, source certificate existence, native36/browser configuration/warm-up/restoration, mixed-GC refinement and the final initialized interpreter theorem remain open. Full interpreter correctness is **not established**.
+
+[Combined source-bound root build and axiom audits](evidence/initial-source-support-proof.json). Work aided by Muse Spark and Codex.
