@@ -238,3 +238,5 @@ import SectorLispWasm.ReadAsciiProjection
 import SectorLispWasm.InternFallbackRepair
 
 import SectorLispWasm.RepairedData
+
+import SectorLispWasm.RepairedInternModule
