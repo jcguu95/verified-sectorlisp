@@ -3738,5 +3738,35 @@
     "scope": "Derive an admissible canonical source PRINT result with the same recursive execution, cost, state, events and AX word. Construct the existing PRINT source-certificate branch and full Apply19 simulation without a result-width premise. Large-heap aliases need not be equal pointers; runtime/name-memory and finite resources remain explicit. Full all18 certificate existence and raw-field/failure correctness remain open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalSource SectorLisp.WasmBridge.RepairedReader.record_named_print_simulation_canonical",
     "group": "WASM canonical source PRINT existence and execution"
+  },
+  {
+    "key": "wasm-read-source-certificate-record_named_read_cost_from_fields",
+    "title": "record_named_read_cost_from_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadSourceCertificate",
+    "declaration": "SectorLisp.WasmBridge.record_named_read_cost_from_fields",
+    "scope": "Finite corrected READ derives its exact named source cost and existing READ certificate branch. Source tick growth derives the final heap bound; source metadata boundary, dispatch/fetch, finite heap budget and final atom bound remain explicit. No post-READ heap bound or machine run is assumed; full every-node certificate/metadata existence and raw-field/failure correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadSourceCertificate SectorLisp.WasmBridge.record_named_read_cost_from_fields",
+    "group": "WASM corrected READ source certificate existence"
+  },
+  {
+    "key": "wasm-read-source-certificate-record_apply_read_certificate",
+    "title": "record_apply_read_certificate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadSourceCertificate",
+    "declaration": "SectorLisp.WasmBridge.record_apply_read_certificate",
+    "scope": "Finite corrected READ derives its exact named source cost and existing READ certificate branch. Source tick growth derives the final heap bound; source metadata boundary, dispatch/fetch, finite heap budget and final atom bound remain explicit. No post-READ heap bound or machine run is assumed; full every-node certificate/metadata existence and raw-field/failure correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadSourceCertificate SectorLisp.WasmBridge.record_apply_read_certificate",
+    "group": "WASM corrected READ source certificate existence"
+  },
+  {
+    "key": "wasm-read-source-certificate-finite_read_source_certificate",
+    "title": "finite_read_source_certificate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadSourceCertificate",
+    "declaration": "SectorLisp.WasmBridge.finite_read_source_certificate",
+    "scope": "Finite corrected READ derives its exact named source cost and existing READ certificate branch. Source tick growth derives the final heap bound; source metadata boundary, dispatch/fetch, finite heap budget and final atom bound remain explicit. No post-READ heap bound or machine run is assumed; full every-node certificate/metadata existence and raw-field/failure correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadSourceCertificate SectorLisp.WasmBridge.finite_read_source_certificate",
+    "group": "WASM corrected READ source certificate existence"
   }
 ]

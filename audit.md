@@ -2382,3 +2382,25 @@ lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.Repaire
 ```sh
 lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalSource SectorLisp.WasmBridge.RepairedReader.record_named_print_simulation_canonical
 ```
+
+## WASM corrected READ source certificate existence
+
+Finite corrected READ derives its exact named source cost and READ certificate branch. Source tick growth supplies the final heap bound. Source metadata boundary, dispatch/fetch and finite heap/atom budgets remain explicit; a post-READ heap bound or successful machine run is not assumed. Full every-node source certificate/metadata existence and raw-field/failure coverage remain open.
+
+- **record_named_read_cost_from_fields** — [`SectorLisp.WasmBridge.record_named_read_cost_from_fields`](wasm-interpreter-proof/SectorLispWasm/RepairedReadSourceCertificate.lean). Finite corrected READ derives its exact named source cost and existing READ certificate branch. Source tick growth derives the final heap bound; source metadata boundary, dispatch/fetch, finite heap budget and final atom bound remain explicit. No post-READ heap bound or machine run is assumed; full every-node certificate/metadata existence and raw-field/failure correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadSourceCertificate SectorLisp.WasmBridge.record_named_read_cost_from_fields
+```
+
+- **record_apply_read_certificate** — [`SectorLisp.WasmBridge.record_apply_read_certificate`](wasm-interpreter-proof/SectorLispWasm/RepairedReadSourceCertificate.lean). Finite corrected READ derives its exact named source cost and existing READ certificate branch. Source tick growth derives the final heap bound; source metadata boundary, dispatch/fetch, finite heap budget and final atom bound remain explicit. No post-READ heap bound or machine run is assumed; full every-node certificate/metadata existence and raw-field/failure correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadSourceCertificate SectorLisp.WasmBridge.record_apply_read_certificate
+```
+
+- **finite_read_source_certificate** — [`SectorLisp.WasmBridge.finite_read_source_certificate`](wasm-interpreter-proof/SectorLispWasm/RepairedReadSourceCertificate.lean). Finite corrected READ derives its exact named source cost and existing READ certificate branch. Source tick growth derives the final heap bound; source metadata boundary, dispatch/fetch, finite heap budget and final atom bound remain explicit. No post-READ heap bound or machine run is assumed; full every-node certificate/metadata existence and raw-field/failure correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadSourceCertificate SectorLisp.WasmBridge.finite_read_source_certificate
+```
