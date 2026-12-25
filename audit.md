@@ -1996,3 +1996,47 @@ These constructed firmware results supply the existing guarded keyboard interfac
   ```sh
   lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalAvailabilityKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalAvailability.original_keyboard_availability
   ```
+
+## Original 8086 keyboard queue preservation
+
+- **queue_tail** — [`SectorLisp.X86.FirmwareKeyboardQueueRam.queue_tail`](SectorLisp/X86/KeyboardQueueRamKernelCheck.lean). Whole-queue RAM compatibility advances to the tail at cursor+2, including16-bit wraparound.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardQueueRamKernelCheck SectorLisp.X86.FirmwareKeyboardQueueRam.queue_tail
+```
+
+- **queue_cpu** — [`SectorLisp.X86.FirmwareKeyboardQueueRam.queue_cpu`](SectorLisp/X86/KeyboardQueueRamKernelCheck.lean). Loaded vector, handler and whole queue are preserved by an actual outside-interpreter write frame. No claim about unrestricted CPU writes.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardQueueRamKernelCheck SectorLisp.X86.FirmwareKeyboardQueueRam.queue_cpu
+```
+
+- **queue_implies_head** — [`SectorLisp.X86.FirmwareKeyboardQueueRam.queue_implies_head`](SectorLisp/X86/KeyboardQueueRamKernelCheck.lean). Whole-queue RAM compatibility supplies the initial current-head predicate used by guarded keyboard availability.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardQueueRamKernelCheck SectorLisp.X86.FirmwareKeyboardQueueRam.queue_implies_head
+```
+
+- **queue_after_keyboard** — [`SectorLisp.X86.FirmwareKeyboardQueueRam.queue_after_keyboard`](SectorLisp/X86/KeyboardQueueRamKernelCheck.lean). Protected firmware/input bytes and a separately proved private-cursor increment preserve the entire remaining queue.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardQueueRamKernelCheck SectorLisp.X86.FirmwareKeyboardQueueRam.queue_after_keyboard
+```
+
+- **body_return_cursor_exists** — [`SectorLisp.X86.FirmwareKeyboardBodyCursor.body_return_cursor_exists`](SectorLisp/X86/KeyboardBodyCursorKernelCheck.lean). Construct the actual25-step body and derive private cursor+2 together with the protected frame and previous return/ABI prerequisites.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBodyCursorKernelCheck SectorLisp.X86.FirmwareKeyboardBodyCursor.body_return_cursor_exists
+```
+
+- **original_cursor_abi_exists** — [`SectorLisp.X86.FirmwareKeyboardOriginalCursorAbi.original_cursor_abi_exists`](SectorLisp/X86/KeyboardOriginalCursorAbiKernelCheck.lean). Original INT plus actual25-step body derives full keyboard ABI, protected bytes and private cursor+2 from explicit loaded firmware/layout/segments.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalCursorAbiKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalCursorAbi.original_cursor_abi_exists
+```
+
+- **original_queue_call_exists** — [`SectorLisp.X86.FirmwareKeyboardOriginalQueueCall.original_queue_call_exists`](SectorLisp/X86/KeyboardOriginalQueueCallKernelCheck.lean). Construct the actual27-step admitted keyboard call and GetToken postcondition while retaining loaded firmware and RAM compatibility with the whole remaining queue. Initial layout, code, segments, DF, AH0 and nonempty queue are explicit. Global transport of arbitrary admitted BIOS calls remains open.
+
+```sh
+lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalQueueCallKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalQueueCall.original_queue_call_exists
+```
