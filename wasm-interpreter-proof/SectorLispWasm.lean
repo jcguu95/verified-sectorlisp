@@ -325,3 +325,7 @@ import SectorLispWasm.RepairedReadEvalMemory
 import SectorLispWasm.RepairedReadHeapMemory
 import SectorLispWasm.RepairedReadPendingAny
 import SectorLispWasm.RepairedReadSourceResources
+
+import SectorLispWasm.RepairedParseBoundary
+import SectorLispWasm.RepairedParsedRead
+import SectorLispWasm.RepairedParsedProgram
