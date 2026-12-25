@@ -67,4 +67,76 @@ Original READ now derives its own heap shape: every finite Read/ReadObject/ReadL
    - ✅ **GitHub Pages deployment.** The updated demo is published at [GitHub Pages](https://jcguu95.github.io/verified-sectorlisp/), with a successful deployment workflow.
    - 🚧 **Formal interpreter correctness proof.** Correctness against the Sector Lisp specification is *not established*.
 
+## Check the current WASM proof entries
+
+These eleven commands run from the repository root using the standard elan installation. The [small Lean checker](scripts/CheckProof.lean) selects the project's committed toolchain, prepares dependencies with Lake, rechecks the actual entry source and prints the named declaration's type and axioms. It rejects `sorryAx` and nonstandard axioms without changing kernel checking. Unchanged dependencies can use Lake's cache; each entry source is rechecked.
+
+These are partial proofs with the hypotheses stated in their sources. They do not establish complete WASM interpreter correctness. Their display here is independent of the proposed evidence cleanup; the existing evidence files remain in this repository.
+
+- **Whole shipped WASM module decoding** — [`SectorLisp.WasmBridge.RepairedWholeModule.decoded`](wasm-interpreter-proof/SectorLispWasm/RepairedWholeModule.lean). Decodes the complete current 4,603-byte artifact.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedWholeModule SectorLisp.WasmBridge.RepairedWholeModule.decoded
+  ```
+
+- **Deterministic initialized store** — [`SectorLisp.WasmBridge.RepairedData.shipped_instantiates`](wasm-interpreter-proof/SectorLispWasm/RepairedData.lean). Instantiates the current module with canonical imports and initialized data.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedData SectorLisp.WasmBridge.RepairedData.shipped_instantiates
+  ```
+
+- **Initialized source-certified Eval** — [`SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.certified_eval`](wasm-interpreter-proof/SectorLispWasm/RepairedInitializedEvaluator.lean). Requires the explicit source certificates, representations and finite resource/host bounds; full interpreter correctness remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInitializedEvaluator SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.certified_eval
+  ```
+
+- **Initialized READ followed by Eval** — [`SectorLisp.WasmBridge.RepairedReader.ParsedProgram.original_read_program`](wasm-interpreter-proof/SectorLispWasm/RepairedParsedProgram.lean). Actual initialized READ and stream/reset boundary are derived; evaluator certificates and resource bounds remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedProgram SectorLisp.WasmBridge.RepairedReader.ParsedProgram.original_read_program
+  ```
+
+- **Current native collector execution** — [`SectorLisp.WasmBridge.RepairedReader.CanonicalGc.current`](wasm-interpreter-proof/SectorLispWasm/RepairedCanonicalCollect.lean). Derives collector execution from current represented state, ordered heap and explicit fuel/space bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCanonicalCollect SectorLisp.WasmBridge.RepairedReader.CanonicalGc.current
+  ```
+
+- **Initial original READ heap shape** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.initialized_read`](wasm-interpreter-proof/SectorLispWasm/RepairedReadHeapInvariant.lean). Derives the complete ordered, filled, fresh heap and finite represented root from original READ starting with the actual empty heap.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.initialized_read
+  ```
+
+- **Canonical source GC after parsing** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_gc_exists`](wasm-interpreter-proof/SectorLispWasm/RepairedParsedHeapInvariant.lean). Derives source GC existence from original READ; mark and copied-tree capacity remain scalar bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_gc_exists
+  ```
+
+- **Costed original READ heap shape** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.costed_parsed_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedParsedHeapInvariant.lean). Erases the original READ cost derivation and derives post-READ heap shape.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.costed_parsed_heap
+  ```
+
+- **Association lookup liveness** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.assoc_live`](wasm-interpreter-proof/SectorLispWasm/RepairedBindingHeapInvariant.lean). Requires initial HeapInvariant; returned liveness is derived.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedBindingHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.assoc_live
+  ```
+
+- **All original Pairlis heap branches** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_invariant`](wasm-interpreter-proof/SectorLispWasm/RepairedBindingHeapInvariant.lean). Requires initial HeapInvariant and live environment; both ordered writes, post-heap invariant and result liveness are derived.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedBindingHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_invariant
+  ```
+
+- **Pairlis heap invariant with native14 simulation** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_simulation_with_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedBindingHeapSimulation.lean). Combines all original Pairlis branches with current native14 execution under its explicit physical/resource duties.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedBindingHeapSimulation SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_simulation_with_heap
+  ```
+
 *Work aided by Muse Spark, Codex, Claude.*
