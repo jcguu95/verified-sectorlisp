@@ -1640,3 +1640,149 @@ All four mutual simulations construct actual runs for all 18 explicitly certifie
   ```sh
   lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardFirstBoundaryKernelCheck SectorLisp.X86.FirmwareKeyboardFirstBoundary.first_body_exists
   ```
+
+### Original 8086 actual keyboard service and return
+
+- **site_step** — [`SectorLisp.X86.FirmwareKeyboardSiteProgress.site_step`](SectorLisp/X86/KeyboardSiteProgressKernelCheck.lean). Every actual non-IRET site advances to the next handler site and retains CS/SS, for all AF choices.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSiteProgressKernelCheck SectorLisp.X86.FirmwareKeyboardSiteProgress.site_step
+  ```
+
+- **site_code** — [`SectorLisp.X86.FirmwareKeyboardSiteMemory.site_code`](SectorLisp/X86/KeyboardSiteMemoryKernelCheck.lean). Every actual handler step preserves loaded code under concrete stack/private-store segment conditions.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSiteMemoryKernelCheck SectorLisp.X86.FirmwareKeyboardSiteMemory.site_code
+  ```
+
+- **PlainSteps.first_body** — [`SectorLisp.X86.FirmwareKeyboardPhase.PlainSteps.first_body`](SectorLisp/X86/KeyboardPhaseKernelCheck.lean). An actual path with no earlier IRET reaches its first outer IRET; this is a path conversion lemma.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseKernelCheck SectorLisp.X86.FirmwareKeyboardPhase.PlainSteps.first_body
+  ```
+
+- **phase_plain** — [`SectorLisp.X86.FirmwareKeyboardPhase.phase_plain`](SectorLisp/X86/KeyboardPhaseConversionKernelCheck.lean). Convert actual finite instruction fragments to paths with no earlier IRET, preserving handler code and concrete segments.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseConversionKernelCheck SectorLisp.X86.FirmwareKeyboardPhase.phase_plain
+  ```
+
+- **site_frame** — [`SectorLisp.X86.FirmwareKeyboardSiteFrame.site_frame`](SectorLisp/X86/KeyboardSiteFrameKernelCheck.lean). Every actual non-IRET site preserves registers other than AX/SI/SP, segments other than DS, and DF, for all AF choices.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSiteFrameKernelCheck SectorLisp.X86.FirmwareKeyboardSiteFrame.site_frame
+  ```
+
+- **phase_frame** — [`SectorLisp.X86.FirmwareKeyboardPhase.phase_frame`](SectorLisp/X86/KeyboardPhaseFrameKernelCheck.lean). Compose the per-instruction register, segment and DF frame across exact-site actual CPU fragments.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseFrameKernelCheck SectorLisp.X86.FirmwareKeyboardPhase.phase_frame
+  ```
+
+- **site_input_ram** — [`SectorLisp.X86.FirmwareKeyboardInputRam.site_input_ram`](SectorLisp/X86/KeyboardInputRamKernelCheck.lean). Actual handler stores cannot modify the input region under concrete stack/private-DS conditions.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputRam.site_input_ram
+  ```
+
+- **private_input_exists** — [`SectorLisp.X86.FirmwareKeyboardInputPrivatePrefix.private_input_exists`](SectorLisp/X86/KeyboardInputPrivatePrefixKernelCheck.lean). Construct the six-step real input load/private-DS restoration; key and cursor are read from actual RAM.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputPrivatePrefixKernelCheck SectorLisp.X86.FirmwareKeyboardInputPrivatePrefix.private_input_exists
+  ```
+
+- **private_saved** — [`SectorLisp.X86.FirmwareKeyboardInputSavedRam.private_saved`](SectorLisp/X86/KeyboardInputSavedRamKernelCheck.lean). Track actual input and saved-SI RAM through segment loading, stack stores and cursor/key commits; no future CPU result is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSavedRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputSavedRam.private_saved
+  ```
+
+- **segment_input_read** — [`SectorLisp.X86.FirmwareKeyboardInputSavedRam.segment_input_read`](SectorLisp/X86/KeyboardInputSavedRamKernelCheck.lean). Track actual input and saved-SI RAM through segment loading, stack stores and cursor/key commits; no future CPU result is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSavedRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputSavedRam.segment_input_read
+  ```
+
+- **input_private_word** — [`SectorLisp.X86.FirmwareKeyboardInputSavedRam.input_private_word`](SectorLisp/X86/KeyboardInputSavedRamKernelCheck.lean). Track actual input and saved-SI RAM through segment loading, stack stores and cursor/key commits; no future CPU result is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSavedRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputSavedRam.input_private_word
+  ```
+
+- **commit_saved** — [`SectorLisp.X86.FirmwareKeyboardInputSavedRam.commit_saved`](SectorLisp/X86/KeyboardInputSavedRamKernelCheck.lean). Track actual input and saved-SI RAM through segment loading, stack stores and cursor/key commits; no future CPU result is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSavedRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputSavedRam.commit_saved
+  ```
+
+- **boot_store** — [`SectorLisp.X86.FirmwareKeyboardBootFrame.boot_store`](SectorLisp/X86/KeyboardBootFrameKernelCheck.lean). Preserve low-memory bytes outside the one temporary boot word and derive preserved saved CS/FLAGS reads with explicit stack bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBootFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBootFrame.boot_store
+  ```
+
+- **private_store** — [`SectorLisp.X86.FirmwareKeyboardBootFrame.private_store`](SectorLisp/X86/KeyboardBootFrameKernelCheck.lean). Preserve low-memory bytes outside the one temporary boot word and derive preserved saved CS/FLAGS reads with explicit stack bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBootFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBootFrame.private_store
+  ```
+
+- **saved_word** — [`SectorLisp.X86.FirmwareKeyboardBootFrame.saved_word`](SectorLisp/X86/KeyboardBootFrameKernelCheck.lean). Preserve low-memory bytes outside the one temporary boot word and derive preserved saved CS/FLAGS reads with explicit stack bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBootFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBootFrame.saved_word
+  ```
+
+- **private_input_memory_exists** — [`SectorLisp.X86.FirmwareKeyboardInputPrivateMemory.private_input_memory_exists`](SectorLisp/X86/KeyboardInputPrivateMemoryKernelCheck.lean). Construct the six-step input prefix with its exact stack writes and saved-SI RAM preservation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputPrivateMemoryKernelCheck SectorLisp.X86.FirmwareKeyboardInputPrivateMemory.private_input_memory_exists
+  ```
+
+- **body_return_frame_exists** — [`SectorLisp.X86.FirmwareKeyboardBodyReturnFrame.body_return_frame_exists`](SectorLisp/X86/KeyboardBodyReturnFrameKernelCheck.lean). Construct all25 actual steps, first-boundary conversion, preserved registers/stack RAM, return IP100 and AX from the entry input cursor. Requires loaded handler, concrete segments, DF=false and finite stack bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBodyReturnFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBodyReturnFrame.body_return_frame_exists
+  ```
+
+- **actual_return** — [`SectorLisp.X86.FirmwareKeyboardActualReturn.actual_return`](SectorLisp/X86/KeyboardActualReturnKernelCheck.lean). Construct the complete26-step handler plus IRET, reading returned CS/DS/FLAGS from the preserved actual stack. No queue service is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardActualReturnKernelCheck SectorLisp.X86.FirmwareKeyboardActualReturn.actual_return
+  ```
+
+- **word_bytes** — [`SectorLisp.X86.FirmwareKeyboardSavedBytes.word_bytes`](SectorLisp/X86/KeyboardSavedBytesKernelCheck.lean). A16-bit little-endian RAM read uniquely determines its two8-bit bytes, enabling exact saved-IP/CS byte frames.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSavedBytesKernelCheck SectorLisp.X86.FirmwareKeyboardSavedBytes.word_bytes
+  ```
+
+- **interrupt_cursor** — [`SectorLisp.X86.FirmwareKeyboardInterruptInputRam.interrupt_cursor`](SectorLisp/X86/KeyboardInterruptInputRamKernelCheck.lean). The original INT stores preserve the private cursor and all input words; only the concrete stack segment is required.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInterruptInputRamKernelCheck SectorLisp.X86.FirmwareKeyboardInterruptInputRam.interrupt_cursor
+  ```
+
+- **interrupt_input** — [`SectorLisp.X86.FirmwareKeyboardInterruptInputRam.interrupt_input`](SectorLisp/X86/KeyboardInterruptInputRamKernelCheck.lean). The original INT stores preserve the private cursor and all input words; only the concrete stack segment is required.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInterruptInputRamKernelCheck SectorLisp.X86.FirmwareKeyboardInterruptInputRam.interrupt_input
+  ```
+
+- **original_abi_exists** — [`SectorLisp.X86.FirmwareKeyboardOriginalAbi.original_abi_exists`](SectorLisp/X86/KeyboardOriginalAbiKernelCheck.lean). Derive the original INT25-step first body and independent full keyboard ABI. AX equals the call-entry input word; loaded handler/vector, original layout/segments and a valid saved flag image are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalAbiKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalAbi.original_abi_exists
+  ```
+
+- **original_service_exists** — [`SectorLisp.X86.FirmwareKeyboardOriginalService.original_service_exists`](SectorLisp/X86/KeyboardOriginalServiceKernelCheck.lean). Derive the original actual body, full ABI and queue service from an available queue head matching the call-entry RAM word. Global queue/environment transport remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalServiceKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalService.original_service_exists
+  ```
+
+- **original_call_exists** — [`SectorLisp.X86.FirmwareKeyboardOriginalCall.original_call_exists`](SectorLisp/X86/KeyboardOriginalCallKernelCheck.lean). Decode INT98 from the fixed interpreter binary and construct the complete27-step call, actual BIOS event, queue update and GetTokenKeyboardPost. Requires the explicit initial queue/RAM, firmware/vector/layout and AH0 conditions; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalCallKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalCall.original_call_exists
+  ```
