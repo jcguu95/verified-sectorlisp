@@ -234,3 +234,5 @@ import SectorLispWasm.InitialProfiles
 import SectorLispWasm.BrowserWarmup
 
 import SectorLispWasm.ReadAsciiProjection
+
+import SectorLispWasm.InternFallbackRepair

@@ -2,7 +2,8 @@
 """Expose the existing generic WAT runtime, without a new toolchain dependency.
 
 The sealed NIL module has no compiled expression entries. The export section is extended and Evcon's source-incompatible require15 is removed.
-All other function bodies, memory, data and table sections are preserved.
+Native28 also searches the original NUL-delimited image from offset zero after
+the fast builtin table misses. All other bodies, memory, data and tables are preserved.
 """
 from pathlib import Path
 import hashlib,json,tarfile
@@ -77,6 +78,11 @@ def main():
  wat=wat.rstrip();assert wat.endswith(')')
  wat=wat[:-1]+''.join('\n(export "'+label+'" (func $'+fn+'))' for label,fn in exports.items())+'\n)\n'
  assert hashlib.sha256(result).hexdigest()=='0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52'
+ from repair_initial_names import repair
+ result,name_repairs=repair(result);repairs+=name_repairs
+ checks=[entry for entry in checks if entry['section']!=10]
+ name_entry='(local.set $offset (i32.const 478))';assert wat.count(name_entry)==1
+ wat=wat.replace(name_entry,'(local.set $offset (i32.const 0))')
  (ROOT/'interpreter.wat').write_text(wat);(ROOT/'interpreter.wasm').write_bytes(result)
  receipt=dict(base_archive_sha256=ARCHIVE_SHA,sealed_base_sha256=sealed_base_sha256,runtime_repairs=repairs,base_module_sha256=hashlib.sha256(base).hexdigest(),module_sha256=hashlib.sha256(result).hexdigest(),bytes=len(result),unchanged_sections=checks,exports=exports)
  (ROOT/'evidence/build.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
