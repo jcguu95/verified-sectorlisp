@@ -1268,3 +1268,375 @@ These entries construct current COND, Evlis and Evcon calls and transport the co
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_skipped
   ```
+
+## Corrected all18 mutual simulation and initialized program
+
+All four mutual simulations construct actual runs for all 18 explicitly certified source constructors. The initialized READ→parse boundary→Eval theorem constructs both exported calls and derives the READ cost. These results require source certificates and finite resource conditions; certificate existence and full interpreter correctness remain open.
+
+- **record_uniform_apply_atom** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_atom`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformPrimitives.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformPrimitives SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_atom
+  ```
+
+- **record_uniform_apply_eq** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_eq`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformPrimitives.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformPrimitives SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_eq
+  ```
+
+- **record_uniform_apply_car** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_car`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformPrimitives.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformPrimitives SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_car
+  ```
+
+- **record_uniform_apply_cdr** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_cdr`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformPrimitives.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformPrimitives SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_cdr
+  ```
+
+- **record_uniform_apply_cons** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_cons`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformPrimitives.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformPrimitives SectorLisp.WasmBridge.RepairedReader.record_uniform_apply_cons
+  ```
+
+- **record_named_source_read_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_named_source_read_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNamedPrimitiveSource.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedPrimitiveSource SectorLisp.WasmBridge.RepairedReader.record_named_source_read_simulation
+  ```
+
+- **record_named_source_print_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_named_source_print_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordNamedPrimitiveSource.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedPrimitiveSource SectorLisp.WasmBridge.RepairedReader.record_named_source_print_simulation
+  ```
+
+- **record_uniform_primitive** — [`SectorLisp.WasmBridge.RepairedReader.record_uniform_primitive`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordUniformBuiltins.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBuiltins SectorLisp.WasmBridge.RepairedReader.record_uniform_primitive
+  ```
+
+- **record_evaluation_anonymous_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_anonymous_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationAnonymous.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationAnonymous SectorLisp.WasmBridge.RepairedReader.record_evaluation_anonymous_simulation
+  ```
+
+- **record_evaluation_resolve_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_resolve_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationResolve.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationResolve SectorLisp.WasmBridge.RepairedReader.record_evaluation_resolve_simulation
+  ```
+
+- **record_evaluation_ordinary_wrapper** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_ordinary_wrapper`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationOrdinary.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationOrdinary SectorLisp.WasmBridge.RepairedReader.record_evaluation_ordinary_wrapper
+  ```
+
+- **collectorInitial** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.collectorInitial`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCollectorInitial.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCollectorInitial SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.collectorInitial
+  ```
+
+- **afterCollectorCopy** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.afterCollectorCopy`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCollectorInitial.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCollectorInitial SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.afterCollectorCopy
+  ```
+
+- **record_collect_source_peak_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_collect_source_peak_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCollectorPeakSimulation.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCollectorPeakSimulation SectorLisp.WasmBridge.RepairedReader.record_collect_source_peak_simulation
+  ```
+
+- **record_evaluation_application_prefix** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_application_prefix`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationApplicationPrefix.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationApplicationPrefix SectorLisp.WasmBridge.RepairedReader.record_evaluation_application_prefix
+  ```
+
+- **record_evaluation_application_collected** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_application_collected`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationApplicationCollected.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationApplicationCollected SectorLisp.WasmBridge.RepairedReader.record_evaluation_application_collected
+  ```
+
+- **record_evaluation_ordinary_collected** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_ordinary_collected`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationApplicationCollected.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationApplicationCollected SectorLisp.WasmBridge.RepairedReader.record_evaluation_ordinary_collected
+  ```
+
+- **RecordCertifiedEvalCost** — [`SectorLisp.WasmBridge.RecordCertifiedEvalCost`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceCost.lean). Explicit source certificate or execution contract definition; this is not a theorem or a certificate existence proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceCost SectorLisp.WasmBridge.RecordCertifiedEvalCost
+  ```
+
+- **RecordCertifiedEvlisCost** — [`SectorLisp.WasmBridge.RecordCertifiedEvlisCost`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceCost.lean). Explicit source certificate or execution contract definition; this is not a theorem or a certificate existence proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceCost SectorLisp.WasmBridge.RecordCertifiedEvlisCost
+  ```
+
+- **RecordCertifiedEvconCost** — [`SectorLisp.WasmBridge.RecordCertifiedEvconCost`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceCost.lean). Explicit source certificate or execution contract definition; this is not a theorem or a certificate existence proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceCost SectorLisp.WasmBridge.RecordCertifiedEvconCost
+  ```
+
+- **RecordCertifiedApplyCost** — [`SectorLisp.WasmBridge.RecordCertifiedApplyCost`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceCost.lean). Explicit source certificate or execution contract definition; this is not a theorem or a certificate existence proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceCost SectorLisp.WasmBridge.RecordCertifiedApplyCost
+  ```
+
+- **record_certified_eval_cost_erases** — [`SectorLisp.WasmBridge.record_certified_eval_cost_erases`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_eval_cost_erases
+  ```
+
+- **record_certified_eval_resources** — [`SectorLisp.WasmBridge.record_certified_eval_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_eval_resources
+  ```
+
+- **record_certified_eval_original** — [`SectorLisp.WasmBridge.record_certified_eval_original`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_eval_original
+  ```
+
+- **record_certified_evlis_cost_erases** — [`SectorLisp.WasmBridge.record_certified_evlis_cost_erases`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_evlis_cost_erases
+  ```
+
+- **record_certified_evlis_resources** — [`SectorLisp.WasmBridge.record_certified_evlis_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_evlis_resources
+  ```
+
+- **record_certified_evlis_original** — [`SectorLisp.WasmBridge.record_certified_evlis_original`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_evlis_original
+  ```
+
+- **record_certified_evcon_cost_erases** — [`SectorLisp.WasmBridge.record_certified_evcon_cost_erases`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_evcon_cost_erases
+  ```
+
+- **record_certified_evcon_resources** — [`SectorLisp.WasmBridge.record_certified_evcon_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_evcon_resources
+  ```
+
+- **record_certified_evcon_original** — [`SectorLisp.WasmBridge.record_certified_evcon_original`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_evcon_original
+  ```
+
+- **record_certified_apply_cost_erases** — [`SectorLisp.WasmBridge.record_certified_apply_cost_erases`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_apply_cost_erases
+  ```
+
+- **record_certified_apply_resources** — [`SectorLisp.WasmBridge.record_certified_apply_resources`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_apply_resources
+  ```
+
+- **record_certified_apply_original** — [`SectorLisp.WasmBridge.record_certified_apply_original`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedSourceProperties.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedSourceProperties SectorLisp.WasmBridge.record_certified_apply_original
+  ```
+
+- **record_certified_eval_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_certified_eval_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedMutualSimulation.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.record_certified_eval_simulation
+  ```
+
+- **record_certified_evlis_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_certified_evlis_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedMutualSimulation.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.record_certified_evlis_simulation
+  ```
+
+- **record_certified_evcon_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_certified_evcon_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedMutualSimulation.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.record_certified_evcon_simulation
+  ```
+
+- **record_certified_apply_simulation** — [`SectorLisp.WasmBridge.RepairedReader.record_certified_apply_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedMutualSimulation.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.record_certified_apply_simulation
+  ```
+
+- **record_inputs** — [`SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.record_inputs`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordInitializedCorrectness.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordInitializedCorrectness SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.record_inputs
+  ```
+
+- **record_certified_eval** — [`SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.record_certified_eval`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordInitializedCorrectness.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordInitializedCorrectness SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.record_certified_eval
+  ```
+
+- **record_state** — [`SectorLisp.WasmBridge.RepairedReader.ParseBoundary.record_state`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParseBoundary.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParseBoundary SectorLisp.WasmBridge.RepairedReader.ParseBoundary.record_state
+  ```
+
+- **initialized_read_record** — [`SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.initialized_read_record`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedRead.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedRead SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.initialized_read_record
+  ```
+
+- **evaluation_inputs** — [`SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.evaluation_inputs`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedRead.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedRead SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.evaluation_inputs
+  ```
+
+- **requests_bound** — [`SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.requests_bound`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedRead.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedRead SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.requests_bound
+  ```
+
+- **events_bound** — [`SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.events_bound`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedRead.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedRead SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.events_bound
+  ```
+
+- **certified_program** — [`SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.certified_program`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedProgram.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedProgram SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.certified_program
+  ```
+
+- **observations** — [`SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.Execution.observations`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedProgram.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedProgram SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.Execution.observations
+  ```
+
+- **read_fields_program** — [`SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.read_fields_program`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedProgram.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedProgram SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.read_fields_program
+  ```
+
+- **Execution** — [`SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.Execution`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedProgram.lean). Explicit source certificate or execution contract definition; this is not a theorem or a certificate existence proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedProgram SectorLisp.WasmBridge.RepairedReader.RecordParsedProgram.Execution
+  ```
+
+- **runtime_word16_result** — [`SectorLisp.WasmBridge.RepairedReader.runtime_word16_result`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintResultWidth.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintResultWidth SectorLisp.WasmBridge.RepairedReader.runtime_word16_result
+  ```
+
+- **print_result_word_bounded** — [`SectorLisp.WasmBridge.RepairedReader.print_result_word_bounded`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintResultWidth.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintResultWidth SectorLisp.WasmBridge.RepairedReader.print_result_word_bounded
+  ```
+
+- **print_result_encoded_bounded** — [`SectorLisp.WasmBridge.RepairedReader.print_result_encoded_bounded`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintResultWidth.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintResultWidth SectorLisp.WasmBridge.RepairedReader.print_result_encoded_bounded
+  ```
+
+- **print_result_decode_bounded** — [`SectorLisp.WasmBridge.RepairedReader.print_result_decode_bounded`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintResultWidth.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintResultWidth SectorLisp.WasmBridge.RepairedReader.print_result_decode_bounded
+  ```
+
+- **apply_print_body_result_bounded** — [`SectorLisp.WasmBridge.RepairedReader.apply_print_body_result_bounded`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrintResult.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrintResult SectorLisp.WasmBridge.RepairedReader.apply_print_body_result_bounded
+  ```
+
+- **apply_print_result_bounded** — [`SectorLisp.WasmBridge.RepairedReader.apply_print_result_bounded`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrintResult.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrintResult SectorLisp.WasmBridge.RepairedReader.apply_print_result_bounded
+  ```
+
+- **record_apply_print_result_bounded** — [`SectorLisp.WasmBridge.RepairedReader.record_apply_print_result_bounded`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrintResult.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrintResult SectorLisp.WasmBridge.RepairedReader.record_apply_print_result_bounded
+  ```
+
+- **record_named_source_print_result_bounded** — [`SectorLisp.WasmBridge.RepairedReader.record_named_source_print_result_bounded`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrintResult.lean). Actual corrected record-derived execution, source-only property, or composition theorem. The four mutual simulations discharge every child induction hypothesis across all 18 certified constructors. Source certificate existence, mixed-GC/raw-field/failure scope, precise PRINT result-width bounds and full interpreter correctness remain open; no complete original firmware/ABI availability is asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrintResult SectorLisp.WasmBridge.RepairedReader.record_named_source_print_result_bounded
+  ```
+
+## Canonical PRINT and original first IRET body
+
+- **print_word_canonical** — [`SectorLisp.WasmBridge.RepairedReader.print_word_canonical`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintCanonicalResult.lean). Every accepted raw AX word has a canonical typed result and AX encoding is injective on canonical results. Heap liveness, raw/failure behavior and full interpreter correctness are separate duties.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalResult SectorLisp.WasmBridge.RepairedReader.print_word_canonical
+  ```
+
+- **print_result_unique** — [`SectorLisp.WasmBridge.RepairedReader.print_result_unique`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintCanonicalResult.lean). Every accepted raw AX word has a canonical typed result and AX encoding is injective on canonical results. Heap liveness, raw/failure behavior and full interpreter correctness are separate duties.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalResult SectorLisp.WasmBridge.RepairedReader.print_result_unique
+  ```
+
+- **body_exists** — [`SectorLisp.X86.FirmwareKeyboardWholeBody.body_exists`](SectorLisp/X86/KeyboardWholeBodyKernelCheck.lean). Construct all 25 actual handler steps, decoded IP47 IRET, original entered SP and SS. Queue/service, return data, ABI and original main availability remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardWholeBodyKernelCheck SectorLisp.X86.FirmwareKeyboardWholeBody.body_exists
+  ```
+
+- **first_prefix_exists** — [`SectorLisp.X86.FirmwareKeyboardFirstBoundary.first_prefix_exists`](SectorLisp/X86/KeyboardFirstBoundaryKernelCheck.lean). Construct the first outer-IRET body within 25 actual steps and retain the actual suffix to IP47. This is no service, key, ABI or complete original main availability proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardFirstBoundaryKernelCheck SectorLisp.X86.FirmwareKeyboardFirstBoundary.first_prefix_exists
+  ```
+
+- **first_body_exists** — [`SectorLisp.X86.FirmwareKeyboardFirstBoundary.first_body_exists`](SectorLisp/X86/KeyboardFirstBoundaryKernelCheck.lean). Construct the first outer-IRET body within 25 actual steps and retain the actual suffix to IP47. This is no service, key, ABI or complete original main availability proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardFirstBoundaryKernelCheck SectorLisp.X86.FirmwareKeyboardFirstBoundary.first_body_exists
+  ```
