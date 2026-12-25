@@ -2208,3 +2208,67 @@ lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.Repaire
 ```sh
 lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_result_word
 ```
+
+## WASM memory representation from source invariants
+
+Source allocation, width and record-map invariants now construct lookup/evaluator memory and the existing record evaluator state. All18 named source branches preserve record coherence, including either original GC order. Runtime and ordered name-memory representation remain explicit; these entries do not establish their preservation at every recursive node, full source certificates or complete interpreter correctness.
+
+- **assoc_memory_from_source** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.assoc_memory_from_source`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordMemoryFromSource.lean). Construct lookup/evaluator memory representation from source allocation and width invariants. Exact physical heap and atom-record storage, layout and scanner memory remain explicit; their preservation through execution and full source certificates are not established here.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMemoryFromSource SectorLisp.WasmBridge.RepairedReader.SourceHeap.assoc_memory_from_source
+```
+
+- **eval_memory_from_source** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.eval_memory_from_source`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordMemoryFromSource.lean). Construct lookup/evaluator memory representation from source allocation and width invariants. Exact physical heap and atom-record storage, layout and scanner memory remain explicit; their preservation through execution and full source certificates are not established here.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMemoryFromSource SectorLisp.WasmBridge.RepairedReader.SourceHeap.eval_memory_from_source
+```
+
+- **record_parsed_eval_memory** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_eval_memory`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordMemoryFromSource.lean). Construct lookup/evaluator memory representation from source allocation and width invariants. Exact physical heap and atom-record storage, layout and scanner memory remain explicit; their preservation through execution and full source certificates are not established here.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMemoryFromSource SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_eval_memory
+```
+
+- **read_memory_heap_layout** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_memory_heap_layout`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordStateFromSource.lean). Derive heap layout and physical atom-record loads from actual ordered name memory, and construct the existing record evaluator state from source heap invariants. Runtime/name memory and source record coherence remain explicit; every-node preservation, source certificates and full interpreter correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordStateFromSource SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_memory_heap_layout
+```
+
+- **read_memory_atom_records** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_memory_atom_records`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordStateFromSource.lean). Derive heap layout and physical atom-record loads from actual ordered name memory, and construct the existing record evaluator state from source heap invariants. Runtime/name memory and source record coherence remain explicit; every-node preservation, source certificates and full interpreter correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordStateFromSource SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_memory_atom_records
+```
+
+- **record_state_from_source** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_state_from_source`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordStateFromSource.lean). Derive heap layout and physical atom-record loads from actual ordered name memory, and construct the existing record evaluator state from source heap invariants. Runtime/name memory and source record coherence remain explicit; every-node preservation, source certificates and full interpreter correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordStateFromSource SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_state_from_source
+```
+
+- **record_parsed_record_state** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_record_state`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordStateFromSource.lean). Initialized READ and all18 existing named Eval constructors derive heap/width invariants and final field-map coherence, then construct the common record evaluator state. Actual runtime and ordered name memory remain explicit; EvalMemory and the final atomic field map are not premises. Source annotation/certificate existence and full machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordStateFromSource SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_record_state
+```
+
+- **record_named_read_field_coherence** — [`SectorLisp.WasmBridge.record_named_read_field_coherence`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordFieldCoherence.lean). Corrected READ and all18 existing named source constructors derive the final record-coherent atomic map; both original GC orders are retained. No final-field or machine-run premise is supplied. Exact named-source metadata annotation and full certificates remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldCoherence SectorLisp.WasmBridge.record_named_read_field_coherence
+```
+
+- **record_named_eval_field_coherence** — [`SectorLisp.WasmBridge.record_named_eval_field_coherence`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordFieldCoherence.lean). Corrected READ and all18 existing named source constructors derive the final record-coherent atomic map; both original GC orders are retained. No final-field or machine-run premise is supplied. Exact named-source metadata annotation and full certificates remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldCoherence SectorLisp.WasmBridge.record_named_eval_field_coherence
+```
+
+- **record_parsed_field_coherence** — [`SectorLisp.WasmBridge.record_parsed_field_coherence`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordFieldCoherence.lean). Corrected READ and all18 existing named source constructors derive the final record-coherent atomic map; both original GC orders are retained. No final-field or machine-run premise is supplied. Exact named-source metadata annotation and full certificates remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldCoherence SectorLisp.WasmBridge.record_parsed_field_coherence
+```
