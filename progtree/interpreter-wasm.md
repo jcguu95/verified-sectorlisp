@@ -1,17 +1,19 @@
 # Our Sector Lisp interpreter, written in WebAssembly
 
-The current browser runtime is4603 bytes after the native28 original-name fallback repair. Earlier checked whole-module/runtime rows describe the preserved4604-byte baseline (`0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`), not a whole-module proof of the repaired binary. Current repair obligations are listed first below; complete interpreter correctness remains open.
+The current browser runtime is 4603 bytes after the native28 original-name fallback repair. Complete decoding, validation and deterministic canonical-import/data initialization now apply to this exact current binary. Earlier READ/Eval profiles and browser warm-up remain checked for the preserved 4604-byte baseline (`0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`) until their repaired-module bindings are proved. Complete interpreter correctness remains open.
 
 - Current original-name fallback repair
   - [x] Reproduce the ASCII long-READ/cache188 mismatch and prove the original offset55 lookup — [InternFallbackRepair.original_pending_name](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L32) and [InternFallbackRepair.pending_after_long_name](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L39).
   - [x] Decode the repaired native28 and execute its actual suffix entry from0 — [InternFallbackRepair.decoded](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L28) and [InternFallbackRepair.repaired_dynamic_entry](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L117). All other function bodies/data/imports/exports are unchanged.
   - [x] Prove original lookup compatibility for EVERY byte token and arbitrary appended dynamic names, without an ASCII pending premise — [InternFallbackRepair.full_lookup](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L62); supply the complete physical original31+LAMBDA chain — [InternFallbackRepair.full_names_stored](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L102).
   - [x] Validate the repaired WASM corpus and packaged browser host, including13 raw-cache and wrap regressions — [source-bound repair receipt](../wasm-interpreter-proof/evidence/intern-fallback-repair-proof.json).
-  - [ ] Rebind full native28/READ/evaluator simulation and concrete module initialization to the repaired4603-byte binary, then complete source metadata/certificates, growth bounds, mixed GC and final interpreter correctness.
+  - [x] Decode the complete current 4603-byte binary through every section and all 32 functions — [RepairedWholeModule.decoded](../wasm-interpreter-proof/SectorLispWasm/RepairedWholeModule.lean#L33).
+  - [x] Validate and instantiate that same current module with deterministic original-name/table data writes — [RepairedData.shipped_instantiates](../wasm-interpreter-proof/SectorLispWasm/RepairedData.lean#L63); [source-bound current-module receipt](../wasm-interpreter-proof/evidence/repaired-module-proof.json).
+  - [ ] Complete repaired native28/READ/evaluator simulation and profile/warm-up bindings, then source metadata/certificates, growth bounds, mixed GC and final interpreter correctness.
 
 [All progress trees](README.md) · [Project README](../README.md)
 
-The direct browser interpreter is implemented and tested. Its complete formal correctness proof is *not established*. Completed subproofs remain useful code-navigation landmarks.
+The direct browser interpreter is implemented and tested. Its complete formal correctness proof is *not established*. Completed subproofs remain useful code-navigation landmarks. The detailed formal proof rows below retain the 4,604-byte baseline source map; current-binary results are listed above.
 
 - [x] Implement direct source evaluation in Wasm.
   - [x] Reuse the native runtime — [eval](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L190), [apply](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L134), [collect](../sLispCompiler/SlispCompiler/Wasm/runtime-core.wat#L96).
@@ -297,7 +299,7 @@ The direct browser interpreter is implemented and tested. Its complete formal co
         - [x] Construct hit7/current-clause cdr11/body car10 and real selected-body Eval22 arguments — [evcon_selected_body_prefix](../wasm-interpreter-proof/SectorLispWasm/EvconRefetch.lean#L64).
         - [x] Construct NIL predicate selection, hit8 and real recursive Evcon18 arguments/early-return continuation — [evcon_skipped_call_prefix](../wasm-interpreter-proof/SectorLispWasm/EvconSkipped.lean#L27).
         - [x] Audit the non-NIL guard implication with a Lean counterexample — [evcon_nil_source_exists](../wasm-interpreter-proof/SectorLispWasm/EvconGuardAudit.lean#L19) and [evcon_nil_guard_input](../wasm-interpreter-proof/SectorLispWasm/EvconGuardAudit.lean#L41). Finite original Evcon alone permits NIL clauses under an explicit atomic map; this is not proved reachable from the shipped browser initial state.
-        - [x] Repair the source-incompatible require15 in the actual runtime; retain the complete original source cases. The shipped module is now4604bytes; old4612bytes and prior receipts are preserved.
+        - [x] Repair the source-incompatible require15 in the actual runtime; retain the complete original source cases. The preserved module after that Evcon repair has4604bytes; old4612bytes and prior receipts are preserved.
           - [x] Kernel-decode the repaired native18 instructions and construct entry/tick/four field calls for every represented source fetch, including NIL clauses — [evcon_repair_test_call_prefix](../wasm-interpreter-proof/SectorLispWasm/EvconRepair.lean#L69). No non-NIL or future callee execution premise remains in this prefix.
           - [x] Require the repaired actual closure in the current evaluator contract — [CurrentEvaluatorRuntime](../wasm-interpreter-proof/SectorLispWasm/EvconRepair.lean#L109). Legacy closure correctness is not assumed for the current store.
           - [x] Connect33 current module windows to their exact body/declaration arrays — [EvconRepairBinary.evcon_decoded](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L395). Other instruction bodies/declarations retain their existing arrays.

@@ -1,21 +1,23 @@
 # WebAssembly machine and runtime semantics
 
-The current browser runtime is4603 bytes after the native28 original-name fallback repair. Earlier checked whole-module/runtime rows describe the preserved4604-byte baseline (`0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`), not a whole-module proof of the repaired binary. Current repair obligations are listed first below; complete interpreter correctness remains open.
+The current browser runtime is 4603 bytes after the native28 original-name fallback repair. Complete decoding, validation and deterministic canonical-import/data initialization now apply to this exact current binary. Earlier READ/Eval profiles and browser warm-up remain checked for the preserved 4604-byte baseline (`0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`) until their repaired-module bindings are proved. Complete interpreter correctness remains open.
 
 - Current original-name fallback repair
   - [x] Reproduce the ASCII long-READ/cache188 mismatch and prove the original offset55 lookup — [InternFallbackRepair.original_pending_name](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L32) and [InternFallbackRepair.pending_after_long_name](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L39).
   - [x] Decode the repaired native28 and execute its actual suffix entry from0 — [InternFallbackRepair.decoded](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L28) and [InternFallbackRepair.repaired_dynamic_entry](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L117). All other function bodies/data/imports/exports are unchanged.
   - [x] Prove original lookup compatibility for EVERY byte token and arbitrary appended dynamic names, without an ASCII pending premise — [InternFallbackRepair.full_lookup](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L62); supply the complete physical original31+LAMBDA chain — [InternFallbackRepair.full_names_stored](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L102).
   - [x] Validate the repaired WASM corpus and packaged browser host, including13 raw-cache and wrap regressions — [source-bound repair receipt](../wasm-interpreter-proof/evidence/intern-fallback-repair-proof.json).
-  - [ ] Rebind full native28/READ/evaluator simulation and concrete module initialization to the repaired4603-byte binary, then complete source metadata/certificates, growth bounds, mixed GC and final interpreter correctness.
+  - [x] Decode the complete current 4603-byte binary through every section and all 32 functions — [RepairedWholeModule.decoded](../wasm-interpreter-proof/SectorLispWasm/RepairedWholeModule.lean#L33).
+  - [x] Validate and instantiate that same current module with deterministic original-name/table data writes — [RepairedData.shipped_instantiates](../wasm-interpreter-proof/SectorLispWasm/RepairedData.lean#L63); [source-bound current-module receipt](../wasm-interpreter-proof/evidence/repaired-module-proof.json).
+  - [ ] Complete repaired native28/READ/evaluator simulation and profile/warm-up bindings, then source metadata/certificates, growth bounds, mixed GC and final interpreter correctness.
 
 [All progress trees](README.md) · [Project README](../README.md)
 
-Partial proof foundation. Full module initialization and complete interpreter simulation are *not established*. The proof target is actual Wasm instructions, memory and calls, not an abstract reimplementation of the runtime.
+Partial proof foundation. Whole decoding, validation and deterministic initialization of the current module are proved; complete interpreter simulation is *not established*. The proof target is actual Wasm instructions, memory and calls, not an abstract reimplementation of the runtime. The detailed rows below retain the 4,604-byte baseline source map; current-binary results are listed above.
 
 - [ ] Complete the exact-module machine/runtime connection.
   - [x] Select and pin [Iris-Wasm Lean](https://github.com/elefthei/iris-wasm-lean/tree/cbda7a8c9fb39f89b1e3ddcff22400fde26fd1ad) as the underlying Wasm semantics.
-  - [x] Represent the shipped 4,604-byte repaired module — [EvconRepairBinary.bytes](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L223) and [byte_count](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L225). The legacy4,612bytes and decoding proofs remain preserved in `Binary.lean`.
+  - [x] Represent the preserved 4,604-byte baseline module — [EvconRepairBinary.bytes](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L223) and [byte_count](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L225). The legacy4,612bytes and decoding proofs remain preserved in `Binary.lean`.
   - [x] Kernel-connect33 current body/declaration windows, including repaired Evcon18 — [evcon_decoded](../wasm-interpreter-proof/SectorLispWasm/EvconRepairBinary.lean#L395). The older individual window proofs below refer to retained legacy offsets; current window equalities transport the unchanged body arrays.
   - [x] Decode selected exact function windows with the kernel.
     - [x] Allocation, copy and collection — [alloc_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L268), [copy_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L322), [collect_decoded](../wasm-interpreter-proof/SectorLispWasm/Binary.lean#L334).
