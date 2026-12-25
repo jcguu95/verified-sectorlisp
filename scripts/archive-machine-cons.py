@@ -4,8 +4,10 @@ import hashlib
 import json
 import subprocess
 from pathlib import Path
+from git_blob_reader import GitBlobReader
 
 root=Path(__file__).resolve().parents[1]
+blob_reader = GitBlobReader(root)
 jobs=['machine-bytes-r1-v1','machine-state-r1-v1','machine-core-r1-v1',
       'machine-memory-r1-v2','machine-loaded-code-r1-v3',
       'machine-cons-r1-v2','machine-cons-audit-r1-v1']
@@ -37,6 +39,6 @@ archive={'artifacts':artifacts,'source_bundle':{'path':str(bundle.relative_to(ro
     'sha256':sha(bundle),'heads':heads}}
 (root/'evidence/machine-cons-artifact-archive.json').write_text(json.dumps(archive,indent=2)+'\n')
 for name in ['source-pins.sha256','source-and-imports.sha256']:
-    data=subprocess.check_output(['git','show',r['repo_head']+':'+name],cwd=root)
+    data=blob_reader.read_verification_input(r['repo_head'], name)
     (root/('evidence/machine-cons-'+name)).write_bytes(data)
 print(json.dumps(archive,indent=2))

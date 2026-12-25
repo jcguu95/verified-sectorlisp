@@ -13,7 +13,7 @@ root = Path(__file__).resolve().parents[1]
 sysroot = Path('/path/to/verification')
 lean = sysroot / 'bin/lean'
 assert hashlib.sha256(lean.read_bytes()).hexdigest() == 'bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38'
-subprocess.run(['sha256sum', '-c', 'source-and-imports.sha256'], cwd=root, check=True)
+subprocess.run(['sha256sum', '-c', 'verification/source-and-imports.sha256'], cwd=root, check=True)
 env = dict(os.environ)
 for name in ('LEAN_PATH', 'LEAN_SRC_PATH', 'LEAN_SYSROOT', 'LD_LIBRARY_PATH'):
     env.pop(name, None)
