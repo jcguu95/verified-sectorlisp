@@ -2348,3 +2348,37 @@ lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.Repaire
 ```sh
 lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallBudgets SectorLisp.WasmBridge.application_gc_certificate_from_entry
 ```
+
+## WASM canonical source PRINT existence and execution
+
+An admissible canonical live result retains the original source PRINT execution, cost, state, events and raw AX word. Its result width and the existing PRINT certificate branch are constructed; the complete Apply19 simulation has no result-width premise. Large-heap aliases need not be equal pointers. Runtime/name-memory, finite resources, full all18 source certificate existence and raw-field/failure scope remain explicit or open as described below.
+
+- **print_pointer_canonical** — [`SectorLisp.WasmBridge.RepairedReader.print_pointer_canonical`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintCanonicalSource.lean). Derive an admissible canonical source PRINT result with the same recursive execution, cost, state, events and AX word. Construct the existing PRINT source-certificate branch and full Apply19 simulation without a result-width premise. Large-heap aliases need not be equal pointers; runtime/name-memory and finite resources remain explicit. Full all18 certificate existence and raw-field/failure correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalSource SectorLisp.WasmBridge.RepairedReader.print_pointer_canonical
+```
+
+- **print_builtin_cost_canonical** — [`SectorLisp.WasmBridge.RepairedReader.print_builtin_cost_canonical`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintCanonicalSource.lean). Derive an admissible canonical source PRINT result with the same recursive execution, cost, state, events and AX word. Construct the existing PRINT source-certificate branch and full Apply19 simulation without a result-width premise. Large-heap aliases need not be equal pointers; runtime/name-memory and finite resources remain explicit. Full all18 certificate existence and raw-field/failure correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalSource SectorLisp.WasmBridge.RepairedReader.print_builtin_cost_canonical
+```
+
+- **record_named_print_cost_canonical** — [`SectorLisp.WasmBridge.RepairedReader.record_named_print_cost_canonical`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintCanonicalSource.lean). Derive an admissible canonical source PRINT result with the same recursive execution, cost, state, events and AX word. Construct the existing PRINT source-certificate branch and full Apply19 simulation without a result-width premise. Large-heap aliases need not be equal pointers; runtime/name-memory and finite resources remain explicit. Full all18 certificate existence and raw-field/failure correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalSource SectorLisp.WasmBridge.RepairedReader.record_named_print_cost_canonical
+```
+
+- **record_apply_print_certificate_exists** — [`SectorLisp.WasmBridge.RepairedReader.record_apply_print_certificate_exists`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintCanonicalSource.lean). Derive an admissible canonical source PRINT result with the same recursive execution, cost, state, events and AX word. Construct the existing PRINT source-certificate branch and full Apply19 simulation without a result-width premise. Large-heap aliases need not be equal pointers; runtime/name-memory and finite resources remain explicit. Full all18 certificate existence and raw-field/failure correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalSource SectorLisp.WasmBridge.RepairedReader.record_apply_print_certificate_exists
+```
+
+- **record_named_print_simulation_canonical** — [`SectorLisp.WasmBridge.RepairedReader.record_named_print_simulation_canonical`](wasm-interpreter-proof/SectorLispWasm/RepairedPrintCanonicalSource.lean). Derive an admissible canonical source PRINT result with the same recursive execution, cost, state, events and AX word. Construct the existing PRINT source-certificate branch and full Apply19 simulation without a result-width premise. Large-heap aliases need not be equal pointers; runtime/name-memory and finite resources remain explicit. Full all18 certificate existence and raw-field/failure correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintCanonicalSource SectorLisp.WasmBridge.RepairedReader.record_named_print_simulation_canonical
+```
