@@ -2716,3 +2716,33 @@ The actual require5 failure reaches abort4 through Core machine instructions; th
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EntryFuelFailure SectorLisp.WasmBridge.eval_zero_fuel_terminal
   ```
+
+## WASM memory-growth failure execution
+
+These entries construct the actual ensure7 growth-failure path, including page rounding, branch selection, memory.grow returning −1, local2 assignment and require5/abort4 with code18 and the original end word. The whole store and host world are retained; temporary native locals are represented in the suspended continuation, and the caller remains unchanged. Every continuation at the abort boundary is empty.
+
+The existing foundation permits memory.grow failure even when successful growth is possible. These are existence proofs for that permitted failure path, not proofs of inevitable failure or deterministic execution. Remaining guard triggers, exact failed JavaScript host observations and full original-specification correspondence remain open.
+
+- **`SectorLisp.WasmBridge.initialized_ensure_growth_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedEnsureFailure.lean). Derives all native/import/memory bindings from the current restored initialized store; the one-page memory must need growth, and page rounding must not overflow.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedEnsureFailure SectorLisp.WasmBridge.initialized_ensure_growth_failure
+  ```
+
+- **`SectorLisp.WasmBridge.ensure_growth_failure_abort`** — [source](wasm-interpreter-proof/SectorLispWasm/EnsureFailure.lean). Concrete memory, native/import bindings and valid local indices are explicit; no future run or failure state is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EnsureFailure SectorLisp.WasmBridge.ensure_growth_failure_abort
+  ```
+
+- **`SectorLisp.WasmBridge.ensure_body_growth_failure_abort`** — [source](wasm-interpreter-proof/SectorLispWasm/EnsureFailure.lean). Concrete memory, native/import bindings and valid local indices are explicit; no future run or failure state is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EnsureFailure SectorLisp.WasmBridge.ensure_body_growth_failure_abort
+  ```
+
+- **`SectorLisp.WasmBridge.ensure_call_growth_failure_terminal`** — [source](wasm-interpreter-proof/SectorLispWasm/EnsureFailure.lean). Concrete memory, native/import bindings and valid local indices are explicit; no future run or failure state is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EnsureFailure SectorLisp.WasmBridge.ensure_call_growth_failure_terminal
+  ```

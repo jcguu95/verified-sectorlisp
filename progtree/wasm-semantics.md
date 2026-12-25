@@ -16,6 +16,8 @@ This tree records the current machine/runtime connection. [The interpreter tree]
 
 - [x] Connect actual zero-fuel tick/Eval22, including the restored initialized store, and invalid-pointer decoder calls to terminal abort4 — [EntryFuelFailure](../wasm-interpreter-proof/SectorLispWasm/EntryFuelFailure.lean) and [DecodeFailure](../wasm-interpreter-proof/SectorLispWasm/DecodeFailure.lean). Other guard triggers and failed host observations remain open.
 
+- [x] Construct the permitted failed memory.grow path through complete ensure7 and current restored initialization — [InitializedEnsureFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedEnsureFailure.lean). Successful growth can coexist in the existing semantics; no deterministic-growth claim is made.
+
 ## Remaining full-scope connection
 
 - [ ] Connect all interpreter failure triggers and exact failed host observations to this same machine semantics.
