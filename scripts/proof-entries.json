@@ -4078,5 +4078,55 @@
     "title": "source program",
     "scope": "Main finite carried-source program theorem: actual initialized READ31, exact host/cache boundary and full all18 Eval22, with common memory/state, ordered I/O and combined fuel/steps. Read/Eval costs and every recursive certificate are constructed. Finite source execution, root tick budget, final atom/word ceilings and RecordParsedProgram.Conditions (actual input/fuel/memory/host/output capacities) remain explicit. No annotation, cost, certificate, heap-width, post-state or run premise. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
     "group": "WASM all18 source certificates and actual program"
+  },
+  {
+    "key": "wasm-host-failure-browser_failure_step_impossible",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFailure",
+    "declaration": "SectorLisp.WasmBridge.browser_failure_step_impossible",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFailure SectorLisp.WasmBridge.browser_failure_step_impossible",
+    "title": "browser failure step impossible",
+    "scope": "At an actual pending host value, the exact browserReply returning none excludes both Core reduction and normal host resumption. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.",
+    "group": "WASM abort and failed require execution"
+  },
+  {
+    "key": "wasm-host-failure-browser_run_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFailure",
+    "declaration": "SectorLisp.WasmBridge.browser_run_terminal",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFailure SectorLisp.WasmBridge.browser_run_terminal",
+    "title": "browser run terminal",
+    "scope": "A configuration with no BrowserStep has only the empty BrowserRun back to itself. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.",
+    "group": "WASM abort and failed require execution"
+  },
+  {
+    "key": "wasm-host-failure-browser_abort_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostFailure",
+    "declaration": "SectorLisp.WasmBridge.browser_abort_terminal",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFailure SectorLisp.WasmBridge.browser_abort_terminal",
+    "title": "browser abort terminal",
+    "scope": "Abort import4, with its actual reason/detail and arbitrary real caller context, has no normal continuation. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.",
+    "group": "WASM abort and failed require execution"
+  },
+  {
+    "key": "wasm-require-failure-require_zero_body",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RequireFailure",
+    "declaration": "SectorLisp.WasmBridge.require_zero_body",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RequireFailure SectorLisp.WasmBridge.require_zero_body",
+    "title": "require zero body",
+    "scope": "Executes the actual decoded require body with zero condition through both argument reads and native host dispatch, retaining reason/detail and the pending unreachable continuation. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.",
+    "group": "WASM abort and failed require execution"
+  },
+  {
+    "key": "wasm-require-failure-require_zero_call_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RequireFailure",
+    "declaration": "SectorLisp.WasmBridge.require_zero_call_terminal",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RequireFailure SectorLisp.WasmBridge.require_zero_call_terminal",
+    "title": "require zero call terminal",
+    "scope": "Executes the complete actual native require5 call with zero condition to abort4, then proves every continuation is empty and ends in that same configuration. Concrete native/host bindings are explicit; no future run or post-state is a premise. This concerns the existing WASM normal-resumption model. Full exception observations, all interpreter guard triggers, raw-field behavior and full original-scope correctness remain open.",
+    "group": "WASM abort and failed require execution"
   }
 ]
