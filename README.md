@@ -68,7 +68,7 @@
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **485 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **492 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 
