@@ -1618,5 +1618,155 @@
     "scope": "Full actual Apply19 READ with one native31 pending reset and complete coherent post-state; explicit finite host/resource duties remain. Full mutual interpreter simulation remains open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordApplyRead SectorLisp.WasmBridge.RepairedReader.record_apply_read_correct",
     "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-X86-FirmwareKeyboardReturnWord-return_memory",
+    "title": "return_memory",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardReturnWordKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardReturnWord.return_memory",
+    "scope": "Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardReturnWordKernelCheck SectorLisp.X86.FirmwareKeyboardReturnWord.return_memory",
+    "group": "Original keyboard return and exit"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-X86-FirmwareKeyboardReturnWord-return_words",
+    "title": "return_words",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardReturnWordKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardReturnWord.return_words",
+    "scope": "Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardReturnWordKernelCheck SectorLisp.X86.FirmwareKeyboardReturnWord.return_words",
+    "group": "Original keyboard return and exit"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-X86-FirmwareKeyboardReturnWord-push_restore_actual",
+    "title": "push_restore_actual",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardReturnWordKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardReturnWord.push_restore_actual",
+    "scope": "Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardReturnWordKernelCheck SectorLisp.X86.FirmwareKeyboardReturnWord.push_restore_actual",
+    "group": "Original keyboard return and exit"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-X86-FirmwareKeyboardExit-exit_frame",
+    "title": "exit_frame",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardExitKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardExit.exit_frame",
+    "scope": "Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardExitKernelCheck SectorLisp.X86.FirmwareKeyboardExit.exit_frame",
+    "group": "Original keyboard return and exit"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-X86-FirmwareKeyboardExit-exit_actual",
+    "title": "exit_actual",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardExitKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardExit.exit_actual",
+    "scope": "Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardExitKernelCheck SectorLisp.X86.FirmwareKeyboardExit.exit_actual",
+    "group": "Original keyboard return and exit"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-InitializedEvaluator-record_initial_state",
+    "title": "record_initial_state",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordInitialized",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.record_initial_state",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordInitialized SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.record_initial_state",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-record_atomic_atoms",
+    "title": "record_atomic_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_atomic_atoms",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_atomic_atoms",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-primitive_record_read_heap",
+    "title": "primitive_record_read_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.primitive_record_read_heap",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.primitive_record_read_heap",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-RecordHeap-eval_heap",
+    "title": "eval_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvalHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.eval_heap",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.eval_heap",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-RecordHeap-evlis_heap",
+    "title": "evlis_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvalHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.evlis_heap",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.evlis_heap",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-RecordHeap-evcon_heap",
+    "title": "evcon_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvalHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.evcon_heap",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.evcon_heap",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-RecordHeap-apply_heap",
+    "title": "apply_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvalHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.apply_heap",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.apply_heap",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-RecordHeap-parsed_evaluator_invariants",
+    "title": "parsed_evaluator_invariants",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordParsedEvalHeap",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_evaluator_invariants",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_evaluator_invariants",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-RecordHeap-parsed_eval_heap",
+    "title": "parsed_eval_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordParsedEvalHeap",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_heap",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_heap",
+    "group": "Corrected initialized state and source heap GC"
+  },
+  {
+    "key": "record-heap-gc-SectorLisp-WasmBridge-RepairedReader-SourceHeap-RecordHeap-parsed_eval_gc_exists",
+    "title": "parsed_eval_gc_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordParsedEvalHeap",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_gc_exists",
+    "scope": "Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_gc_exists",
+    "group": "Corrected initialized state and source heap GC"
   }
 ]

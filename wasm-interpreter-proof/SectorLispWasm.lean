@@ -368,3 +368,7 @@ import SectorLispWasm.RepairedRecordEvaluationBase
 import SectorLispWasm.RepairedRecordPrint
 import SectorLispWasm.RepairedRecordReadValue
 import SectorLispWasm.RepairedRecordApplyRead
+import SectorLispWasm.RepairedRecordInitialized
+import SectorLispWasm.RepairedRecordHeapInvariant
+import SectorLispWasm.RepairedRecordEvalHeapInvariant
+import SectorLispWasm.RepairedRecordParsedEvalHeap
