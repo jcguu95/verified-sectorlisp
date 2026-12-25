@@ -1038,5 +1038,255 @@
     "scope": "Actual handler IP20/IP24 stores and readback; full keyboard handler, service/ABI and original main theorem availability remain open.",
     "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardCommitKeyKernelCheck SectorLisp.X86.FirmwareKeyboardCommitKey.commit_key_actual",
     "group": "Original 8086 keyboard firmware progress"
+  },
+  {
+    "key": "record-coherent-SectorLisp-AssemblyReader-refresh_fields_frame",
+    "title": "refresh_fields_frame",
+    "project": "root",
+    "module": "SectorLisp.AssemblyReadFields",
+    "declaration": "SectorLisp.AssemblyReader.refresh_fields_frame",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyReadFields SectorLisp.AssemblyReader.refresh_fields_frame",
+    "group": "Corrected READ source interface"
+  },
+  {
+    "key": "record-coherent-SectorLisp-AssemblyReader-read_fields_of_read",
+    "title": "read_fields_of_read",
+    "project": "root",
+    "module": "SectorLisp.AssemblyReadFields",
+    "declaration": "SectorLisp.AssemblyReader.read_fields_of_read",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyReadFields SectorLisp.AssemblyReader.read_fields_of_read",
+    "group": "Corrected READ source interface"
+  },
+  {
+    "key": "record-coherent-SectorLisp-AssemblyReader-read_fields_atomic",
+    "title": "read_fields_atomic",
+    "project": "root",
+    "module": "SectorLisp.AssemblyReadFields",
+    "declaration": "SectorLisp.AssemblyReader.read_fields_atomic",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyReadFields SectorLisp.AssemblyReader.read_fields_atomic",
+    "group": "Corrected READ source interface"
+  },
+  {
+    "key": "record-coherent-SectorLisp-AssemblyReader-read_fields_source",
+    "title": "read_fields_source",
+    "project": "root",
+    "module": "SectorLisp.AssemblyReadFields",
+    "declaration": "SectorLisp.AssemblyReader.read_fields_source",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyReadFields SectorLisp.AssemblyReader.read_fields_source",
+    "group": "Corrected READ source interface"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-source_record_byte",
+    "title": "source_record_byte",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadFieldSemantics",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.source_record_byte",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.source_record_byte",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-source_record_fields",
+    "title": "source_record_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadFieldSemantics",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.source_record_fields",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.source_record_fields",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-ReaderMemory-refreshed_eval_memory",
+    "title": "refreshed_eval_memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadFieldSemantics",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ReaderMemory.refreshed_eval_memory",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.ReaderMemory.refreshed_eval_memory",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-ReaderMemory-refreshed_domain_not_protected",
+    "title": "refreshed_domain_not_protected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadFieldSemantics",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ReaderMemory.refreshed_domain_not_protected",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.ReaderMemory.refreshed_domain_not_protected",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-read_fields_evaluator_correct",
+    "title": "read_fields_evaluator_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadFieldSemantics",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_fields_evaluator_correct",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadFieldSemantics SectorLisp.WasmBridge.RepairedReader.read_fields_evaluator_correct",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationState-native_fields",
+    "title": "native_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.native_fields",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationState SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.native_fields",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-read_fields_record_state",
+    "title": "read_fields_record_state",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_fields_record_state",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationState SectorLisp.WasmBridge.RepairedReader.read_fields_record_state",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationState-afterTick",
+    "title": "afterTick",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.afterTick",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.afterTick",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-record_apply_atom_correct",
+    "title": "record_apply_atom_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_apply_atom_correct",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_atom_correct",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-record_apply_eq_correct",
+    "title": "record_apply_eq_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_apply_eq_correct",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_eq_correct",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-record_apply_car_correct",
+    "title": "record_apply_car_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_apply_car_correct",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_car_correct",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-record_apply_cdr_correct",
+    "title": "record_apply_cdr_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_apply_cdr_correct",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_cdr_correct",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-RepairedReader-record_apply_cons_correct",
+    "title": "record_apply_cons_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_apply_cons_correct",
+    "scope": "Same actual WASM machine and finite runtime/memory/resource premises; complete mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitives SectorLisp.WasmBridge.RepairedReader.record_apply_cons_correct",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-record_primitive_cost_spec",
+    "title": "record_primitive_cost_spec",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.record_primitive_cost_spec",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_primitive_cost_spec",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-record_eval_cost_exists",
+    "title": "record_eval_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.record_eval_cost_exists",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_eval_cost_exists",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-record_evlis_cost_exists",
+    "title": "record_evlis_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.record_evlis_cost_exists",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_evlis_cost_exists",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-record_evcon_cost_exists",
+    "title": "record_evcon_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.record_evcon_cost_exists",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_evcon_cost_exists",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-record_apply_cost_exists",
+    "title": "record_apply_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.record_apply_cost_exists",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_apply_cost_exists",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-record_primitive_source_effects",
+    "title": "record_primitive_source_effects",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.record_primitive_source_effects",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.record_primitive_source_effects",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-read_fields_cost_erases",
+    "title": "read_fields_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.read_fields_cost_erases",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.read_fields_cost_erases",
+    "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-coherent-SectorLisp-WasmBridge-read_fields_cost_exists",
+    "title": "read_fields_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.read_fields_cost_exists",
+    "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.read_fields_cost_exists",
+    "group": "Corrected READ evaluator integration"
   }
 ]
