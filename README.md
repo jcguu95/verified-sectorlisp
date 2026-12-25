@@ -17,6 +17,8 @@ Finite original car-first Eval, Evlis, Evcon and Apply now derive heap validity,
 
 The shared GC source certificate and both mutual interpreter simulations now use the exact copying peak, rather than charging the full result tree. The staging peak is the post-Apply frontier plus the compacted collector growth; old pointers return without allocating their subtrees. Complete native copier/collector executions and restoration of the evaluator state are proved under this exact space bound. The original application parent step also constructs its source certificate from two child certificates, initial heap/environment invariants and its actual source collection, deriving GC compatibility and ticks. **Verify the entries:** [WASM exact GC capacity](audit.md#wasm-exact-gc-capacity). Global child-certificate construction, primitive metadata/memory coherence and remaining resource/failure duties are still open.
 
+Complete current READ now derives every atom-region byte from the original ordered name records, including newly interned names, terminating NULs, words crossing spelling boundaries and the initialized zero suffix. Intern, scanner, allocation and collector proofs preserve that suffix through the existing complete mutual simulations. Native31 returns a full evaluator-memory representation with an explicitly refreshed record-derived field map. **Verify the entries:** [WASM intern and READ field memory](audit.md#wasm-intern-and-read-field-memory). The original READ source transition still retains its old field table; updating that transition, establishing whole-scope certificates and covering remaining raw-field/resource/failure behavior are open. This does not establish complete interpreter correctness.
+
 ## Implementations
 
 ### Compilers
@@ -46,6 +48,7 @@ The shared GC source certificate and both mutual interpreter simulations now use
 
    - 🚧 **Legacy conditional theorem.** [`runtime_eval_budget_semantic_first_return_refines`](SectorLisp/X86/RuntimeBudgetSemanticFirstReturnRefinement.lean) has a global `PrintObservedFirmwareEnvironment` premise. The [counterstate proof](SectorLisp/X86/FirmwareCounterstateKernelCheck.lean) shows this environment has no inhabitant: its supply condition demands successful BIOS handling even for memory with an undecodable handler. The theorem therefore cannot be instantiated for an actual interpreter execution. This is a contract defect, not a kernel inconsistency; the firmware compatibility boundary and the central theorem need repair.
    - **Separate scoped proof.** [`fixed_binary_eval_from_initial_state`](SectorLisp/X86/AdmittedCompleteOriginalKernelCheck.lean) uses explicit guarded BIOS compatibility/availability, initial representation, a recursive invariant and finite resource budget. A concrete physical-firmware instance is not established. Despite the historical filename, the checker below requires the declaration to have no `sorryAx`.
+   - **Concrete keyboard handler progress.** The exact IP20/IP24 stores now commit the advanced input cursor and loaded key to actual RAM, retain registers/segments/flags and preserve the loaded handler. The complete handler, service/ABI and keyboard availability instance remain open. **Verify these partial steps:** [Keyboard firmware progress](audit.md#original-8086-keyboard-firmware-progress).
    - **Verify both entries:** [Original 8086 interpreter proofs](audit.md#original-8086-interpreter-proofs). The legacy central completion claim remains withdrawn; its old import chain also has known build failures and is not presented as a passing check.
 
 2. ✅ **Our Sector Lisp interpreter, written in Lean.** [Progress and code map](progtree/interpreter-lean.md)
@@ -70,7 +73,7 @@ The shared GC source certificate and both mutual interpreter simulations now use
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **88 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **104 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 

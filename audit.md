@@ -557,3 +557,109 @@ These results replace the conservative full-tree copying bound in the shared sou
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplicationPeakCertificate SectorLisp.WasmBridge.RepairedReader.CanonicalGc.parsed_application_certificate_of_source_collection
   ```
+
+
+## WASM intern and READ field memory
+
+These representation results derive current atom-region bytes from the actual ordered original READ records and the proved initialized zero suffix. They retain the full native31 execution. The refreshed field map is explicit; replacing the frozen map in the original READ source transition, whole-scope certificate existence, cell-valued/invalid raw fields and remaining resource/failure behavior are still open.
+
+- **Exact complete intern byte update** — [`SectorLisp.WasmBridge.intern_created_view`](wasm-interpreter-proof/SectorLispWasm/InternAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.intern_created_view
+  ```
+
+- **Current byte-view atomic field domain** — [`SectorLisp.WasmBridge.view_atomic_fields_iff`](wasm-interpreter-proof/SectorLispWasm/InternAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.view_atomic_fields_iff
+  ```
+
+- **Current byte-view field memory** — [`SectorLisp.WasmBridge.view_atomic_fields_stored`](wasm-interpreter-proof/SectorLispWasm/InternAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.view_atomic_fields_stored
+  ```
+
+- **Created-name physical field loads** — [`SectorLisp.WasmBridge.intern_created_atomic_fields`](wasm-interpreter-proof/SectorLispWasm/InternAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.intern_created_atomic_fields
+  ```
+
+- **Full evaluator memory after intern creation** — [`SectorLisp.WasmBridge.EvalMemory.afterInternView`](wasm-interpreter-proof/SectorLispWasm/InternAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.EvalMemory.afterInternView
+  ```
+
+- **Both complete intern lookup outcomes** — [`SectorLisp.WasmBridge.intern_result_view`](wasm-interpreter-proof/SectorLispWasm/InternAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.intern_result_view
+  ```
+
+- **Full evaluator memory after either intern outcome** — [`SectorLisp.WasmBridge.EvalMemory.afterInternResultView`](wasm-interpreter-proof/SectorLispWasm/InternAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.EvalMemory.afterInternResultView
+  ```
+
+- **All contiguous original record bytes** — [`SectorLisp.WasmBridge.InternDynamicStored.byte_view`](wasm-interpreter-proof/SectorLispWasm/RepairedReadAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.InternDynamicStored.byte_view
+  ```
+
+- **Original record view zero suffix** — [`SectorLisp.WasmBridge.InternDynamicStored.byte_above`](wasm-interpreter-proof/SectorLispWasm/RepairedReadAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.InternDynamicStored.byte_above
+  ```
+
+- **Complete READ atom-region byte view** — [`SectorLisp.WasmBridge.RepairedReader.ReadMemory.atom_bytes`](wasm-interpreter-proof/SectorLispWasm/RepairedReadAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.RepairedReader.ReadMemory.atom_bytes
+  ```
+
+- **Reader source records determine physical atom bytes** — [`SectorLisp.WasmBridge.RepairedReader.ReaderMemory.atom_bytes`](wasm-interpreter-proof/SectorLispWasm/RepairedReadAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.RepairedReader.ReaderMemory.atom_bytes
+  ```
+
+- **Reader records derive full evaluator field memory** — [`SectorLisp.WasmBridge.RepairedReader.ReaderMemory.eval_memory_from_records`](wasm-interpreter-proof/SectorLispWasm/RepairedReadAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.RepairedReader.ReaderMemory.eval_memory_from_records
+  ```
+
+- **Complete native31 with refreshed evaluator field memory** — [`SectorLisp.WasmBridge.RepairedReader.evaluator_read_record_memory_correct`](wasm-interpreter-proof/SectorLispWasm/RepairedReadAtomicView.lean). Exact source records/byte representation and stated finite layout/resource bounds remain explicit; this is not complete interpreter correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.RepairedReader.evaluator_read_record_memory_correct
+  ```
+
+
+## Original 8086 keyboard firmware progress
+
+These are actual decoded handler steps and RAM facts used toward a concrete keyboard-availability instance for the original interpreter main theorem. They do not establish the whole handler, queue service, ABI, guarded availability or complete interpreter correctness.
+
+- **saved_memory** — [`SectorLisp.X86.FirmwareKeyboardCommitKey.saved_memory`](SectorLisp/X86/KeyboardCommitKeyKernelCheck.lean). Actual loaded handler and CS/DS/IP assumptions are explicit; no intended key, completed firmware or interpreter result is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardCommitKeyKernelCheck SectorLisp.X86.FirmwareKeyboardCommitKey.saved_memory
+  ```
+
+- **saved_words** — [`SectorLisp.X86.FirmwareKeyboardCommitKey.saved_words`](SectorLisp/X86/KeyboardCommitKeyKernelCheck.lean). Actual loaded handler and CS/DS/IP assumptions are explicit; no intended key, completed firmware or interpreter result is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardCommitKeyKernelCheck SectorLisp.X86.FirmwareKeyboardCommitKey.saved_words
+  ```
+
+- **commit_key_actual** — [`SectorLisp.X86.FirmwareKeyboardCommitKey.commit_key_actual`](SectorLisp/X86/KeyboardCommitKeyKernelCheck.lean). Actual loaded handler and CS/DS/IP assumptions are explicit; no intended key, completed firmware or interpreter result is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardCommitKeyKernelCheck SectorLisp.X86.FirmwareKeyboardCommitKey.commit_key_actual
+  ```

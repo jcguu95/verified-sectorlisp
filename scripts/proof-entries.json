@@ -878,5 +878,165 @@
     "scope": "Initialized original READ and the source reset supply the initial heap/atomic properties. Child certificates, original source collection and scalar peak construct the parent certificate; complete interpreter correctness remains open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplicationPeakCertificate SectorLisp.WasmBridge.RepairedReader.CanonicalGc.parsed_application_certificate_of_source_collection",
     "group": "WASM exact GC capacity"
+  },
+  {
+    "key": "atom-view-intern_created_view",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternAtomicView",
+    "declaration": "SectorLisp.WasmBridge.intern_created_view",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.intern_created_view",
+    "title": "intern_created_view",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-view_atomic_fields_iff",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternAtomicView",
+    "declaration": "SectorLisp.WasmBridge.view_atomic_fields_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.view_atomic_fields_iff",
+    "title": "view_atomic_fields_iff",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-view_atomic_fields_stored",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternAtomicView",
+    "declaration": "SectorLisp.WasmBridge.view_atomic_fields_stored",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.view_atomic_fields_stored",
+    "title": "view_atomic_fields_stored",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-intern_created_atomic_fields",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternAtomicView",
+    "declaration": "SectorLisp.WasmBridge.intern_created_atomic_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.intern_created_atomic_fields",
+    "title": "intern_created_atomic_fields",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-EvalMemory-afterInternView",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternAtomicView",
+    "declaration": "SectorLisp.WasmBridge.EvalMemory.afterInternView",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.EvalMemory.afterInternView",
+    "title": "afterInternView",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-intern_result_view",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternAtomicView",
+    "declaration": "SectorLisp.WasmBridge.intern_result_view",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.intern_result_view",
+    "title": "intern_result_view",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-EvalMemory-afterInternResultView",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternAtomicView",
+    "declaration": "SectorLisp.WasmBridge.EvalMemory.afterInternResultView",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternAtomicView SectorLisp.WasmBridge.EvalMemory.afterInternResultView",
+    "title": "afterInternResultView",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-InternDynamicStored-byte_view",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicView",
+    "declaration": "SectorLisp.WasmBridge.InternDynamicStored.byte_view",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.InternDynamicStored.byte_view",
+    "title": "byte_view",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-InternDynamicStored-byte_above",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicView",
+    "declaration": "SectorLisp.WasmBridge.InternDynamicStored.byte_above",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.InternDynamicStored.byte_above",
+    "title": "byte_above",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-RepairedReader-ReadMemory-atom_bytes",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ReadMemory.atom_bytes",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.RepairedReader.ReadMemory.atom_bytes",
+    "title": "atom_bytes",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-RepairedReader-ReaderMemory-atom_bytes",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ReaderMemory.atom_bytes",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.RepairedReader.ReaderMemory.atom_bytes",
+    "title": "atom_bytes",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-RepairedReader-ReaderMemory-eval_memory_from_records",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ReaderMemory.eval_memory_from_records",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.RepairedReader.ReaderMemory.eval_memory_from_records",
+    "title": "eval_memory_from_records",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "atom-view-RepairedReader-evaluator_read_record_memory_correct",
+    "group": "WASM intern and READ field memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.evaluator_read_record_memory_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicView SectorLisp.WasmBridge.RepairedReader.evaluator_read_record_memory_correct",
+    "title": "evaluator_read_record_memory_correct",
+    "scope": "Exact source-record/byte representation with explicit finite layout and resource bounds; original frozen-map transition and full interpreter correctness remain open."
+  },
+  {
+    "key": "keyboard-commit-saved_memory",
+    "title": "saved_memory",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardCommitKeyKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardCommitKey.saved_memory",
+    "scope": "Actual handler IP20/IP24 stores and readback; full keyboard handler, service/ABI and original main theorem availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardCommitKeyKernelCheck SectorLisp.X86.FirmwareKeyboardCommitKey.saved_memory",
+    "group": "Original 8086 keyboard firmware progress"
+  },
+  {
+    "key": "keyboard-commit-saved_words",
+    "title": "saved_words",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardCommitKeyKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardCommitKey.saved_words",
+    "scope": "Actual handler IP20/IP24 stores and readback; full keyboard handler, service/ABI and original main theorem availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardCommitKeyKernelCheck SectorLisp.X86.FirmwareKeyboardCommitKey.saved_words",
+    "group": "Original 8086 keyboard firmware progress"
+  },
+  {
+    "key": "keyboard-commit-commit_key_actual",
+    "title": "commit_key_actual",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardCommitKeyKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardCommitKey.commit_key_actual",
+    "scope": "Actual handler IP20/IP24 stores and readback; full keyboard handler, service/ABI and original main theorem availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardCommitKeyKernelCheck SectorLisp.X86.FirmwareKeyboardCommitKey.commit_key_actual",
+    "group": "Original 8086 keyboard firmware progress"
   }
 ]

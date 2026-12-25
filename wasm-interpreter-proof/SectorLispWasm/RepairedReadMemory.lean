@@ -15,6 +15,8 @@ structure ReadMemory (env : ReadRuntime) (heap : SectorLisp.Heap) (count finish 
   heap : HeapStored heap count (memoryView m.data)
   atomMemory : 65536≤lengthMem m
   heapCapacity : ∀ index,index<count → SlispCompiler.Wasm.cellAddress index+8≤lengthMem m
+  /-- Unallocated atom bytes remain the actual initialized zero suffix. -/
+  atomTail : ∀ address, finish≤address → address<32768 → memoryView m.data address=0
 
 /-- Intern's source frontier and records have an exact physical representation, preserving the heap. -/
 theorem ReadMemory.afterIntern {env : ReadRuntime} {heap : SectorLisp.Heap} {count finish : Nat}
@@ -37,12 +39,15 @@ theorem ReadMemory.afterIntern {env : ReadRuntime} {heap : SectorLisp.Heap} {cou
     · simp only [internResultMemory,X86.internName,lookup]
       refine ⟨memory.builtinNames.created finish token memory.builtinBefore room atom,
         (by simpa only [List.append_assoc] using memory.dynamicNames.appendCreated token nonzero room atom),?_,
-        intern_created_heap memory.heap finish token room atom,?_,?_⟩
+        intern_created_heap memory.heap finish token room atom,?_,?_,?_⟩
       · intro j offset name found
         have before:=memory.builtinBefore j offset name found; omega
       · rw [internCreatedMemory_length m finish token room]; exact memory.atomMemory
       · intro index before
         rw [internCreatedMemory_length m finish token room]; exact memory.heapCapacity index before
+      · intro address afterEnd below
+        rw [internCreatedMemory_outside m finish token room address (Or.inr afterEnd)]
+        exact memory.atomTail address (by omega) below
 
 /-- Complete scanner preservation retains names, pointer table, heap and initial atom capacity.
 The frame and capacity properties are proved by scan_correct from actual scanner execution. -/
@@ -54,11 +59,14 @@ theorem ReadMemory.afterScan {env : ReadRuntime} {heap : SectorLisp.Heap} {count
     (heapBelow : ∀ index, index<count → cellAddress index+8≤scratch) :
     ReadMemory env heap count finish dynamic m' := by
   refine ⟨memory.builtinNames.afterScan frame (by omega) ?_,memory.dynamicNames.afterScan frame frontier,
-    memory.builtinBefore,frame.heap memory.heap heapBelow,?_,?_⟩
+    memory.builtinBefore,frame.heap memory.heap heapBelow,?_,?_,?_⟩
   · intro j offset name found
     have below:=memory.builtinBefore j offset name found; omega
   · exact Nat.le_trans memory.atomMemory growth
   · intro index before; exact Nat.le_trans (memory.heapCapacity index before) growth
+  · intro address afterEnd below
+    rw [frame address (by omega)]
+    exact memory.atomTail address afterEnd below
 
 end SectorLisp.WasmBridge.RepairedReader
 #print axioms SectorLisp.WasmBridge.RepairedReader.ReadMemory.afterIntern
