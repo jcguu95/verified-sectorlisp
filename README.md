@@ -32,8 +32,8 @@
 
 1. ✅ **[Original Sector Lisp interpreter](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S), written in 8086, verified in Lean.** [Progress and code map](progtree/interpreter-8086.md)
 
-   - ✅ **Eval correctness — entry theorem:** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122).
-   - ✅ **GC correctness — entry theorem:** [`gc_collection_lisp_refines_budget`](SectorLisp/X86/GcCollectionBudget.lean#L23).
+   - ✅ **Eval correctness.** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122).
+   - ✅ **GC correctness.** [`gc_collection_lisp_refines_budget`](SectorLisp/X86/GcCollectionBudget.lean#L23).
 
 2. ✅ **Our Sector Lisp interpreter, [written in Lean](sLispInterpreter).** [Progress and code map](progtree/interpreter-lean.md)
 
