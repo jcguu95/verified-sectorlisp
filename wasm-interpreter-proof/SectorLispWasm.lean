@@ -432,3 +432,4 @@ import SectorLispWasm.DecodeFailure
 import SectorLispWasm.InitializedEnsureFailure
 import SectorLispWasm.HostFaultExecution
 import SectorLispWasm.InitializedAllocFailure
+import SectorLispWasm.InitializedAddrFailure

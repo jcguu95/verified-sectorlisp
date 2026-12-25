@@ -22,6 +22,8 @@ This tree records the current machine/runtime connection. [The interpreter tree]
 
 - [x] Connect actual alloc12 capacity failure to terminal abort4, preserving its one-tick fuel/step changes and unchanged heap count/memory, with initialized zero-capacity bindings derived — [InitializedAllocFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedAllocFailure.lean).
 
+- [x] Execute atomic field-span overflow through the actual addr9 branch/block/native call to abort4, before either field load; derive current restored initialized bindings and preserve store/caller/world — [AddrFailure](../wasm-interpreter-proof/SectorLispWasm/AddrFailure.lean), [InitializedAddrFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedAddrFailure.lean). [Verify the entries](../audit.md#wasm-atomic-address-failure).
+
 ## Remaining full-scope connection
 
 - [ ] Connect all interpreter failure triggers and exact failed host observations to this same machine semantics.
