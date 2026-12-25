@@ -230,3 +230,5 @@ import SectorLispWasm.InitializedStore
 import SectorLispWasm.InitialBuiltins
 import SectorLispWasm.InitialSource
 import SectorLispWasm.InitialProfiles
+
+import SectorLispWasm.BrowserWarmup

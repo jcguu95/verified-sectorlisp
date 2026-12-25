@@ -1,6 +1,6 @@
 # Sector Lisp Wasm interpreter proof
 
-Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization supply READ/Eval machine state. The same initialized memory now supplies all twelve builtin names and pointer-table entries, initial ReadMemory and ASCII initial-name lookup compatibility with the original records plus LAMBDA. The concrete initial protected atomic domain now supplies source EvalMemory and its READ preservation bound. Full evaluator/printer/copier profiles and their actual entry states are now derived from the same allocation. Every-node source metadata, shared execution invariants, separate browser warm-up and original-scope source certificate/GC obligations still prevent the final interpreter theorem. Complete interpreter correctness is not established. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/initial-source-support-proof.json).
+Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization supply READ/Eval machine state. The same initialized memory now supplies all twelve builtin names and pointer-table entries, initial ReadMemory and ASCII initial-name lookup compatibility with the original records plus LAMBDA. The concrete initial protected atomic domain now supplies source EvalMemory and its READ preservation bound. Full evaluator/printer/copier profiles and their actual entry states are now derived from the same allocation. Actual native36 execution and the explicit browser configuration/restoration model now establish the warmed evaluator state for every accepted setting. Every-node source metadata, shared execution invariants and original-scope source certificate/GC obligations still prevent the final interpreter theorem. Complete interpreter correctness is not established. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/browser-warmup-support-proof.json).
 
 
 Current shipped interpreter: **4,604 bytes**, SHA-256 `0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`. `EvconRepairBinary.lean` represents these bytes and kernel-connects33 function/declaration windows. `Binary.lean` and the historical milestones below retain the earlier4,612byte module; its bytes are preserved at `evidence/legacy-interpreter-4612.wasm`. The source-incompatible Evcon require15 was removed; no other function body or memory/data/table declaration changed.
@@ -527,7 +527,7 @@ Root integration: 2513 jobs/1281 owned theorem audits, standard axioms only; [re
 
 `ModuleValidation` proves executable validation and the foundation's declarative module typing of the candidate AST. `ModuleShape` proves all section counts, i32 memory min1/max2048, globals/table declarations, no implicit start/elements, and three data payloads of478/48/0 bytes at0/32768/65536. `ModuleImports` proves the actual five ordered import signatures have canonical typed host closures and all constant global/data offset expressions evaluate. `ModuleAllocation.module_instantiates` proves there exists a foundation Instantiate of that same complete candidate AST, including concrete allocation, bounds and data memory initialization. These proofs assume no future execution; host behavior remains the existing explicit browser model.
 
-The direct whole-decoding kernel attempt exceeded roughly57GiB RSS and was intentionally stopped; the compositional section/body proof below now closes whole decoding. Browser setup separately invokes run36 to initialize scratch. That warm-up, concrete runtime profiles/name records/atomic map, original-scope source certificate/annotation completeness, mixed-GC refinement and the final initialized whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
+The direct whole-decoding kernel attempt exceeded roughly57GiB RSS and was intentionally stopped; the compositional section/body proof below now closes whole decoding. Browser setup separately invokes run36 to initialize scratch. That warm-up and concrete initial runtime profiles/name records/atomic map are now supplied below. Every-node source metadata, original-scope source certificate/annotation completeness, mixed-GC refinement and the final initialized whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,533 jobs / 1,302 owned theorem axiom audits, standard axioms only, no sorryAx.
 
@@ -537,7 +537,7 @@ Root integration: 2,533 jobs / 1,302 owned theorem axiom audits, standard axioms
 
 `SectionPayloads` proves all eight complete noncode payload decodings and exact current-byte provenance. `RunBody` adds the previously uncovered native36 wrapper: it sets scratch to65536+8×max(heap_limit,initial_count), then invokes Eval22(0,0). The legacy33-window receipt remains unchanged (31 functions plus2 declarations); the separately proved wrapper reaches all32 functions. `CodeFields` identifies all candidate bodies/locals and type-index pairing with the independently verified named code, by definitional equality.
 
-Whole code-vector/section-fold decoding and exact global-window composition are now proved below. Concrete runtime profile initialization/warm-up, original source certificate/metadata/mixed-GC refinement and the final whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
+Whole code-vector/section-fold decoding and exact global-window composition are now proved below. Concrete runtime profile initialization/warm-up are now supplied below; original source certificate/metadata/mixed-GC refinement and the final whole interpreter theorem remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,549 jobs / 1,386 owned theorem axiom audits; 84 new audits, standard axioms only, no sorryAx.
 
@@ -553,7 +553,7 @@ Decoder.decode EvconRepairBinary.bytes = .ok ModuleImage.module
 
 `DecodedModule.instantiates` joins that exact shipped decoding to executable validation, declarative module typing and foundation instantiation of the SAME module, using canonical modeled imports, evaluated initializers, bounds and initial data writes. It assumes no successful whole decoding or future interpreter execution.
 
-The separate JavaScript-triggered native36 scratch warm-up and concrete runtime profiles/name records/atomic map still need proof. Original-scope source certificate/metadata annotation completeness, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is *not established*.
+The separate JavaScript-triggered native36 scratch warm-up and concrete initial runtime profiles/name records/atomic map are now proved below. Original-scope source certificate/metadata annotation completeness, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,571 jobs / 1,495 owned theorem axiom audits; 109 new audits, standard axioms only, no sorryAx. Runtime bytes and the original104 source pins are unchanged. [Receipt](evidence/whole-binary-decoding-support-proof.json).
 
@@ -565,7 +565,7 @@ Root integration: 2,571 jobs / 1,495 owned theorem axiom audits; 109 new audits,
 
 `InitializedStore.store` is the deterministic result of actual data initialization. Its fallback is proved unreachable, and this SAME store satisfies foundation Instantiate. `reader_state` derives the actual READ/Eval entry contract at count0/fuel1000000/frontier478/steps0/cache0/pending0/scratch0. `eval_nil` constructs complete actual Eval22 NIL execution and caller return from that store, with one tick/hit0. It assumes no future successful execution and is not the separate native36/browser warm-up.
 
-Actual builtin spellings/pointer table, original31/runtime12/source atomic-map/metadata correspondence, higher mutual evaluator/collector/printer profiles, separate browser configuration/warm-up/restoration, original-scope source certificates/mixed-GC refinement and final finite initialized interpreter correctness remain open. Complete interpreter correctness is *not established*.
+Actual builtin spellings/pointer table, concrete initial source atomic representation, higher runtime profiles and separate browser configuration/warm-up/restoration are now supplied below. Every-node original31/runtime12 metadata, original-scope source certificates/mixed-GC refinement and final finite initialized interpreter correctness remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,579 jobs / 1,522 owned declaration axiom audits; 26 new theorem audits and one runtime-constructor audit, standard axioms only, no sorryAx. Original104 source pins and shipped bytes are unchanged. [Receipt](evidence/initialized-runtime-support-proof.json).
 
@@ -575,7 +575,7 @@ Root integration: 2,579 jobs / 1,522 owned declaration axiom audits; 26 new theo
 
 `InitialBuiltins` derives all twelve names/NULs and all four-byte little-endian pointer entries, then supplies `ReadMemory` and the actual READ entry state from that same store. The original 471-byte prefix and all thirty-one original spellings are preserved. Initial first-match lookup on ASCII tokens agrees with the original records plus appended LAMBDA; the browser host restricts source and READ input to ASCII. This lookup result is separate from every-node source metadata and atomic-field representation.
 
-The initial source atomic map, every-node metadata/certificates, native36/browser warm-up, higher shared mutual profiles, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is **not established**.
+The initial source atomic map, native36/browser warm-up and concrete higher runtime profiles are now supplied below. Every-node metadata/certificates, shared execution invariants, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is **not established**.
 
 Verification uses the existing pinned Iris-Wasm model and Lean 4.36.0 on remote host. Interactive edits use one private Lean language server; the final root is compiled separately. [Source-bound build and axiom receipt](evidence/initial-memory-support-proof.json). Work aided by Muse Spark and Codex.
 
@@ -585,7 +585,7 @@ Verification uses the existing pinned Iris-Wasm model and Lean 4.36.0 on remote 
 
 At an empty original heap, representable pointer fields are atoms. `atomic_fields_iff` characterizes all offsets below frontier478 whose two source halfwords have such representations; `atomic_fields_complete` proves every protected physical read with original empty-heap pointer bounds belongs to this domain. The definition does not select only builtin examples. `builtin_domain` additionally certifies all twelve builtin offsets.
 
-`eval_memory` derives the empty source heap and all defined atomic field loads, while `reader_atomic_below` establishes the existing READ byte-frame precondition. `initial_representation` combines these with actual initialized READ state and memory. It does not equate the original32-record reader list with the runtime12-record table or supply every-node metadata/certificates. Native36 warm-up, higher runtime profiles, mixed-GC refinement and full interpreter correctness remain open.
+`eval_memory` derives the empty source heap and all defined atomic field loads, while `reader_atomic_below` establishes the existing READ byte-frame precondition. `initial_representation` combines these with actual initialized READ state and memory. It does not equate the original32-record reader list with the runtime12-record table or supply every-node metadata/certificates. Native36 warm-up and higher runtime profiles are now supplied below; every-node shared invariants, mixed-GC refinement and full interpreter correctness remain open.
 
 [Source-bound root build and ten theorem audits](evidence/initial-source-support-proof.json). Work aided by Muse Spark and Codex.
 
@@ -595,6 +595,16 @@ At an empty original heap, representable pointer fields are atoms. `atomic_field
 
 `printer_bindings` and `copyProfile` establish all shared templates/closures/indices required by existing simulations. `collector_binding` supplies the actual collect16 body and six locals. `evaluator_state` reads the immutable initial0 and dynamic11 globals from the actual initialized store; `printer_state` follows from the common state. `initial_representation` combines full machine state with original source EvalMemory and its protected atomic domain.
 
-These concrete runtime inputs are discharged. Every-node source/name/memory invariants, source certificate existence, native36/browser configuration/warm-up/restoration, mixed-GC refinement and the final initialized interpreter theorem remain open. Full interpreter correctness is **not established**.
+These concrete runtime inputs are discharged. Native36/browser configuration/warm-up/restoration are now supplied below. Every-node source/name/memory invariants, source certificate existence, mixed-GC refinement and the final initialized interpreter theorem remain open. Full interpreter correctness is **not established**.
 
 [Combined source-bound root build and axiom audits](evidence/initial-source-support-proof.json). Work aided by Muse Spark and Codex.
+
+## Actual constructor warm-up
+
+`WarmupCore.run_call` proves the complete shipped native36 body: choose max(heap_limit, immutable initial_count0), write scratch9 to 65536+8×heap_limit, execute Eval22(0,0) with fuel1 and return to the original caller. Both limit branches are proved. The exact one-tick result is fuel0/steps1/hit0, without a memory access to scratch.
+
+`BrowserWarmup.Options` covers every integer accepted by interpreter.js, including zero settings. `export_names` ties actual allocated export names to the shipped indices. Configuration and the saved-fuel/fuel1 assignment derive the actual READ entry state; `native_run` supplies operational execution. `restored_final`, `restore_world`, `restored_state` and `restored_memory` show that fuel and steps are restored, constructor rules are cleared, the full evaluator state holds and the original initialized memory is preserved. Host assignments match the pinned JavaScript source; this is not a general JavaScript/browser semantics proof.
+
+Every-node source metadata/shared invariants, original-scope source certificates, subsequent READ memory growth/resource bounds, mixed-GC refinement and the final initialized whole interpreter theorem remain open. Complete interpreter correctness is **not established**.
+
+[Source-bound root build and seventeen theorem audits](evidence/browser-warmup-support-proof.json). Work aided by Muse Spark and Codex.
