@@ -7,7 +7,7 @@ namespace SectorLisp.WasmBridge.RepairedReader
 open Wasm SlispCompiler.Wasm
 
 /-- Source induction and actual reader memory/growth derive every allocated-cell
-fetch invariant. Final physical capacity follows from the EXISTING entry scratch capacity,
+fetch invariant. Final physical capacity follows from the preserved per-cell memory capacity,
 source heap limit and physical layout; it is not an assumed successful successor. -/
 theorem ReaderInputs.afterReadHeap {env : ReadRuntime} {bounds : ScanBounds}
     {st out : AssemblyReader.ReaderState} {value : Ptr} {events : List X86.BiosEvent} {cost : Nat}
