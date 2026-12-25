@@ -232,3 +232,5 @@ import SectorLispWasm.InitialSource
 import SectorLispWasm.InitialProfiles
 
 import SectorLispWasm.BrowserWarmup
+
+import SectorLispWasm.ReadAsciiProjection
