@@ -43,11 +43,17 @@ theorem ReadMemory.afterAlloc {env : ReadRuntime} {heap : Heap} {count finish : 
   have frame:=read_allocation_atom_frame m count p q room
   have table : 32768+4*(0+env.builtins.length)≤65536 := by rw [env.builtinCount]; omega
   refine ⟨memory.builtinNames.afterScan frame table ?_,memory.dynamicNames.afterScan frame (by omega),
-    memory.builtinBefore,heapStored_cellMemory (heapStored_ensuredMemory memory.heap (allocEnd count)) p q room,?_⟩
+    memory.builtinBefore,heapStored_cellMemory (heapStored_ensuredMemory memory.heap (allocEnd count)) p q room,?_,?_⟩
   · intro j offset name found
     have below:=memory.builtinBefore j offset name found; omega
   · rw [cellMemory_length _ _ _ _ room]
     exact Nat.le_trans memory.atomMemory (ensuredMemory_length_mono _ _)
+  · intro index before
+    rw [cellMemory_length _ _ _ _ room]
+    by_cases old : index<count
+    · exact Nat.le_trans (memory.heapCapacity index old) (ensuredMemory_length_mono _ _)
+    · have same : index=count := by omega
+      simpa only [same] using room
 
 /-- Concrete physical allocation represents the original source reader's allocState. -/
 theorem ReaderMemory.afterAlloc {env : ReadRuntime} {st : AssemblyReader.ReaderState}
