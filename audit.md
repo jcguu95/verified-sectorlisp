@@ -1910,3 +1910,49 @@ These source invariants retain the existing named semantics and both mixed GC or
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_eval_atom_widths
   ```
+
+## WASM original mixed-order source heap invariants
+
+These are original mixed-order source invariants. They do not establish machine simulation or whole-scope source annotation/certificate existence.
+
+- **MixedGC.logical_gc_summary** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.MixedGC.logical_gc_summary`](wasm-interpreter-proof/SectorLispWasm/RepairedMixedGcHeapInvariant.lean). Every original logical collection, including independently mixed nested orders, derives heap validity, old identities, finite tree representation and allocation bounds from the initial invariant and represented source root.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.MixedGC.logical_gc_summary
+  ```
+
+- **MixedGC.heapCollect_valid** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.MixedGC.heapCollect_valid`](wasm-interpreter-proof/SectorLispWasm/RepairedMixedGcHeapInvariant.lean). Original mixed-order collection and real compaction preserve valid allocation, a live root, old identities and the same finite represented tree; initial heap validity, saved-mark order and root liveness remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.MixedGC.heapCollect_valid
+  ```
+
+- **RecordMixedHeap.eval_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordMixedHeap.eval_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordMixedEvalHeapInvariant.lean). All18 original source constructors with corrected READ derive heap validity, result liveness, initial-prefix preservation and atom-valued fields. The original mixed-order collection is retained; initial heap validity, atomic atoms and a live environment are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMixedEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordMixedHeap.eval_heap
+  ```
+
+- **RecordMixedHeap.evlis_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordMixedHeap.evlis_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordMixedEvalHeapInvariant.lean). All18 original source constructors with corrected READ derive heap validity, result liveness, initial-prefix preservation and atom-valued fields. The original mixed-order collection is retained; initial heap validity, atomic atoms and a live environment are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMixedEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordMixedHeap.evlis_heap
+  ```
+
+- **RecordMixedHeap.evcon_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordMixedHeap.evcon_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordMixedEvalHeapInvariant.lean). All18 original source constructors with corrected READ derive heap validity, result liveness, initial-prefix preservation and atom-valued fields. The original mixed-order collection is retained; initial heap validity, atomic atoms and a live environment are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMixedEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordMixedHeap.evcon_heap
+  ```
+
+- **RecordMixedHeap.apply_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordMixedHeap.apply_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordMixedEvalHeapInvariant.lean). All18 original source constructors with corrected READ derive heap validity, result liveness, initial-prefix preservation and atom-valued fields. The original mixed-order collection is retained; initial heap validity, atomic atoms and a live environment are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMixedEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordMixedHeap.apply_heap
+  ```
+
+- **record_parsed_source_invariants** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_source_invariants`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordMixedParsedInvariant.lean). Actual shipped outer READ and all18 original mixed-order named Eval(root,NIL) derive post-heap validity, a live result, atom widths and a finite represented tree. Final name-space bound and existing exact named source derivation are explicit; source annotation/certificate existence and machine correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordMixedParsedInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_source_invariants
+  ```
