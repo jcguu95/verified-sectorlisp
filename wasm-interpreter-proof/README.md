@@ -1,8 +1,8 @@
 # Sector Lisp Wasm interpreter proof
 
-Original binding operations now preserve allocation history. [`assoc_live`](SectorLispWasm/RepairedBindingHeapInvariant.lean) derives live lookup results from valid source heaps. [`pairlis_invariant`](SectorLispWasm/RepairedBindingHeapInvariant.lean) covers every finite original Pairlis branch, preserving the binding-before-environment write order, old cells and the full heap invariant. A live initial environment gives a live, finite represented result; parameter/argument liveness and post-Pairlis shape are derived. [`pairlis_simulation_with_heap`](SectorLispWasm/RepairedBindingHeapSimulation.lean) combines these conclusions with the complete current native14 simulation and its existing explicit physical/resource duties. Latest remote host validation: 2,895 build jobs and 428 relevant current declaration audits, standard axioms only; [receipt](evidence/repaired-binding-heap-proof.json). Full Eval/Apply invariants, actual partial atomic-field domains and interpreter correctness remain open.
+Original binding operations now preserve allocation history. [`assoc_live`](SectorLispWasm/RepairedBindingHeapInvariant.lean) derives live lookup results from valid source heaps. [`pairlis_invariant`](SectorLispWasm/RepairedBindingHeapInvariant.lean) covers every finite original Pairlis branch, preserving the binding-before-environment write order, old cells and the full heap invariant. A live initial environment gives a live, finite represented result; parameter/argument liveness and post-Pairlis shape are derived. [`pairlis_simulation_with_heap`](SectorLispWasm/RepairedBindingHeapSimulation.lean) combines these conclusions with the complete current native14 simulation and its existing explicit physical/resource duties. Latest remote host validation: 2,895 build jobs and 428 relevant current declaration audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Full Eval/Apply invariants, actual partial atomic-field domains and interpreter correctness remain open.
 
-Original READ now derives its own heap shape: every finite Read/ReadObject/ReadList branch preserves ordered allocation, a filled prefix, a fresh suffix and existing cells, and returns a live root. [`SourceHeap.initialized_read`](SectorLispWasm/RepairedReadHeapInvariant.lean#L113) derives a finite represented tree from the actual empty initial source heap. [`parsed_gc_exists`](SectorLispWasm/RepairedParsedHeapInvariant.lean#L10) constructs canonical source GC certificates using that derived shape, leaving mark and copied-tree space bounds explicit. It does not introduce a new browser GC call. remote host Lean validation: 2,891 build jobs and 420 relevant current declaration audits, standard axioms only; [source-bound receipt](evidence/repaired-source-heap-proof.json). Global Eval/Apply heap invariants, child-certificate existence and complete interpreter correctness remain open.
+Original READ now derives its own heap shape: every finite Read/ReadObject/ReadList branch preserves ordered allocation, a filled prefix, a fresh suffix and existing cells, and returns a live root. [`SourceHeap.initialized_read`](SectorLispWasm/RepairedReadHeapInvariant.lean#L113) derives a finite represented tree from the actual empty initial source heap. [`parsed_gc_exists`](SectorLispWasm/RepairedParsedHeapInvariant.lean#L10) constructs canonical source GC certificates using that derived shape, leaving mark and copied-tree space bounds explicit. It does not introduce a new browser GC call. remote host Lean validation: 2,891 build jobs and 420 relevant current declaration audits, standard axioms only; [source-bound receipt](../docs/verification-archive.md#historical-records). Global Eval/Apply heap invariants, child-certificate existence and complete interpreter correctness remain open.
 
 The current browser runtime is 4603 bytes after the verification-discovered native28 READ lookup repair. Lean now connects this exact binary to complete decoding, validation, deterministic initialization, all accepted evaluator/printer/copier profiles and actual browser warm-up. The repaired reader covers every finite original READ branch, including cold first-scan memory growth. Four mutual source-certified Eval/Evlis/Evcon/Apply simulations now construct actual execution for all18 source-certificate branches with complete original names, exact state/results and ordered I/O; `InitializedEvaluator.certified_eval` derives their current initialized entry state. These results explicitly require source-only certificates and successful-path resource/host bounds. Certificate existence for the full original specification, original annotations, mixed-GC identity compatibility and remaining resource/failure behavior are open. Complete interpreter correctness is **not established**.
 
@@ -16,11 +16,11 @@ The repair is required by the original specification: `(CONS (READ NIL) (READ NI
 
 `RepairedIntern.original_correct` and `shipped_correct` now construct the complete repaired native28 call/return with the original first-match result for every non-NUL byte token and arbitrary appended names. Creation includes actual require/copy/NUL/frontier writes; `original_representation` supplies the original old-or-one-new names and retained fast-table memory. `shipped_correct` uses the actual current allocated native28/require5 closures. Physical representations and successful-path resource bounds are explicit; no callee execution premise or ASCII restriction is introduced. `RepairedReader.read_object_simulation`, `read_list_simulation` and `read_value_reset_simulation` now cover every finite original recursive READ branch with complete names, exact state/I/O, raw cache/pending reset and actual native31 return. `shipped_read` specializes this to the current allocated reader closures; `initial_reader` derives actual configuration state and full-name memory for every accepted browser setting. `ReaderInputs` no longer requires scratch capacity before scanning. A relaxed empty-token invariant carries the actual scanner through whitespace and first append; successful source scans restore strict token capacity. The current native36 warm-up and host restoration supply the concrete reader entry state, and `ColdRead.initialized_read` derives all represented initialization duties from the actual one-page memory. Finite fuel, heap/atom output bounds, ASCII BIOS input and modeled host capacities remain explicit; Current full evaluator/printer/copier bindings and four mutual source-certified simulations are now integrated, including an initialized Eval theorem. Source certificate existence, original annotations, mixed-GC identities and remaining resource obligations remain open. Complete interpreter correctness is **not established**.
 
-[Current source-bound repair receipt](evidence/intern-fallback-repair-proof.json) · [Current whole-module proof receipt](evidence/repaired-module-proof.json) · [Complete repaired native28 proof receipt](evidence/repaired-intern-proof.json) · [Repaired recursive READ receipt](evidence/repaired-reader-proof.json) · [Initialized cold READ receipt](evidence/repaired-cold-read-proof.json) · [Initialized source-certified evaluator receipt](evidence/repaired-evaluator-proof.json) · [Parsed program proof receipt](evidence/repaired-parsed-program-proof.json) · [Canonical GC certificate receipt](evidence/repaired-canonical-gc-proof.json). Work aided by Muse Spark and Codex.
+[Current source-bound repair receipt](../docs/verification-archive.md#historical-records) · [Current whole-module proof receipt](../docs/verification-archive.md#historical-records) · [Complete repaired native28 proof receipt](../docs/verification-archive.md#historical-records) · [Repaired recursive READ receipt](../docs/verification-archive.md#historical-records) · [Initialized cold READ receipt](../docs/verification-archive.md#historical-records) · [Initialized source-certified evaluator receipt](../docs/verification-archive.md#historical-records) · [Parsed program proof receipt](../docs/verification-archive.md#historical-records) · [Canonical GC certificate receipt](../docs/verification-archive.md#historical-records). Work aided by Muse Spark and Codex.
 
 ## Preserved baseline proof development
 
-Baseline status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization supply READ/Eval machine state. The same initialized memory now supplies all twelve builtin names and pointer-table entries, initial ReadMemory and ASCII initial-name lookup compatibility with the original records plus LAMBDA. The concrete initial protected atomic domain now supplies source EvalMemory and its READ preservation bound. Full evaluator/printer/copier profiles and their actual entry states are now derived from the same allocation. Actual native36 execution and the explicit browser configuration/restoration model now establish the warmed evaluator state for every accepted setting. Original READ/object/list name-table projection now preserves results, exact ticks and I/O through every finite branch, with input ASCII/pending coherence explicit. Every-node evaluator metadata, shared execution invariants and original-scope source certificate/GC obligations still prevent the final interpreter theorem. Complete interpreter correctness is not established. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/read-ascii-projection-proof.json).
+Baseline status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization supply READ/Eval machine state. The same initialized memory now supplies all twelve builtin names and pointer-table entries, initial ReadMemory and ASCII initial-name lookup compatibility with the original records plus LAMBDA. The concrete initial protected atomic domain now supplies source EvalMemory and its READ preservation bound. Full evaluator/printer/copier profiles and their actual entry states are now derived from the same allocation. Actual native36 execution and the explicit browser configuration/restoration model now establish the warmed evaluator state for every accepted setting. Original READ/object/list name-table projection now preserves results, exact ticks and I/O through every finite branch, with input ASCII/pending coherence explicit. Every-node evaluator metadata, shared execution invariants and original-scope source certificate/GC obligations still prevent the final interpreter theorem. Complete interpreter correctness is not established. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](../docs/verification-archive.md#historical-records).
 
 
 Preserved baseline interpreter: **4,604 bytes**, SHA-256 `0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`. `EvconRepairBinary.lean` represents these bytes and kernel-connects33 function/declaration windows. `Binary.lean` and the historical milestones below retain the earlier4,612byte module; its bytes are preserved at `evidence/legacy-interpreter-4612.wasm`. The source-incompatible Evcon require15 was removed; no other function body or memory/data/table declaration changed.
@@ -167,7 +167,7 @@ Remaining work includes complete READ, PRINT integration with Eval/Apply, mutual
 - `ReadObjectAtom.lean` and `ReadObjectRefinement.lean`: complete actual native object29 atomic branch and refinement of every non-opening derivation of the existing source `ReadObject`, including exact symbol/records/frontier/cache/pending and heap representation. No recursive callee execution is assumed.
 - `ReadScanner.lean` and `ReadListNil.lean`: complete native scanner from a represented original reader state, projected ordered input/echo/events, and complete list30 NIL branch from native invocation through scanner/test/hit30/early caller return.
 
-The current remote host root build passes 2273 jobs and 763 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](evidence/read-support-proof.json). Supplying READ entry compatibility from Eval/Apply, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
+The current remote host root build passes 2273 jobs and 763 owned theorem axiom audits using only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`. See [the reader receipt](../docs/verification-archive.md#historical-records). Supplying READ entry compatibility from Eval/Apply, Eval/Apply integration and whole-module initialization/validation/instantiation remain open. This is not a complete interpreter correctness proof.
 
 ## Integrated READ allocation and recursive-path support
 
@@ -219,7 +219,7 @@ All 752 owned theorem axiom audits and the 2267-job root pass. Native READ is pr
 - `EvalNilControl.lean` executes get-local/eqz/if selection, the original hit bookkeeping and early return through both native labels.
 - `EvalRuntime.lean` supplies concrete evaluator closures while retaining the existing reader/tick state. `eval_nil_correct` and `evlis_nil_correct` realize the original NIL source rules from native invocation through tick/check/hit/caller return. Heap, names, cache, pending and memory retain their represented state; fuel decreases by exactly one. No successful callee or future machine execution is supplied.
 
-The full root passes 2273 jobs and all 763 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/eval-nil-support-proof.json). Only NIL execution paths are proved here. Symbol, QUOTE, COND, application, complete Apply/table dispatch and whole-module initialization remain open; full interpreter correctness remains *not established*.
+The full root passes 2273 jobs and all 763 owned theorem axiom audits with standard axioms only; see [the integration receipt](../docs/verification-archive.md#historical-records). Only NIL execution paths are proved here. Symbol, QUOTE, COND, application, complete Apply/table dispatch and whole-module initialization remain open; full interpreter correctness remains *not established*.
 
 
 ## Native environment lookup and binding support
@@ -228,7 +228,7 @@ The full root passes 2273 jobs and all 763 owned theorem axiom audits with stand
 - `BindingCost.lean` derives finite source-only costs for every original `AssemblyLisp.Assoc` and `AssemblyLisp.Pairlis` derivation and erases the certificates back to those relations. These certificates contain no machine-run or callee-correctness premise. Pairlis cost also determines its exact number of bindings and allocated cells.
 - `PairlisNil.lean` records exact native closures and proves `pairlis_nil_correct`: original NIL parameters return the unchanged environment through actual native invocation, tick, hit20, environment load and early caller return. Fuel decreases by one; heap, memory and represented reader state are unchanged. This proof assumes concrete runtime/state/resources, and no future callee execution.
 
-The integrated root passes 2279 jobs and all 778 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/binding-support-proof.json). Complete recursive assoc/Pairlis and Eval/Apply integration, module initialization/validation/instantiation and final interpreter correctness remain open. Full interpreter correctness is *not established*.
+The integrated root passes 2279 jobs and all 778 owned theorem axiom audits with standard axioms only; see [the integration receipt](../docs/verification-archive.md#historical-records). Complete recursive assoc/Pairlis and Eval/Apply integration, module initialization/validation/instantiation and final interpreter correctness remain open. Full interpreter correctness is *not established*.
 
 
 ## Complete native environment lookup
@@ -237,7 +237,7 @@ The integrated root passes 2279 jobs and all 778 owned theorem axiom audits with
 - `BindingControl.lean` constructs the actual require5 guards, four field calls and saved locals. `AssocSelection.lean` proves represented pointer comparison, first-match hit18/early return, and miss19 with the original recursive arguments.
 - `AssocCorrect.lean` proves `assoc_simulation` for every finite original successful `AssemblyLisp.Assoc` derivation. Source-cost induction constructs all recursive native calls and caller returns, with exact result/fuel/steps, unchanged linear memory, all globals outside the two tick counters, and unchanged ordered input/output/events. Concrete closures, represented heap/domain/encoding/capacity and sufficient finite fuel remain explicit. Absent bindings have no successful source derivation and are outside this theorem's domain.
 
-All 793 owned theorem axiom audits and the 2287-job root pass with standard axioms only; see [the integration receipt](evidence/assoc-support-proof.json). Complete recursive Pairlis, Eval/Apply integration, initialization/validation/instantiation and the final interpreter theorem remain open. Full interpreter correctness is *not established*.
+All 793 owned theorem axiom audits and the 2287-job root pass with standard axioms only; see [the integration receipt](../docs/verification-archive.md#historical-records). Complete recursive Pairlis, Eval/Apply integration, initialization/validation/instantiation and the final interpreter theorem remain open. Full interpreter correctness is *not established*.
 
 
 ## Complete native environment extension
@@ -246,7 +246,7 @@ All 793 owned theorem axiom audits and the 2287-job root pass with standard axio
 - `PairlisControl.lean` constructs actual call14/tick/NIL check/hit21, both parameter/argument guards and all four field calls from successful source fetches. `PairlisAllocation.lean` saves the binding and both tails, executes the binding allocation then environment allocation, and reaches recursive call14 with the exact source arguments. Memory growth never shrinks capacity; both allocations derive the child's common invariants.
 - `PairlisCorrect.lean` proves `pairlis_simulation` for every finite original `AssemblyLisp.Pairlis` derivation. Source-only cost induction discharges every recursive run and constructs the native caller return. The result and final source heap, fuel/steps, ordered names, cache/pending and no source I/O are exact. Common concrete closures/state/memory, nonwrapping encodings, sufficient finite fuel, final source allocation capacity and heap/scratch layout remain explicit. The specification's two-allocation/prepend/recurse order is retained, giving last duplicate parameter precedence.
 
-All 806 owned theorem axiom audits and the 2295-job root pass with standard axioms only; see [the integration receipt](evidence/pairlis-support-proof.json). Eval/Evlis/Evcon/Apply integration, raw-cache/pending READ entry compatibility, initialization/validation/instantiation and the final interpreter theorem remain open. Full interpreter correctness is *not established*.
+All 806 owned theorem axiom audits and the 2295-job root pass with standard axioms only; see [the integration receipt](../docs/verification-archive.md#historical-records). Eval/Evlis/Evcon/Apply integration, raw-cache/pending READ entry compatibility, initialization/validation/instantiation and the final interpreter theorem remain open. Full interpreter correctness is *not established*.
 
 
 ## Complete native symbol evaluation and common fetch representation
@@ -254,7 +254,7 @@ All 806 owned theorem axiom audits and the 2295-job root pass with standard axio
 - `EvalSymbolControl.lean` constructs actual eval22 entry/tick, NIL and unsigned-tag checks, and source arguments to assoc13. `EvalSymbol.lean` proves `eval_symbol_simulation` for every original finite successful symbol lookup. The full native path includes hit1, every assoc recursion and early return through both labels, with exact result/fuel/steps, unchanged linear memory, all globals outside tick counters and no source I/O. Concrete closures, represented heap, a nonzero encoded symbol and sufficient source-cost fuel are explicit; no future callee run is assumed.
 - `EvalMemory.lean` unifies original atomic fields with real load16_u words below32768 and allocated cells with load32 fields. `EvalMemory.fields` derives both complete native car10/cdr11 invocations from the original full evaluator fetch relation, including NIL/symbol atomic fields. `EvalMemory.afterAlloc` proves actual ensure/store-cell allocation preserves every atomic field and the represented heap. This is a concrete source/memory contract; deriving the initialized atomic map and preserving it through READ/GC and the remaining evaluator branches are still open.
 
-The root passes 2301 jobs and all 817 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/eval-symbol-support-proof.json). QUOTE/COND/application, mutual Eval/Evlis/Evcon/Apply and GC/READ/PRINT integration, table dispatch and initialization/validation/instantiation remain open. Full interpreter correctness is *not established*.
+The root passes 2301 jobs and all 817 owned theorem axiom audits with standard axioms only; see [the integration receipt](../docs/verification-archive.md#historical-records). QUOTE/COND/application, mutual Eval/Evlis/Evcon/Apply and GC/READ/PRINT integration, table dispatch and initialization/validation/instantiation remain open. Full interpreter correctness is *not established*.
 
 
 ## Remaining evaluator bodies, runtime globals and exact module declarations
@@ -263,7 +263,7 @@ The root passes 2301 jobs and all 817 owned theorem axiom audits with standard a
 - `EvaluatorRuntime.lean` shares all concrete closures with the proved reader/Assoc/Pairlis and tracks initial-count/global11. Actual tick and dynamic11 get/add/set preserve the complete reader state. `EvalDynamicControl.dynamic_call_prefix` constructs native call21, counter increment and both complete source-derived field calls up to the exact remaining branch continuation, without assuming any successor run.
 - `InterpreterLayout.lean` kernel-decodes the shipped globals212..280 and table199..203 sections. The direct interpreter declares immutable initial-count0 and one empty table. `EvalIndexControl.eval_zero_index_check` proves the actual unsigned-index check skips table dispatch under that zero value. Complete cell eval22 composition and derivation of concrete globals/closures from module instantiation are still open.
 
-The root passes 2311 jobs and all 844 owned theorem axiom audits with standard axioms only; see [the integration receipt](evidence/evaluator-support-proof.json). Full Eval/Evlis/Evcon/Apply, GC/READ/PRINT integration, pending/cache compatibility and whole validation/instantiation/initial representation remain open. Full interpreter correctness is *not established*.
+The root passes 2311 jobs and all 844 owned theorem axiom audits with standard axioms only; see [the integration receipt](../docs/verification-archive.md#historical-records). Full Eval/Evlis/Evcon/Apply, GC/READ/PRINT integration, pending/cache compatibility and whole validation/instantiation/initial representation remain open. Full interpreter correctness is *not established*.
 
 
 ## Complete actual QUOTE evaluation
@@ -272,7 +272,7 @@ The root passes 2311 jobs and all 844 owned theorem axiom audits with standard a
 
 `EvalQuoteCorrect.eval_quote_correct` composes the full actual eval22 invocation and original `AssemblyLisp.Eval.quoted` rule from the same two source fetch premises. It proves the represented result and original caller return, unchanged source Lisp state/heap, exactly one tick and dynamic increment, preserved reader/global representation and no source I/O. Concrete runtime bindings, represented memory, zero initial-count and positive fuel remain explicit; no future callee execution is assumed. Whole module initialization and the other recursive Eval/Evlis/Evcon/Apply branches remain open.
 
-Latest root verification: 2317 jobs/854 owned theorem audits, standard axioms only. See [the receipt](evidence/eval-quote-support-proof.json). Full interpreter correctness is *not established*.
+Latest root verification: 2317 jobs/854 owned theorem audits, standard axioms only. See [the receipt](../docs/verification-archive.md#historical-records). Full interpreter correctness is *not established*.
 
 
 ## COND/Evcon control and a checked guard obligation
@@ -283,7 +283,7 @@ Latest root verification: 2317 jobs/854 owned theorem audits, standard axioms on
 
 `EvconGuardAudit.evcon_nil_source_exists` gives a finite original Evcon derivation with NIL clauses and an explicit atomic map; it uses neither READ nor PRINT. `evcon_nil_guard_input` shows the actual post-tick require15 receives zero for that input. The counterexample is not proved reachable from the shipped browser initial state and is not evidence of a browser bug. It establishes that finite original source evaluation alone cannot justify guard success. The final theorem must derive a reachable-state invariant or repair the check, while retaining the requested scope.
 
-Root verification: 2327 jobs/872 owned theorem audits, standard axioms only; [receipt](evidence/evcon-support-proof.json). Full interpreter correctness is *not established*.
+Root verification: 2327 jobs/872 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Full interpreter correctness is *not established*.
 
 
 ## Repaired actual Evcon runtime
@@ -292,7 +292,7 @@ Root verification: 2327 jobs/872 owned theorem audits, standard axioms only; [re
 
 The actual binary was rebuilt reproducibly from the pinned sealed module with only require15 removed. It passes780seeded/733live/54example/24host/19UI tests. A seeded memory regression based on the Lean source counterexample now returnsNIL in four ticks; this does not prove that synthetic state is reachable from the browser initial state. The packaged demo carries the exact repaired binary.
 
-Root integration: 2331 jobs/911 owned theorem audits, standard axioms only; [receipt](evidence/evcon-repair-support-proof.json). Full mutually recursive Eval/Evlis/Evcon/Apply correctness, source-compatible GC/READ/PRINT integration and module initialization remain open. Full interpreter correctness is *not established*.
+Root integration: 2331 jobs/911 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Full mutually recursive Eval/Evlis/Evcon/Apply correctness, source-compatible GC/READ/PRINT integration and module initialization remain open. Full interpreter correctness is *not established*.
 
 
 ## Actual Evlis saved-tail control
@@ -301,7 +301,7 @@ Root integration: 2331 jobs/911 owned theorem audits, standard axioms only; [rec
 
 These proofs assume concrete runtime/state, represented original fetches and positive entry fuel; they assume no future head/tail/allocation execution. The source mutual induction must still supply those child runs, preserve shared state, and complete allocation/caller return. Full Evlis and full interpreter correctness are *not established*.
 
-Root integration: 2333 jobs/917 owned theorem audits, standard axioms only; [receipt](evidence/evlis-support-proof.json). The shipped4,604byte runtime and its existing test receipts are unchanged.
+Root integration: 2333 jobs/917 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). The shipped4,604byte runtime and its existing test receipts are unchanged.
 
 
 ## Evlis allocation and native return composition
@@ -310,7 +310,7 @@ Root integration: 2333 jobs/917 owned theorem audits, standard axioms only; [rec
 
 `EvlisComposition.evlis_cons_composition` connects native17 entry and the two child calls to the independently proved allocation and original caller return. It supplies the exact original Evlis.cons rule from the same source fetch/head/tail derivations. Head/tail machine runs and their post-source representation/resources remain explicit source-mutual-induction duties. Full Evlis and full interpreter correctness are *not established*.
 
-Root integration: 2337 jobs/920 owned theorem audits, standard axioms only; [receipt](evidence/evlis-allocation-support-proof.json). The runtime bytes and prior runtime test receipts are unchanged.
+Root integration: 2337 jobs/920 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). The runtime bytes and prior runtime test receipts are unchanged.
 
 
 ## Shared evaluator observations and child host resources
@@ -319,7 +319,7 @@ Root integration: 2337 jobs/920 owned theorem audits, standard axioms only; [rec
 
 `remainingInput` derives the next child's queue compatibility from the source keyboard prefix and executed effects. `remainingRoom` derives the next child's output/event capacity from the full source budget, rather than assuming a future host post-state. `evaluation_reader_effects` bridges the original reader's source effects, actual completed observations and final input compatibility; `evaluation_evlis_effects` composes entry hit6 and both child lists in source order.
 
-This is a proved observation/resource bridge. Full evaluator recursion must still supply each child's execution, observation proof and common source/machine state; full interpreter correctness is *not established*. Root integration: 2339 jobs/933 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-effects-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+This is a proved observation/resource bridge. Full evaluator recursion must still supply each child's execution, observation proof and common source/machine state; full interpreter correctness is *not established*. Root integration: 2339 jobs/933 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime test receipts are unchanged.
 
 
 ## Original source event induction
@@ -328,7 +328,7 @@ This is a proved observation/resource bridge. Full evaluator recursion must stil
 
 `evaluation_remaining_input` combines this source result with actual `EvaluationEffects` to derive the final browser input queue, without assuming final input compatibility. Connecting reader metadata to the evaluator's primitive interfaces, proving every child machine execution, and preserving the full shared representation remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2341 jobs/944 owned theorem audits, standard axioms only; [receipt](evidence/source-trace-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+Root integration: 2341 jobs/944 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime test receipts are unchanged.
 
 
 ## Independent PRINT costs and argument-marker execution
@@ -337,7 +337,7 @@ Root integration: 2341 jobs/944 owned theorem audits, standard axioms only; [rec
 
 `print_arguments_cost_simulation` includes the actual put32 initial CR when arguments are NIL, then calls object34; the CR adds no tick. It retains exact requested output/events, input, mutation configuration, memory and ListRuntimeState. The Apply19 dispatch and final result decode, and full mutual evaluator correctness remain open. Every reader/evaluator global outside fuel/steps is now retained by the derived store frame described below. Full interpreter correctness is *not established*.
 
-Root integration: 2343 jobs/955 owned theorem audits, standard axioms only; [receipt](evidence/print-cost-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+Root integration: 2343 jobs/955 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime test receipts are unchanged.
 
 
 ## PRINT preserves the shared evaluator state
@@ -348,7 +348,7 @@ Root integration: 2343 jobs/955 owned theorem audits, standard axioms only; [rec
 
 Apply19 dispatch/finaldecode, full evaluator/GC/READ integration and initialization remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2345 jobs/962 owned theorem audits, standard axioms only; [receipt](evidence/print-frame-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+Root integration: 2345 jobs/962 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime test receipts are unchanged.
 
 
 ## PRINT result decode and actual Apply dispatch
@@ -359,7 +359,7 @@ Root integration: 2345 jobs/962 owned theorem audits, standard axioms only; [rec
 
 Connecting that entry block's actual local/register operations to the proved primitive fragment and completing the full Apply caller return remain open. Full evaluator/GC/READ integration and initialization remain open; full interpreter correctness is *not established*.
 
-Root integration: 2349 jobs/976 owned theorem audits, standard axioms only; [receipt](evidence/print-return-support-proof.json). Runtime bytes and runtime test receipts are unchanged.
+Root integration: 2349 jobs/976 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime test receipts are unchanged.
 
 ## Complete actual Apply19 PRINT branch
 
@@ -369,7 +369,7 @@ Root integration: 2349 jobs/976 owned theorem audits, standard axioms only; [rec
 
 Explicit premises include the original source argument fetch, EvalMemory/PrintMemory, concrete common evaluator/printer instance and closures, normal host output/event capacity and the original next ≤ 8192 heap window for16-bit result narrowing. Whole module instantiation must still derive those concrete bindings and initialized representation. This completes the PRINT28 branch of Apply19; full Eval/Evlis/Evcon/Apply mutual recursion, READ/GC integration and final interpreter initialization/execution remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2353 jobs/986 owned theorem audits, standard axioms only; [receipt](evidence/apply-print-support-proof.json). Runtime bytes and prior runtime tests are unchanged.
+Root integration: 2353 jobs/986 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and prior runtime tests are unchanged.
 
 ## Complete actual Apply CAR, CDR and ATOM branches
 
@@ -379,7 +379,7 @@ Root integration: 2353 jobs/986 owned theorem audits, standard axioms only; [rec
 
 These results assume the concrete EvaluatorRuntime/State and EvalMemory, positive fuel, caller instance binding and the original source dispatch/fetches. They assume no successor execution or final state and introduce no canonical CDR-tag restriction. EQ, CONS, READ primitive linkage, resolve/anonymous recursion, shared mutual evaluation and whole module initialization remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2359 jobs/1003 owned theorem audits, standard axioms only; [receipt](evidence/apply-field-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2359 jobs/1003 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Complete actual Apply EQ and CONS branches
 
@@ -391,7 +391,7 @@ Root integration: 2359 jobs/1003 owned theorem audits, standard axioms only; [re
 
 Explicit CONS premises include concrete runtime/representation, at least two ticks, available heap space, reader name/page representation and physical heap/scratch layout. READ primitive metadata/cache linkage, resolve/anonymous recursion, complete shared source induction and actual module initialization remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2365 jobs/1017 owned theorem audits, standard axioms only; [receipt](evidence/apply-late-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2365 jobs/1017 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Actual READ entry for arbitrary old pending
 
@@ -401,7 +401,7 @@ Root integration: 2365 jobs/1017 owned theorem audits, standard axioms only; [re
 
 Complete reader preservation of evaluator globals0/11, source metadata linkage at Apply READ23, original31/runtime12 initial name compatibility, shared evaluator induction and whole module initialization remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2369 jobs/1024 owned theorem audits, standard axioms only; [receipt](evidence/read-reset-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2369 jobs/1024 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Complete reader global frame and evaluator state
 
@@ -411,7 +411,7 @@ Root integration: 2369 jobs/1024 owned theorem audits, standard axioms only; [re
 
 Full EvalMemory preservation through READ (atomic fields, allocated domain, encodable children and physical fetch capacities), Apply READ23/source metadata linkage, initial name compatibility, shared evaluator induction and actual module initialization remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2373 jobs/1032 owned theorem audits, standard axioms only; [receipt](evidence/read-frame-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2373 jobs/1032 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## READ source invariants and allocated-cell representation
 
@@ -423,7 +423,7 @@ Root integration: 2373 jobs/1032 owned theorem audits, standard axioms only; [re
 
 The PHYSICAL atomic halfword memory frame remains open. Source atomic-map equality does not establish it; full EvalMemory, Apply READ23/source metadata linkage, initialization and the complete interpreter theorem remain *not established*.
 
-Root integration: 2379 jobs/1047 owned theorem audits, standard axioms only; [receipt](evidence/read-heap-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2379 jobs/1047 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Shared arbitrary-I/O prefix and Evlis cons
 
@@ -431,7 +431,7 @@ Root integration: 2379 jobs/1047 owned theorem audits, standard axioms only; [re
 
 `EvaluationEvlis.evaluation_evlis_cons` uses the same full uniform contract for both children. It constructs actual native17/tick/hit6, head22, recursive17 using the original SAVED tail, alloc12 and original caller return, preserving exact source result/state/counters, memory/names/pages/growth and ordered I/O. The source allocation ceiling and both uniform child hypotheses remain explicit; the full source-capacity certificate and mutual recursors must discharge them. Both Evcon cases, conditional/application, remaining primitive lifting, collector/metadata coherence and module initialization remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2423 jobs/1121 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-evlis-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2423 jobs/1121 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Shared current Evcon selected and skipped branches
 
@@ -439,7 +439,7 @@ Root integration: 2423 jobs/1121 owned theorem audits, standard axioms only; [re
 
 `evaluation_evcon_selected` derives nonzero encoding from the source non-NIL predicate, reads CURRENT body fields, executes hit7/body22 and returns through the original native caller. `evaluation_evcon_skipped` executes NIL selection, hit8/CURRENT tail18 and both early-return labels to the original caller. Both retain exact source result/state/fuel/steps, full memory/names/pages/growth, encoding, ordered I/O and remaining input. Each still uses two SAME-contract uniform child hypotheses; the complete source mutual recursors must discharge them. Conditional/application, remaining primitive lifting, source-capacity/metadata/GC coherence, whole module initialization and final interpreter correctness remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2427 jobs/1125 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-evcon-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2427 jobs/1125 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Shared conditional and application collector entry
 
@@ -447,7 +447,7 @@ Root integration: 2427 jobs/1125 owned theorem audits, standard axioms only; [re
 
 `ApplicationControl` constructs native20 without an entry tick, hit4, the SAVED pre-Evlis heap frontier, Evlis17 arguments, saved values/original function+environment for Apply19, and saved frontier/result for collect16. `evaluation_application_prefix` composes both uniform Evlis/Apply hypotheses to the REAL collect16 instruction under the original native20 caller. It derives every later child's resource/input contract from source and actual effects and retains exact counters, full state/memory/names/pages, encoding, growth and ordered I/O. It does not execute collect16. The collector's full common post-state/source-compatible identity, ordinary Eval22/native21 outer wrapper, mutual child discharge, source capacity/metadata coherence and initialization remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2433 jobs/1132 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-application-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2433 jobs/1132 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Ordinary Eval outer wrapper and exact collector ticks
 
@@ -457,7 +457,7 @@ Root integration: 2433 jobs/1132 owned theorem audits, standard axioms only; [re
 
 The later collector sections supply FULL common EvaluationState, EvalMemory, ordered names/pages, protected atomic domain and source I/O under explicit source tree resources. Complete application/GC integration with exact source-cost budgets, all uniform child discharge, source capacities/metadata coherence and initialization remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2439 jobs/1140 owned theorem audits, standard axioms only; [receipt](evidence/evaluation-collector-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2439 jobs/1140 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Actual collector bytes, names and evaluator globals
 
@@ -467,7 +467,7 @@ Root integration: 2439 jobs/1140 owned theorem audits, standard axioms only; [re
 
 `EvaluatorCopyProfile` records concrete instance/functions/templates/limits correspondence without execution fields. `EvaluatorState.afterCollector` derives every common reader/evaluator global from actual CollectedState/global frame; `ScanMemory.afterCollector` derives pages/type/maximum for the same declared capacity. The next section derives initial CopyRuntimeState from common inputs, relocated-child SOURCE encoding and FULL returned EvaluationState. Initialized profiles, exact-budget application/GC compatibility and complete mutual/initialization proof remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2447 jobs/1151 owned theorem audits, standard axioms only; [receipt](evidence/collector-memory-support-proof.json). Runtime bytes and runtime tests are unchanged.
+Root integration: 2447 jobs/1151 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes and runtime tests are unchanged.
 
 ## Collector source pointers and full evaluator state
 
@@ -477,7 +477,7 @@ Root integration: 2447 jobs/1151 owned theorem audits, standard axioms only; [re
 
 `collect_evaluation_state` constructs complete actual native16 and original caller return from that common contract, with full EvaluationState, ordered names/protected atoms/pages/globals, encoded root, exact ticks, ordered no-source-I/O and remaining input. It returns one car-first original source result and cost. Source copied-tree capacity and conservative `3*cells+1` fuel remain explicit. The next section replaces conservative fuel and completes application/ordinary composition for a given original car-first source collection with TWO original child IHs. Every-node capacity/ordering/live-pointer certificates, mixed-GC identity compatibility, global mutual induction, concrete initialized profiles/names/atomic memory, whole-module validation/instantiation and final interpreter theorem remain open. Full correctness is *not established*.
 
-Root integration: 2451 jobs/1165 owned theorem audits; [receipt](evidence/collector-source-support-proof.json). Runtime bytes are unchanged.
+Root integration: 2451 jobs/1165 owned theorem audits; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes are unchanged.
 
 ## Exact source-cost collector and complete application composition
 
@@ -487,7 +487,7 @@ Root integration: 2451 jobs/1165 owned theorem audits; [receipt](evidence/collec
 
 `evaluation_application_collected` executes application20 with the SAVED pre-Evlis mark, both child calls, proved collect16 and original caller. It retains TWO same-contract Evlis/Apply IHs; the collector is no longer an extra IH. `evaluation_ordinary_collected` composes complete Eval22/native21 and both original caller returns with that proved application. Canonical source GC and source represented-tree capacity/ordering/live-mark/final-ceiling certificates are explicit. Arbitrary original mixed-GC identity compatibility, every-node certificates, the FOUR mutual source recursors, initialized profiles/names/atomic metadata, whole binary validation/instantiation and the final interpreter theorem remain open. Full correctness is *not established*.
 
-Root integration: 2459 jobs/1172 owned theorem audits, standard axioms only; [receipt](evidence/application-collected-support-proof.json). Runtime bytes are unchanged.
+Root integration: 2459 jobs/1172 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes are unchanged.
 
 ## Primitive branches under the common evaluator contract
 
@@ -497,7 +497,7 @@ Root integration: 2459 jobs/1172 owned theorem audits, standard axioms only; [re
 
 `EvaluationApplyPrint` derives NUL-terminated spelling representation from current builtin/dynamic records and PrintMemory from current common state plus pure source spelling/record correspondence. It composes complete actual Apply19 PRINT28 with full state/encoded result/exact counters/ordered I/O/remaining input. Concrete reader/printer bindings, original16-bit PRINT heap window, source record/spelling and heap/atom capacity coherence at every evaluator node are explicit remaining duties. Full mutual source induction, mixed-GC identity compatibility, module initialization/binary validation and final interpreter theorem remain open. Full correctness is *not established*.
 
-Root integration: 2469 jobs/1190 owned theorem audits, standard axioms only; [receipt](evidence/primitive-common-support-proof.json). Runtime bytes are unchanged.
+Root integration: 2469 jobs/1190 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes are unchanged.
 
 ## Source names retained by actual READ and PRINT
 
@@ -507,7 +507,7 @@ Root integration: 2469 jobs/1190 owned theorem audits, standard axioms only; [re
 
 These local results do not establish all-node metadata induction, completeness of annotations for the original existential primitive interfaces, original31/runtime12 initialized name compatibility, mixed-GC identity refinement or whole binary validation/instantiation. The complete interpreter proof is *not established*.
 
-Root integration: 2477 jobs/1211 owned theorem audits, standard axioms only; [receipt](evidence/source-names-support-proof.json). Runtime bytes are unchanged.
+Root integration: 2477 jobs/1211 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes are unchanged.
 
 ## Annotated source evaluation and all seven actual primitives
 
@@ -517,7 +517,7 @@ Root integration: 2477 jobs/1211 owned theorem audits, standard axioms only; [re
 
 Erasure is not annotation completeness. Coherent annotations for arbitrary original existential interfaces, actual original31/runtime12 initialization, every-node capacity/ordering/live-mark certificates, full actual mutual simulation, mixed-GC identity refinement and whole binary validation/instantiation remain open. The complete interpreter proof is *not established*.
 
-Root integration: 2485 jobs/1245 owned theorem audits, standard axioms only; [receipt](evidence/named-source-support-proof.json). Runtime bytes are unchanged.
+Root integration: 2485 jobs/1245 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes are unchanged.
 
 ## Recursive machine branches retain source metadata
 
@@ -529,7 +529,7 @@ Root integration: 2485 jobs/1245 owned theorem audits, standard axioms only; [re
 
 All18 actual branch shapes now share the named full contract in the stated certified scope. The four complete actual mutual simulations remain open: child IHs and every-node source capacity/ordering/live-mark/represented-copy/car-first certificates still need discharge. Original mixed-GC identity compatibility, source annotation completeness/conservative original-interface compatibility, initialized original31/runtime12 records and whole binary validation/instantiation also remain open. Full interpreter correctness is *not established*.
 
-Root integration: 2505 jobs/1261 owned theorem audits, standard axioms only; [receipt](evidence/named-recursion-support-proof.json). Runtime bytes are unchanged.
+Root integration: 2505 jobs/1261 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes are unchanged.
 
 ## Complete mutual construction under explicit source certificates
 
@@ -539,7 +539,7 @@ Root integration: 2505 jobs/1261 owned theorem audits, standard axioms only; [re
 
 `CertifiedCorrectness.certified_eval_correctness` states original Eval AND the full actual native22 caller result; corresponding Evlis/Evcon/Apply theorems are included. These are readable conditional intermediate theorems. Source certificate existence/propagation, original existential metadata annotation completeness, intended mixed-GC refinement, initialized original31/runtime12 records/atomic map and whole4604-byte decoding/validation/instantiation remain open. The complete interpreter proof is *not established*.
 
-Root integration: 2513 jobs/1281 owned theorem audits, standard axioms only; [receipt](evidence/certified-mutual-support-proof.json). Runtime bytes are unchanged.
+Root integration: 2513 jobs/1281 owned theorem audits, standard axioms only; [receipt](../docs/verification-archive.md#historical-records). Runtime bytes are unchanged.
 
 ## Complete candidate module typing and instantiation
 
@@ -575,7 +575,7 @@ Decoder.decode EvconRepairBinary.bytes = .ok ModuleImage.module
 
 The separate JavaScript-triggered native36 scratch warm-up and concrete initial runtime profiles/name records/atomic map are now proved below. Original-scope source certificate/metadata annotation completeness, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is *not established*.
 
-Root integration: 2,571 jobs / 1,495 owned theorem axiom audits; 109 new audits, standard axioms only, no sorryAx. Runtime bytes and the original104 source pins are unchanged. [Receipt](evidence/whole-binary-decoding-support-proof.json).
+Root integration: 2,571 jobs / 1,495 owned theorem axiom audits; 109 new audits, standard axioms only, no sorryAx. Runtime bytes and the original104 source pins are unchanged. [Receipt](../docs/verification-archive.md#historical-records).
 
 ## Actual allocation and initialized READ/Eval state
 
@@ -587,7 +587,7 @@ Root integration: 2,571 jobs / 1,495 owned theorem axiom audits; 109 new audits,
 
 Actual builtin spellings/pointer table, concrete initial source atomic representation, higher runtime profiles and separate browser configuration/warm-up/restoration are now supplied below. Every-node original31/runtime12 metadata, original-scope source certificates/mixed-GC refinement and final finite initialized interpreter correctness remain open. Complete interpreter correctness is *not established*.
 
-Root integration: 2,579 jobs / 1,522 owned declaration axiom audits; 26 new theorem audits and one runtime-constructor audit, standard axioms only, no sorryAx. Original104 source pins and shipped bytes are unchanged. [Receipt](evidence/initialized-runtime-support-proof.json).
+Root integration: 2,579 jobs / 1,522 owned declaration axiom audits; 26 new theorem audits and one runtime-constructor audit, standard axioms only, no sorryAx. Original104 source pins and shipped bytes are unchanged. [Receipt](../docs/verification-archive.md#historical-records).
 
 ## Actual initialized memory and builtin names
 
@@ -597,7 +597,7 @@ Root integration: 2,579 jobs / 1,522 owned declaration axiom audits; 26 new theo
 
 The initial source atomic map, native36/browser warm-up and concrete higher runtime profiles are now supplied below. Every-node metadata/certificates, shared execution invariants, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is **not established**.
 
-Verification uses the existing pinned Iris-Wasm model and Lean 4.36.0 on remote host. Interactive edits use one private Lean language server; the final root is compiled separately. [Source-bound build and axiom receipt](evidence/initial-memory-support-proof.json). Work aided by Muse Spark and Codex.
+Verification uses the existing pinned Iris-Wasm model and Lean 4.36.0 on remote host. Interactive edits use one private Lean language server; the final root is compiled separately. [Source-bound build and axiom receipt](../docs/verification-archive.md#historical-records). Work aided by Muse Spark and Codex.
 
 ## Original initial atomic fields
 
@@ -607,7 +607,7 @@ At an empty original heap, representable pointer fields are atoms. `atomic_field
 
 `eval_memory` derives the empty source heap and all defined atomic field loads, while `reader_atomic_below` establishes the existing READ byte-frame precondition. `initial_representation` combines these with actual initialized READ state and memory. It does not equate the original32-record reader list with the runtime12-record table or supply every-node metadata/certificates. Native36 warm-up and higher runtime profiles are now supplied below; every-node shared invariants, mixed-GC refinement and full interpreter correctness remain open.
 
-[Source-bound root build and ten theorem audits](evidence/initial-source-support-proof.json). Work aided by Muse Spark and Codex.
+[Source-bound root build and ten theorem audits](../docs/verification-archive.md#historical-records). Work aided by Muse Spark and Codex.
 
 ## Full evaluator, printer and copier profiles
 
@@ -617,7 +617,7 @@ At an empty original heap, representable pointer fields are atoms. `atomic_field
 
 These concrete runtime inputs are discharged. Native36/browser configuration/warm-up/restoration are now supplied below. Every-node source/name/memory invariants, source certificate existence, mixed-GC refinement and the final initialized interpreter theorem remain open. Full interpreter correctness is **not established**.
 
-[Combined source-bound root build and axiom audits](evidence/initial-source-support-proof.json). Work aided by Muse Spark and Codex.
+[Combined source-bound root build and axiom audits](../docs/verification-archive.md#historical-records). Work aided by Muse Spark and Codex.
 
 ## Actual constructor warm-up
 
@@ -627,7 +627,7 @@ These concrete runtime inputs are discharged. Native36/browser configuration/war
 
 Every-node source metadata/shared invariants, original-scope source certificates, subsequent READ memory growth/resource bounds, mixed-GC refinement and the final initialized whole interpreter theorem remain open. Complete interpreter correctness is **not established**.
 
-[Source-bound root build and seventeen theorem audits](evidence/browser-warmup-support-proof.json). Work aided by Muse Spark and Codex.
+[Source-bound root build and seventeen theorem audits](../docs/verification-archive.md#historical-records). Work aided by Muse Spark and Codex.
 
 ## Original READ name-table projection
 
@@ -637,4 +637,4 @@ The mutual `read_cost`, `object_cost` and `list_cost` proofs cover every finite 
 
 The invariant explicitly requires ASCII pending and remaining keys (and an ASCII supplied object token). The initial pending byte is zero. This does not establish raw-cache pending ASCII after every evaluator/READ entry: that coherence, projected physical representation, PRINT metadata, source certificate existence, later READ growth and mixed-GC refinement remain open. Complete interpreter correctness is **not established**.
 
-[Source-bound root build and twenty theorem audits](evidence/read-ascii-projection-proof.json). Work aided by Muse Spark and Codex.
+[Source-bound root build and twenty theorem audits](../docs/verification-archive.md#historical-records). Work aided by Muse Spark and Codex.

@@ -16,7 +16,7 @@ pairs), five capacity images and seven raw CPU programs. The same job reran
 256 compiler/model checks and all independent compiler/original comparisons.
 The receipt records 156.830 seconds of compute. All Lean compute ran on remote host;
 results are tested-not-proved. See the reports and receipts in
-[evidence/](../evidence/README.md).
+[evidence/](../../docs/verification-archive.md#historical-records).
 
 ## Loaded program and machine contract
 

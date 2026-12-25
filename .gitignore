@@ -3,3 +3,6 @@ build/
 *.olean
 *.ilean
 __pycache__/
+
+# Generated verification receipts, logs and historical snapshots; archive separately.
+evidence/

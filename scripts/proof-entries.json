@@ -1,0 +1,402 @@
+[
+  {
+    "key": "semantics",
+    "title": "Original Lisp evaluation relation",
+    "project": "root",
+    "module": "SectorLisp.AssemblyCarFirstEval",
+    "declaration": "SectorLisp.AssemblyLisp.CarFirst.Eval",
+    "scope": "Formal specification definition; this is not an executable-interpreter correctness claim.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyCarFirstEval SectorLisp.AssemblyLisp.CarFirst.Eval",
+    "group": "Lisp specification"
+  },
+  {
+    "key": "machine",
+    "title": "8086 step relation",
+    "project": "root",
+    "module": "SectorLisp.X86.ArchitectureCore",
+    "declaration": "SectorLisp.X86.ArchitectureCore.Step",
+    "scope": "Formal machine-step definition; physical hardware correctness is not asserted.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.ArchitectureCore SectorLisp.X86.ArchitectureCore.Step",
+    "group": "8086 machine model"
+  },
+  {
+    "key": "read",
+    "title": "Original READ relation",
+    "project": "root",
+    "module": "SectorLisp.AssemblyRead",
+    "declaration": "SectorLisp.AssemblyReader.Read",
+    "scope": "Formal specification definition.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyRead SectorLisp.AssemblyReader.Read",
+    "group": "Lisp specification"
+  },
+  {
+    "key": "print",
+    "title": "Original PRINT relation",
+    "project": "root",
+    "module": "SectorLisp.AssemblyPrint",
+    "declaration": "SectorLisp.AssemblyPrinter.PrintObject",
+    "scope": "Formal specification definition.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyPrint SectorLisp.AssemblyPrinter.PrintObject",
+    "group": "Lisp specification"
+  },
+  {
+    "key": "compiler",
+    "title": "8086 compiler complete value contract",
+    "project": "sLispCompiler",
+    "module": "SlispCompiler.Correctness.FullImageEventBiosCompleteValueContract",
+    "declaration": "SlispCompiler.Correctness.eventBiosCompleteValueCorrect",
+    "scope": "Successful compilation, specified source evaluation and explicit finite resource/environment contracts imply actual modeled execution, represented AX/RAM value and ordered BIOS events. This exact implementation and complete source import chain are included.",
+    "command": "lean --run scripts/CheckProof.lean sLispCompiler SlispCompiler.Correctness.FullImageEventBiosCompleteValueContract SlispCompiler.Correctness.eventBiosCompleteValueCorrect",
+    "group": "8086 compiler proof"
+  },
+  {
+    "key": "counterstate",
+    "title": "Refutation of the legacy global PRINT environment",
+    "project": "root",
+    "module": "SectorLisp.X86.FirmwareCounterstateKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareCounterstate.print_observed_environment_unavailable",
+    "scope": "This proves the old central premise impossible. It does not prove interpreter correctness.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.FirmwareCounterstateKernelCheck SectorLisp.X86.FirmwareCounterstate.print_observed_environment_unavailable",
+    "group": "Original 8086 interpreter proofs"
+  },
+  {
+    "key": "original-scoped",
+    "title": "Original 8086 interpreter scoped entry",
+    "project": "root",
+    "module": "SectorLisp.X86.AdmittedCompleteOriginalKernelCheck",
+    "declaration": "SectorLisp.X86.FixedBinaryResourceCorrectnessCurrentDraft.fixed_binary_eval_from_initial_state",
+    "scope": "Conditional on explicit guarded BIOS compatibility/availability, initial-state representation, recursive invariant and finite resource budget. A concrete physical-firmware instance is not established; the broken legacy central theorem remains withdrawn.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.AdmittedCompleteOriginalKernelCheck SectorLisp.X86.FixedBinaryResourceCorrectnessCurrentDraft.fixed_binary_eval_from_initial_state",
+    "group": "Original 8086 interpreter proofs"
+  },
+  {
+    "key": "decoded",
+    "title": "Whole shipped WASM module decoding",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedWholeModule",
+    "declaration": "SectorLisp.WasmBridge.RepairedWholeModule.decoded",
+    "scope": "Decodes the complete current 4,603-byte artifact.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedWholeModule SectorLisp.WasmBridge.RepairedWholeModule.decoded",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "initialized",
+    "title": "Deterministic initialized store",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedData",
+    "declaration": "SectorLisp.WasmBridge.RepairedData.shipped_instantiates",
+    "scope": "Instantiates the current module with canonical imports and initialized data.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedData SectorLisp.WasmBridge.RepairedData.shipped_instantiates",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "eval",
+    "title": "Initialized source-certified Eval",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedInitializedEvaluator",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.certified_eval",
+    "scope": "Requires the explicit source certificates, representations and finite resource/host bounds; full interpreter correctness remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInitializedEvaluator SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.certified_eval",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "program",
+    "title": "Initialized READ followed by Eval",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedParsedProgram",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ParsedProgram.original_read_program",
+    "scope": "Actual initialized READ and stream/reset boundary are derived; evaluator certificates and resource bounds remain explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedProgram SectorLisp.WasmBridge.RepairedReader.ParsedProgram.original_read_program",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "gc",
+    "title": "Current native collector execution",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCanonicalCollect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.CanonicalGc.current",
+    "scope": "Derives collector execution from current represented state, ordered heap and explicit fuel/space bounds.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCanonicalCollect SectorLisp.WasmBridge.RepairedReader.CanonicalGc.current",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "read-heap",
+    "title": "Initial original READ heap shape",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.initialized_read",
+    "scope": "Derives the complete ordered, filled, fresh heap and finite represented root from original READ starting with the actual empty heap.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.initialized_read",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "parsed-gc",
+    "title": "Canonical source GC after parsing",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedParsedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_gc_exists",
+    "scope": "Derives source GC existence from original READ; mark and copied-tree capacity remain scalar bounds.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_gc_exists",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "parsed-cost",
+    "title": "Costed original READ heap shape",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedParsedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.costed_parsed_heap",
+    "scope": "Erases the original READ cost derivation and derives post-READ heap shape.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.costed_parsed_heap",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "assoc",
+    "title": "Association lookup liveness",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedBindingHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.assoc_live",
+    "scope": "Requires initial HeapInvariant; returned liveness is derived.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedBindingHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.assoc_live",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "pairlis",
+    "title": "All original Pairlis heap branches",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedBindingHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_invariant",
+    "scope": "Requires initial HeapInvariant and live environment; both ordered writes, post-heap invariant and result liveness are derived.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedBindingHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_invariant",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "pairlis-machine",
+    "title": "Pairlis heap invariant with native14 simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedBindingHeapSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_simulation_with_heap",
+    "scope": "Combines all original Pairlis branches with current native14 execution under its explicit physical/resource duties.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedBindingHeapSimulation SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_simulation_with_heap",
+    "group": "WASM interpreter proofs"
+  },
+  {
+    "key": "spec-evlis",
+    "title": "Original Evlis relation",
+    "project": "root",
+    "module": "SectorLisp.AssemblyCarFirstEval",
+    "declaration": "SectorLisp.AssemblyLisp.CarFirst.Evlis",
+    "scope": "Specification definition, not an executable correctness theorem.",
+    "group": "Lisp specification",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyCarFirstEval SectorLisp.AssemblyLisp.CarFirst.Evlis"
+  },
+  {
+    "key": "spec-evcon",
+    "title": "Original Evcon relation",
+    "project": "root",
+    "module": "SectorLisp.AssemblyCarFirstEval",
+    "declaration": "SectorLisp.AssemblyLisp.CarFirst.Evcon",
+    "scope": "Specification definition, not an executable correctness theorem.",
+    "group": "Lisp specification",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyCarFirstEval SectorLisp.AssemblyLisp.CarFirst.Evcon"
+  },
+  {
+    "key": "spec-apply",
+    "title": "Original Apply relation",
+    "project": "root",
+    "module": "SectorLisp.AssemblyCarFirstEval",
+    "declaration": "SectorLisp.AssemblyLisp.CarFirst.Apply",
+    "scope": "Specification definition, not an executable correctness theorem.",
+    "group": "Lisp specification",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyCarFirstEval SectorLisp.AssemblyLisp.CarFirst.Apply"
+  },
+  {
+    "key": "spec-gc",
+    "title": "Original car-first GC relation",
+    "project": "root",
+    "module": "SectorLisp.AssemblyCarFirstGc",
+    "declaration": "SectorLisp.AssemblyLisp.CarFirstHeapCollect",
+    "scope": "Specification definition of exact car-first collection.",
+    "group": "Lisp specification",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyCarFirstGc SectorLisp.AssemblyLisp.CarFirstHeapCollect"
+  },
+  {
+    "key": "gc-erases",
+    "title": "Car-first GC refines the logical collection relation",
+    "project": "root",
+    "module": "SectorLisp.AssemblyCarFirstGc",
+    "declaration": "SectorLisp.AssemblyLisp.car_first_heap_collect_erases",
+    "scope": "Every car-first source collection is a permitted logical collection; no machine run is asserted.",
+    "group": "Lisp specification",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyCarFirstGc SectorLisp.AssemblyLisp.car_first_heap_collect_erases"
+  },
+  {
+    "key": "print-frame",
+    "title": "Original PRINT preserves its source state frame",
+    "project": "root",
+    "module": "SectorLisp.AssemblyPrint",
+    "declaration": "SectorLisp.AssemblyPrinter.print_builtin_frame",
+    "scope": "Finite typed PRINT changes only the teletype history; raw returned AX is not forced to NIL.",
+    "group": "Lisp specification",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.AssemblyPrint SectorLisp.AssemblyPrinter.print_builtin_frame"
+  },
+  {
+    "key": "validated",
+    "title": "Validation of the decoded shipped module",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedDecodedModule",
+    "declaration": "SectorLisp.WasmBridge.RepairedDecodedModule.validated",
+    "scope": "The actual decoded current binary passes executable module validation.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedDecodedModule SectorLisp.WasmBridge.RepairedDecodedModule.validated"
+  },
+  {
+    "key": "typed",
+    "title": "Typing of the decoded shipped module",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedDecodedModule",
+    "declaration": "SectorLisp.WasmBridge.RepairedDecodedModule.typed",
+    "scope": "The same decoded module has declarative module typing; this is not interpreter correctness.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedDecodedModule SectorLisp.WasmBridge.RepairedDecodedModule.typed"
+  },
+  {
+    "key": "warmup",
+    "title": "Current browser constructor warm-up",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedBrowserWarmup",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.BrowserWarmup.native_run",
+    "scope": "Actual native36 execution under the explicit accepted options and host bounds; no general JavaScript correctness theorem is asserted.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedBrowserWarmup SectorLisp.WasmBridge.RepairedReader.BrowserWarmup.native_run"
+  },
+  {
+    "key": "initial-representation",
+    "title": "Initial original source and memory representation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitialSource",
+    "declaration": "SectorLisp.WasmBridge.InitialSource.initial_representation",
+    "scope": "Connects the actual empty source heap, partial atomic domain and initial READ memory; every-node preservation remains open.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitialSource SectorLisp.WasmBridge.InitialSource.initial_representation"
+  },
+  {
+    "key": "initialized-read",
+    "title": "Initialized finite READ",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedParsedRead",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ParsedProgram.initialized_read_named",
+    "scope": "Actual initialized parsing and named evaluator boundary, including memory growth, under finite input, representation and resource bounds.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedRead SectorLisp.WasmBridge.RepairedReader.ParsedProgram.initialized_read_named"
+  },
+  {
+    "key": "read-reset",
+    "title": "Complete native31 READ with its real reset",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadValueResetCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_value_reset_simulation",
+    "scope": "Every finite original READ from the raw-byte boundary constructs actual native31 execution under the stated physical and finite-resource duties.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadValueResetCorrect SectorLisp.WasmBridge.RepairedReader.read_value_reset_simulation"
+  },
+  {
+    "key": "read-object",
+    "title": "All finite READ object branches",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadMutualCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_object_simulation",
+    "scope": "Mutual induction discharges recursive native reader children; explicit physical representation and sufficient resources remain premises.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadMutualCorrect SectorLisp.WasmBridge.RepairedReader.read_object_simulation"
+  },
+  {
+    "key": "read-list",
+    "title": "All finite READ list branches",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadMutualCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_list_simulation",
+    "scope": "Mutual induction discharges recursive native reader children; explicit physical representation and sufficient resources remain premises.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadMutualCorrect SectorLisp.WasmBridge.RepairedReader.read_list_simulation"
+  },
+  {
+    "key": "certified-eval",
+    "title": "Source-certified Eval simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.certified_eval_correctness",
+    "scope": "A CertifiedEvalCost source certificate implies the original relation and actual caller execution. Certificate existence, complete annotations and general mixed-GC compatibility remain open.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedCorrectness SectorLisp.WasmBridge.RepairedReader.certified_eval_correctness"
+  },
+  {
+    "key": "certified-evlis",
+    "title": "Source-certified Evlis simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.certified_evlis_correctness",
+    "scope": "A CertifiedEvlisCost source certificate implies the original relation and actual caller execution. Certificate existence, complete annotations and general mixed-GC compatibility remain open.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedCorrectness SectorLisp.WasmBridge.RepairedReader.certified_evlis_correctness"
+  },
+  {
+    "key": "certified-evcon",
+    "title": "Source-certified Evcon simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.certified_evcon_correctness",
+    "scope": "A CertifiedEvconCost source certificate implies the original relation and actual caller execution. Certificate existence, complete annotations and general mixed-GC compatibility remain open.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedCorrectness SectorLisp.WasmBridge.RepairedReader.certified_evcon_correctness"
+  },
+  {
+    "key": "certified-apply",
+    "title": "Source-certified Apply simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.certified_apply_correctness",
+    "scope": "A CertifiedApplyCost source certificate implies the original relation and actual caller execution. Certificate existence, complete annotations and general mixed-GC compatibility remain open.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedCorrectness SectorLisp.WasmBridge.RepairedReader.certified_apply_correctness"
+  },
+  {
+    "key": "heap-read",
+    "title": "All original read reader heap branches",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_invariant",
+    "scope": "Every finite source derivation preserves the full heap, old cells and monotone frontier, and returns a live pointer; no machine execution is asserted.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_invariant"
+  },
+  {
+    "key": "heap-object",
+    "title": "All original object reader heap branches",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.object_invariant",
+    "scope": "Every finite source derivation preserves the full heap, old cells and monotone frontier, and returns a live pointer; no machine execution is asserted.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.object_invariant"
+  },
+  {
+    "key": "heap-list",
+    "title": "All original list reader heap branches",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.list_invariant",
+    "scope": "Every finite source derivation preserves the full heap, old cells and monotone frontier, and returns a live pointer; no machine execution is asserted.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.list_invariant"
+  },
+  {
+    "key": "application-certificate",
+    "title": "Canonical ordinary-application GC certificate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedApplicationCertificate",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.CanonicalGc.application_certificate",
+    "scope": "Derives an application GC certificate from represented source heap and explicit copied-tree space bounds; general evaluator certificate completeness is not established.",
+    "group": "WASM interpreter proofs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplicationCertificate SectorLisp.WasmBridge.RepairedReader.CanonicalGc.application_certificate"
+  }
+]

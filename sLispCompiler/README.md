@@ -56,7 +56,7 @@ compared in the emulator runs; their loader and firmware profile are explicit
 in the workflow below.
 
 See [the compiler workflow](docs/emulator-validation.md),
-[semantic domain](docs/semantic-domain.md), and [collected evidence](evidence/README.md).
+[semantic domain](docs/semantic-domain.md), and [collected evidence](../docs/verification-archive.md#historical-records).
 The compiler's 8086 simulator remains [archived](docs/archived-8086-simulator.md).
 The experimental compiler-based REPL remains historical work; the tested direct
 source REPL is in the sibling interpreter package. No sector-size restriction
