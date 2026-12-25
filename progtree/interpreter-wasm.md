@@ -33,6 +33,8 @@ These completed results concern finite carried-source execution with explicit ro
 
 - [x] Construct full alloc12 heap-capacity failure after its actual tick and saved count, including the current restored initialized store with heap_limit0; prove exactly one fuel/step update and unchanged count/limit/whole memory — [AllocFailure](../wasm-interpreter-proof/SectorLispWasm/AllocFailure.lean), [InitializedAllocFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedAllocFailure.lean). [Verify all entries](../audit.md#wasm-allocator-capacity-failure). A test-only export separately checks the unchanged internal alloc12 bytes.
 
+- [x] Execute atomic field-span overflow through the actual addr9 branch/block/native call to abort4, before either field load; derive current restored initialized bindings and preserve store/caller/world — [AddrFailure](../wasm-interpreter-proof/SectorLispWasm/AddrFailure.lean), [InitializedAddrFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedAddrFailure.lean). [Verify the entries](../audit.md#wasm-atomic-address-failure).
+
 ## Remaining full-scope requirements
 
 - [ ] Connect every interpreter failure trigger to actual execution: fuel exhaustion at later recursive calls, atom limits and remaining address/field guards; cover complete failure behavior rather than only the specific constructed paths. Zero-fuel native entry and decoder rejection above cover their specific callers.

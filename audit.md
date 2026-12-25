@@ -2868,3 +2868,33 @@ The initialized main derives those bindings from the current restored shipped mo
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AllocFailure SectorLisp.WasmBridge.AllocFailureContext.ticked_observations
   ```
+
+## WASM atomic address failure
+
+These entries construct the actual atomic address range rejection: p<32768 and p+3≥32768, followed by require5 and terminal abort4 with code5 and the original pointer. The full addr9 call includes its branch/block/native-call contexts; neither field load nor decoder8 executes. The whole store, original caller and host world are unchanged, including fuel/steps. Concrete closure/import bindings are explicit in the general lemmas and derived from the restored shipped module in the initialized main. No future execution, field validity, memory-load result or failure state is supplied.
+
+A separate finite check exposes existing function9 with a test-only export. All nine non-export binary sections are byte-identical. The actual JavaScript host reports the corresponding atomic-field error for pointers32765,32766,32767, with unchanged whole memory, every exported global and output/events. This diagnostic does not modify the public runtime. Remaining guard triggers, later recursive exhaustion, full failure-path integration and raw-field/original-specification correspondence remain open.
+
+- **`SectorLisp.WasmBridge.initialized_addr_atom_failure`** — [source](wasm-interpreter-proof/SectorLispWasm/InitializedAddrFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedAddrFailure SectorLisp.WasmBridge.initialized_addr_atom_failure
+  ```
+
+- **`SectorLisp.WasmBridge.addr_atom_guard_failure_abort`** — [source](wasm-interpreter-proof/SectorLispWasm/AddrFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailure SectorLisp.WasmBridge.addr_atom_guard_failure_abort
+  ```
+
+- **`SectorLisp.WasmBridge.addr_atom_body_failure_abort`** — [source](wasm-interpreter-proof/SectorLispWasm/AddrFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailure SectorLisp.WasmBridge.addr_atom_body_failure_abort
+  ```
+
+- **`SectorLisp.WasmBridge.addr_atom_call_failure_terminal`** — [source](wasm-interpreter-proof/SectorLispWasm/AddrFailure.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailure SectorLisp.WasmBridge.addr_atom_call_failure_terminal
+  ```

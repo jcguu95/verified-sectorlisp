@@ -4478,5 +4478,45 @@
     "scope": "Actual capacity abort after one real tick; no memory writes/count increment, exact updated fuel/steps and terminal native call.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedAllocFailure SectorLisp.WasmBridge.initialized_alloc_capacity_observations",
     "group": "WASM allocator capacity failure"
+  },
+  {
+    "key": "wasm-addr-failure-addr-atom-guard-failure-abort",
+    "title": "addr_atom_guard_failure_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_atom_guard_failure_abort",
+    "scope": "Actual atomic p+3 bounds rejection before any field load; exact abort code5/pointer, whole store/caller/world unchanged and terminal normal continuation.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailure SectorLisp.WasmBridge.addr_atom_guard_failure_abort",
+    "group": "WASM atomic address failure"
+  },
+  {
+    "key": "wasm-addr-failure-addr-atom-body-failure-abort",
+    "title": "addr_atom_body_failure_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_atom_body_failure_abort",
+    "scope": "Actual atomic p+3 bounds rejection before any field load; exact abort code5/pointer, whole store/caller/world unchanged and terminal normal continuation.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailure SectorLisp.WasmBridge.addr_atom_body_failure_abort",
+    "group": "WASM atomic address failure"
+  },
+  {
+    "key": "wasm-addr-failure-addr-atom-call-failure-terminal",
+    "title": "addr_atom_call_failure_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_atom_call_failure_terminal",
+    "scope": "Actual atomic p+3 bounds rejection before any field load; exact abort code5/pointer, whole store/caller/world unchanged and terminal normal continuation.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailure SectorLisp.WasmBridge.addr_atom_call_failure_terminal",
+    "group": "WASM atomic address failure"
+  },
+  {
+    "key": "wasm-addr-failure-initialized-addr-atom-failure",
+    "title": "initialized_addr_atom_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedAddrFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_addr_atom_failure",
+    "scope": "Actual restored shipped addr9 rejects atomic field-span overflow before loads; initialized code/import bindings derived and store/caller/world preserved with terminal continuation.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedAddrFailure SectorLisp.WasmBridge.initialized_addr_atom_failure",
+    "group": "WASM atomic address failure"
   }
 ]
