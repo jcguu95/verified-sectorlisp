@@ -35,7 +35,7 @@
 
    - ✅ **Tests.** Passed [differential and expected-result tests](sLispCompiler/FullTests.lean); [rerun instructions](sLispCompiler/docs/emulator-validation.md#commands-and-execution-flow).
    - ✅ **Eval correctness.** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122).
-   - ✅ **GC correctness.** [`gc_collection_lisp_refines_budget`](SectorLisp/X86/GcCollectionBudget.lean#L23).
+   - ✅ **GC correctness.** [`original_interpreter_gc_correct`](SectorLisp/X86/OriginalInterpreterGcCorrect.lean#L151).
 
 2. ✅ **Our Sector Lisp interpreter, [written in Lean](sLispInterpreter).** ([progtree](progtree/interpreter-lean.md))
 
