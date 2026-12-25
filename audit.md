@@ -2168,3 +2168,43 @@ lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalMainFirmwareKerne
 ```sh
 lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalFirmwareInhabitedKernelCheck SectorLisp.X86.FirmwareOriginalInhabited.nonempty_compatible
 ```
+
+## WASM derived word encodings
+
+The actual WebAssembly32 memory bound and allocation history derive result and heap-field encoding. These entries cover all 18 existing named source constructors, preserving either original GC order. They do not establish source certificate existence, raw-field/failure coverage or full machine correctness.
+
+- **live_pointer_encodable** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.live_pointer_encodable`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordWordEncoding.lean). Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.live_pointer_encodable
+```
+
+- **heap_fields_encodable** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.heap_fields_encodable`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordWordEncoding.lean). Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.heap_fields_encodable
+```
+
+- **fetch_fields_encodable** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.fetch_fields_encodable`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordWordEncoding.lean). Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.fetch_fields_encodable
+```
+
+- **record_parsed_word_encodings** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_word_encodings`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordWordEncoding.lean). Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_word_encodings
+```
+
+- **scan_memory_heap_fits** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.scan_memory_heap_fits`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordWordEncoding.lean). Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.scan_memory_heap_fits
+```
+
+- **record_parsed_result_word** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_result_word`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordWordEncoding.lean). Source word encoding derived from existing allocation/atom-width invariants and the physical WebAssembly32 memory bound. Full source certificates, raw-field/failure coverage and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordWordEncoding SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_result_word
+```
