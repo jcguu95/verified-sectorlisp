@@ -5088,5 +5088,85 @@
     "title": "actual_eval_execution",
     "scope": "Apply the existing general original interpreter main to that jointly admitted concrete NIL entry to construct its full execution/result/state/I/O conclusion.",
     "group": "Original 8086 joint-entry witness"
+  },
+  {
+    "key": "decoded_field_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.decoded_field_word",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.decoded_field_word",
+    "title": "decoded_field_word",
+    "scope": "The existing typed decoder retains the exact accepted raw i32 word and derives pointer encodability; cell allocation is not inferred.",
+    "group": "WASM decoder-admitted raw READ fields"
+  },
+  {
+    "key": "field_decoder_domain",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.field_decoder_domain",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.field_decoder_domain",
+    "title": "field_decoder_domain",
+    "scope": "The existing decodePointer domain is exactly native decoder8 acceptance: atom-region or low-two-bits zero.",
+    "group": "WASM decoder-admitted raw READ fields"
+  },
+  {
+    "key": "raw_fields_iff",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_fields_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_fields_iff",
+    "title": "raw_fields_iff",
+    "scope": "Decoder-admitted raw atom-region fields retain both typed children and the exact field extent.",
+    "group": "WASM decoder-admitted raw READ fields"
+  },
+  {
+    "key": "raw_fields_extends_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_fields_extends_atoms",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_fields_extends_atoms",
+    "title": "raw_fields_extends_atoms",
+    "scope": "The wider decoded field view retains every earlier atom-only pair with exactly the same children.",
+    "group": "WASM decoder-admitted raw READ fields"
+  },
+  {
+    "key": "raw_fields_stored",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_fields_stored",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_fields_stored",
+    "title": "raw_fields_stored",
+    "scope": "Actual atom-region bytes derive both raw field loads and decoded pointers, including aligned cell-valued fields.",
+    "group": "WASM decoder-admitted raw READ fields"
+  },
+  {
+    "key": "ReaderMemory-raw_eval_memory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ReaderMemory.raw_eval_memory",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.ReaderMemory.raw_eval_memory",
+    "title": "ReaderMemory raw_eval_memory",
+    "scope": "Full existing READ memory and heap representation derive evaluator memory with all decoder-admitted raw fields.",
+    "group": "WASM decoder-admitted raw READ fields"
+  },
+  {
+    "key": "ReaderMemory-raw_field_calls",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ReaderMemory.raw_field_calls",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.ReaderMemory.raw_field_calls",
+    "title": "ReaderMemory raw_field_calls",
+    "scope": "Both actual CAR10/CDR11 calls follow from READ final RAM for every admitted raw pair, including cell-valued fields; later dereferences require their own allocation bounds.",
+    "group": "WASM decoder-admitted raw READ fields"
+  },
+  {
+    "key": "raw_read_evaluator_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_read_evaluator_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_read_evaluator_correct",
+    "title": "raw_read_evaluator_correct",
+    "scope": "Every finite original READ constructs its cost and full native31 run, complete state/ordered I/O and wider raw-field memory from initial resource/host contracts. All18 Eval/GC integration remains open.",
+    "group": "WASM decoder-admitted raw READ fields"
   }
 ]

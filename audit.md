@@ -3338,3 +3338,56 @@ This witness checks all four main premises together for one concrete NIL evaluat
   ```sh
   lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEntryWitness SectorLisp.X86.OriginalInterpreter.EntryWitness.actual_eval_execution
   ```
+
+
+## WASM decoder-admitted raw READ fields
+
+The existing typed decoder now supplies READ memory and actual native field calls for atom-valued and aligned cell-valued fields. The wider map preserves all earlier atom-only pairs. This does not yet integrate the wider view into the complete Eval/GC certificates.
+
+- **decoded_field_word** — The existing typed decoder retains the exact accepted raw i32 word and derives pointer encodability; cell allocation is not inferred.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.decoded_field_word
+  ```
+
+- **field_decoder_domain** — The existing decodePointer domain is exactly native decoder8 acceptance: atom-region or low-two-bits zero.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.field_decoder_domain
+  ```
+
+- **raw_fields_iff** — Decoder-admitted raw atom-region fields retain both typed children and the exact field extent.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_fields_iff
+  ```
+
+- **raw_fields_extends_atoms** — The wider decoded field view retains every earlier atom-only pair with exactly the same children.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_fields_extends_atoms
+  ```
+
+- **raw_fields_stored** — Actual atom-region bytes derive both raw field loads and decoded pointers, including aligned cell-valued fields.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_fields_stored
+  ```
+
+- **ReaderMemory-raw_eval_memory** — Full existing READ memory and heap representation derive evaluator memory with all decoder-admitted raw fields.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.ReaderMemory.raw_eval_memory
+  ```
+
+- **ReaderMemory-raw_field_calls** — Both actual CAR10/CDR11 calls follow from READ final RAM for every admitted raw pair, including cell-valued fields; later dereferences require their own allocation bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.ReaderMemory.raw_field_calls
+  ```
+
+- **raw_read_evaluator_correct** — Every finite original READ constructs its cost and full native31 run, complete state/ordered I/O and wider raw-field memory from initial resource/host contracts. All18 Eval/GC integration remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_read_evaluator_correct
+  ```

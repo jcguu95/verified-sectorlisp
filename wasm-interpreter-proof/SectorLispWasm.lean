@@ -1,4 +1,5 @@
 import SectorLispWasm.Primitives
+import SectorLispWasm.RepairedRawFieldView
 import SectorLispWasm.Memory
 import SectorLispWasm.WordMemory
 import SectorLispWasm.CellMemory
