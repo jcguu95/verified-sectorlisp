@@ -14,6 +14,8 @@ This tree records the current machine/runtime connection. [The interpreter tree]
 - [x] Construct actual initialized READ31, host/cache boundary and full Eval22 for finite carried-source execution — [RecordConcrete.source_program](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordSourceProgram.lean). Source costs/certificates are derived; finite source/resource/host assumptions remain explicit. [Verify the main and supporting entries](../audit.md#wasm-all18-source-certificates-and-actual-program).
 - [x] Prove actual pending abort4 is terminal and execute complete zero-condition require5 to that boundary — [HostFailure](../wasm-interpreter-proof/SectorLispWasm/HostFailure.lean) and [RequireFailure](../wasm-interpreter-proof/SectorLispWasm/RequireFailure.lean).
 
+- [x] Connect actual zero-fuel tick/Eval22, including the restored initialized store, and invalid-pointer decoder calls to terminal abort4 — [EntryFuelFailure](../wasm-interpreter-proof/SectorLispWasm/EntryFuelFailure.lean) and [DecodeFailure](../wasm-interpreter-proof/SectorLispWasm/DecodeFailure.lean). Other guard triggers and failed host observations remain open.
+
 ## Remaining full-scope connection
 
 - [ ] Connect all interpreter failure triggers and exact failed host observations to this same machine semantics.

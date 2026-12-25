@@ -427,3 +427,5 @@ import SectorLispWasm.RepairedRecordConcreteAnnotation
 import SectorLispWasm.RepairedRecordSourceCorrectness
 import SectorLispWasm.RepairedRecordSourceProgram
 import SectorLispWasm.RequireFailure
+import SectorLispWasm.EntryFuelFailure
+import SectorLispWasm.DecodeFailure

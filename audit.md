@@ -2634,3 +2634,85 @@ The actual require5 failure reaches abort4 through Core machine instructions; th
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RequireFailure SectorLisp.WasmBridge.require_zero_call_terminal
   ```
+
+### WASM zero-fuel and invalid-pointer execution
+
+`initialized_eval_zero_fuel` derives bindings from the actual current restored store; `eval_zero_fuel_terminal`, `tick_zero_call_terminal` and `decode_invalid_call_terminal` construct complete native calls. These terminal paths retain the complete store, caller and host world. The AbortPath helpers compose actual Core reductions and pending host contexts; concrete entry theorems construct those paths rather than assume future states/runs. These results cover zero fuel and invalid-pointer decoder rejection; other guard triggers and exact failed host observations remain open.
+
+- **initialized eval zero fuel** — [`SectorLisp.WasmBridge.initialized_eval_zero_fuel`](wasm-interpreter-proof/SectorLispWasm/EntryFuelFailure.lean). Current shipped store after actual warm-up/fuel restoration rejects Eval22 at fuel0, for arbitrary raw expression/environment words. Code/import/global/memory bindings are derived; only accepted options with fuel0, actual caller instance and host world are inputs. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EntryFuelFailure SectorLisp.WasmBridge.initialized_eval_zero_fuel
+  ```
+
+- **AbortPath.append** — [`SectorLisp.WasmBridge.AbortPath.append`](wasm-interpreter-proof/SectorLispWasm/AbortCore.lean). Retains an actual Core abort path under an unchanged suspended instruction continuation. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AbortCore SectorLisp.WasmBridge.AbortPath.append
+  ```
+
+- **AbortPath.native** — [`SectorLisp.WasmBridge.AbortPath.native`](wasm-interpreter-proof/SectorLispWasm/AbortCore.lean). Retains an actual Core abort path inside the exact native label/local caller context. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AbortCore SectorLisp.WasmBridge.AbortPath.native
+  ```
+
+- **call native abort path** — [`SectorLisp.WasmBridge.call_native_abort_path`](wasm-interpreter-proof/SectorLispWasm/AbortCore.lean). Constructs direct call/native invocation around an independently proved body abort path. This is a compositional lemma; concrete entry theorems construct the body path. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AbortCore SectorLisp.WasmBridge.call_native_abort_path
+  ```
+
+- **require zero abort path** — [`SectorLisp.WasmBridge.require_zero_abort_path`](wasm-interpreter-proof/SectorLispWasm/AbortCore.lean). Constructs the exact Core require5 path to abort4 from zero condition and concrete bindings, retaining arbitrary reason/detail and store/caller. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AbortCore SectorLisp.WasmBridge.require_zero_abort_path
+  ```
+
+- **AbortPath.browser terminal** — [`SectorLisp.WasmBridge.AbortPath.browser_terminal`](wasm-interpreter-proof/SectorLispWasm/AbortCore.lean). Lifts a constructed Core abort path to a real BrowserRun with unchanged store/caller/world and only empty subsequent runs. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AbortCore SectorLisp.WasmBridge.AbortPath.browser_terminal
+  ```
+
+- **tick zero body abort** — [`SectorLisp.WasmBridge.tick_zero_body_abort`](wasm-interpreter-proof/SectorLispWasm/TickFailure.lean). Actual zero-fuel tick reaches abort4 with code1/detail0 before fuel-- or steps++; the complete store is retained. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.TickFailure SectorLisp.WasmBridge.tick_zero_body_abort
+  ```
+
+- **tick zero call terminal** — [`SectorLisp.WasmBridge.tick_zero_call_terminal`](wasm-interpreter-proof/SectorLispWasm/TickFailure.lean). Constructs the complete native tick6 zero-fuel call and terminal abort4. Concrete global/native/host bindings are inputs; no body execution or failure state is supplied. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.TickFailure SectorLisp.WasmBridge.tick_zero_call_terminal
+  ```
+
+- **pointer condition zero** — [`SectorLisp.WasmBridge.pointer_condition_zero`](wasm-interpreter-proof/SectorLispWasm/DecodeFailure.lean). Every raw non-atom pointer with nonzero low alignment bits makes the actual native pointer condition zero. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.DecodeFailure SectorLisp.WasmBridge.pointer_condition_zero
+  ```
+
+- **decode invalid body abort** — [`SectorLisp.WasmBridge.decode_invalid_body_abort`](wasm-interpreter-proof/SectorLispWasm/DecodeFailure.lean). Constructs the full native decoder body abort for an invalid raw pointer, with exact code6 and raw pointer detail. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.DecodeFailure SectorLisp.WasmBridge.decode_invalid_body_abort
+  ```
+
+- **decode invalid call terminal** — [`SectorLisp.WasmBridge.decode_invalid_call_terminal`](wasm-interpreter-proof/SectorLispWasm/DecodeFailure.lean). Constructs complete actual decoder8 invocation and terminal abort4 for an invalid raw pointer, retaining store/caller/world. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.DecodeFailure SectorLisp.WasmBridge.decode_invalid_call_terminal
+  ```
+
+- **ticked native zero fuel** — [`SectorLisp.WasmBridge.ticked_native_zero_fuel`](wasm-interpreter-proof/SectorLispWasm/EntryFuelFailure.lean). Any concretely bound native body beginning with tick6 rejects zero fuel before its remaining body. This is a generic entry theorem; code shape and actual closures/globals remain explicit. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EntryFuelFailure SectorLisp.WasmBridge.ticked_native_zero_fuel
+  ```
+
+- **eval zero fuel terminal** — [`SectorLisp.WasmBridge.eval_zero_fuel_terminal`](wasm-interpreter-proof/SectorLispWasm/EntryFuelFailure.lean). Complete Eval22 rejects zero fuel before any NIL/symbol/application dispatch, for arbitrary raw expression/environment words. Concrete code/import/global bindings are explicit; no source certificate or future execution premise. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EntryFuelFailure SectorLisp.WasmBridge.eval_zero_fuel_terminal
+  ```
