@@ -4258,5 +4258,45 @@
     "title": "initialized eval zero fuel",
     "scope": "Current shipped store after actual warm-up/fuel restoration rejects Eval22 at fuel0, for arbitrary raw expression/environment words. Code/import/global/memory bindings are derived; only accepted options with fuel0, actual caller instance and host world are inputs. Full interpreter guard triggering, exact exception observations, raw-field/original-specification correspondence and final full-scope correctness remain open.",
     "group": "WASM zero-fuel and invalid-pointer execution"
+  },
+  {
+    "key": "wasm-ensure-growth-failure",
+    "title": "Actual memory-growth failure arm reaches abort4",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EnsureFailure",
+    "declaration": "SectorLisp.WasmBridge.ensure_growth_failure_abort",
+    "scope": "Constructs a permitted failing growth-arm execution with exact code18/end detail; does not assert growth must fail.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EnsureFailure SectorLisp.WasmBridge.ensure_growth_failure_abort",
+    "group": "WASM memory-growth failure"
+  },
+  {
+    "key": "wasm-ensure-body-growth-failure",
+    "title": "ensure_body_growth_failure_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EnsureFailure",
+    "declaration": "SectorLisp.WasmBridge.ensure_body_growth_failure_abort",
+    "scope": "Constructs a permitted failing growth-arm execution with exact code18/end detail; does not assert growth must fail.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EnsureFailure SectorLisp.WasmBridge.ensure_body_growth_failure_abort",
+    "group": "WASM memory-growth failure"
+  },
+  {
+    "key": "wasm-ensure-call-growth-failure",
+    "title": "ensure_call_growth_failure_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.EnsureFailure",
+    "declaration": "SectorLisp.WasmBridge.ensure_call_growth_failure_terminal",
+    "scope": "Constructs a permitted failing growth-arm execution with exact code18/end detail; does not assert growth must fail.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EnsureFailure SectorLisp.WasmBridge.ensure_call_growth_failure_terminal",
+    "group": "WASM memory-growth failure"
+  },
+  {
+    "key": "wasm-initialized-ensure-growth-failure",
+    "title": "Initialized ensure growth failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedEnsureFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_ensure_growth_failure",
+    "scope": "Constructs a permitted failing growth-arm execution with exact code18/end detail; does not assert growth must fail.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedEnsureFailure SectorLisp.WasmBridge.initialized_ensure_growth_failure",
+    "group": "WASM memory-growth failure"
   }
 ]

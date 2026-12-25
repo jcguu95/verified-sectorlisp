@@ -429,3 +429,4 @@ import SectorLispWasm.RepairedRecordSourceProgram
 import SectorLispWasm.RequireFailure
 import SectorLispWasm.EntryFuelFailure
 import SectorLispWasm.DecodeFailure
+import SectorLispWasm.InitializedEnsureFailure
