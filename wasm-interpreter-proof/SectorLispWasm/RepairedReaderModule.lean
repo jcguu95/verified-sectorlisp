@@ -125,11 +125,12 @@ theorem configured_state (options : BrowserWarmup.Options) :
 separate fast twelve-name pointer table in actual initialized memory. -/
 theorem initial_memory (options : BrowserWarmup.Options) :
     ReadMemory (runtime options) (fun _=>none) 0 478 [] InitialData.memory := by
-  refine ⟨InitialBuiltins.stored,?_,?_,heapStored_empty _ _,?_⟩
+  refine ⟨InitialBuiltins.stored,?_,?_,heapStored_empty _ _,?_,?_⟩
   · simpa only [List.append_nil] using InternFallbackRepair.full_names_stored
   · intro j offset name found
     exact (InitialBuiltins.names j offset name found).2.2
   · rw [InitialData.memory_length]; exact Nat.le_refl _
+  · intro index before; omega
 
 theorem initial_reader (options : BrowserWarmup.Options) :
     ReadRuntimeState (runtime options) 0 options.fuel 478 0 0 0 0
