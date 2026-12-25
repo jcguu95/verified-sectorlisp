@@ -1,16 +1,16 @@
 ## Semantics
 
-1. ✅ **Sector Lisp evaluation, GC and I/O.** [progtree](progtree/sectorlisp-semantics.md)
+1. ✅ **Sector Lisp evaluation, GC and I/O.** ([progtree](progtree/sectorlisp-semantics.md))
 
    - **Evaluation.** [Eval/Evlis/Evcon/Apply](SectorLisp/AssemblyCarFirstEval.lean).
    - **GC.** [Car-first collection](SectorLisp/AssemblyCarFirstGc.lean).
    - **I/O.** [READ](SectorLisp/AssemblyRead.lean) and [PRINT](SectorLisp/AssemblyPrint.lean).
 
-2. ✅ **8086 machine model.** [progtree](progtree/8086-semantics.md)
+2. ✅ **8086 machine model.** ([progtree](progtree/8086-semantics.md))
 
    - **Model.** [Registers, memory, instructions and interrupts](SectorLisp/Intel8086).
 
-3. ✅ **WebAssembly machine model.** [progtree](progtree/wasm-semantics.md)
+3. ✅ **WebAssembly machine model.** ([progtree](progtree/wasm-semantics.md))
 
    - **Model.** Reused from [Iris-Wasm](https://github.com/elefthei/iris-wasm-lean), with [pinned dependencies](wasm-interpreter-proof/lakefile.toml).
 
@@ -18,29 +18,29 @@
 
 ### Compilers
 
-1. ✅ **Our Sector Lisp → 8086 compiler, [written in Lean](sLispCompiler), verified in Lean.** [progtree](progtree/compiler-8086.md)
+1. ✅ **Our Sector Lisp → 8086 compiler, [written in Lean](sLispCompiler), verified in Lean.** ([progtree](progtree/compiler-8086.md))
 
    - ✅ **Compiler correctness, assuming successful compilation.** [`eventBiosCompleteValueCorrect`](sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean#L46).
    - 🚧 **Proof that every supported program within capacity limits compiles successfully.**
 
-2. ✅ **Our Sector Lisp → WebAssembly compiler, written in Lean.** [progtree](progtree/compiler-wasm.md)
+2. ✅ **Our Sector Lisp → WebAssembly compiler, written in Lean.** ([progtree](progtree/compiler-wasm.md))
 
    - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispCompiler/scripts/wasm-check.py) and [unit tests](sLispCompiler/scripts/wasm-unit-check.py); [rerun instructions](sLispCompiler/docs/wasm-backend.md#reproduce-the-compiler-validation).
    - 🚧 **Formal compiler and runtime correctness proofs.**
 
 ### Interpreters
 
-1. ✅ **[Original Sector Lisp interpreter](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S), written in 8086, verified in Lean.** [progtree](progtree/interpreter-8086.md)
+1. ✅ **[Original Sector Lisp interpreter](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S), written in 8086, verified in Lean.** ([progtree](progtree/interpreter-8086.md))
 
    - ✅ **Eval correctness.** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122).
    - ✅ **GC correctness.** [`gc_collection_lisp_refines_budget`](SectorLisp/X86/GcCollectionBudget.lean#L23).
 
-2. ✅ **Our Sector Lisp interpreter, [written in Lean](sLispInterpreter).** [progtree](progtree/interpreter-lean.md)
+2. ✅ **Our Sector Lisp interpreter, [written in Lean](sLispInterpreter).** ([progtree](progtree/interpreter-lean.md))
 
    - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispInterpreter/scripts/source-check.py), [unit tests](sLispInterpreter/SourceTests.lean), and [CLI/REPL tests](sLispInterpreter/scripts/source-main-tests.py); [rerun instructions](sLispInterpreter/docs/sectorlisp-interpreter.md#independent-verification).
    - 🚧 **Formal correctness proof.**
 
-3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.** [progtree](progtree/interpreter-wasm.md)
+3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.** ([progtree](progtree/interpreter-wasm.md))
 
    - ✅ **Web demo.** [Try it online](https://jcguu95.github.io/verified-sectorlisp/).
    - 🚧 **Formal correctness proof.**
