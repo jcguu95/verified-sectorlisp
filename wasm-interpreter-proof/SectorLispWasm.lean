@@ -333,3 +333,6 @@ import SectorLispWasm.RepairedParsedProgram
 import SectorLispWasm.RepairedCopyExistence
 import SectorLispWasm.RepairedCanonicalCollect
 import SectorLispWasm.RepairedApplicationCertificate
+
+import SectorLispWasm.RepairedReadHeapInvariant
+import SectorLispWasm.RepairedParsedHeapInvariant
