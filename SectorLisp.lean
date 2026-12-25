@@ -1,3 +1,4 @@
+import SectorLisp.X86.OriginalInterpreterEvalCorrect
 import SectorLisp.GC
 import SectorLisp.Copy
 import SectorLisp.Resources
