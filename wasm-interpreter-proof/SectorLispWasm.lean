@@ -423,3 +423,4 @@ import SectorLispWasm.RepairedRecordCallBudgets
 import SectorLispWasm.RepairedPrintCanonicalSource
 import SectorLispWasm.RepairedReadSourceCertificate
 import SectorLispWasm.RepairedRecordNodeResources
+import SectorLispWasm.RepairedRecordConcreteAnnotation

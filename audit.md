@@ -2460,3 +2460,53 @@ lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.Repaire
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.application_child_source_resources
   ```
+
+### WASM carried source annotation existence
+
+- **Eval carried source specification** — [`SectorLisp.WasmBridge.RecordConcrete.Eval`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteSource.lean). Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Eval
+  ```
+
+- **Evlis carried source specification** — [`SectorLisp.WasmBridge.RecordConcrete.Evlis`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteSource.lean). Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Evlis
+  ```
+
+- **Evcon carried source specification** — [`SectorLisp.WasmBridge.RecordConcrete.Evcon`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteSource.lean). Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Evcon
+  ```
+
+- **Apply carried source specification** — [`SectorLisp.WasmBridge.RecordConcrete.Apply`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteSource.lean). Specification definition. All18 concrete source rules reuse RuntimeEvalState, exact original saved-tail/refetch/Pairlis transitions and car-first GC; READ uses the corrected atom-valued full boundary. The current source state carries records/frontier through every recursive call. This is not complete machine/raw-field/failure correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteSource SectorLisp.WasmBridge.RecordConcrete.Apply
+  ```
+
+- **eval annotation** — [`SectorLisp.WasmBridge.RecordConcrete.eval_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.eval_annotation
+  ```
+
+- **evlis annotation** — [`SectorLisp.WasmBridge.RecordConcrete.evlis_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.evlis_annotation
+  ```
+
+- **evcon annotation** — [`SectorLisp.WasmBridge.RecordConcrete.evcon_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.evcon_annotation
+  ```
+
+- **apply annotation** — [`SectorLisp.WasmBridge.RecordConcrete.apply_annotation`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteAnnotation.lean). Every finite derivation of the corrected carried-state source interface constructs exact existing named cost, source state, returned pointer, events and before/after records. No named annotation, cost, resource or machine run is assumed. This covers all18 source constructors via the four kernel recursors; arbitrary existential metadata and raw-field/failure/full machine completeness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordConcreteAnnotation SectorLisp.WasmBridge.RecordConcrete.apply_annotation
+  ```
