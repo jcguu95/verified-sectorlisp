@@ -3998,5 +3998,85 @@
     "title": "PrintEffect",
     "scope": "Specification definition. PRINT uses its actual carried names and original recursive source execution, then returns the explicit typed decode of AX rather than an arbitrary encoding alias. Full certificate construction, arbitrary older metadata/mixed-order witness equality, raw-field/failure and full machine correctness remain open.",
     "group": "WASM exact raw AX PRINT decoding"
+  },
+  {
+    "key": "wasm-call-atom-width-record_evlis_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordCallAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_evlis_atom_widths",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_evlis_atom_widths",
+    "title": "record evlis atom widths",
+    "scope": "Derives atom widths throughout finite named Evlis from initial source widths and final atom space. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
+    "group": "WASM all18 source certificates and actual program"
+  },
+  {
+    "key": "wasm-call-atom-width-record_evcon_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordCallAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_evcon_atom_widths",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_evcon_atom_widths",
+    "title": "record evcon atom widths",
+    "scope": "Derives atom widths throughout finite named Evcon from initial source widths and final atom space. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
+    "group": "WASM all18 source certificates and actual program"
+  },
+  {
+    "key": "wasm-call-atom-width-record_apply_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordCallAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_apply_atom_widths",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_apply_atom_widths",
+    "title": "record apply atom widths",
+    "scope": "Derives atom widths throughout finite named Apply from initial source widths and final atom space. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
+    "group": "WASM all18 source certificates and actual program"
+  },
+  {
+    "key": "wasm-source-certificates-parsed_source_certificate_start",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordSourceCertificates",
+    "declaration": "SectorLisp.WasmBridge.RecordConcrete.parsed_source_certificate_start",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceCertificates SectorLisp.WasmBridge.RecordConcrete.parsed_source_certificate_start",
+    "title": "parsed source certificate start",
+    "scope": "Actual initialized READ derives the initial source heap, name, field and environment invariants and root width. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
+    "group": "WASM all18 source certificates and actual program"
+  },
+  {
+    "key": "wasm-source-certificates-eval_source_certificate_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordSourceCertificates",
+    "declaration": "SectorLisp.WasmBridge.RecordConcrete.eval_source_certificate_exists",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceCertificates SectorLisp.WasmBridge.RecordConcrete.eval_source_certificate_exists",
+    "title": "eval source certificate exists",
+    "scope": "Every finite all18 carried-source Eval constructs its exact named cost and complete recursive source certificate. Initial source invariants/input width, root tick budget, final atom frontier and WebAssembly32 word ceiling are explicit. No named cost, child certificate, per-node resource, GC certificate or PRINT-width premise. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
+    "group": "WASM all18 source certificates and actual program"
+  },
+  {
+    "key": "wasm-source-correctness-source_eval_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordSourceCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RecordConcrete.source_eval_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceCorrectness SectorLisp.WasmBridge.RecordConcrete.source_eval_simulation",
+    "title": "source eval simulation",
+    "scope": "Constructs the complete actual Eval22 run and common record state/ordered I/O from finite all18 carried-source Eval. Initial source invariants/input width, root heap/final atom/word bounds, concrete runtime profiles/bindings and actual machine/host input conditions remain explicit. No cost, certificate, child run or future state premise. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
+    "group": "WASM all18 source certificates and actual program"
+  },
+  {
+    "key": "wasm-source-correctness-parsed_source_eval_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordSourceCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RecordConcrete.parsed_source_eval_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceCorrectness SectorLisp.WasmBridge.RecordConcrete.parsed_source_eval_simulation",
+    "title": "parsed source eval simulation",
+    "scope": "Initialized READ supplies source heap/name/field/environment invariants and root width for the full actual Eval22 simulation. Finite root heap/final atom/word bounds, concrete runtime profiles/bindings and actual machine/host input conditions remain explicit. No named cost, source certificate, child run or future state premise. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
+    "group": "WASM all18 source certificates and actual program"
+  },
+  {
+    "key": "wasm-source-program-source_program",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordSourceProgram",
+    "declaration": "SectorLisp.WasmBridge.RecordConcrete.source_program",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordSourceProgram SectorLisp.WasmBridge.RecordConcrete.source_program",
+    "title": "source program",
+    "scope": "Main finite carried-source program theorem: actual initialized READ31, exact host/cache boundary and full all18 Eval22, with common memory/state, ordered I/O and combined fuel/steps. Read/Eval costs and every recursive certificate are constructed. Finite source execution, root tick budget, final atom/word ceilings and RecordParsedProgram.Conditions (actual input/fuel/memory/host/output capacities) remain explicit. No annotation, cost, certificate, heap-width, post-state or run premise. Raw-field/failure behavior, arbitrary older metadata/mixed-GC witnesses and full original-scope correctness remain open.",
+    "group": "WASM all18 source certificates and actual program"
   }
 ]
