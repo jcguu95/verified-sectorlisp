@@ -2578,5 +2578,245 @@
     "scope": "Construct the first outer-IRET body within 25 actual steps and retain the actual suffix to IP47. This is no service, key, ABI or complete original main availability proof.",
     "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardFirstBoundaryKernelCheck SectorLisp.X86.FirmwareKeyboardFirstBoundary.first_body_exists",
     "group": "Canonical PRINT and original first IRET body"
+  },
+  {
+    "key": "keyboard-actual-site_step",
+    "title": "site_step",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardSiteProgressKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardSiteProgress.site_step",
+    "scope": "Every actual non-IRET site advances to the next handler site and retains CS/SS, for all AF choices.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSiteProgressKernelCheck SectorLisp.X86.FirmwareKeyboardSiteProgress.site_step",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-site_code",
+    "title": "site_code",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardSiteMemoryKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardSiteMemory.site_code",
+    "scope": "Every actual handler step preserves loaded code under concrete stack/private-store segment conditions.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSiteMemoryKernelCheck SectorLisp.X86.FirmwareKeyboardSiteMemory.site_code",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-PlainSteps.first_body",
+    "title": "PlainSteps.first_body",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardPhaseKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardPhase.PlainSteps.first_body",
+    "scope": "An actual path with no earlier IRET reaches its first outer IRET; this is a path conversion lemma.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseKernelCheck SectorLisp.X86.FirmwareKeyboardPhase.PlainSteps.first_body",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-phase_plain",
+    "title": "phase_plain",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardPhaseConversionKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardPhase.phase_plain",
+    "scope": "Convert actual finite instruction fragments to paths with no earlier IRET, preserving handler code and concrete segments.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseConversionKernelCheck SectorLisp.X86.FirmwareKeyboardPhase.phase_plain",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-site_frame",
+    "title": "site_frame",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardSiteFrameKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardSiteFrame.site_frame",
+    "scope": "Every actual non-IRET site preserves registers other than AX/SI/SP, segments other than DS, and DF, for all AF choices.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSiteFrameKernelCheck SectorLisp.X86.FirmwareKeyboardSiteFrame.site_frame",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-phase_frame",
+    "title": "phase_frame",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardPhaseFrameKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardPhase.phase_frame",
+    "scope": "Compose the per-instruction register, segment and DF frame across exact-site actual CPU fragments.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardPhaseFrameKernelCheck SectorLisp.X86.FirmwareKeyboardPhase.phase_frame",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-site_input_ram",
+    "title": "site_input_ram",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputRamKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputRam.site_input_ram",
+    "scope": "Actual handler stores cannot modify the input region under concrete stack/private-DS conditions.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputRam.site_input_ram",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-private_input_exists",
+    "title": "private_input_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputPrivatePrefixKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputPrivatePrefix.private_input_exists",
+    "scope": "Construct the six-step real input load/private-DS restoration; key and cursor are read from actual RAM.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputPrivatePrefixKernelCheck SectorLisp.X86.FirmwareKeyboardInputPrivatePrefix.private_input_exists",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-private_saved",
+    "title": "private_saved",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputSavedRamKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputSavedRam.private_saved",
+    "scope": "Track actual input and saved-SI RAM through segment loading, stack stores and cursor/key commits; no future CPU result is supplied.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSavedRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputSavedRam.private_saved",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-segment_input_read",
+    "title": "segment_input_read",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputSavedRamKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputSavedRam.segment_input_read",
+    "scope": "Track actual input and saved-SI RAM through segment loading, stack stores and cursor/key commits; no future CPU result is supplied.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSavedRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputSavedRam.segment_input_read",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-input_private_word",
+    "title": "input_private_word",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputSavedRamKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputSavedRam.input_private_word",
+    "scope": "Track actual input and saved-SI RAM through segment loading, stack stores and cursor/key commits; no future CPU result is supplied.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSavedRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputSavedRam.input_private_word",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-commit_saved",
+    "title": "commit_saved",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputSavedRamKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputSavedRam.commit_saved",
+    "scope": "Track actual input and saved-SI RAM through segment loading, stack stores and cursor/key commits; no future CPU result is supplied.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputSavedRamKernelCheck SectorLisp.X86.FirmwareKeyboardInputSavedRam.commit_saved",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-boot_store",
+    "title": "boot_store",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardBootFrameKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardBootFrame.boot_store",
+    "scope": "Preserve low-memory bytes outside the one temporary boot word and derive preserved saved CS/FLAGS reads with explicit stack bounds.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBootFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBootFrame.boot_store",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-private_store",
+    "title": "private_store",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardBootFrameKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardBootFrame.private_store",
+    "scope": "Preserve low-memory bytes outside the one temporary boot word and derive preserved saved CS/FLAGS reads with explicit stack bounds.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBootFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBootFrame.private_store",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-saved_word",
+    "title": "saved_word",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardBootFrameKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardBootFrame.saved_word",
+    "scope": "Preserve low-memory bytes outside the one temporary boot word and derive preserved saved CS/FLAGS reads with explicit stack bounds.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBootFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBootFrame.saved_word",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-private_input_memory_exists",
+    "title": "private_input_memory_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInputPrivateMemoryKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInputPrivateMemory.private_input_memory_exists",
+    "scope": "Construct the six-step input prefix with its exact stack writes and saved-SI RAM preservation.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInputPrivateMemoryKernelCheck SectorLisp.X86.FirmwareKeyboardInputPrivateMemory.private_input_memory_exists",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-body_return_frame_exists",
+    "title": "body_return_frame_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardBodyReturnFrameKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardBodyReturnFrame.body_return_frame_exists",
+    "scope": "Construct all25 actual steps, first-boundary conversion, preserved registers/stack RAM, return IP100 and AX from the entry input cursor. Requires loaded handler, concrete segments, DF=false and finite stack bounds.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardBodyReturnFrameKernelCheck SectorLisp.X86.FirmwareKeyboardBodyReturnFrame.body_return_frame_exists",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-actual_return",
+    "title": "actual_return",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardActualReturnKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardActualReturn.actual_return",
+    "scope": "Construct the complete26-step handler plus IRET, reading returned CS/DS/FLAGS from the preserved actual stack. No queue service is assumed.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardActualReturnKernelCheck SectorLisp.X86.FirmwareKeyboardActualReturn.actual_return",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-word_bytes",
+    "title": "word_bytes",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardSavedBytesKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardSavedBytes.word_bytes",
+    "scope": "A16-bit little-endian RAM read uniquely determines its two8-bit bytes, enabling exact saved-IP/CS byte frames.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardSavedBytesKernelCheck SectorLisp.X86.FirmwareKeyboardSavedBytes.word_bytes",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-interrupt_cursor",
+    "title": "interrupt_cursor",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInterruptInputRamKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInterruptInputRam.interrupt_cursor",
+    "scope": "The original INT stores preserve the private cursor and all input words; only the concrete stack segment is required.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInterruptInputRamKernelCheck SectorLisp.X86.FirmwareKeyboardInterruptInputRam.interrupt_cursor",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-interrupt_input",
+    "title": "interrupt_input",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardInterruptInputRamKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardInterruptInputRam.interrupt_input",
+    "scope": "The original INT stores preserve the private cursor and all input words; only the concrete stack segment is required.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardInterruptInputRamKernelCheck SectorLisp.X86.FirmwareKeyboardInterruptInputRam.interrupt_input",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-original_abi_exists",
+    "title": "original_abi_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardOriginalAbiKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardOriginalAbi.original_abi_exists",
+    "scope": "Derive the original INT25-step first body and independent full keyboard ABI. AX equals the call-entry input word; loaded handler/vector, original layout/segments and a valid saved flag image are explicit.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalAbiKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalAbi.original_abi_exists",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-original_service_exists",
+    "title": "original_service_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardOriginalServiceKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardOriginalService.original_service_exists",
+    "scope": "Derive the original actual body, full ABI and queue service from an available queue head matching the call-entry RAM word. Global queue/environment transport remains open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalServiceKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalService.original_service_exists",
+    "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "keyboard-actual-original_call_exists",
+    "title": "original_call_exists",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardOriginalCallKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardOriginalCall.original_call_exists",
+    "scope": "Decode INT98 from the fixed interpreter binary and construct the complete27-step call, actual BIOS event, queue update and GetTokenKeyboardPost. Requires the explicit initial queue/RAM, firmware/vector/layout and AH0 conditions; this is not complete interpreter correctness.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalCallKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalCall.original_call_exists",
+    "group": "Original 8086 actual keyboard service and return"
   }
 ]
