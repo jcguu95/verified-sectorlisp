@@ -42,10 +42,9 @@
    - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispInterpreter/scripts/source-check.py), [unit tests](sLispInterpreter/SourceTests.lean), and [CLI/REPL tests](sLispInterpreter/scripts/source-main-tests.py); [rerun instructions](sLispInterpreter/docs/sectorlisp-interpreter.md#independent-verification).
    - 🚧 **Formal correctness proof.**
 
-3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.** ([progtree](progtree/interpreter-wasm.md))
+3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.** ([progtree](progtree/interpreter-wasm.md), [web demo](https://jcguu95.github.io/verified-sectorlisp/))
 
    - ✅ **Tests.** Passed [runtime comparisons](sLispCompiler/browser-interpreter/test.js), [host/resource tests](sLispCompiler/browser-interpreter/test-extra.js), and [example tests](sLispCompiler/browser-interpreter/test-examples.js); [rerun instructions](sLispCompiler/browser-interpreter/README.md#validation).
-   - ✅ **Web demo.** [Try it online](https://jcguu95.github.io/verified-sectorlisp/).
    - 🚧 **Formal correctness proof.**
 
 *Work aided by Muse Spark, Codex, Claude.*
