@@ -4678,5 +4678,175 @@
     "scope": "Constructed actual native output/event failure retains earlier byte, hit and event observations; saved LF/caller continuation remains suspended. Initialized entries derive the actual shipped bindings; accumulated initial host capacities explicit.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedEmitFailure SectorLisp.WasmBridge.initialized_emit_character_event_limit_failure",
     "group": "WASM accumulated host failure execution"
+  },
+  {
+    "key": "wasm-print-failure-bridge-emit-byte-event-prefix",
+    "title": "emit_byte_event_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintFailureBridge",
+    "declaration": "SectorLisp.WasmBridge.emit_byte_event_prefix",
+    "scope": "Actual successful output/hit prefixes and complete native23/24/put32 composition, retaining byte/hit and suspended LF/register/caller suffixes. General composition helpers; concrete mutation entries construct the failed-import paths independently.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.emit_byte_event_prefix",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-failure-bridge-emit-character-byte-prefix",
+    "title": "emit_character_byte_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintFailureBridge",
+    "declaration": "SectorLisp.WasmBridge.emit_character_byte_prefix",
+    "scope": "Actual successful output/hit prefixes and complete native23/24/put32 composition, retaining byte/hit and suspended LF/register/caller suffixes. General composition helpers; concrete mutation entries construct the failed-import paths independently.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.emit_character_byte_prefix",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-failure-bridge-put-character-prefix",
+    "title": "put_character_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintFailureBridge",
+    "declaration": "SectorLisp.WasmBridge.put_character_prefix",
+    "scope": "Actual successful output/hit prefixes and complete native23/24/put32 composition, retaining byte/hit and suspended LF/register/caller suffixes. General composition helpers; concrete mutation entries construct the failed-import paths independently.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.put_character_prefix",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-failure-bridge-emit-byte-from-event-failure",
+    "title": "emit_byte_from_event_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintFailureBridge",
+    "declaration": "SectorLisp.WasmBridge.emit_byte_from_event_failure",
+    "scope": "Actual successful output/hit prefixes and complete native23/24/put32 composition, retaining byte/hit and suspended LF/register/caller suffixes. General composition helpers; concrete mutation entries construct the failed-import paths independently.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.emit_byte_from_event_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-failure-bridge-emit-character-from-byte-failure",
+    "title": "emit_character_from_byte_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintFailureBridge",
+    "declaration": "SectorLisp.WasmBridge.emit_character_from_byte_failure",
+    "scope": "Actual successful output/hit prefixes and complete native23/24/put32 composition, retaining byte/hit and suspended LF/register/caller suffixes. General composition helpers; concrete mutation entries construct the failed-import paths independently.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.emit_character_from_byte_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-failure-bridge-put-from-character-failure",
+    "title": "put_from_character_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintFailureBridge",
+    "declaration": "SectorLisp.WasmBridge.put_from_character_failure",
+    "scope": "Actual successful output/hit prefixes and complete native23/24/put32 composition, retaining byte/hit and suspended LF/register/caller suffixes. General composition helpers; concrete mutation entries construct the failed-import paths independently.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintFailureBridge SectorLisp.WasmBridge.put_from_character_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-mutation-failure-put-mutation-heap-failure",
+    "title": "put_mutation_heap_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintMutationFailure",
+    "declaration": "SectorLisp.WasmBridge.put_mutation_heap_failure",
+    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_mutation_heap_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-mutation-failure-put-mutation-memory-failure",
+    "title": "put_mutation_memory_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintMutationFailure",
+    "declaration": "SectorLisp.WasmBridge.put_mutation_memory_failure",
+    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_mutation_memory_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-mutation-failure-put-output-limit-failure",
+    "title": "put_output_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintMutationFailure",
+    "declaration": "SectorLisp.WasmBridge.put_output_limit_failure",
+    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_output_limit_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-print-mutation-failure-put-event-limit-failure",
+    "title": "put_event_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.PrintMutationFailure",
+    "declaration": "SectorLisp.WasmBridge.put_event_limit_failure",
+    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_event_limit_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-initialized-put-failure-initialized-put-output-limit-failure",
+    "title": "initialized_put_output_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedPutFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_put_output_limit_failure",
+    "scope": "Complete actual put32 limit-failure execution with bindings derived from the restored shipped module; initial accumulated host capacities explicit, LF/register/caller continuations suspended.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedPutFailure SectorLisp.WasmBridge.initialized_put_output_limit_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-initialized-put-failure-initialized-put-event-limit-failure",
+    "title": "initialized_put_event_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedPutFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_put_event_limit_failure",
+    "scope": "Complete actual put32 limit-failure execution with bindings derived from the restored shipped module; initial accumulated host capacities explicit, LF/register/caller continuations suspended.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedPutFailure SectorLisp.WasmBridge.initialized_put_event_limit_failure",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-host-mutation-bounds-host-live-mutation-room",
+    "title": "host_live_mutation_room",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostMutationBounds",
+    "declaration": "SectorLisp.WasmBridge.host_live_mutation_room",
+    "scope": "Under full represented-heap capacity, live mutation fields fit memory and a single mutation cannot fail outsideMemory; accepted heap/count bounds equate signed and unsigned count. Actual interpreter-wide preservation of those invariants remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationBounds SectorLisp.WasmBridge.host_live_mutation_room",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-host-mutation-bounds-host-mutation-memory-fault-impossible",
+    "title": "host_mutation_memory_fault_impossible",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostMutationBounds",
+    "declaration": "SectorLisp.WasmBridge.host_mutation_memory_fault_impossible",
+    "scope": "Under full represented-heap capacity, live mutation fields fit memory and a single mutation cannot fail outsideMemory; accepted heap/count bounds equate signed and unsigned count. Actual interpreter-wide preservation of those invariants remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationBounds SectorLisp.WasmBridge.host_mutation_memory_fault_impossible",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-host-mutation-bounds-bounded-heap-count-signed-value",
+    "title": "bounded_heap_count_signed_value",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostMutationBounds",
+    "declaration": "SectorLisp.WasmBridge.bounded_heap_count_signed_value",
+    "scope": "Under full represented-heap capacity, live mutation fields fit memory and a single mutation cannot fail outsideMemory; accepted heap/count bounds equate signed and unsigned count. Actual interpreter-wide preservation of those invariants remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationBounds SectorLisp.WasmBridge.bounded_heap_count_signed_value",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-host-mutations-memory-safety-host-mutation-heap-frame",
+    "title": "host_mutation_heap_frame",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostMutationsMemorySafety",
+    "declaration": "SectorLisp.WasmBridge.host_mutation_heap_frame",
+    "scope": "Normal admitted writes preserve globals and selected memory length; arbitrary ordered mutation lists and skipped events cannot produce outsideMemory under initial full live-heap capacity. Runtime-wide invariant preservation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationsMemorySafety SectorLisp.WasmBridge.host_mutation_heap_frame",
+    "group": "WASM PRINT mutation failure execution"
+  },
+  {
+    "key": "wasm-host-mutations-memory-safety-host-mutations-memory-fault-impossible",
+    "title": "host_mutations_memory_fault_impossible",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.HostMutationsMemorySafety",
+    "declaration": "SectorLisp.WasmBridge.host_mutations_memory_fault_impossible",
+    "scope": "Normal admitted writes preserve globals and selected memory length; arbitrary ordered mutation lists and skipped events cannot produce outsideMemory under initial full live-heap capacity. Runtime-wide invariant preservation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostMutationsMemorySafety SectorLisp.WasmBridge.host_mutations_memory_fault_impossible",
+    "group": "WASM PRINT mutation failure execution"
   }
 ]
