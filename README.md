@@ -73,7 +73,7 @@ Complete current READ now derives every atom-region byte from the original order
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **282 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **302 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 
@@ -84,3 +84,5 @@ The corrected record-based WASM proof discharges recursive child hypotheses in *
 The original 8086 keyboard proof constructs the actual firmware execution and ABI rather than assuming a completed handler. Its service and 27-step call require an initial queue head matching the input word at the real RAM cursor. [Check these entry points](audit.md#original-8086-actual-keyboard-service-and-return). This does not establish global BIOS environment transport, all reader calls or the original main theorem’s complete usable instance.
 
 The slim native regression suite passed all 256 differential checks and its layout/capacity boundary tests on remote host (Lean 4.35.0-rc3). Its tested compiler/runtime and test sources are unchanged by these proof-only updates. These tests are separate from the Lean correctness claims above.
+
+Atom payload widths are now derived through actual initialized READ, all 18 existing named Eval/Evlis/Evcon/Apply constructors, Pairlis, PRINT and both mixed-order GC branches. The final finite name-space bound and existing initial width/table conditions remain explicit; initialized READ supplies those initial conditions for Eval(root, NIL). [Check every new entry](audit.md#wasm-derived-atom-widths-through-read-and-all18-eval). This source invariant does not establish full source annotation or machine-certificate existence, raw field/failure coverage or complete interpreter correctness.
