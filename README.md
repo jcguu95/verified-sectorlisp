@@ -13,20 +13,15 @@
 
 ### Compilers
 
-1. ✅ **Our Sector Lisp → 8086 compiler, written in Lean, verified in Lean.** [Progress and code map](progtree/compiler-8086.md)
+1. ✅ **Our Sector Lisp → 8086 compiler, [written in Lean](sLispCompiler), verified in Lean.** [Progress and code map](progtree/compiler-8086.md)
 
-   Our [compiler](sLispCompiler) translates Sector Lisp source into native code together with a patched version of the original runtime.
+   - ✅ **Correctness of successfully compiled programs.** [`eventBiosCompleteValueCorrect`](sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean#L46).
+   - 🚧 **Compilation success.**
 
-   - ✅ **Correctness of successfully compiled programs.** [`eventBiosCompleteValueCorrect`](sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean) proves the expected Lisp value and ordered I/O under the stated source-evaluation, resource and environment contracts.
-   - 🚧 **Compilation success.** Compilation success for all supported inputs within capacity limits is not yet proved.
+2. ✅ **Our Sector Lisp → WebAssembly compiler, written in Lean.** [Progress and code map](progtree/compiler-wasm.md)
 
-2. ✅ **Our Sector Lisp → WebAssembly compiler backend, written in Lean.** [Progress and code map](progtree/compiler-wasm.md)
-
-   The [Wasm backend](sLispCompiler/docs/wasm-backend.md) emits WebAssembly text, which is encoded to binary and executed in Wasmtime, with its own runtime for evaluation, GC, READ and PRINT.
-
-   - ✅ **Finite validation.** Retained records show 780 program comparisons against our Lean interpreter and the original 8086 interpreter, covering 40 declared semantic rule families and 32 additional unit/CLI checks. These are finite tests, not a formal correctness proof.
-   - 🚧 **Formal compiler and runtime correctness proofs.** Wasm correctness is *not established*. The 8086 correctness theorem does not establish Wasm correctness.
-   - ✅ **Browser interpreter integration.** The runtime is also reused by the standalone browser interpreter below.
+   - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispCompiler/scripts/wasm-check.py) and [unit tests](sLispCompiler/scripts/wasm-unit-check.py); [rerun instructions](sLispCompiler/docs/wasm-backend.md#reproduce-the-compiler-validation).
+   - 🚧 **Formal compiler and runtime correctness proofs.**
 
 ### Interpreters
 
