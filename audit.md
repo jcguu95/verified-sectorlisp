@@ -517,3 +517,43 @@ These intermediate results cover original source heaps and the existing certifie
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveCertificateExistence SectorLisp.WasmBridge.RepairedReader.SourceHeap.print_certificate_exists
   ```
+
+### WASM exact GC capacity
+
+These results replace the conservative full-tree copying bound in the shared source GC certificate and both existing mutual simulations. Complete interpreter correctness remains open.
+
+- **Complete copier execution with exact peak capacity** — [`SectorLisp.WasmBridge.copy_correct_source_peak_budget`](wasm-interpreter-proof/SectorLispWasm/CopySourcePeakBudget.lean). Constructs all native15 children and allocations for a successful original source copy using its exact peak frontier and tick budget. Uncopied old subtrees need no extra capacity; representation and physical state remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.CopySourcePeakBudget SectorLisp.WasmBridge.copy_correct_source_peak_budget
+  ```
+
+- **Complete GC body with exact peak capacity** — [`SectorLisp.WasmBridge.collect_body_source_peak_budget`](wasm-interpreter-proof/SectorLispWasm/CollectSourcePeakBudget.lean). Constructs copying, compaction and return using the original successful copy peak and exact source ticks. No future machine result or conservative full-tree space is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.CollectSourcePeakBudget SectorLisp.WasmBridge.collect_body_source_peak_budget
+  ```
+
+- **Complete native16 invocation with exact peak capacity** — [`SectorLisp.WasmBridge.collect_source_peak_budget`](wasm-interpreter-proof/SectorLispWasm/CollectSourcePeakBudget.lean). Constructs the full GC caller invocation and return under the exact successful source-copy peak, physical state, binding and tick budget.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.CollectSourcePeakBudget SectorLisp.WasmBridge.collect_source_peak_budget
+  ```
+
+- **Current GC restores evaluator state with exact peak capacity** — [`SectorLisp.WasmBridge.RepairedReader.collect_source_peak_simulation`](wasm-interpreter-proof/SectorLispWasm/RepairedCollectorPeakSimulation.lean). The original car-first collection and cost construct the current native16 run and full evaluator state. Capacity is source frontier plus compacted growth, equal to the staging-copy peak; no full-tree capacity is required.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCollectorPeakSimulation SectorLisp.WasmBridge.RepairedReader.collect_source_peak_simulation
+  ```
+
+- **Original application constructs its exact-peak source certificate** — [`SectorLisp.WasmBridge.RepairedReader.CanonicalGc.application_certificate_of_source_collection`](wasm-interpreter-proof/SectorLispWasm/RepairedApplicationPeakCertificate.lean). Two child certificates, initial heap/environment validity, original car-first source collection and exact scalar peak derive the parent certificate, GC ticks and source heap result. Neither a parent certificate nor a machine successor is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplicationPeakCertificate SectorLisp.WasmBridge.RepairedReader.CanonicalGc.application_certificate_of_source_collection
+  ```
+
+- **Parsed original application constructs its exact-peak certificate** — [`SectorLisp.WasmBridge.RepairedReader.CanonicalGc.parsed_application_certificate_of_source_collection`](wasm-interpreter-proof/SectorLispWasm/RepairedApplicationPeakCertificate.lean). Initialized original READ and the source reset supply the initial heap/atomic properties. Child certificates, original source collection and scalar peak construct the parent certificate; complete interpreter correctness remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplicationPeakCertificate SectorLisp.WasmBridge.RepairedReader.CanonicalGc.parsed_application_certificate_of_source_collection
+  ```
