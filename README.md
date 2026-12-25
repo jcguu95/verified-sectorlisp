@@ -73,7 +73,7 @@ Complete current READ now derives every atom-region byte from the original order
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **197 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **258 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 
@@ -92,3 +92,7 @@ The slim native regression suite passed all 256 differential checks and its layo
 Actual original IP12→28 now loads the input segment, reads its RAM word, restores private DS and commits the key/cursor with the same stack depth: [input pipeline](audit.md#original-keyboard-input-pipeline). Corrected NIL, symbol and QUOTE calls now return the full shared recursive contract: [recursive base calls](audit.md#corrected-recursive-contract-and-base-calls). The remaining recursive constructors, per-node certificates and full firmware ABI/availability are still open.
 
 Corrected recursive machine composition now covers COND, Evlis cons and both Evcon choices, including saved tails, current-state refetch, actual allocation and original returns: [recursive branches](audit.md#corrected-recursive-machine-branches). Child contracts and source capacity bounds are explicit; the complete mutual theorem and certificate existence remain open.
+
+The corrected record-based proof now discharges all recursive child hypotheses in **four mutual simulations for all 18 source-certified constructors**, including all seven builtins and actual GC. Initialized READ, the cache/pending/effects boundary and Eval are connected through both actual exported calls; the READ cost is derived. [Main mutual and initialized program entry points](audit.md#corrected-all18-mutual-simulation-and-initialized-program). **Source certificate existence, mixed-GC/raw-field/failure coverage, PRINT result bounds and complete original firmware/ABI availability remain open. PRINT now bounds only its returned pointer, rather than the entire Wasm heap. Full interpreter correctness is not established.**
+
+[Canonical PRINT and original first IRET body](audit.md#canonical-print-and-original-first-iret-body): accepted AX words have unique canonical typed results. Original firmware now has a constructed 25-step decoded-IRET endpoint with entered SP/SS restored, plus a nonempty first outer-IRET body within 25 steps. Complete queue/service/ABI and original main availability remain open.
