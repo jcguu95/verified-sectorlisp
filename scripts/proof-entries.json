@@ -2818,5 +2818,205 @@
     "scope": "Decode INT98 from the fixed interpreter binary and construct the complete27-step call, actual BIOS event, queue update and GetTokenKeyboardPost. Requires the explicit initial queue/RAM, firmware/vector/layout and AH0 conditions; this is not complete interpreter correctness.",
     "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardOriginalCallKernelCheck SectorLisp.X86.FirmwareKeyboardOriginalCall.original_call_exists",
     "group": "Original 8086 actual keyboard service and return"
+  },
+  {
+    "key": "wasm-derived-width-record_atomic_field_widths",
+    "title": "record_atomic_field_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_atomic_field_widths",
+    "scope": "Derive atomic keys and child widths from actual unsigned record half-words; raw cell/invalid fields remain outside this partial interface.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_atomic_field_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-fetch_result_widths",
+    "title": "fetch_result_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.fetch_result_widths",
+    "scope": "Every successful source fetch has narrowed children under heap atom widths, field widths, live-heap validity and the explicit next <= 8192 cell bound.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.fetch_result_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-intern_offsets",
+    "title": "intern_offsets",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.intern_offsets",
+    "scope": "First-match Intern preserves record offsets below its frontier and returns an offset below the new frontier; no name uniqueness or machine run is assumed.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.intern_offsets",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-heap_atom_widths_write",
+    "title": "heap_atom_widths_write",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.heap_atom_widths_write",
+    "scope": "Actual immutable cons allocation preserves atom payload widths when both child atoms fit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.heap_atom_widths_write",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-read_atom_widths",
+    "title": "read_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_atom_widths",
+    "scope": "Every finite original READ branch derives record-offset, heap-atom and returned-atom widths under initial table/heap invariants and final frontier <= 32768.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-initial_record_offsets",
+    "title": "initial_record_offsets",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.initial_record_offsets",
+    "scope": "The complete shipped ordered records, including instruction-byte names and appended LAMBDA, lie below the actual initial frontier.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.initial_record_offsets",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-initialized_read_atom_widths",
+    "title": "initialized_read_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.initialized_read_atom_widths",
+    "scope": "Successful READ from the actual shipped source state derives heap/result atom widths under the final finite name-space bound.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.initialized_read_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-read_fields_atom_widths",
+    "title": "read_fields_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_fields_atom_widths",
+    "scope": "Corrected READ refresh retains derived heap/result widths and derives its atomic fields from concrete record bytes.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_fields_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-copy_atom_widths",
+    "title": "copy_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedGcAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.copy_atom_widths",
+    "scope": "Every successful executable car-first copy derives heap/root atom widths from source and destination widths.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedGcAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.copy_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-compact_heap_atom_widths",
+    "title": "compact_heap_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedGcAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.compact_heap_atom_widths",
+    "scope": "Real compaction renumbers cell identities while preserving every atom payload width.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedGcAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.compact_heap_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-gc_atom_widths",
+    "title": "gc_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedGcAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.gc_atom_widths",
+    "scope": "Original car-first collection derives compacted heap/root atom widths; post-GC width is not a premise.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedGcAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.gc_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-logical_gc_atom_widths",
+    "title": "logical_gc_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedGcAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.logical_gc_atom_widths",
+    "scope": "Both recursive orders, independently selected at nested cells, preserve atom widths without equating cell identities.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedGcAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.logical_gc_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-mixed_gc_atom_widths",
+    "title": "mixed_gc_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedGcAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.mixed_gc_atom_widths",
+    "scope": "The full original mixed-order collection and compaction preserve heap/root atom widths, with no car-first restriction.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedGcAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.mixed_gc_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-fetch_atom_widths",
+    "title": "fetch_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordBindingWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.fetch_atom_widths",
+    "scope": "Every successful source fetch derives child atom widths from the actual heap or concrete atomic field map.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordBindingWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.fetch_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-assoc_atom_width",
+    "title": "assoc_atom_width",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordBindingWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.assoc_atom_width",
+    "scope": "Every finite original association lookup derives the result atom width from heap field widths.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordBindingWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.assoc_atom_width",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-pairlis_atom_widths",
+    "title": "pairlis_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordBindingWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_atom_widths",
+    "scope": "Original Pairlis derives both allocation widths from actual parameter/argument fetches and the current environment width.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordBindingWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.pairlis_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-record_named_read_atom_widths",
+    "title": "record_named_read_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordBindingWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_named_read_atom_widths",
+    "scope": "The exact existing named READ witness supplies its table; finite parsing derives heap/result widths and refreshed field widths under the final name-space bound.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordBindingWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_named_read_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-record_named_print_atom_widths",
+    "title": "record_named_print_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordBindingWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_named_print_atom_widths",
+    "scope": "PRINT preserves heap/fields and derives returned atom width from its existing raw-result guard; PRINT is not normalized to NIL.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordBindingWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_named_print_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-record_eval_atom_widths",
+    "title": "record_eval_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvalAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_eval_atom_widths",
+    "scope": "All18 existing named Eval/Evlis/Evcon/Apply constructors derive heap, atomic-field and result atom widths under initial width/table invariants and final frontier <= 32768. Exact mixed GC and source names are retained; annotation and machine-certificate existence remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_eval_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
+  },
+  {
+    "key": "wasm-derived-width-record_parsed_eval_atom_widths",
+    "title": "record_parsed_eval_atom_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvalAtomWidth",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_eval_atom_widths",
+    "scope": "Actual shipped outer corrected READ establishes the width inputs to all18 named Eval(root,NIL); only the final finite name-space bound is supplied. Whole-scope metadata/machine resources, raw fields/failures and full correctness remain open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_parsed_eval_atom_widths",
+    "group": "WASM derived atom widths through READ and all18 Eval"
   }
 ]

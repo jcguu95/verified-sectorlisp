@@ -404,3 +404,8 @@ import SectorLispWasm.RepairedRecordParsedProgram
 import SectorLispWasm.RepairedPrintResultWidth
 import SectorLispWasm.RepairedRecordPrintResult
 import SectorLispWasm.RepairedPrintCanonicalResult
+import SectorLispWasm.RepairedGcAtomWidth
+import SectorLispWasm.RepairedReadAtomWidth
+import SectorLispWasm.RepairedRecordAtomWidth
+import SectorLispWasm.RepairedRecordBindingWidth
+import SectorLispWasm.RepairedRecordEvalAtomWidth
