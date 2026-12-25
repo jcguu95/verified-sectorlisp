@@ -1288,5 +1288,335 @@
     "scope": "Explicit corrected READ source boundary; source-only definitions or costs do not establish machine correctness.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveCost SectorLisp.WasmBridge.read_fields_cost_exists",
     "group": "Corrected READ evaluator integration"
+  },
+  {
+    "key": "record-recursive-SectorLisp-X86-FirmwareKeyboardRestoreSi-restored_ram",
+    "title": "restored_ram",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardRestoreSiKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardRestoreSi.restored_ram",
+    "scope": "Concrete handler steps and actual RAM facts; full keyboard service, ABI and availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardRestoreSiKernelCheck SectorLisp.X86.FirmwareKeyboardRestoreSi.restored_ram",
+    "group": "Original keyboard SI restoration"
+  },
+  {
+    "key": "record-recursive-SectorLisp-X86-FirmwareKeyboardRestoreSi-restore_si_actual",
+    "title": "restore_si_actual",
+    "project": "root",
+    "module": "SectorLisp.X86.KeyboardRestoreSiKernelCheck",
+    "declaration": "SectorLisp.X86.FirmwareKeyboardRestoreSi.restore_si_actual",
+    "scope": "Concrete handler steps and actual RAM facts; full keyboard service, ABI and availability remain open.",
+    "command": "lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardRestoreSiKernelCheck SectorLisp.X86.FirmwareKeyboardRestoreSi.restore_si_actual",
+    "group": "Original keyboard SI restoration"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_read_cost_erases",
+    "title": "record_named_read_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceCost",
+    "declaration": "SectorLisp.WasmBridge.record_named_read_cost_erases",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceCost SectorLisp.WasmBridge.record_named_read_cost_erases",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_print_cost_erases",
+    "title": "record_named_print_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceCost",
+    "declaration": "SectorLisp.WasmBridge.record_named_print_cost_erases",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceCost SectorLisp.WasmBridge.record_named_print_cost_erases",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_read_cost_extension",
+    "title": "record_named_read_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceCost",
+    "declaration": "SectorLisp.WasmBridge.record_named_read_cost_extension",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceCost SectorLisp.WasmBridge.record_named_read_cost_extension",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_print_cost_extension",
+    "title": "record_named_print_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceCost",
+    "declaration": "SectorLisp.WasmBridge.record_named_print_cost_extension",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceCost SectorLisp.WasmBridge.record_named_print_cost_extension",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_eval_cost_erases",
+    "title": "record_named_eval_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_eval_cost_erases",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_eval_cost_erases",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_eval_cost_extension",
+    "title": "record_named_eval_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_eval_cost_extension",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_eval_cost_extension",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_eval_original",
+    "title": "record_named_eval_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_eval_original",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_eval_original",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_eval_preserves_spelling",
+    "title": "record_named_eval_preserves_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_eval_preserves_spelling",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_eval_preserves_spelling",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_eval_source_trace",
+    "title": "record_named_eval_source_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_eval_source_trace",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_eval_source_trace",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evlis_cost_erases",
+    "title": "record_named_evlis_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evlis_cost_erases",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evlis_cost_erases",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evlis_cost_extension",
+    "title": "record_named_evlis_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evlis_cost_extension",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evlis_cost_extension",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evlis_original",
+    "title": "record_named_evlis_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evlis_original",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evlis_original",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evlis_preserves_spelling",
+    "title": "record_named_evlis_preserves_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evlis_preserves_spelling",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evlis_preserves_spelling",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evlis_source_trace",
+    "title": "record_named_evlis_source_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evlis_source_trace",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evlis_source_trace",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evcon_cost_erases",
+    "title": "record_named_evcon_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evcon_cost_erases",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evcon_cost_erases",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evcon_cost_extension",
+    "title": "record_named_evcon_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evcon_cost_extension",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evcon_cost_extension",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evcon_original",
+    "title": "record_named_evcon_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evcon_original",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evcon_original",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evcon_preserves_spelling",
+    "title": "record_named_evcon_preserves_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evcon_preserves_spelling",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evcon_preserves_spelling",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_evcon_source_trace",
+    "title": "record_named_evcon_source_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_evcon_source_trace",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_evcon_source_trace",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_apply_cost_erases",
+    "title": "record_named_apply_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_apply_cost_erases",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_apply_cost_erases",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_apply_cost_extension",
+    "title": "record_named_apply_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_apply_cost_extension",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_apply_cost_extension",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_apply_original",
+    "title": "record_named_apply_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_apply_original",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_apply_original",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_apply_preserves_spelling",
+    "title": "record_named_apply_preserves_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_apply_preserves_spelling",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_apply_preserves_spelling",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-record_named_apply_source_trace",
+    "title": "record_named_apply_source_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.record_named_apply_source_trace",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNamedSourceProperties SectorLisp.WasmBridge.record_named_apply_source_trace",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-RepairedReader-record_nil_correct",
+    "title": "record_nil_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_nil_correct",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationBase SectorLisp.WasmBridge.RepairedReader.record_nil_correct",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-RepairedReader-record_symbol_correct",
+    "title": "record_symbol_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_symbol_correct",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationBase SectorLisp.WasmBridge.RepairedReader.record_symbol_correct",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-RepairedReader-record_quote_correct",
+    "title": "record_quote_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_quote_correct",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationBase SectorLisp.WasmBridge.RepairedReader.record_quote_correct",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationState-printMemory",
+    "title": "printMemory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrint",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.printMemory",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrint SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.printMemory",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-RepairedReader-record_apply_print_correct",
+    "title": "record_apply_print_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrint",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_apply_print_correct",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrint SectorLisp.WasmBridge.RepairedReader.record_apply_print_correct",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-RepairedReader-record_read_value_correct",
+    "title": "record_read_value_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordReadValue",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_read_value_correct",
+    "scope": "Corrected READ semantics; source properties do not establish machine correctness. Machine lemmas retain explicit finite runtime, memory and host/resource duties; the complete mutual simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordReadValue SectorLisp.WasmBridge.RepairedReader.record_read_value_correct",
+    "group": "Corrected READ recursive source and machine steps"
+  },
+  {
+    "key": "record-recursive-SectorLisp-WasmBridge-RepairedReader-record_apply_read_correct",
+    "title": "record_apply_read_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordApplyRead",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_apply_read_correct",
+    "scope": "Full actual Apply19 READ with one native31 pending reset and complete coherent post-state; explicit finite host/resource duties remain. Full mutual interpreter simulation remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordApplyRead SectorLisp.WasmBridge.RepairedReader.record_apply_read_correct",
+    "group": "Corrected READ recursive source and machine steps"
   }
 ]

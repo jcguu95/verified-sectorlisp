@@ -73,10 +73,14 @@ Complete current READ now derives every atom-region byte from the original order
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **129 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **162 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 
 *Work aided by Muse Spark, Codex, Claude.*
 
 The corrected source READ interface now refreshes its field table from the final ordered name records. The same native31 execution establishes a complete record-coherent evaluator state, and actual Apply19 ATOM, EQ, CAR, CDR and CONS preserve it. All four parameterized source families have derived source-only costs for this corrected READ/unchanged PRINT interface. **Verify these entries:** [corrected READ source interface](audit.md#corrected-read-source-interface) and [evaluator integration](audit.md#corrected-read-evaluator-integration). This remains partial: all mutual machine branches, initialized metadata, per-node resource certificates, raw-field/failure behavior and complete original keyboard availability are still open.
+
+Corrected READ source annotations retain all 18 recursive constructors, both GC choices, exact source costs and ordered effects. Complete native31 handles any old 32-bit pending value with one actual reset; PRINT and NIL/symbol/QUOTE calls retain the coherent state. **Check these partial results:** [recursive source and machine steps](audit.md#corrected-read-recursive-source-and-machine-steps). Original keyboard progress now includes the actual saved-SI restoration and fixed return-IP load: [keyboard SI restoration](audit.md#original-keyboard-si-restoration). The complete mutual WASM proof and concrete original firmware availability remain open.
+
+The complete READ Apply19 wrapper now constructs its tick, dispatch, argument fetches, hit16, native31, single pending reset and both returns while preserving the corrected state. Together with PRINT and the five non-I/O primitives, all seven builtin operations have concrete execution lemmas for this invariant. Recursive child composition and full interpreter correctness remain open.
