@@ -1,5 +1,14 @@
 # Our Sector Lisp interpreter, written in WebAssembly
 
+The current browser runtime is4603 bytes after the native28 original-name fallback repair. Earlier checked whole-module/runtime rows describe the preserved4604-byte baseline (`0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`), not a whole-module proof of the repaired binary. Current repair obligations are listed first below; complete interpreter correctness remains open.
+
+- Current original-name fallback repair
+  - [x] Reproduce the ASCII long-READ/cache188 mismatch and prove the original offset55 lookup — [InternFallbackRepair.original_pending_name](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L32) and [InternFallbackRepair.pending_after_long_name](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L39).
+  - [x] Decode the repaired native28 and execute its actual suffix entry from0 — [InternFallbackRepair.decoded](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L28) and [InternFallbackRepair.repaired_dynamic_entry](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L117). All other function bodies/data/imports/exports are unchanged.
+  - [x] Prove original lookup compatibility for EVERY byte token and arbitrary appended dynamic names, without an ASCII pending premise — [InternFallbackRepair.full_lookup](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L62); supply the complete physical original31+LAMBDA chain — [InternFallbackRepair.full_names_stored](../wasm-interpreter-proof/SectorLispWasm/InternFallbackRepair.lean#L102).
+  - [x] Validate the repaired WASM corpus and packaged browser host, including13 raw-cache and wrap regressions — [source-bound repair receipt](../wasm-interpreter-proof/evidence/intern-fallback-repair-proof.json).
+  - [ ] Rebind full native28/READ/evaluator simulation and concrete module initialization to the repaired4603-byte binary, then complete source metadata/certificates, growth bounds, mixed GC and final interpreter correctness.
+
 [All progress trees](README.md) · [Project README](../README.md)
 
 The direct browser interpreter is implemented and tested. Its complete formal correctness proof is *not established*. Completed subproofs remain useful code-navigation landmarks.

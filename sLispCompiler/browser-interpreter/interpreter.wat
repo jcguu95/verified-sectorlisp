@@ -276,7 +276,7 @@
     (if (call $eq_token (local.get $offset) (local.get $length)) (then
       (call $hit (i32.const 32)) (return (local.get $offset))))
     (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $builtins)))
-  (local.set $offset (i32.const 478))
+  (local.set $offset (i32.const 0))
   (block $names_done (loop $names
     (br_if $names_done (i32.ge_u (local.get $offset) (global.get $finish)))
     (if (call $eq_token (local.get $offset) (local.get $length)) (then

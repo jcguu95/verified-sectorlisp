@@ -2,6 +2,12 @@
 
 # Sector Lisp WASM interpreter
 
+The current4603-byte runtime repairs original initial-name lookup after long READ. The fast twelve-name table remains; fallback scanning now starts at byte0, so non-ASCII pending bytes derived from the raw reader cache can resolve original instruction-byte names. `(CONS (READ NIL) (READ NIL))` with187 ASCII `A` characters and two spaces now returns the original atom55 as its second value.
+
+[Repair, regression and Lean evidence](../../wasm-interpreter-proof/evidence/intern-fallback-repair-proof.json). The preserved4604-byte whole-module proof is a baseline, while repaired-function decoding, suffix entry and full name lookup/physical-chain facts are proved separately. Rebinding the full simulation and module initialization to this repaired binary remains open; complete interpreter correctness is not established.
+
+Work aided by Muse Spark and Codex.
+
 Download [sectorlisp.html](sectorlisp.html) using GitHub’s **Download raw file**,
 open it in a browser, and press **Run**. The file embeds the
 WASM module and Worker; it needs no server, extension, Lean installation or
@@ -47,6 +53,7 @@ python3 test-corpus.py
 python3 package.py
 node test.js
 node test-extra.js
+node test-initial-names.js
 node test-ui.js
 node test-examples.js
 ```
@@ -62,6 +69,7 @@ node test-examples.js
   fixture-specific raw fields or memory mutations, rather than plain text.
 - All 40 runtime rule families are covered.
 - 24 additional host/resource/packaged Worker tests pass.
+- 13 initial-name/raw-cache regressions pass, covering cache-byte wraparound and the packaged Worker.
 - 19 UI logic tests pass, including all fourteen examples, errors, Stop, Reset and
   keyboard execution. These use a DOM shim and real Node Workers, and do not
   establish browser file/Worker policy compatibility. Separate headless Chrome
