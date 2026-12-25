@@ -240,3 +240,5 @@ import SectorLispWasm.InternFallbackRepair
 import SectorLispWasm.RepairedData
 
 import SectorLispWasm.RepairedInternModule
+
+import SectorLispWasm.RepairedReaderModule
