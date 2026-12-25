@@ -1,0 +1,24 @@
+Verified SectorLisp
+
+Copyright 2026 Jin-Cheng Guu
+Author: Jin-Cheng Guu
+GitHub: @jcguu95 — https://github.com/jcguu95
+Project: https://github.com/jcguu95/verified-sectorlisp
+
+The Apache License, Version 2.0 applies to original code, proofs, and
+documentation in this repository for which Jin-Cheng Guu is the copyright
+holder, including those contributions in earlier revisions.
+
+Separately attributed third-party material remains under its original
+license. See THIRD-PARTY-NOTICES and the notices in the corresponding source
+files. This project includes SectorLisp by Justine Alexandra Roberts Tunney
+and other contributors, and Bestline by Justine Tunney, Salvatore Sanfilippo,
+and Pieter Noordhuis.
+
+This licensing declaration was added on December 26, 2026 and carried into
+earlier revisions through an authorized history rewrite.
+
+Development aided by Muse Spark and Codex.
+
+This NOTICE records attribution and provenance information; it does not
+modify the Apache License, Version 2.0.
