@@ -336,3 +336,6 @@ import SectorLispWasm.RepairedApplicationCertificate
 
 import SectorLispWasm.RepairedReadHeapInvariant
 import SectorLispWasm.RepairedParsedHeapInvariant
+
+import SectorLispWasm.RepairedBindingHeapInvariant
+import SectorLispWasm.RepairedBindingHeapSimulation
