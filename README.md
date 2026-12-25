@@ -20,6 +20,7 @@
 
 1. ✅ **Our Sector Lisp → 8086 compiler, [written in Lean](sLispCompiler), verified in Lean.** ([progtree](progtree/compiler-8086.md))
 
+   - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispCompiler/FullTests.lean) and [Unicorn checks](sLispCompiler/scripts/emulator-check.py); [rerun instructions](sLispCompiler/docs/emulator-validation.md#commands-and-execution-flow).
    - ✅ **Compiler correctness, assuming successful compilation.** [`eventBiosCompleteValueCorrect`](sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean#L46).
    - 🚧 **Proof that every supported program within capacity limits compiles successfully.**
 
@@ -32,6 +33,7 @@
 
 1. ✅ **[Original Sector Lisp interpreter](https://github.com/jart/sectorlisp/blob/162c845c1dc3d0ac445951b6ef5af9f660682143/sectorlisp.S), written in 8086, verified in Lean.** ([progtree](progtree/interpreter-8086.md))
 
+   - ✅ **Tests.** Passed [differential and expected-result tests](sLispCompiler/FullTests.lean); [rerun instructions](sLispCompiler/docs/emulator-validation.md#commands-and-execution-flow).
    - ✅ **Eval correctness.** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122).
    - ✅ **GC correctness.** [`gc_collection_lisp_refines_budget`](SectorLisp/X86/GcCollectionBudget.lean#L23).
 
@@ -42,6 +44,7 @@
 
 3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.** ([progtree](progtree/interpreter-wasm.md))
 
+   - ✅ **Tests.** Passed [runtime comparisons](sLispCompiler/browser-interpreter/test.js), [host/resource tests](sLispCompiler/browser-interpreter/test-extra.js), and [example tests](sLispCompiler/browser-interpreter/test-examples.js); [rerun instructions](sLispCompiler/browser-interpreter/README.md#validation).
    - ✅ **Web demo.** [Try it online](https://jcguu95.github.io/verified-sectorlisp/).
    - 🚧 **Formal correctness proof.**
 
