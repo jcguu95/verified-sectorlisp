@@ -1878,5 +1878,95 @@
     "scope": "Actual NIL, symbol or QUOTE call returns the full common recursive contract with record coherence and ordered I/O. Complete mutual recursion and per-node certificate existence remain open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_quote",
     "group": "Corrected recursive contract and base calls"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationInputs-afterSilent",
+    "title": "RecordEvaluationInputs.afterSilent",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationResources",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterSilent",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationResources SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterSilent",
+    "group": "Corrected recursive machine branches"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationInputs-tracePrefix",
+    "title": "RecordEvaluationInputs.tracePrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.tracePrefix",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.tracePrefix",
+    "group": "Corrected recursive machine branches"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationInputs-afterPrefix",
+    "title": "RecordEvaluationInputs.afterPrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterPrefix",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterPrefix",
+    "group": "Corrected recursive machine branches"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-record_evaluation_conditional",
+    "title": "record_evaluation_conditional",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationConditional",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_evaluation_conditional",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationConditional SectorLisp.WasmBridge.RepairedReader.record_evaluation_conditional",
+    "group": "Corrected recursive machine branches"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-record_evaluation_evlis_cons",
+    "title": "record_evaluation_evlis_cons",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationEvlis",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_evaluation_evlis_cons",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvlis SectorLisp.WasmBridge.RepairedReader.record_evaluation_evlis_cons",
+    "group": "Corrected recursive machine branches"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-RecordEvaluationInputs-afterHit",
+    "title": "RecordEvaluationInputs.afterHit",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationHit",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterHit",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationHit SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterHit",
+    "group": "Corrected recursive machine branches"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-record_evaluation_evcon_predicate",
+    "title": "record_evaluation_evcon_predicate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationEvcon",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_predicate",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvcon SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_predicate",
+    "group": "Corrected recursive machine branches"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-record_evaluation_evcon_selected",
+    "title": "record_evaluation_evcon_selected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_selected",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_selected",
+    "group": "Corrected recursive machine branches"
+  },
+  {
+    "key": "record-branches-SectorLisp-WasmBridge-RepairedReader-record_evaluation_evcon_skipped",
+    "title": "record_evaluation_evcon_skipped",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordEvaluationEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_skipped",
+    "scope": "Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_skipped",
+    "group": "Corrected recursive machine branches"
   }
 ]

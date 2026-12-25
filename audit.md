@@ -1209,3 +1209,62 @@ The complete interpreter proof and concrete original firmware availability remai
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordUniformBase SectorLisp.WasmBridge.RepairedReader.record_uniform_quote
   ```
+
+
+## Corrected recursive machine branches
+
+These entries construct current COND, Evlis and Evcon calls and transport the common recursive state/resources. Child hypotheses remain duties for the complete mutual induction. Ordinary application, anonymous functions, resolution, certificate existence and full interpreter correctness remain open.
+
+- **RecordEvaluationInputs.afterSilent** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterSilent`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationResources.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationResources SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterSilent
+  ```
+
+- **RecordEvaluationInputs.tracePrefix** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.tracePrefix`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationPrefix.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.tracePrefix
+  ```
+
+- **RecordEvaluationInputs.afterPrefix** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterPrefix`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationPrefix.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterPrefix
+  ```
+
+- **record_evaluation_conditional** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_conditional`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationConditional.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationConditional SectorLisp.WasmBridge.RepairedReader.record_evaluation_conditional
+  ```
+
+- **record_evaluation_evlis_cons** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_evlis_cons`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationEvlis.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvlis SectorLisp.WasmBridge.RepairedReader.record_evaluation_evlis_cons
+  ```
+
+- **RecordEvaluationInputs.afterHit** — [`SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterHit`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationHit.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationHit SectorLisp.WasmBridge.RepairedReader.RecordEvaluationInputs.afterHit
+  ```
+
+- **record_evaluation_evcon_predicate** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_predicate`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationEvcon.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvcon SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_predicate
+  ```
+
+- **record_evaluation_evcon_selected** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_selected`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationEvconCases.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_selected
+  ```
+
+- **record_evaluation_evcon_skipped** — [`SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_skipped`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvaluationEvconCases.lean). Actual recursive call composition or resource transport using current record-derived fields. Child hypotheses use the same full state/I-O contract; source allocation/capacity bounds remain explicit. This is not complete mutual correctness or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.record_evaluation_evcon_skipped
+  ```
