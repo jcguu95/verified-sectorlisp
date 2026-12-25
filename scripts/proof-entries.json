@@ -3768,5 +3768,95 @@
     "scope": "Finite corrected READ derives its exact named source cost and existing READ certificate branch. Source tick growth derives the final heap bound; source metadata boundary, dispatch/fetch, finite heap budget and final atom bound remain explicit. No post-READ heap bound or machine run is assumed; full every-node certificate/metadata existence and raw-field/failure correctness remain open.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadSourceCertificate SectorLisp.WasmBridge.finite_read_source_certificate",
     "group": "WASM corrected READ source certificate existence"
+  },
+  {
+    "key": "wasm-node-resources-record_eval_node_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.record_eval_node_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.record_eval_node_resources",
+    "title": "record_eval_node_resources",
+    "scope": "The Eval entry cost and final name frontier derive both endpoint resources; no final heap-resource premise. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
+  },
+  {
+    "key": "wasm-node-resources-record_evlis_node_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.record_evlis_node_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.record_evlis_node_resources",
+    "title": "record_evlis_node_resources",
+    "scope": "The Evlis entry cost and final name frontier derive both endpoint resources; no final heap-resource premise. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
+  },
+  {
+    "key": "wasm-node-resources-record_evcon_node_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.record_evcon_node_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.record_evcon_node_resources",
+    "title": "record_evcon_node_resources",
+    "scope": "The Evcon entry cost and final name frontier derive both endpoint resources; no final heap-resource premise. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
+  },
+  {
+    "key": "wasm-node-resources-record_apply_node_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.record_apply_node_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.record_apply_node_resources",
+    "title": "record_apply_node_resources",
+    "scope": "The Apply entry cost and final name frontier derive both endpoint resources; no final heap-resource premise. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
+  },
+  {
+    "key": "wasm-node-resources-evlis_cons_source_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.evlis_cons_source_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.evlis_cons_source_resources",
+    "title": "evlis_cons_source_resources",
+    "scope": "The Evlis parent cost derives both child budgets, the intermediate name bound, both child resources and the final allocation resource. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
+  },
+  {
+    "key": "wasm-node-resources-evcon_selected_source_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.evcon_selected_source_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.evcon_selected_source_resources",
+    "title": "evcon_selected_source_resources",
+    "scope": "The selected Evcon parent cost derives both actual Eval child budgets, their name bounds and return resources. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
+  },
+  {
+    "key": "wasm-node-resources-evcon_skipped_source_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.evcon_skipped_source_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.evcon_skipped_source_resources",
+    "title": "evcon_skipped_source_resources",
+    "scope": "The skipped Evcon parent cost derives the actual Eval/Evcon child budgets, intermediate name bound and return resources. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
+  },
+  {
+    "key": "wasm-node-resources-anonymous_apply_source_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.anonymous_apply_source_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.anonymous_apply_source_resources",
+    "title": "anonymous_apply_source_resources",
+    "scope": "The anonymous Apply parent cost derives the Pairlis binding frontier, body budget, binding-state resource and final body resource. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
+  },
+  {
+    "key": "wasm-node-resources-application_child_source_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordNodeResources",
+    "declaration": "SectorLisp.WasmBridge.application_child_source_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordNodeResources SectorLisp.WasmBridge.application_child_source_resources",
+    "title": "application_child_source_resources",
+    "scope": "The application parent cost and final name bound derive both child return resources and the collected-state resource; exact GC compatibility is a separate duty. Exact existing named source annotations and finite parent heap/final atom bounds remain explicit. These are resource construction theorems, not complete source-certificate existence or machine correctness.",
+    "group": "WASM recursive source node resource construction"
   }
 ]
