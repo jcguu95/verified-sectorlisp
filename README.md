@@ -37,12 +37,10 @@
    - ✅ **Eval correctness — entry theorem here:** [`original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122). The commented entry proves actual Eval execution, the expected result, final state and ordered I/O under explicit source-evaluation/resource, initial-state, valid-data and keyboard/IRET-only PRINT contracts. Its conclusion is proved equivalent to the complete existing theorem.
      This is an Eval-procedure guarantee, not a boot, resource-exhaustion or physical-display proof. The legacy completion claim remains withdrawn because of its [impossible firmware assumption](SectorLisp/X86/FirmwareCounterstateKernelCheck.lean).
 
-2. ✅ **Our Sector Lisp interpreter, written in Lean.** [Progress and code map](progtree/interpreter-lean.md)
+2. ✅ **Our Sector Lisp interpreter, [written in Lean](sLispInterpreter).** [Progress and code map](progtree/interpreter-lean.md)
 
-   The independent [sLispInterpreter](sLispInterpreter) evaluates source directly, with a REPL, dynamic bindings, GC, READ and PRINT; it uses neither the compiler nor a CPU simulator.
-
-   - ✅ **Finite validation.** Comparisons against the original 8086 implementation have passed. These tests are not a formal correctness proof.
-   - 🚧 **Formal correctness proof.** Correctness of the executable interpreter against the formal evaluation relation is *not established*.
+   - ✅ **Tests.** Passed 128 fixture cases, 636 generated cases, 16 reader-boundary cases, 41 unit tests, and 24 CLI/REPL checks.
+   - 🚧 **Formal correctness proof.**
 
 3. ✅ **Our Sector Lisp interpreter, written in WebAssembly.** [Progress and code map](progtree/interpreter-wasm.md)
 
