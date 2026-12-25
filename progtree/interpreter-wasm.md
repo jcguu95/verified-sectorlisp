@@ -4,6 +4,7 @@ This tree records the current proof status. Each completed item links to its pro
 
 ## Completed finite successful-execution proof
 
+- [x] Derive exact READ/PRINT input/output observations directly through all18 carried-state rules, and retain both READ and Eval source traces in the program main — [RepairedRecordSourceObservations](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordSourceObservations.lean) and [source_program](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordSourceProgram.lean). Canonical PRINT results satisfy the original PRINT relation; refreshing READ fields retains original parsing, result, heap, cache, names and I/O.
 - [x] Decode every section and all32 functions of the current4603-byte shipped binary — [RepairedWholeModule.decoded](../wasm-interpreter-proof/SectorLispWasm/RepairedWholeModule.lean).
 - [x] Validate and instantiate that same module with deterministic imports/data writes — [RepairedData.shipped_instantiates](../wasm-interpreter-proof/SectorLispWasm/RepairedData.lean).
 - [x] Derive the initialized heap/name bytes, original records, builtin table, closures and globals — [InitialData](../wasm-interpreter-proof/SectorLispWasm/InitialData.lean), [InitialBuiltins](../wasm-interpreter-proof/SectorLispWasm/InitialBuiltins.lean), [RepairedReadAtomicView](../wasm-interpreter-proof/SectorLispWasm/RepairedReadAtomicView.lean) and [RepairedEvaluatorProfiles](../wasm-interpreter-proof/SectorLispWasm/RepairedEvaluatorProfiles.lean). This covers the actual initialized31-name/12-builtin layout.
@@ -45,7 +46,7 @@ These completed results concern finite carried-source execution with explicit ro
 
 ## Remaining full-scope requirements
 
-The following children unpack the existing requirements; they do not add new project scope. A child is complete only when its linked source establishes the stated connection. Existing successful simulations and individual failure paths remain useful evidence, but do not discharge every connection below.
+Successful correctness is being pursued under the owner's accepted non-exhaustion assumption. The failure-path entries below record additional coverage; successful correctness still requires the full intended source correspondence and host contract. A child is complete only when its linked source establishes the stated connection.
 
 - [ ] Connect every interpreter failure trigger to actual execution.
   - [ ] Propagate fuel exhaustion reached after successful recursive calls, retaining their earlier state/I/O changes — entry failure is already proved in [EntryFuelFailure](../wasm-interpreter-proof/SectorLispWasm/EntryFuelFailure.lean); native33, object34 atoms and list35/object34 atomic-head paths are now proved above; arbitrary nested/list-tail and READ/Eval/Apply/GC connections remain open.
@@ -60,10 +61,10 @@ The following children unpack the existing requirements; they do not add new pro
   - [ ] Connect corrected READ field updates and carried records to the required original metadata scope — [RepairedReadFieldSemantics](../wasm-interpreter-proof/SectorLispWasm/RepairedReadFieldSemantics.lean), [RepairedRecordConcreteSource](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteSource.lean). Do not equate arbitrary older metadata witnesses without a proof.
   - [ ] Complete raw PRINT word and large-heap alias behavior in the final source correspondence — [RepairedPrintWordDecode](../wasm-interpreter-proof/SectorLispWasm/RepairedPrintWordDecode.lean). Canonical decoded results alone do not establish arbitrary raw-pointer equality.
   - [ ] Connect allowed mixed-GC outcomes and older source metadata through shared invariants and all recursive callers — [RepairedRecordCertifiedMutualSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedMutualSimulation.lean). The finite carried-source simulation does not establish this broader connection.
-- [ ] Assemble and verify the final theorem for that full specification and failure scope.
-  - [ ] Construct the full source/machine success-and-failure connection for all18 cases, including the preceding raw-field and resource obligations — [RepairedRecordSourceProgram](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordSourceProgram.lean) is the existing finite successful main, not the final full-scope theorem.
+- [ ] Assemble and verify the final successful-correctness theorem for the full intended specification under non-exhaustion.
+  - [ ] Construct the full source/machine successful connection for all18 cases, including the preceding raw-field and resource obligations — [RepairedRecordSourceProgram](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordSourceProgram.lean) is the existing finite successful main, not the final full-scope theorem.
   - [ ] Tie that theorem to the same shipped binary, actual initialization and admitted host contract, with complete state and ordered observations — [RepairedWholeModule](../wasm-interpreter-proof/SectorLispWasm/RepairedWholeModule.lean), [RepairedBrowserWarmup](../wasm-interpreter-proof/SectorLispWasm/RepairedBrowserWarmup.lean).
-  - [ ] Check the final theorem's actual assumptions and declaration against the complete claimed scope, and publish its reproducible entry in [audit.md](../audit.md). Complete interpreter correctness remains open until all requirements above are discharged.
+  - [ ] Check the final theorem's actual assumptions and declaration against the complete claimed successful scope, and publish its reproducible entry in [audit.md](../audit.md). Complete successful interpreter correctness remains open until the source correspondence, initialization and host requirements are discharged.
 
 ## Validation and preserved evidence
 
