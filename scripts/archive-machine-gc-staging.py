@@ -6,8 +6,10 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from git_blob_reader import GitBlobReader
 
 root=Path(__file__).resolve().parents[1]
+blob_reader = GitBlobReader(root)
 job=sys.argv[1] if len(sys.argv)>1 else 'machine-gc-staging-r1-v2'
 prefix=sys.argv[2] if len(sys.argv)>2 else 'machine-gc-staging'
 assert prefix in {'machine-gc-staging','machine-gc-stack','machine-runtime-code','machine-gc-enter','machine-gc-frames','machine-runtime-gc','machine-forward-bytes','machine-gc-move-bytes','machine-gc-continue','machine-gc-finish','machine-byte-alu','machine-gc-footprint','machine-gc-recursion-frames'}
@@ -49,6 +51,6 @@ archive={'main_job':job,'artifacts':artifacts,'source_bundle':{'path':str(bundle
          'sha256':sha(bundle),'heads':heads}}
 (root/('evidence/'+prefix+'-artifact-archive.json')).write_text(json.dumps(archive,indent=2)+'\n')
 for name in ['source-pins.sha256','source-and-imports.sha256']:
-    data=subprocess.check_output(['git','show',main['repo_head']+':'+name],cwd=root)
+    data=blob_reader.read_verification_input(main['repo_head'], name)
     (root/('evidence/'+prefix+'-'+name)).write_bytes(data)
 print(json.dumps({'archived_artifacts':len(artifacts),'main_job':job,'bundle_head':heads}))

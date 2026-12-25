@@ -43,7 +43,7 @@ for job, a in records.items():
     assert not re.search(r'\b(sorry|admit|axiom)\b', source.decode())
     checkpoint = root / a['checkpoint']
     manifest = (checkpoint / 'compute-inputs.json').read_bytes()
-    assert manifest == gitfile(r['repo_head'], 'compute-inputs.json')
+    assert manifest == blob_reader.read_verification_input(r['repo_head'], 'compute-inputs.json')
     assert sha(manifest) == r['input_manifest_sha256'] == a['input_manifest_sha256']
     pins = json.loads(manifest)['sources_and_imported_artifacts']
     assert pins[r['source_path']] == r['source_sha256']

@@ -167,7 +167,7 @@ def main():
     env["LEAN_PATH"] = ":".join([str(project / ".lake/build/lib/lean"), str(project), str(sysroot / "lib/lean")])
     head = subprocess.run(["git", "-C", str(project), "rev-parse", "HEAD"],
         check=True, capture_output=True, text=True).stdout.strip()
-    pinfile = project / "source-and-imports.sha256"
+    pinfile = project / "verification" / "source-and-imports.sha256"
     pin_sha = digest(pinfile.read_bytes()) if pinfile.exists() else None
     started = stamp()
     documents = {}

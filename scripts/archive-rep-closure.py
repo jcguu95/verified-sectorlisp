@@ -87,7 +87,7 @@ receipt = read(root / ('evidence/' + job + '-receipt.json'))
 assert receipt['state'] == 'succeeded' and receipt['exit_code'] == 0
 assert receipt['worktree_status_sha256'] == digest(b'')
 head = receipt['repo_head']
-manifest_bytes = gitfile(head, 'compute-inputs.json')
+manifest_bytes = blob_reader.read_verification_input(head, 'compute-inputs.json')
 assert digest(manifest_bytes) == receipt['input_manifest_sha256']
 pins = json.loads(manifest_bytes)['sources_and_imported_artifacts']
 source = gitfile(head, receipt['source_path'])
@@ -139,7 +139,7 @@ bundle = Path('/tmp/slispprover-recursive.bundle').read_bytes()
 assert subprocess.check_output(['git', 'bundle', 'list-heads', '/tmp/slispprover-recursive.bundle'], cwd=root, text=True).strip() == head + ' HEAD'
 retain(checkpoint / 'source.bundle', bundle)
 retain(checkpoint / 'compute-inputs.json', manifest_bytes)
-retain(checkpoint / 'source-and-imports.sha256', gitfile(head, 'source-and-imports.sha256'))
+retain(checkpoint / 'source-and-imports.sha256', blob_reader.read_verification_input(head, 'source-and-imports.sha256'))
 record = {'job_id': job, 'repo_head': head, 'source_path': receipt['source_path'],
           'source_sha256': receipt['source_sha256'], 'artifact_sha256': receipt['artifact_sha256'],
           'input_manifest_sha256': receipt['input_manifest_sha256'],

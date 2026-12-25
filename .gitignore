@@ -6,3 +6,8 @@ __pycache__/
 
 # Generated verification receipts, logs and historical snapshots; archive separately.
 evidence/
+
+# Internal work logs are retained separately in remote host persistent storage.
+/WORK_LOG_UTC_MINUS_6.jsonl
+/WORK_LOG_UTC_MINUS_6.md
+/IMPROVEMENT_NOTES.md

@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from git_blob_reader import GitBlobReader
 from machine_evidence import verify_historical, ARCHIVES
 
 root = Path(__file__).resolve().parents[1]
@@ -217,7 +218,7 @@ assert not recovery['old_jobs']['replay']
 assert recovery['old_jobs']['disposition'] == 'independent_work_only'
 snapshot = recovery['verifier'].removeprefix('sector-lisp-source-receipt-recovery-')
 assert re.fullmatch('[0-9a-f]{40}', snapshot)
-source_manifest = subprocess.check_output(['git', 'show', snapshot + ':source-pins.sha256'], cwd=root)
+source_manifest = GitBlobReader(root).read_verification_input(snapshot, 'source-pins.sha256')
 assert hashlib.sha256(source_manifest).hexdigest() == recovery['source_manifest_sha256']
 artifact_manifest = root / 'evidence/recovery-r1-artifacts.sha256'
 assert sha(artifact_manifest) == recovery['artifacts_manifest_sha256']
