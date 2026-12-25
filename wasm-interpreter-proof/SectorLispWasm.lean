@@ -228,3 +228,5 @@ import SectorLispWasm.InitialRuntime
 import SectorLispWasm.InitializedStore
 
 import SectorLispWasm.InitialBuiltins
+import SectorLispWasm.InitialSource
+import SectorLispWasm.InitialProfiles
