@@ -416,3 +416,7 @@ import SectorLispWasm.RepairedRecordWordEncoding
 import SectorLispWasm.RepairedRecordFieldCoherence
 import SectorLispWasm.RepairedRecordMemoryFromSource
 import SectorLispWasm.RepairedRecordStateFromSource
+import SectorLispWasm.RepairedRecordHeapGrowth
+import SectorLispWasm.RepairedRecordCallHeapGrowth
+import SectorLispWasm.RepairedRecordGcCertificate
+import SectorLispWasm.RepairedRecordCallBudgets

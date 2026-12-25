@@ -2272,3 +2272,79 @@ lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.Repaire
 ```sh
 lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldCoherence SectorLisp.WasmBridge.record_parsed_field_coherence
 ```
+
+## WASM source heap growth and copy-space bounds
+
+Source ticks bound heap growth through all18 existing named constructors. A parent application budget supplies child and GC copy-space budgets; initial source heap invariants derive the child heap and live result. Both original GC orders remain in the source costs, while the machine-facing GC certificate explicitly requires the exact matching car-first collection. Full every-node certificate/metadata existence, raw-field/failure coverage and complete interpreter correctness remain open.
+
+- **read_cost_heap_growth** — [`SectorLisp.WasmBridge.read_cost_heap_growth`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordHeapGrowth.lean). Source ticks derive heap growth and GC temporary copy-space bounds, retaining all18 named source constructors and both original GC orders. Full per-node resource/certificate existence, raw-field/failure coverage and complete machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapGrowth SectorLisp.WasmBridge.read_cost_heap_growth
+```
+
+- **record_named_read_heap_growth** — [`SectorLisp.WasmBridge.record_named_read_heap_growth`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordHeapGrowth.lean). Source ticks derive heap growth and GC temporary copy-space bounds, retaining all18 named source constructors and both original GC orders. Full per-node resource/certificate existence, raw-field/failure coverage and complete machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapGrowth SectorLisp.WasmBridge.record_named_read_heap_growth
+```
+
+- **pairlis_heap_growth** — [`SectorLisp.WasmBridge.pairlis_heap_growth`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordHeapGrowth.lean). Source ticks derive heap growth and GC temporary copy-space bounds, retaining all18 named source constructors and both original GC orders. Full per-node resource/certificate existence, raw-field/failure coverage and complete machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapGrowth SectorLisp.WasmBridge.pairlis_heap_growth
+```
+
+- **heap_collect_copy_space** — [`SectorLisp.WasmBridge.heap_collect_copy_space`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordHeapGrowth.lean). Source ticks derive heap growth and GC temporary copy-space bounds, retaining all18 named source constructors and both original GC orders. Full per-node resource/certificate existence, raw-field/failure coverage and complete machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapGrowth SectorLisp.WasmBridge.heap_collect_copy_space
+```
+
+- **record_named_eval_heap_growth** — [`SectorLisp.WasmBridge.record_named_eval_heap_growth`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordHeapGrowth.lean). Source ticks derive heap growth and GC temporary copy-space bounds, retaining all18 named source constructors and both original GC orders. Full per-node resource/certificate existence, raw-field/failure coverage and complete machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapGrowth SectorLisp.WasmBridge.record_named_eval_heap_growth
+```
+
+- **record_named_evlis_heap_growth** — [`SectorLisp.WasmBridge.record_named_evlis_heap_growth`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCallHeapGrowth.lean). Derive monotone entry-to-return source heap frontiers and tick-bounded growth at recursive Evlis/Evcon/Apply entries. All existing source paths and raw PRINT results are retained; full per-node resource/certificate existence and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallHeapGrowth SectorLisp.WasmBridge.record_named_evlis_heap_growth
+```
+
+- **record_named_evcon_heap_growth** — [`SectorLisp.WasmBridge.record_named_evcon_heap_growth`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCallHeapGrowth.lean). Derive monotone entry-to-return source heap frontiers and tick-bounded growth at recursive Evlis/Evcon/Apply entries. All existing source paths and raw PRINT results are retained; full per-node resource/certificate existence and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallHeapGrowth SectorLisp.WasmBridge.record_named_evcon_heap_growth
+```
+
+- **record_named_apply_heap_growth** — [`SectorLisp.WasmBridge.record_named_apply_heap_growth`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCallHeapGrowth.lean). Derive monotone entry-to-return source heap frontiers and tick-bounded growth at recursive Evlis/Evcon/Apply entries. All existing source paths and raw PRINT results are retained; full per-node resource/certificate existence and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallHeapGrowth SectorLisp.WasmBridge.record_named_apply_heap_growth
+```
+
+- **application_gc_certificate_from_source** — [`SectorLisp.WasmBridge.application_gc_certificate_from_source`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordGcCertificate.lean). At an application GC node, derive finite result-tree representation, temporary copy-space and final source resources from source heap validity/liveness and tick budget. Exact car-first source collection, mark and atom bounds remain explicit; arbitrary mixed GC identities are not equated. No machine collection is a premise; full per-node certificate existence remains open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordGcCertificate SectorLisp.WasmBridge.application_gc_certificate_from_source
+```
+
+- **application_source_budgets** — [`SectorLisp.WasmBridge.application_source_budgets`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCallBudgets.lean). The parent application source tick budget derives child-call budgets and GC temporary/final heap bounds. The source GC certificate derives finite representation and copy capacity; exact matching car-first collection, source heap validity/result liveness and atom bound remain explicit. Full every-node source certificates and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallBudgets SectorLisp.WasmBridge.application_source_budgets
+```
+
+- **application_gc_certificate_from_call_budget** — [`SectorLisp.WasmBridge.application_gc_certificate_from_call_budget`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCallBudgets.lean). The parent application source tick budget derives child-call budgets and GC temporary/final heap bounds. The source GC certificate derives finite representation and copy capacity; exact matching car-first collection, source heap validity/result liveness and atom bound remain explicit. Full every-node source certificates and machine correctness remain open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallBudgets SectorLisp.WasmBridge.application_gc_certificate_from_call_budget
+```
+
+- **application_gc_certificate_from_entry** — [`SectorLisp.WasmBridge.application_gc_certificate_from_entry`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordCallBudgets.lean). The application entry heap, atomic fields and live environment derive both child heap invariants and GC result liveness. The parent tick budget derives copy-space/resources; no post-child invariant or represented-tree premise is needed. Exact named-source metadata, matching car-first GC identity and finite parent/atom budgets remain explicit; full certificate existence is open.
+
+```sh
+lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordCallBudgets SectorLisp.WasmBridge.application_gc_certificate_from_entry
+```
