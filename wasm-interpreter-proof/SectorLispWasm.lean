@@ -329,3 +329,7 @@ import SectorLispWasm.RepairedReadSourceResources
 import SectorLispWasm.RepairedParseBoundary
 import SectorLispWasm.RepairedParsedRead
 import SectorLispWasm.RepairedParsedProgram
+
+import SectorLispWasm.RepairedCopyExistence
+import SectorLispWasm.RepairedCanonicalCollect
+import SectorLispWasm.RepairedApplicationCertificate
