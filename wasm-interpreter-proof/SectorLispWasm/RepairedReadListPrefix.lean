@@ -1,0 +1,80 @@
+import SectorLispWasm.RepairedReadRuntime
+import SectorLispWasm.RepairedReadObjectList
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace SectorLisp.WasmBridge.RepairedReader
+open Wasm
+
+def readScannedListFrame (env : ReadRuntime) (length : I32) : Frame :=
+  setLocalFrame (readListFrame env) 0 (.int32 length)
+
+/-- Actual native list30 entry, tick, full scanner and token-length save, with exact source reader
+state, heap/name representation, input consumption and ordered events. Neither branch nor child
+execution is assumed; the returned code is precisely the original branch-test continuation. -/
+theorem read_list_scan_prefix (env : ReadRuntime) (bounds : ScanBounds) (b : HostBindings)
+    (st : AssemblyReader.ReaderState) (result : X86.TokenScanResult)
+    (source : X86.scanToken st.pending [] st.eval.world.keys=some result)
+    (s : StoreRecord) (caller : Frame) (m : Memory) (w : HostWorld) (fuel : Nat) (steps : I32)
+    (dynamic : List (Nat × List X86.Byte))
+    (state : ReadRuntimeState env st.eval.data.next fuel st.finish steps
+      (BitVec.ofNat 32 st.eval.cache.toNat) (extendedByte st.pending) (BitVec.ofNat 32 bounds.scratch) s m)
+    (memory : ReaderMemory env st dynamic m) (scanMemory : ScanMemory bounds m)
+    (scratchCapacity : bounds.scratch≤lengthMem m)
+    (budget : st.eval.world.keys.length≤bounds.maxToken) (enough : st.eval.world.keys.length+1≤fuel)
+    (instanceEq : caller.inst=env.inst) (input : ScanInput w st.eval.world.keys)
+    (valid : ∀ key∈st.eval.world.keys, key.scan=0 ∧ key.ascii.toNat≤127) (noMutations : w.mutations=[])
+    (outRoom : w.output.length+(st.eval.world.keys.flatMap (AssemblyReader.keyRequests browserReaderContext)).length≤262144)
+    (eventRoom : w.events.length+(st.eval.world.keys.flatMap (AssemblyReader.keyEvents browserReaderContext)).length≤524288)
+    (frontier : st.finish≤bounds.scratch) (table : 32768+4*env.builtins.length≤bounds.scratch)
+    (heapBelow : ∀ index, index<st.eval.data.next → SlispCompiler.Wasm.cellAddress index+8≤bounds.scratch) :
+    ∃ actions s' m' w',
+      BrowserRun b actions ⟨s,caller,[.basic (.call 30)],w⟩
+        ⟨s',caller,[.local 1 (readScannedListFrame env (BitVec.ofNat 32 result.token.length))
+          [.label 1 [] (toEList (ReadBody.listCheck++ReadBody.listCons))]],w'⟩ ∧
+      ReadRuntimeState env (AssemblyReader.scanState browserReaderContext st result).eval.data.next
+        (fuel-1-result.consumed) (AssemblyReader.scanState browserReaderContext st result).finish
+        (steps+1+BitVec.ofNat 32 result.consumed)
+        (BitVec.ofNat 32 (AssemblyReader.scanState browserReaderContext st result).eval.cache.toNat)
+        (extendedByte (AssemblyReader.scanState browserReaderContext st result).pending)
+        (BitVec.ofNat 32 bounds.scratch) s' m' ∧
+      ReaderMemory env (AssemblyReader.scanState browserReaderContext st result) dynamic m' ∧
+      ScanMemory bounds m' ∧ TokenStored m' bounds.scratch result.token ∧ NoNul result.token ∧
+      ScanInput w' (AssemblyReader.scanState browserReaderContext st result).eval.world.keys ∧
+      w'.position=w.position+result.consumed ∧
+      w'.output=w.output++(AssemblyReader.scanRequests browserReaderContext st result).map (fun r=>extendedByte r.character) ∧
+      w'.events=w.events++(AssemblyReader.scanEvents browserReaderContext st result).map projectedReaderEvent ∧
+      w'.mutations=w.mutations ∧ lengthMem m≤lengthMem m' ∧ ReaderStoreFrame s s' ∧ ScanPreserves m m' st.finish := by
+  have positive : 0<fuel := by omega
+  let f:=readListFrame env
+  let s1:=scanTickStore env.toScanRuntime s fuel steps
+  obtain ⟨entry,state1⟩:=state.listEntry positive caller instanceEq
+  obtain ⟨scanActions,s',m',w',scan,state',memory',scanMemory',stored,nonzero,input',position,output,events,mutations,growth,globalsFrame,bytesFrame⟩:=
+    read_scan_refines env bounds b st result source s1 f m w (fuel-1) (steps+1) dynamic state1 memory scanMemory
+      scratchCapacity budget (by omega) rfl input valid noMutations outRoom eventRoom frontier table heapBelow
+  let f1:=setLocalFrame f 0 (.int32 (BitVec.ofNat 32 result.token.length))
+  let rest:=toEList (ReadBody.listCheck++ReadBody.listCons)
+  have set : ReduceTuple (s',f,[const32 (BitVec.ofNat 32 result.token.length),.basic (.setLocal 0)]++rest)
+      (s',f1,rest) := by
+    simpa only [ReduceTuple,List.nil_append,f1,const32] using reduce_append
+      (Reduce.setLocal (s:=s') (f:=f) (i:=0) (v:=.int32 (BitVec.ofNat 32 result.token.length))
+        (f':=f1) rfl (by simp [f,readListFrame]) rfl) rest
+  have scanBody : BrowserRun b scanActions
+      ⟨s1,f,toEList (ReadBody.listScan++ReadBody.listCheck++ReadBody.listCons),w⟩
+      ⟨s',f,[const32 (BitVec.ofNat 32 result.token.length),.basic (.setLocal 0)]++rest,w'⟩ := by
+    have appended:=browser_run_append scan ([.basic (.setLocal 0)]++rest)
+    change BrowserRun b scanActions
+      ⟨s1,f,[const32 0,.basic (.call 26)]++([.basic (.setLocal 0)]++rest),w⟩
+      ⟨s',f,[const32 (BitVec.ofNat 32 result.token.length)]++([.basic (.setLocal 0)]++rest),w'⟩ at appended
+    rw [←List.append_assoc,←List.append_assoc] at appended
+    exact appended
+  have prepared:=BrowserRun.tail scanBody (.internal set)
+  have nested:=browser_run_native (browser_run_label prepared 1 []) caller 1
+  obtain ⟨entryActions,entryRun,_⟩:=browser_run_of_reduceTrans entry b w
+  have full:=browser_run_trans entryRun nested
+  refine ⟨entryActions++(scanActions++[.internal]),s',m',w',?_,state',memory',scanMemory',stored,
+    nonzero,input',position,output,events,mutations,growth,(reader_tick_frame env s fuel steps).trans (ReaderStoreFrame.ofScan globalsFrame),bytesFrame⟩
+  simpa only [f,s1,rest,f1,readScannedListFrame,nativeBrowserConfig,labelBrowserConfig] using full
+
+end SectorLisp.WasmBridge.RepairedReader
+#print axioms SectorLisp.WasmBridge.RepairedReader.read_list_scan_prefix
