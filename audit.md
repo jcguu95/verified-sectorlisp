@@ -2746,3 +2746,83 @@ The existing foundation permits memory.grow failure even when successful growth 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.EnsureFailure SectorLisp.WasmBridge.ensure_call_growth_failure_terminal
   ```
+
+## WASM failed host observations
+
+The host model now records output/event array appends before their limit exceptions, plus earlier memory writes before a later mutation failure. Ordered mutation success projects to the existing applyHostMutations result; all normal browser replies remain unchanged. The failed execution interface reuses an actual BrowserRun prefix and a real typed pending host boundary; it does not supply a host return value or resume the suspended continuation.
+
+The four concrete call entries below construct Core call/invoke paths and their failure observations. Mutation examples derive the earlier write and subsequent outside-heap or memory-bounds failure from the initial store and explicit bounds, rather than assuming a future mutation outcome. The generic event observation lemmas are compositional and take a separately established ordered mutation result. These results use the existing typed host world and Nat-indexed mutation contract; missing or ill-typed export bindings are unsupported. Full interpreter failure-path integration and original-specification correspondence remain open.
+
+Four finite checks also exercise the unchanged interpreter.js import closures for these exception cases. WebAssembly.Instance is replaced only to expose those actual closures with explicit exports; this is independent runtime evidence, not a formal JavaScript-language proof or a full interpreter run.
+
+- **`SectorLisp.WasmBridge.write_limit_failed_execution`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.write_limit_failed_execution
+  ```
+
+- **`SectorLisp.WasmBridge.event_mutation_failure_execution`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.event_mutation_failure_execution
+  ```
+
+- **`SectorLisp.WasmBridge.event_limit_after_write_execution`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.event_limit_after_write_execution
+  ```
+
+- **`SectorLisp.WasmBridge.event_memory_failure_execution`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.event_memory_failure_execution
+  ```
+
+- **`SectorLisp.WasmBridge.host_mutation_normal_projection`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.host_mutation_normal_projection
+  ```
+
+- **`SectorLisp.WasmBridge.host_mutations_normal_projection`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.host_mutations_normal_projection
+  ```
+
+- **`SectorLisp.WasmBridge.browser_outcome_normal_projection`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.browser_outcome_normal_projection
+  ```
+
+- **`SectorLisp.WasmBridge.browser_output_limit_observation`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.browser_output_limit_observation
+  ```
+
+- **`SectorLisp.WasmBridge.browser_event_limit_observation`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.browser_event_limit_observation
+  ```
+
+- **`SectorLisp.WasmBridge.browser_mutation_fault_observation`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultModel SectorLisp.WasmBridge.browser_mutation_fault_observation
+  ```
+
+- **`SectorLisp.WasmBridge.browser_fault_no_normal_reply`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.browser_fault_no_normal_reply
+  ```
+
+- **`SectorLisp.WasmBridge.browser_fault_pending_terminal`** — [source](wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean).
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.HostFaultExecution SectorLisp.WasmBridge.browser_fault_pending_terminal
+  ```

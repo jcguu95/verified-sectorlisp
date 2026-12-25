@@ -28,10 +28,13 @@ These completed results concern finite carried-source execution with explicit ro
 
 - [x] Construct the permitted failed memory.grow path through full ensure7, including page rounding and the current restored initialized one-page store; retain local2 = −1 and exact abort code18/end detail — [EnsureFailure](../wasm-interpreter-proof/SectorLispWasm/EnsureFailure.lean), [InitializedEnsureFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedEnsureFailure.lean). [Verify the entries](../audit.md#wasm-memory-growth-failure-execution). The existing semantics also permits successful growth; this is not a determinism claim.
 
+- [x] Extend the admitted typed host model with output/event appends before limit errors and ordered mutation failures retaining earlier writes; prove that every normal mutation/browser result is unchanged — [HostFaultModel](../wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean).
+- [x] Construct actual import-call failed executions for output capacity, event capacity after a memory write, and later outside-heap/memory-bounds mutation failures; pending failures have no normal continuation — [HostFaultExecution](../wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean). [Verify all entries](../audit.md#wasm-failed-host-observations). Four finite checks separately exercise the unchanged JavaScript import closures.
+
 ## Remaining full-scope requirements
 
 - [ ] Connect every interpreter failure trigger to actual execution: fuel exhaustion at later recursive calls, heap/atom limits and remaining address/field guards; cover complete failure behavior rather than only the specific constructed paths. Zero-fuel native entry and decoder rejection above cover their specific callers.
-- [ ] Model exact failed host observations. Output/event limit exceptions append to their arrays before throwing; event mutations can also precede failure. The current BrowserRun models normal replies and terminal abort boundaries.
+- [ ] Connect the final full-interpreter failure theorem to the verified host fault observations across accumulated effects and all admitted mutation paths. HostFaultModel/HostFaultExecution above establish the typed import contract and concrete call paths; complete interpreter failure-path integration remains open.
 - [ ] Complete raw-field behavior and correspondence to the intended original Sector Lisp specification, including corrected READ field updates, raw PRINT words, older existential metadata and allowed mixed-GC outcomes. The carried-source theorem does not assert equality with arbitrary older witnesses or large-heap pointer aliases.
 - [ ] Assemble and verify the final theorem for that full specification and failure scope, retaining the current binary, initialization, all18 execution, complete state and ordered observations. Complete interpreter correctness remains open until these requirements are discharged.
 
