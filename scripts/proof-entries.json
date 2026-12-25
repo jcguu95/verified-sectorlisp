@@ -398,5 +398,425 @@
     "scope": "Derives an application GC certificate from represented source heap and explicit copied-tree space bounds; general evaluator certificate completeness is not established.",
     "group": "WASM interpreter proofs",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplicationCertificate SectorLisp.WasmBridge.RepairedReader.CanonicalGc.application_certificate"
+  },
+  {
+    "key": "heap-copy_heap_invariant",
+    "title": "Successful executable copying preserves the heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedGcHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.copy_heap_invariant",
+    "scope": "Successful source copying/collection and initial heap validity derive the post-heap and live root; no machine execution is claimed.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedGcHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.copy_heap_invariant",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-gc_heap_invariant",
+    "title": "Car-first GC preserves the heap and saved prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedGcHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.gc_heap_invariant",
+    "scope": "Successful source copying/collection and initial heap validity derive the post-heap and live root; no machine execution is claimed.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedGcHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.gc_heap_invariant",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-current_gc_with_heap",
+    "title": "Native GC execution with derived heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedGcHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.current_gc_with_heap",
+    "scope": "Successful source collection and initial heap validity derive the post-heap and live root. Native execution retains its explicit representation, fuel and space duties.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedGcHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.current_gc_with_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-initialized_atomic_atoms",
+    "title": "Initial partial atomic-map fields are atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.initialized_atomic_atoms",
+    "scope": "Initial heap/atomic-map properties and the stated finite primitive source semantics are explicit. This does not establish the physical domain of newly interned atoms.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.initialized_atomic_atoms",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-evaluator_fetch_live",
+    "title": "Evaluator field loads return live pointers",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.evaluator_fetch_live",
+    "scope": "Initial heap/atomic-map properties and the stated finite primitive source semantics are explicit. This does not establish the physical domain of newly interned atoms.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.evaluator_fetch_live",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-read_atomic_fields",
+    "title": "Every original READ branch preserves the partial atomic map",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_atomic_fields",
+    "scope": "Initial heap/atomic-map properties and the stated finite primitive source semantics are explicit. This does not establish the physical domain of newly interned atoms.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_atomic_fields",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-primitive_read_heap",
+    "title": "Original READ primitive preserves the heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.primitive_read_heap",
+    "scope": "Initial heap/atomic-map properties and the stated finite primitive source semantics are explicit. This does not establish the physical domain of newly interned atoms.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.primitive_read_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-primitive_print_heap",
+    "title": "Original typed PRINT primitive preserves the heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.primitive_print_heap",
+    "scope": "Initial heap/atomic-map properties and the stated finite primitive source semantics are explicit. This does not establish the physical domain of newly interned atoms.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.primitive_print_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-eval_heap",
+    "title": "Eval derives heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedEvalHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.eval_heap",
+    "scope": "All eighteen finite car-first source constructors are covered. Initial heap validity, atomic-map fields and a live environment imply a valid post-heap, live result, saved prefix and frontier lower bound; no source certificate is required.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.eval_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-evlis_heap",
+    "title": "Evlis derives heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedEvalHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.evlis_heap",
+    "scope": "All eighteen finite car-first source constructors are covered. Initial heap validity, atomic-map fields and a live environment imply a valid post-heap, live result, saved prefix and frontier lower bound; no source certificate is required.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.evlis_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-evcon_heap",
+    "title": "Evcon derives heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedEvalHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.evcon_heap",
+    "scope": "All eighteen finite car-first source constructors are covered. Initial heap validity, atomic-map fields and a live environment imply a valid post-heap, live result, saved prefix and frontier lower bound; no source certificate is required.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.evcon_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-apply_heap",
+    "title": "Apply derives heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedEvalHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.apply_heap",
+    "scope": "All eighteen finite car-first source constructors are covered. Initial heap validity, atomic-map fields and a live environment imply a valid post-heap, live result, saved prefix and frontier lower bound; no source certificate is required.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.apply_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-parsed_evaluator_invariants",
+    "title": "Outer READ supplies evaluator heap and atomic properties",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedParsedEvalHeap",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_evaluator_invariants",
+    "scope": "Actual original outer READ and the source reset boundary derive initial invariants. Subsequent finite car-first source Eval and copying-space bounds are explicit where needed; no extra browser GC call is inserted.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_evaluator_invariants",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-parsed_eval_heap",
+    "title": "Parsed original Eval derives a finite returned tree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedParsedEvalHeap",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_eval_heap",
+    "scope": "Actual original outer READ and the source reset boundary derive initial invariants. Subsequent finite car-first source Eval and copying-space bounds are explicit where needed; no extra browser GC call is inserted.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_eval_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-parsed_eval_gc_exists",
+    "title": "Parsed original Eval supplies canonical collection certificates",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedParsedEvalHeap",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_eval_gc_exists",
+    "scope": "Actual original outer READ and the source reset boundary derive initial invariants. Subsequent finite car-first source Eval and copying-space bounds are explicit where needed; no extra browser GC call is inserted.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_eval_gc_exists",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_eval_car_first",
+    "title": "Certified Eval implies the executable car-first source relation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedCarFirst",
+    "declaration": "SectorLisp.WasmBridge.certified_eval_car_first",
+    "scope": "The same source certificate consumed by actual-WASM simulation implies exact car-first states/results/events using its existing GC compatibility. No arbitrary mixed-GC equivalence or certificate completeness is claimed.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedCarFirst SectorLisp.WasmBridge.certified_eval_car_first",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_evlis_car_first",
+    "title": "Certified Evlis implies the executable car-first source relation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedCarFirst",
+    "declaration": "SectorLisp.WasmBridge.certified_evlis_car_first",
+    "scope": "The same source certificate consumed by actual-WASM simulation implies exact car-first states/results/events using its existing GC compatibility. No arbitrary mixed-GC equivalence or certificate completeness is claimed.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedCarFirst SectorLisp.WasmBridge.certified_evlis_car_first",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_evcon_car_first",
+    "title": "Certified Evcon implies the executable car-first source relation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedCarFirst",
+    "declaration": "SectorLisp.WasmBridge.certified_evcon_car_first",
+    "scope": "The same source certificate consumed by actual-WASM simulation implies exact car-first states/results/events using its existing GC compatibility. No arbitrary mixed-GC equivalence or certificate completeness is claimed.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedCarFirst SectorLisp.WasmBridge.certified_evcon_car_first",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_apply_car_first",
+    "title": "Certified Apply implies the executable car-first source relation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedCarFirst",
+    "declaration": "SectorLisp.WasmBridge.certified_apply_car_first",
+    "scope": "The same source certificate consumed by actual-WASM simulation implies exact car-first states/results/events using its existing GC compatibility. No arbitrary mixed-GC equivalence or certificate completeness is claimed.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedCarFirst SectorLisp.WasmBridge.certified_apply_car_first",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_eval_heap",
+    "title": "Certified Eval derives heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.certified_eval_heap",
+    "scope": "The existing source certificate plus initial heap/atomic-map/live-environment properties derive the full source post-heap. No post-state, finite-result-tree or child-machine oracle is supplied.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.certified_eval_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_evlis_heap",
+    "title": "Certified Evlis derives heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.certified_evlis_heap",
+    "scope": "The existing source certificate plus initial heap/atomic-map/live-environment properties derive the full source post-heap. No post-state, finite-result-tree or child-machine oracle is supplied.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.certified_evlis_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_evcon_heap",
+    "title": "Certified Evcon derives heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.certified_evcon_heap",
+    "scope": "The existing source certificate plus initial heap/atomic-map/live-environment properties derive the full source post-heap. No post-state, finite-result-tree or child-machine oracle is supplied.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.certified_evcon_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_apply_heap",
+    "title": "Certified Apply derives heap postconditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.certified_apply_heap",
+    "scope": "The existing source certificate plus initial heap/atomic-map/live-environment properties derive the full source post-heap. No post-state, finite-result-tree or child-machine oracle is supplied.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.certified_apply_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-parsed_certified_eval_heap",
+    "title": "Parsed certified Eval derives heap and a finite returned tree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_certified_eval_heap",
+    "scope": "Original initialized READ derives initial heap/atomic properties. The same explicit source certificate then derives the post-heap and finite result representation; complete machine correctness remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.parsed_certified_eval_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_eval_correctness_with_heap",
+    "title": "Actual WASM Eval execution with derived source heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.certified_eval_correctness_with_heap",
+    "scope": "Combines existing actual-WASM execution with derived source heap validity, saved prefix and finite result. The source certificate, initial heap/environment and physical/resource inputs remain explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapCorrectness SectorLisp.WasmBridge.RepairedReader.certified_eval_correctness_with_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_evlis_correctness_with_heap",
+    "title": "Actual WASM Evlis execution with derived source heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.certified_evlis_correctness_with_heap",
+    "scope": "Combines existing actual-WASM execution with derived source heap validity, saved prefix and finite result. The source certificate, initial heap/environment and physical/resource inputs remain explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapCorrectness SectorLisp.WasmBridge.RepairedReader.certified_evlis_correctness_with_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_evcon_correctness_with_heap",
+    "title": "Actual WASM Evcon execution with derived source heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.certified_evcon_correctness_with_heap",
+    "scope": "Combines existing actual-WASM execution with derived source heap validity, saved prefix and finite result. The source certificate, initial heap/environment and physical/resource inputs remain explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapCorrectness SectorLisp.WasmBridge.RepairedReader.certified_evcon_correctness_with_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-certified_apply_correctness_with_heap",
+    "title": "Actual WASM Apply execution with derived source heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCertifiedHeapCorrectness",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.certified_apply_correctness_with_heap",
+    "scope": "Combines existing actual-WASM execution with derived source heap validity, saved prefix and finite result. The source certificate, initial heap/environment and physical/resource inputs remain explicit.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCertifiedHeapCorrectness SectorLisp.WasmBridge.RepairedReader.certified_apply_correctness_with_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-application_certificate_from_initial_heap",
+    "title": "Ordinary application certificate from initial heap and source children",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedApplicationHeapCertificate",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.CanonicalGc.application_certificate_from_initial_heap",
+    "scope": "Two child source certificates and initial heap/environment properties derive post-Apply freshness, ordering, frontier growth and the finite result tree. Only scalar copying space remains after the tree is derived; child-certificate existence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplicationHeapCertificate SectorLisp.WasmBridge.RepairedReader.CanonicalGc.application_certificate_from_initial_heap",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-parsed_application_certificate",
+    "title": "Parsed ordinary application certificate from source children",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedApplicationHeapCertificate",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.CanonicalGc.parsed_application_certificate",
+    "scope": "Two child source certificates and initial heap/environment properties derive post-Apply freshness, ordering, frontier growth and the finite result tree. Only scalar copying space remains after the tree is derived; child-certificate existence remains open.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplicationHeapCertificate SectorLisp.WasmBridge.RepairedReader.CanonicalGc.parsed_application_certificate",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-car_first_eval_original",
+    "title": "Every finite car-first Eval refines original source semantics",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCarFirstSource",
+    "declaration": "SectorLisp.WasmBridge.car_first_eval_original",
+    "scope": "All eighteen source constructors preserve exact final states, pointers and ordered I/O. No source certificate is required. Inclusion in the original mixed-order relation does not identify its other possible allocation orders.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCarFirstSource SectorLisp.WasmBridge.car_first_eval_original",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-car_first_eval_cost_exists",
+    "title": "Every finite car-first Eval has original cost annotations",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCarFirstSource",
+    "declaration": "SectorLisp.WasmBridge.car_first_eval_cost_exists",
+    "scope": "Derives an original source-only tick annotation without a certified cost tree or resource premise. Named/certified annotation completeness and actual-WASM execution remain separate.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCarFirstSource SectorLisp.WasmBridge.car_first_eval_cost_exists",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-car_first_evlis_original",
+    "title": "Every finite car-first Evlis refines original source semantics",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCarFirstSource",
+    "declaration": "SectorLisp.WasmBridge.car_first_evlis_original",
+    "scope": "All eighteen source constructors preserve exact final states, pointers and ordered I/O. No source certificate is required. Inclusion in the original mixed-order relation does not identify its other possible allocation orders.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCarFirstSource SectorLisp.WasmBridge.car_first_evlis_original",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-car_first_evlis_cost_exists",
+    "title": "Every finite car-first Evlis has original cost annotations",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCarFirstSource",
+    "declaration": "SectorLisp.WasmBridge.car_first_evlis_cost_exists",
+    "scope": "Derives an original source-only tick annotation without a certified cost tree or resource premise. Named/certified annotation completeness and actual-WASM execution remain separate.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCarFirstSource SectorLisp.WasmBridge.car_first_evlis_cost_exists",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-car_first_evcon_original",
+    "title": "Every finite car-first Evcon refines original source semantics",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCarFirstSource",
+    "declaration": "SectorLisp.WasmBridge.car_first_evcon_original",
+    "scope": "All eighteen source constructors preserve exact final states, pointers and ordered I/O. No source certificate is required. Inclusion in the original mixed-order relation does not identify its other possible allocation orders.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCarFirstSource SectorLisp.WasmBridge.car_first_evcon_original",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-car_first_evcon_cost_exists",
+    "title": "Every finite car-first Evcon has original cost annotations",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCarFirstSource",
+    "declaration": "SectorLisp.WasmBridge.car_first_evcon_cost_exists",
+    "scope": "Derives an original source-only tick annotation without a certified cost tree or resource premise. Named/certified annotation completeness and actual-WASM execution remain separate.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCarFirstSource SectorLisp.WasmBridge.car_first_evcon_cost_exists",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-car_first_apply_original",
+    "title": "Every finite car-first Apply refines original source semantics",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCarFirstSource",
+    "declaration": "SectorLisp.WasmBridge.car_first_apply_original",
+    "scope": "All eighteen source constructors preserve exact final states, pointers and ordered I/O. No source certificate is required. Inclusion in the original mixed-order relation does not identify its other possible allocation orders.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCarFirstSource SectorLisp.WasmBridge.car_first_apply_original",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-car_first_apply_cost_exists",
+    "title": "Every finite car-first Apply has original cost annotations",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCarFirstSource",
+    "declaration": "SectorLisp.WasmBridge.car_first_apply_cost_exists",
+    "scope": "Derives an original source-only tick annotation without a certified cost tree or resource premise. Named/certified annotation completeness and actual-WASM execution remain separate.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCarFirstSource SectorLisp.WasmBridge.car_first_apply_cost_exists",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-named_read_exists",
+    "title": "Finite original READ constructs its named cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveCertificateExistence",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.named_read_exists",
+    "scope": "Actual finite original READ and the existing metadata boundary construct the exact before/after named cost; no annotated primitive or source certificate is an input.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveCertificateExistence SectorLisp.WasmBridge.RepairedReader.SourceHeap.named_read_exists",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-named_print_exists",
+    "title": "Finite original PRINT constructs its named cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveCertificateExistence",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.named_print_exists",
+    "scope": "Actual finite typed PRINT and its existing spelling metadata construct the exact named cost and raw result; no annotated primitive or source certificate is an input.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveCertificateExistence SectorLisp.WasmBridge.RepairedReader.SourceHeap.named_print_exists",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-read_certificate_exists",
+    "title": "Original READ constructs a primitive Apply certificate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveCertificateExistence",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_certificate_exists",
+    "scope": "Finite original READ, the actual argument load, existing metadata and scalar final heap/name capacities construct the primitive certificate; no named cost or certified child is supplied.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveCertificateExistence SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_certificate_exists",
+    "group": "WASM heap and source refinement"
+  },
+  {
+    "key": "heap-print_certificate_exists",
+    "title": "Original PRINT constructs a primitive Apply certificate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrimitiveCertificateExistence",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.print_certificate_exists",
+    "scope": "Finite typed original PRINT, actual argument load, existing spelling metadata and initial heap/name/frontier bounds construct the primitive certificate. Post-heap capacity follows from the exact source frame.",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrimitiveCertificateExistence SectorLisp.WasmBridge.RepairedReader.SourceHeap.print_certificate_exists",
+    "group": "WASM heap and source refinement"
   }
 ]
