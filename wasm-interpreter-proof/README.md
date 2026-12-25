@@ -1,6 +1,6 @@
 # Sector Lisp Wasm interpreter proof
 
-Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization now supply READ/Eval machine state and initialized Eval22 NIL execution. Full source memory/name representation, higher mutual evaluator/collector/printer profiles, separate browser warm-up, original-scope source certificate/metadata/GC obligations and the final interpreter theorem remain open. Earlier sections record milestones; later sections supersede their earlier open duties. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/initialized-runtime-support-proof.json).
+Current status: whole shipped-binary decoding, validation and canonical-import instantiation are proved. Actual allocated closures/indices/globals and deterministic data initialization supply READ/Eval machine state. The same initialized memory now supplies all twelve builtin names and pointer-table entries, initial ReadMemory and ASCII initial-name lookup compatibility with the original records plus LAMBDA. Initial source atomic fields, every-node source metadata, higher mutual evaluator/collector/printer profiles, separate browser warm-up and original-scope source certificate/GC obligations still prevent the final interpreter theorem. Complete interpreter correctness is not established. See [the current progress tree](../progtree/interpreter-wasm.md) and [verification receipt](evidence/initial-memory-support-proof.json).
 
 
 Current shipped interpreter: **4,604 bytes**, SHA-256 `0679bf231e798fba0bb2591eba604b67e5d989f0db18e7bb56733f90c9574d52`. `EvconRepairBinary.lean` represents these bytes and kernel-connects33 function/declaration windows. `Binary.lean` and the historical milestones below retain the earlier4,612byte module; its bytes are preserved at `evidence/legacy-interpreter-4612.wasm`. The source-incompatible Evcon require15 was removed; no other function body or memory/data/table declaration changed.
@@ -568,3 +568,13 @@ Root integration: 2,571 jobs / 1,495 owned theorem axiom audits; 109 new audits,
 Actual builtin spellings/pointer table, original31/runtime12/source atomic-map/metadata correspondence, higher mutual evaluator/collector/printer profiles, separate browser configuration/warm-up/restoration, original-scope source certificates/mixed-GC refinement and final finite initialized interpreter correctness remain open. Complete interpreter correctness is *not established*.
 
 Root integration: 2,579 jobs / 1,522 owned declaration axiom audits; 26 new theorem audits and one runtime-constructor audit, standard axioms only, no sorryAx. Original104 source pins and shipped bytes are unchanged. [Receipt](evidence/initialized-runtime-support-proof.json).
+
+## Actual initialized memory and builtin names
+
+`InitialData` constructs the actual sparse one-page memory, applies the 478-byte names segment at zero and the 48-byte pointer table at 32768, and proves the empty segment at 65536 is inert. `store_memory` identifies this memory with the existing deterministic `InitializedStore.store`; `byte_view` proves every initialized byte without evaluating a full zero-page list.
+
+`InitialBuiltins` derives all twelve names/NULs and all four-byte little-endian pointer entries, then supplies `ReadMemory` and the actual READ entry state from that same store. The original 471-byte prefix and all thirty-one original spellings are preserved. Initial first-match lookup on ASCII tokens agrees with the original records plus appended LAMBDA; the browser host restricts source and READ input to ASCII. This lookup result is separate from every-node source metadata and atomic-field representation.
+
+The initial source atomic map, every-node metadata/certificates, native36/browser warm-up, higher shared mutual profiles, mixed-GC refinement and the final finite initialized interpreter theorem remain open. Complete interpreter correctness is **not established**.
+
+Verification uses the existing pinned Iris-Wasm model and Lean 4.36.0 on remote host. Interactive edits use one private Lean language server; the final root is compiled separately. [Source-bound build and axiom receipt](evidence/initial-memory-support-proof.json). Work aided by Muse Spark and Codex.
