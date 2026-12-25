@@ -409,3 +409,6 @@ import SectorLispWasm.RepairedReadAtomWidth
 import SectorLispWasm.RepairedRecordAtomWidth
 import SectorLispWasm.RepairedRecordBindingWidth
 import SectorLispWasm.RepairedRecordEvalAtomWidth
+import SectorLispWasm.RepairedMixedGcHeapInvariant
+import SectorLispWasm.RepairedRecordMixedEvalHeapInvariant
+import SectorLispWasm.RepairedRecordMixedParsedInvariant

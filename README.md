@@ -73,7 +73,7 @@ Complete current READ now derives every atom-region byte from the original order
 
 ## Verify the claims
 
-[audit.md](audit.md) lists all **302 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
+[audit.md](audit.md) lists all **309 proof and specification entry checks**, grouped to match the sections above, with exact source links, assumptions and `lean` one-liners. Every listed command was rechecked on remote host with the pinned project toolchain. Specification definitions and partial proofs are labeled explicitly; the unfinished correctness claims remain open.
 
 Historical evidence and the original Git history are preserved in the [verification archive](docs/verification-archive.md). Generated evidence is ignored and excluded from the cleaned Git history; proof sources, runtime artifacts and exact dependency pins remain in the repository.
 
@@ -86,3 +86,5 @@ The original 8086 keyboard proof constructs the actual firmware execution and AB
 The slim native regression suite passed all 256 differential checks and its layout/capacity boundary tests on remote host (Lean 4.35.0-rc3). Its tested compiler/runtime and test sources are unchanged by these proof-only updates. These tests are separate from the Lean correctness claims above.
 
 Atom payload widths are now derived through actual initialized READ, all 18 existing named Eval/Evlis/Evcon/Apply constructors, Pairlis, PRINT and both mixed-order GC branches. The final finite name-space bound and existing initial width/table conditions remain explicit; initialized READ supplies those initial conditions for Eval(root, NIL). [Check every new entry](audit.md#wasm-derived-atom-widths-through-read-and-all18-eval). This source invariant does not establish full source annotation or machine-certificate existence, raw field/failure coverage or complete interpreter correctness.
+
+The original mixed-order source Eval/Evlis/Evcon/Apply now derive valid heaps, live results and preserved initial identities through all 18 constructors with corrected READ. Actual initialized READ and named Eval(root, NIL) also derive atom widths and a finite represented result tree. [Check these source invariants](audit.md#wasm-original-mixed-order-source-heap-invariants). The existing exact named source derivation and final finite name-space bound remain explicit; this is not whole-scope source annotation/certificate existence or completed machine correctness.
