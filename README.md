@@ -21,7 +21,7 @@
 1. ✅ **Our Sector Lisp → 8086 compiler, [written in Lean](sLispCompiler), verified in Lean.** ([progtree](progtree/compiler-8086.md))
 
    - ✅ **Tests.** Passed [comparisons against original Sector Lisp](sLispCompiler/FullTests.lean) and [Unicorn checks](sLispCompiler/scripts/emulator-check.py); [rerun instructions](sLispCompiler/docs/emulator-validation.md#commands-and-execution-flow).
-   - ✅ **Compiler correctness, assuming successful compilation.** [`eventBiosCompleteValueCorrect`](sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean#L46).
+   - ✅ **Compiler correctness, assuming successful compilation.** [`compiler_correct`](sLispCompiler/SlispCompiler/Correctness/CompilerCorrect.lean#L175).
    - 🚧 **Proof that every supported program within capacity limits compiles successfully.**
 
 2. ✅ **Our Sector Lisp → WebAssembly compiler, [written in Lean](sLispCompiler/SlispCompiler/Wasm).** ([progtree](progtree/compiler-wasm.md))
