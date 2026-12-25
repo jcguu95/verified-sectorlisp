@@ -1032,3 +1032,104 @@ These are established partial results for the corrected source interface and the
   ```sh
   lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardRestoreSiKernelCheck SectorLisp.X86.FirmwareKeyboardRestoreSi.restore_si_actual
   ```
+
+
+## Corrected initialized state and source heap GC
+
+These entries derive actual initialized record coherence or complete corrected source heap properties and concrete original firmware suffix steps. Source GC certificates retain their explicit mark/capacity bounds. This does not finish the complete mutual machine proof or original firmware availability.
+
+- **record_initial_state** — [`SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.record_initial_state`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordInitialized.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordInitialized SectorLisp.WasmBridge.RepairedReader.InitializedEvaluator.record_initial_state
+  ```
+
+- **record_atomic_atoms** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_atomic_atoms`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordHeapInvariant.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.record_atomic_atoms
+  ```
+
+- **primitive_record_read_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.primitive_record_read_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordHeapInvariant.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.primitive_record_read_heap
+  ```
+
+- **eval_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.eval_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvalHeapInvariant.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.eval_heap
+  ```
+
+- **evlis_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.evlis_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvalHeapInvariant.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.evlis_heap
+  ```
+
+- **evcon_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.evcon_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvalHeapInvariant.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.evcon_heap
+  ```
+
+- **apply_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.apply_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordEvalHeapInvariant.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordEvalHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.apply_heap
+  ```
+
+- **parsed_evaluator_invariants** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_evaluator_invariants`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedEvalHeap.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_evaluator_invariants
+  ```
+
+- **parsed_eval_heap** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_heap`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedEvalHeap.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_heap
+  ```
+
+- **parsed_eval_gc_exists** — [`SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_gc_exists`](wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedEvalHeap.lean). Initialized atom-valued record representation or source heap/GC properties; finite source/resource premises remain explicit. Complete mutual WASM correctness and raw-field/failure scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedEvalHeap SectorLisp.WasmBridge.RepairedReader.SourceHeap.RecordHeap.parsed_eval_gc_exists
+  ```
+
+
+
+## Original keyboard return and exit
+
+These entries derive actual initialized record coherence or complete corrected source heap properties and concrete original firmware suffix steps. Source GC certificates retain their explicit mark/capacity bounds. This does not finish the complete mutual machine proof or original firmware availability.
+
+- **return_memory** — [`SectorLisp.X86.FirmwareKeyboardReturnWord.return_memory`](SectorLisp/X86/KeyboardReturnWordKernelCheck.lean). Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardReturnWordKernelCheck SectorLisp.X86.FirmwareKeyboardReturnWord.return_memory
+  ```
+
+- **return_words** — [`SectorLisp.X86.FirmwareKeyboardReturnWord.return_words`](SectorLisp/X86/KeyboardReturnWordKernelCheck.lean). Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardReturnWordKernelCheck SectorLisp.X86.FirmwareKeyboardReturnWord.return_words
+  ```
+
+- **push_restore_actual** — [`SectorLisp.X86.FirmwareKeyboardReturnWord.push_restore_actual`](SectorLisp/X86/KeyboardReturnWordKernelCheck.lean). Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardReturnWordKernelCheck SectorLisp.X86.FirmwareKeyboardReturnWord.push_restore_actual
+  ```
+
+- **exit_frame** — [`SectorLisp.X86.FirmwareKeyboardExit.exit_frame`](SectorLisp/X86/KeyboardExitKernelCheck.lean). Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardExitKernelCheck SectorLisp.X86.FirmwareKeyboardExit.exit_frame
+  ```
+
+- **exit_actual** — [`SectorLisp.X86.FirmwareKeyboardExit.exit_actual`](SectorLisp/X86/KeyboardExitKernelCheck.lean). Actual decoded handler steps and RAM/stack facts; complete keyboard service, ABI and availability remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.KeyboardExitKernelCheck SectorLisp.X86.FirmwareKeyboardExit.exit_actual
+  ```
