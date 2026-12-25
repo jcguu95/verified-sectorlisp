@@ -23,9 +23,12 @@ These completed results concern finite carried-source execution with explicit ro
 - [x] Prove that a real pending abort4 has no Core step or normal host resumption, and that every continuation is empty — [HostFailure](../wasm-interpreter-proof/SectorLispWasm/HostFailure.lean).
 - [x] Execute the decoded zero-condition require5 body and complete native call to abort4, retaining reason/detail and proving terminal behavior — [RequireFailure](../wasm-interpreter-proof/SectorLispWasm/RequireFailure.lean). [Verify both failure-path groups](../audit.md#wasm-abort-and-failed-require-execution).
 
+- [x] Execute zero-fuel tick6 and full Eval22 before dispatch, preserving the complete store/caller/world; derive Eval22 failure from the actual restored initialized store — [TickFailure](../wasm-interpreter-proof/SectorLispWasm/TickFailure.lean) and [EntryFuelFailure.initialized_eval_zero_fuel](../wasm-interpreter-proof/SectorLispWasm/EntryFuelFailure.lean).
+- [x] Execute invalid raw-pointer decoder8 rejection to abort4 with exact code6/raw-word detail — [DecodeFailure](../wasm-interpreter-proof/SectorLispWasm/DecodeFailure.lean). [Verify all new failure entries](../audit.md#wasm-zero-fuel-and-invalid-pointer-execution).
+
 ## Remaining full-scope requirements
 
-- [ ] Connect every interpreter failure trigger to actual execution: fuel exhaustion, heap/atom limits, memory-growth failure and invalid pointer/field guards. The require/abort foundation above does not establish all callers.
+- [ ] Connect every interpreter failure trigger to actual execution: fuel exhaustion at later recursive calls, heap/atom limits, memory-growth failure and remaining address/field guards. Zero-fuel native entry and decoder rejection above cover their specific callers.
 - [ ] Model exact failed host observations. Output/event limit exceptions append to their arrays before throwing; event mutations can also precede failure. The current BrowserRun models normal replies and terminal abort boundaries.
 - [ ] Complete raw-field behavior and correspondence to the intended original Sector Lisp specification, including corrected READ field updates, raw PRINT words, older existential metadata and allowed mixed-GC outcomes. The carried-source theorem does not assert equality with arbitrary older witnesses or large-heap pointer aliases.
 - [ ] Assemble and verify the final theorem for that full specification and failure scope, retaining the current binary, initialization, all18 execution, complete state and ordered observations. Complete interpreter correctness remains open until these requirements are discharged.
