@@ -420,3 +420,4 @@ import SectorLispWasm.RepairedRecordHeapGrowth
 import SectorLispWasm.RepairedRecordCallHeapGrowth
 import SectorLispWasm.RepairedRecordGcCertificate
 import SectorLispWasm.RepairedRecordCallBudgets
+import SectorLispWasm.RepairedPrintCanonicalSource
