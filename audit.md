@@ -3168,3 +3168,116 @@ Complete interpreter success-and-failure correctness and original raw-field/meta
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedNameFuelFailure SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure
   ```
+
+### Original 8086 readable Eval entry
+
+- **object_zero_fuel_failure** — [`SectorLisp.WasmBridge.object_zero_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ObjectFuelFailure.lean). Whole object34 fuel-zero failure before branch selection; initial store/caller/world preserved, no pointer restriction.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectFuelFailure SectorLisp.WasmBridge.object_zero_fuel_failure
+  ```
+
+- **object_atom_recursive_fuel_failure** — [`SectorLisp.WasmBridge.object_atom_recursive_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ObjectFuelFailure.lean). Whole object34 reaches recursive name33 fuel exhaustion after its actual tick/hit; initial finite name, memory and host bounds, no child execution premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectFuelFailure SectorLisp.WasmBridge.object_atom_recursive_fuel_failure
+  ```
+
+- **initialized_builtin_object_fuel_failure** — [`SectorLisp.WasmBridge.initialized_builtin_object_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/InitializedObjectFuelFailure.lean). Derive full object34 fuel exhaustion for all twelve restored initialized builtin names; exact output prefix and exhausted store.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedObjectFuelFailure SectorLisp.WasmBridge.initialized_builtin_object_fuel_failure
+  ```
+
+- **object_atom_fuel_failure** — [`SectorLisp.WasmBridge.object_atom_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ObjectAtomFuelFailure.lean). Unify fuel-zero and later recursive name failure for the complete object34 atom branch, with their distinct observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectAtomFuelFailure SectorLisp.WasmBridge.object_atom_fuel_failure
+  ```
+
+- **list_head_atom_fuel_failure** — [`SectorLisp.WasmBridge.list_head_atom_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ListHeadFuelFailure.lean). Actual list head emits its marker and then executes full object34/name33 fuel failure; previous observations survive the suspended save/tail suffix.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListHeadFuelFailure SectorLisp.WasmBridge.list_head_atom_fuel_failure
+  ```
+
+- **list_native_atom_head_fuel_failure** — [`SectorLisp.WasmBridge.list_native_atom_head_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ListNativeFuelFailure.lean). Whole list35 tick and actual CAR/CDR reads precede atomic head/name failure; arbitrary tail retained without assuming a child run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListNativeFuelFailure SectorLisp.WasmBridge.list_native_atom_head_fuel_failure
+  ```
+
+- **object_cell_atom_head_fuel_failure** — [`SectorLisp.WasmBridge.object_cell_atom_head_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ObjectCellFuelFailure.lean). Whole object34 cell path constructs list35/atomic-head/name33 fuel exhaustion for fuel greater than one, preserving both outer ticks, marker/name observations and suspended callers.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellFuelFailure SectorLisp.WasmBridge.object_cell_atom_head_fuel_failure
+  ```
+
+- **clean_execution_iff_original_contract** — [`SectorLisp.X86.OriginalInterpreter.clean_execution_iff_original_contract`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean). Readable original Eval result grouping is equivalent to the complete existing conclusion; no result guarantee is discarded.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEvalCorrect SectorLisp.X86.OriginalInterpreter.clean_execution_iff_original_contract
+  ```
+
+- **original_interpreter_eval_correct** — [`SectorLisp.X86.OriginalInterpreter.original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean). Readable original Eval entry derives the complete machine/result/state/ordered-I/O guarantee from definitionally unchanged source-resource, entry, valid-data and keyboard/IRET-only PRINT contracts; not an assumption-inhabitability theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEvalCorrect SectorLisp.X86.OriginalInterpreter.original_interpreter_eval_correct
+  ```
+
+
+### WASM recursive object and list fuel failure
+
+- **object_zero_fuel_failure** — [`SectorLisp.WasmBridge.object_zero_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ObjectFuelFailure.lean). Whole object34 fuel-zero failure before branch selection; initial store/caller/world preserved, no pointer restriction.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectFuelFailure SectorLisp.WasmBridge.object_zero_fuel_failure
+  ```
+
+- **object_atom_recursive_fuel_failure** — [`SectorLisp.WasmBridge.object_atom_recursive_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ObjectFuelFailure.lean). Whole object34 reaches recursive name33 fuel exhaustion after its actual tick/hit; initial finite name, memory and host bounds, no child execution premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectFuelFailure SectorLisp.WasmBridge.object_atom_recursive_fuel_failure
+  ```
+
+- **initialized_builtin_object_fuel_failure** — [`SectorLisp.WasmBridge.initialized_builtin_object_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/InitializedObjectFuelFailure.lean). Derive full object34 fuel exhaustion for all twelve restored initialized builtin names; exact output prefix and exhausted store.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedObjectFuelFailure SectorLisp.WasmBridge.initialized_builtin_object_fuel_failure
+  ```
+
+- **object_atom_fuel_failure** — [`SectorLisp.WasmBridge.object_atom_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ObjectAtomFuelFailure.lean). Unify fuel-zero and later recursive name failure for the complete object34 atom branch, with their distinct observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectAtomFuelFailure SectorLisp.WasmBridge.object_atom_fuel_failure
+  ```
+
+- **list_head_atom_fuel_failure** — [`SectorLisp.WasmBridge.list_head_atom_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ListHeadFuelFailure.lean). Actual list head emits its marker and then executes full object34/name33 fuel failure; previous observations survive the suspended save/tail suffix.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListHeadFuelFailure SectorLisp.WasmBridge.list_head_atom_fuel_failure
+  ```
+
+- **list_native_atom_head_fuel_failure** — [`SectorLisp.WasmBridge.list_native_atom_head_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ListNativeFuelFailure.lean). Whole list35 tick and actual CAR/CDR reads precede atomic head/name failure; arbitrary tail retained without assuming a child run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListNativeFuelFailure SectorLisp.WasmBridge.list_native_atom_head_fuel_failure
+  ```
+
+- **object_cell_atom_head_fuel_failure** — [`SectorLisp.WasmBridge.object_cell_atom_head_fuel_failure`](wasm-interpreter-proof/SectorLispWasm/ObjectCellFuelFailure.lean). Whole object34 cell path constructs list35/atomic-head/name33 fuel exhaustion for fuel greater than one, preserving both outer ticks, marker/name observations and suspended callers.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellFuelFailure SectorLisp.WasmBridge.object_cell_atom_head_fuel_failure
+  ```
+
+- **clean_execution_iff_original_contract** — [`SectorLisp.X86.OriginalInterpreter.clean_execution_iff_original_contract`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean). Readable original Eval result grouping is equivalent to the complete existing conclusion; no result guarantee is discarded.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEvalCorrect SectorLisp.X86.OriginalInterpreter.clean_execution_iff_original_contract
+  ```
+
+- **original_interpreter_eval_correct** — [`SectorLisp.X86.OriginalInterpreter.original_interpreter_eval_correct`](SectorLisp/X86/OriginalInterpreterEvalCorrect.lean). Readable original Eval entry derives the complete machine/result/state/ordered-I/O guarantee from definitionally unchanged source-resource, entry, valid-data and keyboard/IRET-only PRINT contracts; not an assumption-inhabitability theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEvalCorrect SectorLisp.X86.OriginalInterpreter.original_interpreter_eval_correct
+  ```

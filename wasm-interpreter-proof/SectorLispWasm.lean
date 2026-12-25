@@ -437,3 +437,7 @@ import SectorLispWasm.InitializedEmitFailure
 import SectorLispWasm.InitializedPutFailure
 import SectorLispWasm.HostMutationsMemorySafety
 import SectorLispWasm.InitializedNameFuelFailure
+
+import SectorLispWasm.InitializedObjectFuelFailure
+import SectorLispWasm.ObjectAtomFuelFailure
+import SectorLispWasm.ObjectCellFuelFailure
