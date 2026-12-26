@@ -1,6 +1,6 @@
 # WebAssembly machine and runtime semantics
 
-This tree records the current machine/runtime connection. [The interpreter tree](interpreter-wasm.md) tracks source correctness and its remaining scope. The [previous detailed machine tree](https://github.com/jcguu95/verified-sectorlisp/blob/e59f79dfde43c126442a4d0218595ab32cd8c8f7/progtree/wasm-semantics.md) remains in Git history; its repeated older unchecked milestones are superseded by the proof sources below.
+This tree records the current machine/runtime connection. [The interpreter tree](interpreter-wasm.md) tracks source correctness and its remaining scope. The [previous detailed machine tree](https://github.com/jcguu95/verified-sectorlisp/blob/2a881e700e2ef7467e366a3f87cfd269e613d0f9/progtree/wasm-semantics.md) remains in Git history; its repeated older unchecked milestones are superseded by the proof sources below.
 
 ## Completed current-module connection
 

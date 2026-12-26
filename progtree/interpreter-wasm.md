@@ -1,6 +1,6 @@
 # Our Sector Lisp interpreter, written in WebAssembly
 
-This tree records the current proof status. Each completed item links to its proof source; [audit.md](../audit.md) supplies the checked `lean` commands. Earlier versions accumulated repeated and superseded unchecked milestones. The [previous detailed tree](https://github.com/jcguu95/verified-sectorlisp/blob/e59f79dfde43c126442a4d0218595ab32cd8c8f7/progtree/interpreter-wasm.md) remains in Git history.
+This tree records the current proof status. Each completed item links to its proof source; [audit.md](../audit.md) supplies the checked `lean` commands. Earlier versions accumulated repeated and superseded unchecked milestones. The [previous detailed tree](https://github.com/jcguu95/verified-sectorlisp/blob/2a881e700e2ef7467e366a3f87cfd269e613d0f9/progtree/interpreter-wasm.md) remains in Git history.
 
 ## Completed finite successful-execution proof
 
