@@ -4,6 +4,18 @@ The groups below correspond directly to the Semantics and Implementations items 
 
 Specification definitions are labeled as such. Finite tests, a working implementation, examples, browser checks and Pages deployment are not Lean correctness theorems. The unfinished WASM compiler, Lean interpreter, limited SourceEval and complete WASM interpreter correctness claims have no established final theorem to list.
 
+### Current README theorem entries
+
+These are the three theorem entries linked directly from the main README. Run them from the repository root with the committed Lean toolchain:
+
+```sh
+lean --run scripts/CheckProof.lean sLispCompiler SlispCompiler.Correctness.CompilerCorrect SlispCompiler.Correctness.ReadableCompiler.compiler_correct
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterEvalCorrect SectorLisp.X86.OriginalInterpreter.original_interpreter_eval_correct
+lean --run scripts/CheckProof.lean root SectorLisp.X86.OriginalInterpreterGcCorrect SectorLisp.X86.OriginalInterpreter.original_interpreter_gc_correct
+```
+
+The older entries below document additional scoped contracts and historical development.
+
 ### Lisp specification
 
 - **Original Lisp evaluation relation** — [`SectorLisp.AssemblyLisp.CarFirst.Eval`](SectorLisp/AssemblyCarFirstEval.lean). Formal specification definition; this is not an executable-interpreter correctness claim.

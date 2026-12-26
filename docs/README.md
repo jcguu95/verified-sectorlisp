@@ -14,4 +14,3 @@ The other documents in this directory record intermediate designs, proof develop
 - Evaluator work: [design](evaluator-semantics-design.md), [proof blocks](general-evaluator-proof-blocks.md), and [resource reasoning](evaluator-resources.md).
 - Garbage collection: [recursive GC](recursive-gc.md), [machine GC](gc-recursive-machine.md), and [Lisp boundary](gc-machine-lisp-boundary.md).
 - 8086 work: [architecture plan](general8086-architecture-plan.md), [source review](current-used8086-source-review.md), and progress snapshots [r2140](general8086-current-progress-r2140.md), [r2167](general8086-current-progress-r2167.md), [r2170](general8086-current-progress-r2170.md).
-- Earlier development setup: [Lean server](lean-server.md) and [interactive remote host proving](interactive-remote-proving.md).

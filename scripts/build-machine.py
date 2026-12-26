@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the fixed 8086 bytes on remote host; no Lean invocation or model verification."""
+"""Build the fixed 8086 bytes with existing GNU binutils; no Lean invocation or model verification."""
 import hashlib
 import json
 import os
@@ -9,7 +9,11 @@ import subprocess
 import tarfile
 from pathlib import Path
 
-assert platform.system() == 'Linux' and 'CO1_LEAN_LANE' in os.environ, 'remote host compute only'
+if platform.system() != 'Linux' or platform.machine() not in ('x86_64', 'AMD64'):
+    raise SystemExit('This builder requires Linux on x86-64 with the existing GNU binutils')
+for tool in ('as', 'ld', 'objcopy', 'objdump', 'nm'):
+    if not (Path('/usr/bin') / tool).is_file():
+        raise SystemExit('Required existing GNU binutils tool is missing: ' + tool)
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 def sha(path):

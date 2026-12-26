@@ -1,9 +1,24 @@
 #!/bin/sh
 set -eu
-sysroot=/path/to/verification
+case "$(uname -s):$(uname -m)" in
+  Linux:x86_64|Linux:amd64) ;;
+  *) printf '%s\n' 'This launcher requires the pinned Linux x86-64 runtime.' >&2; exit 78 ;;
+esac
+: "${SECTORLISP_LEAN_RUNTIME:?Set SECTORLISP_LEAN_RUNTIME to an existing pinned Lean 4.35.0-rc3 runtime}"
+sysroot=$SECTORLISP_LEAN_RUNTIME
+case "$sysroot" in
+  /*) ;;
+  *) printf '%s\n' 'SECTORLISP_LEAN_RUNTIME must be an absolute path.' >&2; exit 78 ;;
+esac
 unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT LD_LIBRARY_PATH
 export LEAN_SYSROOT="$sysroot"
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+expected_toolchain=leanprover/lean4:v4.35.0-rc3
+actual_toolchain=$(cat "$project_dir/lean-toolchain")
+if [ "$actual_toolchain" != "$expected_toolchain" ]; then
+  printf '%s\n' 'Project toolchain does not match the pinned Lean 4.35.0-rc3 runtime.' >&2
+  exit 78
+fi
 export LEAN_PATH="$project_dir/.lake/build/lib/lean:$project_dir:$sysroot/lib/lean"
 printf '%s  %s\n' bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38 "$sysroot/bin/lean" | sha256sum -c - >&2
 if [ -f "$project_dir/verification/source-pins.sha256" ]; then

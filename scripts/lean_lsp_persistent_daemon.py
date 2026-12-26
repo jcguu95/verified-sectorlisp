@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Persistent file-spool Lean LSP daemon. Run ONLY on the verified remote host runtime.
+"""Persistent file-spool Lean LSP daemon using the pinned Linux runtime.
 
 commands/1.json, commands/2.json, ... are consumed exactly once. Operations:
 open/change/snapshot/goal/diagnostics/close/ping/request/finish. Open/change use
@@ -131,17 +131,22 @@ def main():
     parser.add_argument("--project", required=True)
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--agent", required=True)
-    parser.add_argument("--sysroot", default="/path/to/verification")
     parser.add_argument("--idle-hours", type=float, default=12.0)
     parser.add_argument("--request-timeout", type=float, default=120.0)
     args = parser.parse_args()
     if sys.platform != "linux":
-        raise RuntimeError("This daemon is remote host/Linux-only; local Lean compute is prohibited")
+        raise RuntimeError("This daemon requires the pinned Linux runtime")
     if args.idle_hours < 12 or args.request_timeout <= 0:
         raise ValueError("Use at least 12 idle hours and a positive request timeout")
     project = Path(args.project).resolve()
     workspace = Path(args.workspace).resolve()
-    sysroot = Path(args.sysroot).resolve()
+    runtime_path = os.environ.get("SECTORLISP_LEAN_RUNTIME")
+    if not runtime_path:
+        raise RuntimeError("Set SECTORLISP_LEAN_RUNTIME to an existing pinned Lean 4.35.0-rc3 runtime")
+    sysroot = Path(runtime_path)
+    if not sysroot.is_absolute():
+        raise RuntimeError("SECTORLISP_LEAN_RUNTIME must be an absolute path")
+    sysroot = sysroot.resolve()
     lean = sysroot / "bin/lean"
     if digest(lean.read_bytes()) != RUNTIME_SHA:
         raise RuntimeError("Verified Lean runtime SHA mismatch")
