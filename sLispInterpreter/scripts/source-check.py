@@ -27,7 +27,7 @@ requests=root/'build/source-requests.json';requests.write_text(json.dumps(cases,
 directory=root/'build/source-results';shutil.rmtree(directory,ignore_errors=True)
 command(root/'scripts/lean','--run','SourceMain.lean','--batch',requests,directory)
 rows=[];coverage={};report_path=root/'build/source-interpreter-report.json'
-source_paths=['scripts/sync-run.py','SlispInterpreter.lean','SourceMain.lean','SourceTests.lean','SlispInterpreter/Core.lean',
+source_paths=['SlispInterpreter.lean','SourceMain.lean','SourceTests.lean','SlispInterpreter/Core.lean',
     'SlispInterpreter/Parser.lean','SlispInterpreter/API.lean','SlispInterpreter/Interactive.lean',
     'scripts/build.py','scripts/source-check.py','scripts/source-corpus.py',
     'scripts/source-fuzz.py','scripts/source-main-tests.py','scripts/native_oracle.py',

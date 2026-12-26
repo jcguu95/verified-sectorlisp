@@ -15,7 +15,7 @@ End-to-end proof source and its full import chain are included, using the exact 
   - [x] Native code and patched runtime execute legally.
   - [x] Preserve the specified Lisp result, GC behavior and ordered READ/PRINT observations.
   - [x] Include loader/BIOS interfaces and reach the agreed exit.
-  - [x] Retained final theorem: `eventBiosCompleteValueCorrect` in `FullImageEventBiosCompleteValueContract.lean`; retained successful Lean verification is recorded in the [project README](../README.md).
+  - [x] Retained final theorem: [`eventBiosCompleteValueCorrect`](../sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean#L46); its source contract and verification command are listed in [audit.md](../audit.md#8086-compiler-proof).
 - [x] Include the final theorem and exact source import chain.
   - [x] [FullImageEventBiosCompleteValueContract.lean](../sLispCompiler/SlispCompiler/Correctness/FullImageEventBiosCompleteValueContract.lean) contains `eventBiosCompleteValueCorrect` and its explicit source/resource/environment contract.
   - [x] The included Assembler, Compiler, FullCompiler and Machine definitions match the recovered proof variant; the prior public helper implementations differed.

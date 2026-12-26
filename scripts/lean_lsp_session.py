@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run a bounded Lean LSP interaction on remote host, as one detached compute job."""
+"""Run a bounded Lean LSP interaction with a pinned Linux runtime."""
 import hashlib
 import json
 import os
@@ -11,7 +11,14 @@ import time
 import sys
 
 root = Path(__file__).resolve().parents[1]
-sysroot = Path('/path/to/verification')
+if sys.platform != 'linux':
+    raise SystemExit('This interaction requires the pinned Linux runtime')
+runtime_path = os.environ.get('SECTORLISP_LEAN_RUNTIME')
+if not runtime_path:
+    raise SystemExit('Set SECTORLISP_LEAN_RUNTIME to an existing pinned Lean 4.35.0-rc3 runtime')
+sysroot = Path(runtime_path)
+if not sysroot.is_absolute():
+    raise SystemExit('SECTORLISP_LEAN_RUNTIME must be an absolute path')
 lean = sysroot / 'bin/lean'
 assert hashlib.sha256(lean.read_bytes()).hexdigest() == 'bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38'
 subprocess.run(['sha256sum', '-c', 'verification/source-and-imports.sha256'], cwd=root, check=True)

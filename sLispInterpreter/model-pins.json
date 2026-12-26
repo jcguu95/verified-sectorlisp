@@ -1,5 +1,5 @@
 {
-  "source": "/home/runner/projects/sector-lisp-prover",
+  "source": "historical source checkout",
   "source_head": "37acc78c821f4def82b423d14472bdb2001c7cca",
   "roots": [
     "SectorLisp.X86.RuntimeCore",
@@ -18,7 +18,7 @@
     "SectorLisp.X86.Memory": "872e07eb7c7a0cfb157d2374c0fcd0bde9e01da02500c30cf3f863a7b468dafb",
     "SectorLisp.X86.State": "b0b63d9d1e7eb19a63089383b8a3739588b23b6328165e708b7ed4c332e7cf2b",
     "SectorLisp.X86.ByteAlu": "26d1ad11d409f3ca61b912dc59aaee6e02c8ceacf56b5950a572245004b46b2e",
-    "SectorLisp.X86.Binary": "9bc635b7055ddc67a50e11879c192181d776be275c9ad3f75adb964ce3e72b53",
+    "SectorLisp.X86.Binary": "bd621706f04a123fe3b2628c5111e13d571d09e5c3c8159e5f8ead33cac8daa0",
     "SectorLisp.X86.RuntimeCode": "9036e5dfea12885c23327553ad83783b82bb2c8d2020f84cb585fac18d6e728b",
     "SectorLisp.X86.LoadedCode": "ee4d71eaffea2e31bf17ca4830782d370fc26c94d23d1463d9abbedeb1f20036",
     "SectorLisp.X86.LogicData": "9ed705d5861bc4ebd1cca3256ca7e725e593c94e9e4f1d1417d639ac05004f37",
