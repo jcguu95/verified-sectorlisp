@@ -1,10 +1,10 @@
 # Sector Lisp WebAssembly backend
 
-Status: remote host job `wasm-acceptance-01` succeeded. All 780 Lean-generated Wasm
-programs matched the sealed Lean interpreter snapshots and freshly executed
-original Sector Lisp. All 40 declared rule families and 32 additional unit/CLI
-checks passed. This is finite validation, not a formal correctness proof.
-The earlier runtime-only checks are recorded separately.
+Historical validation run `wasm-acceptance-01` succeeded. Its 780 Lean-generated
+Wasm programs matched the sealed Lean interpreter snapshots and independently
+executed original Sector Lisp. All 40 declared rule families and 32 additional
+unit/CLI checks passed in that run. This is finite validation, not a formal
+correctness proof. The earlier runtime-only checks are recorded separately.
 
 The backend reuses the existing case-sensitive source parser, PROGRAM lowering
 and materialization. It does not evaluate source while compiling. Every known
@@ -22,7 +22,7 @@ ordered keyboard/printing effects, reader cache and raw PRINT return values.
 The future proof interface compares language observations, not physical Wasm
 addresses or CPU registers. Contracts and rule/error inventories are in
 `SlispCompiler/Wasm/Contract.lean`. Full Wasm semantics/simulation and formal
-compiler correctness remain later work. All Lean compute stays on remote host.
+compiler correctness remain later work.
 
 The initial target uses integer operations, locals/globals, structured control,
 calls and a function table, linear memory, and explicit read/write/event/error
@@ -40,78 +40,65 @@ scope for a future Lean target semantics and simulation relation.
 
 ## Reproduce the compiler validation
 
-Use the prepared named remote host session with the exact Lean 4.35.0-rc3 Linux runtime
-and the genuine original Git ancestor `df2754825c17f6d3752f01e618cb147a98831be4`.
-The task-owned remote project is
-`/path/to/verification`.
-Commit package changes first, then use a **fresh** job ID:
+Run from the `sLispCompiler` package directory on Linux x86-64 with Python 3.9
+at `/usr/bin/python3.9`. Set `SECTORLISP_LEAN_RUNTIME` to the absolute directory
+of an existing `leanprover/lean4:v4.35.0-rc3` runtime. `scripts/wasm-lean` checks
+the package pin and runtime binary.
+
+Use the existing test inputs `build/wasm-reference.tar.gz`,
+`build/unicorn-linux.whl` and `build/wasmtime-Linux-x86_64/engine.whl`.
+The reference archive contains the sealed interpreter requests and snapshots;
+its recorded SHA-256 is
+`11866fa08ba1fcf341e4f9b3afca690997b13b6b789a5cc3143b46adcee4cccc`.
+The package runners check the pinned Unicorn 2.1.4 and Wasmtime 39.0.0 inputs.
+
+With those inputs and the runtime already present, run the actual package scripts:
 
 ```sh
-export SECTORLISP_REMOTE_SESSION=slispcompiler-01a25b89-restore-52348c6e445f23f7
-python3 scripts/wasm-sync-run.py wasm-acceptance-fresh
+: "${SECTORLISP_LEAN_RUNTIME:?Set the absolute directory of an existing Lean 4.35.0-rc3 runtime}"
+test -f build/wasm-reference.tar.gz
+test -f build/unicorn-linux.whl
+test -f build/wasmtime-Linux-x86_64/engine.whl
+/usr/bin/python3.9 scripts/wasm-build.py
+/usr/bin/python3.9 scripts/wasm-check.py
+/usr/bin/python3.9 scripts/wasm-unit-check.py
 ```
 
-The helper exports this package's exact Git tree with its canonical revision,
-transfers verified test inputs, and submits one detached remote host job:
+The build compiles `WasmMain.lean` and its import closure. The acceptance runner
+exports 780 programs, executes them in Wasmtime, and compares their source
+observations with the sealed interpreter snapshots. It independently executes
+the pinned original Sector Lisp binary in Unicorn for the same fixtures.
+The cases are 128 full fixtures, 636 generated cases (502 distinct), and
+16 reader boundaries. Coverage includes all 40 declared rules and execution
+of both compiled source functions and runtime-generated functions.
+The final script runs the additional unit/CLI checks. Any failed assertion
+returns a nonzero exit status.
 
-```sh
-the remote verification setup compute submit --session "$SECTORLISP_REMOTE_SESSION" \
-  --job-id wasm-acceptance-fresh \
-  --project /path/to/verification \
-  --kind python --work-class research -- \
-  /usr/bin/python3.9 scripts/wasm-job.py
-```
+New reports are `build/wasm-build-report.json`, `build/wasm-report.json` and
+`build/wasm-unit-report.json`. Requests and observed results are written under
+`build/wasm-requests.json`, `build/wasm-results` and `build/wasm-units`.
+Wasmtime's `wat2wasm` encoder converts the generated text to binary; its engine
+then validates and executes that binary.
 
-The remote job runs `wasm-build.py`, `wasm-check.py`, and `wasm-unit-check.py`.
-It compiles `WasmMain.lean` and its exact import closure, exports 780 separate
-programs, executes each program in Wasmtime 39.0.0, and compares initial source
-memory and final observations with sealed remote host Lean interpreter snapshots.
-It independently executes the pinned original Sector Lisp binary in Unicorn
-2.1.4 (16-bit x86) for the same fixtures. No Lean 8086 simulator is required.
-The 780 cases are 128 full fixtures, 636 generated cases (502 distinct), and
-16 reader boundaries. Coverage must include all 40 declared rules and actual
-execution of both compiled source functions and runtime-generated functions.
+### Recorded validation
 
-The Wasmtime Python wheel and Unicorn wheel are checked by SHA-256, extracted
-under this project's ignored `build/` directory, and never installed globally.
-Wasmtime's standard `wat2wasm` encoder converts Lean-generated text to binary;
-Wasmtime then validates and executes the binary. Thus the encoder and engine
-are explicit trusted dependencies, alongside the source materializer/runtime.
-The interpreter snapshot archive has SHA-256
-`a6224aa6f8d053ceca72b9cd613e81b915f56264ba01cafd63c0c87d58fb6b71`.
-
-The helper collects the status, receipt, log and validation archive under
-`evidence/`, and verifies the downloaded archive against its digest in the job
-log. If a transport fails, preserve its job ID and inspect the existing job.
-Collection alone never submits work:
-
-```sh
-python3 scripts/wasm-sync-run.py wasm-acceptance-fresh --collect-only
-```
-
-The retained successful run compiled 30 Lean modules from canonical revision
+The historical successful run compiled 30 Lean modules from canonical revision
 `4e94c56f1d9452146e84739ff8475412a7a7a427`, package tree
-`947244bd79fad36d3c4726555805e3deec9f5ed2`, and genuine remote host package export
-`c80f40e834c5399fb8738be065f7928bdedb51e3`. Its source/module/observation
-archive SHA-256 is
-`6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389`.
+`947244bd79fad36d3c4726555805e3deec9f5ed2`, and package export
+`c80f40e834c5399fb8738be065f7928bdedb51e3`. Its recorded
+source/module/observation archive SHA-256 is
+`82716dd1fdad830b7fabeca38cd37b2946ca49c1e1c2203dab20d867e61ab49f`.
 The execution counters recorded 7,366 specialized source-entry calls and three
-dynamic-entry calls. The final local audit matched all 435 manifest source files
-to the current source, as well as validating the historical committed export.
-Check the retained archive against its receipt, original Git source, 780
-module/metadata/snapshot hashes and the exact source test set without Lean:
+dynamic-entry calls. That audit matched 435 manifest source files to the tested
+source revision and checked the committed export.
 
-```sh
-python3 scripts/verify-wasm-artifacts.py evidence/wasm-acceptance-01-artifacts.tar.gz \
-  --sha256 6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389 \
-  --receipt evidence/wasm-acceptance-01-receipt.json \
-  --export evidence/wasm-acceptance-01-export.json \
-  --output evidence/wasm-verification.json
-```
+`scripts/verify-wasm-artifacts.py` checks archived source, snapshots, module
+hashes, receipt and export metadata. These records identify that historical
+run; the commands above generate new validation reports for their current source.
 
-## Compile one program on remote host
+## Compile one program
 
-Within an remote host compute job, after the import-closure build:
+After the import-closure build, use the existing example:
 
 ```sh
 scripts/wasm-lean --run WasmMain.lean examples/first-atom.lisp build/example.wat
@@ -156,12 +143,3 @@ stack limits are separate implementation bounds, reported as engine traps.
 No 512-byte compiler/module restriction applies. This finite validation is not
 exhaustive enumeration of programs or a formal correctness proof.
 
-remote host transport first failed at 2026-12-10T13:50:01Z. The named session returned
-capacity/transport failure, then inventory UNKNOWN on rediscovery. Official
-recovery selected verification-host. The source bundle and exact Lean 4.35.0-rc3 Linux
-archive/binary were restored and verified before declaring that session READY.
-The verification is retained in `evidence/wasm-recovery-verification.json`.
-Old jobs were preserved without replay. The first new build found a frontend
-result-type inference error; it was fixed before the successful new acceptance
-job. The independent original 8086 backend and archived CPU experiment were
-not changed by this work.

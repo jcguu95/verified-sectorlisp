@@ -13,7 +13,7 @@ from pathlib import Path
 from wasm_engine import load_engine, run
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE_SHA = 'a6224aa6f8d053ceca72b9cd613e81b915f56264ba01cafd63c0c87d58fb6b71'
+ARCHIVE_SHA = '11866fa08ba1fcf341e4f9b3afca690997b13b6b789a5cc3143b46adcee4cccc'
 
 def contract_strings(name):
     text = (ROOT / 'SlispCompiler/Wasm/Contract.lean').read_text()
