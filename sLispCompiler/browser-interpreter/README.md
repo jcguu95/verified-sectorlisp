@@ -91,7 +91,7 @@ replace a proof of WASM semantics or interpreter correctness.
 
 The base module is the NIL program in the previously sealed compiler acceptance
 archive (`../evidence/wasm-acceptance-01-artifacts.tar.gz`, SHA-256
-`6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389`).
+`82716dd1fdad830b7fabeca38cd37b2946ca49c1e1c2203dab20d867e61ab49f`).
 It has no specialized expression functions and an empty expression table.
 `build.py` checks that both complete WAT runtime files occur in the archived WAT. It adds `read` and `evaluate` exports, removes the eight-byte source-incompatible native18 Evcon guard, and repairs native28's name-search fallback from offset 478 to offset zero. The current module is 4,603 bytes. Other instruction bodies, data, memory and table declarations are preserved. `interpreter.wat` records the corresponding source changes.
 
@@ -99,9 +99,10 @@ The sealed archive is historical input, retained outside tracked `evidence/` dir
 
 ```sh
 python3 build.py --archive /path/to/wasm-acceptance-01-artifacts.tar.gz
+python3 test-corpus.py --archive /path/to/wasm-acceptance-01-artifacts.tar.gz
 ```
 
-The original SHA-256 pin is checked before use. The generated build receipt is written into ignored `evidence/`; proof rechecking does not require that receipt. See the [verification archive](../../docs/verification-archive.md).
+The committed SHA-256 pin for the redacted input archive is checked before use. The generated build receipt is written into ignored `evidence/`; proof rechecking does not require that receipt. See the [verification archive](../../docs/verification-archive.md).
 
 Pinned repository source: `jcguu95/verified-sectorlisp` at
 `45be75630e878fd16ff3ec7938252671a2100f0a`. Based on the original

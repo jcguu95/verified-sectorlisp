@@ -8,7 +8,7 @@ the fast builtin table misses. All other bodies, memory, data and tables are pre
 from pathlib import Path
 import argparse,hashlib,json,tarfile
 ROOT=Path(__file__).resolve().parent
-ARCHIVE_SHA='6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389'
+ARCHIVE_SHA='82716dd1fdad830b7fabeca38cd37b2946ca49c1e1c2203dab20d867e61ab49f'
 def leb(n):
  out=bytearray()
  while n>=128:out.append((n&127)|128);n>>=7

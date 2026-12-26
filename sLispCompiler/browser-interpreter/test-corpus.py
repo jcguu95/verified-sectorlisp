@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Extract sealed observations without executing archived tools or dependencies."""
-import json,tarfile,hashlib
+import argparse,json,tarfile,hashlib
 from pathlib import Path
 root=Path(__file__).resolve().parent
-p=root.parent/'evidence/wasm-acceptance-01-artifacts.tar.gz'
-assert hashlib.sha256(p.read_bytes()).hexdigest()=='6918d973aaa94ca0894096345a47d125fc8018f15aa1154b318b458fbb71e389'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--archive',type=Path,default=root.parent/'evidence/wasm-acceptance-01-artifacts.tar.gz')
+p=parser.parse_args().archive
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='82716dd1fdad830b7fabeca38cd37b2946ca49c1e1c2203dab20d867e61ab49f'
 with tarfile.open(p) as t:
  requests=json.load(t.extractfile('build/wasm-requests.json'));cases=[]
  for r in requests:

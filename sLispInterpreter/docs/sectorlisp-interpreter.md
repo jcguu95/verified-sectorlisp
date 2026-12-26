@@ -1,8 +1,7 @@
 # Direct Sector Lisp interpreter in Lean
 
 The interpreter evaluates Sector Lisp source in Lean. It does not compile the
-program, decode instructions, or run a CPU. The 8086 experiment remains frozen
-at `archive/8086-runtime-simulator-20261210`; see the sibling compiler archive.
+program, decode instructions, or run a CPU. The 8086 experiment is archived separately in the sibling compiler package.
 
 ## Implementation and semantic domain
 
@@ -14,8 +13,8 @@ evaluator with real IO; `SourceMain.lean` only calls its main.
 
 The semantic guide is the pinned assembly profile in
 `SectorLisp.AssemblyConcreteEval`, `AssemblyCarFirstGc`, `AssemblyRead`,
-`AssemblyPrint` and `AsmBinding`. All files in `SectorLisp/` remain unchanged;
-their hashes are checked before acceptance. The runtime imports only
+`AssemblyPrint` and `AsmBinding`. The model snapshot is recorded in
+`model-pins.json`; its hashes are checked before the tests. The runtime imports only
 `SectorLisp.GC` for Ptr/Cell and `SectorLisp.X86.Binary` for constant atom-field
 bytes. Those bytes are data and are never executed. They matter because CAR/CDR
 on atoms read raw fields from the original image. No architecture semantics or
@@ -77,14 +76,17 @@ evaluation error. These are explicit host policies, rather than claims about
 the original boot loop. Optional `(PROGRAM ((F (X) BODY)...) BODY)` is a host
 container lowered to ordinary application of a lambda to quoted functions.
 
-Individual commands within a prepared remote host detached job:
+Run individual commands from the `sLispInterpreter` package directory on
+Linux x86-64 with Python 3.9 at `/usr/bin/python3.9`. Set
+`SECTORLISP_LEAN_RUNTIME` to the absolute directory of an existing
+`leanprover/lean4:v4.35.0-rc3` runtime. The package launcher checks that pin and
+the runtime binary before execution.
 
 ```sh
-python3 scripts/build.py --check-only
+: "${SECTORLISP_LEAN_RUNTIME:?Set the absolute directory of an existing Lean 4.35.0-rc3 runtime}"
+/usr/bin/python3.9 scripts/build.py --check-only
 ./scripts/lean --run SourceTests.lean
 ./scripts/lean --run SourceMain.lean --eval '(CONS (QUOTE A) (QUOTE B))'
-./scripts/lean --run SourceMain.lean --fixture FIXTURE.json
-./scripts/lean --run SourceMain.lean --batch REQUESTS.json OUTPUT_DIRECTORY
 ```
 
 A fixture is JSON such as:
@@ -104,19 +106,18 @@ unnamed atom word.
 
 ## Independent verification
 
-Run locally with a fresh job ID and a prepared named remote host session:
+Use the same existing runtime and the supplied `build/unicorn-linux.whl`
+input for Unicorn 2.1.4. From this package directory:
 
 ```sh
-python3 scripts/sync-run.py sectorlisp-source-validation-01 --source-only
+: "${SECTORLISP_LEAN_RUNTIME:?Set the absolute directory of an existing Lean 4.35.0-rc3 runtime}"
+test -f build/unicorn-linux.whl
+/usr/bin/python3.9 scripts/source-check.py
 ```
 
-`sync-run.py` commits task sources when needed, pushes a genuine Git bundle
-through `the remote verification setup`, checks out that exact revision in the task-owned
-remote host worktree, submits detached Python compute, then collects the terminal status,
-log and receipt into `evidence/`. All Lean compilation and execution occur on
-remote host. `SECTORLISP_REMOTE_SESSION` selects another READY session; the default is
-`slispcompiler-01a25b89-restore-459e11953d71992c`. The pinned runtime and adapter
-preparation are described in the sibling compiler workflow; no raw SSH is used.
+This is the direct package acceptance entry. It builds the interpreter, runs
+the differential corpus and public CLI tests, and writes new reports for the
+source being tested. A failed assertion returns a nonzero exit status.
 
 `scripts/source-check.py` performs these checks:
 
@@ -152,13 +153,13 @@ The Linux Unicorn wheel is pinned to SHA-256
 The shared initial data make this an evaluator comparison; parser/tokenizer
 goldens and independent unit tests provide separate front-end checks.
 
-On remote host, outputs are `build/source-interpreter-report.json`,
+New run outputs are `build/source-interpreter-report.json`,
 `build/source-unit-output.txt`, `build/source-main-report.json`,
 `build/source-requests.json`, `build/source-results/` and
 `build/source-validation-artifacts.tar.gz`. The report records source and
-snapshot hashes and the cases exercising each semantic branch. Downloaded
-evidence must match the successful receipt's Git revision; rerunning after a
-source change produces new evidence.
+snapshot hashes and the cases exercising each semantic branch. Historical
+evidence is bound to its tested source revision; rerunning after a source
+change produces new reports.
 
 Passing these checks establishes tested behavior under the stated context,
 with all rule families exercised. It is not a Lean correctness theorem or an
@@ -166,57 +167,33 @@ exhaustive guarantee for every possible program, heap, BIOS or input sequence.
 
 ## Recorded successful run
 
-remote host job `source-interpreter-r6` succeeded at
-`7d47349c87cb74f886120274334e6919a4bb6b2f`, using the exact submission:
-
-```sh
-python3 scripts/sync-run.py source-interpreter-r6 --source-only
-```
-
-That job ID is historical; use a fresh ID for another compute run. All 128
-full fixtures, 636 generated cases (502 distinct source/input pairs), 16 reader
-boundaries, 41 unit tests, 40 required semantic branches and 24 CLI/interactive
-checks passed. The actual-main tests include stdin kept open, READ/PRINT input
-ownership, immediate prompt/result flushing, error recovery and multiline
-commands. The Intern regression covers BP-generated byte 255 and verifies its
+Historical run `source-interpreter-r6` succeeded at
+`7d47349c87cb74f886120274334e6919a4bb6b2f`. All 128 full fixtures,
+636 generated cases (502 distinct source/input pairs), 16 reader boundaries,
+41 unit tests, 40 required semantic branches and 24 CLI/interactive checks
+passed in that run. The actual-main tests included stdin kept open, READ/PRINT
+input ownership, immediate prompt/result flushing, error recovery and multiline
+commands. The Intern regression covered BP-generated byte 255 and checked its
 byte length, raw cache and atom frontier. Counts overlap and are not added into
 a unique-program count. Results are tested-not-proved.
 
-The successful log/status/receipt are saved under
-`evidence/source-interpreter-r6-*`. All 780 snapshots, requests, unit output and
-both reports are in `evidence/source-validation-artifacts.tar.gz`. Its SHA-256
-observed on remote host before download is
+The historical `source-validation-artifacts.tar.gz` archive contained all
+780 snapshots, requests, unit output and both reports. Its recorded SHA-256 is
 `359aea60584c8b2447eb2eddaefaa9fc92da07f0c52b4e94bd7256ba1f06175b`.
 
-Verify the downloaded data locally, without Lean execution:
-
-```sh
-python3 scripts/verify-source-artifacts.py \
-  evidence/source-validation-artifacts.tar.gz \
-  --sha256 359aea60584c8b2447eb2eddaefaa9fc92da07f0c52b4e94bd7256ba1f06175b \
-  --receipt evidence/source-interpreter-r6-receipt.json \
-  --output evidence/source-verification.json
-```
-
-This checks the archive hash, successful receipt, each snapshot/heap hash,
-source hashes against both current files and the receipt's revision, current
-corpus equality, recorded rule hits, CLI results and all 382 model hashes.
-`evidence/source-verification.json` records the result. Hash verification
-confirms evidence identity; it does not replace execution tests.
+`scripts/verify-source-artifacts.py` checks archived snapshots, source hashes,
+model pins, rule coverage and CLI results against the recorded source and
+receipt. Hash verification identifies that historical evidence; the independent
+verification commands above produce new execution results for the current source.
 
 ## Independent package after Git import
 
-This directory is now the `sLispInterpreter` Lean package in the combined
-semantics repository; `sLispCompiler` is its sibling. Runtime source and corpus
-are unchanged. The package helper exports the exact subtree as a real Git commit
-with its canonical revision/tree hash in the commit message, then runs that
-root tree on remote host. Reports include `git_prefix` for source-hash verification.
-Historical `source-interpreter-r6` hashes refer to the original root tree and
-can be rechecked in an original-head worktree.
+This directory is the `sLispInterpreter` Lean package in the combined semantics
+repository; `sLispCompiler` is its sibling. The package has its own runtime
+implementation, corpus, model pins and launcher.
 
-New package job `split-interpreter-r1` passed the same complete acceptance
-corpus, units, branch checks and CLI tests. It ran exact export `a130faf8` from
-canonical split commit `a66e2427`. Its archive, successful receipt and reports
-are retained under `evidence/split-*`; the package README gives the exact local
-verification command. That verification checked 780 snapshots, 20 source
-hashes (including the package export helper), and all 382 pinned model hashes.
+Historical package run `split-interpreter-r1` passed the acceptance corpus,
+units, branch checks and CLI tests at export `a130faf8` from canonical split
+commit `a66e2427`. Its archive recorded 780 snapshots, 20 source hashes
+(including the then-present package export script), and all 382 model hashes.
+Those are records of that earlier package source, rather than a new test result.

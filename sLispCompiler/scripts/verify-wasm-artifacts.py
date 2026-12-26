@@ -51,7 +51,7 @@ def main():
         assert report['failures']==[] and report['formal_correctness_proof'] is False
         assert report['engine']=='Wasmtime 39.0.0'
         assert report['original_binary_sha256']=='0d6ad163e77e89de7d0cc2eaa95136545bb28724165c60f71305a81335ead953'
-        assert report['source_reference_archive_sha256']=='a6224aa6f8d053ceca72b9cd613e81b915f56264ba01cafd63c0c87d58fb6b71'
+        assert report['source_reference_archive_sha256']=='11866fa08ba1fcf341e4f9b3afca690997b13b6b789a5cc3143b46adcee4cccc'
         expected = {r['name'] for r in requests}
         rows = report['cases']
         assert len(expected)==len(requests)==len(rows)==780
