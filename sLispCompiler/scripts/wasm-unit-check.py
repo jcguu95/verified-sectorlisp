@@ -21,7 +21,7 @@ def main():
         ('dynamic','(PROGRAM ((F () X)) ((LAMBDA (X) (F)) (QUOTE DYNAMIC)))','DYNAMIC'),
         ('large-quote','(QUOTE ('+' '.join(['A']*200)+'))',None)]
     errors = [('unbound','UNKNOWN','unbound variable'),
-        ('cond','(COND)','no COND clause selected'),
+        ('cond','(COND)','invalid heap pointer 6656'),
         ('arguments','((LAMBDA (X) X))','insufficient argument list'),
         ('read-eof','(READ)','EOF during READ')]
     fixtures = [dict(name=name,expression=text) for name,text,_ in values+errors]
@@ -52,7 +52,20 @@ def main():
         check(name,snapshot['status']=='exit' and (value is None or snapshot['render']==value))
         if name=='large-quote':check('source heap exceeds sector',metadata['initial_count']*4>512)
     for name,_,error in errors:
-        _,snapshot = execute(name)
+        metadata,snapshot = execute(name)
+        if name == 'cond':
+            # The repaired Evcon has no require15 guard. Canonical NIL's raw
+            # tail is 76; its clause word 59392 reaches heap index 6656.
+            # Keep this exact bounds-error regression, not an arbitrary trap.
+            assert metadata['root'] == 32768 and metadata['initial_count'] == 1
+            assert metadata['initial_heap'] == [[18,0]]
+            assert metadata['atoms'][:4] == [78,73,76,0]
+            assert metadata['atoms'][76:80] == [0,232,73,1]
+            assert snapshot['steps'] == 4 and snapshot['cx'] == 32772
+            assert snapshot['heap'] == [18,0,0,0]
+            assert snapshot['finish'] == metadata['finish'] and snapshot['bp'] == 0
+            assert snapshot['data'] == metadata['atoms'] + [0]*(4096-metadata['finish'])
+            assert snapshot['events'] == [] and snapshot['keys'] == [] and snapshot['output'] == []
         check(name,snapshot['status']==error and snapshot['ax'] is None)
     _,snapshot = execute('limits',dict(fuel=2))
     check('fuel exhausted',snapshot['status']=='evaluation fuel exhausted' and snapshot['steps']==2)

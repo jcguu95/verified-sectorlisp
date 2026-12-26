@@ -21,4 +21,6 @@ tar -xzf evidence-cleanup-backup.tar.gz sLispInterpreter/evidence/split-validati
 
 The compiler's Wasm checks read `build/wasm-reference.tar.gz`; copy the restored source-interpreter archive to that path before running them. The browser builder and corpus extractor accept `--archive PATH`. Their committed pins must match the release manifest. Shipped HTML, WAT, WASM and proof sources remain in Git. The three current theorem checks do not require the evidence archive.
 
+[Browser validation](browser-validation.md) gives the complete input restoration, build and test commands, including the pinned legacy module required by the guard regression.
+
 Work aided by Muse Spark and Codex.
