@@ -2,7 +2,40 @@
 
 [All progress trees](README.md) · [Project README](../README.md)
 
-Completed model branch used by the 8086 proofs. The runtime is concrete code and state interpreted by machine semantics.
+The proofs use two connected module families:
+
+- `SectorLisp.Intel8086` provides instruction decoding, fetch, bus and interrupt
+  control. Its [state module](../SectorLisp/Intel8086/State.lean#L1) imports
+  `SectorLisp.X86.ByteAlu`, and
+  [`ArchitecturalState`](../SectorLisp/Intel8086/State.lean#L13) is an alias for
+  `SectorLisp.X86.State`.
+- `SectorLisp.X86` provides the architectural state, original interpreter bytes,
+  concrete Lisp runtime proofs and BIOS observations.
+  [`ArchitectureCore`](../SectorLisp/X86/ArchitectureCore.lean#L1) imports
+  `FixedRuntimeSites` and `InterruptData`; its
+  [`Steps`](../SectorLisp/X86/ArchitectureCore.lean#L38) relation adds interrupt
+  entry and IRET to the runtime instruction semantics.
+
+## Execution relations at the theorem entries
+
+- [`compiler_correct`](../sLispCompiler/SlispCompiler/Correctness/CompilerCorrect.lean#L175)
+  uses [`ExecutesCompiledProgram`](../sLispCompiler/SlispCompiler/Correctness/CompilerCorrect.lean#L74):
+  `Intel8086.RunControl.Steps` and `X86.ArchitectureCore.Steps` share one final
+  machine. Its [`ProducesExpectedIO`](../sLispCompiler/SlispCompiler/Correctness/CompilerCorrect.lean#L92)
+  supplies the BIOS execution and ordered observations.
+- [`original_interpreter_eval_correct`](../SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L122)
+  uses [`ExecutesEval`](../SectorLisp/X86/OriginalInterpreterEvalCorrect.lean#L54):
+  the loaded fixed interpreter, finite execution in the specified BIOS model to
+  the first return, and `X86.ArchitectureCore.Steps`.
+- [`original_interpreter_gc_correct`](../SectorLisp/X86/OriginalInterpreterGcCorrect.lean#L151)
+  uses [`ExecutesGC`](../SectorLisp/X86/OriginalInterpreterGcCorrect.lean#L55):
+  the finite `X86.Steps` relation for the original collector.
+
+Each entry states its own representation, memory, resource and firmware
+conditions. Follow the [compiler](compiler-8086.md) and
+[original-interpreter](interpreter-8086.md) proof trees for those contracts.
+
+## Model components
 
 - [x] Represent architectural state.
   - [x] Registers, segments, flags, instruction pointer and memory — [State](../SectorLisp/X86/State.lean#L33).
@@ -20,5 +53,3 @@ Completed model branch used by the 8086 proofs. The runtime is concrete code and
   - [x] Original interpreter bytes — [Binary.bytes](../SectorLisp/X86/Binary.lean#L9).
   - [x] Loaded runtime and collection instructions — [gc_enter_runtime_car](../SectorLisp/X86/RuntimeGc.lean#L135).
   - [x] Connect machine state to Lisp state — [RuntimeEvalRep](../SectorLisp/X86/RuntimeEvalRep.lean#L15).
-
-The implementation proofs retain representation, memory, resource and firmware contracts. This model and those proofs do not establish every aspect of physical hardware or the entire boot process.
