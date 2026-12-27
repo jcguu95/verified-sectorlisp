@@ -592,3 +592,5 @@ import SectorLispWasm.RepairedOriginalCertificateGap
 import SectorLispWasm.RepairedHeapPairing
 
 import SectorLispWasm.RepairedPairedLogicalCopy
+
+import SectorLispWasm.RepairedPairedCompaction

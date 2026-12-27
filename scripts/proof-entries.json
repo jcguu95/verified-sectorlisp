@@ -9558,5 +9558,105 @@
     "title": "paired_executable_copy",
     "scope": "Every successful actual fuel-bounded copy transports paired sources and destinations with the same fuel, checked freshness guards, both actual recursive calls and complete final heap/root pairing. This executable uses its native car-first order; the original logical theorems retain both orders. Compaction and the full all18 machine contract remain open.",
     "group": "Paired original logical and executable copy"
+  },
+  {
+    "key": "paired-compaction-compact_pair_map_bijective",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.compact_pair_map_bijective",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.compact_pair_map_bijective",
+    "title": "compact_pair_map_bijective",
+    "scope": "The old permutation patched with identity above the saved mark is a complete bijection when the original map preserves that cut.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-compact_pair_map_old",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.compact_pair_map_old",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.compact_pair_map_old",
+    "title": "compact_pair_map_old",
+    "scope": "Every old closed pointer retains its original permutation after patching the compacted suffix.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-compact_pair_renumber",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.compact_pair_renumber",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.compact_pair_renumber",
+    "title": "compact_pair_renumber",
+    "scope": "Actual compaction renumbering commutes with the patched pairing on old or copied references. Discarded evaluation references are excluded by the copy invariant, without a global width restriction.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-paired_compact_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_compact_heap",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_compact_heap",
+    "title": "paired_compact_heap",
+    "scope": "The complete actual compacted heaps are paired, including absent cells, old closed fields, copied fields and the exact frontier. Old cells retain their permutation; the compacted suffix is fixed.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-resolved_ref_allowed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.resolved_ref_allowed",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.resolved_ref_allowed",
+    "title": "resolved_ref_allowed",
+    "scope": "Every valid reference of an actual allocation plan is old or in its copied occurrence interval, including opaque old references and shared source values.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-laid_out_copied_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_copied_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.laid_out_copied_fields",
+    "title": "laid_out_copied_fields",
+    "scope": "Every actual copied field derives its old-or-copied reference bound from the original allocation layout, with both recursive traversal orders retained.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-laid_out_root_allowed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_root_allowed",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.laid_out_root_allowed",
+    "title": "laid_out_root_allowed",
+    "scope": "The actual allocation-layout root derives the same old-or-copied bound; no represented tree or output liveness premise is assumed.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-paired_heap_collect_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_cost",
+    "title": "paired_heap_collect_cost",
+    "scope": "Every original finite costed collection transports paired source heaps through both logical traversal orders and real compaction, retaining exact cost, frontier, complete heap pairing and mapped compacted root. Saved-mark cut, source old closure and allocation order are explicit; no target result/run is assumed.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-paired_heap_collect",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect",
+    "title": "paired_heap_collect",
+    "scope": "Every uncosted original collection supplies its own cost derivation and transports the real compacted heap/frontier/root. Both original traversal orders and all permitted old-cell permutations remain represented.",
+    "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-compaction-paired_heap_collect_finite_native",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCompaction",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_finite_native",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_finite_native",
+    "title": "paired_heap_collect_finite_native",
+    "scope": "Every finite original mixed collection constructs a finite actual native car-first copy over the paired source heap. The patched compaction map and actual traversal-layout permutation compose into the complete output pairing, exact root and tick cost. No target copy/run/result is a premise. Source freshness and old closure are explicit; full all18 machine recursion, metadata and host correctness remain open.",
+    "group": "Paired compaction and finite native collection"
   }
 ]

@@ -6193,3 +6193,65 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.paired_executable_copy
   ```
+
+## Paired compaction and finite native collection
+
+- **compact_pair_map_bijective** — The old permutation patched with identity above the saved mark is a complete bijection when the original map preserves that cut.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.compact_pair_map_bijective
+  ```
+
+- **compact_pair_map_old** — Every old closed pointer retains its original permutation after patching the compacted suffix.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.compact_pair_map_old
+  ```
+
+- **compact_pair_renumber** — Actual compaction renumbering commutes with the patched pairing on old or copied references. Discarded evaluation references are excluded by the copy invariant, without a global width restriction.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.compact_pair_renumber
+  ```
+
+- **paired_compact_heap** — The complete actual compacted heaps are paired, including absent cells, old closed fields, copied fields and the exact frontier. Old cells retain their permutation; the compacted suffix is fixed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_compact_heap
+  ```
+
+- **resolved_ref_allowed** — Every valid reference of an actual allocation plan is old or in its copied occurrence interval, including opaque old references and shared source values.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.resolved_ref_allowed
+  ```
+
+- **laid_out_copied_fields** — Every actual copied field derives its old-or-copied reference bound from the original allocation layout, with both recursive traversal orders retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.laid_out_copied_fields
+  ```
+
+- **laid_out_root_allowed** — The actual allocation-layout root derives the same old-or-copied bound; no represented tree or output liveness premise is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.laid_out_root_allowed
+  ```
+
+- **paired_heap_collect_cost** — Every original finite costed collection transports paired source heaps through both logical traversal orders and real compaction, retaining exact cost, frontier, complete heap pairing and mapped compacted root. Saved-mark cut, source old closure and allocation order are explicit; no target result/run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_cost
+  ```
+
+- **paired_heap_collect** — Every uncosted original collection supplies its own cost derivation and transports the real compacted heap/frontier/root. Both original traversal orders and all permitted old-cell permutations remain represented.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect
+  ```
+
+- **paired_heap_collect_finite_native** — Every finite original mixed collection constructs a finite actual native car-first copy over the paired source heap. The patched compaction map and actual traversal-layout permutation compose into the complete output pairing, exact root and tick cost. No target copy/run/result is a premise. Source freshness and old closure are explicit; full all18 machine recursion, metadata and host correctness remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_finite_native
+  ```
