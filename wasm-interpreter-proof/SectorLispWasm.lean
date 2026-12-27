@@ -523,3 +523,5 @@ import SectorLispWasm.FieldFailureConditions
 import SectorLispWasm.InitializedFieldFailure
 import SectorLispWasm.RepairedRawPrintWordSimulation
 import SectorLispWasm.RepairedRecordPrintWordSimulation
+import SectorLispWasm.RepairedPrintAliasIdentity
+import SectorLispWasm.RepairedPrintAliasObservation

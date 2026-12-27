@@ -5124,3 +5124,41 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrintWordSimulation SectorLisp.WasmBridge.FieldLift.print_word_certificate
   ```
+
+## WASM PRINT alias identity and native observations
+
+- **print_alias_identity_iff** — For every original PRINT pointer admitted by PtrInHeap, prove that AX decoding preserves its typed identity exactly when PrintResultFits holds. No initialized reachability or recursive simulation is claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasIdentity SectorLisp.WasmBridge.RepairedReader.print_alias_identity_iff
+  ```
+
+- **print_alias_eq_probes_iff** — For every original PRINT pointer admitted by PtrInHeap, prove that AX decoding preserves all typed EQ probes exactly when PrintResultFits holds. This identifies the precise identity duty needed by recursive EQ transport.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasIdentity SectorLisp.WasmBridge.RepairedReader.print_alias_eq_probes_iff
+  ```
+
+- **print_alias_atom_iff** — Characterize typed ATOM preservation after PRINT AX decoding: admitted atoms retain their tag; an admitted cell retains its tag exactly when its encoded AX is at least 32768. Tag preservation alone does not imply typed identity.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasIdentity SectorLisp.WasmBridge.RepairedReader.print_alias_atom_iff
+  ```
+
+- **raw_eq_observes_print_alias** — Construct complete actual EQ Apply19 on two canonical decoded operands with exact tick, raw store and host effects. For a noncanonical original PRINT alias, typed source EQ against that decoded probe returns NIL while the actual call returns truth. Actual operand fetches and the raw runtime contract are explicit; initialized whole-program reachability is not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasIdentity SectorLisp.WasmBridge.RepairedReader.raw_eq_observes_print_alias
+  ```
+
+- **eq_spelling_print_alias_sources** — Construct two genuine finite original PRINT sources for the EQ spelling, with source frontier greater than 9088: atom3584 and cell9088 share AX, source state, four-tick cost and two events, while typed ATOM and EQ distinguish them. Both original source outcomes remain admitted; initialized reachability is not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservation SectorLisp.WasmBridge.RepairedReader.eq_spelling_print_alias_sources
+  ```
+
+- **raw_print_eq_spelling_alias_observation** — Under the actual raw runtime, name, memory and finite host/fuel contracts, construct complete Apply19 PRINT returning word3584 with full raw state, unchanged memory and exact ordered effects. The same finite original source execution admits both atom3584 and cell9088. Initialized reachability and full recursive alias correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservation SectorLisp.WasmBridge.RepairedReader.raw_print_eq_spelling_alias_observation
+  ```

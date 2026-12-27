@@ -7898,5 +7898,65 @@
     "title": "print_word_certificate",
     "scope": "Connect original partial-field named PRINT with arbitrary result aliases directly to the actual raw machine simulation and all18 PRINT source certificate. Preserve the same metadata family and both boundaries, exact decoded AX, state, costs and events. Initial partial-field coherence and metadata stability are explicit; no future machine run or result-fit premise is supplied. This is the concrete PRINT connection, not completion of all18 recursive alias/mixed-GC transport.",
     "group": "WASM original PRINT alias words and raw machine execution"
+  },
+  {
+    "key": "print-alias-identity-SectorLisp.WasmBridge.RepairedReader.print_alias_identity_iff",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasIdentity",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.print_alias_identity_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasIdentity SectorLisp.WasmBridge.RepairedReader.print_alias_identity_iff",
+    "title": "print_alias_identity_iff",
+    "scope": "For every original PRINT pointer admitted by PtrInHeap, prove that AX decoding preserves its typed identity exactly when PrintResultFits holds. No initialized reachability or recursive simulation is claimed.",
+    "group": "WASM PRINT alias identity and native observations"
+  },
+  {
+    "key": "print-alias-identity-SectorLisp.WasmBridge.RepairedReader.print_alias_eq_probes_iff",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasIdentity",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.print_alias_eq_probes_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasIdentity SectorLisp.WasmBridge.RepairedReader.print_alias_eq_probes_iff",
+    "title": "print_alias_eq_probes_iff",
+    "scope": "For every original PRINT pointer admitted by PtrInHeap, prove that AX decoding preserves all typed EQ probes exactly when PrintResultFits holds. This identifies the precise identity duty needed by recursive EQ transport.",
+    "group": "WASM PRINT alias identity and native observations"
+  },
+  {
+    "key": "print-alias-identity-SectorLisp.WasmBridge.RepairedReader.print_alias_atom_iff",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasIdentity",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.print_alias_atom_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasIdentity SectorLisp.WasmBridge.RepairedReader.print_alias_atom_iff",
+    "title": "print_alias_atom_iff",
+    "scope": "Characterize typed ATOM preservation after PRINT AX decoding: admitted atoms retain their tag; an admitted cell retains its tag exactly when its encoded AX is at least 32768. Tag preservation alone does not imply typed identity.",
+    "group": "WASM PRINT alias identity and native observations"
+  },
+  {
+    "key": "print-alias-identity-SectorLisp.WasmBridge.RepairedReader.raw_eq_observes_print_alias",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasIdentity",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_eq_observes_print_alias",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasIdentity SectorLisp.WasmBridge.RepairedReader.raw_eq_observes_print_alias",
+    "title": "raw_eq_observes_print_alias",
+    "scope": "Construct complete actual EQ Apply19 on two canonical decoded operands with exact tick, raw store and host effects. For a noncanonical original PRINT alias, typed source EQ against that decoded probe returns NIL while the actual call returns truth. Actual operand fetches and the raw runtime contract are explicit; initialized whole-program reachability is not claimed.",
+    "group": "WASM PRINT alias identity and native observations"
+  },
+  {
+    "key": "print-alias-identity-SectorLisp.WasmBridge.RepairedReader.eq_spelling_print_alias_sources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasObservation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.eq_spelling_print_alias_sources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservation SectorLisp.WasmBridge.RepairedReader.eq_spelling_print_alias_sources",
+    "title": "eq_spelling_print_alias_sources",
+    "scope": "Construct two genuine finite original PRINT sources for the EQ spelling, with source frontier greater than 9088: atom3584 and cell9088 share AX, source state, four-tick cost and two events, while typed ATOM and EQ distinguish them. Both original source outcomes remain admitted; initialized reachability is not claimed.",
+    "group": "WASM PRINT alias identity and native observations"
+  },
+  {
+    "key": "print-alias-identity-SectorLisp.WasmBridge.RepairedReader.raw_print_eq_spelling_alias_observation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasObservation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_print_eq_spelling_alias_observation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservation SectorLisp.WasmBridge.RepairedReader.raw_print_eq_spelling_alias_observation",
+    "title": "raw_print_eq_spelling_alias_observation",
+    "scope": "Under the actual raw runtime, name, memory and finite host/fuel contracts, construct complete Apply19 PRINT returning word3584 with full raw state, unchanged memory and exact ordered effects. The same finite original source execution admits both atom3584 and cell9088. Initialized reachability and full recursive alias correspondence remain open.",
+    "group": "WASM PRINT alias identity and native observations"
   }
 ]

@@ -221,6 +221,17 @@ original source primitive; it is not equated with every large typed alias.
 Recursive alias/EQ/fetch and mixed-GC transport remain unchecked below.
 [Verify the word and full-state entries](../audit.md#wasm-original-print-alias-words-and-raw-machine-execution).
 
+[RepairedPrintAliasIdentity](../wasm-interpreter-proof/SectorLispWasm/RepairedPrintAliasIdentity.lean)
+proves that all typed EQ probes survive AX decoding exactly when the original
+alias is canonical. [RepairedPrintAliasObservation](../wasm-interpreter-proof/SectorLispWasm/RepairedPrintAliasObservation.lean)
+constructs two actual finite original PRINT sources for EQ spelling: atom3584
+and cell9088 share AX and source state/cost/events, while typed ATOM/EQ differ.
+Complete native PRINT returns word3584 under the existing raw runtime contract;
+complete native EQ also exposes the failure of word-only alias transport.
+The source frontier exceeds 9088; initialized whole-program reachability
+is not proved or refuted. Full recursive alias correspondence remains unchecked.
+[Verify these identity and execution entries](../audit.md#wasm-print-alias-identity-and-native-observations).
+
 - [x] Connect partial-field READ, the existing host-input reset and all18 named
   Eval to the raw-record source program boundary —
   [RepairedRecordParsedFieldLift](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedFieldLift.lean).
