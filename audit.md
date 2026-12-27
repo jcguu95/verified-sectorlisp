@@ -6293,3 +6293,71 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_ordinary_paired_collected
   ```
+
+## Paired original fields and actual base branches
+
+- **paired_original_atomic_fields** — Only defined original atomic fields transport from partial inclusion and atom-only shape to actual raw-record coherence. The original frozen map is not equated with the complete raw field map.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_original_atomic_fields
+  ```
+
+- **paired_original_fetch** — Every selected original fetch transports exactly: heap cells use the full bijection, atomic fields use only the original defined partial domain and actual raw-state coherence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_original_fetch
+  ```
+
+- **paired_atom_result** — Typed ATOM classification and its exact truth result commute with any pointer map.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_atom_result
+  ```
+
+- **paired_eq_result** — Typed EQ and exact truth values commute with an injective heap map without equating physical pointer encodings.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_eq_result
+  ```
+
+- **raw_paired_symbol** — Every finite original association lookup supplies actual paired-heap Eval22 with exact cost, mapped return and full common raw-state/resources/observations. No child or target run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_paired_symbol
+  ```
+
+- **raw_paired_quote** — Original QUOTE transports both fetches, including partial atomic argument fields, and constructs actual Eval22 with mapped value and the full common contract. No callee or future state is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_paired_quote
+  ```
+
+- **raw_paired_apply_atom** — Complete actual paired ATOM retains original dispatch and selected fetches, mapped result, exact cost and the full common raw-state/resources/observations. Original atomic fields require only partial inclusion and atom-only shape; no successor-state or callee-run premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_paired_apply_atom
+  ```
+
+- **raw_paired_apply_eq** — Complete actual paired EQ retains original dispatch and selected fetches, mapped result, exact cost and the full common raw-state/resources/observations. Original atomic fields require only partial inclusion and atom-only shape; no successor-state or callee-run premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_paired_apply_eq
+  ```
+
+- **raw_paired_apply_car** — Complete actual paired CAR retains original dispatch and selected fetches, mapped result, exact cost and the full common raw-state/resources/observations. Original atomic fields require only partial inclusion and atom-only shape; no successor-state or callee-run premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_paired_apply_car
+  ```
+
+- **raw_paired_apply_cdr** — Complete actual paired CDR retains original dispatch and selected fetches, mapped result, exact cost and the full common raw-state/resources/observations. Original atomic fields require only partial inclusion and atom-only shape; no successor-state or callee-run premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_paired_apply_cdr
+  ```
+
+- **raw_paired_apply_cons** — Complete actual paired CONS retains original dispatch and selected fetches, mapped result, exact cost and the full common raw-state/resources/observations. Original atomic fields require only partial inclusion and atom-only shape; no successor-state or callee-run premise. Both actual future-address allocations preserve the complete original/target heap pairing and original allocation ceiling.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_paired_apply_cons
+  ```
