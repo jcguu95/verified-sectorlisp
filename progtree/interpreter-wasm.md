@@ -133,7 +133,7 @@ The selected-fetch results in
 [RepairedRawGcAtomicEqExecution](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcAtomicEqExecution.lean),
 [RepairedRawGcThenEq](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcThenEq.lean) and
 [RepairedRawReadApplicationGcThenEq](../wasm-interpreter-proof/SectorLispWasm/RepairedRawReadApplicationGcThenEq.lean)
-require old decoded pointers only in the atomic pairs actually fetched; cell
+require outside-interval decoded pointers only in the atomic pairs actually fetched; cell
 operands and unused atomic fields impose no atomic duty. The earlier global-duty
 results remain available as derived compatibility theorems.
 [RepairedRawGcSelectedPrimitives](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcSelectedPrimitives.lean)
@@ -146,6 +146,20 @@ establish initialized atomic duties, all recursive machine runs or the full host
 contract. GC-entry runtime, old-prefix closure and physical resources remain
 explicit where stated.
 [Verify these continuations](../audit.md#wasm-selected-field-and-allocating-mixed-gc-continuation).
+
+[RepairedRawGcOutsideFetch](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcOutsideFetch.lean)
+derives selected typed pointer fixedness for the actual compacted interval,
+including unallocated cells at or beyond its frontier. Old-pointer duties are
+sufficient but are no longer required by the selected primitive/caller results.
+The original decoder's numeric unsigned-load bounds are exactly related to this
+typed interval condition; raw word width does not imply allocation or oldness.
+[RepairedRawGcWordContinuation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcWordContinuation.lean)
+uses actual name-record bytes to discharge the typed atomic duties for full EQ
+and original READ/all18 application to actual native16/drop/EQ. Numeric bounds
+on the selected loads and actual runtime/resources remain explicit. Establishing
+those bounds universally through initialization, raw cache/READ, metadata,
+PRINT aliases and real recursive callers remains open.
+[Verify these raw-word entries](../audit.md#wasm-outside-interval-raw-words-and-actual-collector-continuation).
 
 - [ ] Complete the intended original source correspondence for raw all18 certificates
   and the full program theorem. The finite raw carried-source certificate/program

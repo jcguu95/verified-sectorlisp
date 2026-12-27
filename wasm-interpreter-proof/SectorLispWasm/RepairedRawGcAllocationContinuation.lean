@@ -41,7 +41,7 @@ theorem relocate_allocated_fields {shape : Shape} (left right : Plan shape) (mar
     operands at their common frontier and preserves the whole two-sided heap
     field relation for later callers. Both target fetches, two ticks, allocation,
     complete raw/name state, memory growth and host effects are constructed.
-    Only selected atomic pairs require an old-pointer duty. GC-entry runtime,
+    Only selected atomic pairs require an outside-interval duty. GC-entry runtime,
     old-prefix closure and physical room remain explicit. -/
 theorem raw_cons_after_mixed_gc_selected
     (src leftHeap rightHeap : Heap) (mark base leftNext rightNext : Nat)
@@ -53,8 +53,8 @@ theorem raw_cons_after_mixed_gc_selected
     (found : AssemblyLisp.fetch (AssemblyLisp.collect st leftHeap leftNext) arguments=some (first,rest))
     (secondFound : AssemblyLisp.fetch (AssemblyLisp.collect st leftHeap leftNext) rest=some (second,tail))
     (env : RepairedReader.EvaluatorRuntime) (bounds : ScanBounds)
-    (firstAtomic : FetchAtomicOld mark arguments first rest)
-    (secondAtomic : FetchAtomicOld mark rest second tail)
+    (firstAtomic : FetchAtomicOutside mark leftNext arguments first rest)
+    (secondAtomic : FetchAtomicOutside mark leftNext rest second tail)
     (names : SourceNames) (fuel : Nat) (steps pending hits : I32)
     (s : StoreRecord) (m : Memory) (caller : Frame) (b : HostBindings) (w : HostWorld)
     (dynamic : List (Nat × List X86.Byte)) (symbol : Nat)
@@ -85,8 +85,8 @@ theorem raw_cons_after_mixed_gc_selected
       Encodable (mapPtr (relocate leftPlan rightPlan mark) (.cell leftNext)) ∧ EvaluationEffects w (hitWorld w 12) [] := by
   obtain ⟨shape,leftPlan,rightPlan,leftCount,rightCount,leftLayout,rightLayout,fields⟩ :=
     heap_collect_closed_field_bijection left right order closed
-  have targetFirst := relocate_selected_fetch (rightNext:=rightNext) fields found firstAtomic
-  have targetSecond := relocate_selected_fetch (rightNext:=rightNext) fields secondFound secondAtomic
+  have targetFirst := relocate_selected_fetch_outside (rightNext:=rightNext) leftCount fields found firstAtomic
+  have targetSecond := relocate_selected_fetch_outside (rightNext:=rightNext) leftCount fields secondFound secondAtomic
   have frontierEq : leftNext=rightNext := leftCount.trans rightCount.symm
   have fixed : mapPtr (relocate leftPlan rightPlan mark) (.cell leftNext)=.cell rightNext := by
     change Ptr.cell (relocate leftPlan rightPlan mark leftNext)=Ptr.cell rightNext

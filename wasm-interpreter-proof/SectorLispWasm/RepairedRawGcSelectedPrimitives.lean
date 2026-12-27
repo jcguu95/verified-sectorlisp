@@ -17,8 +17,8 @@ theorem raw_projection_after_mixed_gc_selected
     (found : AssemblyLisp.fetch (AssemblyLisp.collect st leftHeap leftNext) arguments=some (first,rest))
     (field : AssemblyLisp.fetch (AssemblyLisp.collect st leftHeap leftNext) first=some (head,tail))
     (env : RepairedReader.EvaluatorRuntime) (bounds : ScanBounds)
-    (firstAtomic : FetchAtomicOld mark arguments first rest)
-    (fieldAtomic : FetchAtomicOld mark first head tail)
+    (firstAtomic : FetchAtomicOutside mark leftNext arguments first rest)
+    (fieldAtomic : FetchAtomicOutside mark leftNext first head tail)
     (names : SourceNames) (fuel : Nat) (steps pending hits : I32)
     (s : StoreRecord) (m : Memory) (caller : Frame) (b : HostBindings) (w : HostWorld)
     (dynamic : List (Nat × List X86.Byte)) (symbol : Nat)
@@ -41,8 +41,8 @@ theorem raw_projection_after_mixed_gc_selected
       Encodable (mapPtr (relocate leftPlan rightPlan mark) (if takeCar then head else tail)) ∧ EvaluationEffects w (hitWorld w (if takeCar then 14 else 15)) [] := by
   obtain ⟨shape,leftPlan,rightPlan,leftCount,rightCount,leftLayout,rightLayout,fields⟩ :=
     heap_collect_closed_field_bijection left right order closed
-  have targetFirst := relocate_selected_fetch (rightNext:=rightNext) fields found firstAtomic
-  have targetField := relocate_selected_fetch (rightNext:=rightNext) fields field fieldAtomic
+  have targetFirst := relocate_selected_fetch_outside (rightNext:=rightNext) leftCount fields found firstAtomic
+  have targetField := relocate_selected_fetch_outside (rightNext:=rightNext) leftCount fields field fieldAtomic
   cases takeCar with
   | false =>
     obtain ⟨actions,run,post,encoded,effects⟩ := raw_apply_cdr_correct env bounds
@@ -74,7 +74,7 @@ theorem raw_atom_after_mixed_gc_selected
     (st : AssemblyLisp.EvalState) (arguments rest first environment : Ptr)
     (found : AssemblyLisp.fetch (AssemblyLisp.collect st leftHeap leftNext) arguments=some (first,rest))
     (env : RepairedReader.EvaluatorRuntime) (bounds : ScanBounds)
-    (firstAtomic : FetchAtomicOld mark arguments first rest)
+    (firstAtomic : FetchAtomicOutside mark leftNext arguments first rest)
     (names : SourceNames) (fuel : Nat) (steps pending hits : I32)
     (s : StoreRecord) (m : Memory) (caller : Frame) (b : HostBindings) (w : HostWorld)
     (dynamic : List (Nat × List X86.Byte)) (symbol : Nat)
@@ -97,7 +97,7 @@ theorem raw_atom_after_mixed_gc_selected
       Encodable (AssemblyLisp.atomResult first) ∧ EvaluationEffects w (hitWorld w 13) [] := by
   obtain ⟨shape,leftPlan,rightPlan,leftCount,rightCount,leftLayout,rightLayout,fields⟩ :=
     heap_collect_closed_field_bijection left right order closed
-  have targetFirst := relocate_selected_fetch (rightNext:=rightNext) fields found firstAtomic
+  have targetFirst := relocate_selected_fetch_outside (rightNext:=rightNext) leftCount fields found firstAtomic
   obtain ⟨actions,run,post,encoded,effects⟩ := raw_apply_atom_correct env bounds
     (AssemblyLisp.collect st rightHeap rightNext) names fuel steps pending hits s m caller b w dynamic
     symbol (mapPtr (relocate leftPlan rightPlan mark) arguments)

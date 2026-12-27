@@ -541,3 +541,6 @@ import SectorLispWasm.RepairedRawReadApplicationGcThenEq
 
 import SectorLispWasm.RepairedRawGcSelectedPrimitives
 import SectorLispWasm.RepairedRawGcAllocationContinuation
+
+import SectorLispWasm.RepairedRawGcOutsideFetch
+import SectorLispWasm.RepairedRawGcWordContinuation

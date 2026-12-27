@@ -5281,31 +5281,31 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAtomicFetch SectorLisp.WasmBridge.RawGcBoundary.relocate_selected_fetch
   ```
 
-- **raw_eq_after_mixed_gc_selected** — Construct complete actual EQ after either original mixed-GC outcome with only its two selected atomic-fetch duties, preserving the original typed EQ result, ticks, complete raw state and host effects. Cell operands impose no atomic condition. Source prefix closure and target raw runtime remain explicit.
+- **raw_eq_after_mixed_gc_selected** — Construct complete actual EQ after either original mixed-GC outcome with only the two selected atomic pairs outside the actual compacted interval. Old pointers and dangling cells at or beyond the returned frontier are retained; cell operands impose no atomic condition. Preserve the original typed EQ result, ticks, complete raw state and host effects. Source prefix closure and target raw runtime remain explicit.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAtomicEqExecution SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc_selected
   ```
 
-- **raw_collect_then_eq_selected** — Construct complete actual native16/drop/EQ from GC-entry runtime and finite source copy, preserving any original mixed-order comparison outcome. Only its two selected atomic pairs require old pointers; unused fields impose no condition. Derive target fetches, returned raw state/closure, ticks, growth and host effects. Prefix closure, GC-entry runtime/resources/binding remain explicit.
+- **raw_collect_then_eq_selected** — Construct complete actual native16/drop/EQ from GC-entry runtime and finite source copy, preserving either original mixed-order comparison outcome. Only its two selected atomic pairs must lie outside the actual compacted interval, including dangling cells above the returned frontier. Unused fields impose no condition. Derive target fetches, returned raw state/closure, ticks, growth and host effects. Prefix closure, GC-entry runtime/resources/binding remain explicit.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_collect_then_eq_selected
   ```
 
-- **raw_read_application_collect_then_eq_selected** — Original finite READ and all18 raw named Evlis/Apply children discharge parent-frontier order and source prefix closure, then construct actual native16/drop/EQ with only the two selected atomic pair duties. Collect the actual Apply result at the parent frontier and retain the same final source names and either mixed-GC outcome. No global atomic condition, child heap frame or future machine run is supplied. GC-entry runtime/resources/binding and selected decoded pointers remain explicit; children machine execution, initialization and full host correspondence remain open.
+- **raw_read_application_collect_then_eq_selected** — Original finite READ and all18 raw named Evlis/Apply children discharge parent-frontier order and source prefix closure, then construct actual native16/drop/EQ with only the two selected atomic pairs outside the actual compacted interval. Collect the actual Apply result at the parent frontier and retain the same final source names and either mixed-GC outcome. Dangling outside cells are retained; no global atomic condition, child heap frame or future machine run is supplied. GC-entry runtime/resources/binding and the selected interval duty remain explicit; children machine execution, initialization and full host correspondence remain open.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadApplicationGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq_selected
   ```
 
-- **raw_projection_after_mixed_gc_selected** — Construct complete actual CAR or CDR after either original mixed-GC outcome. The two target operand fetches follow the same shared heap relation; only the selected atomic pairs need old pointers. Return the corresponding typed pointer, exact tick, full raw state and host effects without an allocated-result premise. Source prefix closure and target runtime remain explicit.
+- **raw_projection_after_mixed_gc_selected** — Construct complete actual CAR or CDR after either original mixed-GC outcome. Derive both target operand fetches from the shared heap relation and require outside-interval pointers only in selected atomic pairs, retaining dangling cells above the returned frontier. Return the corresponding typed pointer, exact tick, full raw state and host effects without an allocated-result premise. Source prefix closure and target runtime remain explicit.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcSelectedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_projection_after_mixed_gc_selected
   ```
 
-- **raw_atom_after_mixed_gc_selected** — Construct complete actual ATOM after either original mixed-GC outcome, deriving its selected target fetch and preserving the original typed atom/cell test, complete raw state, tick and host effects. Only the actual atomic pair requires old pointers. Source prefix closure and target runtime remain explicit.
+- **raw_atom_after_mixed_gc_selected** — Construct complete actual ATOM after either original mixed-GC outcome, deriving its selected target fetch and preserving the original typed atom/cell test, complete raw state, tick and host effects. Only the actual atomic pair requires outside-interval pointers, including dangling cells above the returned frontier. Source prefix closure and target runtime remain explicit.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcSelectedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_atom_after_mixed_gc_selected
@@ -5317,8 +5317,64 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAllocationContinuation SectorLisp.WasmBridge.RawGcBoundary.relocate_allocated_fields
   ```
 
-- **raw_cons_after_mixed_gc_selected** — Construct complete actual CONS after either original mixed-GC outcome: derive both target fetches, allocate the corresponding operands at the common frontier, and retain the whole two-sided heap field relation after allocation for later callers. Preserve the related typed result, two ticks, complete raw/name state, physical memory growth and host effects. Only selected atomic pairs require old pointers; source prefix closure, GC-entry runtime and physical room remain explicit. This primitive continuation does not establish the full recursive or initialized host theorem.
+- **raw_cons_after_mixed_gc_selected** — Construct complete actual CONS after either original mixed-GC outcome: derive both target fetches, allocate corresponding operands at the common frontier, and retain the whole two-sided heap field relation after allocation for later callers. Preserve the related typed result, two ticks, complete raw/name state, physical memory growth and host effects. Only selected atomic pairs require outside-interval pointers, retaining dangling cells above the returned frontier; source prefix closure, GC-entry runtime and physical room remain explicit. This primitive continuation does not establish the full recursive or initialized host theorem.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAllocationContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_cons_after_mixed_gc_selected
+  ```
+
+## WASM outside-interval raw words and actual collector continuation
+
+- **old_pointer_outside** — Derive outside-interval typed pointers from old pointers. Outside pointers additionally include dangling cells at or beyond the compacted frontier; liveness is not asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOutsideFetch SectorLisp.WasmBridge.RawGcBoundary.old_pointer_outside
+  ```
+
+- **fetch_atomic_old_outside** — Derive the weaker selected outside-interval duty from the earlier selected old-pointer duty. Cell fetches impose no atomic condition; the converse is not assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOutsideFetch SectorLisp.WasmBridge.RawGcBoundary.fetch_atomic_old_outside
+  ```
+
+- **relocate_outside_pointer** — Prove exact typed pointer fixedness for atoms and cells outside the actual GC permutation interval, including unallocated cells above the compacted frontier. Neither width nor liveness is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOutsideFetch SectorLisp.WasmBridge.RawGcBoundary.relocate_outside_pointer
+  ```
+
+- **relocate_selected_fetch_outside** — Derive the selected target fetch from actual heap correspondence and the source outcome compacted frontier. Require outside-interval pointers only for an atomic argument pair, retaining old and dangling-above-frontier pointers. No target fetch or condition on unused raw fields is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOutsideFetch SectorLisp.WasmBridge.RawGcBoundary.relocate_selected_fetch_outside
+  ```
+
+- **decoded_pointer_outside** — Prove exact equivalence between numeric unsigned-word interval bounds and the typed outside-interval condition for every original decoder-admitted pointer. Aligned dangling cells remain admitted; neither allocation nor a width-to-liveness inference is used.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOutsideFetch SectorLisp.WasmBridge.RawGcBoundary.decoded_pointer_outside
+  ```
+
+- **raw_fields_outside_iff** — Relate both actual raw halfword load bounds exactly to their decoded outside-interval pointer pair. The original raw field decoder, invalid-word behavior and dangling cells are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOutsideFetch SectorLisp.WasmBridge.RawGcBoundary.raw_fields_outside_iff
+  ```
+
+- **raw_selected_fields_outside** — Derive the selected typed interval duty from actual record-byte coherence, its source fetch and numeric bounds on the actual selected unsigned loads. Cell arguments need no atomic bounds. No target fetch, unchanged-field oracle or allocation premise is supplied.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOutsideFetch SectorLisp.WasmBridge.RawGcBoundary.raw_selected_fields_outside
+  ```
+
+- **raw_eq_after_mixed_gc_words** — Construct complete actual EQ after either original mixed-GC outcome using numeric bounds on the actual current name-record unsigned loads. The target raw runtime supplies record-byte coherence and the typed selected duties are derived. Preserve the original typed result, ticks, full state and host effects, retaining dangling outside cells. Source prefix closure, target runtime and numeric bounds remain explicit; these bounds are not established for all initialized inputs.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcWordContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc_words
+  ```
+
+- **raw_read_application_collect_then_eq_words** — Original finite READ and all18 named application children derive order and prefix closure, while actual GC-entry record bytes and numeric selected-load bounds derive typed atomic duties. Construct complete actual native16/drop/EQ with the actual Apply result, parent frontier, final names and exact returned store/memory/world, typed EQ, closure, ticks, growth and host effects. Retain either mixed-GC outcome and outside dangling cells. No global or selected old-pointer premise, child frame or future machine run occurs. GC-entry runtime/resources/binding and numeric selected-load bounds remain explicit; universal bounds, initialization, original metadata/PRINT alias correspondence and the full recursive/host theorem remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcWordContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq_words
   ```

@@ -41,8 +41,8 @@ theorem raw_read_application_collect_then_eq_selected
     (arguments rest first second tail environment : Ptr)
     (found : AssemblyLisp.fetch (AssemblyLisp.collect gcState leftHeap leftNext) arguments=some (first,rest))
     (secondFound : AssemblyLisp.fetch (AssemblyLisp.collect gcState leftHeap leftNext) rest=some (second,tail))
-    (firstAtomic : FetchAtomicOld st.data.next arguments first rest)
-    (secondAtomic : FetchAtomicOld st.data.next rest second tail)
+    (firstAtomic : FetchAtomicOutside st.data.next leftNext arguments first rest)
+    (secondAtomic : FetchAtomicOutside st.data.next leftNext rest second tail)
     (symbol : Nat) (kind : AssemblyLisp.builtinKind symbol=.eq)
     (b : HostBindings) (address : Nat) (binding : profile.runtime.inst.funcs[16]?=some address)
     (closure : profile.runtime.funcs[address]?=some
@@ -148,7 +148,7 @@ theorem raw_read_application_collect_then_eq
         lengthMem m≤lengthMem m' ∧ EvaluationEffects w (hitWorld w' 11) [] := by
   exact raw_read_application_collect_then_eq_selected read valid dataEq head sourceTail profile maximum
     inputs source costEq encoded capacity left arguments rest first second tail environment found secondFound
-    (atomic_fields_old_selected atomic found) (atomic_fields_old_selected atomic secondFound)
+    (fetch_atomic_old_outside (atomic_fields_old_selected atomic found)) (fetch_atomic_old_outside (atomic_fields_old_selected atomic secondFound))
     symbol kind b address binding closure
 
 end SectorLisp.WasmBridge.RawGcBoundary

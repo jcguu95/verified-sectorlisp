@@ -1,10 +1,10 @@
-import SectorLispWasm.RepairedRawGcAtomicFetch
+import SectorLispWasm.RepairedRawGcOutsideFetch
 import SectorLispWasm.RepairedRawPrimitives
 
 namespace SectorLisp.WasmBridge.RawGcBoundary
 open RepairedReader Wasm SlispCompiler.Wasm
 
-/-- Full actual EQ across either original mixed-GC order uses old atomic
+/-- Full actual EQ across either original mixed-GC order uses outside-interval atomic
     decoded pointers only when its two actual fetch arguments are atomic.
     Cell arguments require no atomic-field condition. Target operand fetches,
     typed EQ, ticks, complete raw state and host effects are derived. -/
@@ -18,8 +18,8 @@ theorem raw_eq_after_mixed_gc_selected
     (found : AssemblyLisp.fetch (AssemblyLisp.collect st leftHeap leftNext) arguments=some (first,rest))
     (secondFound : AssemblyLisp.fetch (AssemblyLisp.collect st leftHeap leftNext) rest=some (second,tail))
     (env : RepairedReader.EvaluatorRuntime) (bounds : ScanBounds)
-    (firstAtomic : FetchAtomicOld mark arguments first rest)
-    (secondAtomic : FetchAtomicOld mark rest second tail)
+    (firstAtomic : FetchAtomicOutside mark leftNext arguments first rest)
+    (secondAtomic : FetchAtomicOutside mark leftNext rest second tail)
     (names : SourceNames) (fuel : Nat) (steps pending hits : I32)
     (s : StoreRecord) (m : Memory) (caller : Frame) (b : HostBindings) (w : HostWorld)
     (dynamic : List (Nat × List X86.Byte)) (symbol : Nat)
@@ -42,8 +42,8 @@ theorem raw_eq_after_mixed_gc_selected
       Encodable (AssemblyLisp.eqResult first second) ∧ EvaluationEffects w (hitWorld w 11) [] := by
   obtain ⟨shape,leftPlan,rightPlan,leftCount,rightCount,leftLayout,rightLayout,fields⟩ :=
     heap_collect_closed_field_bijection left right order closed
-  have targetFirst := relocate_selected_fetch (rightNext:=rightNext) fields found firstAtomic
-  have targetSecond := relocate_selected_fetch (rightNext:=rightNext) fields secondFound secondAtomic
+  have targetFirst := relocate_selected_fetch_outside (rightNext:=rightNext) leftCount fields found firstAtomic
+  have targetSecond := relocate_selected_fetch_outside (rightNext:=rightNext) leftCount fields secondFound secondAtomic
   have firstFetch : AssemblyLisp.fetch (AssemblyLisp.collect st rightHeap rightNext)
       (mapPtr (relocate leftPlan rightPlan mark) arguments)=
       some (mapPtr (relocate leftPlan rightPlan mark) first,
@@ -103,8 +103,8 @@ theorem raw_eq_after_mixed_gc_atomic
       Encodable (AssemblyLisp.eqResult first second) ∧ EvaluationEffects w (hitWorld w 11) [] := by
   exact raw_eq_after_mixed_gc_selected src leftHeap rightHeap mark base leftNext rightNext
     pointer leftRoot rightRoot left right order closed st arguments rest first second tail environment
-    found secondFound env bounds (atomic_fields_old_selected atomic found)
-    (atomic_fields_old_selected atomic secondFound) names fuel steps pending hits s m caller b w dynamic
+    found secondFound env bounds (fetch_atomic_old_outside (atomic_fields_old_selected atomic found))
+    (fetch_atomic_old_outside (atomic_fields_old_selected atomic secondFound)) names fuel steps pending hits s m caller b w dynamic
     symbol state positive instanceEq kind
 
 
