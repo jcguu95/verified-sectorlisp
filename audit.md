@@ -3734,3 +3734,50 @@ These pinned Lean4.36.0 source-induction steps use `autoImplicit=false` and stan
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationAnonymous SectorLisp.WasmBridge.RepairedReader.raw_evaluation_anonymous_simulation
   ```
+
+
+## WASM raw-record ordinary application and collection
+
+These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. The actual collector is constructed from source car-first collection, source representation, heap ordering and exact peak capacity. This scope does not cover arbitrary mixed collection or dangling-cell dereference, and does not construct all18 recursive source certificates.
+
+- **RawRecordEvaluationInputs.collectorInitial** — Derive the actual collector entry from raw evaluator state and the source frontier.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorInitial SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.collectorInitial
+  ```
+
+- **RawRecordEvaluationState.afterCollectorCopy** — Restore raw evaluator state from an actual car-first copy, preserving ordered names and raw fields; source pointer bounds remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorInitial SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterCollectorCopy
+  ```
+
+- **raw_collect_source_peak_simulation** — Construct the full native16 run from the same source collection and exact peak budget. Source representation, heap ordering and car-first collection are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorPeakSimulation SectorLisp.WasmBridge.RepairedReader.raw_collect_source_peak_simulation
+  ```
+
+- **raw_evaluation_ordinary_wrapper** — Construct ordinary Eval22 and dynamic21 around a uniform application20 induction hypothesis.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationOrdinary SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_wrapper
+  ```
+
+- **raw_evaluation_application_prefix** — Construct application20 through the two Evlis/Apply child calls to the actual collector entry, using exact source traces.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationApplicationPrefix SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_prefix
+  ```
+
+- **raw_evaluation_application_collected** — Construct full application20 including actual collect16 and caller return. Only two child induction hypotheses remain; car-first source identity, ordering and peak capacity remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationApplicationCollected SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_collected
+  ```
+
+- **raw_evaluation_ordinary_collected** — Compose the proved application20 and collector with ordinary Eval22/dynamic21. Full mutual certificate construction and arbitrary mixed-GC correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationApplicationCollected SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_collected
+  ```

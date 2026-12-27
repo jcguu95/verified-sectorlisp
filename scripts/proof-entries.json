@@ -4745,7 +4745,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.PrintMutationFailure",
     "declaration": "SectorLisp.WasmBridge.put_mutation_heap_failure",
-    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "scope": "Constructed complete put32→emit24→emit23→event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_mutation_heap_failure",
     "group": "WASM PRINT mutation failure execution"
   },
@@ -4755,7 +4755,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.PrintMutationFailure",
     "declaration": "SectorLisp.WasmBridge.put_mutation_memory_failure",
-    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "scope": "Constructed complete put32→emit24→emit23→event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_mutation_memory_failure",
     "group": "WASM PRINT mutation failure execution"
   },
@@ -4765,7 +4765,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.PrintMutationFailure",
     "declaration": "SectorLisp.WasmBridge.put_output_limit_failure",
-    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "scope": "Constructed complete put32→emit24→emit23→event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_output_limit_failure",
     "group": "WASM PRINT mutation failure execution"
   },
@@ -4775,7 +4775,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.PrintMutationFailure",
     "declaration": "SectorLisp.WasmBridge.put_event_limit_failure",
-    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "scope": "Constructed complete put32→emit24→emit23→event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_event_limit_failure",
     "group": "WASM PRINT mutation failure execution"
   },
@@ -4885,7 +4885,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.NameFuelFailure",
     "declaration": "SectorLisp.WasmBridge.print_exhausted_state",
-    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel≤name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.print_exhausted_state",
     "group": "WASM recursive name failure execution"
   },
@@ -4895,7 +4895,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.NameFuelFailure",
     "declaration": "SectorLisp.WasmBridge.name_zero_fuel_failure",
-    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel≤name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.name_zero_fuel_failure",
     "group": "WASM recursive name failure execution"
   },
@@ -4905,7 +4905,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.NameFuelFailure",
     "declaration": "SectorLisp.WasmBridge.name_recursive_fuel_failure",
-    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel≤name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.name_recursive_fuel_failure",
     "group": "WASM recursive name failure execution"
   },
@@ -4915,7 +4915,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.InitializedNameFuelFailure",
     "declaration": "SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure",
-    "scope": "Complete native33 fuel exhaustion for all twelve actual initialized builtin names; original decoded memory and restored runtime derived, exact prefix observations and exhausted store. Initial fuel\u2264name length and host capacities/no mutations explicit; full interpreter failure correctness remains open.",
+    "scope": "Complete native33 fuel exhaustion for all twelve actual initialized builtin names; original decoded memory and restored runtime derived, exact prefix observations and exhausted store. Initial fuel≤name length and host capacities/no mutations explicit; full interpreter failure correctness remains open.",
     "group": "WASM recursive name failure execution",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedNameFuelFailure SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure"
   },
@@ -5678,5 +5678,75 @@
     "title": "raw_evaluation_anonymous_simulation",
     "scope": "A uniform Eval induction hypothesis constructs anonymous Apply, complete Pairlis recursion/allocation, current body fetches, full raw-record state and native caller return. Source binding cost, allocation ceiling and encodable environment remain explicit. Full intended interpreter correctness remains open.",
     "group": "WASM raw-record Apply transport"
+  },
+  {
+    "key": "raw-application-RawRecordEvaluationInputs.collectorInitial",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCollectorInitial",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.collectorInitial",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorInitial SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.collectorInitial",
+    "title": "RawRecordEvaluationInputs.collectorInitial",
+    "scope": "Derive the actual collector entry from raw evaluator state and the source frontier.",
+    "group": "WASM raw-record ordinary application and collection"
+  },
+  {
+    "key": "raw-application-RawRecordEvaluationState.afterCollectorCopy",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCollectorInitial",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterCollectorCopy",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorInitial SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterCollectorCopy",
+    "title": "RawRecordEvaluationState.afterCollectorCopy",
+    "scope": "Restore raw evaluator state from an actual car-first copy, preserving ordered names and raw fields; source pointer bounds remain explicit.",
+    "group": "WASM raw-record ordinary application and collection"
+  },
+  {
+    "key": "raw-application-raw_collect_source_peak_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCollectorPeakSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_collect_source_peak_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorPeakSimulation SectorLisp.WasmBridge.RepairedReader.raw_collect_source_peak_simulation",
+    "title": "raw_collect_source_peak_simulation",
+    "scope": "Construct the full native16 run from the same source collection and exact peak budget. Source representation, heap ordering and car-first collection are explicit.",
+    "group": "WASM raw-record ordinary application and collection"
+  },
+  {
+    "key": "raw-application-raw_evaluation_ordinary_wrapper",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationOrdinary",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_wrapper",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationOrdinary SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_wrapper",
+    "title": "raw_evaluation_ordinary_wrapper",
+    "scope": "Construct ordinary Eval22 and dynamic21 around a uniform application20 induction hypothesis.",
+    "group": "WASM raw-record ordinary application and collection"
+  },
+  {
+    "key": "raw-application-raw_evaluation_application_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationApplicationPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_prefix",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationApplicationPrefix SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_prefix",
+    "title": "raw_evaluation_application_prefix",
+    "scope": "Construct application20 through the two Evlis/Apply child calls to the actual collector entry, using exact source traces.",
+    "group": "WASM raw-record ordinary application and collection"
+  },
+  {
+    "key": "raw-application-raw_evaluation_application_collected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationApplicationCollected",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_collected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationApplicationCollected SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_collected",
+    "title": "raw_evaluation_application_collected",
+    "scope": "Construct full application20 including actual collect16 and caller return. Only two child induction hypotheses remain; car-first source identity, ordering and peak capacity remain explicit.",
+    "group": "WASM raw-record ordinary application and collection"
+  },
+  {
+    "key": "raw-application-raw_evaluation_ordinary_collected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationApplicationCollected",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_collected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationApplicationCollected SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_collected",
+    "title": "raw_evaluation_ordinary_collected",
+    "scope": "Compose the proved application20 and collector with ordinary Eval22/dynamic21. Full mutual certificate construction and arbitrary mixed-GC correspondence remain open.",
+    "group": "WASM raw-record ordinary application and collection"
   }
 ]
