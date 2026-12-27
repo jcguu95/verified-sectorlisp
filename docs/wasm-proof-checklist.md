@@ -41,10 +41,17 @@ Lean4.36.0 checks with standard axioms and no warnings/errors/sorry.
 record the distinction from the earlier projected traces. No original leaf gate
 is closed solely by these prerequisites.
 
+- [x] The exact innermost direct count-write leaf and its concrete entry12/16 now share the same stateful origin, actual entry store/world and scope BrowserRun; complete source/result contexts are retained by `OwnedStatefulCountWrite`: `StatefulCountWrite.initialized_stateful_count_writer` and `initialized_owned_count_write`.
+
+[The stateful count-write association](wasm-stateful-count-write.md) adds8 public
+declarations; its module/current root/combined49-declaration dependency audit
+pass strict Lean4.36.0. Exact historical parent subprefix, invocation slice/PC and
+numerical bounds remain open.
+
 ## Immediate dependency order
 
 1. Connect the proved stateful scope histories to the exact chronological subprefix and historical invocation slice of the particular parent run, preserving host holes and label/local return/trap contexts.
-2. Associate the exact innermost count-write witness with its stateful native origin and derive historical owner/PC12 or16. The projected address classifier and closure table alone are insufficient.
+2. Use the proved same-scope stateful entry12/16 association and complete count-write contexts to derive historical invocation/caller/PC provenance. The entry address result does not establish an exact chronological parent subprefix.
 3. Derive application20 local3's saved pre-Evlis count, its order relative to active marks and its bounds across Evlis/Apply/GC.
 4. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.
 5. Prove copy/collector mark/base/next/scratch bounds for every real prefix and return/failure branch.

@@ -71,6 +71,8 @@ metadata/raw-alias/mixed-GC source correspondence remain open.
 [Active stacks and stateful native histories](wasm-stateful-frame-origins.md)
 add a real scope BrowserRun with correlated stores/worlds and a root-reachable
 entry store/world. The earlier ScopeTrace and count-write classifier above keep
-their original statements. Associating the same count-write leaf with the new
-stateful origin, and proving the exact chronological parent subprefix and
-historical instruction/PC relationship, remain open.
+their original statements. The subsequent
+[stateful count-write association](wasm-stateful-count-write.md) pairs the same
+leaf and concrete entry12/16 with that stateful origin and retains complete
+source/result contexts. The exact chronological parent subprefix and historical
+instruction/PC relationship remain open.

@@ -741,3 +741,4 @@ import SectorLispWasm.NativeScopeWrites
 import SectorLispWasm.NativeFrameOrigins
 import SectorLispWasm.ActiveStackShape
 import SectorLispWasm.StatefulFrameOrigins
+import SectorLispWasm.StatefulCountWrite

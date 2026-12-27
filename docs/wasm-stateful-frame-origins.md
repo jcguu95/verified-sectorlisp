@@ -50,11 +50,13 @@ provenance therefore remain open. The scope history itself is stateful and
 fully correlated; the entry-to-parent-history relationship is still incomplete.
 
 The earlier `NativeFrameOrigins.initialized_count_writer` classifies the exact
-innermost count-writing scope as native12/16. Its projected-origin witness has
-not been replaced by a theorem associating that same write leaf with the new
-stateful origin. This association, historical instruction/PC ownership,
-application20 local3 saved marks, and all numerical allocator/copy/collector
-prefix bounds remain required before discharging signed host mutation guards.
+innermost count-writing scope as native12/16. The subsequent
+[stateful count-write association](wasm-stateful-count-write.md) now pairs the
+same direct leaf and concrete entry12/16 with the new stateful origin and
+retains complete source/result contexts. Historical chronological parent
+subprefix, invocation/caller/PC ownership, application20 local3 saved marks,
+and all numerical allocator/copy/collector prefix bounds remain required before
+discharging signed host mutation guards.
 
 The existing signed-host bridge's count≤limit≤1m premise is sufficient, not an
 already proved fact for all original metadata and failed executions. The
