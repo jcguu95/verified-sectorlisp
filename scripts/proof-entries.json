@@ -11098,5 +11098,325 @@
     "scope": "Construct complete Evlis17 head\u2192saved-tail\u2192abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.",
     "group": "Exact fuel and Evlis failure after completed heads",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_symbol_head_zero_abort"
+  },
+  {
+    "key": "precise-reader-ColdScanPreciseCost-precise_scan_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ColdScanPreciseCost",
+    "declaration": "SectorLisp.WasmBridge.ColdScanner.precise_scan_correct",
+    "title": "precise_scan_correct",
+    "scope": "Construct complete original finite scanToken/native26 execution with result.consumed\u2264fuel; retain the entire remaining input queue, exact raw cache/pending/counters/store/memory and ordered echo/events. Token-capacity and host bounds remain explicit; no child-run oracle.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ColdScanPreciseCost SectorLisp.WasmBridge.ColdScanner.precise_scan_correct"
+  },
+  {
+    "key": "precise-reader-ColdScanPreciseRefinement-precise_scan_refines",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ColdScanPreciseRefinement",
+    "declaration": "SectorLisp.WasmBridge.ColdScanner.precise_scan_refines",
+    "title": "precise_scan_refines",
+    "scope": "Construct complete original finite scanToken/native26 execution with result.consumed\u2264fuel; retain the entire remaining input queue, exact raw cache/pending/counters/store/memory and ordered echo/events. Token-capacity and host bounds remain explicit; no child-run oracle.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ColdScanPreciseRefinement SectorLisp.WasmBridge.ColdScanner.precise_scan_refines"
+  },
+  {
+    "key": "precise-reader-RepairedReadScannerPrecise-read_scan_precise_refines",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadScannerPrecise",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_scan_precise_refines",
+    "title": "read_scan_precise_refines",
+    "scope": "Lift exact consumed-prefix scanner execution to complete original reader state, names, heap/page representation and ordered I/O; unread input is retained.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadScannerPrecise SectorLisp.WasmBridge.RepairedReader.read_scan_precise_refines"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseListPrefix-read_precise_list_scan_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseListPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_list_scan_prefix",
+    "title": "read_precise_list_scan_prefix",
+    "scope": "Construct the actual list30 entry/scanner/saved-local/close-or-cons continuation using consumed+1 fuel, retaining complete reader state/memory and ordered source observations; no child execution is supplied.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseListPrefix SectorLisp.WasmBridge.RepairedReader.read_precise_list_scan_prefix"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseListNil-read_precise_list_nil_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseListNil",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_list_nil_correct",
+    "title": "read_precise_list_nil_correct",
+    "scope": "Construct the actual list30 entry/scanner/saved-local/close-or-cons continuation using consumed+1 fuel, retaining complete reader state/memory and ordered source observations; no child execution is supplied.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseListNil SectorLisp.WasmBridge.RepairedReader.read_precise_list_nil_correct"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseListConsPrefix-read_precise_list_cons_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseListConsPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_list_cons_prefix",
+    "title": "read_precise_list_cons_prefix",
+    "scope": "Construct the actual list30 entry/scanner/saved-local/close-or-cons continuation using consumed+1 fuel, retaining complete reader state/memory and ordered source observations; no child execution is supplied.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseListConsPrefix SectorLisp.WasmBridge.RepairedReader.read_precise_list_cons_prefix"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseSimulation-PreciseReaderInputs.scanLayout",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.scanLayout",
+    "title": "scanLayout",
+    "scope": "Construct the corresponding original atomic/opening/NIL/cons source rule under exact-cost inputs, including actual native calls and full ReaderResult state/memory/frames/I/O. Opening/cons composition helpers consume uniform child hypotheses, discharged by the final mutual induction.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseSimulation SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.scanLayout"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseAtomSimulation-read_precise_atom_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseAtomSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_atom_simulation",
+    "title": "read_precise_atom_simulation",
+    "scope": "Construct the corresponding original atomic/opening/NIL/cons source rule under exact-cost inputs, including actual native calls and full ReaderResult state/memory/frames/I/O. Opening/cons composition helpers consume uniform child hypotheses, discharged by the final mutual induction.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseAtomSimulation SectorLisp.WasmBridge.RepairedReader.read_precise_atom_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseNilSimulation-read_precise_nil_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseNilSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_nil_simulation",
+    "title": "read_precise_nil_simulation",
+    "scope": "Construct the corresponding original atomic/opening/NIL/cons source rule under exact-cost inputs, including actual native calls and full ReaderResult state/memory/frames/I/O. Opening/cons composition helpers consume uniform child hypotheses, discharged by the final mutual induction.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseNilSimulation SectorLisp.WasmBridge.RepairedReader.read_precise_nil_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseOpeningSimulation-read_precise_opening_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseOpeningSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_opening_simulation",
+    "title": "read_precise_opening_simulation",
+    "scope": "Construct the corresponding original atomic/opening/NIL/cons source rule under exact-cost inputs, including actual native calls and full ReaderResult state/memory/frames/I/O. Opening/cons composition helpers consume uniform child hypotheses, discharged by the final mutual induction.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseOpeningSimulation SectorLisp.WasmBridge.RepairedReader.read_precise_opening_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseChildResources-PreciseReaderInputs.afterPrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseChildResources",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.afterPrefix",
+    "title": "afterPrefix",
+    "scope": "Derive each recursive child exact fuel/capacity/input/host contract from the actual completed prefix and original source effects, preserving remaining input and earlier I/O; no future state/run is supplied.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseChildResources SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.afterPrefix"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseConsSimulation-read_precise_cons_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseConsSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_cons_simulation",
+    "title": "read_precise_cons_simulation",
+    "scope": "Construct the corresponding original atomic/opening/NIL/cons source rule under exact-cost inputs, including actual native calls and full ReaderResult state/memory/frames/I/O. Opening/cons composition helpers consume uniform child hypotheses, discharged by the final mutual induction.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseConsSimulation SectorLisp.WasmBridge.RepairedReader.read_precise_cons_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseMutualCorrect-read_precise_object_cost_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseMutualCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_object_cost_simulation",
+    "title": "read_precise_object_cost_simulation",
+    "scope": "Mutual induction over all five original Read/Object/List constructors constructs every actual recursive object29/list30 call under the precise shared contract. No recursive child-run/IH is a premise of the final theorem; exact cost, full state/heap/names/frames and ordered I/O are retained.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseMutualCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_object_cost_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseMutualCorrect-read_precise_list_cost_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseMutualCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_list_cost_simulation",
+    "title": "read_precise_list_cost_simulation",
+    "scope": "Mutual induction over all five original Read/Object/List constructors constructs every actual recursive object29/list30 call under the precise shared contract. No recursive child-run/IH is a premise of the final theorem; exact cost, full state/heap/names/frames and ordered I/O are retained.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseMutualCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_list_cost_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseMutualCorrect-read_precise_object_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseMutualCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_object_simulation",
+    "title": "read_precise_object_simulation",
+    "scope": "Mutual induction over all five original Read/Object/List constructors constructs every actual recursive object29/list30 call under the precise shared contract. No recursive child-run/IH is a premise of the final theorem; exact cost, full state/heap/names/frames and ordered I/O are retained.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseMutualCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_object_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseMutualCorrect-read_precise_list_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseMutualCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_list_simulation",
+    "title": "read_precise_list_simulation",
+    "scope": "Mutual induction over all five original Read/Object/List constructors constructs every actual recursive object29/list30 call under the precise shared contract. No recursive child-run/IH is a premise of the final theorem; exact cost, full state/heap/names/frames and ordered I/O are retained.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseMutualCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_list_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseValueCorrect-read_precise_value_cost_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseValueCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_value_cost_simulation",
+    "title": "read_precise_value_cost_simulation",
+    "scope": "Construct complete actual read_value31 or its body from all original finite READ cost derivations, including the real pending reset, every mutually recursive child and caller return. PreciseReaderInputs requires cost\u2264fuel and retains unused input; full reader state/memory/frames and ordered I/O survive.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseValueCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_value_cost_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseValueCorrect-read_precise_value_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseValueCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_value_simulation",
+    "title": "read_precise_value_simulation",
+    "scope": "Construct complete actual read_value31 or its body from all original finite READ cost derivations, including the real pending reset, every mutually recursive child and caller return. PreciseReaderInputs requires cost\u2264fuel and retains unused input; full reader state/memory/frames and ordered I/O survive.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseValueCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_value_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseValueResetCorrect-read_precise_value_body_cost_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseValueResetCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_value_body_cost_simulation",
+    "title": "read_precise_value_body_cost_simulation",
+    "scope": "Construct complete actual read_value31 or its body from all original finite READ cost derivations, including the real pending reset, every mutually recursive child and caller return. PreciseReaderInputs requires cost\u2264fuel and retains unused input; full reader state/memory/frames and ordered I/O survive.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseValueResetCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_value_body_cost_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseValueResetCorrect-PreciseReaderInputs.afterPendingReset",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseValueResetCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.afterPendingReset",
+    "title": "afterPendingReset",
+    "scope": "Construct complete actual read_value31 or its body from all original finite READ cost derivations, including the real pending reset, every mutually recursive child and caller return. PreciseReaderInputs requires cost\u2264fuel and retains unused input; full reader state/memory/frames and ordered I/O survive.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseValueResetCorrect SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.afterPendingReset"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseValueResetCorrect-read_precise_value_reset_cost_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseValueResetCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_value_reset_cost_simulation",
+    "title": "read_precise_value_reset_cost_simulation",
+    "scope": "Construct complete actual read_value31 or its body from all original finite READ cost derivations, including the real pending reset, every mutually recursive child and caller return. PreciseReaderInputs requires cost\u2264fuel and retains unused input; full reader state/memory/frames and ordered I/O survive.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseValueResetCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_value_reset_cost_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseValueResetCorrect-read_precise_value_reset_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseValueResetCorrect",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_precise_value_reset_simulation",
+    "title": "read_precise_value_reset_simulation",
+    "scope": "Construct complete actual read_value31 or its body from all original finite READ cost derivations, including the real pending reset, every mutually recursive child and caller return. PreciseReaderInputs requires cost\u2264fuel and retains unused input; full reader state/memory/frames and ordered I/O survive.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseValueResetCorrect SectorLisp.WasmBridge.RepairedReader.read_precise_value_reset_simulation"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseSourceResources-PreciseReaderInputs.cellEncoding",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseSourceResources",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.cellEncoding",
+    "title": "cellEncoding",
+    "scope": "Derive original source heap validity, pointer encoding and unchanged atomic-field map from initial reader/evaluator representation and source capacity; lift actual reader output to allocated-cell memory. No future machine execution is assumed.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseSourceResources SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.cellEncoding"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseSourceResources-PreciseReaderInputs.resetSourceResult",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseSourceResources",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.resetSourceResult",
+    "title": "resetSourceResult",
+    "scope": "Derive original source heap validity, pointer encoding and unchanged atomic-field map from initial reader/evaluator representation and source capacity; lift actual reader output to allocated-cell memory. No future machine execution is assumed.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseSourceResources SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.resetSourceResult"
+  },
+  {
+    "key": "precise-reader-RepairedReadPreciseHeapMemory-PreciseReaderInputs.afterReadHeap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadPreciseHeapMemory",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.afterReadHeap",
+    "title": "afterReadHeap",
+    "scope": "Derive original source heap validity, pointer encoding and unchanged atomic-field map from initial reader/evaluator representation and source capacity; lift actual reader output to allocated-cell memory. No future machine execution is assumed.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadPreciseHeapMemory SectorLisp.WasmBridge.RepairedReader.PreciseReaderInputs.afterReadHeap"
+  },
+  {
+    "key": "precise-reader-RepairedRawPreciseReadValue-raw_precise_read_value_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPreciseReadValue",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_precise_read_value_correct",
+    "title": "raw_precise_read_value_correct",
+    "scope": "Construct complete native31/Apply19 READ with one actual pending reset, all parser children, actual caller returns, decoder-coherent fields and full raw-record state/counters/growth/I/O. Only exact finite source cost is charged as fuel; capacities and host bounds remain explicit.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPreciseReadValue SectorLisp.WasmBridge.RepairedReader.raw_precise_read_value_correct"
+  },
+  {
+    "key": "precise-reader-RepairedRawPreciseApplyRead-raw_precise_read_fields_value_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPreciseApplyRead",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_precise_read_fields_value_correct",
+    "title": "raw_precise_read_fields_value_correct",
+    "scope": "Construct complete native31/Apply19 READ with one actual pending reset, all parser children, actual caller returns, decoder-coherent fields and full raw-record state/counters/growth/I/O. Only exact finite source cost is charged as fuel; capacities and host bounds remain explicit.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPreciseApplyRead SectorLisp.WasmBridge.RepairedReader.raw_precise_read_fields_value_correct"
+  },
+  {
+    "key": "precise-reader-RepairedRawPreciseApplyRead-raw_precise_apply_read_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPreciseApplyRead",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_precise_apply_read_correct",
+    "title": "raw_precise_apply_read_correct",
+    "scope": "Construct complete native31/Apply19 READ with one actual pending reset, all parser children, actual caller returns, decoder-coherent fields and full raw-record state/counters/growth/I/O. Only exact finite source cost is charged as fuel; capacities and host bounds remain explicit.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPreciseApplyRead SectorLisp.WasmBridge.RepairedReader.raw_precise_apply_read_correct"
+  },
+  {
+    "key": "precise-reader-RepairedPairedPreciseReadValue-paired_precise_read_value_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseReadValue",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_read_value_correct",
+    "title": "paired_precise_read_value_correct",
+    "scope": "Transport all five original parser cost constructors over full paired heaps/names and construct complete native31 or Apply19 with exact cost, mapped result, full raw-record state, counters, memory growth and ordered observations. Input remains arbitrary within explicit representation/capacity/host bounds; no target parser/child execution oracle.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseReadValue SectorLisp.WasmBridge.RawGcBoundary.paired_precise_read_value_correct"
+  },
+  {
+    "key": "precise-reader-RepairedPairedPreciseApplyRead-paired_precise_apply_read_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseApplyRead",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_apply_read_correct",
+    "title": "paired_precise_apply_read_correct",
+    "scope": "Transport all five original parser cost constructors over full paired heaps/names and construct complete native31 or Apply19 with exact cost, mapped result, full raw-record state, counters, memory growth and ordered observations. Input remains arbitrary within explicit representation/capacity/host bounds; no target parser/child execution oracle.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplyRead SectorLisp.WasmBridge.RawGcBoundary.paired_precise_apply_read_correct"
+  },
+  {
+    "key": "precise-reader-RepairedPairedPreciseNamedRead-paired_precise_evaluation_named_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseNamedRead",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_read",
+    "title": "paired_precise_evaluation_named_read",
+    "scope": "Construct full actual Apply19/native31 and the same precise paired Eval result for original refreshed named READ, retaining its metadata witness and distinct source atomic/raw decoder views. Cost+1 fuel suffices with unread input. Metadata annotation completeness and full all18 integration remain open.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseNamedRead SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_read"
+  },
+  {
+    "key": "precise-reader-RepairedPairedPreciseFrozenRead-paired_precise_evaluation_frozen_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseFrozenRead",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_frozen_read",
+    "title": "paired_precise_evaluation_frozen_read",
+    "scope": "Construct full actual Apply19/native31 and the same precise paired Eval result for original frozen named READ, retaining unchanged source atomic fields, metadata and protected entry domain. Cost+1 fuel suffices with unread input; original source byte-prefix facts derive inclusion. Metadata annotation completeness and full all18 integration remain open.",
+    "group": "Exact-cost original READ and complete paired callers",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseFrozenRead SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_frozen_read"
   }
 ]
