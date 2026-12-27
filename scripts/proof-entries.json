@@ -9428,5 +9428,95 @@
     "title": "exact_apply_certificate_not_complete",
     "scope": "Even with ample ordinary capacities, universal exact-certificate existence for the original allowed PRINT Apply relation is false. The actual original initialized READ witness supplies the admitted cell9088 branch, which the certificate scheme excludes. Erasure alone cannot close the full original scope; all18 source/machine refinement still needs its intended quantifier direction and a different proof.",
     "group": "Original initialized PRINT and exact certificate incompleteness"
+  },
+  {
+    "key": "heap-pairing-heap_pairing_refl",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_refl",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_refl",
+    "title": "heap_pairing_refl",
+    "scope": "Identity pairing preserves the complete heap and frontier, including absent cells, without adding a width or liveness premise.",
+    "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "heap-pairing-heap_pairing_trans",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_trans",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_trans",
+    "title": "heap_pairing_trans",
+    "scope": "Compose successive heap bijections while preserving previously relocated cells and exact future-allocation identity; no physical-layout equality is assumed.",
+    "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "heap-pairing-heap_pairing_fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_fetch",
+    "title": "heap_pairing_fetch",
+    "scope": "Every selected Lisp heap fetch has exactly paired pointer fields; the converse and atomic/NIL fetch failure are retained. No atomic-field map is substituted.",
+    "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "heap-pairing-heap_pairing_alloc",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_alloc",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_alloc",
+    "title": "heap_pairing_alloc",
+    "scope": "Both actual next-address allocations extend the heaps with paired fields and preserve the same bijection/frontier. Existing writes are handled exactly; no freshness, global width or liveness premise is added.",
+    "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "heap-pairing-heap_pairing_assoc",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_assoc",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_assoc",
+    "title": "heap_pairing_assoc",
+    "scope": "Every finite association lookup follows corresponding environment/binding cells at the exact original cost and returned pointer; inequality follows from the bijection.",
+    "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "heap-pairing-heap_pairing_pairlis",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_pairlis",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_pairlis",
+    "title": "heap_pairing_pairlis",
+    "scope": "Every finite parameter-binding derivation performs both allocations at corresponding future addresses, retaining exact cost, returned environment and full final heap pairing. This supports anonymous Apply source binding transport; it does not assume or prove a machine child run.",
+    "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "heap-pairing-mixed_collection_heap_pairing",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.mixed_collection_heap_pairing",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.mixed_collection_heap_pairing",
+    "title": "mixed_collection_heap_pairing",
+    "scope": "The actual mixed-GC root/two-sided field match supplies the recursive heap pairing directly, including its exact paired root and identity beyond the common frontier. This connects actual collection outcomes to later allocation and binding transport.",
+    "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "heap-pairing-heap_pairing_cut",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_cut",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_cut",
+    "title": "heap_pairing_cut",
+    "scope": "A bijection fixing future addresses preserves every later old-prefix cut, carrying the saved caller GC mark through allocations without equating old physical addresses.",
+    "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "heap-pairing-heap_pairing_closed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedHeapPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_closed",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_closed",
+    "title": "heap_pairing_closed",
+    "scope": "Two-sided pairing carries old-prefix closure through an explicitly preserved cut, including a saved mark below the current allocation frontier. No equality of old layouts or condition on unused atomic fields is added.",
+    "group": "Recursive heap pairing after mixed GC"
   }
 ]

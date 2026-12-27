@@ -6111,3 +6111,59 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalCertificateGap SectorLisp.WasmBridge.OriginalCertificateGap.exact_apply_certificate_not_complete
   ```
+
+## Recursive heap pairing after mixed GC
+
+- **heap_pairing_refl** — Identity pairing preserves the complete heap and frontier, including absent cells, without adding a width or liveness premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_refl
+  ```
+
+- **heap_pairing_trans** — Compose successive heap bijections while preserving previously relocated cells and exact future-allocation identity; no physical-layout equality is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_trans
+  ```
+
+- **heap_pairing_fetch** — Every selected Lisp heap fetch has exactly paired pointer fields; the converse and atomic/NIL fetch failure are retained. No atomic-field map is substituted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_fetch
+  ```
+
+- **heap_pairing_alloc** — Both actual next-address allocations extend the heaps with paired fields and preserve the same bijection/frontier. Existing writes are handled exactly; no freshness, global width or liveness premise is added.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_alloc
+  ```
+
+- **heap_pairing_assoc** — Every finite association lookup follows corresponding environment/binding cells at the exact original cost and returned pointer; inequality follows from the bijection.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_assoc
+  ```
+
+- **heap_pairing_pairlis** — Every finite parameter-binding derivation performs both allocations at corresponding future addresses, retaining exact cost, returned environment and full final heap pairing. This supports anonymous Apply source binding transport; it does not assume or prove a machine child run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_pairlis
+  ```
+
+- **mixed_collection_heap_pairing** — The actual mixed-GC root/two-sided field match supplies the recursive heap pairing directly, including its exact paired root and identity beyond the common frontier. This connects actual collection outcomes to later allocation and binding transport.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.mixed_collection_heap_pairing
+  ```
+
+- **heap_pairing_cut** — A bijection fixing future addresses preserves every later old-prefix cut, carrying the saved caller GC mark through allocations without equating old physical addresses.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_cut
+  ```
+
+- **heap_pairing_closed** — Two-sided pairing carries old-prefix closure through an explicitly preserved cut, including a saved mark below the current allocation frontier. No equality of old layouts or condition on unused atomic fields is added.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_closed
+  ```
