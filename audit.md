@@ -7881,3 +7881,57 @@ Atomic actual values use the displayed mapped-environment register formula; cell
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_named_print_raw_result
   ```
+
+## Recursive PRINT output and event failure execution
+
+Every stored finite name prefix now constructs its successful actual native33/put32 calls and the next concrete output/event exception. The exact tick store, earlier byte/events and all suspended constant/label/native contexts survive. CR can fail on its first byte/event, retaining LF and packed-register arithmetic rather than resuming them. Complete atom object34, native35 with any tail, and cell object34→list35→atomic object34 retain their real entry ticks, CAR/CDR reads, marker output, name prefixes and unexecuted tail/return/local5 suffixes. No child failure, future machine run or synthetic return is supplied. These proofs were aided by Muse Spark and Codex.
+
+Initial name/heap/memory/fuel/capacity and no-mutation duties remain explicit. These paths establish concrete recursive PRINT output/event failures, not mutation failures, every list-tail guard, complete Apply19/PRINT28 or recursive Eval integration, initialized host reachability, JavaScript signed counts or whole-interpreter failure correctness. Those original requirements and all original aliases/metadata/mixed-GC/success requirements remain open; no whole-interpreter checkbox is closed.
+
+- **name_recursive_host_limit_failure** — Every stored finite name prefix constructs its successful native33/put32 executions and the next actual output/event exception, retaining full suspended frames, I/O and exact tick store. Initial memory/fuel/capacities/no mutations explicit; no child failure or future run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameRecursiveHostFailure SectorLisp.WasmBridge.name_recursive_host_limit_failure
+  ```
+
+- **print_prefix_state** — The explicit actual PRINT tick store retains memory and has exact remaining fuel/steps after any fitting prefix. This is a tick invariant, not initialization or all failure correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameRecursiveHostFailure SectorLisp.WasmBridge.print_prefix_state
+  ```
+
+- **name_recursive_output_limit_failure** — Every successful name prefix reaches the next byte at output capacity; appended failing byte/hit, earlier I/O/ticks and suspended recursive contexts are retained. Concrete initial capacities/memory/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameRecursiveHostFailure SectorLisp.WasmBridge.name_recursive_output_limit_failure
+  ```
+
+- **name_recursive_event_limit_failure** — Every successful name prefix reaches the next byte at event capacity; appended failing byte/event/hit and earlier I/O/ticks remain, with LF/register/tail contexts suspended. Concrete initial output room/memory/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameRecursiveHostFailure SectorLisp.WasmBridge.name_recursive_event_limit_failure
+  ```
+
+- **object_atom_recursive_host_limit_failure** — Complete actual atom object34/tick/hit and arbitrary successful native33 prefix reach a concrete output/event exception; name/object/return/list suffixes remain suspended. No supplied child failure/run; initial bounds/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectRecursiveHostFailure SectorLisp.WasmBridge.object_atom_recursive_host_limit_failure
+  ```
+
+- **list_head_atom_host_limit_failure** — Actual list head emits marker then constructs the complete object34/name33 prefix exception, preserving earlier marker/name I/O and exact ticks while local5/all tails stay suspended. Initial stored locals/bounds/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListRecursiveHostFailure SectorLisp.WasmBridge.list_head_atom_host_limit_failure
+  ```
+
+- **list_native_atom_head_host_limit_failure** — Complete native35 with ANY list tail executes tick/CAR/CDR/marker/atomic object34/arbitrary name33 prefix before a concrete output/event exception, preserving all caller contexts. Initial heap/memory/capacities/no mutations explicit; no future failure/run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListRecursiveHostFailure SectorLisp.WasmBridge.list_native_atom_head_host_limit_failure
+  ```
+
+- **object_cell_atom_head_host_limit_failure** — Complete cell object34→list35→atomic object34→recursive name33 executes both outer ticks/field reads/marker/name prefix before output/event exception. ANY list tail and all unexecuted contexts retained; initial heap/memory/capacities/no mutations explicit. Full Apply/PRINT/GC/initialized host still open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellHostFailure SectorLisp.WasmBridge.object_cell_atom_head_host_limit_failure
+  ```

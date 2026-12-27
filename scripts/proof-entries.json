@@ -12208,5 +12208,85 @@
     "scope": "ORIGINAL NamedPrintCost supplies unchanged metadata/name boundaries to the complete raw result connection for every original PRINT alias/name/list. Exact actual value shape displayed; raw observation correctness does not replace typed all18/full Goal correctness.",
     "group": "All original PRINT trees and actual raw returned values",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_named_print_raw_result"
+  },
+  {
+    "key": "recursive-host-name_recursive_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameRecursiveHostFailure",
+    "declaration": "SectorLisp.WasmBridge.name_recursive_host_limit_failure",
+    "title": "name_recursive_host_limit_failure",
+    "scope": "Every stored finite name prefix constructs its successful native33/put32 executions and the next actual output/event exception, retaining full suspended frames, I/O and exact tick store. Initial memory/fuel/capacities/no mutations explicit; no child failure or future run.",
+    "group": "Recursive PRINT output and event failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameRecursiveHostFailure SectorLisp.WasmBridge.name_recursive_host_limit_failure"
+  },
+  {
+    "key": "recursive-host-print_prefix_state",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameRecursiveHostFailure",
+    "declaration": "SectorLisp.WasmBridge.print_prefix_state",
+    "title": "print_prefix_state",
+    "scope": "The explicit actual PRINT tick store retains memory and has exact remaining fuel/steps after any fitting prefix. This is a tick invariant, not initialization or all failure correctness.",
+    "group": "Recursive PRINT output and event failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameRecursiveHostFailure SectorLisp.WasmBridge.print_prefix_state"
+  },
+  {
+    "key": "recursive-host-name_recursive_output_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameRecursiveHostFailure",
+    "declaration": "SectorLisp.WasmBridge.name_recursive_output_limit_failure",
+    "title": "name_recursive_output_limit_failure",
+    "scope": "Every successful name prefix reaches the next byte at output capacity; appended failing byte/hit, earlier I/O/ticks and suspended recursive contexts are retained. Concrete initial capacities/memory/no mutations explicit.",
+    "group": "Recursive PRINT output and event failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameRecursiveHostFailure SectorLisp.WasmBridge.name_recursive_output_limit_failure"
+  },
+  {
+    "key": "recursive-host-name_recursive_event_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.NameRecursiveHostFailure",
+    "declaration": "SectorLisp.WasmBridge.name_recursive_event_limit_failure",
+    "title": "name_recursive_event_limit_failure",
+    "scope": "Every successful name prefix reaches the next byte at event capacity; appended failing byte/event/hit and earlier I/O/ticks remain, with LF/register/tail contexts suspended. Concrete initial output room/memory/no mutations explicit.",
+    "group": "Recursive PRINT output and event failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameRecursiveHostFailure SectorLisp.WasmBridge.name_recursive_event_limit_failure"
+  },
+  {
+    "key": "recursive-host-object_atom_recursive_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ObjectRecursiveHostFailure",
+    "declaration": "SectorLisp.WasmBridge.object_atom_recursive_host_limit_failure",
+    "title": "object_atom_recursive_host_limit_failure",
+    "scope": "Complete actual atom object34/tick/hit and arbitrary successful native33 prefix reach a concrete output/event exception; name/object/return/list suffixes remain suspended. No supplied child failure/run; initial bounds/no mutations explicit.",
+    "group": "Recursive PRINT output and event failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectRecursiveHostFailure SectorLisp.WasmBridge.object_atom_recursive_host_limit_failure"
+  },
+  {
+    "key": "recursive-host-list_head_atom_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ListRecursiveHostFailure",
+    "declaration": "SectorLisp.WasmBridge.list_head_atom_host_limit_failure",
+    "title": "list_head_atom_host_limit_failure",
+    "scope": "Actual list head emits marker then constructs the complete object34/name33 prefix exception, preserving earlier marker/name I/O and exact ticks while local5/all tails stay suspended. Initial stored locals/bounds/no mutations explicit.",
+    "group": "Recursive PRINT output and event failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListRecursiveHostFailure SectorLisp.WasmBridge.list_head_atom_host_limit_failure"
+  },
+  {
+    "key": "recursive-host-list_native_atom_head_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ListRecursiveHostFailure",
+    "declaration": "SectorLisp.WasmBridge.list_native_atom_head_host_limit_failure",
+    "title": "list_native_atom_head_host_limit_failure",
+    "scope": "Complete native35 with ANY list tail executes tick/CAR/CDR/marker/atomic object34/arbitrary name33 prefix before a concrete output/event exception, preserving all caller contexts. Initial heap/memory/capacities/no mutations explicit; no future failure/run.",
+    "group": "Recursive PRINT output and event failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListRecursiveHostFailure SectorLisp.WasmBridge.list_native_atom_head_host_limit_failure"
+  },
+  {
+    "key": "recursive-host-object_cell_atom_head_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ObjectCellHostFailure",
+    "declaration": "SectorLisp.WasmBridge.object_cell_atom_head_host_limit_failure",
+    "title": "object_cell_atom_head_host_limit_failure",
+    "scope": "Complete cell object34\u2192list35\u2192atomic object34\u2192recursive name33 executes both outer ticks/field reads/marker/name prefix before output/event exception. ANY list tail and all unexecuted contexts retained; initial heap/memory/capacities/no mutations explicit. Full Apply/PRINT/GC/initialized host still open.",
+    "group": "Recursive PRINT output and event failure execution",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellHostFailure SectorLisp.WasmBridge.object_cell_atom_head_host_limit_failure"
   }
 ]

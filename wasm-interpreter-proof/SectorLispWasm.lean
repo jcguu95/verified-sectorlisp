@@ -689,3 +689,7 @@ import SectorLispWasm.RepairedPrintAtomRegisters
 import SectorLispWasm.RepairedPairedPrintAtom
 import SectorLispWasm.RepairedPrintClearPointer
 import SectorLispWasm.RepairedPrintAtomCanonical
+import SectorLispWasm.NameRecursiveHostFailure
+import SectorLispWasm.ObjectRecursiveHostFailure
+import SectorLispWasm.ListRecursiveHostFailure
+import SectorLispWasm.ObjectCellHostFailure
