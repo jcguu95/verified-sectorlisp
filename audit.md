@@ -6457,3 +6457,43 @@ The shared conditional contract returns an actual state and updated map, complet
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlis SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_cons
   ```
+
+## Paired resolve and conditional callers
+
+These induction steps consume the existing shared conditional heap-relating contract. Every child quantifies over actual heaps/maps and full machine resources; target future states or particular runs are not inputs. Original source trace, current fetch, saved-pointer/frontier and metadata/capacity duties remain separate. Full all18 mutual discharge, pending original PRINT refinement quantifiers and admitted host/successfailure remain open.
+
+- **paired_evaluation_resolve** — Original finite AssocCost transports through complete heap pairing to actual lookup; the same uniform heap-relating Apply child constructs native19 and full caller return with final map/pairing/state, exact counters and observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedResolve SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_resolve
+  ```
+
+- **paired_evaluation_evcon_predicate** — Original entry fetches use the initial map; current post-predicate fields use the updated map and saved clauses pointer. One uniform predicate IH constructs actual guardless18/refetch/local-label context, full state and later-child host/fuel resources. Old clauses, original source trace and current source fetch remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvcon SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_predicate
+  ```
+
+- **paired_pointer_non_nil** — Address maps preserve typed non-NIL independently of physical pointer encodings or a heap window.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_pointer_non_nil
+  ```
+
+- **paired_evaluation_evcon_selected** — Two same-contract heap-relating IHs construct actual current-clause/body fetches, hit7, Eval22 and caller return. Saved environment and final map continuity retain full pairing/raw state/counters/growth/ordered effects/input; original source trace/current fetch/old pointers/frontier remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected
+  ```
+
+- **paired_evaluation_evcon_skipped** — Two same-contract heap-relating IHs construct actual current tail, hit8, recursive18 and both early-return labels. Saved environment and final map continuity retain full pairing/raw state/counters/growth/ordered effects/input; original source trace/current fetch/old pointers/frontier remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped
+  ```
+
+- **paired_evaluation_conditional** — Original COND node transports to the actual mapped address; a uniform heap-relating Evcon IH constructs native22/tick/native21/dynamic increment/COND18 and both caller returns, retaining full final pairing/map/state/counters/growth/observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedConditional SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_conditional
+  ```

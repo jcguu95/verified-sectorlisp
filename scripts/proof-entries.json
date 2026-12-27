@@ -9978,5 +9978,65 @@
     "title": "paired_evaluation_evlis_cons",
     "scope": "Two uniform heap-relating child IHs construct complete native17/alloc12/caller execution with actual post-state, mapped root, exact fuel/steps, memory growth, ordered effects/input and saved-map continuity. Saved tail/environment/head, source trace/frontier and allocation capacity remain explicit; this is not full all18 correctness.",
     "group": "Heap-relating Evlis child composition"
+  },
+  {
+    "key": "paired-control-paired_evaluation_resolve",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedResolve",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_resolve",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedResolve SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_resolve",
+    "title": "paired_evaluation_resolve",
+    "scope": "Original finite AssocCost transports through complete heap pairing to actual lookup; the same uniform heap-relating Apply child constructs native19 and full caller return with final map/pairing/state, exact counters and observations.",
+    "group": "Paired resolve and conditional callers"
+  },
+  {
+    "key": "paired-control-paired_evaluation_evcon_predicate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvcon",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_predicate",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvcon SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_predicate",
+    "title": "paired_evaluation_evcon_predicate",
+    "scope": "Original entry fetches use the initial map; current post-predicate fields use the updated map and saved clauses pointer. One uniform predicate IH constructs actual guardless18/refetch/local-label context, full state and later-child host/fuel resources. Old clauses, original source trace and current source fetch remain explicit.",
+    "group": "Paired resolve and conditional callers"
+  },
+  {
+    "key": "paired-control-paired_pointer_non_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_pointer_non_nil",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_pointer_non_nil",
+    "title": "paired_pointer_non_nil",
+    "scope": "Address maps preserve typed non-NIL independently of physical pointer encodings or a heap window.",
+    "group": "Paired resolve and conditional callers"
+  },
+  {
+    "key": "paired-control-paired_evaluation_evcon_selected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected",
+    "title": "paired_evaluation_evcon_selected",
+    "scope": "Two same-contract heap-relating IHs construct actual current-clause/body fetches, hit7, Eval22 and caller return. Saved environment and final map continuity retain full pairing/raw state/counters/growth/ordered effects/input; original source trace/current fetch/old pointers/frontier remain explicit.",
+    "group": "Paired resolve and conditional callers"
+  },
+  {
+    "key": "paired-control-paired_evaluation_evcon_skipped",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped",
+    "title": "paired_evaluation_evcon_skipped",
+    "scope": "Two same-contract heap-relating IHs construct actual current tail, hit8, recursive18 and both early-return labels. Saved environment and final map continuity retain full pairing/raw state/counters/growth/ordered effects/input; original source trace/current fetch/old pointers/frontier remain explicit.",
+    "group": "Paired resolve and conditional callers"
+  },
+  {
+    "key": "paired-control-paired_evaluation_conditional",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedConditional",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_conditional",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedConditional SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_conditional",
+    "title": "paired_evaluation_conditional",
+    "scope": "Original COND node transports to the actual mapped address; a uniform heap-relating Evcon IH constructs native22/tick/native21/dynamic increment/COND18 and both caller returns, retaining full final pairing/map/state/counters/growth/observations.",
+    "group": "Paired resolve and conditional callers"
   }
 ]

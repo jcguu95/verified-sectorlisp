@@ -603,3 +603,7 @@ import SectorLispWasm.RepairedSavedPairing
 import SectorLispWasm.RepairedPairedEvlisNative
 import SectorLispWasm.RepairedPairedEvaluationSimulation
 import SectorLispWasm.RepairedPairedEvlis
+import SectorLispWasm.RepairedPairedResolve
+import SectorLispWasm.RepairedPairedEvcon
+import SectorLispWasm.RepairedPairedEvconCases
+import SectorLispWasm.RepairedPairedConditional
