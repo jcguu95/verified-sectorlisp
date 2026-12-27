@@ -442,3 +442,5 @@ import SectorLispWasm.InitializedNameFuelFailure
 import SectorLispWasm.InitializedObjectFuelFailure
 import SectorLispWasm.ObjectAtomFuelFailure
 import SectorLispWasm.ObjectCellFuelFailure
+
+import SectorLispWasm.RepairedRawEvaluationBase

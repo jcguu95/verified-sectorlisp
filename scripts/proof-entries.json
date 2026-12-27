@@ -5168,5 +5168,185 @@
     "title": "raw_read_evaluator_correct",
     "scope": "Every finite original READ constructs its cost and full native31 run, complete state/ordered I/O and wider raw-field memory from initial resource/host contracts. All18 Eval/GC integration remains open.",
     "group": "WASM decoder-admitted raw READ fields"
+  },
+  {
+    "key": "raw-continuation-decoded_word_identity",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RawWordEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.decoded_word_identity",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RawWordEncoding SectorLisp.WasmBridge.RepairedReader.decoded_word_identity",
+    "title": "decoded_word_identity",
+    "scope": "Successful existing typed decoding derives encodability and the identical encoded word, with no allocation premise. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-decoded_halfword_width",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RawWordEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.decoded_halfword_width",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RawWordEncoding SectorLisp.WasmBridge.RepairedReader.decoded_halfword_width",
+    "title": "decoded_halfword_width",
+    "scope": "A decoded unsigned halfword has atom offset below32768 or cell index below8192; cell liveness is independent. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-source_half_width",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.source_half_width",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.source_half_width",
+    "title": "source_half_width",
+    "scope": "Actual two-byte source loads are unsigned16-bit words. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_fields_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFieldView",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_fields_widths",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_fields_widths",
+    "title": "raw_fields_widths",
+    "scope": "All decoder-admitted raw fields satisfy the existing per-field width invariant without a global heap bound or cell liveness. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-RawRecordEvaluationState-native_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.native_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.native_fields",
+    "title": "RawRecordEvaluationState.native_fields",
+    "scope": "The complete raw-record invariant constructs actual CAR10/CDR11 from every successful source fetch. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-RawRecordEvaluationState-field_widths",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.field_widths",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.field_widths",
+    "title": "RawRecordEvaluationState.field_widths",
+    "scope": "The exact raw-record state derives SourceHeap.AtomicFieldWidths from current record bytes. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_read_record_state",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_read_record_state",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.raw_read_record_state",
+    "title": "raw_read_record_state",
+    "scope": "Every finite original READ derives its cost and actual native31 run, returning the complete raw-record evaluator state with the same final RAM and ordered observations. Initial resource and host duties remain explicit. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-RawRecordEvaluationState-alloc_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.alloc_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.alloc_correct",
+    "title": "RawRecordEvaluationState.alloc_correct",
+    "scope": "Actual alloc12 preserves raw fields, ordered records and complete evaluator/name/scanner state; capacities and encodable arguments are explicit entry duties. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-RawRecordEvaluationState-afterCollector",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterCollector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterCollector",
+    "title": "RawRecordEvaluationState.afterCollector",
+    "scope": "Given an actual collector result, exact store/memory frames and encoded returned children, the complete raw-record state is restored. This is a preservation lemma, not a construction of arbitrary dangling-pointer collection. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-RawRecordEvaluationState-afterTick",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterTick",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterTick",
+    "title": "RawRecordEvaluationState.afterTick",
+    "scope": "An actual positive-fuel tick preserves the complete raw-record state. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_apply_atom_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_atom_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_atom_correct",
+    "title": "raw_apply_atom_correct",
+    "scope": "Complete actual Apply19 ATOM constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_apply_eq_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_eq_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_eq_correct",
+    "title": "raw_apply_eq_correct",
+    "scope": "Complete actual Apply19 EQ constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_apply_car_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_car_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_car_correct",
+    "title": "raw_apply_car_correct",
+    "scope": "Complete actual Apply19 CAR constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_apply_cdr_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_cdr_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_cdr_correct",
+    "title": "raw_apply_cdr_correct",
+    "scope": "Complete actual Apply19 CDR constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_apply_cons_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_cons_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_cons_correct",
+    "title": "raw_apply_cons_correct",
+    "scope": "Complete actual Apply19 CONS constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_nil_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_nil_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationBase SectorLisp.WasmBridge.RepairedReader.raw_nil_correct",
+    "title": "raw_nil_correct",
+    "scope": "Complete actual NIL evaluator entry constructs its machine run and preserves the wider raw-record invariant; source and finite resource duties remain explicit. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_symbol_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_symbol_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationBase SectorLisp.WasmBridge.RepairedReader.raw_symbol_correct",
+    "title": "raw_symbol_correct",
+    "scope": "Complete actual SYMBOL evaluator entry constructs its machine run and preserves the wider raw-record invariant; source and finite resource duties remain explicit. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_quote_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_quote_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationBase SectorLisp.WasmBridge.RepairedReader.raw_quote_correct",
+    "title": "raw_quote_correct",
+    "scope": "Complete actual QUOTE evaluator entry constructs its machine run and preserves the wider raw-record invariant; source and finite resource duties remain explicit. Full all18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
   }
 ]

@@ -3403,3 +3403,116 @@ The existing typed decoder now supplies READ memory and actual native field call
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_read_evaluator_correct
   ```
+
+
+## WASM raw-record evaluator continuation
+
+These entries extend the existing repaired interpreter invariant to decoder-admitted raw fields. The new source modules were re-elaborated with pinned Lean4.36.0 and `autoImplicit=false`; their declared entries have only standard Lean axioms. Validation used direct pinned Lean source compilation and declaration audits. The commands below are the existing project entrypoint for reproducing those checks in a prepared pinned Lake environment. The wider state is not yet threaded through all18 source certificates; original raw aliases, mixed-GC outcomes and full success/failure correspondence remain open. No shipped runtime bytes are changed.
+
+- **decoded_word_identity** — Successful existing typed decoding derives encodability and the identical encoded word, with no allocation premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RawWordEncoding SectorLisp.WasmBridge.RepairedReader.decoded_word_identity
+  ```
+
+- **decoded_halfword_width** — A decoded unsigned halfword has atom offset below32768 or cell index below8192; cell liveness is independent.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RawWordEncoding SectorLisp.WasmBridge.RepairedReader.decoded_halfword_width
+  ```
+
+- **source_half_width** — Actual two-byte source loads are unsigned16-bit words.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.source_half_width
+  ```
+
+- **raw_fields_widths** — All decoder-admitted raw fields satisfy the existing per-field width invariant without a global heap bound or cell liveness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldView SectorLisp.WasmBridge.RepairedReader.raw_fields_widths
+  ```
+
+- **RawRecordEvaluationState.native_fields** — The complete raw-record invariant constructs actual CAR10/CDR11 from every successful source fetch.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.native_fields
+  ```
+
+- **RawRecordEvaluationState.field_widths** — The exact raw-record state derives SourceHeap.AtomicFieldWidths from current record bytes.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.field_widths
+  ```
+
+- **raw_read_record_state** — Every finite original READ derives its cost and actual native31 run, returning the complete raw-record evaluator state with the same final RAM and ordered observations. Initial resource and host duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.raw_read_record_state
+  ```
+
+- **RawRecordEvaluationState.alloc_correct** — Actual alloc12 preserves raw fields, ordered records and complete evaluator/name/scanner state; capacities and encodable arguments are explicit entry duties.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.alloc_correct
+  ```
+
+- **RawRecordEvaluationState.afterCollector** — Given an actual collector result, exact store/memory frames and encoded returned children, the complete raw-record state is restored. This is a preservation lemma, not a construction of arbitrary dangling-pointer collection.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterCollector
+  ```
+
+- **RawRecordEvaluationState.afterTick** — An actual positive-fuel tick preserves the complete raw-record state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterTick
+  ```
+
+- **raw_apply_atom_correct** — Complete actual Apply19 ATOM constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_atom_correct
+  ```
+
+- **raw_apply_eq_correct** — Complete actual Apply19 EQ constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_eq_correct
+  ```
+
+- **raw_apply_car_correct** — Complete actual Apply19 CAR constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_car_correct
+  ```
+
+- **raw_apply_cdr_correct** — Complete actual Apply19 CDR constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_cdr_correct
+  ```
+
+- **raw_apply_cons_correct** — Complete actual Apply19 CONS constructs its machine run and preserves the wider raw-record invariant; source fetches and finite resource duties remain explicit. Returned cell encodability does not imply allocation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitives SectorLisp.WasmBridge.RepairedReader.raw_apply_cons_correct
+  ```
+
+- **raw_nil_correct** — Complete actual NIL evaluator entry constructs its machine run and preserves the wider raw-record invariant; source and finite resource duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationBase SectorLisp.WasmBridge.RepairedReader.raw_nil_correct
+  ```
+
+- **raw_symbol_correct** — Complete actual SYMBOL evaluator entry constructs its machine run and preserves the wider raw-record invariant; source and finite resource duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationBase SectorLisp.WasmBridge.RepairedReader.raw_symbol_correct
+  ```
+
+- **raw_quote_correct** — Complete actual QUOTE evaluator entry constructs its machine run and preserves the wider raw-record invariant; source and finite resource duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationBase SectorLisp.WasmBridge.RepairedReader.raw_quote_correct
+  ```

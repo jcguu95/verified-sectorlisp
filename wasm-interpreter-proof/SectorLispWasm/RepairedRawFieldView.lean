@@ -1,5 +1,7 @@
 import SectorLispWasm.RepairedReadAtomicView
 import SectorLispWasm.EvalMemory
+import SectorLispWasm.RawWordEncoding
+import SectorLispWasm.RepairedRecordAtomWidth
 
 namespace SectorLisp.WasmBridge.RepairedReader
 open Wasm SlispCompiler.Wasm
@@ -9,30 +11,11 @@ atom or aligned cell. It does not infer allocation of a decoded cell. -/
 theorem decoded_field_word {word : I32} {pointer : Ptr}
     (decoded : decodePointer word.toNat = some pointer) :
     Encodable pointer ∧ runtimeWord pointer = word := by
-  unfold decodePointer at decoded
-  split at decoded
-  · rename_i atom
-    have same := Option.some.inj decoded
-    subst pointer
-    refine ⟨atom,?_⟩
-    apply BitVec.eq_of_toNat_eq
-    exact runtimeWord_toNat atom
-  · rename_i notAtom
-    split at decoded
-    · rename_i cell
-      have same := Option.some.inj decoded
-      subst pointer
-      have packed := Nat.mod_add_div (word.toNat-32768) 4
-      have exactWord : 32768+4*((word.toNat-32768)/4) = word.toNat := by omega
-      have encoded : Encodable (.cell ((word.toNat-32768)/4)) := by
-        change 32768+4*((word.toNat-32768)/4) < 4294967296
-        rw [exactWord]
-        exact word.isLt
-      refine ⟨encoded,?_⟩
-      apply BitVec.eq_of_toNat_eq
-      rw [runtimeWord_toNat encoded]
-      exact exactWord
-    · cases decoded
+  obtain ⟨encoded,same⟩ := decoded_word_identity decoded
+  refine ⟨encoded,?_⟩
+  apply BitVec.eq_of_toNat_eq
+  rw [runtimeWord_toNat encoded]
+  exact same
 
 /-- The existing typed decoder accepts exactly the native decoder8 condition:
 an atom-region word or a word whose low two bits are zero. -/
@@ -78,6 +61,27 @@ theorem raw_fields_iff (view : Nat → X86.Byte) (symbol : Nat) (p q : Ptr) :
       cases tail : decodePointer (sourceHalf view (symbol+2)).toNat <;>
       simp [head,tail,eq_comm]
   · simp [room]
+
+/-- The actual unsigned two-byte load supplies its own width. -/
+theorem source_half_width (view : Nat → X86.Byte) (address : Nat) :
+    (sourceHalf view address).toNat < 65536 := by
+  have low := (view address).isLt
+  have high := (view (address+1)).isLt
+  have width : (view address).toNat + 256*(view (address+1)).toNat < 65536 := by omega
+  simp only [sourceHalf,halfWord,BitVec.toNat_ofNat]
+  exact Nat.lt_of_le_of_lt (Nat.mod_le _ _) width
+
+/-- The wider map satisfies the existing per-field width invariant, including
+    cell-valued halfwords, without assuming that those cells are live. -/
+theorem raw_fields_widths (view : Nat → X86.Byte) (st : AssemblyLisp.EvalState) :
+    SourceHeap.AtomicFieldWidths {st with atomicFields := rawFields view} := by
+  intro symbol p q found
+  obtain ⟨room,head,tail⟩ := (raw_fields_iff view symbol p q).mp found
+  refine ⟨by omega,?_,?_⟩
+  · cases p <;> simpa only [PrintResultFits] using
+      decoded_halfword_width (source_half_width view symbol) head
+  · cases q <;> simpa only [PrintResultFits] using
+      decoded_halfword_width (source_half_width view (symbol+2)) tail
 
 /-- Every pair from the earlier atom-only view is retained exactly. This
 extension also admits aligned raw cell fields without changing old results. -/
@@ -180,3 +184,6 @@ end SectorLisp.WasmBridge.RepairedReader
 #print axioms SectorLisp.WasmBridge.RepairedReader.ReaderMemory.raw_eval_memory
 #print axioms SectorLisp.WasmBridge.RepairedReader.ReaderMemory.raw_field_calls
 #print axioms SectorLisp.WasmBridge.RepairedReader.raw_read_evaluator_correct
+
+#print axioms SectorLisp.WasmBridge.RepairedReader.source_half_width
+#print axioms SectorLisp.WasmBridge.RepairedReader.raw_fields_widths

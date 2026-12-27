@@ -2,6 +2,32 @@
 
 This tree records the current proof status. Each completed item links to its proof source; [audit.md](../audit.md) supplies the checked `lean` commands. Earlier versions accumulated repeated and superseded unchecked milestones. The [previous detailed tree](https://github.com/jcguu95/verified-sectorlisp/blob/2a881e700e2ef7467e366a3f87cfd269e613d0f9/progtree/interpreter-wasm.md) remains in Git history.
 
+## Raw-record evaluator continuation
+
+- [x] Extend the common evaluator invariant to decoder-admitted raw fields —
+  [RepairedRawEvaluationState](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationState.lean).
+  The full invariant carries the existing runtime, exact memory, ordered
+  records and scanner pages. Complete READ31 establishes it; native CAR10/CDR11
+  and alloc12 preserve it. An actual collector result and explicit returned
+  child encodings restore it through the existing collector frame.
+- [x] Preserve this wider invariant through actual NIL, symbol and QUOTE entries —
+  [RepairedRawEvaluationBase](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationBase.lean) —
+  and through full Apply19 ATOM, EQ, CAR, CDR and CONS —
+  [RepairedRawPrimitives](../wasm-interpreter-proof/SectorLispWasm/RepairedRawPrimitives.lean).
+  Source fetches and finite resource/host duties remain explicit. QUOTE and
+  field results may be cell-valued; encodability does not assume allocation.
+- [x] Derive the existing per-field width invariant from unsigned raw halfwords —
+  [RawWordEncoding](../wasm-interpreter-proof/SectorLispWasm/RawWordEncoding.lean) and
+  [RepairedRawFieldView](../wasm-interpreter-proof/SectorLispWasm/RepairedRawFieldView.lean).
+  No whole-heap8192 bound or cell-liveness premise is added.
+- [ ] Thread this raw-record state through all18 recursive source certificates
+  and the full program theorem. The preceding local entry and preservation
+  results do not complete raw aliases, mixed-GC or success/failure correspondence.
+
+The new source modules pass pinned Lean4.36.0 with `autoImplicit=false`;
+[the audit entries](../audit.md#wasm-raw-record-evaluator-continuation) state
+individual theorem assumptions and reproducible project commands.
+
 ## Completed finite successful-execution proof
 
 - [x] Extend READ's actual field representation to every typed decoder-admitted atom/cell pair and derive native31 READ and CAR10/CDR11 calls from actual final RAM — [RepairedRawFieldView](../wasm-interpreter-proof/SectorLispWasm/RepairedRawFieldView.lean). The decoder domain matches native8 exactly, and all earlier atom-only fields are retained. Threading this wider map through all Eval/GC certificates remains open.
