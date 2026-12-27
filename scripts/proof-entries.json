@@ -10938,5 +10938,165 @@
     "project": "wasm-interpreter-proof",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_frozen_read_original_budget",
     "group": "Original recursive resource certificates and paired entry budgets"
+  },
+  {
+    "key": "evlis-failure-RepairedEvaluatorZeroAbort-ticked_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedEvaluatorZeroAbort",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.EvaluatorState.ticked_zero_abort",
+    "title": "ticked_zero_abort",
+    "scope": "Derive the actual abort4/code1/detail0 path from the returned zero-fuel store and exact native/import bindings, or audit the older successful contract that reserves remaining input and therefore requires empty input at exact exhaustion.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvaluatorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.ticked_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedEvaluatorZeroAbort-evlis_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedEvaluatorZeroAbort",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.EvaluatorState.evlis_zero_abort",
+    "title": "evlis_zero_abort",
+    "scope": "Derive the actual abort4/code1/detail0 path from the returned zero-fuel store and exact native/import bindings, or audit the older successful contract that reserves remaining input and therefore requires empty input at exact exhaustion.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvaluatorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.evlis_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedEvaluatorZeroAbort-eval_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedEvaluatorZeroAbort",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.EvaluatorState.eval_zero_abort",
+    "title": "eval_zero_abort",
+    "scope": "Derive the actual abort4/code1/detail0 path from the returned zero-fuel store and exact native/import bindings, or audit the older successful contract that reserves remaining input and therefore requires empty input at exact exhaustion.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvaluatorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.eval_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedEvaluatorZeroAbort-exact_budget_empty",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedEvaluatorZeroAbort",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.exact_budget_empty",
+    "title": "exact_budget_empty",
+    "scope": "Derive the actual abort4/code1/detail0 path from the returned zero-fuel store and exact native/import bindings, or audit the older successful contract that reserves remaining input and therefore requires empty input at exact exhaustion.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvaluatorZeroAbort SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.exact_budget_empty"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedEvlisFailure-paired_evlis_head_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvlisFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_head_zero_abort",
+    "title": "paired_evlis_head_zero_abort",
+    "scope": "Construct real Evlis entry, completed paired head, saved tail arguments and tail17 zero-fuel abort. Preserve full source/actual pairing/map/raw state and earlier I/O with suspended native/label/local/allocation continuation. The older head contract requires empty input at exact exhaustion; general READ-input prefixes are not claimed.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_head_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedEvlisFailure-paired_evlis_nil_head_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvlisFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_nil_head_zero_abort",
+    "title": "paired_evlis_nil_head_zero_abort",
+    "scope": "Construct real Evlis entry, completed paired head, saved tail arguments and tail17 zero-fuel abort. Preserve full source/actual pairing/map/raw state and earlier I/O with suspended native/label/local/allocation continuation. The older head contract requires empty input at exact exhaustion; general READ-input prefixes are not claimed.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_nil_head_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedEvlisFailure-paired_evlis_quote_head_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvlisFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_quote_head_zero_abort",
+    "title": "paired_evlis_quote_head_zero_abort",
+    "scope": "Construct real Evlis entry, completed paired head, saved tail arguments and tail17 zero-fuel abort. Preserve full source/actual pairing/map/raw state and earlier I/O with suspended native/label/local/allocation continuation. The older head contract requires empty input at exact exhaustion; general READ-input prefixes are not claimed.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_quote_head_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedExactEvaluationInputs-exact",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedExactEvaluationInputs",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.exact",
+    "title": "exact",
+    "scope": "Preserve the same raw/host/heap/name capacities with exact cost\u2264fuel rather than charging remaining input; derive it from the conservative contract and transport it through a completed silent prefix. No actual execution is an input field.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationInputs SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.exact"
+  },
+  {
+    "key": "evlis-failure-RepairedExactEvaluationInputs-afterSilent",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedExactEvaluationInputs",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterSilent",
+    "title": "afterSilent",
+    "scope": "Preserve the same raw/host/heap/name capacities with exact cost\u2264fuel rather than charging remaining input; derive it from the conservative contract and transport it through a completed silent prefix. No actual execution is an input field.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationInputs SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterSilent"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedExactBase-paired_precise_eval_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedExactBase",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_nil",
+    "title": "paired_precise_eval_nil",
+    "scope": "Construct full actual original NIL/QUOTE/finite symbol lookup under exact-cost inputs, retaining full heap pairing/map/state/counters/ordered observations and arbitrary remaining input. No recursive IH or future target run is assumed.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedExactBase SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_nil"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedExactBase-paired_precise_eval_quote",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedExactBase",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_quote",
+    "title": "paired_precise_eval_quote",
+    "scope": "Construct full actual original NIL/QUOTE/finite symbol lookup under exact-cost inputs, retaining full heap pairing/map/state/counters/ordered observations and arbitrary remaining input. No recursive IH or future target run is assumed.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedExactBase SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_quote"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedExactBase-paired_precise_eval_symbol",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedExactBase",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_symbol",
+    "title": "paired_precise_eval_symbol",
+    "scope": "Construct full actual original NIL/QUOTE/finite symbol lookup under exact-cost inputs, retaining full heap pairing/map/state/counters/ordered observations and arbitrary remaining input. No recursive IH or future target run is assumed.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedExactBase SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_symbol"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedPreciseEvlisFailure-paired_precise_evlis_head_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseEvlisFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_head_zero_abort",
+    "title": "paired_precise_evlis_head_zero_abort",
+    "scope": "Construct complete Evlis17 head\u2192saved-tail\u2192abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_head_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedPreciseEvlisFailure-paired_precise_evlis_nil_head_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseEvlisFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_nil_head_zero_abort",
+    "title": "paired_precise_evlis_nil_head_zero_abort",
+    "scope": "Construct complete Evlis17 head\u2192saved-tail\u2192abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_nil_head_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedPreciseEvlisFailure-paired_precise_evlis_quote_head_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseEvlisFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_quote_head_zero_abort",
+    "title": "paired_precise_evlis_quote_head_zero_abort",
+    "scope": "Construct complete Evlis17 head\u2192saved-tail\u2192abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_quote_head_zero_abort"
+  },
+  {
+    "key": "evlis-failure-RepairedPairedPreciseEvlisFailure-paired_precise_evlis_symbol_head_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseEvlisFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_symbol_head_zero_abort",
+    "title": "paired_precise_evlis_symbol_head_zero_abort",
+    "scope": "Construct complete Evlis17 head\u2192saved-tail\u2192abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.",
+    "group": "Exact fuel and Evlis failure after completed heads",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_symbol_head_zero_abort"
   }
 ]

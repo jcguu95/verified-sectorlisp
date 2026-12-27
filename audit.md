@@ -7057,3 +7057,103 @@ One original finite named source entry heap budget and final name ceiling now co
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_frozen_read_original_budget
   ```
+
+## Exact fuel and Evlis failure after completed heads
+
+The actual Evlis17 caller now constructs a successful head, prepares its saved tail arguments and reaches the tail17 tick abort4 at exact fuel. The failure retains the head-return store, memory, full source/actual heap map, raw globals, prior ordered I/O and the suspended native/local/label/allocation continuation; no synthetic normal resumption or future failed-execution oracle is assumed. The old successful contract reserves the entire input queue and only permits empty input at exact exhaustion. A separate exact-cost contract keeps the SAME raw/host/capacity premises while charging cost≤fuel. Genuine original NIL, QUOTE and finite symbol heads construct this stronger contract and the complete failure path with remaining input allowed. QUOTE retains its actual dynamic global11 write. Generic head composition still needs its uniform precise child proof; precise READ, other recursive heads, accumulated host failures and whole-interpreter failure remain open. No whole-program checkbox is closed. Work aided by Muse Spark and Codex.
+
+- **ticked_zero_abort** — Derive the actual abort4/code1/detail0 path from the returned zero-fuel store and exact native/import bindings, or audit the older successful contract that reserves remaining input and therefore requires empty input at exact exhaustion.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvaluatorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.ticked_zero_abort
+  ```
+
+- **evlis_zero_abort** — Derive the actual abort4/code1/detail0 path from the returned zero-fuel store and exact native/import bindings, or audit the older successful contract that reserves remaining input and therefore requires empty input at exact exhaustion.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvaluatorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.evlis_zero_abort
+  ```
+
+- **eval_zero_abort** — Derive the actual abort4/code1/detail0 path from the returned zero-fuel store and exact native/import bindings, or audit the older successful contract that reserves remaining input and therefore requires empty input at exact exhaustion.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvaluatorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.eval_zero_abort
+  ```
+
+- **exact_budget_empty** — Derive the actual abort4/code1/detail0 path from the returned zero-fuel store and exact native/import bindings, or audit the older successful contract that reserves remaining input and therefore requires empty input at exact exhaustion.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedEvaluatorZeroAbort SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.exact_budget_empty
+  ```
+
+- **paired_evlis_head_zero_abort** — Construct real Evlis entry, completed paired head, saved tail arguments and tail17 zero-fuel abort. Preserve full source/actual pairing/map/raw state and earlier I/O with suspended native/label/local/allocation continuation. The older head contract requires empty input at exact exhaustion; general READ-input prefixes are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_head_zero_abort
+  ```
+
+- **paired_evlis_nil_head_zero_abort** — Construct real Evlis entry, completed paired head, saved tail arguments and tail17 zero-fuel abort. Preserve full source/actual pairing/map/raw state and earlier I/O with suspended native/label/local/allocation continuation. The older head contract requires empty input at exact exhaustion; general READ-input prefixes are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_nil_head_zero_abort
+  ```
+
+- **paired_evlis_quote_head_zero_abort** — Construct real Evlis entry, completed paired head, saved tail arguments and tail17 zero-fuel abort. Preserve full source/actual pairing/map/raw state and earlier I/O with suspended native/label/local/allocation continuation. The older head contract requires empty input at exact exhaustion; general READ-input prefixes are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_evlis_quote_head_zero_abort
+  ```
+
+- **exact** — Preserve the same raw/host/heap/name capacities with exact cost≤fuel rather than charging remaining input; derive it from the conservative contract and transport it through a completed silent prefix. No actual execution is an input field.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationInputs SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.exact
+  ```
+
+- **afterSilent** — Preserve the same raw/host/heap/name capacities with exact cost≤fuel rather than charging remaining input; derive it from the conservative contract and transport it through a completed silent prefix. No actual execution is an input field.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationInputs SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterSilent
+  ```
+
+- **paired_precise_eval_nil** — Construct full actual original NIL/QUOTE/finite symbol lookup under exact-cost inputs, retaining full heap pairing/map/state/counters/ordered observations and arbitrary remaining input. No recursive IH or future target run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedExactBase SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_nil
+  ```
+
+- **paired_precise_eval_quote** — Construct full actual original NIL/QUOTE/finite symbol lookup under exact-cost inputs, retaining full heap pairing/map/state/counters/ordered observations and arbitrary remaining input. No recursive IH or future target run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedExactBase SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_quote
+  ```
+
+- **paired_precise_eval_symbol** — Construct full actual original NIL/QUOTE/finite symbol lookup under exact-cost inputs, retaining full heap pairing/map/state/counters/ordered observations and arbitrary remaining input. No recursive IH or future target run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedExactBase SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_symbol
+  ```
+
+- **paired_precise_evlis_head_zero_abort** — Construct complete Evlis17 head→saved-tail→abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_head_zero_abort
+  ```
+
+- **paired_precise_evlis_nil_head_zero_abort** — Construct complete Evlis17 head→saved-tail→abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_nil_head_zero_abort
+  ```
+
+- **paired_precise_evlis_quote_head_zero_abort** — Construct complete Evlis17 head→saved-tail→abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_quote_head_zero_abort
+  ```
+
+- **paired_precise_evlis_symbol_head_zero_abort** — Construct complete Evlis17 head→saved-tail→abort4 from precise paired head execution, including genuine original NIL/QUOTE/finite symbol lookup cases without a child IH. Remaining input is allowed; full raw returned state, source/actual pairing/map, earlier I/O and suspended actual continuation survive. Precise READ, other recursive heads and whole-interpreter failure remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlisFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_symbol_head_zero_abort
+  ```
