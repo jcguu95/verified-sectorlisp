@@ -165,6 +165,9 @@ PRINT aliases and real recursive callers remains open.
   and the full program theorem. The finite raw carried-source certificate/program
   results above do not complete original metadata, raw aliases, mixed-GC or
   success/failure correspondence.
+  - [ ] Fix the original READ specification and refinement direction against the frozen-field and PRINT-alias gaps; record which original claims are supported without silently changing metadata, aliases or mixed-GC scope.
+  - [ ] Establish the required raw original all18 source certificates, comparing each branch's assumptions, state, ordered effects and permitted outcomes with the actual source rules.
+  - [ ] Compose the complete original source correspondence with the full program theorem; finite carried-source certificates alone do not discharge this gate.
 
 The new source modules pass pinned Lean4.36.0 with `autoImplicit=false`;
 [the audit entries](../audit.md#wasm-raw-record-evaluator-continuation) state
@@ -347,21 +350,52 @@ Successful correctness is being pursued under the owner's accepted non-exhaustio
 
 - [ ] Connect every interpreter failure trigger to actual execution.
   - [ ] Propagate fuel exhaustion reached after successful recursive calls, retaining their earlier state/I/O changes — entry failure is already proved in [EntryFuelFailure](../wasm-interpreter-proof/SectorLispWasm/EntryFuelFailure.lean); native33, object34 atoms and list35/object34 atomic-head paths are now proved above; the original nonempty READ/Eval22/application20/GC path and its enclosing Evlis17 head are now constructed below; arbitrary other nested/list-tail and remaining failure paths stay open.
+    - [ ] Enumerate the remaining recursive-call/list-tail fuel-failure sites against actual native bodies; distinguish already verified paths from still uncovered callers.
+    - [ ] Construct the remaining post-recursion exhaustion executions through the enclosing native calls, including their exact guards, local returns and abort state.
+    - [ ] Prove that every constructed exhaustion path retains all earlier successful store, output, event and write changes, with no synthetic normal resumption.
   - [x] Execute intern28 atom-limit and fixed32768 rejections through the whole repaired search/new-entry call — [InternCapacityFailure](../wasm-interpreter-proof/SectorLispWasm/InternCapacityFailure.lean), [InternCreationFailure](../wasm-interpreter-proof/SectorLispWasm/InternCreationFailure.lean), [RepairedInternFailure](../wasm-interpreter-proof/SectorLispWasm/RepairedInternFailure.lean). Both ordered searches, genuine original-name miss, hit33, end-local assignments, conjunction and native require5 reach exact abort4 reason3/detail0. Only the length cache changes; whole memory/frontier, caller and hit world are retained, with no normal resumption. Representation, finite token bounds and concrete bindings are explicit. [Verify all entries](../audit.md#wasm-complete-intern28-capacity-failure). Higher READ/Eval failure callers remain below.
   - [x] Complete cell-count/address and loaded-field decoder failures through addr9/car10/cdr11 — [AddrFieldFailure](../wasm-interpreter-proof/SectorLispWasm/AddrFieldFailure.lean), [AddrCountFailure](../wasm-interpreter-proof/SectorLispWasm/AddrCountFailure.lean), [FieldFailureCalls](../wasm-interpreter-proof/SectorLispWasm/FieldFailureCalls.lean). Full calls retain atom-span, first/second atomic-halfword, unaligned input and unsigned count rejection, exact abort4 reason/detail, complete store/caller/world and no normal resumption. [FieldFailureConditions](../wasm-interpreter-proof/SectorLispWasm/FieldFailureConditions.lean) covers every raw aligned non-atom word and invalid finite atomic field pair; [InitializedFieldFailure](../wasm-interpreter-proof/SectorLispWasm/InitializedFieldFailure.lean) derives current shipped bindings and zero-count/unaligned cases. Memory/load bounds are explicit. Cell CAR/CDR word-loads have no decoder8 call. [Verify all entries](../audit.md#wasm-complete-address-and-field-failure-calls). Higher Eval/Apply and accumulated host-failure callers remain below.
   - [ ] Connect remaining reader/input, association/binding/parameter, evaluator/condition and GC/PRINT guards to their actual native callers — [IoBody](../wasm-interpreter-proof/SectorLispWasm/IoBody.lean), [BindingBody](../wasm-interpreter-proof/SectorLispWasm/BindingBody.lean), [EvalBody](../wasm-interpreter-proof/SectorLispWasm/EvalBody.lean), [CopyBody](../wasm-interpreter-proof/SectorLispWasm/CopyBody.lean), [PrintBody](../wasm-interpreter-proof/SectorLispWasm/PrintBody.lean).
+    - [ ] Connect remaining reader/input guards through their complete READ native callers, preserving exact reason/detail and the preceding state.
+    - [ ] Connect remaining association, binding and parameter guards through complete actual callers rather than stopping at isolated guard bodies.
+    - [ ] Connect remaining evaluator and condition guards through their recursive native caller contexts.
+    - [ ] Connect remaining GC guards through copy/collect and their actual enclosing callers, including previously successful recursive work.
+    - [ ] Connect remaining PRINT guards through recursive object/name/list native callers; retain exact prior output and failure state.
 - [ ] Connect the final full-interpreter failure theorem to verified host observations across accumulated effects.
   - [ ] Carry failed imports through the full READ31 and recursive Eval/Evlis/Evcon/Apply paths, retaining every earlier successful prefix — [HostFaultContext](../wasm-interpreter-proof/SectorLispWasm/HostFaultContext.lean) supplies composition rules; concrete whole-interpreter paths remain open.
+    - [ ] Carry each remaining failed import through the complete READ31 call, retaining its successful earlier scan/read/host prefix.
+    - [ ] Carry failed imports through each remaining recursive Eval/Evlis/Evcon/Apply caller edge and return context.
+    - [ ] Combine those complete caller executions with exact accumulated store/output/events/writes and the admitted host-failure observation.
   - [ ] Connect remaining PRINT and GC callers, including ordered mutation failures after earlier writes — [HostFaultExecution](../wasm-interpreter-proof/SectorLispWasm/HostFaultExecution.lean), [PrintBody](../wasm-interpreter-proof/SectorLispWasm/PrintBody.lean), [CollectBody](../wasm-interpreter-proof/SectorLispWasm/CollectBody.lean). Native23/24 and put32 limit/mutation paths are proved above; remaining recursive PRINT/name/list and GC connections stay unchecked.
+    - [ ] Complete remaining recursive PRINT/name/list host-failure caller executions, including ordered mutation failures after earlier writes.
+    - [ ] Complete remaining GC and enclosing caller host-failure executions, retaining all earlier copy/collect work and mutation effects.
   - [ ] Discharge the admitted host contract's count bounds and all allowed mutation cases at the actual interpreter boundary; retain exact output/event/write state without synthetic normal resumption — [HostFaultModel](../wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean). Generic unsigned count modeling alone does not discharge the JavaScript signed-count connection.
+    - [ ] Extract correlated native entry/address and frame/code evolution histories for every active child local frame; derive actual count-writing owner/PC12 or16 rather than merely inspecting the closure table.
+    - [ ] Derive application20 local3's saved pre-Evlis count and its bounds through nested Evlis/Apply/GC, using the actual collect16 caller and return contexts.
+    - [ ] Prove alloc12 count/frontier bounds at every actual prefix, including guard/ensure/write failures and both memory.grow alternatives.
+    - [ ] Prove copy15/collect16 active mark/base/next/scratch bounds and count replacements at every actual prefix, including recursion, early return and failures.
+    - [ ] Combine initialization, both count writers and host global frames into count≤accepted limit≤1m at every real interpreter prefix, then derive the JavaScript signed-count connection.
+    - [ ] Discharge every admitted ordered mutation/limit outcome at the actual interpreter boundary and retain exact output/events/writes on failure without normal resumption.
 - [ ] Complete raw-field behavior and correspondence to the intended original Sector Lisp specification.
   - [ ] Connect corrected READ field updates and carried records to the required original metadata scope — [RepairedReadFieldSemantics](../wasm-interpreter-proof/SectorLispWasm/RepairedReadFieldSemantics.lean), [RepairedRecordConcreteSource](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordConcreteSource.lean). Do not equate arbitrary older metadata witnesses without a proof.
+    - [ ] Prove the required connection from corrected READ field updates and carried records to the actual original metadata witnesses; document unsupported equality claims.
+    - [ ] Propagate that original metadata relation through the required READ/Eval/Apply callers without replacing arbitrary original witnesses by canonical ones.
   - [ ] Complete raw PRINT word and large-heap alias behavior in the final source correspondence — [RepairedPrintWordDecode](../wasm-interpreter-proof/SectorLispWasm/RepairedPrintWordDecode.lean). Canonical decoded results alone do not establish arbitrary raw-pointer equality.
+    - [ ] Cover allowed raw PRINT words and large-heap aliases against actual decoder/native PRINT behavior, including noncanonical pointer cases.
+    - [ ] Prove the claimed original output/result correspondence over that full raw-pointer scope; preserve any source gap instead of inferring arbitrary equality from canonical results.
   - [ ] Connect allowed mixed-GC outcomes and older source metadata through shared invariants and all recursive callers — [RepairedRecordCertifiedMutualSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordCertifiedMutualSimulation.lean). The finite carried-source simulation does not establish this broader connection.
+    - [ ] Establish shared state/metadata invariants for every allowed mixed-GC outcome, retaining the original older-metadata scope.
+    - [ ] Propagate those invariants through all required recursive source/machine callers, not only the finite carried-source simulation.
 - [ ] Assemble and verify the final successful-correctness theorem for the full intended specification under non-exhaustion.
   - [ ] Construct the full source/machine successful connection for all18 cases, including the preceding raw-field and resource obligations — [RepairedRecordSourceProgram](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordSourceProgram.lean) is the existing finite successful main, not the final full-scope theorem.
+    - [ ] Construct the full original all18 source/machine successful connection after the raw-field, metadata, mixed-GC and resource gates are discharged.
+    - [ ] Compose all branches and recursive callers into the intended full non-exhaustion program theorem, with complete state and ordered observations.
   - [ ] Tie that theorem to the same shipped binary, actual initialization and admitted host contract, with complete state and ordered observations — [RepairedWholeModule](../wasm-interpreter-proof/SectorLispWasm/RepairedWholeModule.lean), [RepairedBrowserWarmup](../wasm-interpreter-proof/SectorLispWasm/RepairedBrowserWarmup.lean).
+    - [ ] Tie the full theorem to the same shipped binary and actual initialized/restored store; derive its required bindings and initial invariants.
+    - [ ] Instantiate the admitted host contract and complete ordered observations at that actual boundary rather than assuming an unrelated host or store.
   - [ ] Check the final theorem's actual assumptions and declaration against the complete claimed successful scope, and publish its reproducible entry in [audit.md](../audit.md). Complete successful interpreter correctness remains open until the source correspondence, initialization and host requirements are discharged.
+    - [ ] Read the final declaration and compare each actual hypothesis/conclusion with all original successful-scope requirements; retain unsupported or narrower claims as open.
+    - [ ] Verify the final root and axiom audit and publish a reproducible full-theorem entry in audit.md; keep Lean verification, public delivery and upstream acceptance distinct.
 
 The [initialized PRINT experiment](../docs/wasm-initialized-print-alias.md) reaches frontier10007 through actual native READ, using untouched default limits and the exact shipped image. Its nine observed shell cells satisfy [RepairedPrintAliasObservedShell](../wasm-interpreter-proof/SectorLispWasm/RepairedPrintAliasObservedShell.lean): ORIGINAL Eval admits NIL after PRINT selects cell9088, whereas the actual runtime returns T, both with20 evaluator steps and EQ output. The [original initialized source READ](../wasm-interpreter-proof/SectorLispWasm/RepairedPrintAliasReadAssembly.lean) now derives that complete shell from the exact input and admits the NIL branch. The concrete initialized native execution is supplied below. The required full correspondence remains open; a differing admitted source branch alone does not establish a counterexample for every refinement direction.
 
@@ -600,5 +634,20 @@ saved-mark bounds remain open; no original unchecked requirement is closed.
 show that every initialized-call prefix keeps its enclosing scope free of count
 writes. A changed physical countslot1 must cross an actual child local-frame
 reduction, with exact label contexts. Precise native address/PC, saved-mark
-provenance and numerical bounds still require proof. All16 unchecked duties and
-the original all18 source/metadata/mixed-GC/raw-alias scope remain unchanged.
+provenance and numerical bounds still require proof. All16 original unchecked
+boxes remain open; the expanded leaf checklist below retains the original all18
+source/metadata/mixed-GC/raw-alias scope.
+
+## How to read the expanded remaining checklist
+
+The previous16 open boxes included5 parent duties and11 child duties; they were
+not16 independent large gaps. Their original wording and completion criteria are
+retained above. The expanded tree has34 actionable open leaf gates across the
+same5 duties. Counting all open parents and children together now gives50, which
+is not a useful progress measure. Leaf gates have different sizes; these counts
+do not imply a completion percentage or time estimate.
+
+[The evidence and dependency checklist](../docs/wasm-proof-checklist.md) separates
+verified count/frame prerequisites from remaining native ownership, saved-mark,
+resource and original-source duties. A proved prerequisite does not automatically
+complete its parent requirement.
