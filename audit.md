@@ -6655,3 +6655,179 @@ Anonymous Apply now consumes the SAME general paired child contract after constr
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplyRead SectorLisp.WasmBridge.RawGcBoundary.paired_apply_read_correct
   ```
+
+## Paired original READ and source invariants
+
+Original named READ now constructs the SAME general paired Eval contract directly, preserving the existing metadata witness and original atom-only refresh instead of equating it with every raw field. Original all18 source heap and I/O theorems discharge saved pointers, source frontiers/traces and current old-prefix closure in Evlis, both Evcon branches and complete application/ordinary callers. These results preserve both original mixed GC choices and add no GC identity-compatibility duty. Full mutual induction, scalar/peak certificate existence, arbitrary original annotation/PRINT refinement and admitted host/successfailure remain open; whole-program checkboxes stay unchecked.
+
+- **PairedReaderState.refreshed** — Paired records derive inclusion and atom-only shape of the ORIGINAL refreshed READ fields at the common Eval boundary. The original atom-only view and actual raw decoder view remain distinct; no full field equality or future state is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNamedRead SectorLisp.WasmBridge.RawGcBoundary.PairedReaderState.refreshed
+  ```
+
+- **paired_evaluation_named_read** — The ORIGINAL named READ cost, including its unchanged metadata boundary, constructs complete actual Apply19/native31 and the SAME general paired Eval contract. Original refreshed fields, final inclusion/atom shape, full final pairing/map/raw state/counters/growth/I/O are retained. No child IH, metadata stability or target run/state premise remains; final source heap/name and initial host/resource capacities remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNamedRead SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_named_read
+  ```
+
+- **source_fetch_pointer_live** — Successful original fetch derives the selected pointer liveness from source heap validity without an allocated-pointer or target heap-window premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.source_fetch_pointer_live
+  ```
+
+- **paired_evaluation_evlis_source** — Original all18 head source heap preservation and source I/O derive saved tail/head liveness, frontier growth and head trace for actual native17/alloc12. The SAME two general child IHs and source allocation capacity remain; neither original GC order is restricted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_source
+  ```
+
+- **paired_evaluation_evcon_selected_source** — Original all18 predicate source derives old clauses, frontier and trace for selected Evcon. The SAME two general children construct actual current refetches and both caller returns; source frontier/trace premises are eliminated.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected_source
+  ```
+
+- **paired_evaluation_evcon_skipped_source** — Original all18 predicate source derives old clauses, frontier and trace for skipped Evcon and recursive18 with both returns. The SAME general child contracts are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped_source
+  ```
+
+- **paired_evaluation_application_source** — Both original all18 Evlis/Apply source children derive saved function liveness, both frontiers, old-prefix closure and both source traces. The SAME two general paired children construct complete native20/native16 and final pairing/maps/observations; source peak capacity remains explicit, with no GC identity compatibility duty.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application_source
+  ```
+
+- **paired_evaluation_ordinary_source** — Both original all18 source children construct complete Eval22/native21/application20/native16 and all returns through their SAME general paired IHs. Source liveness/frontiers/closure/traces are derived; no separate application IH or GC identity compatibility is assumed. Full final pairing/map/raw state/resources/I/O are retained; source peak remains explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary_source
+  ```
+
+## Frozen original READ and mixed source invariants
+
+The ORIGINAL frozen READ path also constructs the SAME paired Eval contract without refreshing its source map. Pure parser byte-prefix preservation gives final inclusion, and all18 original source constructors preserve the protected field domain from initialization. Separate all18 heap proofs retain the exact original frozen READ/PRINT effects and both mixed GC orders. Those source proofs discharge saved pointers/frontiers/traces/closure in original Evlis/Evcon/application/ordinary callers. Source validity/initial environment liveness, scalar/peak certificate existence, full mutual construction, arbitrary original annotation/PRINT refinement and admitted host/successfailure remain open. This preserves the full research scope and does not close whole-program checkboxes.
+
+- **record_byte_append_before** — A fresh record at the source frontier changes no earlier byte, even if older records leave gaps.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenFields SectorLisp.WasmBridge.RawGcBoundary.record_byte_append_before
+  ```
+
+- **intern_record_prefix** — Pure source interning preserves every earlier record byte and grows the name frontier.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenFields SectorLisp.WasmBridge.RawGcBoundary.intern_record_prefix
+  ```
+
+- **read_cost_record_prefix** — All five mutual finite parser constructors preserve every byte below the entry frontier, composing nested head/tail prefixes through proved frontier growth. No target memory/run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenFields SectorLisp.WasmBridge.RawGcBoundary.read_cost_record_prefix
+  ```
+
+- **paired_reader_frozen_fields** — Original frozen field inclusion and atom shape follow after finite READ from the protected entry domain, pure record-byte preservation and exact final paired records. The original source map is unchanged and no full raw-field equality is required.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenFields SectorLisp.WasmBridge.RawGcBoundary.paired_reader_frozen_fields
+  ```
+
+- **paired_evaluation_frozen_read** — ORIGINAL frozen NamedReadCost constructs complete actual Apply19/native31 and the SAME paired Eval contract, retaining metadata and its unchanged partial atomic map. Pure byte-prefix preservation derives final inclusion. The protected entry source domain and scalar/host capacities remain explicit; no child IH, source refresh or metadata-stability premise is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenRead SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_frozen_read
+  ```
+
+- **named_read_frozen_atomic** — Every original named finite READ preserves its frozen atomic map.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_read_frozen_atomic
+  ```
+
+- **named_print_frozen_atomic** — Every original PRINT cost preserves the frozen atomic map for every allowed alias and exact registers/events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_print_frozen_atomic
+  ```
+
+- **named_eval_frozen_domain** — All eighteen original named source constructors preserve the protected frozen domain from its initialized entry. Finite READ/PRINT frames and source frontier extension discharge the duty while preserving both mixed GC orders and every PRINT alias. No heap-validity, source-refresh, metadata-stability or target-execution premise is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_eval_frozen_domain
+  ```
+
+- **named_evlis_frozen_domain** — All eighteen original named source constructors preserve the protected frozen domain from its initialized entry. Finite READ/PRINT frames and source frontier extension discharge the duty while preserving both mixed GC orders and every PRINT alias. No heap-validity, source-refresh, metadata-stability or target-execution premise is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_evlis_frozen_domain
+  ```
+
+- **named_evcon_frozen_domain** — All eighteen original named source constructors preserve the protected frozen domain from its initialized entry. Finite READ/PRINT frames and source frontier extension discharge the duty while preserving both mixed GC orders and every PRINT alias. No heap-validity, source-refresh, metadata-stability or target-execution premise is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_evcon_frozen_domain
+  ```
+
+- **named_apply_frozen_domain** — All eighteen original named source constructors preserve the protected frozen domain from its initialized entry. Finite READ/PRINT frames and source frontier extension discharge the duty while preserving both mixed GC orders and every PRINT alias. No heap-validity, source-refresh, metadata-stability or target-execution premise is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_apply_frozen_domain
+  ```
+
+- **eval_heap** — All eighteen ORIGINAL frozen source constructors preserve heap validity, returned-pointer liveness, the invocation frontier/old prefix and exact unchanged atomic map, for BOTH mixed GC orders. Only initialized source validity/atom shape/environment liveness are inputs; no corrected-READ source or GC identity compatibility is substituted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalMixedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.eval_heap
+  ```
+
+- **evlis_heap** — All eighteen ORIGINAL frozen source constructors preserve heap validity, returned-pointer liveness, the invocation frontier/old prefix and exact unchanged atomic map, for BOTH mixed GC orders. Only initialized source validity/atom shape/environment liveness are inputs; no corrected-READ source or GC identity compatibility is substituted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalMixedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.evlis_heap
+  ```
+
+- **evcon_heap** — All eighteen ORIGINAL frozen source constructors preserve heap validity, returned-pointer liveness, the invocation frontier/old prefix and exact unchanged atomic map, for BOTH mixed GC orders. Only initialized source validity/atom shape/environment liveness are inputs; no corrected-READ source or GC identity compatibility is substituted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalMixedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.evcon_heap
+  ```
+
+- **apply_heap** — All eighteen ORIGINAL frozen source constructors preserve heap validity, returned-pointer liveness, the invocation frontier/old prefix and exact unchanged atomic map, for BOTH mixed GC orders. Only initialized source validity/atom shape/environment liveness are inputs; no corrected-READ source or GC identity compatibility is substituted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalMixedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.apply_heap
+  ```
+
+- **paired_evaluation_evlis_frozen_source** — Original frozen all18 head source derives saved tail/head pointers, frontier and trace for full actual native17/alloc12 under the SAME two general child contracts. Allocation capacity remains explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_frozen_source
+  ```
+
+- **paired_evaluation_evcon_selected_frozen_source** — Original frozen all18 predicate source derives saved clauses, frontier and trace for complete selected Evcon/current refetches/returns under the SAME two general child contracts.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected_frozen_source
+  ```
+
+- **paired_evaluation_evcon_skipped_frozen_source** — Original frozen all18 predicate source derives saved clauses, frontier and trace for skipped Evcon/recursive18/returns under the SAME two general child contracts.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped_frozen_source
+  ```
+
+- **paired_evaluation_application_frozen_source** — Original frozen Evlis/Apply children derive saved function liveness, both frontiers/traces and current old-prefix closure, then construct full actual application20/native16/maps/returns under SAME general IHs. Source peak capacity remains explicit, with BOTH mixed source orders and no GC identity compatibility duty.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application_frozen_source
+  ```
+
+- **paired_evaluation_ordinary_frozen_source** — Original frozen Evlis/Apply children construct actual Eval22/native21/application20/native16 and all returns with complete final pairing/map/raw state/counters/growth/I/O. Source validity/liveness/frontier/closure/traces follow from the ORIGINAL all18 source, with BOTH mixed orders; source peak and two general child contracts remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary_frozen_source
+  ```

@@ -10288,5 +10288,285 @@
     "title": "paired_apply_read_correct",
     "scope": "Original parser cost and selected argument fetch construct full actual Apply19 tick/dispatch/hit16/native31 and both returns, retaining mapped result, complete output heap/names/raw state/counters/growth/I/O. Original partial field inclusion, source metadata lifting and host/scalar duties remain explicit.",
     "group": "Paired anonymous Apply and READ"
+  },
+  {
+    "key": "paired-source-PairedReaderState.refreshed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedNamedRead",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.PairedReaderState.refreshed",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNamedRead SectorLisp.WasmBridge.RawGcBoundary.PairedReaderState.refreshed",
+    "title": "PairedReaderState.refreshed",
+    "scope": "Paired records derive inclusion and atom-only shape of the ORIGINAL refreshed READ fields at the common Eval boundary. The original atom-only view and actual raw decoder view remain distinct; no full field equality or future state is assumed.",
+    "group": "Paired original READ and source invariants"
+  },
+  {
+    "key": "paired-source-paired_evaluation_named_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedNamedRead",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_named_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNamedRead SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_named_read",
+    "title": "paired_evaluation_named_read",
+    "scope": "The ORIGINAL named READ cost, including its unchanged metadata boundary, constructs complete actual Apply19/native31 and the SAME general paired Eval contract. Original refreshed fields, final inclusion/atom shape, full final pairing/map/raw state/counters/growth/I/O are retained. No child IH, metadata stability or target run/state premise remains; final source heap/name and initial host/resource capacities remain explicit.",
+    "group": "Paired original READ and source invariants"
+  },
+  {
+    "key": "paired-source-source_fetch_pointer_live",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.source_fetch_pointer_live",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.source_fetch_pointer_live",
+    "title": "source_fetch_pointer_live",
+    "scope": "Successful original fetch derives the selected pointer liveness from source heap validity without an allocated-pointer or target heap-window premise.",
+    "group": "Paired original READ and source invariants"
+  },
+  {
+    "key": "paired-source-paired_evaluation_evlis_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_source",
+    "title": "paired_evaluation_evlis_source",
+    "scope": "Original all18 head source heap preservation and source I/O derive saved tail/head liveness, frontier growth and head trace for actual native17/alloc12. The SAME two general child IHs and source allocation capacity remain; neither original GC order is restricted.",
+    "group": "Paired original READ and source invariants"
+  },
+  {
+    "key": "paired-source-paired_evaluation_evcon_selected_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected_source",
+    "title": "paired_evaluation_evcon_selected_source",
+    "scope": "Original all18 predicate source derives old clauses, frontier and trace for selected Evcon. The SAME two general children construct actual current refetches and both caller returns; source frontier/trace premises are eliminated.",
+    "group": "Paired original READ and source invariants"
+  },
+  {
+    "key": "paired-source-paired_evaluation_evcon_skipped_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped_source",
+    "title": "paired_evaluation_evcon_skipped_source",
+    "scope": "Original all18 predicate source derives old clauses, frontier and trace for skipped Evcon and recursive18 with both returns. The SAME general child contracts are retained.",
+    "group": "Paired original READ and source invariants"
+  },
+  {
+    "key": "paired-source-paired_evaluation_application_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application_source",
+    "title": "paired_evaluation_application_source",
+    "scope": "Both original all18 Evlis/Apply source children derive saved function liveness, both frontiers, old-prefix closure and both source traces. The SAME two general paired children construct complete native20/native16 and final pairing/maps/observations; source peak capacity remains explicit, with no GC identity compatibility duty.",
+    "group": "Paired original READ and source invariants"
+  },
+  {
+    "key": "paired-source-paired_evaluation_ordinary_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedSourceOrdinary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedSourceOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary_source",
+    "title": "paired_evaluation_ordinary_source",
+    "scope": "Both original all18 source children construct complete Eval22/native21/application20/native16 and all returns through their SAME general paired IHs. Source liveness/frontiers/closure/traces are derived; no separate application IH or GC identity compatibility is assumed. Full final pairing/map/raw state/resources/I/O are retained; source peak remains explicit.",
+    "group": "Paired original READ and source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenFields-record_byte_append_before",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.record_byte_append_before",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenFields SectorLisp.WasmBridge.RawGcBoundary.record_byte_append_before",
+    "title": "record_byte_append_before",
+    "scope": "A fresh record at the source frontier changes no earlier byte, even if older records leave gaps.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenFields-intern_record_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.intern_record_prefix",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenFields SectorLisp.WasmBridge.RawGcBoundary.intern_record_prefix",
+    "title": "intern_record_prefix",
+    "scope": "Pure source interning preserves every earlier record byte and grows the name frontier.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenFields-read_cost_record_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.read_cost_record_prefix",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenFields SectorLisp.WasmBridge.RawGcBoundary.read_cost_record_prefix",
+    "title": "read_cost_record_prefix",
+    "scope": "All five mutual finite parser constructors preserve every byte below the entry frontier, composing nested head/tail prefixes through proved frontier growth. No target memory/run is assumed.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenFields-paired_reader_frozen_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_reader_frozen_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenFields SectorLisp.WasmBridge.RawGcBoundary.paired_reader_frozen_fields",
+    "title": "paired_reader_frozen_fields",
+    "scope": "Original frozen field inclusion and atom shape follow after finite READ from the protected entry domain, pure record-byte preservation and exact final paired records. The original source map is unchanged and no full raw-field equality is required.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenRead-paired_evaluation_frozen_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenRead",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_frozen_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenRead SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_frozen_read",
+    "title": "paired_evaluation_frozen_read",
+    "scope": "ORIGINAL frozen NamedReadCost constructs complete actual Apply19/native31 and the SAME paired Eval contract, retaining metadata and its unchanged partial atomic map. Pure byte-prefix preservation derives final inclusion. The protected entry source domain and scalar/host capacities remain explicit; no child IH, source refresh or metadata-stability premise is assumed.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenDomain-named_read_frozen_atomic",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenDomain",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.named_read_frozen_atomic",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_read_frozen_atomic",
+    "title": "named_read_frozen_atomic",
+    "scope": "Every original named finite READ preserves its frozen atomic map.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenDomain-named_print_frozen_atomic",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenDomain",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.named_print_frozen_atomic",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_print_frozen_atomic",
+    "title": "named_print_frozen_atomic",
+    "scope": "Every original PRINT cost preserves the frozen atomic map for every allowed alias and exact registers/events.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenDomain-named_eval_frozen_domain",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenDomain",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.named_eval_frozen_domain",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_eval_frozen_domain",
+    "title": "named_eval_frozen_domain",
+    "scope": "All eighteen original named source constructors preserve the protected frozen domain from its initialized entry. Finite READ/PRINT frames and source frontier extension discharge the duty while preserving both mixed GC orders and every PRINT alias. No heap-validity, source-refresh, metadata-stability or target-execution premise is assumed.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenDomain-named_evlis_frozen_domain",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenDomain",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.named_evlis_frozen_domain",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_evlis_frozen_domain",
+    "title": "named_evlis_frozen_domain",
+    "scope": "All eighteen original named source constructors preserve the protected frozen domain from its initialized entry. Finite READ/PRINT frames and source frontier extension discharge the duty while preserving both mixed GC orders and every PRINT alias. No heap-validity, source-refresh, metadata-stability or target-execution premise is assumed.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenDomain-named_evcon_frozen_domain",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenDomain",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.named_evcon_frozen_domain",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_evcon_frozen_domain",
+    "title": "named_evcon_frozen_domain",
+    "scope": "All eighteen original named source constructors preserve the protected frozen domain from its initialized entry. Finite READ/PRINT frames and source frontier extension discharge the duty while preserving both mixed GC orders and every PRINT alias. No heap-validity, source-refresh, metadata-stability or target-execution premise is assumed.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedFrozenDomain-named_apply_frozen_domain",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedFrozenDomain",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.named_apply_frozen_domain",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedFrozenDomain SectorLisp.WasmBridge.RawGcBoundary.named_apply_frozen_domain",
+    "title": "named_apply_frozen_domain",
+    "scope": "All eighteen original named source constructors preserve the protected frozen domain from its initialized entry. Finite READ/PRINT frames and source frontier extension discharge the duty while preserving both mixed GC orders and every PRINT alias. No heap-validity, source-refresh, metadata-stability or target-execution premise is assumed.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedOriginalMixedHeapInvariant-eval_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalMixedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.eval_heap",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalMixedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.eval_heap",
+    "title": "eval_heap",
+    "scope": "All eighteen ORIGINAL frozen source constructors preserve heap validity, returned-pointer liveness, the invocation frontier/old prefix and exact unchanged atomic map, for BOTH mixed GC orders. Only initialized source validity/atom shape/environment liveness are inputs; no corrected-READ source or GC identity compatibility is substituted.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedOriginalMixedHeapInvariant-evlis_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalMixedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.evlis_heap",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalMixedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.evlis_heap",
+    "title": "evlis_heap",
+    "scope": "All eighteen ORIGINAL frozen source constructors preserve heap validity, returned-pointer liveness, the invocation frontier/old prefix and exact unchanged atomic map, for BOTH mixed GC orders. Only initialized source validity/atom shape/environment liveness are inputs; no corrected-READ source or GC identity compatibility is substituted.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedOriginalMixedHeapInvariant-evcon_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalMixedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.evcon_heap",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalMixedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.evcon_heap",
+    "title": "evcon_heap",
+    "scope": "All eighteen ORIGINAL frozen source constructors preserve heap validity, returned-pointer liveness, the invocation frontier/old prefix and exact unchanged atomic map, for BOTH mixed GC orders. Only initialized source validity/atom shape/environment liveness are inputs; no corrected-READ source or GC identity compatibility is substituted.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedOriginalMixedHeapInvariant-apply_heap",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalMixedHeapInvariant",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.apply_heap",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalMixedHeapInvariant SectorLisp.WasmBridge.RepairedReader.SourceHeap.OriginalMixedHeap.apply_heap",
+    "title": "apply_heap",
+    "scope": "All eighteen ORIGINAL frozen source constructors preserve heap validity, returned-pointer liveness, the invocation frontier/old prefix and exact unchanged atomic map, for BOTH mixed GC orders. Only initialized source validity/atom shape/environment liveness are inputs; no corrected-READ source or GC identity compatibility is substituted.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedOriginalSourceBranches-paired_evaluation_evlis_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOriginalSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_frozen_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_frozen_source",
+    "title": "paired_evaluation_evlis_frozen_source",
+    "scope": "Original frozen all18 head source derives saved tail/head pointers, frontier and trace for full actual native17/alloc12 under the SAME two general child contracts. Allocation capacity remains explicit.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedOriginalSourceBranches-paired_evaluation_evcon_selected_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOriginalSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected_frozen_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_selected_frozen_source",
+    "title": "paired_evaluation_evcon_selected_frozen_source",
+    "scope": "Original frozen all18 predicate source derives saved clauses, frontier and trace for complete selected Evcon/current refetches/returns under the SAME two general child contracts.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedOriginalSourceBranches-paired_evaluation_evcon_skipped_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOriginalSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped_frozen_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evcon_skipped_frozen_source",
+    "title": "paired_evaluation_evcon_skipped_frozen_source",
+    "scope": "Original frozen all18 predicate source derives saved clauses, frontier and trace for skipped Evcon/recursive18/returns under the SAME two general child contracts.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedOriginalSourceBranches-paired_evaluation_application_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOriginalSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application_frozen_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application_frozen_source",
+    "title": "paired_evaluation_application_frozen_source",
+    "scope": "Original frozen Evlis/Apply children derive saved function liveness, both frontiers/traces and current old-prefix closure, then construct full actual application20/native16/maps/returns under SAME general IHs. Source peak capacity remains explicit, with BOTH mixed source orders and no GC identity compatibility duty.",
+    "group": "Frozen original READ and mixed source invariants"
+  },
+  {
+    "key": "paired-original-source-RepairedPairedOriginalSourceOrdinary-paired_evaluation_ordinary_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOriginalSourceOrdinary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary_frozen_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary_frozen_source",
+    "title": "paired_evaluation_ordinary_frozen_source",
+    "scope": "Original frozen Evlis/Apply children construct actual Eval22/native21/application20/native16 and all returns with complete final pairing/map/raw state/counters/growth/I/O. Source validity/liveness/frontier/closure/traces follow from the ORIGINAL all18 source, with BOTH mixed orders; source peak and two general child contracts remain explicit.",
+    "group": "Frozen original READ and mixed source invariants"
   }
 ]
