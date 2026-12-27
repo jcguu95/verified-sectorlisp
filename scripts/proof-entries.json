@@ -12748,5 +12748,65 @@
     "scope": "Actual Eval22 tick/CAR-CDR/native21/dynamic11 increment and genuine ORIGINAL cell-valued QUOTE/NIL Evlis/alloc12 construct the five-tick prefix, then full application20/Apply19/PRINT28 with ANY finite ORIGINAL successful head and an atomic tail host limit fault. No child/head IH or future target source/run/failure/successor raw state. Actual cons-tail contexts and all THREE full raw states, current original pair/map, memory growth, consumed input, exact counters, earlier I/O, combined effects and PRINT frames survive; all unexecuted collector/parent/object/list/decoder/return contexts stay suspended. Initial original source/fields/pairing/raw/fuel/separate capacities/no mutations remain explicit.",
     "group": "Original Evlis application and ordinary Eval PRINT tail faults",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_cons_tail_host_limit_failure"
+  },
+  {
+    "key": "enclosing-print-tail-paired_precise_evlis_quote_print_dotted_tail_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvlisPrintTailHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_quote_print_dotted_tail_host_limit_failure",
+    "title": "paired_precise_evlis_quote_print_dotted_tail_host_limit_failure",
+    "scope": "Actual Evlis17 tick/current ORIGINAL argument fetch/hit6 constructs ordinary Eval22, genuine QUOTE/NIL/alloc12 and full PRINT with ANY finite ORIGINAL successful head before an atomic tail host limit fault. No child/head IH or future target source/run/failure/successor raw state; the remaining Evlis tail and allocation stay suspended. Actual dotted-tail contexts and all THREE full raw PRINT states, current original pair/map, memory growth, consumed input, exact wrapping counters, earlier I/O, combined effects and PRINT frames survive. Initial original source/fields/pairing/raw/exact fuel/separate host capacities/no mutations remain explicit.",
+    "group": "Original Evlis and Evcon enclosing PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_quote_print_dotted_tail_host_limit_failure"
+  },
+  {
+    "key": "enclosing-print-tail-paired_precise_evlis_quote_print_cons_tail_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvlisPrintTailHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_quote_print_cons_tail_host_limit_failure",
+    "title": "paired_precise_evlis_quote_print_cons_tail_host_limit_failure",
+    "scope": "Actual Evlis17 tick/current ORIGINAL argument fetch/hit6 constructs ordinary Eval22, genuine QUOTE/NIL/alloc12 and full PRINT with ANY finite ORIGINAL successful head before an atomic tail host limit fault. No child/head IH or future target source/run/failure/successor raw state; the remaining Evlis tail and allocation stay suspended. Actual cons-tail contexts and all THREE full raw PRINT states, current original pair/map, memory growth, consumed input, exact wrapping counters, earlier I/O, combined effects and PRINT frames survive. Initial original source/fields/pairing/raw/exact fuel/separate host capacities/no mutations remain explicit.",
+    "group": "Original Evlis and Evcon enclosing PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_quote_print_cons_tail_host_limit_failure"
+  },
+  {
+    "key": "enclosing-print-tail-paired_precise_evcon_predicate_quote_print_dotted_tail_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvconPredicatePrintTailHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_predicate_quote_print_dotted_tail_host_limit_failure",
+    "title": "paired_precise_evcon_predicate_quote_print_dotted_tail_host_limit_failure",
+    "scope": "Actual guardless Evcon18 tick/current ORIGINAL clause/test fetches construct ordinary Eval22 predicate, genuine QUOTE/NIL/alloc12 and full PRINT with ANY finite ORIGINAL successful head before an atomic tail host limit fault. No child/head IH or future target source/run/failure/successor raw state; refetch, select, both branches and callers stay suspended. Actual dotted-tail contexts and all THREE full raw PRINT states, current original pair/map, memory growth, consumed input, exact wrapping counters, earlier I/O, combined effects and PRINT frames survive. Initial original source/fields/pairing/raw/exact fuel/separate host capacities/no mutations remain explicit.",
+    "group": "Original Evlis and Evcon enclosing PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconPredicatePrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_predicate_quote_print_dotted_tail_host_limit_failure"
+  },
+  {
+    "key": "enclosing-print-tail-paired_precise_evcon_predicate_quote_print_cons_tail_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvconPredicatePrintTailHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_predicate_quote_print_cons_tail_host_limit_failure",
+    "title": "paired_precise_evcon_predicate_quote_print_cons_tail_host_limit_failure",
+    "scope": "Actual guardless Evcon18 tick/current ORIGINAL clause/test fetches construct ordinary Eval22 predicate, genuine QUOTE/NIL/alloc12 and full PRINT with ANY finite ORIGINAL successful head before an atomic tail host limit fault. No child/head IH or future target source/run/failure/successor raw state; refetch, select, both branches and callers stay suspended. Actual cons-tail contexts and all THREE full raw PRINT states, current original pair/map, memory growth, consumed input, exact wrapping counters, earlier I/O, combined effects and PRINT frames survive. Initial original source/fields/pairing/raw/exact fuel/separate host capacities/no mutations remain explicit.",
+    "group": "Original Evlis and Evcon enclosing PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconPredicatePrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_predicate_quote_print_cons_tail_host_limit_failure"
+  },
+  {
+    "key": "enclosing-print-tail-paired_precise_evcon_selected_quote_print_dotted_tail_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvconSelectedPrintTailHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_selected_quote_print_dotted_tail_host_limit_failure",
+    "title": "paired_precise_evcon_selected_quote_print_dotted_tail_host_limit_failure",
+    "scope": "Actual guardless Evcon18 constructs a SAME precise successful predicate with ANY ordered READ/PRINT events, re-fetches CURRENT original clauses, executes hit7 and selected ordinary Eval22/QUOTE/NIL/alloc12/PRINT with ANY finite ORIGINAL successful head before an atomic tail host limit fault. One explicit predicate success IH; no failed-body/head IH or future target source/run/failure/successor raw state. Saved original environment/map continuity and current source fields remain explicit. Actual dotted-tail contexts and all THREE full raw PRINT states, current original pair/map, memory growth, consumed input, exact wrapping counters, earlier I/O, combined effects and PRINT frames survive. Initial original source/fields/pairing/raw/exact fuel/separate host capacities/no mutations remain explicit.",
+    "group": "Original Evlis and Evcon enclosing PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconSelectedPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_selected_quote_print_dotted_tail_host_limit_failure"
+  },
+  {
+    "key": "enclosing-print-tail-paired_precise_evcon_selected_quote_print_cons_tail_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvconSelectedPrintTailHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_selected_quote_print_cons_tail_host_limit_failure",
+    "title": "paired_precise_evcon_selected_quote_print_cons_tail_host_limit_failure",
+    "scope": "Actual guardless Evcon18 constructs a SAME precise successful predicate with ANY ordered READ/PRINT events, re-fetches CURRENT original clauses, executes hit7 and selected ordinary Eval22/QUOTE/NIL/alloc12/PRINT with ANY finite ORIGINAL successful head before an atomic tail host limit fault. One explicit predicate success IH; no failed-body/head IH or future target source/run/failure/successor raw state. Saved original environment/map continuity and current source fields remain explicit. Actual cons-tail contexts and all THREE full raw PRINT states, current original pair/map, memory growth, consumed input, exact wrapping counters, earlier I/O, combined effects and PRINT frames survive. Initial original source/fields/pairing/raw/exact fuel/separate host capacities/no mutations remain explicit.",
+    "group": "Original Evlis and Evcon enclosing PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconSelectedPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_selected_quote_print_cons_tail_host_limit_failure"
   }
 ]

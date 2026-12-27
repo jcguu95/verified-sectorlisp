@@ -6,7 +6,7 @@ autoImplicit = false
 
 [[require]]
 name = "iris-wasm"
-git = "https://github.com/elefthei/iris-wasm-lean"
+git = "https://github.com/jcguu95/iris-wasm-lean"
 rev = "cbda7a8c9fb39f89b1e3ddcff22400fde26fd1ad"
 
 [[require]]
