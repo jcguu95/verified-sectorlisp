@@ -679,3 +679,4 @@ import SectorLispWasm.RepairedCollectorZeroAbort
 import SectorLispWasm.RepairedPairedPreciseApplicationAbort
 import SectorLispWasm.RepairedPairedPreciseQuotedReadAbort
 import SectorLispWasm.RepairedPairedPreciseOrdinaryAbort
+import SectorLispWasm.RepairedPairedPrecisePrimitives

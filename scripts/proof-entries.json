@@ -11778,5 +11778,55 @@
     "scope": "Construct actual Evlis17 head22 with original nonempty quoted-argument READ, then propagate real application20/collect16/copy15 fuel abort through all parent frames. No child IH/future failed run; full READ-prefix heap/names/map/counters/memory/earlier I/O/input retained. Exact pending tail and alloc12 cannot resume. Initial source/representation/liveness/protected/capacity duties remain explicit; the head does not return normally.",
     "group": "Original nonempty READ and recursive fuel failure",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinaryAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_abort"
+  },
+  {
+    "key": "precise-primitives-paired_precise_evaluation_apply_atom",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrecisePrimitives",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_atom",
+    "title": "paired_precise_evaluation_apply_atom",
+    "scope": "Construct complete actual Apply19 ATOM from original source fetches and initial paired heap/partial-field representation, retaining exact source tick cost, complete paired/raw state/maps/counters/memory/ordered I/O and arbitrary remaining input. No child IH or future target run. ATOM/EQ preserve typed classification/injectivity; CAR/CDR transport selected original fields; CONS constructs paired allocation with explicit source/physical capacity. Full metadata/PRINT/all18/initialization/host scope remains open.",
+    "group": "Exact-cost original paired primitive bases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrecisePrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_atom"
+  },
+  {
+    "key": "precise-primitives-paired_precise_evaluation_apply_eq",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrecisePrimitives",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_eq",
+    "title": "paired_precise_evaluation_apply_eq",
+    "scope": "Construct complete actual Apply19 EQ from original source fetches and initial paired heap/partial-field representation, retaining exact source tick cost, complete paired/raw state/maps/counters/memory/ordered I/O and arbitrary remaining input. No child IH or future target run. ATOM/EQ preserve typed classification/injectivity; CAR/CDR transport selected original fields; CONS constructs paired allocation with explicit source/physical capacity. Full metadata/PRINT/all18/initialization/host scope remains open.",
+    "group": "Exact-cost original paired primitive bases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrecisePrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_eq"
+  },
+  {
+    "key": "precise-primitives-paired_precise_evaluation_apply_car",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrecisePrimitives",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_car",
+    "title": "paired_precise_evaluation_apply_car",
+    "scope": "Construct complete actual Apply19 CAR from original source fetches and initial paired heap/partial-field representation, retaining exact source tick cost, complete paired/raw state/maps/counters/memory/ordered I/O and arbitrary remaining input. No child IH or future target run. ATOM/EQ preserve typed classification/injectivity; CAR/CDR transport selected original fields; CONS constructs paired allocation with explicit source/physical capacity. Full metadata/PRINT/all18/initialization/host scope remains open.",
+    "group": "Exact-cost original paired primitive bases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrecisePrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_car"
+  },
+  {
+    "key": "precise-primitives-paired_precise_evaluation_apply_cdr",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrecisePrimitives",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_cdr",
+    "title": "paired_precise_evaluation_apply_cdr",
+    "scope": "Construct complete actual Apply19 CDR from original source fetches and initial paired heap/partial-field representation, retaining exact source tick cost, complete paired/raw state/maps/counters/memory/ordered I/O and arbitrary remaining input. No child IH or future target run. ATOM/EQ preserve typed classification/injectivity; CAR/CDR transport selected original fields; CONS constructs paired allocation with explicit source/physical capacity. Full metadata/PRINT/all18/initialization/host scope remains open.",
+    "group": "Exact-cost original paired primitive bases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrecisePrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_cdr"
+  },
+  {
+    "key": "precise-primitives-paired_precise_evaluation_apply_cons",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrecisePrimitives",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_cons",
+    "title": "paired_precise_evaluation_apply_cons",
+    "scope": "Construct complete actual Apply19 CONS from original source fetches and initial paired heap/partial-field representation, retaining exact source tick cost, complete paired/raw state/maps/counters/memory/ordered I/O and arbitrary remaining input. No child IH or future target run. ATOM/EQ preserve typed classification/injectivity; CAR/CDR transport selected original fields; CONS constructs paired allocation with explicit source/physical capacity. Full metadata/PRINT/all18/initialization/host scope remains open.",
+    "group": "Exact-cost original paired primitive bases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrecisePrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_cons"
   }
 ]
