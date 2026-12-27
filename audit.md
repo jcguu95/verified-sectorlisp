@@ -8145,3 +8145,71 @@ Initial source/head certificate, raw memory, fuel, separate output/event capacit
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawObjectCellTailHostFailure SectorLisp.WasmBridge.RepairedReader.raw_object_cell_original_head_cons_host_limit_failure
   ```
+
+## Original successful heads and tail faults through Apply19 PRINT28
+
+Complete actual Apply19 now constructs its tick/dispatch/BOTH argument field reads, PRINT28 hit17/register packing and BOTH NIL/non-NIL marker cases, then ANY finite ORIGINAL successful head before a concrete dotted atomic tail or cell-tail nested atomic head output/event failure. The PRINT28 head prefix charges headCost+2; Apply19 charges headCost+3 before the remaining printed.length+2 (dotted) or printed.length+3 (cell-tail). Both successful head/fault stores, exact wrapping counters, ordered marker/head/tail I/O and the full initial-store frame survive with every object/list/Apply/close41/decoder/return/ANY further tail context suspended. Current ORIGINAL records derive physical names/non-NUL/heap invariants and both FULL raw-record head/fault states. No head IH, child failure, future run or successor raw state is supplied. These proofs were aided by Muse Spark and Codex.
+
+Initial original head certificate, raw memory/fetch/locals/fuel, separate output/event capacities and no mutations remain explicit. The source-generated successful head uses reserve=0 and never reserves the failing event. Paired Evlis/application20/Eval22 callers for these tail faults, arbitrary deeper/mixed faults, other guards/imports/READ-GC/mutations, initialized host/signed counts and original all18/aliases/metadata/mixed-GC/full success/failure remain open. The initialized alias counterexample is preserved; no whole-interpreter checkbox closes.
+
+- **apply_print_body_cell_tail_prefix** — Actual PRINT28 hit17/register packing and BOTH NIL/non-NIL marker cases construct a cell object34 prefix with exact frame/world. Initial state/argument encoding/locals/marker capacities/no mutations explicit; no child execution premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintTailHostFailure SectorLisp.WasmBridge.apply_print_body_cell_tail_prefix
+  ```
+
+- **apply_print_body_original_head_dotted_host_limit_failure** — Complete PRINT28 BOTH markers constructs ANY finite ORIGINAL successful head, then dotted atomic tail name-prefix output/event failure. Exact headCost+2/head-fault states, earlier marker/head I/O and frames retained; object/list/close41/decoder/return stay pending. No head IH, child failure, future run or successor state; initial source/memory/fuel/separate capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintTailHostFailure SectorLisp.WasmBridge.apply_print_body_original_head_dotted_host_limit_failure
+  ```
+
+- **apply_print_body_original_head_cons_host_limit_failure** — Complete PRINT28 BOTH markers constructs ANY finite ORIGINAL successful head, then cell-tail block/hit36/nested35/space32/atomic head name-prefix output/event failure. Exact headCost+2/head-fault states/I/O/frames and ANY further tail/object/list/decoder contexts retained; no head IH/future failure/run/successor state. Initial source/memory/fuel/separate capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintTailHostFailure SectorLisp.WasmBridge.apply_print_body_original_head_cons_host_limit_failure
+  ```
+
+- **apply_print_original_head_dotted_host_limit_failure** — Complete actual Apply19 tick/dispatch/BOTH argument field reads/PRINT28 BOTH markers constructs arbitrary finite ORIGINAL successful head then dotted atomic tail name-prefix fault. Exact headCost+3/head-fault states, earlier I/O and full initial-store frame retained with every suspended native/decoder/return context. No head IH/future failure/run/successor state; initial source/memory/fetch/fuel/separate capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintTailHostFailure SectorLisp.WasmBridge.apply_print_original_head_dotted_host_limit_failure
+  ```
+
+- **apply_print_original_head_cons_host_limit_failure** — Complete actual Apply19 tick/dispatch/BOTH argument field reads/PRINT28 BOTH markers constructs arbitrary finite ORIGINAL successful head then cell-tail nested atomic head name-prefix fault. Exact headCost+3/full head-fault states, earlier I/O and initial-store frame retained; every list/object/Apply/decoder/ANY further tail context pending. No future failure/run/IH/successor state; initial duties explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintTailHostFailure SectorLisp.WasmBridge.apply_print_original_head_cons_host_limit_failure
+  ```
+
+- **raw_apply_print_original_head_dotted_host_limit_failure** — Current ORIGINAL records derive physical names/non-NUL/heap invariants and SAME full actual Apply19 PRINT28 BOTH markers/original successful head/dotted tail fault. Both head and fault stores retain FULL raw records, exact headCost+3 counters/ordered I/O/frames; no head IH/child failure/future run/successor raw state. Initial source/raw/fuel/separate capacities/no mutations and other failures explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawApplyPrintTailHostFailure SectorLisp.WasmBridge.RepairedReader.raw_apply_print_original_head_dotted_host_limit_failure
+  ```
+
+- **raw_apply_print_original_head_cons_host_limit_failure** — Current ORIGINAL records derive physical names/non-NUL/heap invariants and SAME full actual Apply19 PRINT28 BOTH markers/original successful head/cell-tail nested atomic head fault. Both FULL raw head-fault states/exact headCost+3 counters/earlier I/O/frames and all Apply/list/decoder/ANY further tail contexts retained; no future failure/run/IH/successor raw state. Initial original duties explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawApplyPrintTailHostFailure SectorLisp.WasmBridge.RepairedReader.raw_apply_print_original_head_cons_host_limit_failure
+  ```
+
+The SAME complete Apply19/PRINT28 tail failures are now constructed from the ORIGINAL finite head/fetches at ANY current paired raw heap. Source induction derives a target head with identical requests/cost for ANY incoming registers, constructing its output registers rather than assuming DX agreement or register stability. Atomic heads including empty names and arbitrary finite nested lists remain. Both FULL raw head/fault states, exact counters, ordered I/O, frames and every pending caller are retained without a target source/run or fitting original alias premise. Initial original pairing/raw/fuel/separate capacities/no mutations remain explicit. Paired Evlis/application20/Eval22 callers for these tail failures and the other whole-interpreter duties above are still open. These proofs were aided by Muse Spark and Codex.
+
+- **paired_print_object_head_source** — ANY finite ORIGINAL object head derives a target source with SAME requests/cost at any current paired heap and ANY incoming registers, constructing output registers. Atomic/empty names and arbitrary nested lists remain; no target source/run/DX agreement/stability/fitting alias premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplyPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_print_object_head_source
+  ```
+
+- **paired_raw_apply_print_original_head_dotted_host_limit_failure** — Original finite successful head/argument and cell fetches plus ANY current paired raw heap construct SAME complete Apply19 PRINT28 BOTH markers/dotted atomic tail host fault with actual mapped-environment registers. Both FULL raw head-fault states/exact counters/ordered I/O/frames/suspended contexts retained; no target source/run/DX agreement/fitting alias/future failure/successor state. Initial pairing/raw/source/fuel/separate capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplyPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_raw_apply_print_original_head_dotted_host_limit_failure
+  ```
+
+- **paired_raw_apply_print_original_head_cons_host_limit_failure** — Original finite successful head/argument and cell fetches plus ANY current paired raw heap construct SAME complete Apply19 PRINT28 BOTH markers/cell-tail nested atomic head host fault with actual mapped-environment registers. Both FULL raw head-fault states/exact counters/ordered I/O/frames/ANY further tail and suspended contexts retained; no target source/run/DX agreement/fitting alias/future failure/successor state. Initial pairing/raw/source/fuel/separate capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplyPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_raw_apply_print_original_head_cons_host_limit_failure
+  ```
