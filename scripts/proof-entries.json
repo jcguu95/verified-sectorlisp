@@ -8718,5 +8718,85 @@
     "title": "original_read_then_nil",
     "scope": "The same concrete ORIGINAL initialized READ reaches the actual parse boundary and an ORIGINAL AssemblyLisp.Eval/NamedEvalCost branch returning NIL at20 evaluator ticks and two ordered teletype events. It preserves the original noncanonical PRINT outcome and exact original metadata condition. The separate completed shipped-WASM runtime observation returns T; formal whole-machine execution and the required full original correspondence remain open. A differing admitted source branch alone does not establish a counterexample to every refinement direction.",
     "group": "WASM original initialized READ and source evaluator branch"
+  },
+  {
+    "key": "original-read-atomic-frame-scan_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicFrame",
+    "declaration": "SectorLisp.WasmBridge.ReadAtomicFrame.scan_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicFrame SectorLisp.WasmBridge.ReadAtomicFrame.scan_fields",
+    "title": "scan_fields",
+    "scope": "An explicit replacement of the reader-only frozen atomic-field map commutes with original scanState, retaining cache, pending and world.",
+    "group": "WASM original initialized native READ and atomic-field frame"
+  },
+  {
+    "key": "original-read-atomic-frame-intern_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicFrame",
+    "declaration": "SectorLisp.WasmBridge.ReadAtomicFrame.intern_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicFrame SectorLisp.WasmBridge.ReadAtomicFrame.intern_fields",
+    "title": "intern_fields",
+    "scope": "The same explicit field-map replacement commutes with original internState, retaining first-match names, frontier and cache.",
+    "group": "WASM original initialized native READ and atomic-field frame"
+  },
+  {
+    "key": "original-read-atomic-frame-alloc_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicFrame",
+    "declaration": "SectorLisp.WasmBridge.ReadAtomicFrame.alloc_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicFrame SectorLisp.WasmBridge.ReadAtomicFrame.alloc_fields",
+    "title": "alloc_fields",
+    "scope": "The same explicit field-map replacement commutes with original allocState, retaining the exact heap write and frontier increment.",
+    "group": "WASM original initialized native READ and atomic-field frame"
+  },
+  {
+    "key": "original-read-atomic-frame-read_cost_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedReadAtomicFrame",
+    "declaration": "SectorLisp.WasmBridge.ReadAtomicFrame.read_cost_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicFrame SectorLisp.WasmBridge.ReadAtomicFrame.read_cost_fields",
+    "title": "read_cost_fields",
+    "scope": "Every ORIGINAL mutually inductive READ cost derivation transports to an arbitrary fixed atomic-field map with otherwise identical states, pointer, cost and ordered BIOS events. This maps source constructors only; it neither equates different field maps nor changes the original Eval specification.",
+    "group": "WASM original initialized native READ and atomic-field frame"
+  },
+  {
+    "key": "original-initialized-native-read-read_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalInitializedNativeRead",
+    "declaration": "SectorLisp.WasmBridge.OriginalInitializedNativeRead.read_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.read_source",
+    "title": "read_source",
+    "scope": "The exact original initialized20032-key READ supplies native31's reader-only field-transformed ReadRawFieldsCost at55057 ticks and rootcell10006. Preserve the original frozen-field source state separately, with frontier10007, original records plus A478, finish480 and empty remaining input. The final raw field map is explicit; no complete READ or future target run is a premise.",
+    "group": "WASM original initialized native READ and atomic-field frame"
+  },
+  {
+    "key": "original-initialized-native-read-conditions",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalInitializedNativeRead",
+    "declaration": "SectorLisp.WasmBridge.OriginalInitializedNativeRead.conditions",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.conditions",
+    "title": "conditions",
+    "scope": "All scalar source/host conditions for that native READ are discharged under untouched default limits, from actual parsed count10007 and finish480. The entire20032-key input fits the token/queue bound and fuel budget; no target execution or represented successor state is a duty.",
+    "group": "WASM original initialized native READ and atomic-field frame"
+  },
+  {
+    "key": "original-initialized-native-read-initialized_native_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalInitializedNativeRead",
+    "declaration": "SectorLisp.WasmBridge.OriginalInitializedNativeRead.initialized_native_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.initialized_native_read",
+    "title": "initialized_native_read",
+    "scope": "Construct the complete actual native31 READ from the verified restored one-page initialized store, using the exact5000-leaf input and unchanged defaults. Return the full raw evaluator state, rootcell10006/frontier10007/names+newA478/finish480, exact fuel944943/steps55057, memory growth, ordered BIOS effects and remaining stream. Caller instance equality and the admitted host bindings remain explicit; no future run or post-state representation is assumed. Eval22 and full intended correspondence remain open.",
+    "group": "WASM original initialized native READ and atomic-field frame"
+  },
+  {
+    "key": "original-initialized-native-read-initialized_warmup_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalInitializedNativeRead",
+    "declaration": "SectorLisp.WasmBridge.OriginalInitializedNativeRead.initialized_warmup_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.initialized_warmup_read",
+    "title": "initialized_warmup_read",
+    "scope": "Connect actual run36 warmup to that complete native31 READ through the exact host fuel/steps writes and rule reset, retaining the initialized caller/memory/default settings and full returned READ state. These are two real native calls with an explicit JavaScript boundary, not an invented combined call. Subsequent Eval execution and full intended correspondence remain open.",
+    "group": "WASM original initialized native READ and atomic-field frame"
   }
 ]

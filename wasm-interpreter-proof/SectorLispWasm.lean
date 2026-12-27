@@ -561,3 +561,7 @@ import SectorLispWasm.RepairedOriginalReadCompose
 import SectorLispWasm.RepairedOriginalReadTree
 
 import SectorLispWasm.RepairedPrintAliasReadAssembly
+
+import SectorLispWasm.RepairedReadAtomicFrame
+
+import SectorLispWasm.RepairedOriginalInitializedNativeRead

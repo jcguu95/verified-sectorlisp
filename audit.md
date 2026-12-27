@@ -5657,3 +5657,56 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasReadAssembly SectorLisp.WasmBridge.PrintAliasReadAssembly.original_read_then_nil
   ```
+
+## Original READ atomic-field frame
+
+- **scan_fields** — An explicit replacement of the reader-only frozen atomic-field map commutes with original scanState, retaining cache, pending and world.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicFrame SectorLisp.WasmBridge.ReadAtomicFrame.scan_fields
+  ```
+
+- **intern_fields** — The same explicit field-map replacement commutes with original internState, retaining first-match names, frontier and cache.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicFrame SectorLisp.WasmBridge.ReadAtomicFrame.intern_fields
+  ```
+
+- **alloc_fields** — The same explicit field-map replacement commutes with original allocState, retaining the exact heap write and frontier increment.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicFrame SectorLisp.WasmBridge.ReadAtomicFrame.alloc_fields
+  ```
+
+- **read_cost_fields** — Every ORIGINAL mutually inductive READ cost derivation transports to an arbitrary fixed atomic-field map with otherwise identical states, pointer, cost and ordered BIOS events. This maps source constructors only; it neither equates different field maps nor changes the original Eval specification.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadAtomicFrame SectorLisp.WasmBridge.ReadAtomicFrame.read_cost_fields
+  ```
+
+
+## Original initialized native warmup and READ
+
+- **read_source** — The exact original initialized20032-key READ supplies native31's reader-only field-transformed ReadRawFieldsCost at55057 ticks and rootcell10006. Preserve the original frozen-field source state separately, with frontier10007, original records plus A478, finish480 and empty remaining input. The final raw field map is explicit; no complete READ or future target run is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.read_source
+  ```
+
+- **conditions** — All scalar source/host conditions for that native READ are discharged under untouched default limits, from actual parsed count10007 and finish480. The entire20032-key input fits the token/queue bound and fuel budget; no target execution or represented successor state is a duty.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.conditions
+  ```
+
+- **initialized_native_read** — Construct the complete actual native31 READ from the verified restored one-page initialized store, using the exact5000-leaf input and unchanged defaults. Return the full raw evaluator state, rootcell10006/frontier10007/names+newA478/finish480, exact fuel944943/steps55057, memory growth, ordered BIOS effects and remaining stream. Caller instance equality and the admitted host bindings remain explicit; no future run or post-state representation is assumed. Eval22 and full intended correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.initialized_native_read
+  ```
+
+- **initialized_warmup_read** — Connect actual run36 warmup to that complete native31 READ through the exact host fuel/steps writes and rule reset, retaining the initialized caller/memory/default settings and full returned READ state. These are two real native calls with an explicit JavaScript boundary, not an invented combined call. Subsequent Eval execution and full intended correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.initialized_warmup_read
+  ```

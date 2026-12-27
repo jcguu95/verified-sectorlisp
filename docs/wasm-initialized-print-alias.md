@@ -88,8 +88,21 @@ The same certificate reaches the actual parse boundary and the ORIGINAL NIL
 branch at20 evaluator ticks and two ordered events. It does not replay the completed
 WASM experiment or substitute corrected record-named READ for the original relation.
 [Verify both entries](../audit.md#original-initialized-read-and-nil-branch).
-The next obligation is formal actual whole-program machine execution and the
-required full correspondence. Runtime observations alone do not discharge it.
+[RepairedReadAtomicFrame](../wasm-interpreter-proof/SectorLispWasm/RepairedReadAtomicFrame.lean)
+transports the reader-only cost derivation to an arbitrary fixed atomic-field map;
+it does not equate original frozen Eval fields with the final raw view.
+[RepairedOriginalInitializedNativeRead](../wasm-interpreter-proof/SectorLispWasm/RepairedOriginalInitializedNativeRead.lean)
+now discharges every scalar READ resource/host duty under unchanged defaults and
+constructs actual run36 warmup and native31 READ with exact host fuel/steps writes
+and rule restoration. The full returned raw state has fuel944943/steps55057,
+rootcell10006, frontier10007 and records+A478/finish480, preserving memory growth,
+ordered parser effects and remaining input. It starts from the verified one-page
+initialized store and retains explicit caller instance equality and host bindings.
+No successor representation or future run is a premise.
+[Verify entries](../audit.md#original-initialized-native-warmup-and-read).
+
+The next obligation is formal actual Eval22 execution and the required full
+correspondence. Runtime observations alone do not discharge it.
 The original metadata, mixed-GC, full success/failure and admitted host scope
 remain unchanged and open.
 
