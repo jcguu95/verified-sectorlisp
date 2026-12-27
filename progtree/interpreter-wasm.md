@@ -129,6 +129,24 @@ GC-entry runtime/resources and binding remain explicit. Constructing the
 children's machine runs and the full initialized/host connection remains open.
 [Verify this bridge](../audit.md#wasm-original-read-and-all18-application-collectoreq-bridge).
 
+The selected-fetch results in
+[RepairedRawGcAtomicEqExecution](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcAtomicEqExecution.lean),
+[RepairedRawGcThenEq](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcThenEq.lean) and
+[RepairedRawReadApplicationGcThenEq](../wasm-interpreter-proof/SectorLispWasm/RepairedRawReadApplicationGcThenEq.lean)
+require old decoded pointers only in the atomic pairs actually fetched; cell
+operands and unused atomic fields impose no atomic duty. The earlier global-duty
+results remain available as derived compatibility theorems.
+[RepairedRawGcSelectedPrimitives](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcSelectedPrimitives.lean)
+constructs full CAR, CDR and ATOM calls across either original mixed-GC outcome.
+[RepairedRawGcAllocationContinuation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcAllocationContinuation.lean)
+constructs actual CONS, including two ticks and physical allocation, and retains
+the entire two-sided heap field relation after allocation for later callers.
+These selected-field and allocation results retain typed identity; they do not
+establish initialized atomic duties, all recursive machine runs or the full host
+contract. GC-entry runtime, old-prefix closure and physical resources remain
+explicit where stated.
+[Verify these continuations](../audit.md#wasm-selected-field-and-allocating-mixed-gc-continuation).
+
 - [ ] Complete the intended original source correspondence for raw all18 certificates
   and the full program theorem. The finite raw carried-source certificate/program
   results above do not complete original metadata, raw aliases, mixed-GC or

@@ -23,6 +23,45 @@ theorem atomic_fetch_fixed_iff {shape : Shape} (left right : Plan shape) (mark :
   · intro same
     exact ⟨same.1.symm,same.2.symm⟩
 
+/-- Only an atomic argument reads an unchanged decoded atomic pair. A cell
+    fetch needs no condition on any atomic field, including unused fields. -/
+def FetchAtomicOld (mark : Nat) (argument p q : Ptr) : Prop :=
+  match argument with
+  | .cell _ => True
+  | .atom _ => OldPtr mark p ∧ OldPtr mark q
+
+/-- The earlier global duty implies the selected duty for an actual fetch.
+    This implication does not assert that the global duty is initialized. -/
+theorem atomic_fields_old_selected {mark : Nat} {st : AssemblyLisp.EvalState}
+    {heap : Heap} {next : Nat} {argument p q : Ptr}
+    (atomic : AtomicFieldsOld mark st)
+    (found : AssemblyLisp.fetch (AssemblyLisp.collect st heap next) argument=some (p,q)) :
+    FetchAtomicOld mark argument p q := by
+  cases argument with
+  | cell => trivial
+  | atom symbol => exact atomic symbol p q found
+
+/-- A genuine selected fetch transports through the shared heap relation.
+    Atomic fixedness is required only for the pair actually fetched; no target
+    fetch or condition on other raw atomic fields is supplied. -/
+theorem relocate_selected_fetch {shape : Shape} {left right : Plan shape} {mark : Nat}
+    {st : AssemblyLisp.EvalState} {leftHeap rightHeap : Heap} {leftNext rightNext : Nat}
+    (fields : ∀ address p q, leftHeap address=some (p,q) ↔
+      rightHeap (relocate left right mark address)=
+        some (mapPtr (relocate left right mark) p,mapPtr (relocate left right mark) q))
+    {argument p q : Ptr}
+    (found : AssemblyLisp.fetch (AssemblyLisp.collect st leftHeap leftNext) argument=some (p,q))
+    (selected : FetchAtomicOld mark argument p q) :
+    AssemblyLisp.fetch (AssemblyLisp.collect st rightHeap rightNext)
+      (mapPtr (relocate left right mark) argument)=
+      some (mapPtr (relocate left right mark) p,mapPtr (relocate left right mark) q) := by
+  cases argument with
+  | cell address => exact (fields address p q).1 found
+  | atom symbol =>
+    change st.atomicFields symbol=some (mapPtr (relocate left right mark) p,mapPtr (relocate left right mark) q)
+    rw [relocate_old_pointer left right mark selected.1,relocate_old_pointer left right mark selected.2]
+    exact found
+
 /-- Extend the actual mixed-order heap bijection to every source fetch,
     including atom/NIL arguments and cell-valued atomic fields. The atomic
     old-pointer duty is explicit; it is not inferred from unsigned halfwords.
@@ -70,3 +109,6 @@ theorem heap_collect_closed_fetch_bijection {src leftHeap rightHeap : Heap}
 end SectorLisp.WasmBridge.RawGcBoundary
 #print axioms SectorLisp.WasmBridge.RawGcBoundary.atomic_fetch_fixed_iff
 #print axioms SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed_fetch_bijection
+
+#print axioms SectorLisp.WasmBridge.RawGcBoundary.atomic_fields_old_selected
+#print axioms SectorLisp.WasmBridge.RawGcBoundary.relocate_selected_fetch

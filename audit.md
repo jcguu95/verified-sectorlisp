@@ -5266,3 +5266,59 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadApplicationGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq
   ```
+
+## WASM selected-field and allocating mixed-GC continuation
+
+- **atomic_fields_old_selected** — Derive the selected atomic-pair duty from the earlier global AtomicFieldsOld duty and an actual source fetch; a cell argument needs no atomic condition. This implication does not establish initialization.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAtomicFetch SectorLisp.WasmBridge.RawGcBoundary.atomic_fields_old_selected
+  ```
+
+- **relocate_selected_fetch** — Derive a target typed fetch from the actual shared two-sided heap relation and its source fetch. Only an atomic argument requires old decoded pointers in that selected pair; unused raw fields and cell arguments impose no atomic duty. No target fetch is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAtomicFetch SectorLisp.WasmBridge.RawGcBoundary.relocate_selected_fetch
+  ```
+
+- **raw_eq_after_mixed_gc_selected** — Construct complete actual EQ after either original mixed-GC outcome with only its two selected atomic-fetch duties, preserving the original typed EQ result, ticks, complete raw state and host effects. Cell operands impose no atomic condition. Source prefix closure and target raw runtime remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAtomicEqExecution SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc_selected
+  ```
+
+- **raw_collect_then_eq_selected** — Construct complete actual native16/drop/EQ from GC-entry runtime and finite source copy, preserving any original mixed-order comparison outcome. Only its two selected atomic pairs require old pointers; unused fields impose no condition. Derive target fetches, returned raw state/closure, ticks, growth and host effects. Prefix closure, GC-entry runtime/resources/binding remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_collect_then_eq_selected
+  ```
+
+- **raw_read_application_collect_then_eq_selected** — Original finite READ and all18 raw named Evlis/Apply children discharge parent-frontier order and source prefix closure, then construct actual native16/drop/EQ with only the two selected atomic pair duties. Collect the actual Apply result at the parent frontier and retain the same final source names and either mixed-GC outcome. No global atomic condition, child heap frame or future machine run is supplied. GC-entry runtime/resources/binding and selected decoded pointers remain explicit; children machine execution, initialization and full host correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadApplicationGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq_selected
+  ```
+
+- **raw_projection_after_mixed_gc_selected** — Construct complete actual CAR or CDR after either original mixed-GC outcome. The two target operand fetches follow the same shared heap relation; only the selected atomic pairs need old pointers. Return the corresponding typed pointer, exact tick, full raw state and host effects without an allocated-result premise. Source prefix closure and target runtime remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcSelectedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_projection_after_mixed_gc_selected
+  ```
+
+- **raw_atom_after_mixed_gc_selected** — Construct complete actual ATOM after either original mixed-GC outcome, deriving its selected target fetch and preserving the original typed atom/cell test, complete raw state, tick and host effects. Only the actual atomic pair requires old pointers. Source prefix closure and target runtime remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcSelectedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_atom_after_mixed_gc_selected
+  ```
+
+- **relocate_allocated_fields** — Prove that the same two-sided typed heap field relation survives allocating corresponding operands at any common frontier outside the copied region. All previous fields remain related and the new cell stores the related operands. No new GC tree or layout, allocation liveness or machine run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAllocationContinuation SectorLisp.WasmBridge.RawGcBoundary.relocate_allocated_fields
+  ```
+
+- **raw_cons_after_mixed_gc_selected** — Construct complete actual CONS after either original mixed-GC outcome: derive both target fetches, allocate the corresponding operands at the common frontier, and retain the whole two-sided heap field relation after allocation for later callers. Preserve the related typed result, two ticks, complete raw/name state, physical memory growth and host effects. Only selected atomic pairs require old pointers; source prefix closure, GC-entry runtime and physical room remain explicit. This primitive continuation does not establish the full recursive or initialized host theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAllocationContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_cons_after_mixed_gc_selected
+  ```

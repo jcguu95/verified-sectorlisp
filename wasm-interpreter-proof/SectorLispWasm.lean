@@ -538,3 +538,6 @@ import SectorLispWasm.RepairedRawGcThenEq
 import SectorLispWasm.RepairedRawSourceHeapFrame
 
 import SectorLispWasm.RepairedRawReadApplicationGcThenEq
+
+import SectorLispWasm.RepairedRawGcSelectedPrimitives
+import SectorLispWasm.RepairedRawGcAllocationContinuation
