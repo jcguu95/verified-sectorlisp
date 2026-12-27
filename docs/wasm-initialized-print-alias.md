@@ -2,12 +2,14 @@
 
 The unchanged shipped WASM interpreter reaches a heap frontier above9088 from
 ordinary ASCII input, within its untouched default resource limits. A concrete
-`ATOM` context returns `T`. Separately, Lean proves that the ORIGINAL source
-evaluator at the observed READ shell admits `NIL` through its noncanonical
-PRINT result. The concrete original source READ derivation and a formal actual
-whole-program machine execution are still missing. This is evidence against
-assuming alias exclusion from default limits, not a completed formal initialized
-counterexample or a full interpreter correctness theorem.
+`ATOM` context returns `T`. Separately, Lean constructs the complete ORIGINAL
+source READ from this exact initialized input, then an ORIGINAL evaluator branch
+admitting `NIL` through its noncanonical PRINT result. A formal actual whole-program
+machine execution and the required full source correspondence remain open.
+A differing admitted source branch alone does not establish a counterexample to
+every refinement direction. This is evidence against assuming alias exclusion
+from default limits, not a completed formal initialized counterexample or a full
+interpreter correctness theorem.
 
 ## Exact experiment
 
@@ -71,9 +73,24 @@ canonicalize the original PRINT outcomes. The completed artifact audit checks
 all nine fields and that every observed raw heap field decodes to an atom or
 allocated cell.
 
-The next obligation is an ORIGINAL source READ derivation for this exact input
-and exact carried evaluator start, followed by the formal actual machine run.
-Runtime observations alone do not discharge either obligation. The original
-metadata, mixed-GC and admitted host scope remain unchanged and open.
+[RepairedPrintAliasReadAssembly](../wasm-interpreter-proof/SectorLispWasm/RepairedPrintAliasReadAssembly.lean)
+now constructs ORIGINAL ReadCost for the complete exact normalized input,
+with rootcell10006, cost55057, frontier10007, records+A478/finish480 and empty
+remaining keys. The proof composes the actual fixed ATOM/PRINT/QUOTE prefix with
+[RepairedOriginalReadTree](../wasm-interpreter-proof/SectorLispWasm/RepairedOriginalReadTree.lean),
+whose structural derivation covers every supported positive leaf count, including
+all5000 leaves and arbitrary BIOS tails. Its name table is the result of a single
+intern of A. Original heap-frame and validity theorems derive the nine shell fields
+and freshness; they are not assumed post-READ observations. Frozen original atomic
+fields stay frozen. Only the small fixed prefix is reduced computationally.
+
+The same certificate reaches the actual parse boundary and the ORIGINAL NIL
+branch at20 evaluator ticks and two ordered events. It does not replay the completed
+WASM experiment or substitute corrected record-named READ for the original relation.
+[Verify both entries](../audit.md#original-initialized-read-and-nil-branch).
+The next obligation is formal actual whole-program machine execution and the
+required full correspondence. Runtime observations alone do not discharge it.
+The original metadata, mixed-GC, full success/failure and admitted host scope
+remain unchanged and open.
 
 Contribution aided by Muse Spark and Codex.

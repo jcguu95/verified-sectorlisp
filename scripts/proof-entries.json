@@ -8668,5 +8668,55 @@
     "title": "read_tree_5000",
     "scope": "The complete depth16/5000-leaf buffered payload has an ORIGINAL ReadCost at54991 ticks, root cell(start+9997) and frontier start+9998, for any original state, admitted delimiter and BIOS tail. Derived from the generic structural proof without materializing a large parser computation. This does not yet prove the outer initialized ATOM/PRINT/QUOTE program or its full source/machine correspondence.",
     "group": "WASM original structural tree READ"
+  },
+  {
+    "key": "original-read-tree-intern_again",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadTree",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadTree.intern_again",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.intern_again",
+    "title": "intern_again",
+    "scope": "Re-interning a spelling selects its established first match, retaining symbol, record order and frontier without a table premise.",
+    "group": "WASM original initialized READ and source evaluator branch"
+  },
+  {
+    "key": "original-read-tree-read_tree_buffered_complete",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadTree",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadTree.read_tree_buffered_complete",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_buffered_complete",
+    "title": "read_tree_buffered_complete",
+    "scope": "The generic ORIGINAL balanced-tree buffered READ also has exactly the table and frontier resulting from a single intern of A, for every supported positive leaf count and arbitrary original state/delimiter/BIOS tail. Exact root, heap frontier, ticks and non-closing token are retained; repeated A leaves add no further record.",
+    "group": "WASM original initialized READ and source evaluator branch"
+  },
+  {
+    "key": "original-read-tree-read_tree_from_space_complete",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadTree",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadTree.read_tree_from_space_complete",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_from_space_complete",
+    "title": "read_tree_from_space_complete",
+    "scope": "The corresponding ORIGINAL whitespace-entry tree READ retains the same single-intern name table/frontier, exact source ticks/root/heap frontier/delimiter/tail and its non-closing first token. Every child source derivation is constructed, not assumed.",
+    "group": "WASM original initialized READ and source evaluator branch"
+  },
+  {
+    "key": "original-initialized-read-original_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasReadAssembly",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasReadAssembly.original_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasReadAssembly SectorLisp.WasmBridge.PrintAliasReadAssembly.original_read",
+    "title": "original_read",
+    "scope": "Construct the full ORIGINAL READ of the exact normalized20032-key ATOM/PRINT/QUOTE input with5000 A leaves, from InitialSource.reader and frozen original atomic fields. It reaches rootcell10006 at55057 ticks, frontier10007, original records plus A478, finish480 and empty remaining keys. Derive all nine shell fields and heap freshness after the actual parse boundary, using original heap-frame/validity results. No complete source READ, parsed heap or future machine run is a premise.",
+    "group": "WASM original initialized READ and source evaluator branch"
+  },
+  {
+    "key": "original-initialized-read-original_read_then_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasReadAssembly",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasReadAssembly.original_read_then_nil",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasReadAssembly SectorLisp.WasmBridge.PrintAliasReadAssembly.original_read_then_nil",
+    "title": "original_read_then_nil",
+    "scope": "The same concrete ORIGINAL initialized READ reaches the actual parse boundary and an ORIGINAL AssemblyLisp.Eval/NamedEvalCost branch returning NIL at20 evaluator ticks and two ordered teletype events. It preserves the original noncanonical PRINT outcome and exact original metadata condition. The separate completed shipped-WASM runtime observation returns T; formal whole-machine execution and the required full original correspondence remain open. A differing admitted source branch alone does not establish a counterexample to every refinement direction.",
+    "group": "WASM original initialized READ and source evaluator branch"
   }
 ]

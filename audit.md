@@ -5622,3 +5622,38 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_5000
   ```
+
+## Original tree name-table certificates
+
+- **intern_again** — Re-interning a spelling selects its established first match, retaining symbol, record order and frontier without a table premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.intern_again
+  ```
+
+- **read_tree_buffered_complete** — The generic ORIGINAL balanced-tree buffered READ also has exactly the table and frontier resulting from a single intern of A, for every supported positive leaf count and arbitrary original state/delimiter/BIOS tail. Exact root, heap frontier, ticks and non-closing token are retained; repeated A leaves add no further record.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_buffered_complete
+  ```
+
+- **read_tree_from_space_complete** — The corresponding ORIGINAL whitespace-entry tree READ retains the same single-intern name table/frontier, exact source ticks/root/heap frontier/delimiter/tail and its non-closing first token. Every child source derivation is constructed, not assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_from_space_complete
+  ```
+
+
+## Original initialized READ and NIL branch
+
+- **original_read** — Construct the full ORIGINAL READ of the exact normalized20032-key ATOM/PRINT/QUOTE input with5000 A leaves, from InitialSource.reader and frozen original atomic fields. It reaches rootcell10006 at55057 ticks, frontier10007, original records plus A478, finish480 and empty remaining keys. Derive all nine shell fields and heap freshness after the actual parse boundary, using original heap-frame/validity results. No complete source READ, parsed heap or future machine run is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasReadAssembly SectorLisp.WasmBridge.PrintAliasReadAssembly.original_read
+  ```
+
+- **original_read_then_nil** — The same concrete ORIGINAL initialized READ reaches the actual parse boundary and an ORIGINAL AssemblyLisp.Eval/NamedEvalCost branch returning NIL at20 evaluator ticks and two ordered teletype events. It preserves the original noncanonical PRINT outcome and exact original metadata condition. The separate completed shipped-WASM runtime observation returns T; formal whole-machine execution and the required full original correspondence remain open. A differing admitted source branch alone does not establish a counterexample to every refinement direction.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasReadAssembly SectorLisp.WasmBridge.PrintAliasReadAssembly.original_read_then_nil
+  ```

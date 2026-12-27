@@ -46,6 +46,13 @@ def Shape (leaves start : Nat) (pointer : Ptr) : Prop :=
   if leaves≤1 then ∃ symbol,pointer=.atom symbol
   else pointer=.cell (start+(2*leaves-3))
 
+/-- Re-interning the same spelling selects its already established first
+    match, preserving symbol, record order and frontier without a table premise. -/
+theorem intern_again (token : List Byte) (records : List (Nat × List Byte)) (finish : Nat) :
+    internName token (internName token records finish).records (internName token records finish).finish=
+      internName token records finish := by
+  rw [intern_name_existing (intern_name_first_match token records finish)]
+
 private theorem scan_not_closing {st : ReaderState} {result : TokenScanResult}
     (scanned : scanToken st.pending [] st.eval.world.keys=some result)
     (different : result.token≠[BitVec.ofNat 8 41]) : NotClosing st := by
@@ -58,7 +65,9 @@ private theorem read_leaf (context : ReaderContext) (st : ReaderState)
     (nonCr : delimiter≠(BitVec.ofNat 8 13)) (input : Buffered [65] st delimiter suffix) :
     ∃ out pointer events,ReadCost context st out pointer events 2 ∧
       out.pending=delimiter ∧ out.eval.world.keys=suffix ∧
-      out.eval.data.next=st.eval.data.next ∧ NotClosing st ∧ (∃ symbol,pointer=.atom symbol) := by
+      out.eval.data.next=st.eval.data.next ∧ NotClosing st ∧ (∃ symbol,pointer=.atom symbol) ∧
+      out.records=(internName [65] st.records st.finish).records ∧
+      out.finish=(internName [65] st.records st.finish).finish := by
   obtain ⟨first,body,shape,pending,keys⟩:=input
   have firstEq : first=(65:Byte) ∧ body=[] := by simpa only [List.cons.injEq] using shape.symm
   rcases firstEq with ⟨rfl,rfl⟩
@@ -73,7 +82,7 @@ private theorem read_leaf (context : ReaderContext) (st : ReaderState)
       (by change [(65:Byte)]≠[BitVec.ofNat 8 40];decide)
       (by change [(65:Byte)]≠[];decide))
   refine ⟨internState (scanState context st result) [65],
-    .atom (internName [65] st.records st.finish).symbol,scanEvents context st result,?_,rfl,rfl,rfl,?_,⟨_,rfl⟩⟩
+    .atom (internName [65] st.records st.finish).symbol,scanEvents context st result,?_,rfl,rfl,rfl,?_,⟨_,rfl⟩,rfl,rfl⟩
   · simpa [result,scanState] using read
   · exact scan_not_closing scanned (by change [(65:Byte)]≠[BitVec.ofNat 8 41];decide)
 
@@ -82,7 +91,7 @@ private theorem read_leaf (context : ReaderContext) (st : ReaderState)
     The proof composes source constructors, not a concrete parser computation.
     It retains exact source cost11*leaves-9, frontier growth2*leaves-2 and the
     actual delimiter/tail; original atomic fields are never refreshed. -/
-theorem read_tree_buffered (context : ReaderContext) (depth leaves : Nat)
+theorem read_tree_buffered_complete (context : ReaderContext) (depth leaves : Nat)
     (positive : 0<leaves) (room : leaves≤2^depth) (st : ReaderState)
     (delimiter : Byte) (suffix : List BiosKey) (closing : delimiter.toNat≤41)
     (nonCr : delimiter≠(BitVec.ofNat 8 13))
@@ -90,7 +99,9 @@ theorem read_tree_buffered (context : ReaderContext) (depth leaves : Nat)
     ∃ out pointer events,ReadCost context st out pointer events (11*leaves-9) ∧
       out.pending=delimiter ∧ out.eval.world.keys=suffix ∧
       out.eval.data.next=st.eval.data.next+(2*leaves-2) ∧ NotClosing st ∧
-      Shape leaves st.eval.data.next pointer := by
+      Shape leaves st.eval.data.next pointer ∧
+      out.records=(internName [65] st.records st.finish).records ∧
+      out.finish=(internName [65] st.records st.finish).finish := by
   induction depth generalizing leaves st delimiter suffix with
   | zero =>
     have one : leaves=1 := by simp only [Nat.pow_zero] at room;omega
@@ -129,7 +140,7 @@ theorem read_tree_buffered (context : ReaderContext) (depth leaves : Nat)
         change normalizeEchoByte leftFirst=leftFirst
         have firstKind := tree_first_kind leftShape
         rcases firstKind with rfl | rfl <;> decide
-      obtain ⟨leftOut,leftPtr,leftEvents,leftRead,leftPending,leftKeys,leftNext,leftNotClose,leftRoot⟩ :=
+      obtain ⟨leftOut,leftPtr,leftEvents,leftRead,leftPending,leftKeys,leftNext,leftNotClose,leftRoot,leftNames,leftFinish⟩ :=
         ih (leaves/2) leftPositive leftRoom leftStart 32 rightSuffix (by decide) (by decide) leftInput
       obtain ⟨rightFirst,rightBody,rightShape⟩:=tree_first depth (leaves-leaves/2)
       let rightRemaining := rightBody.map key++key (41:Byte)::key delimiter::suffix
@@ -142,7 +153,7 @@ theorem read_tree_buffered (context : ReaderContext) (depth leaves : Nat)
         change normalizeEchoByte rightFirst=rightFirst
         have firstKind := tree_first_kind rightShape
         rcases firstKind with rfl | rfl <;> decide
-      obtain ⟨rightOut,rightPtr,rightEvents,rightRead,rightPending,rightKeys,rightNext,rightNotClose,rightRoot⟩ :=
+      obtain ⟨rightOut,rightPtr,rightEvents,rightRead,rightPending,rightKeys,rightNext,rightNotClose,rightRoot,rightNames,rightFinish⟩ :=
         ih (leaves-leaves/2) rightPositive rightRoom rightStart 41 (key delimiter::suffix)
           (by decide) (by decide) rightBuffered
       have rightSource := OriginalReadCompose.read_after_space context leftOut (key rightFirst) rightRemaining
@@ -170,7 +181,7 @@ theorem read_tree_buffered (context : ReaderContext) (depth leaves : Nat)
       have cost : 1+(1+(2+(11*(leaves/2)-9)+(2+((11*(leaves-leaves/2)-9)+1)+2)))=11*leaves-9 := by omega
       refine ⟨out,.cell (closed.eval.data.next+1),
         scanEvents context st opening++(leftEvents++(keyEvents context (key rightFirst)++
-          rightEvents++scanEvents context rightOut closedResult)),?_,?_,?_,?_,?_,?_⟩
+          rightEvents++scanEvents context rightOut closedResult)),?_,?_,?_,?_,?_,?_,?_,?_⟩
       · simpa only [opening,closedResult,cost,out,closed,allocState,AssemblyLisp.alloc,Lisp.alloc,scanState] using treeSource
       · change normalizeEchoByte delimiter=delimiter
         simp [normalizeEchoByte,nonCr]
@@ -186,6 +197,73 @@ theorem read_tree_buffered (context : ReaderContext) (depth leaves : Nat)
         have firstNext : leftStart.eval.data.next=st.eval.data.next := rfl
         have secondNext : rightStart.eval.data.next=leftOut.eval.data.next := rfl
         omega
+      · change rightOut.records=(internName [65] st.records st.finish).records
+        change rightOut.records=(internName [65] leftOut.records leftOut.finish).records at rightNames
+        change leftOut.records=(internName [65] st.records st.finish).records at leftNames
+        change leftOut.finish=(internName [65] st.records st.finish).finish at leftFinish
+        rw [rightNames,leftNames,leftFinish,intern_again]
+      · change rightOut.finish=(internName [65] st.records st.finish).finish
+        change rightOut.finish=(internName [65] leftOut.records leftOut.finish).finish at rightFinish
+        change leftOut.records=(internName [65] st.records st.finish).records at leftNames
+        change leftOut.finish=(internName [65] st.records st.finish).finish at leftFinish
+        rw [rightFinish,leftNames,leftFinish,intern_again]
+
+/-- The original public tree interface is the projection of the complete
+    certificate, including the original source name-table result. -/
+theorem read_tree_buffered (context : ReaderContext) (depth leaves : Nat)
+    (positive : 0<leaves) (room : leaves≤2^depth) (st : ReaderState)
+    (delimiter : Byte) (suffix : List BiosKey) (closing : delimiter.toNat≤41)
+    (nonCr : delimiter≠(BitVec.ofNat 8 13))
+    (input : Buffered (PrintAliasInput.treeBytes depth leaves) st delimiter suffix) :
+    ∃ out pointer events,ReadCost context st out pointer events (11*leaves-9) ∧
+      out.pending=delimiter ∧ out.eval.world.keys=suffix ∧
+      out.eval.data.next=st.eval.data.next+(2*leaves-2) ∧ NotClosing st ∧
+      Shape leaves st.eval.data.next pointer := by
+  obtain ⟨out,pointer,events,read,pending,tail,next,notClosing,root,names,finish⟩:=
+    read_tree_buffered_complete context depth leaves positive room st delimiter suffix closing nonCr input
+  exact ⟨out,pointer,events,read,pending,tail,next,notClosing,root⟩
+
+/-- The whitespace-entry certificate additionally retains the exact name
+    table/frontier from a single intern of A, plus the non-closing first token. -/
+theorem read_tree_from_space_complete (context : ReaderContext) (depth leaves : Nat)
+    (positive : 0<leaves) (room : leaves≤2^depth) (st : ReaderState)
+    (delimiter : Byte) (suffix : List BiosKey) (closing : delimiter.toNat≤41)
+    (nonCr : delimiter≠(BitVec.ofNat 8 13)) (space : st.pending.toNat≤32)
+    (input : st.eval.world.keys=(PrintAliasInput.treeBytes depth leaves).map key++key delimiter::suffix) :
+    ∃ out pointer events,ReadCost context st out pointer events (11*leaves-8) ∧
+      out.pending=delimiter ∧ out.eval.world.keys=suffix ∧
+      out.eval.data.next=st.eval.data.next+(2*leaves-2) ∧
+      Shape leaves st.eval.data.next pointer ∧ NotClosing st ∧
+      out.records=(internName [65] st.records st.finish).records ∧
+      out.finish=(internName [65] st.records st.finish).finish := by
+  obtain ⟨first,body,shape⟩:=tree_first depth leaves
+  let remaining := body.map key++key delimiter::suffix
+  have keys : st.eval.world.keys=key first::remaining := by simpa [shape,remaining] using input
+  let start := advance context st (key first) remaining
+  have buffered : Buffered (PrintAliasInput.treeBytes depth leaves) start delimiter suffix := by
+    refine ⟨first,body,shape,?_,rfl⟩
+    change normalizeEchoByte first=first
+    rcases tree_first_kind shape with rfl | rfl <;> decide
+  obtain ⟨out,pointer,events,read,pending,tail,next,notClosing,root,names,finish⟩:=
+    read_tree_buffered_complete context depth leaves positive room start delimiter suffix closing nonCr buffered
+  have source := OriginalReadCompose.read_after_space context st (key first) remaining space keys read
+  have cost : (11*leaves-9)+1=11*leaves-8 := by omega
+  refine ⟨out,pointer,keyEvents context (key first)++events,?_,pending,tail,?_,?_,?_,names,finish⟩
+  · simpa only [cost] using source
+  · exact next
+  · exact root
+  · intro result found
+    have more : tokenDecisionTarget st.pending (normalizeEchoByte (key first).ascii)=88 := by
+      simp [tokenDecisionTarget,space]
+    rw [keys,scan_token_more _ _ _ _ more] at found
+    simp only [appendTokenByte,ite_eq_left space] at found
+    change (scanToken start.pending [] start.eval.world.keys).map
+      (fun result=>{result with consumed:=result.consumed+1})=some result at found
+    cases childScan : scanToken start.pending [] start.eval.world.keys with
+    | none => simp [childScan] at found
+    | some child =>
+      have same : {child with consumed:=child.consumed+1}=result := by simpa [childScan] using found
+      simpa only [←same] using notClosing child childScan
 
 /-- The whitespace entry adds exactly one tick and ordered BIOS prefix to
     the generic buffered tree proof. The full serialized tree is consumed and
@@ -239,3 +317,8 @@ end SectorLisp.WasmBridge.OriginalReadTree
 #print axioms SectorLisp.WasmBridge.OriginalReadTree.tree_first_kind
 #print axioms SectorLisp.WasmBridge.OriginalReadTree.read_tree_from_space
 #print axioms SectorLisp.WasmBridge.OriginalReadTree.read_tree_5000
+
+#print axioms SectorLisp.WasmBridge.OriginalReadTree.intern_again
+#print axioms SectorLisp.WasmBridge.OriginalReadTree.read_tree_buffered_complete
+
+#print axioms SectorLisp.WasmBridge.OriginalReadTree.read_tree_from_space_complete
