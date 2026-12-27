@@ -65,6 +65,15 @@ declarations; formal module/current root/combined66-declaration audit pass stric
 Lean4.36.0. Actual collect16 caller20/call-site, marks and numerical gates remain
 open. The earlier journal/count-write association dependencies are now met.
 
+- [x] Every actual allocated function export differs from collect16; export selection supplies the initial-index restriction independently: `CollectCallerBridge.exports_not_collect` and `export_index_ne`.
+- [x] Arbitrary seeded globals/memory with actual fixed funcs/tables and caller maps preserve direct call16/invoke16 absence in the enclosing non-collect initial-call scope: `CollectCallerBridge.initial_call_free`.
+- [x] The SAME observed native entry in an actual parent journal has address20 when its current stateful scope is not direct call16/invoke16-free; all actual scope-prefix frame/table invariants are derived: `CollectCallerBridge.scope_caller`.
+
+[The stateful collect caller bridge](wasm-collect-caller-bridge.md) adds12 public
+declarations; both formal modules/current root/combined78 audit pass strict
+Lean4.36.0. Actual collector-event/innermost-caller extraction, PC, saved marks and
+numerical bounds remain open. The original34 leaf gates remain unchecked.
+
 ## Immediate dependency order
 
 1. Derive collect16's actual caller20 and active call-site/caller frame from the combined historical count-write witness. Audit the original wrapper's initial export restriction separately from the generic arbitrary-index theorem; use actual empty tables to exclude indirect invocation.

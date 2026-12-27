@@ -744,3 +744,5 @@ import SectorLispWasm.StatefulFrameOrigins
 import SectorLispWasm.StatefulCountWrite
 import SectorLispWasm.JournalFrameOrigins
 import SectorLispWasm.JournalCountWrite
+import SectorLispWasm.CollectCallScopes
+import SectorLispWasm.CollectCallerBridge

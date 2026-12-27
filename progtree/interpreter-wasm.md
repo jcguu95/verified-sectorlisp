@@ -689,3 +689,12 @@ chronological parent prefix/suffix and stateful scope BrowserRun together, with
 complete Core contexts. Actual collect16 caller20/call-site, caller/PC/mark and
 numerical prefix bounds still require proof. All5 original duties,34 open leaf
 gates and54 original checked boxes remain unchanged.
+
+The [stateful collect caller bridge](../docs/wasm-collect-caller-bridge.md) now
+adds12 public declarations with strict formal-module/root/combined78 checks.
+`CollectCallerBridge.initial_call_free` admits arbitrary seeded globals/memory
+with actual funcs/tables/caller maps; export-index exclusion is separately
+kernel-proved. `scope_caller` classifies the SAME observed native entry as20
+when its actual stateful scope is not direct call16/invoke16-free. Actual
+collector-event/innermost-caller extraction and application20 local3 temporal
+marks remain open. No original leaf requirement is closed by these prerequisites.
