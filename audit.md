@@ -4968,3 +4968,35 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedFieldLift SectorLisp.WasmBridge.FieldLift.parsed_eval
   ```
+
+## WASM complete Intern28 capacity failure
+
+- **intern_atom_limit_value** — Execute the actual atom-limit comparison for both Boolean values under explicit nonwrapping word bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternCapacityFailure SectorLisp.WasmBridge.intern_atom_limit_value
+  ```
+
+- **intern_capacity_failure** — Execute both actual capacity checks and their conjunction; either rejection constructs pending abort4 reason3/detail0 through native require5.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternCapacityFailure SectorLisp.WasmBridge.intern_capacity_failure
+  ```
+
+- **intern_creation_capacity_terminal** — Execute the real new-name suffix, hit33 and end-local assignments before capacity abort; preserve store/caller and hit world, with copy/frontier updates suspended and no normal resumption.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternCreationFailure SectorLisp.WasmBridge.intern_creation_capacity_terminal
+  ```
+
+- **RepairedIntern.capacity_terminal** — Execute the complete repaired native28 call through both ordered searches and a genuine miss to either capacity abort. Only the length cache changes; retain whole memory, atom frontier, caller and hit33 world, exact pending reason3/detail0 and terminality.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInternFailure SectorLisp.WasmBridge.RepairedIntern.capacity_terminal
+  ```
+
+- **RepairedIntern.original_capacity_terminal** — Specialize the complete native28 capacity failure to the original ordered name records: the fast table introduces no extra source names. Representation, finite token bounds and concrete bindings are explicit; no successful run or future failure certificate is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInternFailure SectorLisp.WasmBridge.RepairedIntern.original_capacity_terminal
+  ```

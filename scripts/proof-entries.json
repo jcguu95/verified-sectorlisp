@@ -7648,5 +7648,55 @@
     "title": "parsed_eval",
     "scope": "Connect actual partial-field READ, host-input reset and all18 named Eval to the raw-record source boundary, retaining exact data/cache/world, records/frontier/pending, pointers, costs and ordered events. Metadata stability stays explicit. Final machine/resource and full successful/failure obligations remain separate.",
     "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "intern-capacity-failure-SectorLisp.WasmBridge.intern_atom_limit_value",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternCapacityFailure",
+    "declaration": "SectorLisp.WasmBridge.intern_atom_limit_value",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternCapacityFailure SectorLisp.WasmBridge.intern_atom_limit_value",
+    "title": "intern_atom_limit_value",
+    "scope": "Execute the actual atom-limit comparison for both Boolean values under explicit nonwrapping word bounds.",
+    "group": "WASM complete Intern28 capacity failure"
+  },
+  {
+    "key": "intern-capacity-failure-SectorLisp.WasmBridge.intern_capacity_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternCapacityFailure",
+    "declaration": "SectorLisp.WasmBridge.intern_capacity_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternCapacityFailure SectorLisp.WasmBridge.intern_capacity_failure",
+    "title": "intern_capacity_failure",
+    "scope": "Execute both actual capacity checks and their conjunction; either rejection constructs pending abort4 reason3/detail0 through native require5.",
+    "group": "WASM complete Intern28 capacity failure"
+  },
+  {
+    "key": "intern-capacity-failure-SectorLisp.WasmBridge.intern_creation_capacity_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InternCreationFailure",
+    "declaration": "SectorLisp.WasmBridge.intern_creation_capacity_terminal",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InternCreationFailure SectorLisp.WasmBridge.intern_creation_capacity_terminal",
+    "title": "intern_creation_capacity_terminal",
+    "scope": "Execute the real new-name suffix, hit33 and end-local assignments before capacity abort; preserve store/caller and hit world, with copy/frontier updates suspended and no normal resumption.",
+    "group": "WASM complete Intern28 capacity failure"
+  },
+  {
+    "key": "intern-capacity-failure-SectorLisp.WasmBridge.RepairedIntern.capacity_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedInternFailure",
+    "declaration": "SectorLisp.WasmBridge.RepairedIntern.capacity_terminal",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInternFailure SectorLisp.WasmBridge.RepairedIntern.capacity_terminal",
+    "title": "RepairedIntern.capacity_terminal",
+    "scope": "Execute the complete repaired native28 call through both ordered searches and a genuine miss to either capacity abort. Only the length cache changes; retain whole memory, atom frontier, caller and hit33 world, exact pending reason3/detail0 and terminality.",
+    "group": "WASM complete Intern28 capacity failure"
+  },
+  {
+    "key": "intern-capacity-failure-SectorLisp.WasmBridge.RepairedIntern.original_capacity_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedInternFailure",
+    "declaration": "SectorLisp.WasmBridge.RepairedIntern.original_capacity_terminal",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInternFailure SectorLisp.WasmBridge.RepairedIntern.original_capacity_terminal",
+    "title": "RepairedIntern.original_capacity_terminal",
+    "scope": "Specialize the complete native28 capacity failure to the original ordered name records: the fast table introduces no extra source names. Representation, finite token bounds and concrete bindings are explicit; no successful run or future failure certificate is a premise.",
+    "group": "WASM complete Intern28 capacity failure"
   }
 ]

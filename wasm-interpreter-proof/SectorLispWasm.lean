@@ -512,3 +512,6 @@ import SectorLispWasm.RepairedRecordFieldLift
 import SectorLispWasm.RepairedRecordPrimitiveLift
 import SectorLispWasm.RepairedRecordRecursiveFieldLift
 import SectorLispWasm.RepairedRecordParsedFieldLift
+import SectorLispWasm.InternCapacityFailure
+import SectorLispWasm.InternCreationFailure
+import SectorLispWasm.RepairedInternFailure
