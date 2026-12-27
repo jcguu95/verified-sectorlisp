@@ -8109,3 +8109,39 @@ The head is constructed with reserve=0; output and event capacities are derived 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawListConsHostFailure SectorLisp.WasmBridge.RepairedReader.raw_list_original_head_cons_host_limit_failure
   ```
+
+## Original successful heads and tail faults through object34
+
+The real object34 cell call now constructs its native entry, tick, unsigned tag check and native35 arguments before an arbitrary finite ORIGINAL successful head and a concrete dotted atomic tail or cell-tail nested atomic head host failure. The extra object tick is charged exactly: headCost+2 before the tail, followed by printed.length+2 (dotted) or printed.length+3 (cell-tail). Successful head/fault stores, wrapping counters, earlier bytes/events and frames survive with every suspended object/list caller, close41 and ANY further tail. Current ORIGINAL records derive physical name/heap invariants and both FULL raw-record head/fault states. No head IH, child failure, future run or successor raw state is supplied. These proofs were aided by Muse Spark and Codex.
+
+Initial source/head certificate, raw memory, fuel, separate output/event capacities and no mutations remain explicit. The source-generated head uses reserve=0 and does not reserve the failing event. The complete Apply19 PRINT28 and Eval callers for these tail failures, arbitrary deeper/mixed faults, other guards/imports/READ-GC/mutations, initialized host/signed counts and original all18/aliases/metadata/mixed-GC/success remain open. The initialized alias counterexample is preserved; no whole-interpreter checkbox closes.
+
+- **object_cell_list_host_prefix** — Actual object34 cell call, native entry, tick and unsigned tag/argument path reach native35 without any host effect or child execution premise. Initial state/instance/positive fuel/cell tag are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellTailHostFailure SectorLisp.WasmBridge.object_cell_list_host_prefix
+  ```
+
+- **object_cell_original_head_dotted_host_limit_failure** — Complete actual object34 cell/native35 call constructs ANY finite ORIGINAL successful head and dotted atomic tail name-prefix output/event failure. Exact head/fault states and wrapping counters charge headCost+2 before the tail; earlier I/O, frames and every object/list/close41 continuation survive. No head IH, child fault, future run or successor state. Initial source/memory/fuel/separate host capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellTailHostFailure SectorLisp.WasmBridge.object_cell_original_head_dotted_host_limit_failure
+  ```
+
+- **object_cell_original_head_cons_host_limit_failure** — Complete actual object34 cell/native35 call constructs ANY finite ORIGINAL successful head then cell-tail block/hit36/nested35/space32/atomic head name-prefix output/event failure. Exact head/fault states, wrapping counters and earlier I/O/frames retained with every object/list caller and ANY further tail; no future run/fault/IH. Initial source/memory/fuel/separate host capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellTailHostFailure SectorLisp.WasmBridge.object_cell_original_head_cons_host_limit_failure
+  ```
+
+- **raw_object_cell_original_head_dotted_host_limit_failure** — Current ORIGINAL records derive physical name/non-NUL/heap invariants and complete actual object34 cell/native35 original successful head then dotted atomic tail fault. FULL raw-record state at head and fault stores, exact counters, earlier I/O and frames retained; all object/list/close41 callers pending. Initial source/raw/fuel/capacities/no mutations explicit, no future run/fault/IH/successor raw state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawObjectCellTailHostFailure SectorLisp.WasmBridge.RepairedReader.raw_object_cell_original_head_dotted_host_limit_failure
+  ```
+
+- **raw_object_cell_original_head_cons_host_limit_failure** — Current ORIGINAL records derive physical name/non-NUL/heap invariants and complete actual object34 cell/native35 original successful head then cell-tail nested atomic head fault. FULL raw head/fault states, exact counters/I/O/frames and all object/list/ANY further tail contexts survive; initial source/raw/fuel/capacities/no mutations explicit, no future run/fault/IH/successor raw state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawObjectCellTailHostFailure SectorLisp.WasmBridge.RepairedReader.raw_object_cell_original_head_cons_host_limit_failure
+  ```

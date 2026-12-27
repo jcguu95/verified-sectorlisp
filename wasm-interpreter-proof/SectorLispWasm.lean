@@ -706,3 +706,5 @@ import SectorLispWasm.ListDottedHostFailure
 import SectorLispWasm.RepairedRawListDottedHostFailure
 import SectorLispWasm.ListConsHostFailure
 import SectorLispWasm.RepairedRawListConsHostFailure
+import SectorLispWasm.ObjectCellTailHostFailure
+import SectorLispWasm.RepairedRawObjectCellTailHostFailure
