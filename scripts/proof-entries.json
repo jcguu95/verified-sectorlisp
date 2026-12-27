@@ -8618,5 +8618,55 @@
     "title": "list_close",
     "scope": "An actual buffered right parenthesis and following BIOS key construct the ORIGINAL NIL list branch at exact cost2, retaining the normalized lookahead, cache, remaining queue and events.",
     "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-tree-tree_first",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadTree",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadTree.tree_first",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.tree_first",
+    "title": "tree_first",
+    "scope": "Every structurally serialized balanced A-tree is nonempty, for arbitrary depth and leaf count.",
+    "group": "WASM original structural tree READ"
+  },
+  {
+    "key": "original-read-tree-tree_first_kind",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadTree",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadTree.tree_first_kind",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.tree_first_kind",
+    "title": "tree_first_kind",
+    "scope": "The first byte of every serialized tree is A65 or an opening parenthesis40, with no restriction to a chosen concrete shape.",
+    "group": "WASM original structural tree READ"
+  },
+  {
+    "key": "original-read-tree-read_tree_buffered",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadTree",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadTree.read_tree_buffered",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_buffered",
+    "title": "read_tree_buffered",
+    "scope": "For every positive leaf count supported by the depth, any original buffered state, non-CR delimiter at most41 and arbitrary BIOS tail construct ORIGINAL ReadCost with exact cost11*leaves-9, frontier growth2*leaves-2 and retained delimiter/tail. The result is an atom for one leaf or cell(start+2*leaves-3) otherwise. Source constructors preserve original frozen atomic fields; no scanner/reader/machine run is a premise.",
+    "group": "WASM original structural tree READ"
+  },
+  {
+    "key": "original-read-tree-read_tree_from_space",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadTree",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadTree.read_tree_from_space",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_from_space",
+    "title": "read_tree_from_space",
+    "scope": "The same generic tree from an original whitespace-pending state and actual full input queue constructs ORIGINAL ReadCost at exact cost11*leaves-8, with the same root/frontier/delimiter/tail and ordered BIOS prefix. No concrete parser computation or future source/machine derivation is assumed.",
+    "group": "WASM original structural tree READ"
+  },
+  {
+    "key": "original-read-tree-read_tree_5000",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadTree",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadTree.read_tree_5000",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_5000",
+    "title": "read_tree_5000",
+    "scope": "The complete depth16/5000-leaf buffered payload has an ORIGINAL ReadCost at54991 ticks, root cell(start+9997) and frontier start+9998, for any original state, admitted delimiter and BIOS tail. Derived from the generic structural proof without materializing a large parser computation. This does not yet prove the outer initialized ATOM/PRINT/QUOTE program or its full source/machine correspondence.",
+    "group": "WASM original structural tree READ"
   }
 ]

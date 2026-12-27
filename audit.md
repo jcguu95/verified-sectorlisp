@@ -5590,3 +5590,35 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.list_close
   ```
+
+## Original balanced-tree READ
+
+- **tree_first** — Every structurally serialized balanced A-tree is nonempty, for arbitrary depth and leaf count.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.tree_first
+  ```
+
+- **tree_first_kind** — The first byte of every serialized tree is A65 or an opening parenthesis40, with no restriction to a chosen concrete shape.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.tree_first_kind
+  ```
+
+- **read_tree_buffered** — For every positive leaf count supported by the depth, any original buffered state, non-CR delimiter at most41 and arbitrary BIOS tail construct ORIGINAL ReadCost with exact cost11*leaves-9, frontier growth2*leaves-2 and retained delimiter/tail. The result is an atom for one leaf or cell(start+2*leaves-3) otherwise. Source constructors preserve original frozen atomic fields; no scanner/reader/machine run is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_buffered
+  ```
+
+- **read_tree_from_space** — The same generic tree from an original whitespace-pending state and actual full input queue constructs ORIGINAL ReadCost at exact cost11*leaves-8, with the same root/frontier/delimiter/tail and ordered BIOS prefix. No concrete parser computation or future source/machine derivation is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_from_space
+  ```
+
+- **read_tree_5000** — The complete depth16/5000-leaf buffered payload has an ORIGINAL ReadCost at54991 ticks, root cell(start+9997) and frontier start+9998, for any original state, admitted delimiter and BIOS tail. Derived from the generic structural proof without materializing a large parser computation. This does not yet prove the outer initialized ATOM/PRINT/QUOTE program or its full source/machine correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadTree SectorLisp.WasmBridge.OriginalReadTree.read_tree_5000
+  ```
