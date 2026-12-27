@@ -503,3 +503,11 @@ fixed frozen-field initializer; it does not settle other metadata choices,
 refreshed `ReadFields`, every refinement direction or the whole interpreter.
 The original scope and remaining unchecked requirements are retained.
 Work aided by Muse Spark and Codex.
+
+## Signed event mutation boundary
+
+The [signed count bridge](../docs/wasm-signed-host-count.md) proves complete outcome equality for
+arbitrary ordered mutations and event replies/faults, then constructs successful
+and failed typed event import calls. Concrete exported count ≤ accepted heap
+limit ≤ 1000000 remains explicit; deriving it through the whole interpreter is
+still open. No source scope or unchecked requirement is changed.

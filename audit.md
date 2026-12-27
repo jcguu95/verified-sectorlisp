@@ -8427,3 +8427,23 @@ lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
 The strict serial-cache build additionally checks the imported declarations
 with `#check` and `#print axioms`; only standard axioms are permitted.
 Work aided by Muse Spark and Codex.
+
+## Signed count mutation and actual event import
+
+[SignedHostMutations](wasm-interpreter-proof/SectorLispWasm/SignedHostMutations.lean)
+exports `SignedHost.mutation_outcome_matches`, `mutations_outcome_matches`,
+`event_outcome_matches`, `event_call_execution` and `event_call_failed_execution`.
+The first three prove exact signed/unsigned host outcome equality under the
+concrete count bound; the last two construct actual typed Core import paths.
+Arbitrary selected/skipped mutation lists, earlier writes and both memory/heap
+faults are retained. Counts remain bounded by the accepted heap limit as an
+explicit premise. Full interpreter count-bound derivation is still required.
+[Scope and exact source](docs/wasm-signed-host-count.md).
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/SignedHostMutations.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+The OD serial-cache root build and five declaration/axiom audits pass with
+standard axioms only. Work aided by Muse Spark and Codex.

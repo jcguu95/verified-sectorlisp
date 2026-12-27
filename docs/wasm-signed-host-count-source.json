@@ -1,0 +1,17 @@
+{
+  "source": "sLispCompiler/browser-interpreter/interpreter.js",
+  "sha256": "9279ea89dc7ddda43cff7b0e0a72cec4ac7b7fadaf0de87e90d8bb349e9db6d6",
+  "fragments": [
+    {
+      "first_line": 37,
+      "last_line": 47,
+      "text": "  this.options = options; this.events = []; this.output = []; this.rules = []; this.keys = []; this.position = 0; this.phase = 'idle';\n  const imports = {sectorlisp: {\n   read_key: () => this.position < this.keys.length ? this.keys[this.position++] : -1,\n   write_byte: byte => {this.output.push(byte); if (this.output.length > 262144) throw Error('Output limit exceeded');},\n   event: (kind,a,b,c) => {\n    if (this.options.mutations) for (const m of this.options.mutations) if (m.event === this.events.length) {\n     if (m.cell >= this.exports.heap_count.value) throw Error('Mutation outside current heap');\n     new DataView(this.exports.memory.buffer).setUint32(65536+8*m.cell+(m.cdr?4:0),m.value,true);\n    }\n    this.events.push(kind === 0 ? ['keyboard',a,b] : ['teletype',a,b,c]);\n    if (this.events.length > 524288) throw Error('Event limit exceeded');"
+    },
+    {
+      "first_line": 53,
+      "last_line": 59,
+      "text": "  for (const key of ['fuel','heap_limit','atom_limit']) if (options[key] !== undefined) {\n   const value = options[key];\n   if (!Number.isInteger(value) || value < 0 || value > ({fuel:10000000,heap_limit:1000000,atom_limit:32768})[key]) throw Error('Invalid '+key);\n   this.exports[key].value = value;\n  }\n  // Existing run initializes the scratch buffer; its NIL tick is excluded.\n  const fuel = this.exports.fuel.value; this.exports.fuel.value = 1;"
+    }
+  ],
+  "scope": "Exact wrapper source excerpts for signed i32 count mutation guard, mutation/event ordering and accepted heap limit. The Lean bridge models the integer interface for Nat-indexed admitted mutations; no full JavaScript syntax semantics proof is claimed."
+}
