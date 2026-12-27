@@ -6497,3 +6497,85 @@ These induction steps consume the existing shared conditional heap-relating cont
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedConditional SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_conditional
   ```
+
+## Paired induction bases and collected application
+
+These results use the same general heap-relating child contract as Evlis, Resolve and Evcon/COND. Nine actual base cases discharge their recursive child duty entirely. Collection retains the parent saved mark rather than pretending that the whole GC-entry prefix is stable. Full original all18 source invariants, READ/PRINT metadata and refinement direction, anonymous Apply and admitted host/successfailure remain open. These declarations are not a completion count.
+
+- **PairedEvaluationResult.same_map** — A completed same-map actual run supplies the full shared paired result with reflexive saved-map continuity, including heaps changed by paired allocation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationResult.same_map
+  ```
+
+- **paired_evaluation_eval_nil** — Actual native22 NIL supplies the shared general paired contract without a child IH.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_eval_nil
+  ```
+
+- **paired_evaluation_evlis_nil** — Actual native17 NIL supplies the shared general paired contract without a child IH.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_nil
+  ```
+
+- **paired_evaluation_symbol** — Every original finite symbol lookup constructs actual Eval/Assoc calls and the shared paired result at the same cost; no child IH remains.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_symbol
+  ```
+
+- **paired_evaluation_quote** — Original QUOTE selected cell/atomic fields construct native22 and the shared paired result; original partial fields are retained without a child IH.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_quote
+  ```
+
+- **paired_evaluation_apply_atom** — Original ATOM dispatch/selected fetch constructs the full general paired base case and exact mapped typed result; no child IH remains.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_atom
+  ```
+
+- **paired_evaluation_apply_eq** — Original EQ dispatch/two selected fetches and an injective heap map construct the full general paired base case and typed truth result; no child IH remains.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_eq
+  ```
+
+- **paired_evaluation_apply_car** — Original CAR dispatch/argument and field fetches construct the full general paired base case with mapped result; no child IH remains.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_car
+  ```
+
+- **paired_evaluation_apply_cdr** — Original CDR dispatch/argument and field fetches construct the full general paired base case with mapped result; no child IH remains.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_cdr
+  ```
+
+- **paired_evaluation_apply_cons** — Original CONS constructs actual allocation, complete output heap/root pairing and the full shared paired contract with unchanged map. Original capacity remains explicit; no child IH remains.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_cons
+  ```
+
+- **paired_collection_result** — Every original finite mixed collection constructs native16 and the shared full paired result, preserving the saved PARENT entry mark through incoming and collection maps. Actual inputs derive freshness; source cut/closure/order/peak remain explicit. No target copy/state/run or collector IH is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCollectionResult SectorLisp.WasmBridge.RawGcBoundary.paired_collection_result
+  ```
+
+- **paired_evaluation_application** — Two SAME general heap-relating IHs construct native20, saved pre-Evlis function/environment, both actual child calls, native16 from the original mixed collection, and full caller return. Final full pairing/map/raw state/counters/growth/observations and saved parent-map continuity are retained; source frontiers/closure/peak/traces remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplication SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application
+  ```
+
+- **paired_evaluation_ordinary** — The SAME general application IH supplies actual mapped ordinary Eval22/native21/dynamic increment and both caller returns with final full paired result, including an unspecified actual final heap. Original dispatch/fetch duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary
+  ```

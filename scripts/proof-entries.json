@@ -10038,5 +10038,135 @@
     "title": "paired_evaluation_conditional",
     "scope": "Original COND node transports to the actual mapped address; a uniform heap-relating Evcon IH constructs native22/tick/native21/dynamic increment/COND18 and both caller returns, retaining full final pairing/map/state/counters/growth/observations.",
     "group": "Paired resolve and conditional callers"
+  },
+  {
+    "key": "paired-core-PairedEvaluationResult.same_map",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationResult.same_map",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationResult.same_map",
+    "title": "PairedEvaluationResult.same_map",
+    "scope": "A completed same-map actual run supplies the full shared paired result with reflexive saved-map continuity, including heaps changed by paired allocation.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_eval_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_eval_nil",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_eval_nil",
+    "title": "paired_evaluation_eval_nil",
+    "scope": "Actual native22 NIL supplies the shared general paired contract without a child IH.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_evlis_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_nil",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_nil",
+    "title": "paired_evaluation_evlis_nil",
+    "scope": "Actual native17 NIL supplies the shared general paired contract without a child IH.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_symbol",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_symbol",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_symbol",
+    "title": "paired_evaluation_symbol",
+    "scope": "Every original finite symbol lookup constructs actual Eval/Assoc calls and the shared paired result at the same cost; no child IH remains.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_quote",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_quote",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_quote",
+    "title": "paired_evaluation_quote",
+    "scope": "Original QUOTE selected cell/atomic fields construct native22 and the shared paired result; original partial fields are retained without a child IH.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_apply_atom",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_atom",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_atom",
+    "title": "paired_evaluation_apply_atom",
+    "scope": "Original ATOM dispatch/selected fetch constructs the full general paired base case and exact mapped typed result; no child IH remains.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_apply_eq",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_eq",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_eq",
+    "title": "paired_evaluation_apply_eq",
+    "scope": "Original EQ dispatch/two selected fetches and an injective heap map construct the full general paired base case and typed truth result; no child IH remains.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_apply_car",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_car",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_car",
+    "title": "paired_evaluation_apply_car",
+    "scope": "Original CAR dispatch/argument and field fetches construct the full general paired base case with mapped result; no child IH remains.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_apply_cdr",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_cdr",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_cdr",
+    "title": "paired_evaluation_apply_cdr",
+    "scope": "Original CDR dispatch/argument and field fetches construct the full general paired base case with mapped result; no child IH remains.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_apply_cons",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedBaseCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_cons",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedBaseCases SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_apply_cons",
+    "title": "paired_evaluation_apply_cons",
+    "scope": "Original CONS constructs actual allocation, complete output heap/root pairing and the full shared paired contract with unchanged map. Original capacity remains explicit; no child IH remains.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_collection_result",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedCollectionResult",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_collection_result",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCollectionResult SectorLisp.WasmBridge.RawGcBoundary.paired_collection_result",
+    "title": "paired_collection_result",
+    "scope": "Every original finite mixed collection constructs native16 and the shared full paired result, preserving the saved PARENT entry mark through incoming and collection maps. Actual inputs derive freshness; source cut/closure/order/peak remain explicit. No target copy/state/run or collector IH is assumed.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_application",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedApplication",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplication SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application",
+    "title": "paired_evaluation_application",
+    "scope": "Two SAME general heap-relating IHs construct native20, saved pre-Evlis function/environment, both actual child calls, native16 from the original mixed collection, and full caller return. Final full pairing/map/raw state/counters/growth/observations and saved parent-map continuity are retained; source frontiers/closure/peak/traces remain explicit.",
+    "group": "Paired induction bases and collected application"
+  },
+  {
+    "key": "paired-core-paired_evaluation_ordinary",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOrdinary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary",
+    "title": "paired_evaluation_ordinary",
+    "scope": "The SAME general application IH supplies actual mapped ordinary Eval22/native21/dynamic increment and both caller returns with final full paired result, including an unspecified actual final heap. Original dispatch/fetch duties remain explicit.",
+    "group": "Paired induction bases and collected application"
   }
 ]

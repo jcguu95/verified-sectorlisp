@@ -607,3 +607,7 @@ import SectorLispWasm.RepairedPairedResolve
 import SectorLispWasm.RepairedPairedEvcon
 import SectorLispWasm.RepairedPairedEvconCases
 import SectorLispWasm.RepairedPairedConditional
+import SectorLispWasm.RepairedPairedBaseCases
+import SectorLispWasm.RepairedPairedCollectionResult
+import SectorLispWasm.RepairedPairedApplication
+import SectorLispWasm.RepairedPairedOrdinary
