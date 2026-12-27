@@ -662,3 +662,15 @@ contexts, both memory.grow alternatives and typed saved-hole host resumptions
 are included. Full parent-prefix/store/world correlation, native PC/mark
 provenance and numerical bounds still require proof. All34 original expanded
 leaf gates and the full all18 source scope remain open.
+
+## Stateful count-write and actual parent configuration journals
+
+[Stateful count-write contexts](../docs/wasm-stateful-count-write.md) associate the
+same innermost logical1 leaf with its concrete entry12/16 and correlated scope
+BrowserRun. [Actual parent journals](../docs/wasm-journal-frame-origins.md) locate
+all surviving native entries inside historical invocation source/result slices
+and exact chronological splits of every specified real configuration journal.
+The exact count-write witness still needs its journal-record/slice association,
+then actual caller/PC, mark provenance and numerical bounds. These verified
+prerequisites retain all5 original duties,34 open leaf gates and54 original
+checked boxes; no combined original requirement is closed.

@@ -48,10 +48,17 @@ declarations; its module/current root/combined49-declaration dependency audit
 pass strict Lean4.36.0. Exact historical parent subprefix, invocation slice/PC and
 numerical bounds remain open.
 
+- [x] Every surviving local frame in every specified real initialized-call configuration journal has a native entry located at a historical Core invocation slice in that same journal, a real chronological parent prefix/suffix and a stateful scope BrowserRun: `JournalFrameOrigins.initialized_journal_origins` and `origin_parent_split`.
+
+[Actual parent configuration journals](wasm-journal-frame-origins.md) add12 public
+declarations; formal module/current root/combined61-declaration audit pass strict
+Lean4.36.0. The exact count-write witness still needs its journal-record/slice
+association; caller/PC/mark and numerical gates remain open.
+
 ## Immediate dependency order
 
-1. Connect the proved stateful scope histories to the exact chronological subprefix and historical invocation slice of the particular parent run, preserving host holes and label/local return/trap contexts.
-2. Use the proved same-scope stateful entry12/16 association and complete count-write contexts to derive historical invocation/caller/PC provenance. The entry address result does not establish an exact chronological parent subprefix.
+1. Strengthen the actual innermost count-write witness with the same native entry's proved journal record, chronological parent prefix/suffix and historical invocation slice, preserving all source/result contexts.
+2. Use that combined journal/write witness to derive actual caller/PC provenance. Historical journal origins are proved for all surviving frames; their association with the exact count-writing leaf still needs integration.
 3. Derive application20 local3's saved pre-Evlis count, its order relative to active marks and its bounds across Evlis/Apply/GC.
 4. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.
 5. Prove copy/collector mark/base/next/scratch bounds for every real prefix and return/failure branch.

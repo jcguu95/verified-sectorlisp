@@ -77,3 +77,12 @@ frozen READ/ReadFields, older metadata, raw aliases and mixed-GC outcomes remain
 in scope. Personal repository CI remains disabled.
 
 Development aided by Muse Spark and Codex.
+
+## Subsequent parent-journal result
+
+[Actual parent configuration journals](wasm-journal-frame-origins.md) now locate
+native entries at exact chronological prefix/suffix splits and historical
+invocation slices for every surviving local frame in every specified real
+initialized-call journal. The earlier statement above retains its original
+scope. The exact count-writing leaf still needs its same-entry journal/slice
+association; caller/PC, saved-mark and numerical bounds remain open.
