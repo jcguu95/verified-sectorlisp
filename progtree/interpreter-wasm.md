@@ -196,6 +196,28 @@ These completed results concern finite carried-source execution with explicit ro
   outer GC. Prefix agreement alone does not establish closure at new call entries.
   [Verify these entries](../audit.md#wasm-mixed-gc-closed-prefix-lookup-and-recursive-frames).
 
+- [x] Lift all18 original partial-field named source rules into the raw-record
+  source semantics — [RepairedRecordRecursiveFieldLift](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordRecursiveFieldLift.lean).
+  [RepairedRecordFieldLift](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordFieldLift.lean)
+  proves actual fetch extension and READ/PRINT field-view parametricity;
+  [RepairedRecordPrimitiveLift](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrimitiveLift.lean)
+  retains original primitive metadata, carried records and literal PRINT aliases.
+  Every source constructor retains exact heap, pointers, costs and ordered events,
+  with both original GC orders. Initial partial-field coherence and stability of
+  the same metadata predicate under atomic-view replacement are explicit duties;
+  the actual carried metadata family proves stability. Arbitrary metadata stability,
+  machine realization of all lifted outcomes and full alias behavior remain open.
+  [Verify these entries](../audit.md#wasm-original-partial-field-source-and-raw-record-lifting).
+
+- [x] Connect partial-field READ, the existing host-input reset and all18 named
+  Eval to the raw-record source program boundary —
+  [RepairedRecordParsedFieldLift](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedFieldLift.lean).
+  The exact heap, cache, world, records, frontier, pending byte, pointers, costs
+  and events are retained while the partial atomic view is extended. No source
+  certificate or machine run is supplied. The same metadata stability duty stays
+  explicit; full machine/resource and successful/failure connections remain open.
+  [Verify these entries](../audit.md#wasm-original-partial-field-source-and-raw-record-lifting).
+
 ## Completed failure-path foundation
 
 - [x] Prove that a real pending abort4 has no Core step or normal host resumption, and that every continuation is empty — [HostFailure](../wasm-interpreter-proof/SectorLispWasm/HostFailure.lean).

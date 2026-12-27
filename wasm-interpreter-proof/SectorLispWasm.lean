@@ -508,3 +508,7 @@ import SectorLispWasm.RepairedRawGcAssocCorrespondence
 import SectorLispWasm.RepairedRawHeapFrame
 import SectorLispWasm.RepairedRawCallHeapFrame
 import SectorLispWasm.RepairedRawConcreteHeapFrame
+import SectorLispWasm.RepairedRecordFieldLift
+import SectorLispWasm.RepairedRecordPrimitiveLift
+import SectorLispWasm.RepairedRecordRecursiveFieldLift
+import SectorLispWasm.RepairedRecordParsedFieldLift

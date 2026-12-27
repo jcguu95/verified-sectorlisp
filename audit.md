@@ -4888,3 +4888,83 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteHeapFrame SectorLisp.WasmBridge.RawConcrete.application_source_collection_closed
   ```
+
+## WASM original partial-field source and raw-record lifting
+
+- **fetch** — Transport every defined original partial-field fetch into the actual raw view, and prove finite READ and recursive PRINT parametric in the initial atomic-field view. Heap, pointers, registers, requests and costs are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldLift SectorLisp.WasmBridge.FieldLift.fetch
+  ```
+
+- **read_cost** — Transport every defined original partial-field fetch into the actual raw view, and prove finite READ and recursive PRINT parametric in the initial atomic-field view. Heap, pointers, registers, requests and costs are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldLift SectorLisp.WasmBridge.FieldLift.read_cost
+  ```
+
+- **print_object_cost** — Transport every defined original partial-field fetch into the actual raw view, and prove finite READ and recursive PRINT parametric in the initial atomic-field view. Heap, pointers, registers, requests and costs are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldLift SectorLisp.WasmBridge.FieldLift.print_object_cost
+  ```
+
+- **print_arguments_cost** — Transport every defined original partial-field fetch into the actual raw view, and prove finite READ and recursive PRINT parametric in the initial atomic-field view. Heap, pointers, registers, requests and costs are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldLift SectorLisp.WasmBridge.FieldLift.print_arguments_cost
+  ```
+
+- **read** — Lift original corrected READ and PRINT into raw-record primitive semantics, preserving the same metadata family, carried boundaries, literal pointer aliases, costs and events. Metadata stability under atomic-view replacement is explicit; the actual carried family discharges it.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveLift SectorLisp.WasmBridge.FieldLift.read
+  ```
+
+- **print** — Lift original corrected READ and PRINT into raw-record primitive semantics, preserving the same metadata family, carried boundaries, literal pointer aliases, costs and events. Metadata stability under atomic-view replacement is explicit; the actual carried family discharges it.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveLift SectorLisp.WasmBridge.FieldLift.print
+  ```
+
+- **carried_metadata_stable** — Lift original corrected READ and PRINT into raw-record primitive semantics, preserving the same metadata family, carried boundaries, literal pointer aliases, costs and events. Metadata stability under atomic-view replacement is explicit; the actual carried family discharges it.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveLift SectorLisp.WasmBridge.FieldLift.carried_metadata_stable
+  ```
+
+- **eval** — Lift all18 original named Eval/Evlis/Evcon/Apply constructors into raw-record source semantics with exact heap, pointers, costs and events, both original GC orders and arbitrary original PRINT aliases. Require initial partial-field coherence and explicit stability of the unchanged metadata family; no machine run or certificate is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordRecursiveFieldLift SectorLisp.WasmBridge.FieldLift.eval
+  ```
+
+- **evlis** — Lift all18 original named Eval/Evlis/Evcon/Apply constructors into raw-record source semantics with exact heap, pointers, costs and events, both original GC orders and arbitrary original PRINT aliases. Require initial partial-field coherence and explicit stability of the unchanged metadata family; no machine run or certificate is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordRecursiveFieldLift SectorLisp.WasmBridge.FieldLift.evlis
+  ```
+
+- **evcon** — Lift all18 original named Eval/Evlis/Evcon/Apply constructors into raw-record source semantics with exact heap, pointers, costs and events, both original GC orders and arbitrary original PRINT aliases. Require initial partial-field coherence and explicit stability of the unchanged metadata family; no machine run or certificate is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordRecursiveFieldLift SectorLisp.WasmBridge.FieldLift.evcon
+  ```
+
+- **apply** — Lift all18 original named Eval/Evlis/Evcon/Apply constructors into raw-record source semantics with exact heap, pointers, costs and events, both original GC orders and arbitrary original PRINT aliases. Require initial partial-field coherence and explicit stability of the unchanged metadata family; no machine run or certificate is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordRecursiveFieldLift SectorLisp.WasmBridge.FieldLift.apply
+  ```
+
+- **read_fields_cost** — Connect actual partial-field READ, host-input reset and all18 named Eval to the raw-record source boundary, retaining exact data/cache/world, records/frontier/pending, pointers, costs and ordered events. Metadata stability stays explicit. Final machine/resource and full successful/failure obligations remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedFieldLift SectorLisp.WasmBridge.FieldLift.read_fields_cost
+  ```
+
+- **parsed_eval** — Connect actual partial-field READ, host-input reset and all18 named Eval to the raw-record source boundary, retaining exact data/cache/world, records/frontier/pending, pointers, costs and ordered events. Metadata stability stays explicit. Final machine/resource and full successful/failure obligations remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedFieldLift SectorLisp.WasmBridge.FieldLift.parsed_eval
+  ```

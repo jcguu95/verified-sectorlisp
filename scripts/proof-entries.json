@@ -7518,5 +7518,135 @@
     "title": "application_source_collection_closed",
     "scope": "Derive exact heap-prefix preservation for actual finite carried-source Eval/Evlis/Evcon/Apply without named-cost, certificate or machine-run premises. Application entry closure, when established, is transported through both recursive calls to the outer collection.",
     "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldLift SectorLisp.WasmBridge.FieldLift.fetch",
+    "title": "fetch",
+    "scope": "Transport every defined original partial-field fetch into the actual raw view, and prove finite READ and recursive PRINT parametric in the initial atomic-field view. Heap, pointers, registers, requests and costs are retained.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.read_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.read_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldLift SectorLisp.WasmBridge.FieldLift.read_cost",
+    "title": "read_cost",
+    "scope": "Transport every defined original partial-field fetch into the actual raw view, and prove finite READ and recursive PRINT parametric in the initial atomic-field view. Heap, pointers, registers, requests and costs are retained.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.print_object_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.print_object_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldLift SectorLisp.WasmBridge.FieldLift.print_object_cost",
+    "title": "print_object_cost",
+    "scope": "Transport every defined original partial-field fetch into the actual raw view, and prove finite READ and recursive PRINT parametric in the initial atomic-field view. Heap, pointers, registers, requests and costs are retained.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.print_arguments_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.print_arguments_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordFieldLift SectorLisp.WasmBridge.FieldLift.print_arguments_cost",
+    "title": "print_arguments_cost",
+    "scope": "Transport every defined original partial-field fetch into the actual raw view, and prove finite READ and recursive PRINT parametric in the initial atomic-field view. Heap, pointers, registers, requests and costs are retained.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveLift SectorLisp.WasmBridge.FieldLift.read",
+    "title": "read",
+    "scope": "Lift original corrected READ and PRINT into raw-record primitive semantics, preserving the same metadata family, carried boundaries, literal pointer aliases, costs and events. Metadata stability under atomic-view replacement is explicit; the actual carried family discharges it.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.print",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.print",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveLift SectorLisp.WasmBridge.FieldLift.print",
+    "title": "print",
+    "scope": "Lift original corrected READ and PRINT into raw-record primitive semantics, preserving the same metadata family, carried boundaries, literal pointer aliases, costs and events. Metadata stability under atomic-view replacement is explicit; the actual carried family discharges it.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.carried_metadata_stable",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrimitiveLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.carried_metadata_stable",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrimitiveLift SectorLisp.WasmBridge.FieldLift.carried_metadata_stable",
+    "title": "carried_metadata_stable",
+    "scope": "Lift original corrected READ and PRINT into raw-record primitive semantics, preserving the same metadata family, carried boundaries, literal pointer aliases, costs and events. Metadata stability under atomic-view replacement is explicit; the actual carried family discharges it.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.eval",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordRecursiveFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.eval",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordRecursiveFieldLift SectorLisp.WasmBridge.FieldLift.eval",
+    "title": "eval",
+    "scope": "Lift all18 original named Eval/Evlis/Evcon/Apply constructors into raw-record source semantics with exact heap, pointers, costs and events, both original GC orders and arbitrary original PRINT aliases. Require initial partial-field coherence and explicit stability of the unchanged metadata family; no machine run or certificate is assumed.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.evlis",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordRecursiveFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.evlis",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordRecursiveFieldLift SectorLisp.WasmBridge.FieldLift.evlis",
+    "title": "evlis",
+    "scope": "Lift all18 original named Eval/Evlis/Evcon/Apply constructors into raw-record source semantics with exact heap, pointers, costs and events, both original GC orders and arbitrary original PRINT aliases. Require initial partial-field coherence and explicit stability of the unchanged metadata family; no machine run or certificate is assumed.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.evcon",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordRecursiveFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.evcon",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordRecursiveFieldLift SectorLisp.WasmBridge.FieldLift.evcon",
+    "title": "evcon",
+    "scope": "Lift all18 original named Eval/Evlis/Evcon/Apply constructors into raw-record source semantics with exact heap, pointers, costs and events, both original GC orders and arbitrary original PRINT aliases. Require initial partial-field coherence and explicit stability of the unchanged metadata family; no machine run or certificate is assumed.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.apply",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordRecursiveFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.apply",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordRecursiveFieldLift SectorLisp.WasmBridge.FieldLift.apply",
+    "title": "apply",
+    "scope": "Lift all18 original named Eval/Evlis/Evcon/Apply constructors into raw-record source semantics with exact heap, pointers, costs and events, both original GC orders and arbitrary original PRINT aliases. Require initial partial-field coherence and explicit stability of the unchanged metadata family; no machine run or certificate is assumed.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.read_fields_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordParsedFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.read_fields_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedFieldLift SectorLisp.WasmBridge.FieldLift.read_fields_cost",
+    "title": "read_fields_cost",
+    "scope": "Connect actual partial-field READ, host-input reset and all18 named Eval to the raw-record source boundary, retaining exact data/cache/world, records/frontier/pending, pointers, costs and ordered events. Metadata stability stays explicit. Final machine/resource and full successful/failure obligations remain separate.",
+    "group": "WASM original partial-field source and raw-record lifting"
+  },
+  {
+    "key": "record-field-lift-SectorLisp.WasmBridge.FieldLift.parsed_eval",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordParsedFieldLift",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.parsed_eval",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordParsedFieldLift SectorLisp.WasmBridge.FieldLift.parsed_eval",
+    "title": "parsed_eval",
+    "scope": "Connect actual partial-field READ, host-input reset and all18 named Eval to the raw-record source boundary, retaining exact data/cache/world, records/frontier/pending, pointers, costs and ordered events. Metadata stability stays explicit. Final machine/resource and full successful/failure obligations remain separate.",
+    "group": "WASM original partial-field source and raw-record lifting"
   }
 ]
