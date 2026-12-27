@@ -8536,3 +8536,24 @@ lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
 
 The OD current module/root and six-declaration audit must pass with standard
 axioms only. Work aided by Muse Spark and Codex.
+
+## Real prefix closure preservation and native table provenance
+
+[StoreFunctionFrames](wasm-interpreter-proof/SectorLispWasm/StoreFunctionFrames.lean)
+exports six complete-closure frame results for computed outcomes, Core/browser
+steps, arbitrary real finite prefixes, terminal faults and full host-failed
+executions. [ReachableNativeWriters](wasm-interpreter-proof/SectorLispWasm/ReachableNativeWriters.lean)
+exports six results: complete allocated count-writer/instance scans, transport
+through all actual restored-constructor prefixes, and concrete writing-closure
+address/exact-instance lookup consequences. No count/capacity or source-success
+premise is introduced. Active code origin and count/saved-mark bounds remain
+separate open duties; arbitrary initial code is not certified as module code.
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/StoreFunctionFrames.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/ReachableNativeWriters.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+OD current modules/root and twelve-declaration audit must pass with standard
+axioms only. Work aided by Muse Spark and Codex.

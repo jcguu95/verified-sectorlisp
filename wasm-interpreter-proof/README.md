@@ -727,3 +727,14 @@ nested label/local contexts. Every actual finite browser prefix and host-failed
 execution has the corresponding in-bounds global-write path. Reachable writer
 provenance and count/saved-mark bounds still require proof; no unchecked duty
 is closed and the original metadata/mixed-GC scope is retained.
+
+## Actual prefix closure frames and allocated native provenance
+
+[Closure and native-table certificates](../docs/wasm-signed-host-count.md#closure-frames-through-every-real-execution-prefix)
+retain the entire function list through all real Core/host prefixes and full
+host-failed executions. The entire actual allocated table has count writers
+exactly12/16 and native closures at the initialized instance; both facts hold at
+every actual restored-constructor prefix. Concrete writing-closure lookups are
+therefore at12/16 with exact instance maps. Active code/context provenance and
+numerical count/saved-mark invariants remain open; original scope and unchecked
+duties are retained.

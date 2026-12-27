@@ -731,3 +731,5 @@ import SectorLispWasm.CountGlobalWrites
 import SectorLispWasm.SignedHostGlobalFrame
 import SectorLispWasm.BrowserHostGlobalFrame
 import SectorLispWasm.GlobalFrameExecution
+import SectorLispWasm.StoreFunctionFrames
+import SectorLispWasm.ReachableNativeWriters

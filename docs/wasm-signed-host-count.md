@@ -127,3 +127,37 @@ marks/frontiers, nor prove original all18 metadata/mixed-GC refinement. The
 complete decoded image writer scan and returned-count bridges remain separate
 dependencies for that next induction. No remaining requirement is closed.
 Work aided by Muse Spark and Codex.
+
+## Closure frames through every real execution prefix
+
+[StoreFunctionFrames](../wasm-interpreter-proof/SectorLispWasm/StoreFunctionFrames.lean)
+proves that the complete function-closure list is unchanged by every computed
+browser outcome, every Core/browser step, every actual finite prefix and every
+complete host-failed execution. Global/memory updates, memory growth, invocation,
+nested label/local contexts, mutation/limit faults and abort are included.
+No count/capacity bound or successful-source-program premise is needed.
+These frames retain actual closed function bodies and their instances; no
+arbitrary external reply or normal exception resumption is introduced.
+
+## Reachable allocated native writers and instances
+
+[ReachableNativeWriters](../wasm-interpreter-proof/SectorLispWasm/ReachableNativeWriters.lean)
+checks the entire function table actually allocated from the shipped module.
+`allocated_writers` gives exact count-writing native addresses `[12,16]`;
+`allocated_instances` verifies that every native closure uses the actual
+initialized instance. The scan traverses every nested body instruction.
+
+`prefix_writers` and `prefix_instances` transport both facts through every
+actual finite prefix starting at the actual restored constructor, for every
+accepted browser option. `writing_lookup` proves that any concrete native
+closure lookup with a count-writing body is at address12 or16;
+`native_lookup_instance` recovers its exact initialized instance, including its
+global/function address maps. The caller/code may be arbitrary in these table
+facts; they do not assert that arbitrary initial code has the module's origin.
+
+The active code/context provenance and numerical count/saved-mark invariant
+still require proof. A fixed available closure table alone does not identify
+the origin of every active instruction or prove allocator/collector bounds at
+all intermediate states. The original all18 metadata, READ, mixed-GC, raw-alias,
+full failure and initialization duties remain open. No unchecked requirement is
+closed. Work aided by Muse Spark and Codex.
