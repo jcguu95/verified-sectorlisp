@@ -733,3 +733,6 @@ import SectorLispWasm.BrowserHostGlobalFrame
 import SectorLispWasm.GlobalFrameExecution
 import SectorLispWasm.StoreFunctionFrames
 import SectorLispWasm.ReachableNativeWriters
+import SectorLispWasm.NativeCallerGraph
+import SectorLispWasm.StoreTableFrames
+import SectorLispWasm.CallFrameInstances

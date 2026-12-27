@@ -8557,3 +8557,44 @@ lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
 
 OD current modules/root and twelve-declaration audit must pass with standard
 axioms only. Work aided by Muse Spark and Codex.
+
+## Complete native caller graph and empty-table execution
+
+[NativeCallerGraph](wasm-interpreter-proof/SectorLispWasm/NativeCallerGraph.lean)
+exports six complete allocated-body/direct-call/indirect-site graph results and
+transport through every actual restored-constructor prefix. Direct collect
+callers are exactly20; allocator callers14/15/17/19/30; indirect site22.
+[StoreTableFrames](wasm-interpreter-proof/SectorLispWasm/StoreTableFrames.lean)
+exports ten table frames, exact empty-table lookup results and actual indirect
+missing-address trap reductions for every actual prefix and arbitrary frame.
+No source-success/count/capacity or frame-instance premise is introduced.
+Active code provenance/count/saved-mark bounds remain open; the foundation's
+both growth branches must be handled. Original full requirements are retained.
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/NativeCallerGraph.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/StoreTableFrames.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+OD current modules/root and sixteen-declaration audit must pass with standard
+axioms only. Work aided by Muse Spark and Codex.
+
+## Exact current/nested frame instances
+
+[CallFrameInstances](wasm-interpreter-proof/SectorLispWasm/CallFrameInstances.lean)
+exports seven results for append decomposition, current Core frame instances,
+pure/Core nested frames, real browser steps/prefixes and actual initialized-call
+prefixes. Native invocation uses actual fixed closures; typed host resumption
+uses `of_to_val` and exact saved-context replacement. Both memory.grow branches
+are included. Caller initialization is explicit; no count/capacity, callee
+success or future-run premise is introduced. Active native instruction owner
+and numerical saved-mark/count bounds remain separate open duties.
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/CallFrameInstances.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+The final OD root and twenty-three-declaration call/table/frame audit must pass
+with standard axioms only. Work aided by Muse Spark and Codex.

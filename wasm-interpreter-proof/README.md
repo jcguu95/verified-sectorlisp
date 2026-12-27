@@ -738,3 +738,22 @@ every actual restored-constructor prefix. Concrete writing-closure lookups are
 therefore at12/16 with exact instance maps. Active code/context provenance and
 numerical count/saved-mark invariants remain open; original scope and unchecked
 duties are retained.
+
+## Native caller graph and actual indirect-call trap
+
+[The complete call and table certificates](../docs/wasm-signed-host-count.md#complete-native-direct-call-graph-and-indirect-call-site)
+identify application20 as the only direct collect16 caller, allocator callers
+14/15/17/19/30 and Eval22 as the only indirect-call site. All actual prefixes
+preserve the initialized empty tables, so any indirect call takes the actual
+Core missing-address trap step. Active code/frame origin and count/saved-mark
+bounds still require proof, including both memory.grow branches. Original scope
+and all unchecked requirements are retained.
+
+## Current and nested frame instances
+
+[The real frame-instance invariant](../docs/wasm-signed-host-count.md#exact-instances-through-nested-execution-frames)
+preserves the initialized instance in the current frame and all administrative
+local frames through every real Core/host prefix, including native invocation,
+label/local contexts, exact saved host resumption and both memory.grow branches.
+The actual restored-constructor call supplies the initial frames. Active native
+instruction ownership and numerical saved-mark/count bounds remain open.

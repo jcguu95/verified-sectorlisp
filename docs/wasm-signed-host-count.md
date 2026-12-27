@@ -161,3 +161,59 @@ the origin of every active instruction or prove allocator/collector bounds at
 all intermediate states. The original all18 metadata, READ, mixed-GC, raw-alias,
 full failure and initialization duties remain open. No unchecked requirement is
 closed. Work aided by Muse Spark and Codex.
+
+## Complete native direct-call graph and indirect-call site
+
+[NativeCallerGraph](../wasm-interpreter-proof/SectorLispWasm/NativeCallerGraph.lean)
+scans every nested instruction in the entire allocated closure table. The only
+direct caller of collect16 is application20; allocator12 callers are exactly
+pairlis14, copy15, evlis17, apply19 and read_list30. Eval22 is the only native
+body containing an indirect call. All three available-body graphs persist at
+every actual restored-constructor prefix, for every accepted option.
+
+These are complete direct-call and indirect-site certificates. They do not
+assert that arbitrary initial code originated in a native closure, or by
+themselves rule out indirect invocation. Work aided by Muse Spark and Codex.
+
+## Actual table frames and indirect-call trap
+
+[StoreTableFrames](../wasm-interpreter-proof/SectorLispWasm/StoreTableFrames.lean)
+preserves the entire table list through every computed host outcome, every Core
+and browser step, arbitrary actual finite prefixes and full host-failed
+executions. The actual restored constructor retains the allocated empty table
+for every accepted option. Every allocated table/slot lookup is absent.
+
+`prefix_stab_addr` proves that no indirect address resolves at any actual
+restored-constructor prefix, for any frame. `prefix_indirect_trap` supplies the
+actual Core missing-address trap step for any indirect-call instruction at that
+prefix. The indirect site in Eval22 therefore cannot introduce an additional
+native closure under this actual constructor/host model. No count/capacity or
+caller-instance premise is introduced.
+
+Active code/local-label/call-frame origin and numerical count/saved-mark bounds
+remain open. All-prefix bounds must cover both memory.grow branches: the chosen
+foundation permits failure even when growth could succeed. The original all18
+metadata, READ, mixed-GC, raw-alias, full failure and initialization duties are
+retained; no unchecked requirement is closed. Work aided by Muse Spark and Codex.
+
+## Exact instances through nested execution frames
+
+[CallFrameInstances](../wasm-interpreter-proof/SectorLispWasm/CallFrameInstances.lean)
+tracks the current frame and every administrative local frame, including both
+label bodies and continuations. Pure/Core reductions preserve these instances;
+native invocation uses the fixed real closure table. The proofs cover arbitrary
+nested label/local contexts and both permitted memory.grow branches.
+
+Actual typed host returns preserve the complete saved context: the source
+pending call is recovered through the foundation's `of_to_val` theorem, and
+resumption replaces its hole with the exact returned value syntax. Every real
+finite Core/host prefix therefore retains the current and nested instances.
+`initialized_run_frames` supplies this result for an actual restored-constructor
+call at any function index and arguments, with the caller at the initialized
+instance. No callee-success, count/capacity or future-run premise is introduced.
+
+This proves exact instance/global/function maps in every reached frame. It does
+not identify the active instruction's native owner/program counter or prove
+application20's saved-mark bounds. Original all18 metadata/mixed-GC/raw-alias,
+full failure and initialization duties remain open. No unchecked requirement is
+closed. Work aided by Muse Spark and Codex.
