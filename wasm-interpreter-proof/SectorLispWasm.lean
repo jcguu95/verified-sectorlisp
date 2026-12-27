@@ -685,3 +685,5 @@ import SectorLispWasm.RepairedPairedPrintRegisterTrace
 import SectorLispWasm.RepairedPairedPrintTraceResult
 import SectorLispWasm.RepairedPrintRegisterStability
 import SectorLispWasm.RepairedPairedPrintCellTrace
+import SectorLispWasm.RepairedPrintAtomRegisters
+import SectorLispWasm.RepairedPairedPrintAtom

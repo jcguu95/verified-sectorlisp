@@ -7761,3 +7761,69 @@ Original result fit and initial paired/raw/host representation remain explicit. 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_print_cell
   ```
+
+## Original atomic PRINT registers and precise calls
+
+The original atomic PRINT zero/one/many-name and NIL/non-NIL marker rules now have a complete raw AX formula. Every finite atomic argument source constructs exact target registers under the mapped environment, retaining all names and short DX-dependent branches. Stable name/marker cases derive target AX matching and mapped-result width, then construct complete actual Apply19/PRINT28 and the precise paired result for a fitting original alias. A live ORIGINAL atomic environment also constructs that result for ALL names, including both short cases. ORIGINAL NamedPrintCost metadata and unchanged name boundaries are preserved. These proofs were aided by Muse Spark and Codex.
+
+Original returned-alias fit and initial paired/raw/host representation remain explicit. Stable-source-name/marker conditions or a live original atomic environment distinguish the two full-call theorems; neither is asserted universally. No whole-heap8192 bound, supplied trace, DX agreement, child IH or future target source/run is assumed. Non-fitting original aliases, short cell-environment cases, metadata/all18 mutual induction/initialized host/full failure remain in the full Goal; no whole-interpreter checkbox is closed.
+
+- **name_print_registers_one** — A single original name byte leaves incoming DX in final AX followed by silent AL clearing; retain raw registers without pointer normalization.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomRegisters SectorLisp.WasmBridge.RawGcBoundary.name_print_registers_one
+  ```
+
+- **name_print_registers_many** — Two or more original name bytes leave AX0x0e00 independently of both incoming registers, including arbitrary later bytes and silent NUL clearing.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomRegisters SectorLisp.WasmBridge.RawGcBoundary.name_print_registers_many
+  ```
+
+- **atom_print_registers_ax_cases** — Complete original NIL/non-NIL marker and zero/one/many name AX formula. Both short DX-dependent cases are explicit; raw AX is not equated with every typed original alias.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomRegisters SectorLisp.WasmBridge.RawGcBoundary.atom_print_registers_ax_cases
+  ```
+
+- **atom_print_registers_stable** — Static source-name/marker stable cases derive identical source/target AX and atomic range under any changed environment; no mapped DX equality or machine/source run premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomRegisters SectorLisp.WasmBridge.RawGcBoundary.atom_print_registers_stable
+  ```
+
+- **paired_print_atom_arguments_registers** — Every original finite atomic argument PRINT tree derives exact mapped-environment registers and the target atomic source on any heap, retaining all name lengths/markers/requests/cost. No stability, fit, target source/run or DX agreement premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomRegisters SectorLisp.WasmBridge.RawGcBoundary.paired_print_atom_arguments_registers
+  ```
+
+- **atom_print_registers_atomic_environment_small** — A live atomic ORIGINAL environment makes AX atomic for all original zero/one/many name and marker cases, including both short DX-dependent cases; no name stability or whole heap bound.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomRegisters SectorLisp.WasmBridge.RawGcBoundary.atom_print_registers_atomic_environment_small
+  ```
+
+- **paired_precise_print_atom_stable** — Original stable atomic PRINT and fitting original alias derive target AX match/mapped width and complete actual Apply19/PRINT28/full precise paired state/maps/counters/memory/I/O/input/cost. Static source-name/marker stability and initial representation remain explicit; no DX agreement/trace/child IH/future target run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintAtom SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_atom_stable
+  ```
+
+- **paired_precise_evaluation_named_print_atom_stable** — ORIGINAL NamedPrintCost and unchanged names boundary construct full precise paired stable atomic PRINT for fitting original result; preserve original metadata and initial raw/host duties, no refreshed metadata.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintAtom SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_print_atom_stable
+  ```
+
+- **paired_precise_print_atomic_environment** — ALL original atomic names/markers, including empty/one-byte short cases, construct complete precise actual Apply19/PRINT28 with a live ORIGINAL atomic environment and fitting original alias. Target AX match/mapped width derived, no stable-name/trace/DX-equality/child IH/future target run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintAtom SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_atomic_environment
+  ```
+
+- **paired_precise_evaluation_named_print_atomic_environment** — ORIGINAL NamedPrintCost retains its own metadata/name boundary and full precise paired result for every atomic name with live original atomic environment/fitting original alias. Non-fitting aliases and short cell-environment branches stay in full scope.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintAtom SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_print_atomic_environment
+  ```
