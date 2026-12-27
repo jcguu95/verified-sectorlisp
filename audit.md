@@ -6037,3 +6037,11 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.mixed_gc_builtin_same_dx
   ```
+
+## Actual GC and original PRINT continuation
+
+- **raw_collect_then_print_alias** — Construct actual native16/drop/Apply19 PRINT after either original mixed-GC outcome, with the exact zero-extended original AX and full raw state/memory/ordered effects. The original chosen alias and canonical decoded result are both retained as source outcomes; no PrintResultFits, global heap window, target run/state or synthetic callee is assumed. GC-entry runtime, finite copy/fuel/peak/host room, old-prefix closure, old environment and one selected atomic-fetch duty remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcThenPrint SectorLisp.WasmBridge.RawGcBoundary.raw_collect_then_print_alias
+  ```
