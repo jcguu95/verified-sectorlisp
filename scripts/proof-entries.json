@@ -12908,5 +12908,35 @@
     "scope": "Full actual Eval22 tick/current ORIGINAL COND node/native21/dynamic11/hit3 constructs the skipped Evcon and its tail fault in suspended label0/return/dynamic/native contexts. Actual guardless Evcon18 completes ANY precise successful NIL predicate trace, re-fetches the CURRENT original tail, executes hit8 and recursive18, then constructs genuine QUOTE/NIL/alloc12 and PRINT with ANY finite ORIGINAL successful head before a cons atomic-tail host fault. Only the successful predicate IH is explicit; no failed-tail/PRINT-head IH or future target source/run/failure/state. All THREE raw PRINT states, saved maps/environment, exact counters, consumed input, ordered earlier I/O and every pending return survive. Initial original source/fields/old pointers/frontier/trace/pairing/raw/exact fuel/separate output-event capacities/no mutations remain explicit.",
     "group": "Skipped Evcon and full COND PRINT tail faults",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedConditionalSkippedPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_conditional_skipped_quote_print_cons_tail_host_limit_failure"
+  },
+  {
+    "key": "original-read-tail-paired_precise_eval_original_read_quote_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOriginalReadEvlisTailPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_original_read_quote_correct",
+    "title": "paired_precise_eval_original_read_quote_correct",
+    "scope": "Full actual Eval22/native21/dynamic11/application20 constructs genuine original QUOTE/NIL/alloc12, any finite ORIGINAL READ Apply19/native31 and the ORIGINAL collector16 result/returns. NamedEvlisCost/NamedApplyCost and both successful precise children are constructed internally; no successful child IH, target run/state/failure or GC identity premise. Original PrimitiveSourceMetadata, protected atomic fields, mixed collector result, source validity/old pointers/peak and heap-name capacity duties remain explicit.",
+    "group": "Original READ success and Evlis PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalReadEvlisTailPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_original_read_quote_correct"
+  },
+  {
+    "key": "original-read-tail-paired_precise_evlis_original_read_quote_head_print_dotted_tail_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOriginalReadEvlisTailPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_print_dotted_tail_host_limit_failure",
+    "title": "paired_precise_evlis_original_read_quote_head_print_dotted_tail_host_limit_failure",
+    "scope": "Full actual Eval22/native21/dynamic11/application20 constructs genuine original QUOTE/NIL/alloc12, any finite ORIGINAL READ Apply19/native31 and the ORIGINAL collector16 result/returns. NamedEvlisCost/NamedApplyCost and both successful precise children are constructed internally; no successful child IH, target run/state/failure or GC identity premise. Original PrimitiveSourceMetadata, protected atomic fields, mixed collector result, source validity/old pointers/peak and heap-name capacity duties remain explicit. Evlis17 constructs this READ Eval22 head, then its saved tail, genuine original QUOTE/PRINT successful head and dotted atomic-tail host fault. All FOUR full raw states, BOTH saved maps, intermediate memory growth, current names, consumed input, exact counters and ordered earlier I/O remain coupled to the actual completed head. Collector source derives the frontier, and the named full Eval source derives its I/O trace; neither is an extra premise. No successful-head/failed-tail/PRINT-head IH or future target execution. Current tail/QUOTE/PRINT source, separate host capacities and no mutations remain explicit; outer allocations/returns stay suspended.",
+    "group": "Original READ success and Evlis PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalReadEvlisTailPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_print_dotted_tail_host_limit_failure"
+  },
+  {
+    "key": "original-read-tail-paired_precise_evlis_original_read_quote_head_print_cons_tail_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOriginalReadEvlisTailPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_print_cons_tail_host_limit_failure",
+    "title": "paired_precise_evlis_original_read_quote_head_print_cons_tail_host_limit_failure",
+    "scope": "Full actual Eval22/native21/dynamic11/application20 constructs genuine original QUOTE/NIL/alloc12, any finite ORIGINAL READ Apply19/native31 and the ORIGINAL collector16 result/returns. NamedEvlisCost/NamedApplyCost and both successful precise children are constructed internally; no successful child IH, target run/state/failure or GC identity premise. Original PrimitiveSourceMetadata, protected atomic fields, mixed collector result, source validity/old pointers/peak and heap-name capacity duties remain explicit. Evlis17 constructs this READ Eval22 head, then its saved tail, genuine original QUOTE/PRINT successful head and cons atomic-tail host fault. All FOUR full raw states, BOTH saved maps, intermediate memory growth, current names, consumed input, exact counters and ordered earlier I/O remain coupled to the actual completed head. Collector source derives the frontier, and the named full Eval source derives its I/O trace; neither is an extra premise. No successful-head/failed-tail/PRINT-head IH or future target execution. Current tail/QUOTE/PRINT source, separate host capacities and no mutations remain explicit; outer allocations/returns stay suspended.",
+    "group": "Original READ success and Evlis PRINT tail faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalReadEvlisTailPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_print_cons_tail_host_limit_failure"
   }
 ]
