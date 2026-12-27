@@ -6255,3 +6255,41 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedCompaction SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_finite_native
   ```
+
+## Paired native collection and complete caller returns
+
+- **raw_state_heap_fresh** — Actual evaluator memory domain derives source-heap freshness at the current frontier without an additional width or liveness assumption.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_state_heap_fresh
+  ```
+
+- **heap_pairing_source_fresh** — Freshness transfers backwards through the complete heap pairing with future allocation addresses fixed at the shared frontier.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_source_fresh
+  ```
+
+- **paired_collection_peak** — The original compacted frontier and actual copy lower bound determine the scratch peak. A compacted final ceiling is not substituted for scratch capacity.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.paired_collection_peak
+  ```
+
+- **raw_paired_collect_simulation** — Every original finite mixed collection over a paired source heap constructs native16 and its complete BrowserRun/raw state/fuel/steps/memory growth/effects/remaining input, plus the full original-output heap pairing and mapped return root. No target copy/result/run is assumed. Actual GC-entry RawInputs, saved cut/old closure, encoded mapped input and an original scratch peak certificate remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_paired_collect_simulation
+  ```
+
+- **raw_evaluation_application_paired_collected** — Complete actual application20 constructs both existing same-contract children, native16 and its real caller return. The arbitrary original GC starts from a different paired heap and mapped child result; full post-GC heap/root pairing, raw state/fuel/steps/growth and ordered observations are retained. No target copy/state or collector IH is assumed. The two existing exact child contracts still require general all18 integration.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_application_paired_collected
+  ```
+
+- **raw_evaluation_ordinary_paired_collected** — Complete ordinary Eval22/native21/application20/native16 includes both caller returns, retaining arbitrary original post-collection heap/root pairing and complete raw state/fuel/steps/growth/effects/input. Existing exact child contracts and paired GC-entry/resource duties remain explicit; the universal all18 relating induction, original metadata and arbitrary PRINT alias quantifiers are open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_ordinary_paired_collected
+  ```

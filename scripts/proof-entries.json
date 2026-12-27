@@ -9658,5 +9658,65 @@
     "title": "paired_heap_collect_finite_native",
     "scope": "Every finite original mixed collection constructs a finite actual native car-first copy over the paired source heap. The patched compaction map and actual traversal-layout permutation compose into the complete output pairing, exact root and tick cost. No target copy/run/result is a premise. Source freshness and old closure are explicit; full all18 machine recursion, metadata and host correctness remain open.",
     "group": "Paired compaction and finite native collection"
+  },
+  {
+    "key": "paired-native-raw_state_heap_fresh",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedNativeCollector",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_state_heap_fresh",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_state_heap_fresh",
+    "title": "raw_state_heap_fresh",
+    "scope": "Actual evaluator memory domain derives source-heap freshness at the current frontier without an additional width or liveness assumption.",
+    "group": "Paired native collection and complete caller returns"
+  },
+  {
+    "key": "paired-native-heap_pairing_source_fresh",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedNativeCollector",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_source_fresh",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_source_fresh",
+    "title": "heap_pairing_source_fresh",
+    "scope": "Freshness transfers backwards through the complete heap pairing with future allocation addresses fixed at the shared frontier.",
+    "group": "Paired native collection and complete caller returns"
+  },
+  {
+    "key": "paired-native-paired_collection_peak",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedNativeCollector",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_collection_peak",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.paired_collection_peak",
+    "title": "paired_collection_peak",
+    "scope": "The original compacted frontier and actual copy lower bound determine the scratch peak. A compacted final ceiling is not substituted for scratch capacity.",
+    "group": "Paired native collection and complete caller returns"
+  },
+  {
+    "key": "paired-native-raw_paired_collect_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedNativeCollector",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_paired_collect_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_paired_collect_simulation",
+    "title": "raw_paired_collect_simulation",
+    "scope": "Every original finite mixed collection over a paired source heap constructs native16 and its complete BrowserRun/raw state/fuel/steps/memory growth/effects/remaining input, plus the full original-output heap pairing and mapped return root. No target copy/result/run is assumed. Actual GC-entry RawInputs, saved cut/old closure, encoded mapped input and an original scratch peak certificate remain explicit.",
+    "group": "Paired native collection and complete caller returns"
+  },
+  {
+    "key": "paired-native-raw_evaluation_application_paired_collected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedNativeCollector",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_application_paired_collected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_application_paired_collected",
+    "title": "raw_evaluation_application_paired_collected",
+    "scope": "Complete actual application20 constructs both existing same-contract children, native16 and its real caller return. The arbitrary original GC starts from a different paired heap and mapped child result; full post-GC heap/root pairing, raw state/fuel/steps/growth and ordered observations are retained. No target copy/state or collector IH is assumed. The two existing exact child contracts still require general all18 integration.",
+    "group": "Paired native collection and complete caller returns"
+  },
+  {
+    "key": "paired-native-raw_evaluation_ordinary_paired_collected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedNativeCollector",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_ordinary_paired_collected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedNativeCollector SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_ordinary_paired_collected",
+    "title": "raw_evaluation_ordinary_paired_collected",
+    "scope": "Complete ordinary Eval22/native21/application20/native16 includes both caller returns, retaining arbitrary original post-collection heap/root pairing and complete raw state/fuel/steps/growth/effects/input. Existing exact child contracts and paired GC-entry/resource duties remain explicit; the universal all18 relating induction, original metadata and arbitrary PRINT alias quantifiers are open.",
+    "group": "Paired native collection and complete caller returns"
   }
 ]
