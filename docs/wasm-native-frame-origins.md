@@ -65,3 +65,12 @@ does not close the combined origin/PC/history gate or the numerical count/mark
 gates. Actual parent-prefix/store/world correlations, application20 local3
 provenance, all allocator/collector numerical prefixes and original all18
 metadata/raw-alias/mixed-GC source correspondence remain open.
+
+## Subsequent stateful strengthening
+
+[Active stacks and stateful native histories](wasm-stateful-frame-origins.md)
+add a real scope BrowserRun with correlated stores/worlds and a root-reachable
+entry store/world. The earlier ScopeTrace and count-write classifier above keep
+their original statements. Associating the same count-write leaf with the new
+stateful origin, and proving the exact chronological parent subprefix and
+historical instruction/PC relationship, remain open.

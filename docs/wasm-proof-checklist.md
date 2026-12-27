@@ -29,20 +29,26 @@ are supported by actual source, execution, Lean and delivery evidence.
 separate these new execution results from the remaining correlated-history/PC
 and numerical gates.
 
-The latest two proof commits,0968e758 and a842d011 on
-`proof/wasm-interpreter`, added3 mapping and9 scope theorems. Each module, the
-current root and the combined12-theorem audit passed strict Lean4.36.0 checks
-with standard axioms and no warnings/errors/sorry. These are prerequisites;
-the original full proof is still incomplete.
+The subsequent `NativeFrameOrigins` module added13 public theorems.
+`ActiveStackShape` adds10 and `StatefulFrameOrigins` adds6. The latter formal
+modules, current root and combined41-declaration dependency audit pass strict
+Lean4.36.0 checks with standard axioms and no warnings/errors/sorry.
+
+- [x] Every actual initialized-call prefix has only an active administrative label/local chain; passive suffixes and label continuations are basic-only: `ActiveStackShape.initialized_run_shape`.
+- [x] Every surviving local frame has a real stateful scope BrowserRun ending at the exact current store/world and an entry store/world reachable from the parent root: `StatefulFrameOrigins.initialized_run_origins`. Exact chronological parent subprefix, historical instruction slice and PC are still open.
+
+[Stateful history scope and its remaining parent-history obligations](wasm-stateful-frame-origins.md)
+record the distinction from the earlier projected traces. No original leaf gate
+is closed solely by these prerequisites.
 
 ## Immediate dependency order
 
-1. Extract correlated actual native-entry, address and frame/code evolution histories for every active child local frame, preserving host holes and label/local return/trap contexts.
-2. Use those histories with the direct count-writer table to derive actual writer owner/PC12 or16. A closure table certificate alone is insufficient.
+1. Connect the proved stateful scope histories to the exact chronological subprefix and historical invocation slice of the particular parent run, preserving host holes and label/local return/trap contexts.
+2. Associate the exact innermost count-write witness with its stateful native origin and derive historical owner/PC12 or16. The projected address classifier and closure table alone are insufficient.
 3. Derive application20 local3's saved pre-Evlis count, its order relative to active marks and its bounds across Evlis/Apply/GC.
 4. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.
 5. Prove copy/collector mark/base/next/scratch bounds for every real prefix and return/failure branch.
-6. Combine these results with actual initialization and all host global frames to derive count≤accepted limit≤1m and discharge every signed host mutation boundary.
+6. Audit the original wrapper/metadata admission hypotheses, including supplied seed counts, then derive the numerical facts required by each signed host mutation boundary. The existing count≤limit≤1m bridge is sufficient; its premise is not yet universal.
 
 Both memory.grow alternatives remain required. Qualified `reduce_det` is not
 unconditional successor equality and cannot justify checking only a chosen
