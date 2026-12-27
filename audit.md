@@ -4362,3 +4362,79 @@ These source-only entries derive budgets and costs; the full raw source-certific
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteAnnotation SectorLisp.WasmBridge.RawConcrete.apply_annotation
   ```
+
+## WASM raw source certificates and actual carried-source program
+
+These pinned Lean4.36.0 entries complete certificate construction and actual program execution for the stated finite raw carried source. Initial source widths, scalar budgets/capacities, finite car-first collection and actual decoded PRINT AX remain explicit. Full intended original metadata, PRINT aliases, mixed-GC correspondence and failure integration remain open. `autoImplicit=false` and standard-axiom checks are used.
+
+- **read_raw_fields_atom_widths** — Derive raw READ names, heap/result atom widths and every decoded halfword field width from finite parsing and final atom capacity. Original PRINT preserves widths; no global cell liveness or atom-only fields are assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.read_raw_fields_atom_widths
+  ```
+
+- **raw_record_named_read_atom_widths** — Derive raw READ names, heap/result atom widths and every decoded halfword field width from finite parsing and final atom capacity. Original PRINT preserves widths; no global cell liveness or atom-only fields are assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.raw_record_named_read_atom_widths
+  ```
+
+- **raw_record_named_print_atom_widths** — Derive raw READ names, heap/result atom widths and every decoded halfword field width from finite parsing and final atom capacity. Original PRINT preserves widths; no global cell liveness or atom-only fields are assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.raw_record_named_print_atom_widths
+  ```
+
+- **raw_record_eval_atom_widths** — Preserve names, heap/field/result atom widths through all18 raw named Eval rules, including original mixed-order source GC. This source invariant does not equate mixed-order cell identities.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvalAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.raw_record_eval_atom_widths
+  ```
+
+- **raw_record_evlis_atom_widths** — Expose all18 raw source width preservation at Evlis/Evcon/Apply entries with initial widths and final atom bound, without a machine run or certificate premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.raw_record_evlis_atom_widths
+  ```
+
+- **raw_record_evcon_atom_widths** — Expose all18 raw source width preservation at Evlis/Evcon/Apply entries with initial widths and final atom bound, without a machine run or certificate premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.raw_record_evcon_atom_widths
+  ```
+
+- **raw_record_apply_atom_widths** — Expose all18 raw source width preservation at Evlis/Evcon/Apply entries with initial widths and final atom bound, without a machine run or certificate premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallAtomWidth SectorLisp.WasmBridge.RepairedReader.SourceHeap.raw_record_apply_atom_widths
+  ```
+
+- **raw_record_named_read_field_coherence** — Derive exact raw field/name-record coherence through raw READ and all18 named Eval rules, retaining original mixed-order source collection and PRINT.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldCoherence SectorLisp.WasmBridge.raw_record_named_read_field_coherence
+  ```
+
+- **raw_record_named_eval_field_coherence** — Derive exact raw field/name-record coherence through raw READ and all18 named Eval rules, retaining original mixed-order source collection and PRINT.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFieldCoherence SectorLisp.WasmBridge.raw_record_named_eval_field_coherence
+  ```
+
+- **pairlis_source_result_encoded** — Construct all18 finite raw carried-source named costs and certificates from initial source widths, one root heap/tick budget and final atom/word ceilings. Child certificates, finite-copy GC peak and PRINT width are derived. No global heap liveness, tree representation or machine run is assumed. Arbitrary original metadata, PRINT aliases and mixed-order correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceCertificates SectorLisp.WasmBridge.RawConcrete.pairlis_source_result_encoded
+  ```
+
+- **eval_source_certificate_exists** — Construct all18 finite raw carried-source named costs and certificates from initial source widths, one root heap/tick budget and final atom/word ceilings. Child certificates, finite-copy GC peak and PRINT width are derived. No global heap liveness, tree representation or machine run is assumed. Arbitrary original metadata, PRINT aliases and mixed-order correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceCertificates SectorLisp.WasmBridge.RawConcrete.eval_source_certificate_exists
+  ```
+
+- **source_program** — Construct actual initialized READ31, host reset and full all18 raw Eval22 from finite raw carried-source execution and scalar resource/host capacities. No named cost, recursive certificate or future machine run is a premise. Finite car-first GC and actual decoded PRINT AX remain part of the source; arbitrary original metadata/PRINT aliases/mixed-GC and full failure correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceProgram SectorLisp.WasmBridge.RawConcrete.source_program
+  ```

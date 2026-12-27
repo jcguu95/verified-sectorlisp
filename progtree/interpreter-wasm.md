@@ -69,9 +69,27 @@ This tree records the current proof status. Each completed item links to its pro
   cost, resource certificate or machine execution is a premise. Arbitrary older
   metadata, original PRINT aliases and mixed-order GC correspondence remain open.
   [Verify these source-only entries](../audit.md#wasm-raw-source-budgets-and-carried-source-annotation).
-- [ ] Thread this raw-record state through all18 recursive source certificates
-  and the full program theorem. The preceding local entry and preservation
-  results do not complete raw aliases, mixed-GC or success/failure correspondence.
+- [x] Preserve exact raw field/record coherence and names, heap/field/result atom widths through all18 source rules —
+  [RepairedRawFieldCoherence](../wasm-interpreter-proof/SectorLispWasm/RepairedRawFieldCoherence.lean),
+  [RepairedRawCallAtomWidth](../wasm-interpreter-proof/SectorLispWasm/RepairedRawCallAtomWidth.lean).
+  Raw READ derives its widths from original finite parsing and unsigned halfwords;
+  no atom-only field map or global cell-liveness premise is added.
+- [x] Construct every raw carried-source recursive certificate from source widths, one entry tick/heap budget and final atom/word ceilings —
+  [RawConcrete.eval_source_certificate_exists](../wasm-interpreter-proof/SectorLispWasm/RepairedRawSourceCertificates.lean).
+  Child certificates, GC peak and PRINT returned-pointer width are derived.
+  The source retains finite executable car-first GC and actual decoded PRINT AX;
+  arbitrary original metadata/PRINT aliases/mixed-GC correspondence remains open.
+- [x] Construct actual initialized READ31, the exact host reset and full raw all18 Eval22 directly from finite raw carried-source execution —
+  [RawConcrete.source_program](../wasm-interpreter-proof/SectorLispWasm/RepairedRawSourceProgram.lean).
+  Named costs and recursive certificates are conclusions, with complete state and
+  ordered observations supplied by the existing raw program execution contract.
+  Scalar budgets/capacities remain explicit; this is not the full intended original
+  metadata, PRINT-alias or mixed-GC theorem.
+  [Verify all source-certificate/program entries](../audit.md#wasm-raw-source-certificates-and-actual-carried-source-program).
+- [ ] Complete the intended original source correspondence for raw all18 certificates
+  and the full program theorem. The finite raw carried-source certificate/program
+  results above do not complete original metadata, raw aliases, mixed-GC or
+  success/failure correspondence.
 
 The new source modules pass pinned Lean4.36.0 with `autoImplicit=false`;
 [the audit entries](../audit.md#wasm-raw-record-evaluator-continuation) state
