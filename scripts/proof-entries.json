@@ -11978,5 +11978,55 @@
     "scope": "A genuine original PRINT tree generates its trace and complete precise actual Apply19/PRINT28 once that trace has two character operations and the ORIGINAL returned alias fits. Target AX matching and mapped-result width are DERIVED; no DX agreement, mapped-encoding premise, child IH or future target source/run. Short traces/non-fitting original aliases remain open in the full Goal.",
     "group": "Two-character PRINT register stability",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_two_character_trace"
+  },
+  {
+    "key": "print-cell-paired_print_list_two_character_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintCellTrace",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_two_character_trace",
+    "title": "paired_print_list_two_character_trace",
+    "scope": "All original finite proper/cell-tail/dotted lists derive exact register traces with two character operations and arbitrary paired incoming registers, preserving requests/cost; no event-count assumption or target source/run.",
+    "group": "Original cell PRINT source shape and precise calls",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_two_character_trace"
+  },
+  {
+    "key": "print-cell-paired_print_cell_object_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintCellTrace",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_cell_object_trace",
+    "title": "paired_print_cell_object_trace",
+    "scope": "Every original cell-object source derives two characters through its full finite nested list tree, including empty atom names, at arbitrary current heap pairing.",
+    "group": "Original cell PRINT source shape and precise calls",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_cell_object_trace"
+  },
+  {
+    "key": "print-cell-paired_print_cell_arguments_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintCellTrace",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_cell_arguments_trace",
+    "title": "paired_print_cell_arguments_trace",
+    "scope": "Both original NIL/non-NIL argument markers preserve the source-derived two-character cell trace; CR/LF is not counted as two character operations.",
+    "group": "Original cell PRINT source shape and precise calls",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_cell_arguments_trace"
+  },
+  {
+    "key": "print-cell-paired_precise_print_cell",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintCellTrace",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_cell",
+    "title": "paired_precise_print_cell",
+    "scope": "Every original finite cell PRINT source constructs complete actual Apply19/PRINT28/full precise paired result when the ORIGINAL returned alias fits. Source constructors derive two-character shape, target AX match and mapped width; no DX agreement, trace premise, child IH or future target source/run. Non-fitting original aliases remain in full scope.",
+    "group": "Original cell PRINT source shape and precise calls",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_cell"
+  },
+  {
+    "key": "print-cell-paired_precise_evaluation_named_print_cell",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintCellTrace",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_print_cell",
+    "title": "paired_precise_evaluation_named_print_cell",
+    "scope": "ORIGINAL NamedPrintCost and unchanged names boundary construct full precise paired cell PRINT for a fitting original result. Retain original metadata/source and initial raw/host duties; no refreshed metadata, child IH or target execution is substituted.",
+    "group": "Original cell PRINT source shape and precise calls",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_print_cell"
   }
 ]

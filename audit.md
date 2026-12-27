@@ -7725,3 +7725,39 @@ The source-generated trace must contain two character operations and the origina
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_two_character_trace
   ```
+
+## Original cell PRINT source shape and precise calls
+
+All original finite proper, cell-tail and dotted PRINT rules now derive exact two-character register traces, including nested lists, empty names and both NIL/non-NIL argument markers. For a fitting ORIGINAL returned alias, the source constructs complete actual Apply19/PRINT28 and the full precise paired result: source shape, target AX matching and mapped-result width are conclusions. The ORIGINAL NamedPrintCost wrapper retains its own metadata and unchanged names boundary. These proofs were aided by Muse Spark and Codex.
+
+Original result fit and initial paired/raw/host representation remain explicit. No whole-heap8192 bound, DX agreement, supplied trace, child IH or future target source/run is required. Non-fitting original aliases, atomic short-name branches, metadata/all18 mutual/initialized host/full failure remain in the full Goal; no whole-interpreter checkbox is closed.
+
+- **paired_print_list_two_character_trace** — All original finite proper/cell-tail/dotted lists derive exact register traces with two character operations and arbitrary paired incoming registers, preserving requests/cost; no event-count assumption or target source/run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_two_character_trace
+  ```
+
+- **paired_print_cell_object_trace** — Every original cell-object source derives two characters through its full finite nested list tree, including empty atom names, at arbitrary current heap pairing.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_cell_object_trace
+  ```
+
+- **paired_print_cell_arguments_trace** — Both original NIL/non-NIL argument markers preserve the source-derived two-character cell trace; CR/LF is not counted as two character operations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_cell_arguments_trace
+  ```
+
+- **paired_precise_print_cell** — Every original finite cell PRINT source constructs complete actual Apply19/PRINT28/full precise paired result when the ORIGINAL returned alias fits. Source constructors derive two-character shape, target AX match and mapped width; no DX agreement, trace premise, child IH or future target source/run. Non-fitting original aliases remain in full scope.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_cell
+  ```
+
+- **paired_precise_evaluation_named_print_cell** — ORIGINAL NamedPrintCost and unchanged names boundary construct full precise paired cell PRINT for a fitting original result. Retain original metadata/source and initial raw/host duties; no refreshed metadata, child IH or target execution is substituted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintCellTrace SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_print_cell
+  ```
