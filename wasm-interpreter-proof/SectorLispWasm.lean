@@ -450,3 +450,5 @@ import SectorLispWasm.RepairedRawEvaluationEvlis
 import SectorLispWasm.RepairedRawEvaluationEvconCases
 import SectorLispWasm.RepairedRawEvaluationConditional
 import SectorLispWasm.RepairedRawPrimitiveCost
+import SectorLispWasm.RepairedRawEvaluationResolve
+import SectorLispWasm.RepairedRawEvaluationAnonymous

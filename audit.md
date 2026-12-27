@@ -3717,3 +3717,20 @@ These entries keep the original finite parser/printer and metadata witnesses exp
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.raw_apply_cost_exists
   ```
+
+
+## WASM raw-record Apply transport
+
+These pinned Lean4.36.0 source-induction steps use `autoImplicit=false` and standard axioms. They carry the exact wider field map through real lookup/binding calls. Uniform child hypotheses and finite source/resource duties remain explicit; they do not construct full all18 source certificates.
+
+- **raw_evaluation_resolve_simulation** — A uniform recursive Apply induction hypothesis constructs the full symbolic-resolution caller, actual lookup, source result/state, counters and ordered I/O. Finite lookup cost and encodable symbol remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationResolve SectorLisp.WasmBridge.RepairedReader.raw_evaluation_resolve_simulation
+  ```
+
+- **raw_evaluation_anonymous_simulation** — A uniform Eval induction hypothesis constructs anonymous Apply, complete Pairlis recursion/allocation, current body fetches, full raw-record state and native caller return. Source binding cost, allocation ceiling and encodable environment remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationAnonymous SectorLisp.WasmBridge.RepairedReader.raw_evaluation_anonymous_simulation
+  ```

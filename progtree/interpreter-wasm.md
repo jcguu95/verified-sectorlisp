@@ -50,6 +50,13 @@ This tree records the current proof status. Each completed item links to its pro
   existing all18 source-cost existence. Pinned Lean4.36.0 passes; machine
   certificates and original PRINT aliases remain separate obligations.
   [Verify the source entries](../audit.md#wasm-raw-read-source-costs-and-observations).
+- [x] Extend raw-state induction steps through symbolic resolution and anonymous
+  Apply, including actual lookup, Pairlis, current body fetches and caller return —
+  [RepairedRawEvaluationResolve](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationResolve.lean)
+  and [RepairedRawEvaluationAnonymous](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationAnonymous.lean).
+  The compositional proofs retain uniform child hypotheses and finite binding
+  ceilings, and pass pinned Lean4.36.0 with standard-axiom audits.
+  [Verify the Apply entries](../audit.md#wasm-raw-record-apply-transport).
 - [ ] Thread this raw-record state through all18 recursive source certificates
   and the full program theorem. The preceding local entry and preservation
   results do not complete raw aliases, mixed-GC or success/failure correspondence.

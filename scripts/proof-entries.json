@@ -5658,5 +5658,25 @@
     "title": "raw_apply_cost_exists",
     "scope": "Derive a source-only cost for every finite apply of the explicit raw-READ/original-PRINT effects, across the existing recursive constructors. This is not an actual machine simulation or certificate-existence theorem. Full intended interpreter correctness remains open.",
     "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-apply-raw_evaluation_resolve_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationResolve",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_resolve_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationResolve SectorLisp.WasmBridge.RepairedReader.raw_evaluation_resolve_simulation",
+    "title": "raw_evaluation_resolve_simulation",
+    "scope": "A uniform recursive Apply induction hypothesis constructs the full symbolic-resolution caller, actual lookup, source result/state, counters and ordered I/O. Finite lookup cost and encodable symbol remain explicit. Full intended interpreter correctness remains open.",
+    "group": "WASM raw-record Apply transport"
+  },
+  {
+    "key": "raw-apply-raw_evaluation_anonymous_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationAnonymous",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_anonymous_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationAnonymous SectorLisp.WasmBridge.RepairedReader.raw_evaluation_anonymous_simulation",
+    "title": "raw_evaluation_anonymous_simulation",
+    "scope": "A uniform Eval induction hypothesis constructs anonymous Apply, complete Pairlis recursion/allocation, current body fetches, full raw-record state and native caller return. Source binding cost, allocation ceiling and encodable environment remain explicit. Full intended interpreter correctness remains open.",
+    "group": "WASM raw-record Apply transport"
   }
 ]
