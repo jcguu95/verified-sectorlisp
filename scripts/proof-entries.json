@@ -11828,5 +11828,105 @@
     "scope": "Construct complete actual Apply19 CONS from original source fetches and initial paired heap/partial-field representation, retaining exact source tick cost, complete paired/raw state/maps/counters/memory/ordered I/O and arbitrary remaining input. No child IH or future target run. ATOM/EQ preserve typed classification/injectivity; CAR/CDR transport selected original fields; CONS constructs paired allocation with explicit source/physical capacity. Full metadata/PRINT/all18/initialization/host scope remains open.",
     "group": "Exact-cost original paired primitive bases",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrecisePrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_cons"
+  },
+  {
+    "key": "paired-print-paired_print_object_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_object_cost",
+    "title": "paired_print_object_cost",
+    "scope": "Transport every original finite object/name/list PRINT derivation through an arbitrary current heap pairing, retaining incoming raw registers, requests and exact cost. No target source/run premise.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTransport SectorLisp.WasmBridge.RawGcBoundary.paired_print_object_cost"
+  },
+  {
+    "key": "paired-print-paired_print_list_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_cost",
+    "title": "paired_print_list_cost",
+    "scope": "Transport all proper, cell-tail and dotted source list constructors through the current heap pairing with identical raw registers, requests and cost; no GC traversal order restriction.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTransport SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_cost"
+  },
+  {
+    "key": "paired-print-paired_print_arguments_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_arguments_cost",
+    "title": "paired_print_arguments_cost",
+    "scope": "Transport the original NIL/non-NIL argument marker and initial CR through the same heap pairing, with identical incoming registers and exact cost.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTransport SectorLisp.WasmBridge.RawGcBoundary.paired_print_arguments_cost"
+  },
+  {
+    "key": "paired-print-paired_print_builtin_alias",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_builtin_alias",
+    "title": "paired_print_builtin_alias",
+    "scope": "Retain every original returned alias literally and the full printed source state under explicit encoded incoming DX agreement. This does not assert mapped alias identity or width.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTransport SectorLisp.WasmBridge.RawGcBoundary.paired_print_builtin_alias"
+  },
+  {
+    "key": "paired-print-paired_print_object_register_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintRegisterTrace",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_object_register_trace",
+    "title": "paired_print_object_register_trace",
+    "scope": "Construct the exact source character/terminating-NUL register operations and all mapped object derivations for ANY incoming AX/DX, preserving requests/cost. No incoming DX agreement or target source/run premise.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintRegisterTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_object_register_trace"
+  },
+  {
+    "key": "paired-print-paired_print_list_register_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintRegisterTrace",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_register_trace",
+    "title": "paired_print_list_register_trace",
+    "scope": "Construct exact register operations for all original proper, cell-tail and dotted list constructors, supporting any mapped initial registers and identical requests/cost.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintRegisterTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_register_trace"
+  },
+  {
+    "key": "paired-print-paired_print_arguments_register_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintRegisterTrace",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_arguments_register_trace",
+    "title": "paired_print_arguments_register_trace",
+    "scope": "Derive the exact register trace including the original argument marker/initial CR, usable with any target initial registers; no target source/run is assumed.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintRegisterTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_arguments_register_trace"
+  },
+  {
+    "key": "paired-print-PairedEvaluationState.printed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintTraceResult",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.printed",
+    "title": "PairedEvaluationState.printed",
+    "scope": "The same printed requests preserve full original/actual heap, cache, BIOS world and partial atomic record pairing, with the current map unchanged.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTraceResult SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.printed"
+  },
+  {
+    "key": "paired-print-paired_print_builtin_trace_result",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintTraceResult",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_print_builtin_trace_result",
+    "title": "paired_print_builtin_trace_result",
+    "scope": "Construct a genuine original PRINT register trace under arbitrary current heap pairing; derive mapped builtin source on explicit computed target AX=encoded mapped result. Preserve original alias and derive target liveness from the heap cut.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTraceResult SectorLisp.WasmBridge.RawGcBoundary.paired_print_builtin_trace_result"
+  },
+  {
+    "key": "paired-print-paired_precise_print_trace_result",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPrintTraceResult",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_trace_result",
+    "title": "paired_precise_print_trace_result",
+    "scope": "From a genuine original PRINT tree and initial paired/raw resources, construct full actual Apply19/PRINT28 and precise paired result on explicit trace AX match and mapped result width. No DX agreement, child IH, future target source/run or extra input-fuel reserve. These encoding duties are not discharged universally.",
+    "group": "Original paired PRINT register traces",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTraceResult SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_trace_result"
   }
 ]

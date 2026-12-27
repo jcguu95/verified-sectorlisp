@@ -7623,3 +7623,69 @@ Initial paired source/raw representation, defined-field inclusion/atom shape and
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrecisePrimitives SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_apply_cons
   ```
+
+## Original paired PRINT register traces
+
+The original finite PRINT object/list/argument rules now transport through an arbitrary current heap pairing. Exact source register traces include the silent NUL clear and support any incoming AX/DX, so relocated environment words are handled explicitly. A genuine source tree constructs complete actual Apply19/PRINT28 and the full precise paired result once the displayed trace AX match and mapped alias width hold, with arbitrary unread input and exact cost+1 fuel. These proofs were aided by Muse Spark and Codex.
+
+A short name can retain incoming DX in final AX. Incoming DX agreement is therefore not assumed by the trace/result construction; computed AX equality and mapped result width remain explicit. All original aliases and either GC order remain in scope. This does not close universal PRINT correspondence, original metadata/encoding, all18 mutual induction, initialized/admitted-host success or arbitrary failure paths.
+
+- **paired_print_object_cost** — Transport every original finite object/name/list PRINT derivation through an arbitrary current heap pairing, retaining incoming raw registers, requests and exact cost. No target source/run premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTransport SectorLisp.WasmBridge.RawGcBoundary.paired_print_object_cost
+  ```
+
+- **paired_print_list_cost** — Transport all proper, cell-tail and dotted source list constructors through the current heap pairing with identical raw registers, requests and cost; no GC traversal order restriction.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTransport SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_cost
+  ```
+
+- **paired_print_arguments_cost** — Transport the original NIL/non-NIL argument marker and initial CR through the same heap pairing, with identical incoming registers and exact cost.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTransport SectorLisp.WasmBridge.RawGcBoundary.paired_print_arguments_cost
+  ```
+
+- **paired_print_builtin_alias** — Retain every original returned alias literally and the full printed source state under explicit encoded incoming DX agreement. This does not assert mapped alias identity or width.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTransport SectorLisp.WasmBridge.RawGcBoundary.paired_print_builtin_alias
+  ```
+
+- **paired_print_object_register_trace** — Construct the exact source character/terminating-NUL register operations and all mapped object derivations for ANY incoming AX/DX, preserving requests/cost. No incoming DX agreement or target source/run premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintRegisterTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_object_register_trace
+  ```
+
+- **paired_print_list_register_trace** — Construct exact register operations for all original proper, cell-tail and dotted list constructors, supporting any mapped initial registers and identical requests/cost.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintRegisterTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_list_register_trace
+  ```
+
+- **paired_print_arguments_register_trace** — Derive the exact register trace including the original argument marker/initial CR, usable with any target initial registers; no target source/run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintRegisterTrace SectorLisp.WasmBridge.RawGcBoundary.paired_print_arguments_register_trace
+  ```
+
+- **PairedEvaluationState.printed** — The same printed requests preserve full original/actual heap, cache, BIOS world and partial atomic record pairing, with the current map unchanged.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTraceResult SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.printed
+  ```
+
+- **paired_print_builtin_trace_result** — Construct a genuine original PRINT register trace under arbitrary current heap pairing; derive mapped builtin source on explicit computed target AX=encoded mapped result. Preserve original alias and derive target liveness from the heap cut.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTraceResult SectorLisp.WasmBridge.RawGcBoundary.paired_print_builtin_trace_result
+  ```
+
+- **paired_precise_print_trace_result** — From a genuine original PRINT tree and initial paired/raw resources, construct full actual Apply19/PRINT28 and precise paired result on explicit trace AX match and mapped result width. No DX agreement, child IH, future target source/run or extra input-fuel reserve. These encoding duties are not discharged universally.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTraceResult SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_trace_result
+  ```
