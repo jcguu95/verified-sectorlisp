@@ -11928,5 +11928,55 @@
     "scope": "From a genuine original PRINT tree and initial paired/raw resources, construct full actual Apply19/PRINT28 and precise paired result on explicit trace AX match and mapped result width. No DX agreement, child IH, future target source/run or extra input-fuel reserve. These encoding duties are not discharged universally.",
     "group": "Original paired PRINT register traces",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTraceResult SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_trace_result"
+  },
+  {
+    "key": "print-stability-print_register_ops_dx_equal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintRegisterStability",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_dx_equal",
+    "title": "print_register_ops_dx_equal",
+    "scope": "Equal incoming DX stays equal through arbitrary exact character/silent-NUL operations, even when AX differs.",
+    "group": "Two-character PRINT register stability",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_dx_equal"
+  },
+  {
+    "key": "print-stability-print_register_ops_two_characters",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintRegisterStability",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_two_characters",
+    "title": "print_register_ops_two_characters",
+    "scope": "Two character operations erase dependence on both initial AX/DX despite arbitrary intervening/prefix/suffix operations; no source or target execution premise.",
+    "group": "Two-character PRINT register stability",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_two_characters"
+  },
+  {
+    "key": "print-stability-print_register_ops_two_characters_ax_small",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintRegisterStability",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_two_characters_ax_small",
+    "title": "print_register_ops_two_characters_ax_small",
+    "scope": "After two character operations, AX is below 32768 for arbitrary initial registers and silent/further operations; no heap-size bound.",
+    "group": "Two-character PRINT register stability",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_two_characters_ax_small"
+  },
+  {
+    "key": "print-stability-print_small_fitting_result_atom",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintRegisterStability",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.print_small_fitting_result_atom",
+    "title": "print_small_fitting_result_atom",
+    "scope": "An original pointer satisfying PrintResultFits and encoding a word below 32768 is an atom; non-fitting large cell aliases are not equated with it.",
+    "group": "Two-character PRINT register stability",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.print_small_fitting_result_atom"
+  },
+  {
+    "key": "print-stability-paired_precise_print_two_character_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintRegisterStability",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_two_character_trace",
+    "title": "paired_precise_print_two_character_trace",
+    "scope": "A genuine original PRINT tree generates its trace and complete precise actual Apply19/PRINT28 once that trace has two character operations and the ORIGINAL returned alias fits. Target AX matching and mapped-result width are DERIVED; no DX agreement, mapped-encoding premise, child IH or future target source/run. Short traces/non-fitting original aliases remain open in the full Goal.",
+    "group": "Two-character PRINT register stability",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_two_character_trace"
   }
 ]

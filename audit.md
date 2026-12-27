@@ -7689,3 +7689,39 @@ A short name can retain incoming DX in final AX. Incoming DX agreement is theref
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintTraceResult SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_trace_result
   ```
+
+## Two-character PRINT register stability
+
+Two exact source character operations erase dependence on both initial registers, including arbitrary silent NUL clears and further operations, and put AX in the atomic word range. For a fitting ORIGINAL PRINT result this derives both target AX matching and mapped-result width, constructing complete actual Apply19/PRINT28 and the precise paired result from the original tree. These proofs were aided by Muse Spark and Codex.
+
+The source-generated trace must contain two character operations and the original alias must fit. Neither condition is asserted universally: short-name DX dependence and original large cell aliases remain in scope, along with metadata/all18 induction/initialized host/full failure duties. No whole-interpreter checkbox is closed.
+
+- **print_register_ops_dx_equal** — Equal incoming DX stays equal through arbitrary exact character/silent-NUL operations, even when AX differs.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_dx_equal
+  ```
+
+- **print_register_ops_two_characters** — Two character operations erase dependence on both initial AX/DX despite arbitrary intervening/prefix/suffix operations; no source or target execution premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_two_characters
+  ```
+
+- **print_register_ops_two_characters_ax_small** — After two character operations, AX is below 32768 for arbitrary initial registers and silent/further operations; no heap-size bound.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.print_register_ops_two_characters_ax_small
+  ```
+
+- **print_small_fitting_result_atom** — An original pointer satisfying PrintResultFits and encoding a word below 32768 is an atom; non-fitting large cell aliases are not equated with it.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.print_small_fitting_result_atom
+  ```
+
+- **paired_precise_print_two_character_trace** — A genuine original PRINT tree generates its trace and complete precise actual Apply19/PRINT28 once that trace has two character operations and the ORIGINAL returned alias fits. Target AX matching and mapped-result width are DERIVED; no DX agreement, mapped-encoding premise, child IH or future target source/run. Short traces/non-fitting original aliases remain open in the full Goal.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintRegisterStability SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_two_character_trace
+  ```

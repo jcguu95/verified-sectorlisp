@@ -683,3 +683,4 @@ import SectorLispWasm.RepairedPairedPrecisePrimitives
 import SectorLispWasm.RepairedPairedPrintTransport
 import SectorLispWasm.RepairedPairedPrintRegisterTrace
 import SectorLispWasm.RepairedPairedPrintTraceResult
+import SectorLispWasm.RepairedPrintRegisterStability
