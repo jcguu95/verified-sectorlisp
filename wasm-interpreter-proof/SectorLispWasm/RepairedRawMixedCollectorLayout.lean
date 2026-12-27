@@ -1,6 +1,6 @@
 import SectorLispWasm.RepairedRawGcCompactedLayout
 import SectorLispWasm.RepairedRawGcPointerPermutation
-import SectorLispWasm.RepairedRawGcFetchCorrespondence
+import SectorLispWasm.RepairedRawGcHeapCorrespondence
 import SectorLispWasm.RepairedRawFiniteCollectorSimulation
 
 namespace SectorLisp.WasmBridge.RepairedReader
@@ -11,8 +11,9 @@ open Wasm SlispCompiler.Wasm RawGcBoundary
     allocation plan and a bijection between copied node occurrences. Full actual
     raw memory/state and ordered I/O are retained.
     Every new-region heap field fetch is related in both directions by that
-    bijection. Old heap fields, raw atomic fields and recursive evaluator
-    transport remain separate obligations; heap equality is not claimed. -/
+    bijection. The actual returned heap is itself an admitted original GC
+    outcome. Global heap fields are related when old-prefix closure is supplied;
+    raw atomic fields and full recursive evaluator transport remain open. -/
 theorem raw_mixed_collect_layout_simulation {env : EvaluatorRuntime} {bounds : ScanBounds}
     (profile : EvaluatorCopyProfile env) (maximum : profile.runtime.maxPages=bounds.maxPages)
     {st : AssemblyLisp.EvalState} {names : SourceNames} {ceiling : EvaluationCeiling}
@@ -32,10 +33,14 @@ theorem raw_mixed_collect_layout_simulation {env : EvaluatorRuntime} {bounds : S
       RawRecordEvaluationState env bounds (AssemblyLisp.collect st actualHeap next) names
         (fuel-cost) (steps+BitVec.ofNat 32 cost) pending hits s' m' dynamic ∧
       Encodable root ∧ lengthMem m≤lengthMem m' ∧ EvaluationEffects w w' [] ∧ ScanInput w' st.world.keys ∧
+      C.HeapCollect mark st.data.heap st.data.next pointer actualHeap next root ∧
       LaidOut mark heap mark root sourcePlan ∧ LaidOut mark actualHeap mark root actualPlan ∧
       Function.Injective (relocate sourcePlan actualPlan mark) ∧
       Function.Surjective (relocate sourcePlan actualPlan mark) ∧
       (∀ (address : Nat) (p q : Ptr), mark≤address → address<next →
+        Iff (heap address=some (p,q)) (actualHeap (relocate sourcePlan actualPlan mark address)=
+          some (mapPtr (relocate sourcePlan actualPlan mark) p,mapPtr (relocate sourcePlan actualPlan mark) q))) ∧
+      (OldClosed st.data.heap mark → ∀ (address : Nat) (p q : Ptr),
         Iff (heap address=some (p,q)) (actualHeap (relocate sourcePlan actualPlan mark address)=
           some (mapPtr (relocate sourcePlan actualPlan mark) p,mapPtr (relocate sourcePlan actualPlan mark) q))) := by
   have fresh : RawGcBoundary.FreshFrom st.data.heap st.data.next := by
@@ -63,11 +68,23 @@ theorem raw_mixed_collect_layout_simulation {env : EvaluatorRuntime} {bounds : S
   rw [←rootEq] at actualLayout
   rw [←rootEq] at run encoded'
   rw [←nextEq] at state
+  rw [←nextEq,←rootEq] at actual
   refine ⟨_,shape,sourcePlan,actualPlan,actions,s',m',w',run,state,encoded',growth,effects,input,
-    originalLayout,actualLayout,injective,surjective,?_⟩
-  intro address p q lower upper
-  rw [sourceCount] at upper
-  exact laid_out_new_region_fetch_iff originalLayout actualLayout (Nat.le_refl _) lower upper
+    actual,originalLayout,actualLayout,injective,surjective,?_,?_⟩
+  · intro address p q lower upper
+    rw [sourceCount] at upper
+    exact laid_out_new_region_fetch_iff originalLayout actualLayout (Nat.le_refl _) lower upper
+  · intro closed address p q
+    have sourceOld:=heap_collect_old_agree original order
+    have actualOld:=heap_collect_old_agree actual order
+    have sourceFresh:=heap_collect_fresh original
+    have actualFresh:=heap_collect_fresh actual
+    rw [sourceCount] at sourceFresh actualFresh
+    constructor
+    · exact laid_out_closed_heap_fetch originalLayout actualLayout sourceOld actualOld sourceFresh closed
+    · intro found
+      have matched:=laid_out_closed_heap_fetch actualLayout originalLayout actualOld sourceOld actualFresh closed found
+      simpa only [relocate_inverse,relocate_pointer_inverse] using matched
 
 end SectorLisp.WasmBridge.RepairedReader
 #print axioms SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation

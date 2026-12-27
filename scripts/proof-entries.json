@@ -7126,7 +7126,7 @@
     "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedCollectorLayout SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation",
     "title": "raw_mixed_collect_layout_simulation",
-    "scope": "Construct actual native16 from arbitrary finite original mixed-GC cost and actual raw inputs, with complete actual raw state/I/O, the same root/frontier/ticks, actual source/output allocation plans and an explicit new-node address bijection. Derive two-sided CAR/CDR fetch correspondence for every new-region cell. Old-prefix, raw atomic-field and recursive evaluator correspondence remain open.",
+    "scope": "Construct actual native16 from arbitrary finite original mixed-GC cost and actual raw inputs, retaining full raw state/I/O, root/frontier/ticks, actual source/output allocation plans and the new-node address bijection. Return the actual heap as an admitted original HeapCollect outcome and derive two-sided new-region CAR/CDR correspondence. With explicit source old-prefix closure, derive global heap-field correspondence. Closure at all reachable entries, raw atomic fields and full recursive evaluator correspondence remain open.",
     "group": "WASM mixed-GC allocation plans and pointer identity"
   },
   {
@@ -7298,5 +7298,225 @@
     "title": "source_not_old_closed",
     "scope": "Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.",
     "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawGcBoundary.heap_collect_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHeapCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_collect_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHeapCorrespondence SectorLisp.WasmBridge.RawGcBoundary.heap_collect_old_agree",
+    "title": "heap_collect_old_agree",
+    "scope": "Derive actual old-prefix agreement and compacted freshness from original mixed-GC executions, then a global two-sided heap-field bijection from actual layouts and explicit old-prefix closure. Closure at initialized/recursive entries remains to be discharged.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawGcBoundary.heap_collect_fresh",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHeapCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_collect_fresh",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHeapCorrespondence SectorLisp.WasmBridge.RawGcBoundary.heap_collect_fresh",
+    "title": "heap_collect_fresh",
+    "scope": "Derive actual old-prefix agreement and compacted freshness from original mixed-GC executions, then a global two-sided heap-field bijection from actual layouts and explicit old-prefix closure. Closure at initialized/recursive entries remains to be discharged.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawGcBoundary.relocate_old_pointer",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHeapCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_old_pointer",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHeapCorrespondence SectorLisp.WasmBridge.RawGcBoundary.relocate_old_pointer",
+    "title": "relocate_old_pointer",
+    "scope": "Derive actual old-prefix agreement and compacted freshness from original mixed-GC executions, then a global two-sided heap-field bijection from actual layouts and explicit old-prefix closure. Closure at initialized/recursive entries remains to be discharged.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawGcBoundary.laid_out_closed_heap_fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHeapCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_closed_heap_fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHeapCorrespondence SectorLisp.WasmBridge.RawGcBoundary.laid_out_closed_heap_fetch",
+    "title": "laid_out_closed_heap_fetch",
+    "scope": "Derive actual old-prefix agreement and compacted freshness from original mixed-GC executions, then a global two-sided heap-field bijection from actual layouts and explicit old-prefix closure. Closure at initialized/recursive entries remains to be discharged.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed_field_bijection",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHeapCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed_field_bijection",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHeapCorrespondence SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed_field_bijection",
+    "title": "heap_collect_closed_field_bijection",
+    "scope": "Derive actual old-prefix agreement and compacted freshness from original mixed-GC executions, then a global two-sided heap-field bijection from actual layouts and explicit old-prefix closure. Closure at initialized/recursive entries remains to be discharged.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawGcBoundary.relocated_binding_fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAssocCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocated_binding_fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAssocCorrespondence SectorLisp.WasmBridge.RawGcBoundary.relocated_binding_fetch",
+    "title": "relocated_binding_fetch",
+    "scope": "Transport finite association lookup and duplicate-key precedence in both directions across two actual mixed-GC heaps under their occurrence permutation, with explicit source old-prefix closure.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawGcBoundary.assoc_relocate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAssocCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.assoc_relocate",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAssocCorrespondence SectorLisp.WasmBridge.RawGcBoundary.assoc_relocate",
+    "title": "assoc_relocate",
+    "scope": "Transport finite association lookup and duplicate-key precedence in both directions across two actual mixed-GC heaps under their occurrence permutation, with explicit source old-prefix closure.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed_assoc_bijection",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAssocCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed_assoc_bijection",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAssocCorrespondence SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed_assoc_bijection",
+    "title": "heap_collect_closed_assoc_bijection",
+    "scope": "Transport finite association lookup and duplicate-key precedence in both directions across two actual mixed-GC heaps under their occurrence permutation, with explicit source old-prefix closure.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_old_agree_trans",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_old_agree_trans",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawHeapFrame SectorLisp.WasmBridge.raw_old_agree_trans",
+    "title": "raw_old_agree_trans",
+    "scope": "Derive exact entry-prefix heap preservation from finite raw READ and all18 named evaluator rules, retaining both original GC orders and unrestricted stored raw fields. No closure, child-liveness, representation or machine-run premise is used.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_alloc_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_alloc_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawHeapFrame SectorLisp.WasmBridge.raw_alloc_old_agree",
+    "title": "raw_alloc_old_agree",
+    "scope": "Derive exact entry-prefix heap preservation from finite raw READ and all18 named evaluator rules, retaining both original GC orders and unrestricted stored raw fields. No closure, child-liveness, representation or machine-run premise is used.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_record_named_read_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_read_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawHeapFrame SectorLisp.WasmBridge.raw_record_named_read_old_agree",
+    "title": "raw_record_named_read_old_agree",
+    "scope": "Derive exact entry-prefix heap preservation from finite raw READ and all18 named evaluator rules, retaining both original GC orders and unrestricted stored raw fields. No closure, child-liveness, representation or machine-run premise is used.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_record_named_eval_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_eval_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawHeapFrame SectorLisp.WasmBridge.raw_record_named_eval_old_agree",
+    "title": "raw_record_named_eval_old_agree",
+    "scope": "Derive exact entry-prefix heap preservation from finite raw READ and all18 named evaluator rules, retaining both original GC orders and unrestricted stored raw fields. No closure, child-liveness, representation or machine-run premise is used.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_read_cost_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_read_cost_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawHeapFrame SectorLisp.WasmBridge.raw_read_cost_old_agree",
+    "title": "raw_read_cost_old_agree",
+    "scope": "Derive exact entry-prefix heap preservation from finite raw READ and all18 named evaluator rules, retaining both original GC orders and unrestricted stored raw fields. No closure, child-liveness, representation or machine-run premise is used.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_record_named_evlis_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCallHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evlis_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallHeapFrame SectorLisp.WasmBridge.raw_record_named_evlis_old_agree",
+    "title": "raw_record_named_evlis_old_agree",
+    "scope": "Expose exact prefix frames for raw Evlis/Evcon/Apply from all18 source rules and transport an already established old-prefix closure duty. Prefix agreement alone does not establish closure.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_record_named_evcon_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCallHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evcon_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallHeapFrame SectorLisp.WasmBridge.raw_record_named_evcon_old_agree",
+    "title": "raw_record_named_evcon_old_agree",
+    "scope": "Expose exact prefix frames for raw Evlis/Evcon/Apply from all18 source rules and transport an already established old-prefix closure duty. Prefix agreement alone does not establish closure.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_record_named_apply_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCallHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_apply_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallHeapFrame SectorLisp.WasmBridge.raw_record_named_apply_old_agree",
+    "title": "raw_record_named_apply_old_agree",
+    "scope": "Expose exact prefix frames for raw Evlis/Evcon/Apply from all18 source rules and transport an already established old-prefix closure duty. Prefix agreement alone does not establish closure.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.raw_old_closed_transport",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCallHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.raw_old_closed_transport",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallHeapFrame SectorLisp.WasmBridge.raw_old_closed_transport",
+    "title": "raw_old_closed_transport",
+    "scope": "Expose exact prefix frames for raw Evlis/Evcon/Apply from all18 source rules and transport an already established old-prefix closure duty. Prefix agreement alone does not establish closure.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawConcrete.eval_source_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawConcreteHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawConcrete.eval_source_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteHeapFrame SectorLisp.WasmBridge.RawConcrete.eval_source_old_agree",
+    "title": "eval_source_old_agree",
+    "scope": "Derive exact heap-prefix preservation for actual finite carried-source Eval/Evlis/Evcon/Apply without named-cost, certificate or machine-run premises. Application entry closure, when established, is transported through both recursive calls to the outer collection.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawConcrete.evlis_source_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawConcreteHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawConcrete.evlis_source_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteHeapFrame SectorLisp.WasmBridge.RawConcrete.evlis_source_old_agree",
+    "title": "evlis_source_old_agree",
+    "scope": "Derive exact heap-prefix preservation for actual finite carried-source Eval/Evlis/Evcon/Apply without named-cost, certificate or machine-run premises. Application entry closure, when established, is transported through both recursive calls to the outer collection.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawConcrete.evcon_source_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawConcreteHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawConcrete.evcon_source_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteHeapFrame SectorLisp.WasmBridge.RawConcrete.evcon_source_old_agree",
+    "title": "evcon_source_old_agree",
+    "scope": "Derive exact heap-prefix preservation for actual finite carried-source Eval/Evlis/Evcon/Apply without named-cost, certificate or machine-run premises. Application entry closure, when established, is transported through both recursive calls to the outer collection.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawConcrete.apply_source_old_agree",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawConcreteHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawConcrete.apply_source_old_agree",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteHeapFrame SectorLisp.WasmBridge.RawConcrete.apply_source_old_agree",
+    "title": "apply_source_old_agree",
+    "scope": "Derive exact heap-prefix preservation for actual finite carried-source Eval/Evlis/Evcon/Apply without named-cost, certificate or machine-run premises. Application entry closure, when established, is transported through both recursive calls to the outer collection.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
+  },
+  {
+    "key": "raw-gc-closed-SectorLisp.WasmBridge.RawConcrete.application_source_collection_closed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawConcreteHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawConcrete.application_source_collection_closed",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteHeapFrame SectorLisp.WasmBridge.RawConcrete.application_source_collection_closed",
+    "title": "application_source_collection_closed",
+    "scope": "Derive exact heap-prefix preservation for actual finite carried-source Eval/Evlis/Evcon/Apply without named-cost, certificate or machine-run premises. Application entry closure, when established, is transported through both recursive calls to the outer collection.",
+    "group": "WASM mixed-GC closed-prefix lookup and recursive frames"
   }
 ]

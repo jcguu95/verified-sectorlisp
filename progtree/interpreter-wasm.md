@@ -170,6 +170,32 @@ These completed results concern finite carried-source execution with explicit ro
   remain open; the full mixed-GC box stays unchecked.
   [Verify these entries](../audit.md#wasm-mixed-gc-heap-fields-and-order-observations).
 
+- [x] Derive global heap-field and recursive association-lookup correspondence
+  between two actual original mixed-GC outcomes, with explicit source old-prefix
+  closure — [RepairedRawGcHeapCorrespondence](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcHeapCorrespondence.lean)
+  and [RepairedRawGcAssocCorrespondence](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcAssocCorrespondence.lean).
+  Actual writes/compaction derive old-prefix agreement and final freshness;
+  actual layouts derive the new-field relation. Typed lookup and duplicate-key
+  precedence are transported in both directions. The native16 theorem in
+  [RepairedRawMixedCollectorLayout](../wasm-interpreter-proof/SectorLispWasm/RepairedRawMixedCollectorLayout.lean)
+  returns its actual heap as an admitted original HeapCollect outcome and
+  supplies global field correspondence when closure is established.
+  Closure at all reachable entries and raw atomic-field/full evaluator
+  correspondence remain open; this conditional scope does not close the full box.
+  [Verify these entries](../audit.md#wasm-mixed-gc-closed-prefix-lookup-and-recursive-frames).
+
+- [x] Derive exact entry-prefix heap preservation through all18 raw source rules,
+  including both GC orders and actual READ/PRINT —
+  [RepairedRawHeapFrame](../wasm-interpreter-proof/SectorLispWasm/RepairedRawHeapFrame.lean)
+  and [RepairedRawCallHeapFrame](../wasm-interpreter-proof/SectorLispWasm/RepairedRawCallHeapFrame.lean).
+  No global closure, child-liveness or represented-tree premise is required.
+  [RepairedRawConcreteHeapFrame](../wasm-interpreter-proof/SectorLispWasm/RepairedRawConcreteHeapFrame.lean)
+  derives the same frames directly from finite carried-source Eval/Evlis/Evcon/Apply,
+  without a cost/certificate or machine-run premise. An already discharged
+  application-entry closure duty is retained by its two recursive calls up to
+  outer GC. Prefix agreement alone does not establish closure at new call entries.
+  [Verify these entries](../audit.md#wasm-mixed-gc-closed-prefix-lookup-and-recursive-frames).
+
 ## Completed failure-path foundation
 
 - [x] Prove that a real pending abort4 has no Core step or normal host resumption, and that every continuation is empty — [HostFailure](../wasm-interpreter-proof/SectorLispWasm/HostFailure.lean).
