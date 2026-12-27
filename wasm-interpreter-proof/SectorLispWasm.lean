@@ -526,3 +526,11 @@ import SectorLispWasm.RepairedRecordPrintWordSimulation
 import SectorLispWasm.RepairedPrintAliasIdentity
 import SectorLispWasm.RepairedPrintAliasObservation
 import SectorLispWasm.RepairedRawGcEqExecution
+
+import SectorLispWasm.RepairedRawGcAtomicFetch
+
+import SectorLispWasm.RepairedRawGcClosure
+
+import SectorLispWasm.RepairedRawGcAtomicEqExecution
+
+import SectorLispWasm.RepairedRawGcThenEq

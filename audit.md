@@ -5170,3 +5170,53 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcEqExecution SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc
   ```
+
+## WASM mixed-GC atomic fetch and actual collector/EQ continuation
+
+- **atomic_fetch_fixed_iff** — Characterize unchanged atomic-field transport exactly by fixed typed pointers. A decoded field pair is supplied; raw word agreement alone does not establish this identity duty.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAtomicFetch SectorLisp.WasmBridge.RawGcBoundary.atomic_fetch_fixed_iff
+  ```
+
+- **heap_collect_closed_fetch_bijection** — Extend two genuine original mixed-order GC outcomes to a two-sided relation for every typed fetch, including atom/NIL arguments and cell-valued raw atomic fields. Exact plans, counts and layouts are derived. Source old-prefix closure and atomic pointers below the mark remain explicit; initialized recursive preservation is not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAtomicFetch SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed_fetch_bijection
+  ```
+
+- **read_heap_closed** — Derive every old-prefix closure of the heap returned by original finite READ from input heap validity and the actual reader derivation. No atomic-field liveness or machine/resource premise is required. Connecting input validity to actual initialization remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcClosure SectorLisp.WasmBridge.RawGcBoundary.read_heap_closed
+  ```
+
+- **resolved_ref_old** — Resolve every valid canonical node/old/atom reference below the compacted frontier. The actual allocation plan supplies new-node bounds; old nodes remain opaque.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcClosure SectorLisp.WasmBridge.RawGcBoundary.resolved_ref_old
+  ```
+
+- **laid_out_closed** — Derive closure of the entire compacted heap from its actual layout, old-prefix agreement and source prefix closure. New child bounds follow from canonical node fields rather than being supplied as output invariants.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcClosure SectorLisp.WasmBridge.RawGcBoundary.laid_out_closed
+  ```
+
+- **heap_collect_closed** — Every genuine original mixed-order GC outcome establishes closure at its own returned frontier from source old-prefix closure and mark/frontier order. No global source liveness, heap ordering or represented tree is assumed. Recursive preservation before the next collection remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcClosure SectorLisp.WasmBridge.RawGcBoundary.heap_collect_closed
+  ```
+
+- **raw_eq_after_mixed_gc_atomic** — Construct complete actual EQ Apply19 after two genuine original mixed-order GC outcomes, with arbitrary typed argument/rest pointers. Both target operand fetches are derived from the heap/atomic relation. Preserve the original typed EQ result, exact tick, full raw state, encodability and host effects. Source old-prefix closure, old atomic pointers and the target runtime remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAtomicEqExecution SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc_atomic
+  ```
+
+- **raw_collect_then_eq** — Construct complete actual native16 from entry raw-state/resource inputs and finite executable source copy, then complete actual EQ in that exact returned store, memory, caller and host world. Also construct one concatenated native16/drop/EQ instruction execution with the same final state and observations. Compare with any original mixed-order GC outcome and derive the target operand fetches, returned closure, exact ticks and combined host effects. Neither a post-GC runtime nor a future machine run is a premise. Atomic old pointers, source prefix closure, finite copy/peak capacity and actual collector binding remain explicit. This instruction sequence does not complete the all18 recursive or full-program correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_collect_then_eq
+  ```

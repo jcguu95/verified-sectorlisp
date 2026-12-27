@@ -94,6 +94,21 @@ Cell argument/rest pointers, old-prefix closure and the target raw runtime
 state are explicit; initialized closure, atomic fields and all18 recursive
 composition remain open. [Verify the actual EQ entry](../audit.md#wasm-mixed-gc-heap-correspondence-and-actual-eq).
 
+[RepairedRawGcAtomicFetch](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcAtomicFetch.lean)
+extends the mixed-order relation to every typed fetch, including raw atomic
+fields and atom/NIL arguments, under an explicit old-atomic-pointer duty.
+[RepairedRawGcClosure](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcClosure.lean)
+derives source READ prefix closure from input heap validity and derives each
+actual mixed-GC output's closure from its allocation layout and source prefix.
+[RepairedRawGcThenEq](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcThenEq.lean)
+constructs native16 from entry inputs and then full EQ in its exact returned
+store, memory and host world, comparing with any original mixed-order outcome.
+The concatenated native16/drop/EQ instructions also have one complete actual
+execution. No post-GC runtime is supplied. The source prefix/atomic duties and finite
+copy/peak resources remain explicit; their initialized all18 preservation,
+metadata and PRINT aliases remain open.
+[Verify these entries](../audit.md#wasm-mixed-gc-atomic-fetch-and-actual-collectoreq-continuation).
+
 - [ ] Complete the intended original source correspondence for raw all18 certificates
   and the full program theorem. The finite raw carried-source certificate/program
   results above do not complete original metadata, raw aliases, mixed-GC or
