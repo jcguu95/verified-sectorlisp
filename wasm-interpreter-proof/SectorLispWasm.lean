@@ -449,3 +449,4 @@ import SectorLispWasm.RepairedRawUniformPrimitives
 import SectorLispWasm.RepairedRawEvaluationEvlis
 import SectorLispWasm.RepairedRawEvaluationEvconCases
 import SectorLispWasm.RepairedRawEvaluationConditional
+import SectorLispWasm.RepairedRawPrimitiveCost

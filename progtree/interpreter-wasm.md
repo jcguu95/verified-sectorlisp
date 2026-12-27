@@ -42,6 +42,14 @@ This tree records the current proof status. Each completed item links to its pro
   source keyboard trace, without an atom-only field map. They pass pinned
   Lean4.36.0 with standard-axiom audits; source certificate construction remains
   separate. [Verify the entries](../audit.md#wasm-raw-record-evcon-and-conditional-transport).
+- [x] Derive finite source costs with decoder-admitted READ fields —
+  [RepairedRawReadSource](../wasm-interpreter-proof/SectorLispWasm/RepairedRawReadSource.lean)
+  and [RepairedRawPrimitiveCost](../wasm-interpreter-proof/SectorLispWasm/RepairedRawPrimitiveCost.lean).
+  The proof preserves original parser frames and metadata witnesses, derives
+  primitive costs and exact source keyboard/observation contracts, then uses
+  existing all18 source-cost existence. Pinned Lean4.36.0 passes; machine
+  certificates and original PRINT aliases remain separate obligations.
+  [Verify the source entries](../audit.md#wasm-raw-read-source-costs-and-observations).
 - [ ] Thread this raw-record state through all18 recursive source certificates
   and the full program theorem. The preceding local entry and preservation
   results do not complete raw aliases, mixed-GC or success/failure correspondence.

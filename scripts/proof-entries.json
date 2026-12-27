@@ -5548,5 +5548,115 @@
     "title": "raw_evaluation_conditional",
     "scope": "The same uniform Evcon induction hypothesis constructs full conditional Eval22, including tick, static dispatch, native21 dynamic increment, COND18 transfer and caller returns. Full all18 certificate construction and raw-field correctness remain open.",
     "group": "WASM raw-record Evcon and conditional transport"
+  },
+  {
+    "key": "raw-source-cost-refresh_raw_fields_frame",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawReadSource",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.refresh_raw_fields_frame",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadSource SectorLisp.WasmBridge.RepairedReader.refresh_raw_fields_frame",
+    "title": "refresh_raw_fields_frame",
+    "scope": "The decoder-admitted READ boundary preserves the original parser heap, cache, world, ordered records, frontier and pending. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-read_raw_fields_of_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawReadSource",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_raw_fields_of_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadSource SectorLisp.WasmBridge.RepairedReader.read_raw_fields_of_read",
+    "title": "read_raw_fields_of_read",
+    "scope": "Every finite original Read gives the explicit raw-field evaluator boundary. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-read_raw_fields_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawReadSource",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_raw_fields_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadSource SectorLisp.WasmBridge.RepairedReader.read_raw_fields_source",
+    "title": "read_raw_fields_source",
+    "scope": "Recover the original successful parser with identical result/events and all frames; retain the exact raw field equation without identifying older metadata witnesses. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-read_raw_fields_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_raw_fields_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.read_raw_fields_cost_erases",
+    "title": "read_raw_fields_cost_erases",
+    "scope": "Erase the finite parser cost to the exact raw-field Read boundary. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-read_raw_fields_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.read_raw_fields_cost_exists",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.read_raw_fields_cost_exists",
+    "title": "read_raw_fields_cost_exists",
+    "scope": "Derive a finite parser cost from the raw-field Read boundary; no cost is a premise. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-raw_primitive_cost_spec",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_primitive_cost_spec",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.raw_primitive_cost_spec",
+    "title": "raw_primitive_cost_spec",
+    "scope": "The same explicit metadata witnesses and original Read/Print rules establish primitive source-cost soundness and existence with raw READ fields. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-raw_primitive_source_effects",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_primitive_source_effects",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.raw_primitive_source_effects",
+    "title": "raw_primitive_source_effects",
+    "scope": "The same source metadata and original parser/printer executions establish exact ordered source observations and keyboard prefixes; runtime metadata coherence is separate. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-raw_eval_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_eval_cost_exists",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.raw_eval_cost_exists",
+    "title": "raw_eval_cost_exists",
+    "scope": "Derive a source-only cost for every finite eval of the explicit raw-READ/original-PRINT effects, across the existing recursive constructors. This is not an actual machine simulation or certificate-existence theorem. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-raw_evlis_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evlis_cost_exists",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.raw_evlis_cost_exists",
+    "title": "raw_evlis_cost_exists",
+    "scope": "Derive a source-only cost for every finite evlis of the explicit raw-READ/original-PRINT effects, across the existing recursive constructors. This is not an actual machine simulation or certificate-existence theorem. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-raw_evcon_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evcon_cost_exists",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.raw_evcon_cost_exists",
+    "title": "raw_evcon_cost_exists",
+    "scope": "Derive a source-only cost for every finite evcon of the explicit raw-READ/original-PRINT effects, across the existing recursive constructors. This is not an actual machine simulation or certificate-existence theorem. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-source-cost-raw_apply_cost_exists",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrimitiveCost",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_cost_exists",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrimitiveCost SectorLisp.WasmBridge.RepairedReader.raw_apply_cost_exists",
+    "title": "raw_apply_cost_exists",
+    "scope": "Derive a source-only cost for every finite apply of the explicit raw-READ/original-PRINT effects, across the existing recursive constructors. This is not an actual machine simulation or certificate-existence theorem. Full intended interpreter correctness remains open.",
+    "group": "WASM raw READ source costs and observations"
   }
 ]
