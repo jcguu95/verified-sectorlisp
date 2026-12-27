@@ -4532,3 +4532,121 @@ These pinned Lean4.36.0 entries compare arbitrary finite mixed-order source GC w
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedCollectorSimulation SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_boundary_simulation
   ```
+
+## WASM mixed-GC allocation plans and pointer identity
+
+These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bijection between copied node occurrences, then preserve typed identity and primitive results under that permutation. Actual native16 retains the complete raw state/I/O. Full heap-field/fetch, raw atomic-field, metadata, PRINT-alias and recursive interpreter correspondence remain open. `autoImplicit=false` and standard-axiom checks are used.
+
+- **plan_address_bounds** — Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.plan_address_bounds
+  ```
+
+- **plan_index_bounds** — Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.plan_index_bounds
+  ```
+
+- **plan_index_address** — Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.plan_index_address
+  ```
+
+- **plan_address_index** — Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.plan_address_index
+  ```
+
+- **relocate_inverse** — Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_inverse
+  ```
+
+- **relocate_injective** — Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_injective
+  ```
+
+- **relocate_surjective** — Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_surjective
+  ```
+
+- **laid_out_heap_transport** — Construct disjoint contiguous recursive allocation intervals and the actual traversal plan from finite LogicalGc. Equal-valued nodes remain separate occurrences; no global heap liveness or represented tree is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAllocationLayout SectorLisp.WasmBridge.RawGcBoundary.laid_out_heap_transport
+  ```
+
+- **logical_gc_allocation_layout** — Construct disjoint contiguous recursive allocation intervals and the actual traversal plan from finite LogicalGc. Equal-valued nodes remain separate occurrences; no global heap liveness or represented tree is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAllocationLayout SectorLisp.WasmBridge.RawGcBoundary.logical_gc_allocation_layout
+  ```
+
+- **laid_out_compact** — Preserve exact plans and disjoint node intervals through real compaction; arbitrary original mixed-order HeapCollect results derive plans for the same occurrences and an explicit bijection of new node addresses. Full heap-field/recursive evaluator transport remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCompactedLayout SectorLisp.WasmBridge.RawGcBoundary.laid_out_compact
+  ```
+
+- **heap_collect_allocation_layout** — Preserve exact plans and disjoint node intervals through real compaction; arbitrary original mixed-order HeapCollect results derive plans for the same occurrences and an explicit bijection of new node addresses. Full heap-field/recursive evaluator transport remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCompactedLayout SectorLisp.WasmBridge.RawGcBoundary.heap_collect_allocation_layout
+  ```
+
+- **heap_collect_node_bijection** — Preserve exact plans and disjoint node intervals through real compaction; arbitrary original mixed-order HeapCollect results derive plans for the same occurrences and an explicit bijection of new node addresses. Full heap-field/recursive evaluator transport remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCompactedLayout SectorLisp.WasmBridge.RawGcBoundary.heap_collect_node_bijection
+  ```
+
+- **relocate_outside** — Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_outside
+  ```
+
+- **relocate_pointer_inverse** — Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_inverse
+  ```
+
+- **relocate_pointer_injective** — Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_injective
+  ```
+
+- **relocate_eq_result** — Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_eq_result
+  ```
+
+- **relocate_atom_result** — Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_atom_result
+  ```
+
+- **relocate_pointer_encoded** — Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_encoded
+  ```
+
+- **raw_mixed_collect_layout_simulation** — Construct actual native16 from arbitrary finite original mixed-GC cost and actual raw inputs, with complete actual raw state/I/O, the same root/frontier/ticks, actual source/output allocation plans and an explicit new-node address bijection. Heap child-field, raw atomic-field and recursive evaluator correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedCollectorLayout SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation
+  ```

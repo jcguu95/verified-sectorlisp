@@ -6938,5 +6938,195 @@
     "title": "raw_mixed_collect_boundary_simulation",
     "scope": "Construct actual native16 from arbitrary finite original mixed-order source GC cost, initial raw state and entry resource budget. Actual execution retains the same root/frontier/ticks and compacted visited boundary shape, full actual raw state and I/O. Source/actual heap identities may differ; heap bijection and recursive evaluator transport remain open.",
     "group": "WASM mixed-GC boundary and actual collector correspondence"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.plan_address_bounds",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAddressPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.plan_address_bounds",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.plan_address_bounds",
+    "title": "plan_address_bounds",
+    "scope": "Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.plan_index_bounds",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAddressPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.plan_index_bounds",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.plan_index_bounds",
+    "title": "plan_index_bounds",
+    "scope": "Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.plan_index_address",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAddressPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.plan_index_address",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.plan_index_address",
+    "title": "plan_index_address",
+    "scope": "Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.plan_address_index",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAddressPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.plan_address_index",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.plan_address_index",
+    "title": "plan_address_index",
+    "scope": "Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_inverse",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAddressPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_inverse",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_inverse",
+    "title": "relocate_inverse",
+    "scope": "Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_injective",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAddressPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_injective",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_injective",
+    "title": "relocate_injective",
+    "scope": "Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_surjective",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAddressPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_surjective",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAddressPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_surjective",
+    "title": "relocate_surjective",
+    "scope": "Construct the exact occurrence-address permutation for arbitrary mixed-GC traversal plans, with bounded canonical/physical indices, both round-trips, explicit inverse, injectivity and surjectivity. Old/uncopied addresses retain identity; heap-field correspondence remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.laid_out_heap_transport",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAllocationLayout",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_heap_transport",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAllocationLayout SectorLisp.WasmBridge.RawGcBoundary.laid_out_heap_transport",
+    "title": "laid_out_heap_transport",
+    "scope": "Construct disjoint contiguous recursive allocation intervals and the actual traversal plan from finite LogicalGc. Equal-valued nodes remain separate occurrences; no global heap liveness or represented tree is assumed.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.logical_gc_allocation_layout",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcAllocationLayout",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.logical_gc_allocation_layout",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcAllocationLayout SectorLisp.WasmBridge.RawGcBoundary.logical_gc_allocation_layout",
+    "title": "logical_gc_allocation_layout",
+    "scope": "Construct disjoint contiguous recursive allocation intervals and the actual traversal plan from finite LogicalGc. Equal-valued nodes remain separate occurrences; no global heap liveness or represented tree is assumed.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.laid_out_compact",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcCompactedLayout",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_compact",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCompactedLayout SectorLisp.WasmBridge.RawGcBoundary.laid_out_compact",
+    "title": "laid_out_compact",
+    "scope": "Preserve exact plans and disjoint node intervals through real compaction; arbitrary original mixed-order HeapCollect results derive plans for the same occurrences and an explicit bijection of new node addresses. Full heap-field/recursive evaluator transport remains open.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.heap_collect_allocation_layout",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcCompactedLayout",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_collect_allocation_layout",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCompactedLayout SectorLisp.WasmBridge.RawGcBoundary.heap_collect_allocation_layout",
+    "title": "heap_collect_allocation_layout",
+    "scope": "Preserve exact plans and disjoint node intervals through real compaction; arbitrary original mixed-order HeapCollect results derive plans for the same occurrences and an explicit bijection of new node addresses. Full heap-field/recursive evaluator transport remains open.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.heap_collect_node_bijection",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcCompactedLayout",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_collect_node_bijection",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCompactedLayout SectorLisp.WasmBridge.RawGcBoundary.heap_collect_node_bijection",
+    "title": "heap_collect_node_bijection",
+    "scope": "Preserve exact plans and disjoint node intervals through real compaction; arbitrary original mixed-order HeapCollect results derive plans for the same occurrences and an explicit bijection of new node addresses. Full heap-field/recursive evaluator transport remains open.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_outside",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcPointerPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_outside",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_outside",
+    "title": "relocate_outside",
+    "scope": "Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_inverse",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcPointerPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_inverse",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_inverse",
+    "title": "relocate_pointer_inverse",
+    "scope": "Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_injective",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcPointerPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_injective",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_injective",
+    "title": "relocate_pointer_injective",
+    "scope": "Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_eq_result",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcPointerPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_eq_result",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_eq_result",
+    "title": "relocate_eq_result",
+    "scope": "Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_atom_result",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcPointerPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_atom_result",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_atom_result",
+    "title": "relocate_atom_result",
+    "scope": "Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_encoded",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcPointerPermutation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_encoded",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_encoded",
+    "title": "relocate_pointer_encoded",
+    "scope": "Preserve typed pointer identities, EQ and ATOM results and finite word encodings under the explicit GC occurrence permutation, fixing old/uncopied addresses. Correspondence of fetched heap/atomic operands and recursive evaluator transport remains separate.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-plan-SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawMixedCollectorLayout",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedCollectorLayout SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation",
+    "title": "raw_mixed_collect_layout_simulation",
+    "scope": "Construct actual native16 from arbitrary finite original mixed-GC cost and actual raw inputs, with complete actual raw state/I/O, the same root/frontier/ticks, actual source/output allocation plans and an explicit new-node address bijection. Heap child-field, raw atomic-field and recursive evaluator correspondence remain open.",
+    "group": "WASM mixed-GC allocation plans and pointer identity"
   }
 ]

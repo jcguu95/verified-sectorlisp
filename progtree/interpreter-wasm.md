@@ -139,6 +139,20 @@ These completed results concern finite carried-source execution with explicit ro
   recursive evaluator transport remain open. The full mixed-GC box stays unchecked.
   [Verify the boundary entries](../audit.md#wasm-mixed-gc-boundary-and-actual-collector-correspondence).
 
+- [x] Derive actual disjoint node allocation plans and an explicit address bijection
+  between arbitrary mixed-GC source collection and actual native16 —
+  [RepairedRawMixedCollectorLayout](../wasm-interpreter-proof/SectorLispWasm/RepairedRawMixedCollectorLayout.lean),
+  [RepairedRawGcAllocationLayout](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcAllocationLayout.lean)
+  and [RepairedRawGcCompactedLayout](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcCompactedLayout.lean).
+  [RepairedRawGcAddressPermutation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcAddressPermutation.lean)
+  proves both occurrence/address round-trips, inverse and bijectivity;
+  [RepairedRawGcPointerPermutation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcPointerPermutation.lean)
+  preserves typed identity, EQ/ATOM and finite word encodings, fixing uncopied
+  addresses. Equal-valued nodes stay distinct. Complete actual raw state/I/O
+  are retained; corresponding heap/atomic fields, fetches and recursive evaluator
+  transport remain open. This does not complete the full mixed-GC box.
+  [Verify the identity entries](../audit.md#wasm-mixed-gc-allocation-plans-and-pointer-identity).
+
 ## Completed failure-path foundation
 
 - [x] Prove that a real pending abort4 has no Core step or normal host resumption, and that every continuation is empty — [HostFailure](../wasm-interpreter-proof/SectorLispWasm/HostFailure.lean).
