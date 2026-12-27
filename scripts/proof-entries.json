@@ -11728,5 +11728,55 @@
     "scope": "Construct actual NIL Evlis17 and original frozen READ/native31 before real application20/collect16/copy15 zero-fuel abort, with no child IH or future failed run. Every original finite READ parser branch and exact returned heap/names/maps/raw counters/earlier I/O/remaining input are retained; terminal abort prevents resumption. Original NIL argument fetch, protected field domain and initial representation/host capacities remain explicit; initialized reachability is not asserted.",
     "group": "Original READ before actual collector failure",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplicationAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_original_read_nil_collector_zero_abort"
+  },
+  {
+    "key": "outer-read-abort-paired_precise_evlis_single_quote",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseQuotedReadAbort",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_single_quote",
+    "title": "paired_precise_evlis_single_quote",
+    "scope": "Construct complete actual Evlis17 with original QUOTE head, NIL tail and alloc12: full paired value-list heap/map/raw state/counters/I/O, exact four ticks and no child IH. Original source liveness, initial representation and allocation capacity remain explicit.",
+    "group": "Original nonempty READ and recursive fuel failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseQuotedReadAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_single_quote"
+  },
+  {
+    "key": "outer-read-abort-paired_precise_original_read_quote_collector_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseQuotedReadAbort",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_original_read_quote_collector_zero_abort",
+    "title": "paired_precise_original_read_quote_collector_zero_abort",
+    "scope": "Construct a real nonempty quoted argument list before all original finite READ31 parser branches and Apply19 return, then actual application20/collect16 frontier-save/copy15 zero-fuel abort. No child IH or future failed run. Full returned heap/names/maps/counters/memory/earlier I/O/remaining input and terminal continuation are retained; initial source/protected-field/host/capacity duties remain explicit.",
+    "group": "Original nonempty READ and recursive fuel failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseQuotedReadAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_original_read_quote_collector_zero_abort"
+  },
+  {
+    "key": "outer-read-abort-paired_precise_ordinary_collector_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOrdinaryAbort",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_collector_zero_abort",
+    "title": "paired_precise_ordinary_collector_zero_abort",
+    "scope": "Construct actual outer Eval22 tick/current node fetch/native21/global11 increment around SAME precise Evlis/Apply children and their real application20/collect16/copy15 abort. All outer label/local frames are suspended, no normal return synthesized; full current state/map/counters/I/O/input and no resumption retained. Successful children and initial source/representation duties remain explicit.",
+    "group": "Original nonempty READ and recursive fuel failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinaryAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_collector_zero_abort"
+  },
+  {
+    "key": "outer-read-abort-paired_precise_eval_original_read_quote_collector_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOrdinaryAbort",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_original_read_quote_collector_zero_abort",
+    "title": "paired_precise_eval_original_read_quote_collector_zero_abort",
+    "scope": "Derive every actual successful child for original nonempty quoted-argument READ and propagate its real GC fuel abort through complete ordinary Eval22/native21/global11. No child IH or future failed execution; full returned READ heap/names/maps/counters/memory/earlier I/O/input and all suspended frames survive. Original initial representation/liveness/capacity/protected domain remain explicit; initialized reachability is not asserted.",
+    "group": "Original nonempty READ and recursive fuel failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinaryAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_original_read_quote_collector_zero_abort"
+  },
+  {
+    "key": "outer-read-abort-paired_precise_evlis_original_read_quote_head_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOrdinaryAbort",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_abort",
+    "title": "paired_precise_evlis_original_read_quote_head_abort",
+    "scope": "Construct actual Evlis17 head22 with original nonempty quoted-argument READ, then propagate real application20/collect16/copy15 fuel abort through all parent frames. No child IH/future failed run; full READ-prefix heap/names/map/counters/memory/earlier I/O/input retained. Exact pending tail and alloc12 cannot resume. Initial source/representation/liveness/protected/capacity duties remain explicit; the head does not return normally.",
+    "group": "Original nonempty READ and recursive fuel failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinaryAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_abort"
   }
 ]

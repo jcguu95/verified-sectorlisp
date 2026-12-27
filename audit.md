@@ -7551,3 +7551,39 @@ Original initial representation/protected fields, NIL argument fetch and host/ph
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplicationAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_original_read_nil_collector_zero_abort
   ```
+
+## Original nonempty READ and recursive fuel failure
+
+A genuine nonempty original QUOTE argument now executes Eval22, NIL Evlis17 and alloc12 to form READ’s argument cell. Every original finite READ parser branch and Apply19 return is constructed before actual collect16/frontier-save/copy15 fuel abort. The abort propagates through ordinary Eval22/native21/global11 and an enclosing Evlis17 head, retaining all suspended frames, tail/alloc12, full READ-prefix state/maps/counters/memory and earlier ordered I/O/remaining input. The concrete READ and Evlis-head theorems have no child IH or future failed-run premise. These proofs were aided by Muse Spark and Codex.
+
+Initial source fetch/liveness, representation/protected fields and host/physical capacities remain explicit. Same-binary initialized reachability, full all18 mutual induction, metadata/PRINT correspondence and other arbitrary failure/import paths remain open. No whole-interpreter checkbox is closed.
+
+- **paired_precise_evlis_single_quote** — Construct complete actual Evlis17 with original QUOTE head, NIL tail and alloc12: full paired value-list heap/map/raw state/counters/I/O, exact four ticks and no child IH. Original source liveness, initial representation and allocation capacity remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseQuotedReadAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_single_quote
+  ```
+
+- **paired_precise_original_read_quote_collector_zero_abort** — Construct a real nonempty quoted argument list before all original finite READ31 parser branches and Apply19 return, then actual application20/collect16 frontier-save/copy15 zero-fuel abort. No child IH or future failed run. Full returned heap/names/maps/counters/memory/earlier I/O/remaining input and terminal continuation are retained; initial source/protected-field/host/capacity duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseQuotedReadAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_original_read_quote_collector_zero_abort
+  ```
+
+- **paired_precise_ordinary_collector_zero_abort** — Construct actual outer Eval22 tick/current node fetch/native21/global11 increment around SAME precise Evlis/Apply children and their real application20/collect16/copy15 abort. All outer label/local frames are suspended, no normal return synthesized; full current state/map/counters/I/O/input and no resumption retained. Successful children and initial source/representation duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinaryAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_collector_zero_abort
+  ```
+
+- **paired_precise_eval_original_read_quote_collector_zero_abort** — Derive every actual successful child for original nonempty quoted-argument READ and propagate its real GC fuel abort through complete ordinary Eval22/native21/global11. No child IH or future failed execution; full returned READ heap/names/maps/counters/memory/earlier I/O/input and all suspended frames survive. Original initial representation/liveness/capacity/protected domain remain explicit; initialized reachability is not asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinaryAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_eval_original_read_quote_collector_zero_abort
+  ```
+
+- **paired_precise_evlis_original_read_quote_head_abort** — Construct actual Evlis17 head22 with original nonempty quoted-argument READ, then propagate real application20/collect16/copy15 fuel abort through all parent frames. No child IH/future failed run; full READ-prefix heap/names/map/counters/memory/earlier I/O/input retained. Exact pending tail and alloc12 cannot resume. Initial source/representation/liveness/protected/capacity duties remain explicit; the head does not return normally.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinaryAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_abort
+  ```
