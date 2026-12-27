@@ -126,6 +126,19 @@ These completed results concern finite carried-source execution with explicit ro
 
 - [x] Remove global child liveness, heap ordering and tree representation from raw all18 GC certificates and recursive machine simulations — [RepairedRawCopySourceExecution](../wasm-interpreter-proof/SectorLispWasm/RepairedRawCopySourceExecution.lean), [RepairedRawFiniteCollectorSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawFiniteCollectorSimulation.lean), [RepairedRawEvaluationFiniteCollection](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationFiniteCollection.lean). Exact finite source copy supplies all native15/native16 children, compaction encodings and full raw state; opaque old roots and unvisited dangling fields are admitted. Peak/fuel capacities and exact car-first source copy remain explicit; full source certificate existence, raw PRINT aliases and mixed-GC correspondence remain open.
 
+- [x] Construct actual native16 from arbitrary finite original mixed-order GC,
+  with the same allocation frontier, root identity, tick cost and compacted visited
+  boundary shape — [RepairedRawMixedCollectorSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawMixedCollectorSimulation.lean).
+  [RepairedRawMixedGcBoundary](../wasm-interpreter-proof/SectorLispWasm/RepairedRawMixedGcBoundary.lean)
+  derives finite car-first copying from source destination freshness;
+  [RepairedRawMixedGcPlacement](../wasm-interpreter-proof/SectorLispWasm/RepairedRawMixedGcPlacement.lean)
+  and [RepairedRawMixedGcCompaction](../wasm-interpreter-proof/SectorLispWasm/RepairedRawMixedGcCompaction.lean)
+  preserve exact old opaque identities and placed new nodes, without global child
+  liveness or represented trees. Full actual raw state/I/O are constructed.
+  Stored child layouts may differ; an identity-preserving heap relation and its
+  recursive evaluator transport remain open. The full mixed-GC box stays unchecked.
+  [Verify the boundary entries](../audit.md#wasm-mixed-gc-boundary-and-actual-collector-correspondence).
+
 ## Completed failure-path foundation
 
 - [x] Prove that a real pending abort4 has no Core step or normal host resumption, and that every continuation is empty — [HostFailure](../wasm-interpreter-proof/SectorLispWasm/HostFailure.lean).

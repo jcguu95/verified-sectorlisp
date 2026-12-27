@@ -4438,3 +4438,97 @@ These pinned Lean4.36.0 entries complete certificate construction and actual pro
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceProgram SectorLisp.WasmBridge.RawConcrete.source_program
   ```
+
+## WASM mixed-GC boundary and actual collector correspondence
+
+These pinned Lean4.36.0 entries compare arbitrary finite mixed-order source GC with actual native16 at the allocation/frontier/root/visited-shape boundary. Exact recursive heap identity, older metadata, PRINT aliases and full interpreter correspondence remain open. `autoImplicit=false` and standard-axiom checks are used.
+
+- **visit_unique** — Derive a unique finite visited shape, exact allocation count and root identity for arbitrary mixed-order LogicalGc; construct a finite car-first copy from source destination freshness. Old cells are opaque and need no global liveness or represented tree. Heap equality and recursive identity transport are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcBoundary SectorLisp.WasmBridge.RawGcBoundary.visit_unique
+  ```
+
+- **logical_gc_visit** — Derive a unique finite visited shape, exact allocation count and root identity for arbitrary mixed-order LogicalGc; construct a finite car-first copy from source destination freshness. Old cells are opaque and need no global liveness or represented tree. Heap equality and recursive identity transport are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcBoundary SectorLisp.WasmBridge.RawGcBoundary.logical_gc_visit
+  ```
+
+- **logical_gc_frontier_root_unique** — Derive a unique finite visited shape, exact allocation count and root identity for arbitrary mixed-order LogicalGc; construct a finite car-first copy from source destination freshness. Old cells are opaque and need no global liveness or represented tree. Heap equality and recursive identity transport are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcBoundary SectorLisp.WasmBridge.RawGcBoundary.logical_gc_frontier_root_unique
+  ```
+
+- **copy_from_visit** — Derive a unique finite visited shape, exact allocation count and root identity for arbitrary mixed-order LogicalGc; construct a finite car-first copy from source destination freshness. Old cells are opaque and need no global liveness or represented tree. Heap equality and recursive identity transport are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcBoundary SectorLisp.WasmBridge.RawGcBoundary.copy_from_visit
+  ```
+
+- **mixed_gc_has_finite_car_first** — Derive a unique finite visited shape, exact allocation count and root identity for arbitrary mixed-order LogicalGc; construct a finite car-first copy from source destination freshness. Old cells are opaque and need no global liveness or represented tree. Heap equality and recursive identity transport are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcBoundary SectorLisp.WasmBridge.RawGcBoundary.mixed_gc_has_finite_car_first
+  ```
+
+- **heap_collect_has_finite_car_first** — Derive a unique finite visited shape, exact allocation count and root identity for arbitrary mixed-order LogicalGc; construct a finite car-first copy from source destination freshness. Old cells are opaque and need no global liveness or represented tree. Heap equality and recursive identity transport are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcBoundary SectorLisp.WasmBridge.RawGcBoundary.heap_collect_has_finite_car_first
+  ```
+
+- **logical_gc_heap_frame** — Prove exact mixed-GC allocation-region frames/freshness and placement of the uniquely source-determined visited shape in actual result heaps. Old opaque identities are retained; this is not an identity-preserving heap-bijection theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcPlacement SectorLisp.WasmBridge.RawGcBoundary.logical_gc_heap_frame
+  ```
+
+- **logical_gc_fresh** — Prove exact mixed-GC allocation-region frames/freshness and placement of the uniquely source-determined visited shape in actual result heaps. Old opaque identities are retained; this is not an identity-preserving heap-bijection theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcPlacement SectorLisp.WasmBridge.RawGcBoundary.logical_gc_fresh
+  ```
+
+- **placed_heap_mono** — Prove exact mixed-GC allocation-region frames/freshness and placement of the uniquely source-determined visited shape in actual result heaps. Old opaque identities are retained; this is not an identity-preserving heap-bijection theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcPlacement SectorLisp.WasmBridge.RawGcBoundary.placed_heap_mono
+  ```
+
+- **logical_gc_placed** — Prove exact mixed-GC allocation-region frames/freshness and placement of the uniquely source-determined visited shape in actual result heaps. Old opaque identities are retained; this is not an identity-preserving heap-bijection theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcPlacement SectorLisp.WasmBridge.RawGcBoundary.logical_gc_placed
+  ```
+
+- **logical_gc_same_placed_shape** — Prove exact mixed-GC allocation-region frames/freshness and placement of the uniquely source-determined visited shape in actual result heaps. Old opaque identities are retained; this is not an identity-preserving heap-bijection theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcPlacement SectorLisp.WasmBridge.RawGcBoundary.logical_gc_same_placed_shape
+  ```
+
+- **placed_compact** — Preserve visited boundary shapes through actual compaction, and prove arbitrary mixed-order HeapCollect results agree on final frontier/root identity. Stored child layouts may differ; full recursive heap correspondence remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcCompaction SectorLisp.WasmBridge.RawGcBoundary.placed_compact
+  ```
+
+- **heap_collect_frontier_root_unique** — Preserve visited boundary shapes through actual compaction, and prove arbitrary mixed-order HeapCollect results agree on final frontier/root identity. Stored child layouts may differ; full recursive heap correspondence remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcCompaction SectorLisp.WasmBridge.RawGcBoundary.heap_collect_frontier_root_unique
+  ```
+
+- **heap_collect_same_compacted_shape** — Preserve visited boundary shapes through actual compaction, and prove arbitrary mixed-order HeapCollect results agree on final frontier/root identity. Stored child layouts may differ; full recursive heap correspondence remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedGcCompaction SectorLisp.WasmBridge.RawGcBoundary.heap_collect_same_compacted_shape
+  ```
+
+- **raw_mixed_collect_boundary_simulation** — Construct actual native16 from arbitrary finite original mixed-order source GC cost, initial raw state and entry resource budget. Actual execution retains the same root/frontier/ticks and compacted visited boundary shape, full actual raw state and I/O. Source/actual heap identities may differ; heap bijection and recursive evaluator transport remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedCollectorSimulation SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_boundary_simulation
+  ```
