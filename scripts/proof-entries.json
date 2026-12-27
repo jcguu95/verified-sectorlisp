@@ -12398,5 +12398,65 @@
     "scope": "Actual Eval22 tick/CAR-CDR/native21/dynamic11 and original QUOTE/NIL/alloc12 application20 construct the full raw Apply19PRINT28 output/event fault; full paired/raw prefix/fault state and pending outer callers/collector retained. No child IH/future failure/run; initialized reachability/other guards/mutations/whole Goal open.",
     "group": "Full application and ordinary Eval PRINT host faults",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_host_limit_failure"
+  },
+  {
+    "key": "cell-print-host-apply_print_body_cell_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedApplyPrintCellHostFailure",
+    "declaration": "SectorLisp.WasmBridge.apply_print_body_cell_host_limit_failure",
+    "title": "apply_print_body_cell_host_limit_failure",
+    "scope": "Complete actual PRINT28 body constructs BOTH markers, cell object34/list35/open40/atomic head object34/arbitrary successful name33 prefix and concrete output/event fault, retaining ANY list tail and decoder/return contexts. Initial memory/cell fetch/name/fuel/host capacities/no mutations explicit; no future failure/run.",
+    "group": "Complete cell-first PRINT application and Eval host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintCellHostFailure SectorLisp.WasmBridge.apply_print_body_cell_host_limit_failure"
+  },
+  {
+    "key": "cell-print-host-apply_print_cell_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedApplyPrintCellHostFailure",
+    "declaration": "SectorLisp.WasmBridge.apply_print_cell_host_limit_failure",
+    "title": "apply_print_cell_host_limit_failure",
+    "scope": "Complete actual Apply19 tick/dispatch/both argument fields followed by full cell-first PRINT28 output/event fault. Original initial cell/head fetch and representation derive physical capacities; ANY list tail remains suspended, no child failure/run.",
+    "group": "Complete cell-first PRINT application and Eval host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintCellHostFailure SectorLisp.WasmBridge.apply_print_cell_host_limit_failure"
+  },
+  {
+    "key": "cell-print-host-raw_apply_print_cell_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrintCellHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_print_cell_host_limit_failure",
+    "title": "raw_apply_print_cell_host_limit_failure",
+    "scope": "Current ORIGINAL records derive name bytes/no-NUL/atom/memory capacities and construct the actual raw Apply19PRINT28 cell-first/open40/atomic head/name-prefix output/event fault. BOTH markers/ANY list tail/exact store/earlier I/O retained; initial raw/fetch/fuel/host capacities/no mutations explicit.",
+    "group": "Complete cell-first PRINT application and Eval host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintCellHostFailure SectorLisp.WasmBridge.RepairedReader.raw_apply_print_cell_host_limit_failure"
+  },
+  {
+    "key": "cell-print-host-paired_precise_application_print_cell_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedApplicationPrintCellHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_print_cell_host_limit_failure",
+    "title": "paired_precise_application_print_cell_host_limit_failure",
+    "scope": "SAME precise Evlis prefix then actual raw Apply19PRINT28 cell-first host fault; source cell/head fetch transports through the returned paired heap/map, full raw prefix/fault states and suspended application/collector/PRINT/native callers survive. No second IH/future failure/run.",
+    "group": "Complete cell-first PRINT application and Eval host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintCellHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_print_cell_host_limit_failure"
+  },
+  {
+    "key": "cell-print-host-paired_precise_application_quote_print_cell_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedApplicationPrintCellHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_quote_print_cell_host_limit_failure",
+    "title": "paired_precise_application_quote_print_cell_host_limit_failure",
+    "scope": "Genuine original cell-valued QUOTE/NIL/alloc12 constructs the full application20/cell-first PRINT fault without a child IH/future failure/run. Existing cell preserved across allocation; source liveness/raw/fuel/host capacities/no mutations explicit.",
+    "group": "Complete cell-first PRINT application and Eval host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintCellHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_quote_print_cell_host_limit_failure"
+  },
+  {
+    "key": "cell-print-host-paired_precise_ordinary_quote_print_cell_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOrdinaryPrintCellHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_cell_host_limit_failure",
+    "title": "paired_precise_ordinary_quote_print_cell_host_limit_failure",
+    "scope": "Actual Eval22 tick/CAR-CDR/native21/dynamic11 before original cell-valued QUOTE/NIL/alloc12/application20/raw Apply19PRINT28 cell/open40/atomic head/name-prefix output-event fault. Full paired/raw state/earlier I/O/ANY list tail/pending native and collector contexts retained; no child IH/future failure/run. Other guards/mutations/initializedhost/full Goal remain open.",
+    "group": "Complete cell-first PRINT application and Eval host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintCellHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_cell_host_limit_failure"
   }
 ]

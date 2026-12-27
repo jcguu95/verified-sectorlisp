@@ -8013,3 +8013,45 @@ Initial source fetch/name records, liveness, allocation, raw representation, fue
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_host_limit_failure
   ```
+
+## Complete cell-first PRINT application and Eval host faults
+
+Complete cell-first PRINT28 now constructs both argument markers, cell object34, list35, opening byte40, atomic head object34 and arbitrary successful name33 prefixes before a concrete output/event exception. Apply19 supplies its actual entry tick/dispatch/both argument fields; current ORIGINAL records derive the raw name-memory duties. Full application20 and ordinary Eval22 construct original cell-valued QUOTE/NIL/alloc12 prefixes before that entire failure path, preserving the existing cell through allocation and transporting its actual fields through paired heaps/maps. Exact raw prefix/fault states, earlier I/O, ANY unexecuted list tail and all native/collector/PRINT contexts survive. No child IH, future failure/run or normal return is supplied in the original QUOTE and Eval22 theorems. These proofs were aided by Muse Spark and Codex.
+
+Initial original cell/head fetch, source liveness/allocation, raw representation, fuel/host capacities and no-mutation duties remain explicit. These are cell-first PRINT paths with an atomic head failure; success of arbitrary list heads followed by tail faults, other guards/import/GC/mutations, initialized host/signed counts and original typed all18/aliases/metadata/mixed-GC/success remain open. The original initialized alias counterexample is preserved; no whole-interpreter checkbox is closed.
+
+- **apply_print_body_cell_host_limit_failure** — Complete actual PRINT28 body constructs BOTH markers, cell object34/list35/open40/atomic head object34/arbitrary successful name33 prefix and concrete output/event fault, retaining ANY list tail and decoder/return contexts. Initial memory/cell fetch/name/fuel/host capacities/no mutations explicit; no future failure/run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintCellHostFailure SectorLisp.WasmBridge.apply_print_body_cell_host_limit_failure
+  ```
+
+- **apply_print_cell_host_limit_failure** — Complete actual Apply19 tick/dispatch/both argument fields followed by full cell-first PRINT28 output/event fault. Original initial cell/head fetch and representation derive physical capacities; ANY list tail remains suspended, no child failure/run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintCellHostFailure SectorLisp.WasmBridge.apply_print_cell_host_limit_failure
+  ```
+
+- **raw_apply_print_cell_host_limit_failure** — Current ORIGINAL records derive name bytes/no-NUL/atom/memory capacities and construct the actual raw Apply19PRINT28 cell-first/open40/atomic head/name-prefix output/event fault. BOTH markers/ANY list tail/exact store/earlier I/O retained; initial raw/fetch/fuel/host capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintCellHostFailure SectorLisp.WasmBridge.RepairedReader.raw_apply_print_cell_host_limit_failure
+  ```
+
+- **paired_precise_application_print_cell_host_limit_failure** — SAME precise Evlis prefix then actual raw Apply19PRINT28 cell-first host fault; source cell/head fetch transports through the returned paired heap/map, full raw prefix/fault states and suspended application/collector/PRINT/native callers survive. No second IH/future failure/run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintCellHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_print_cell_host_limit_failure
+  ```
+
+- **paired_precise_application_quote_print_cell_host_limit_failure** — Genuine original cell-valued QUOTE/NIL/alloc12 constructs the full application20/cell-first PRINT fault without a child IH/future failure/run. Existing cell preserved across allocation; source liveness/raw/fuel/host capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintCellHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_quote_print_cell_host_limit_failure
+  ```
+
+- **paired_precise_ordinary_quote_print_cell_host_limit_failure** — Actual Eval22 tick/CAR-CDR/native21/dynamic11 before original cell-valued QUOTE/NIL/alloc12/application20/raw Apply19PRINT28 cell/open40/atomic head/name-prefix output-event fault. Full paired/raw state/earlier I/O/ANY list tail/pending native and collector contexts retained; no child IH/future failure/run. Other guards/mutations/initializedhost/full Goal remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintCellHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_cell_host_limit_failure
+  ```
