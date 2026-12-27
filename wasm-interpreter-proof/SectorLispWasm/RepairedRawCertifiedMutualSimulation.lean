@@ -1,4 +1,4 @@
-import SectorLispWasm.RepairedRawEvaluationUnorderedCollection
+import SectorLispWasm.RepairedRawEvaluationFiniteCollection
 import SectorLispWasm.RepairedRawUniformPrimitives
 import SectorLispWasm.RepairedRawEvaluationEvconCases
 import SectorLispWasm.RepairedRawNamedPrimitiveSource
@@ -57,14 +57,12 @@ theorem raw_record_certified_eval_simulation (env : CurrentEvaluatorRuntime) (bo
       events childCost ceiling found ih
   · intro firstCost gcCost secondCost st st1 st2 address function arguments environment values result firstEvents secondEvents
       heap next root before middle after found notQuote notCond firstSource secondSource gcSource compatibility resources firstIH secondIH
-    obtain ⟨v,represented,capacity⟩:=compatibility.copy
-    simpa only [Nat.add_assoc] using raw_evaluation_ordinary_pointer_bounds env.toEvaluatorRuntime bounds b
+    simpa only [Nat.add_assoc] using raw_evaluation_ordinary_finite_collected env.toEvaluatorRuntime bounds b
       profile maximum collectorAddress collectorBinding collectorClosure before middle after st st1 st2
       function arguments environment values result root heap next firstEvents secondEvents firstCost secondCost gcCost ceiling
       (raw_record_named_evlis_source_trace (raw_record_certified_evlis_cost_erases firstSource))
       (raw_record_named_apply_source_trace (raw_record_certified_apply_cost_erases secondSource))
-      compatibility.collected gcSource compatibility.children compatibility.markBound v represented capacity
-      resources.heap firstIH secondIH address found notQuote notCond
+      gcSource compatibility resources.heap firstIH secondIH address found notQuote notCond
   · intro st environment names resources
     exact raw_uniform_evlis_nil env.toEvaluatorRuntime bounds b names st environment ceiling
   · intro firstCost secondCost st st1 st2 arguments expression savedTail environment value values ev1 ev2 before middle after
@@ -145,14 +143,12 @@ theorem raw_record_certified_evlis_simulation (env : CurrentEvaluatorRuntime) (b
       events childCost ceiling found ih
   · intro firstCost gcCost secondCost st st1 st2 address function arguments environment values result firstEvents secondEvents
       heap next root before middle after found notQuote notCond firstSource secondSource gcSource compatibility resources firstIH secondIH
-    obtain ⟨v,represented,capacity⟩:=compatibility.copy
-    simpa only [Nat.add_assoc] using raw_evaluation_ordinary_pointer_bounds env.toEvaluatorRuntime bounds b
+    simpa only [Nat.add_assoc] using raw_evaluation_ordinary_finite_collected env.toEvaluatorRuntime bounds b
       profile maximum collectorAddress collectorBinding collectorClosure before middle after st st1 st2
       function arguments environment values result root heap next firstEvents secondEvents firstCost secondCost gcCost ceiling
       (raw_record_named_evlis_source_trace (raw_record_certified_evlis_cost_erases firstSource))
       (raw_record_named_apply_source_trace (raw_record_certified_apply_cost_erases secondSource))
-      compatibility.collected gcSource compatibility.children compatibility.markBound v represented capacity
-      resources.heap firstIH secondIH address found notQuote notCond
+      gcSource compatibility resources.heap firstIH secondIH address found notQuote notCond
   · intro st environment names resources
     exact raw_uniform_evlis_nil env.toEvaluatorRuntime bounds b names st environment ceiling
   · intro firstCost secondCost st st1 st2 arguments expression savedTail environment value values ev1 ev2 before middle after
@@ -233,14 +229,12 @@ theorem raw_record_certified_evcon_simulation (env : CurrentEvaluatorRuntime) (b
       events childCost ceiling found ih
   · intro firstCost gcCost secondCost st st1 st2 address function arguments environment values result firstEvents secondEvents
       heap next root before middle after found notQuote notCond firstSource secondSource gcSource compatibility resources firstIH secondIH
-    obtain ⟨v,represented,capacity⟩:=compatibility.copy
-    simpa only [Nat.add_assoc] using raw_evaluation_ordinary_pointer_bounds env.toEvaluatorRuntime bounds b
+    simpa only [Nat.add_assoc] using raw_evaluation_ordinary_finite_collected env.toEvaluatorRuntime bounds b
       profile maximum collectorAddress collectorBinding collectorClosure before middle after st st1 st2
       function arguments environment values result root heap next firstEvents secondEvents firstCost secondCost gcCost ceiling
       (raw_record_named_evlis_source_trace (raw_record_certified_evlis_cost_erases firstSource))
       (raw_record_named_apply_source_trace (raw_record_certified_apply_cost_erases secondSource))
-      compatibility.collected gcSource compatibility.children compatibility.markBound v represented capacity
-      resources.heap firstIH secondIH address found notQuote notCond
+      gcSource compatibility resources.heap firstIH secondIH address found notQuote notCond
   · intro st environment names resources
     exact raw_uniform_evlis_nil env.toEvaluatorRuntime bounds b names st environment ceiling
   · intro firstCost secondCost st st1 st2 arguments expression savedTail environment value values ev1 ev2 before middle after
@@ -321,14 +315,12 @@ theorem raw_record_certified_apply_simulation (env : CurrentEvaluatorRuntime) (b
       events childCost ceiling found ih
   · intro firstCost gcCost secondCost st st1 st2 address function arguments environment values result firstEvents secondEvents
       heap next root before middle after found notQuote notCond firstSource secondSource gcSource compatibility resources firstIH secondIH
-    obtain ⟨v,represented,capacity⟩:=compatibility.copy
-    simpa only [Nat.add_assoc] using raw_evaluation_ordinary_pointer_bounds env.toEvaluatorRuntime bounds b
+    simpa only [Nat.add_assoc] using raw_evaluation_ordinary_finite_collected env.toEvaluatorRuntime bounds b
       profile maximum collectorAddress collectorBinding collectorClosure before middle after st st1 st2
       function arguments environment values result root heap next firstEvents secondEvents firstCost secondCost gcCost ceiling
       (raw_record_named_evlis_source_trace (raw_record_certified_evlis_cost_erases firstSource))
       (raw_record_named_apply_source_trace (raw_record_certified_apply_cost_erases secondSource))
-      compatibility.collected gcSource compatibility.children compatibility.markBound v represented capacity
-      resources.heap firstIH secondIH address found notQuote notCond
+      gcSource compatibility resources.heap firstIH secondIH address found notQuote notCond
   · intro st environment names resources
     exact raw_uniform_evlis_nil env.toEvaluatorRuntime bounds b names st environment ceiling
   · intro firstCost secondCost st st1 st2 arguments expression savedTail environment value values ev1 ev2 before middle after

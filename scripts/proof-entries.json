@@ -6308,5 +6308,135 @@
     "title": "raw_evaluation_ordinary_pointer_bounds",
     "scope": "Construct ordinary Eval22/dynamic21 and the full application/collector with finite child-pointer bounds. This weaker GC contract is used in all four raw certified mutual simulations.",
     "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_copy_source_ticks",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCopySourceBounds",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_copy_source_ticks",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCopySourceBounds SectorLisp.WasmBridge.RepairedReader.raw_copy_source_ticks",
+    "title": "raw_copy_source_ticks",
+    "scope": "Derive exact tick cost and monotone allocation frontier from finite executable source copy without tree representation or global child-pointer bounds.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_logical_gc_root_valid",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCopySourceBounds",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_logical_gc_root_valid",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCopySourceBounds SectorLisp.WasmBridge.RepairedReader.raw_logical_gc_root_valid",
+    "title": "raw_logical_gc_root_valid",
+    "scope": "Bound the result root of finite logical GC from entry encoding and mark order, without whole-heap liveness or tree representation.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_copy_source_root_valid",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCopySourceBounds",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_copy_source_root_valid",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCopySourceBounds SectorLisp.WasmBridge.RepairedReader.raw_copy_source_root_valid",
+    "title": "raw_copy_source_root_valid",
+    "scope": "Derive the executable source result root bound, admitting opaque stopped old pointers.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_copy_source_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCopySourceExecution",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_copy_source_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCopySourceExecution SectorLisp.WasmBridge.RepairedReader.raw_copy_source_correct",
+    "title": "raw_copy_source_correct",
+    "scope": "Construct full native15 directly from finite executable source copy, stored source-cell domains and field encodings. Global child liveness, heap ordering and tree representation are unnecessary.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_collect_body_source_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCollectorSourceExecution",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_collect_body_source_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorSourceExecution SectorLisp.WasmBridge.RepairedReader.raw_collect_body_source_correct",
+    "title": "raw_collect_body_source_correct",
+    "scope": "Construct the full collector body, actual copier children and compaction from finite executable source copy and exact peak/fuel capacities.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_collect_source_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCollectorSourceExecution",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_collect_source_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorSourceExecution SectorLisp.WasmBridge.RepairedReader.raw_collect_source_correct",
+    "title": "raw_collect_source_correct",
+    "scope": "Construct complete native16 and original caller return from finite executable source copy, without tree representation or global child liveness.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_logical_gc_encodings",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCollectorEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_logical_gc_encodings",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorEncoding SectorLisp.WasmBridge.RepairedReader.raw_logical_gc_encodings",
+    "title": "raw_logical_gc_encodings",
+    "scope": "Preserve all field/root encodings through finite logical collection, including both original recursive orders, without global liveness or tree representation. This is a source encoding lemma, not mixed-order machine correspondence.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_renumber_encoded",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCollectorEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_renumber_encoded",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorEncoding SectorLisp.WasmBridge.RepairedReader.raw_renumber_encoded",
+    "title": "raw_renumber_encoded",
+    "scope": "Preserve arbitrary encodable fields when mark≤base; renumbering never increases a cell index.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_compact_heap_encodings",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCollectorEncoding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_compact_heap_encodings",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorEncoding SectorLisp.WasmBridge.RepairedReader.raw_compact_heap_encodings",
+    "title": "raw_compact_heap_encodings",
+    "scope": "Preserve exact old and compacted field encodings without old-region child liveness or global heap ordering.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterFiniteCollector",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFiniteCollectorSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterFiniteCollector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFiniteCollectorSimulation SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterFiniteCollector",
+    "title": "RawRecordEvaluationState.afterFiniteCollector",
+    "scope": "Derive all post-collection encodings and restore full raw evaluator state from the initial actual memory and finite source copy; opaque old roots and unvisited dangling fields are admitted.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_finite_collect_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawFiniteCollectorSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_finite_collect_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFiniteCollectorSimulation SectorLisp.WasmBridge.RepairedReader.raw_finite_collect_simulation",
+    "title": "raw_finite_collect_simulation",
+    "scope": "Construct actual native16 and its full raw evaluator state directly from finite executable source copy and exact peak/fuel duties. No global child liveness, heap ordering, represented tree or future machine memory is assumed.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_finite_collected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationFiniteCollection",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_finite_collected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationFiniteCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_finite_collected",
+    "title": "raw_evaluation_application_finite_collected",
+    "scope": "Construct complete application20, finite actual GC and original caller return from two uniform Evlis/Apply hypotheses and the exact finite source copy certificate.",
+    "group": "WASM raw finite-copy collector and recursive integration"
+  },
+  {
+    "key": "raw-finite-copy-SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_finite_collected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationFiniteCollection",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_finite_collected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationFiniteCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_finite_collected",
+    "title": "raw_evaluation_ordinary_finite_collected",
+    "scope": "Compose ordinary Eval22/dynamic21 with the finite actual application/GC proof. This contract discharges the application branch in all four raw mutual simulations.",
+    "group": "WASM raw finite-copy collector and recursive integration"
   }
 ]

@@ -6,15 +6,17 @@ namespace SectorLisp.WasmBridge
 open RepairedReader
 open SlispCompiler.Wasm
 
-/-- Source car-first collection with finite child-pointer bounds. Global heap
-    ordering is not required; unreachable forward edges and cycles are admitted.
-    Representation is required only for the root used by the finite copier proof. -/
+/-- Exact finite executable car-first source collection. Opaque old roots and
+    unvisited dangling fields require no global liveness or tree representation.
+    The copied peak capacity and mark/frontier order remain source duties. -/
 structure RawSourceGcCompatibility (ceiling : EvaluationCeiling) (mark : Nat)
     (st : AssemblyLisp.EvalState) (result : Ptr) (heap : Heap) (next : Nat) (root : Ptr) : Prop where
-  collected : AssemblyLisp.CarFirstHeapCollect mark st.data.heap st.data.next result heap next root
-  children : HeapPointerBounds st.data.heap st.data.next
   markBound : mark≤st.data.next
-  copy : ∃ v : Value, Represents st.data.heap result v ∧ st.data.next+(next-mark)≤ceiling.heap
+  copy : ∃ sourceFuel : Nat, ∃ r : CopyResult,
+    copy st.data.heap mark sourceFuel st.data.heap st.data.next result=some r ∧
+    heap=C.compactHeap r.heap mark st.data.next (r.next-st.data.next) ∧
+    next=mark+(r.next-st.data.next) ∧ root=mapPtr (C.renumber mark st.data.next) r.root ∧
+    r.next≤ceiling.heap
 
 /- All18 corrected source constructors with explicit finite source resources,
 encoding and GC certificates. No machine or child-run premise is added.

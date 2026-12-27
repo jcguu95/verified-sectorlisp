@@ -4118,7 +4118,7 @@ These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. The 
 
 ## WASM raw collection without global heap ordering
 
-These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. Raw all18 certificates now require finite heap child-pointer bounds instead of global heap ordering. Unreachable forward edges and cycles are admitted. Source car-first identity, a finite representation of the copied root and peak capacity remain explicit; arbitrary dangling fields and mixed-GC correspondence remain open.
+These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. The bounded-pointer collector lemmas require finite heap child-pointer bounds instead of global heap ordering. Unreachable forward edges and cycles are admitted. Source car-first identity, a finite representation of the copied root and peak capacity remain explicit; arbitrary dangling fields and mixed-GC correspondence remain open.
 
 - **raw_collect_source_pointer_bounds_simulation** — Construct actual native16 using finite child-pointer bounds and exact source peak capacity. Global heap ordering is unnecessary; unreachable forward edges and cycles are admitted. Root representation and source car-first identity remain explicit.
 
@@ -4136,4 +4136,87 @@ These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. Raw 
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationUnorderedCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_pointer_bounds
+  ```
+
+
+## WASM raw finite-copy collector and recursive integration
+
+These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. The raw all18 GC certificate now supplies an exact finite executable source copy and peak capacity, with no whole-heap child liveness, heap ordering or represented tree. Actual native15/native16, compaction, full raw state and recursive caller returns are constructed. Opaque old roots and unvisited dangling fields are admitted. Full intended source-certificate existence, raw PRINT aliases, arbitrary older metadata/mixed-GC correspondence and complete success/failure correctness remain open.
+
+- **raw_copy_source_ticks** — Derive exact tick cost and monotone allocation frontier from finite executable source copy without tree representation or global child-pointer bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCopySourceBounds SectorLisp.WasmBridge.RepairedReader.raw_copy_source_ticks
+  ```
+
+- **raw_logical_gc_root_valid** — Bound the result root of finite logical GC from entry encoding and mark order, without whole-heap liveness or tree representation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCopySourceBounds SectorLisp.WasmBridge.RepairedReader.raw_logical_gc_root_valid
+  ```
+
+- **raw_copy_source_root_valid** — Derive the executable source result root bound, admitting opaque stopped old pointers.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCopySourceBounds SectorLisp.WasmBridge.RepairedReader.raw_copy_source_root_valid
+  ```
+
+- **raw_copy_source_correct** — Construct full native15 directly from finite executable source copy, stored source-cell domains and field encodings. Global child liveness, heap ordering and tree representation are unnecessary.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCopySourceExecution SectorLisp.WasmBridge.RepairedReader.raw_copy_source_correct
+  ```
+
+- **raw_collect_body_source_correct** — Construct the full collector body, actual copier children and compaction from finite executable source copy and exact peak/fuel capacities.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorSourceExecution SectorLisp.WasmBridge.RepairedReader.raw_collect_body_source_correct
+  ```
+
+- **raw_collect_source_correct** — Construct complete native16 and original caller return from finite executable source copy, without tree representation or global child liveness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorSourceExecution SectorLisp.WasmBridge.RepairedReader.raw_collect_source_correct
+  ```
+
+- **raw_logical_gc_encodings** — Preserve all field/root encodings through finite logical collection, including both original recursive orders, without global liveness or tree representation. This is a source encoding lemma, not mixed-order machine correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorEncoding SectorLisp.WasmBridge.RepairedReader.raw_logical_gc_encodings
+  ```
+
+- **raw_renumber_encoded** — Preserve arbitrary encodable fields when mark≤base; renumbering never increases a cell index.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorEncoding SectorLisp.WasmBridge.RepairedReader.raw_renumber_encoded
+  ```
+
+- **raw_compact_heap_encodings** — Preserve exact old and compacted field encodings without old-region child liveness or global heap ordering.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorEncoding SectorLisp.WasmBridge.RepairedReader.raw_compact_heap_encodings
+  ```
+
+- **RawRecordEvaluationState.afterFiniteCollector** — Derive all post-collection encodings and restore full raw evaluator state from the initial actual memory and finite source copy; opaque old roots and unvisited dangling fields are admitted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFiniteCollectorSimulation SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterFiniteCollector
+  ```
+
+- **raw_finite_collect_simulation** — Construct actual native16 and its full raw evaluator state directly from finite executable source copy and exact peak/fuel duties. No global child liveness, heap ordering, represented tree or future machine memory is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawFiniteCollectorSimulation SectorLisp.WasmBridge.RepairedReader.raw_finite_collect_simulation
+  ```
+
+- **raw_evaluation_application_finite_collected** — Construct complete application20, finite actual GC and original caller return from two uniform Evlis/Apply hypotheses and the exact finite source copy certificate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationFiniteCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_finite_collected
+  ```
+
+- **raw_evaluation_ordinary_finite_collected** — Compose ordinary Eval22/dynamic21 with the finite actual application/GC proof. This contract discharges the application branch in all four raw mutual simulations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationFiniteCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_finite_collected
   ```
