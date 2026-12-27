@@ -544,3 +544,6 @@ import SectorLispWasm.RepairedRawGcAllocationContinuation
 
 import SectorLispWasm.RepairedRawGcOutsideFetch
 import SectorLispWasm.RepairedRawGcWordContinuation
+
+import SectorLispWasm.RepairedPrintAliasContext
+import SectorLispWasm.RepairedPrintAliasObservedShell

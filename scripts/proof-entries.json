@@ -8298,5 +8298,75 @@
     "title": "raw_read_application_collect_then_eq_words",
     "scope": "Original finite READ and all18 named application children derive order and prefix closure, while actual GC-entry record bytes and numeric selected-load bounds derive typed atomic duties. Construct complete actual native16/drop/EQ with the actual Apply result, parent frontier, final names and exact returned store/memory/world, typed EQ, closure, ticks, growth and host effects. Retain either mixed-GC outcome and outside dangling cells. No global or selected old-pointer premise, child frame or future machine run occurs. GC-entry runtime/resources/binding and numeric selected-load bounds remain explicit; universal bounds, initialization, original metadata/PRINT alias correspondence and the full recursive/host theorem remain open.",
     "group": "WASM outside-interval raw words and actual collector continuation"
+  },
+  {
+    "key": "initialized-print-alias-eq_print_alias_sources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasContext",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasContext.eq_print_alias_sources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.eq_print_alias_sources",
+    "title": "eq_print_alias_sources",
+    "scope": "The actual initialized EQ symbol47, spelling EQ, nonempty arguments and source frontier above9088 admit both atom3584 and cell9088 in the same ORIGINAL finite PrintBuiltinCost execution: same final state, two ordered events and exact cost4. This is a primitive source witness, not initialized reachability.",
+    "group": "WASM initialized PRINT alias source context"
+  },
+  {
+    "key": "initialized-print-alias-collect_kept_stopped",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasContext",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasContext.collect_kept_stopped",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.collect_kept_stopped",
+    "title": "collect_kept_stopped",
+    "scope": "From original Lisp.Keeps, fresh original heap and an old returned pointer, construct ORIGINAL HeapCollectCost with exact restored heap/frontier/pointer and cost1. No future collector run is a premise.",
+    "group": "WASM initialized PRINT alias source context"
+  },
+  {
+    "key": "initialized-print-alias-original_atom_print_alias",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasContext",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias",
+    "title": "original_atom_print_alias",
+    "scope": "Construct ORIGINAL NamedEvalCost for the nine-cell ATOM/PRINT/QUOTE shell, with source frontier above9088, actual EQ spelling and printer metadata. PRINT chooses cell9088 and outer ATOM returns NIL with cost20 and two events. The payload and other heap cells are unrestricted; concrete source READ is not proved.",
+    "group": "WASM initialized PRINT alias source context"
+  },
+  {
+    "key": "initialized-print-alias-original_atom_print_alias_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasContext",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias_erases",
+    "title": "original_atom_print_alias_erases",
+    "scope": "Erase the constructed named context to the unchanged ORIGINAL AssemblyLisp.Eval, preserving its NIL result, exact cost20 witness and two events. Nine shell cells, fresh heap, frontier, EQ spelling and printer metadata remain explicit; no source READ or actual whole-program machine proof is claimed.",
+    "group": "WASM initialized PRINT alias source context"
+  },
+  {
+    "key": "initialized-print-alias-observed_shell",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasObservedShell",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasContext.observed_shell",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_shell",
+    "title": "observed_shell",
+    "scope": "The adapter overlay of exactly nine observed native READ cells at frontier10007 satisfies the context shell with payload cell10001 for any background heap. This proves the adapter shape, not source READ of concrete input.",
+    "group": "WASM initialized PRINT alias source context"
+  },
+  {
+    "key": "initialized-print-alias-observed_eq_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasObservedShell",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasContext.observed_eq_spelling",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_eq_spelling",
+    "title": "observed_eq_spelling",
+    "scope": "The original initialized name records plus the actually interned A record at478 give EQ spelling at symbol47. No heap assumption or oracle is required.",
+    "group": "WASM initialized PRINT alias source context"
+  },
+  {
+    "key": "initialized-print-alias-observed_original_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasObservedShell",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasContext.observed_original_nil",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_original_nil",
+    "title": "observed_original_nil",
+    "scope": "For any background heap, the exact observed nine-cell shell and original initialized records admit ORIGINAL AssemblyLisp.Eval returning NIL through the noncanonical PRINT choice, with a named cost20 witness and two events, using existing carriedMetadata. Actual native execution separately returns T. Concrete original source READ and formal actual whole-program machine execution remain unproved.",
+    "group": "WASM initialized PRINT alias source context"
   }
 ]

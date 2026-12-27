@@ -5378,3 +5378,49 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcWordContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq_words
   ```
+
+## Initialized PRINT alias source context
+
+The original shipped module executes a concrete initialized input with frontier10007, below its untouched default limits. The original source witness below starts at the observed READ shell. These are separate evidence: concrete original source READ and formal whole-program machine correspondence remain open. See [the reproducible experiment and scope](docs/wasm-initialized-print-alias.md).
+
+- **eq_print_alias_sources** — The actual initialized EQ symbol47, spelling EQ, nonempty arguments and source frontier above9088 admit both atom3584 and cell9088 in the same ORIGINAL finite PrintBuiltinCost execution: same final state, two ordered events and exact cost4. This is a primitive source witness, not initialized reachability.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.eq_print_alias_sources
+  ```
+
+- **collect_kept_stopped** — From original Lisp.Keeps, fresh original heap and an old returned pointer, construct ORIGINAL HeapCollectCost with exact restored heap/frontier/pointer and cost1. No future collector run is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.collect_kept_stopped
+  ```
+
+- **original_atom_print_alias** — Construct ORIGINAL NamedEvalCost for the nine-cell ATOM/PRINT/QUOTE shell, with source frontier above9088, actual EQ spelling and printer metadata. PRINT chooses cell9088 and outer ATOM returns NIL with cost20 and two events. The payload and other heap cells are unrestricted; concrete source READ is not proved.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias
+  ```
+
+- **original_atom_print_alias_erases** — Erase the constructed named context to the unchanged ORIGINAL AssemblyLisp.Eval, preserving its NIL result, exact cost20 witness and two events. Nine shell cells, fresh heap, frontier, EQ spelling and printer metadata remain explicit; no source READ or actual whole-program machine proof is claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias_erases
+  ```
+
+- **observed_shell** — The adapter overlay of exactly nine observed native READ cells at frontier10007 satisfies the context shell with payload cell10001 for any background heap. This proves the adapter shape, not source READ of concrete input.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_shell
+  ```
+
+- **observed_eq_spelling** — The original initialized name records plus the actually interned A record at478 give EQ spelling at symbol47. No heap assumption or oracle is required.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_eq_spelling
+  ```
+
+- **observed_original_nil** — For any background heap, the exact observed nine-cell shell and original initialized records admit ORIGINAL AssemblyLisp.Eval returning NIL through the noncanonical PRINT choice, with a named cost20 witness and two events, using existing carriedMetadata. Actual native execution separately returns T. Concrete original source READ and formal actual whole-program machine execution remain unproved.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_original_nil
+  ```
