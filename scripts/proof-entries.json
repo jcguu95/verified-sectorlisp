@@ -12288,5 +12288,45 @@
     "scope": "Complete cell object34\u2192list35\u2192atomic object34\u2192recursive name33 executes both outer ticks/field reads/marker/name prefix before output/event exception. ANY list tail and all unexecuted contexts retained; initial heap/memory/capacities/no mutations explicit. Full Apply/PRINT/GC/initialized host still open.",
     "group": "Recursive PRINT output and event failure execution",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellHostFailure SectorLisp.WasmBridge.object_cell_atom_head_host_limit_failure"
+  },
+  {
+    "key": "apply-print-host-apply_print_arguments_host_prefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedApplyPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.apply_print_arguments_host_prefix",
+    "title": "apply_print_arguments_host_prefix",
+    "scope": "Exact actual NIL/CR and non-NIL marker/object34 prefix retains selected frame and register/host-world value, without executing the object. Initial locals/encoding/marker capacities/no mutations explicit.",
+    "group": "Complete raw Apply19 PRINT28 host limit failures",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintHostFailure SectorLisp.WasmBridge.apply_print_arguments_host_prefix"
+  },
+  {
+    "key": "apply-print-host-apply_print_body_atom_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedApplyPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.apply_print_body_atom_host_limit_failure",
+    "title": "apply_print_body_atom_host_limit_failure",
+    "scope": "Complete PRINT28 body constructs hit17/register packing/BOTH markers/atomobject34/arbitrary successful name33 prefix and concrete output/event exception, retaining decoder/return contexts and exact store/I/O. Initial runtime/name/memory/capacity/no mutations explicit; no child failure/run.",
+    "group": "Complete raw Apply19 PRINT28 host limit failures",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintHostFailure SectorLisp.WasmBridge.apply_print_body_atom_host_limit_failure"
+  },
+  {
+    "key": "apply-print-host-apply_print_atom_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedApplyPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.apply_print_atom_host_limit_failure",
+    "title": "apply_print_atom_host_limit_failure",
+    "scope": "Complete actual Apply19 tick/dispatch/both field reads and PRINT28 BOTH marker cases reach arbitrary name-prefix output/event failure with exact store/earlier I/O/full suspended native contexts. Initial state/heap fetch/name/memory/capacities/no mutations explicit; no supplied child failure/future run or synthetic return.",
+    "group": "Complete raw Apply19 PRINT28 host limit failures",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintHostFailure SectorLisp.WasmBridge.apply_print_atom_host_limit_failure"
+  },
+  {
+    "key": "apply-print-host-raw_apply_print_atom_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_print_atom_host_limit_failure",
+    "title": "raw_apply_print_atom_host_limit_failure",
+    "scope": "Current ORIGINAL records derive name bytes/non-NUL/atom/memory capacities and construct complete actual raw-record Apply19PRINT28 with BOTH markers, arbitrary successful name-prefix output/event exception, exact store/ticks/earlier I/O/suspended callers. Initial raw state/fuel/host capacities/no mutations explicit; no name memory oracle, child failure/run. Other mutation/GC/failures/initialized host/full Goal stay open.",
+    "group": "Complete raw Apply19 PRINT28 host limit failures",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintHostFailure SectorLisp.WasmBridge.RepairedReader.raw_apply_print_atom_host_limit_failure"
   }
 ]

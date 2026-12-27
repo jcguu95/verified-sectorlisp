@@ -693,3 +693,5 @@ import SectorLispWasm.NameRecursiveHostFailure
 import SectorLispWasm.ObjectRecursiveHostFailure
 import SectorLispWasm.ListRecursiveHostFailure
 import SectorLispWasm.ObjectCellHostFailure
+import SectorLispWasm.RepairedApplyPrintHostFailure
+import SectorLispWasm.RepairedRawPrintHostFailure

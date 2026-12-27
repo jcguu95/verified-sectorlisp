@@ -7935,3 +7935,33 @@ Initial name/heap/memory/fuel/capacity and no-mutation duties remain explicit. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ObjectCellHostFailure SectorLisp.WasmBridge.object_cell_atom_head_host_limit_failure
   ```
+
+## Complete raw Apply19 PRINT28 host limit failures
+
+Complete actual Apply19/PRINT28 now constructs its tick, every dispatch check, both first-argument field calls, hit17, register packing, both NIL/CR and non-NIL marker paths, atom object34 and every successful name33 prefix before a concrete output/event exception. Exact tick store, earlier bytes/events and suspended Apply/PRINT/object/name/decoder/return contexts remain. The raw-record theorem derives name bytes/non-NUL/atom/memory capacities from current ORIGINAL records. No name-memory oracle, child failure, future run or synthetic normal return is supplied. These proofs were aided by Muse Spark and Codex.
+
+Initial raw representation/heap fetch/fuel/host capacities and no-mutation duties remain explicit. This establishes complete actual raw Apply19/PRINT28 for these atomic-prefix output/event failures. Arbitrary other recursive Eval/list-tail/GC/mutation failures, initialized reachability/admitted host/signed counts, original typed aliases/all18/metadata/mixed-GC/success remain open; no whole-interpreter checkbox is closed.
+
+- **apply_print_arguments_host_prefix** — Exact actual NIL/CR and non-NIL marker/object34 prefix retains selected frame and register/host-world value, without executing the object. Initial locals/encoding/marker capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintHostFailure SectorLisp.WasmBridge.apply_print_arguments_host_prefix
+  ```
+
+- **apply_print_body_atom_host_limit_failure** — Complete PRINT28 body constructs hit17/register packing/BOTH markers/atomobject34/arbitrary successful name33 prefix and concrete output/event exception, retaining decoder/return contexts and exact store/I/O. Initial runtime/name/memory/capacity/no mutations explicit; no child failure/run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintHostFailure SectorLisp.WasmBridge.apply_print_body_atom_host_limit_failure
+  ```
+
+- **apply_print_atom_host_limit_failure** — Complete actual Apply19 tick/dispatch/both field reads and PRINT28 BOTH marker cases reach arbitrary name-prefix output/event failure with exact store/earlier I/O/full suspended native contexts. Initial state/heap fetch/name/memory/capacities/no mutations explicit; no supplied child failure/future run or synthetic return.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedApplyPrintHostFailure SectorLisp.WasmBridge.apply_print_atom_host_limit_failure
+  ```
+
+- **raw_apply_print_atom_host_limit_failure** — Current ORIGINAL records derive name bytes/non-NUL/atom/memory capacities and construct complete actual raw-record Apply19PRINT28 with BOTH markers, arbitrary successful name-prefix output/event exception, exact store/ticks/earlier I/O/suspended callers. Initial raw state/fuel/host capacities/no mutations explicit; no name memory oracle, child failure/run. Other mutation/GC/failures/initialized host/full Goal stay open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintHostFailure SectorLisp.WasmBridge.RepairedReader.raw_apply_print_atom_host_limit_failure
+  ```
