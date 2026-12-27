@@ -7521,3 +7521,33 @@ The final all18 mutual induction has not yet discharged every child hypothesis. 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCollectorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.collect_zero_abort
   ```
+
+## Original READ before actual collector failure
+
+An actual application20 prefix now returns its original READ result before collect16 saves the frontier and copy15 reaches the zero-fuel tick abort4. The NIL-Evlis specialization constructs both successful children without a child IH, including every original finite READ parser branch. Full returned heap/names/maps/raw counters/memory, remaining input and earlier ordered I/O survive in the real suspended continuation; abort cannot resume. These proofs were aided by Muse Spark and Codex.
+
+Original initial representation/protected fields, NIL argument fetch and host/physical capacities remain explicit. This is not a same-binary initialized reachability theorem, nor a complete all18 mutual/success/failure certificate. Original PRINT correspondence and metadata completeness remain open.
+
+- **paired_precise_evlis_nil** — Construct the actual native17 NIL branch and return with exact one-tick fuel, arbitrary remaining input, full paired state/raw globals/ordered observations and no child IH.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplicationAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_nil
+  ```
+
+- **paired_precise_application_collector_zero_abort** — Construct actual application20 Evlis17 and Apply19 returns under the SAME precise successful child contract, then derive collect16 frontier-save/copy15 tick/abort4 from the returned fuel0 state. Full source/actual heaps/names/map/raw counters/memory and earlier I/O survive; exact pending continuation and no resumption are proved. Initial representation, first source trace/frontier and successful child hypotheses remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplicationAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_collector_zero_abort
+  ```
+
+- **paired_precise_original_read_collector_zero_abort** — The original frozen NamedReadCost derives all actual Apply19/native31 parser children and returns without a READ child IH or target parser/run oracle, followed by real application20/collect16/copy15 zero-fuel abort. Returned READ heap/names/remaining input/ordered I/O and saved parent map survive. First Evlis child and original protected initial representation remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplicationAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_original_read_collector_zero_abort
+  ```
+
+- **paired_precise_original_read_nil_collector_zero_abort** — Construct actual NIL Evlis17 and original frozen READ/native31 before real application20/collect16/copy15 zero-fuel abort, with no child IH or future failed run. Every original finite READ parser branch and exact returned heap/names/maps/raw counters/earlier I/O/remaining input are retained; terminal abort prevents resumption. Original NIL argument fetch, protected field domain and initial representation/host capacities remain explicit; initialized reachability is not asserted.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplicationAbort SectorLisp.WasmBridge.RawGcBoundary.paired_precise_original_read_nil_collector_zero_abort
+  ```
