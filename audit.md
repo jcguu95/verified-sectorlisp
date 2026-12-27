@@ -8385,3 +8385,45 @@ These three execution theorems construct full actual Eval22/native21/dynamic11/a
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalReadEvlisTailPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_original_read_quote_head_print_cons_tail_host_limit_failure
   ```
+
+## Original READ uniqueness and fixed-initial-field diagnostic
+
+`SectorLispWasm.OriginalReadDeterminism` exports two source-only theorems:
+`original_read_cost_deterministic` identifies the full returned ReaderState,
+typed pointer, ordered BIOS events and exact tick cost for any two ReadCost
+witnesses with the same start/context. `original_read_deterministic` identifies
+the same state, pointer and events for the original AssemblyReader.Read relation,
+deriving both cost witnesses internally. The mutual proof covers every original
+reader/object/list constructor. No source metadata normalization or machine
+execution is a premise.
+
+`SectorLispWasm.OriginalFrozenReadEvalGap` exports
+`FrozenInitialReadGap.all_original_read_then_no_eval`: for input
+`(CAR (QUOTE A)) `, **every** original Read from the fixed InitialSource.reader
+has **no** successful original Eval from its returned state/root, for any
+primitive effects, environment, returned state/result/events. Private kernel
+computations construct the real original ReadCost witness and four-node graph;
+original READ uniqueness removes alternative READ witnesses. QUOTE/NIL/Evlis
+and the argument allocation force CAR to fetch atom478 outside the initial
+frozen partial field domain. This source theorem is independent of collector
+choice because CAR cannot finish and outer collection is never reached.
+
+The [runtime receipt](docs/wasm-original-read-field-gap-receipt.json) records
+existing shipped-image execution, not a kernel BrowserRun theorem. It reports
+31 READ ticks, seven Eval ticks and raw result65 without seeded memory or
+mutations, on the exact 4603-byte RepairedImage. The original source-only
+theorem is about a fixed initializer; it does not refute every source metadata
+choice or refinement direction, and does not establish full interpreter
+correctness. The remaining checklist is unchanged.
+
+Pinned Lean4.36.0 checks (run on OD with the existing project dependencies):
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/OriginalReadDeterminism.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/OriginalFrozenReadEvalGap.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+The strict serial-cache build additionally checks the imported declarations
+with `#check` and `#print axioms`; only standard axioms are permitted.
+Work aided by Muse Spark and Codex.

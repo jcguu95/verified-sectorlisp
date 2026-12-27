@@ -1,0 +1,60 @@
+{
+  "state": "passed",
+  "pid": 2162003,
+  "started_at": 1798394233.254,
+  "source": "(CAR (QUOTE A))",
+  "original_scope_preserved": true,
+  "external_unknown_preserved": true,
+  "module_sha256": "2fca2f930861acf87e53770812472554bfa756c199e4ef1effc7aa278ac35f37",
+  "wrapper_sha256": "9279ea89dc7ddda43cff7b0e0a72cec4ac7b7fadaf0de87e90d8bb349e9db6d6",
+  "engine": "v16.20.2",
+  "prepared": "(CAR (QUOTE A)) ",
+  "initial": {
+    "fuel": 1000000,
+    "heap_limit": 1000000,
+    "atom_limit": 32768
+  },
+  "parsed": {
+    "root": 32780,
+    "heap_count": 4,
+    "heap": [
+      [
+        478,
+        0
+      ],
+      [
+        12,
+        32768
+      ],
+      [
+        32772,
+        0
+      ],
+      [
+        34,
+        32776
+      ]
+    ],
+    "finish": 480,
+    "steps": 31,
+    "position": 16,
+    "A_bytes": [
+      65,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": 65,
+  "rendered": "\u0002",
+  "terminal": {
+    "heap_count": 4,
+    "steps": 38,
+    "fuel": 999962,
+    "output": [],
+    "events": [],
+    "remaining_keys": []
+  },
+  "finished_at": 1798394233.265,
+  "scope": "Observed new small initialized shipped-binary case. Original frozen-field source consequence requires separate Lean/source verification; this probe alone is not a full-scope theorem or a replay of the prior alias experiment."
+}

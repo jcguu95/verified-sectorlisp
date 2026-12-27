@@ -642,3 +642,36 @@ The invariant explicitly requires ASCII pending and remaining keys (and an ASCII
 ## Recursive name fuel failure
 
 The complete native33 fuel-exhaustion proof constructs all recursive calls and exact earlier prefix observations for every finite stored non-NUL name. The initialized entry derives memory and runtime bindings for each of the twelve actual builtin spellings. Fuel≤name length and host capacities/no mutations are explicit. [Checked entries and assumptions](../audit.md#wasm-recursive-name-failure-execution). Remaining object/list/READ/Eval/Apply/GC failures and the full interpreter theorem stay open.
+
+## Original READ uniqueness
+
+[OriginalReadDeterminism](SectorLispWasm/OriginalReadDeterminism.lean) proves that any two finite original
+READ derivations from the same complete reader state and context return the
+same complete state, typed pointer and ordered BIOS events. The costed theorem
+also proves identical tick costs by mutual induction over the original
+reader/object/list rules. The uncosted theorem derives both cost witnesses
+internally; it requires no machine run, canonical fields, ASCII restriction or
+source metadata normalization. This is a source correspondence dependency,
+not a full interpreter simulation or a completion of the remaining requirements.
+Work aided by Muse Spark and Codex.
+
+## Fixed original READ field diagnostic
+
+[OriginalFrozenReadEvalGap](SectorLispWasm/OriginalFrozenReadEvalGap.lean) proves that **every** original READ
+of `(CAR (QUOTE A)) ` from the fixed `InitialSource.reader` is followed by
+**no successful original Eval**, for any primitive effects, environment,
+returned state, result or event list. Kernel evaluation constructs the genuine
+original four-cell READ graph (root cell3, frontier4, name frontier480,
+31 ticks); original READ uniqueness identifies every other witness. Original
+QUOTE/NIL/Evlis/argument allocation then force CAR to fetch the newly interned
+atom478, which lies outside the fixed initial partial field domain. No GC is
+reached, so neither mixed traversal order can supply a successful derivation.
+
+An [independently recorded execution](../docs/wasm-original-read-field-gap-receipt.json) of the existing shipped 4603-byte WASM
+returns raw word65 for the same initialized input: 31 READ ticks and seven
+Eval ticks, without seeded memory or mutations. This runtime observation is
+not a kernel `BrowserRun` theorem. The result exposes a discrepancy for this
+fixed frozen-field initializer; it does not settle other metadata choices,
+refreshed `ReadFields`, every refinement direction or the whole interpreter.
+The original scope and remaining unchecked requirements are retained.
+Work aided by Muse Spark and Codex.
