@@ -8,7 +8,11 @@ This tree records the current proof status. Each completed item links to its pro
   [RepairedRawEvaluationState](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationState.lean).
   The full invariant carries the existing runtime, exact memory, ordered
   records and scanner pages. Complete READ31 establishes it; native CAR10/CDR11
-  and alloc12 preserve it. An actual collector result and explicit returned
+  and alloc12 preserve it.
+  [RepairedRawReadValue](../wasm-interpreter-proof/SectorLispWasm/RepairedRawReadValue.lean)
+  also constructs full native31 from arbitrary runtime pending, including its
+  actual pending reset and exact original parse observations.
+  An actual collector result and explicit returned
   child encodings restore it through the existing collector frame.
 - [x] Preserve this wider invariant through actual NIL, symbol and QUOTE entries —
   [RepairedRawEvaluationBase](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationBase.lean) —

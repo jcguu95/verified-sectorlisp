@@ -3516,3 +3516,9 @@ These entries extend the existing repaired interpreter invariant to decoder-admi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationBase SectorLisp.WasmBridge.RepairedReader.raw_quote_correct
   ```
+
+- **raw_read_value_correct** — Full actual native31 resets arbitrary runtime pending exactly once and returns the complete raw-record state at final RAM with original parse result and ordered events. Finite ReadCost, initial state and resource/host duties remain explicit. All18 raw-field integration remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadValue SectorLisp.WasmBridge.RepairedReader.raw_read_value_correct
+  ```

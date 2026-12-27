@@ -444,3 +444,4 @@ import SectorLispWasm.ObjectAtomFuelFailure
 import SectorLispWasm.ObjectCellFuelFailure
 
 import SectorLispWasm.RepairedRawEvaluationBase
+import SectorLispWasm.RepairedRawReadValue

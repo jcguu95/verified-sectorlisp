@@ -5348,5 +5348,15 @@
     "title": "raw_quote_correct",
     "scope": "Complete actual QUOTE evaluator entry constructs its machine run and preserves the wider raw-record invariant; source and finite resource duties remain explicit. Full all18 raw-field integration remains open.",
     "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-continuation-raw_read_value_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawReadValue",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_read_value_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadValue SectorLisp.WasmBridge.RepairedReader.raw_read_value_correct",
+    "title": "raw_read_value_correct",
+    "scope": "Full actual native31 resets arbitrary runtime pending exactly once and returns the complete raw-record state at final RAM with original parse result and ordered events. Finite ReadCost, initial state and resource/host duties remain explicit. All18 raw-field integration remains open.",
+    "group": "WASM raw-record evaluator continuation"
   }
 ]
