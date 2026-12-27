@@ -5258,3 +5258,11 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_gc_closed
   ```
+
+## WASM original READ and all18 application collector/EQ bridge
+
+- **raw_read_application_collect_then_eq** — Construct actual native16/drop/EQ from original finite READ, its input heap validity and all18 raw named Evlis/Apply children, collecting the actual Apply result at the parent entry frontier. Derive collector order and source prefix closure from READ and the source recursors, rather than assuming either condition or child heap frames. The GC-entry raw runtime uses the same source children final names. Retain any original mixed-order comparison outcome and derive the complete concatenated execution, returned raw state/heap closure, ticks, memory growth and host effects. Atomic old decoded pointers, finite copy/peak resources and actual binding remain explicit. This does not construct the children machine runs, initialized atomic invariants, original annotation witnesses or the full program/host theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadApplicationGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq
+  ```

@@ -8108,5 +8108,15 @@
     "title": "raw_read_application_gc_closed",
     "scope": "Derive both application collection closures and exact old-heap agreement directly from original finite READ, its input heap validity and the actual all18 raw named Evlis/Apply source children. Only the evaluator entry heap is matched to the parsed heap, permitting field refresh and host-input reset. No parent closure, child frame, metadata stability, source certificate or future machine state is assumed. Actual initialization, annotation existence and full machine correspondence remain separate.",
     "group": "WASM all18 raw source heap frames and collection closure"
+  },
+  {
+    "key": "raw-read-gc-eq-raw_read_application_collect_then_eq",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawReadApplicationGcThenEq",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadApplicationGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq",
+    "title": "raw_read_application_collect_then_eq",
+    "scope": "Construct actual native16/drop/EQ from original finite READ, its input heap validity and all18 raw named Evlis/Apply children, collecting the actual Apply result at the parent entry frontier. Derive collector order and source prefix closure from READ and the source recursors, rather than assuming either condition or child heap frames. The GC-entry raw runtime uses the same source children final names. Retain any original mixed-order comparison outcome and derive the complete concatenated execution, returned raw state/heap closure, ticks, memory growth and host effects. Atomic old decoded pointers, finite copy/peak resources and actual binding remain explicit. This does not construct the children machine runs, initialized atomic invariants, original annotation witnesses or the full program/host theorem.",
+    "group": "WASM original READ and all18 application collector/EQ bridge"
   }
 ]

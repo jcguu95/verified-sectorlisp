@@ -119,6 +119,16 @@ closure is supplied. Actual initialization, original source annotation and
 full machine correspondence remain separate.
 [Verify the source frames](../audit.md#wasm-all18-raw-source-heap-frames-and-collection-closure).
 
+[RepairedRawReadApplicationGcThenEq](../wasm-interpreter-proof/SectorLispWasm/RepairedRawReadApplicationGcThenEq.lean)
+connects original READ and all18 raw named application children to actual
+native16/drop/EQ, collecting their actual Apply result at the parent frontier.
+READ and source frames derive both collector order and source prefix closure;
+the GC-entry runtime uses the same final source names. No child frame,
+collection closure or future machine run is supplied. Atomic old pointers,
+GC-entry runtime/resources and binding remain explicit. Constructing the
+children's machine runs and the full initialized/host connection remains open.
+[Verify this bridge](../audit.md#wasm-original-read-and-all18-application-collectoreq-bridge).
+
 - [ ] Complete the intended original source correspondence for raw all18 certificates
   and the full program theorem. The finite raw carried-source certificate/program
   results above do not complete original metadata, raw aliases, mixed-GC or

@@ -536,3 +536,5 @@ import SectorLispWasm.RepairedRawGcAtomicEqExecution
 import SectorLispWasm.RepairedRawGcThenEq
 
 import SectorLispWasm.RepairedRawSourceHeapFrame
+
+import SectorLispWasm.RepairedRawReadApplicationGcThenEq
