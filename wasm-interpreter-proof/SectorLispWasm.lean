@@ -534,3 +534,5 @@ import SectorLispWasm.RepairedRawGcClosure
 import SectorLispWasm.RepairedRawGcAtomicEqExecution
 
 import SectorLispWasm.RepairedRawGcThenEq
+
+import SectorLispWasm.RepairedRawSourceHeapFrame

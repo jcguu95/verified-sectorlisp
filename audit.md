@@ -5220,3 +5220,41 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcThenEq SectorLisp.WasmBridge.RawGcBoundary.raw_collect_then_eq
   ```
+
+## WASM all18 raw source heap frames and collection closure
+
+- **raw_eval_keeps** — Derive exact entry-prefix heap agreement and frontier monotonicity through every original raw named Eval rule. All18 source recursors retain both mixed GC orders, original PRINT aliases, records and metadata predicates. No heap validity, child liveness, metadata stability, child frame or machine run is assumed. Source annotation existence and full machine correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_eval_keeps
+  ```
+
+- **raw_evlis_keeps** — Derive exact entry-prefix heap agreement and frontier monotonicity through every original raw named Evlis rule. All18 source recursors retain both mixed GC orders, original PRINT aliases, records and metadata predicates. No heap validity, child liveness, metadata stability, child frame or machine run is assumed. Source annotation existence and full machine correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_evlis_keeps
+  ```
+
+- **raw_evcon_keeps** — Derive exact entry-prefix heap agreement and frontier monotonicity through every original raw named Evcon rule. All18 source recursors retain both mixed GC orders, original PRINT aliases, records and metadata predicates. No heap validity, child liveness, metadata stability, child frame or machine run is assumed. Source annotation existence and full machine correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_evcon_keeps
+  ```
+
+- **raw_apply_keeps** — Derive exact entry-prefix heap agreement and frontier monotonicity through every original raw named Apply rule. All18 source recursors retain both mixed GC orders, original PRINT aliases, records and metadata predicates. No heap validity, child liveness, metadata stability, child frame or machine run is assumed. Source annotation existence and full machine correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_apply_keeps
+  ```
+
+- **raw_application_gc_closed** — Derive GC-input old-prefix closure from the two actual all18 raw named Evlis/Apply source children and the parent entry closure, then derive closure of either original mixed-order GC outcome and exact agreement with the parent old heap. No child frame, global heap ordering/liveness, atomic-field duty or output closure is assumed. Parent entry closure remains explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_application_gc_closed
+  ```
+
+- **raw_read_application_gc_closed** — Derive both application collection closures and exact old-heap agreement directly from original finite READ, its input heap validity and the actual all18 raw named Evlis/Apply source children. Only the evaluator entry heap is matched to the parsed heap, permitting field refresh and host-input reset. No parent closure, child frame, metadata stability, source certificate or future machine state is assumed. Actual initialization, annotation existence and full machine correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_gc_closed
+  ```

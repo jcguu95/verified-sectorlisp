@@ -8048,5 +8048,65 @@
     "title": "raw_collect_then_eq",
     "scope": "Construct complete actual native16 from entry raw-state/resource inputs and finite executable source copy, then complete actual EQ in that exact returned store, memory, caller and host world. Also construct one concatenated native16/drop/EQ instruction execution with the same final state and observations. Compare with any original mixed-order GC outcome and derive the target operand fetches, returned closure, exact ticks and combined host effects. Neither a post-GC runtime nor a future machine run is a premise. Atomic old pointers, source prefix closure, finite copy/peak capacity and actual collector binding remain explicit. This instruction sequence does not complete the all18 recursive or full-program correspondence.",
     "group": "WASM mixed-GC atomic fetch and actual collector/EQ continuation"
+  },
+  {
+    "key": "raw-source-frame-raw_eval_keeps",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawSourceHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_eval_keeps",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_eval_keeps",
+    "title": "raw_eval_keeps",
+    "scope": "Derive exact entry-prefix heap agreement and frontier monotonicity through every original raw named Eval rule. All18 source recursors retain both mixed GC orders, original PRINT aliases, records and metadata predicates. No heap validity, child liveness, metadata stability, child frame or machine run is assumed. Source annotation existence and full machine correspondence remain separate.",
+    "group": "WASM all18 raw source heap frames and collection closure"
+  },
+  {
+    "key": "raw-source-frame-raw_evlis_keeps",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawSourceHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_evlis_keeps",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_evlis_keeps",
+    "title": "raw_evlis_keeps",
+    "scope": "Derive exact entry-prefix heap agreement and frontier monotonicity through every original raw named Evlis rule. All18 source recursors retain both mixed GC orders, original PRINT aliases, records and metadata predicates. No heap validity, child liveness, metadata stability, child frame or machine run is assumed. Source annotation existence and full machine correspondence remain separate.",
+    "group": "WASM all18 raw source heap frames and collection closure"
+  },
+  {
+    "key": "raw-source-frame-raw_evcon_keeps",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawSourceHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_evcon_keeps",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_evcon_keeps",
+    "title": "raw_evcon_keeps",
+    "scope": "Derive exact entry-prefix heap agreement and frontier monotonicity through every original raw named Evcon rule. All18 source recursors retain both mixed GC orders, original PRINT aliases, records and metadata predicates. No heap validity, child liveness, metadata stability, child frame or machine run is assumed. Source annotation existence and full machine correspondence remain separate.",
+    "group": "WASM all18 raw source heap frames and collection closure"
+  },
+  {
+    "key": "raw-source-frame-raw_apply_keeps",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawSourceHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_apply_keeps",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_apply_keeps",
+    "title": "raw_apply_keeps",
+    "scope": "Derive exact entry-prefix heap agreement and frontier monotonicity through every original raw named Apply rule. All18 source recursors retain both mixed GC orders, original PRINT aliases, records and metadata predicates. No heap validity, child liveness, metadata stability, child frame or machine run is assumed. Source annotation existence and full machine correspondence remain separate.",
+    "group": "WASM all18 raw source heap frames and collection closure"
+  },
+  {
+    "key": "raw-source-frame-raw_application_gc_closed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawSourceHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_application_gc_closed",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_application_gc_closed",
+    "title": "raw_application_gc_closed",
+    "scope": "Derive GC-input old-prefix closure from the two actual all18 raw named Evlis/Apply source children and the parent entry closure, then derive closure of either original mixed-order GC outcome and exact agreement with the parent old heap. No child frame, global heap ordering/liveness, atomic-field duty or output closure is assumed. Parent entry closure remains explicit.",
+    "group": "WASM all18 raw source heap frames and collection closure"
+  },
+  {
+    "key": "raw-source-frame-raw_read_application_gc_closed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawSourceHeapFrame",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_gc_closed",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawSourceHeapFrame SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_gc_closed",
+    "title": "raw_read_application_gc_closed",
+    "scope": "Derive both application collection closures and exact old-heap agreement directly from original finite READ, its input heap validity and the actual all18 raw named Evlis/Apply source children. Only the evaluator entry heap is matched to the parsed heap, permitting field refresh and host-input reset. No parent closure, child frame, metadata stability, source certificate or future machine state is assumed. Actual initialization, annotation existence and full machine correspondence remain separate.",
+    "group": "WASM all18 raw source heap frames and collection closure"
   }
 ]

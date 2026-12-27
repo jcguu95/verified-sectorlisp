@@ -109,6 +109,16 @@ copy/peak resources remain explicit; their initialized all18 preservation,
 metadata and PRINT aliases remain open.
 [Verify these entries](../audit.md#wasm-mixed-gc-atomic-fetch-and-actual-collectoreq-continuation).
 
+[RepairedRawSourceHeapFrame](../wasm-interpreter-proof/SectorLispWasm/RepairedRawSourceHeapFrame.lean)
+derives exact entry-prefix agreement through all18 original raw named source
+rules, retaining both GC orders and original PRINT aliases without heap
+validity, child liveness or metadata stability premises. Original READ's input
+heap validity and the two application children then derive the GC-input prefix
+closure, returned heap closure and old-heap agreement. No child frame or output
+closure is supplied. Actual initialization, original source annotation and
+full machine correspondence remain separate.
+[Verify the source frames](../audit.md#wasm-all18-raw-source-heap-frames-and-collection-closure).
+
 - [ ] Complete the intended original source correspondence for raw all18 certificates
   and the full program theorem. The finite raw carried-source certificate/program
   results above do not complete original metadata, raw aliases, mixed-GC or
