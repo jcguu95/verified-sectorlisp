@@ -5748,5 +5748,25 @@
     "title": "raw_evaluation_ordinary_collected",
     "scope": "Compose the proved application20 and collector with ordinary Eval22/dynamic21. Full mutual certificate construction and arbitrary mixed-GC correspondence remain open.",
     "group": "WASM raw-record ordinary application and collection"
+  },
+  {
+    "key": "raw-apply-read-raw_read_fields_value_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawApplyRead",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_read_fields_value_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawApplyRead SectorLisp.WasmBridge.RepairedReader.raw_read_fields_value_correct",
+    "title": "raw_read_fields_value_correct",
+    "scope": "The same finite original parser cost constructs full native31 and returns the explicit refreshed raw-field boundary, preserving original data/cache/names/I/O.",
+    "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-apply-read-raw_apply_read_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawApplyRead",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_read_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawApplyRead SectorLisp.WasmBridge.RepairedReader.raw_apply_read_correct",
+    "title": "raw_apply_read_correct",
+    "scope": "Construct full READ Apply19: actual tick, dispatch, field fetches, hit16, pending reset, native31 and both caller returns, with the full raw-record state. Source/resource/host capacities remain explicit.",
+    "group": "WASM raw READ source costs and observations"
   }
 ]

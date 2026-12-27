@@ -3781,3 +3781,20 @@ These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. The 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationApplicationCollected SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_collected
   ```
+
+
+## WASM raw READ Apply execution
+
+These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. Actual READ/native31 and Apply19 are constructed from the original parser cost and raw boundary, without a child run or future machine state as a premise. The uniform all18 source certificate construction remains open.
+
+- **raw_read_fields_value_correct** — The same finite original parser cost constructs full native31 and returns the explicit refreshed raw-field boundary, preserving original data/cache/names/I/O.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawApplyRead SectorLisp.WasmBridge.RepairedReader.raw_read_fields_value_correct
+  ```
+
+- **raw_apply_read_correct** — Construct full READ Apply19: actual tick, dispatch, field fetches, hit16, pending reset, native31 and both caller returns, with the full raw-record state. Source/resource/host capacities remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawApplyRead SectorLisp.WasmBridge.RepairedReader.raw_apply_read_correct
+  ```

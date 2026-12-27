@@ -85,6 +85,8 @@ These completed results concern finite carried-source execution with explicit ro
 
 - [x] Carry raw fields through ordinary Eval22/dynamic21 and application20, constructing actual collect16 from source car-first collection and exact peak capacity — [RepairedRawEvaluationApplicationCollected](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationApplicationCollected.lean), [RepairedRawCollectorPeakSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawCollectorPeakSimulation.lean). Two uniform Evlis/Apply child hypotheses, source representation/heap ordering and capacities remain explicit; full all18 certificates and arbitrary mixed-GC correspondence remain open.
 
+- [x] Construct full READ Apply19 with decoder-admitted raw fields, actual native31 pending reset and both caller returns from the original parser cost — [RepairedRawApplyRead](../wasm-interpreter-proof/SectorLispWasm/RepairedRawApplyRead.lean). Source/resource/host capacities remain explicit; uniform all18 source certificates remain open.
+
 ## Completed failure-path foundation
 
 - [x] Prove that a real pending abort4 has no Core step or normal host resumption, and that every continuation is empty — [HostFailure](../wasm-interpreter-proof/SectorLispWasm/HostFailure.lean).

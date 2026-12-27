@@ -457,3 +457,4 @@ import SectorLispWasm.RepairedRawCollectorPeakSimulation
 import SectorLispWasm.RepairedRawEvaluationOrdinary
 import SectorLispWasm.RepairedRawEvaluationApplicationPrefix
 import SectorLispWasm.RepairedRawEvaluationApplicationCollected
+import SectorLispWasm.RepairedRawApplyRead
