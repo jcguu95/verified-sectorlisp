@@ -6091,3 +6091,23 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedApplication SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_ordinary_mixed_collected
   ```
+
+## Original initialized PRINT and exact certificate incompleteness
+
+- **certified_print_fits** — Every PRINT node in the existing exact all18 RawRecordCertifiedApplyCost relation necessarily satisfies PrintResultFits. This is a property of that certificate scheme, not a restriction on the original source specification.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalCertificateGap SectorLisp.WasmBridge.OriginalCertificateGap.certified_print_fits
+  ```
+
+- **original_read_print_certificate_gap** — Construct the complete original initialized READ of the existing 5000-leaf input, then an original PRINT admitting atom3584 and cell9088 at the same state/cost/events. Any ample ordinary ceiling certifies the canonical atom; no ceiling can certify the original cell alias in the existing exact all18 relation. No READ/post-heap/future-run premise or experiment replay is used. This is certificate incompleteness, not a runtime counterexample for every refinement direction.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalCertificateGap SectorLisp.WasmBridge.OriginalCertificateGap.original_read_print_certificate_gap
+  ```
+
+- **exact_apply_certificate_not_complete** — Even with ample ordinary capacities, universal exact-certificate existence for the original allowed PRINT Apply relation is false. The actual original initialized READ witness supplies the admitted cell9088 branch, which the certificate scheme excludes. Erasure alone cannot close the full original scope; all18 source/machine refinement still needs its intended quantifier direction and a different proof.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalCertificateGap SectorLisp.WasmBridge.OriginalCertificateGap.exact_apply_certificate_not_complete
+  ```

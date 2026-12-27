@@ -586,3 +586,5 @@ import SectorLispWasm.RepairedRawGcThenPrint
 import SectorLispWasm.RepairedReadChildrenGcThenPrint
 
 import SectorLispWasm.RepairedRawMixedApplication
+
+import SectorLispWasm.RepairedOriginalCertificateGap
