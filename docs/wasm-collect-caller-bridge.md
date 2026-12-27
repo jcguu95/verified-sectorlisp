@@ -4,8 +4,10 @@
 formal modules, the current root and the combined 78-declaration dependency
 check pass strict Lean 4.36.0 with standard axioms and no warnings/errors/sorry.
 They connect call-site absence to a specified native entry in the actual parent
-journal. Extracting the actual collect16 invocation's innermost caller remains
-open; these prerequisites do not close the original caller/PC or mark gate.
+journal. At this bridge stage, extracting the collector event's innermost caller
+remained open. The [subsequent invocation modules](wasm-collect-invoke-origin.md)
+now supply that association and exact argument slice; PC/mark/numeric gates
+remain open.
 
 ## Current scope and actual prefix invariants
 

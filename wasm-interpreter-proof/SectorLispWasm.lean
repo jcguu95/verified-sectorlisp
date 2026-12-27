@@ -746,3 +746,5 @@ import SectorLispWasm.JournalFrameOrigins
 import SectorLispWasm.JournalCountWrite
 import SectorLispWasm.CollectCallScopes
 import SectorLispWasm.CollectCallerBridge
+import SectorLispWasm.CollectInvokeOwners
+import SectorLispWasm.CollectInvokeLeaf

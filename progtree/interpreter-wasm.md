@@ -698,3 +698,15 @@ kernel-proved. `scope_caller` classifies the SAME observed native entry as20
 when its actual stateful scope is not direct call16/invoke16-free. Actual
 collector-event/innermost-caller extraction and application20 local3 temporal
 marks remain open. No original leaf requirement is closed by these prerequisites.
+
+The [actual collector invocation modules](../docs/wasm-collect-invoke-origin.md)
+now add12 public declarations with strict formal-module/root/combined90 checks.
+`CollectInvokeOwners.journal_observed_caller` retains EVERY specified collector
+record's exact parent split, actual step, innermost caller20 entry/stateful scope
+and source/result CoreSlice. `CollectInvokeLeaf.owned_leaf_caller` exposes that
+same step's explicit invoke16 arguments and created callee frame/body. Arbitrary
+seeded globals/memory and actual funcs/tables/caller maps are retained; initial
+export exclusion is separately instantiated. Earlier collector-extraction notes
+are superseded by these results. Temporal local3/PC/mark and numeric obligations,
+generic seeded count-write coverage and full original scope remain open. No
+original combined leaf gate is closed solely by these prerequisites.

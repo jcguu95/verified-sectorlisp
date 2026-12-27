@@ -22,10 +22,12 @@ or a revised dependency. A revision must preserve the original requirement.
 
 Existing [verified prerequisites](wasm-proof-checklist.md) include the published
 historical count-write association (5 public declarations, combined 66 audit).
-The caller/scope bridge now has12 strictly verified formal declarations, with
-both modules/current root/combined78 audit passing. It does not yet extract the
-actual collect16 caller scope. Next: extract that same caller20 and call-site,
-then prove the saved mark and numeric prefix invariants in H06–H10.
+The caller/scope bridge and collector invocation modules now add24 strictly
+verified formal declarations, with current root/combined90 audit passing.
+The actual collector-record/innermost-caller20 extraction and explicit invoke16
+argument slice are proved under the stated seeded profile and initial/export
+restriction. Next: temporal caller PC/local3 provenance, generic seeded
+count-write coverage, saved mark and numeric prefix invariants in H06–H10.
 
 The original [wrapper](../sLispCompiler/browser-interpreter/interpreter.js)
 lines 35–85 includes warmup, option bounds, seed, parse and evaluate. In particular,

@@ -74,9 +74,20 @@ declarations; both formal modules/current root/combined78 audit pass strict
 Lean4.36.0. Actual collector-event/innermost-caller extraction, PC, saved marks and
 numerical bounds remain open. The original34 leaf gates remain unchecked.
 
+- [x] Every specified actual collector record in a seeded initial-call journal has an innermost native caller20, its prior observed entry/stateful history, a real chronological collector split and exact source/result CoreSlice: `CollectInvokeOwners.journal_observed_caller`.
+- [x] The same innermost caller20 scope exposes the invoke16 arguments and created callee frame/body in an explicit CoreSlice of the same enclosing step: `CollectInvokeLeaf.owned_leaf_caller`.
+- [x] Actual allocated export selection supplies initial index≠16 for that same observed collector slice, retaining arbitrary seeded globals/memory: `CollectInvokeOwners.exported_observed_owned`.
+
+[Actual collector invocation origins](wasm-collect-invoke-origin.md) add12 public
+declarations; both formal modules/current root/combined90 audit pass strict
+Lean4.36.0. The actual collector-event/innermost-caller extraction is now met under
+the stated seeded-root profile and actual initial/export restriction. Temporal
+PC/local3 marks, generic seeded count-write coverage and numeric bounds remain
+open; no original combined leaf gate is closed by this narrower prerequisite.
+
 ## Immediate dependency order
 
-1. Derive collect16's actual caller20 and active call-site/caller frame from the combined historical count-write witness. Audit the original wrapper's initial export restriction separately from the generic arbitrary-index theorem; use actual empty tables to exclude indirect invocation.
+1. Use the actual collector-record/caller20 slice and explicit export restriction now proved; extend the historical count-write association to the original arbitrary seeded root profile and derive the required opcode/local-state provenance.
 2. Connect caller/PC provenance to application20 local3 and its saved pre-Evlis count at the actual collect16 invocation.
 3. Derive application20 local3's saved pre-Evlis count, its order relative to active marks and its bounds across Evlis/Apply/GC.
 4. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.
