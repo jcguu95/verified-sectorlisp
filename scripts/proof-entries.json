@@ -9938,5 +9938,45 @@
     "title": "saved_pair_current_pairlis",
     "scope": "Anonymous Apply parameter binding consumes saved parameters/environment and current arguments, retaining both allocations per binding, exact cost/environment and full final heap pairing. Full all18 machine induction remains open.",
     "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "paired-evlis-evlis_native_cons_composition",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvlisNative",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.evlis_native_cons_composition",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisNative SectorLisp.WasmBridge.RepairedReader.evlis_native_cons_composition",
+    "title": "evlis_native_cons_composition",
+    "scope": "Actual native17 entry, two finite child runs, alloc12 and full caller return, without typed target Eval/Evlis derivations or an allocation-run premise.",
+    "group": "Heap-relating Evlis child composition"
+  },
+  {
+    "key": "paired-evlis-trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvaluationSimulation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.trace",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvaluationSimulation SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.trace",
+    "title": "trace",
+    "scope": "Paired source/actual BIOS worlds transport the original prefix trace to the actual child states; no heap invariance is inferred from source I/O.",
+    "group": "Heap-relating Evlis child composition"
+  },
+  {
+    "key": "paired-evlis-alloc",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvaluationSimulation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.alloc",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvaluationSimulation SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.alloc",
+    "title": "alloc",
+    "scope": "Allocation combines the earlier saved head with the current tail, preserving complete heap/root pairing, cache/world equality and the original partial atomic-field view.",
+    "group": "Heap-relating Evlis child composition"
+  },
+  {
+    "key": "paired-evlis-paired_evaluation_evlis_cons",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedEvlis",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_cons",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlis SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_cons",
+    "title": "paired_evaluation_evlis_cons",
+    "scope": "Two uniform heap-relating child IHs construct complete native17/alloc12/caller execution with actual post-state, mapped root, exact fuel/steps, memory growth, ordered effects/input and saved-map continuity. Saved tail/environment/head, source trace/frontier and allocation capacity remain explicit; this is not full all18 correctness.",
+    "group": "Heap-relating Evlis child composition"
   }
 ]

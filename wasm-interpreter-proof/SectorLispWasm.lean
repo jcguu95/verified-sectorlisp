@@ -600,3 +600,6 @@ import SectorLispWasm.RepairedPairedNativeCollector
 import SectorLispWasm.RepairedPairedPrimitives
 
 import SectorLispWasm.RepairedSavedPairing
+import SectorLispWasm.RepairedPairedEvlisNative
+import SectorLispWasm.RepairedPairedEvaluationSimulation
+import SectorLispWasm.RepairedPairedEvlis

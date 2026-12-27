@@ -6429,3 +6429,31 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_pairlis
   ```
+
+## Heap-relating Evlis child composition
+
+The shared conditional contract returns an actual state and updated map, complete heap pairing, original partial-field inclusion/atom-only shape, equal source cache/world, and saved entry-map continuity. Both children quantify over the same full actual machine resources. This does not choose the pending PRINT refinement quantifiers or prove all18 constructors.
+
+- **evlis_native_cons_composition** — Actual native17 entry, two finite child runs, alloc12 and full caller return, without typed target Eval/Evlis derivations or an allocation-run premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisNative SectorLisp.WasmBridge.RepairedReader.evlis_native_cons_composition
+  ```
+
+- **trace** — Paired source/actual BIOS worlds transport the original prefix trace to the actual child states; no heap invariance is inferred from source I/O.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvaluationSimulation SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.trace
+  ```
+
+- **alloc** — Allocation combines the earlier saved head with the current tail, preserving complete heap/root pairing, cache/world equality and the original partial atomic-field view.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvaluationSimulation SectorLisp.WasmBridge.RawGcBoundary.PairedEvaluationState.alloc
+  ```
+
+- **paired_evaluation_evlis_cons** — Two uniform heap-relating child IHs construct complete native17/alloc12/caller execution with actual post-state, mapped root, exact fuel/steps, memory growth, ordered effects/input and saved-map continuity. Saved tail/environment/head, source trace/frontier and allocation capacity remain explicit; this is not full all18 correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlis SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_cons
+  ```
