@@ -12458,5 +12458,85 @@
     "scope": "Actual Eval22 tick/CAR-CDR/native21/dynamic11 before original cell-valued QUOTE/NIL/alloc12/application20/raw Apply19PRINT28 cell/open40/atomic head/name-prefix output-event fault. Full paired/raw state/earlier I/O/ANY list tail/pending native and collector contexts retained; no child IH/future failure/run. Other guards/mutations/initializedhost/full Goal remain open.",
     "group": "Complete cell-first PRINT application and Eval host faults",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintCellHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_cell_host_limit_failure"
+  },
+  {
+    "key": "list-tail-host-list_dotted_atom_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ListDottedHostFailure",
+    "declaration": "SectorLisp.WasmBridge.list_dotted_atom_host_limit_failure",
+    "title": "list_dotted_atom_host_limit_failure",
+    "scope": "Actual dotted hit37/marker249/atom object34/arbitrary name33 prefix reaches output/event fault; close41/put32 remains pending. Initial stored name/state/fuel/host capacity/no mutations explicit, no child failure/run.",
+    "group": "Original successful list heads before tail host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListDottedHostFailure SectorLisp.WasmBridge.list_dotted_atom_host_limit_failure"
+  },
+  {
+    "key": "list-tail-host-list_dotted_suffix_atom_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ListDottedHostFailure",
+    "declaration": "SectorLisp.WasmBridge.list_dotted_suffix_atom_host_limit_failure",
+    "title": "list_dotted_suffix_atom_host_limit_failure",
+    "scope": "Actual non-cell/non-NIL tail selection and dotted host fault retain every list/native context without a normal return.",
+    "group": "Original successful list heads before tail host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListDottedHostFailure SectorLisp.WasmBridge.list_dotted_suffix_atom_host_limit_failure"
+  },
+  {
+    "key": "list-tail-host-list_native_original_head_dotted_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ListDottedHostFailure",
+    "declaration": "SectorLisp.WasmBridge.list_native_original_head_dotted_host_limit_failure",
+    "title": "list_native_original_head_dotted_host_limit_failure",
+    "scope": "Complete native35 constructs ANY finite ORIGINAL successful head from PrintObjectCost, then actual dotted atomic tail/name-prefix output/event fault. Exact head/fault states, earlier I/O and frames retained; no head IH/future failure/run. Separate output/event capacity duties avoid reserving the failed event.",
+    "group": "Original successful list heads before tail host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListDottedHostFailure SectorLisp.WasmBridge.list_native_original_head_dotted_host_limit_failure"
+  },
+  {
+    "key": "list-tail-host-raw_list_original_head_dotted_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawListDottedHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_list_original_head_dotted_host_limit_failure",
+    "title": "raw_list_original_head_dotted_host_limit_failure",
+    "scope": "Current ORIGINAL raw records derive name/non-NUL/heap memory and complete native35 successful arbitrary finite head then dotted tail fault, retaining FULL raw-record state at head and fault stores with earlier I/O/frames/pending close/native callers. Initial source/raw/fuel/capacity/no mutations explicit.",
+    "group": "Original successful list heads before tail host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawListDottedHostFailure SectorLisp.WasmBridge.RepairedReader.raw_list_original_head_dotted_host_limit_failure"
+  },
+  {
+    "key": "list-tail-host-list_cons_atom_head_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ListConsHostFailure",
+    "declaration": "SectorLisp.WasmBridge.list_cons_atom_head_host_limit_failure",
+    "title": "list_cons_atom_head_host_limit_failure",
+    "scope": "Actual cell-tail hit36/loads then complete native35 space32/atomic head object34/name-prefix output/event fault; ANY further child tail and return stay suspended, no supplied future run/fault.",
+    "group": "Original successful list heads before tail host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListConsHostFailure SectorLisp.WasmBridge.list_cons_atom_head_host_limit_failure"
+  },
+  {
+    "key": "list-tail-host-list_cons_suffix_atom_head_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ListConsHostFailure",
+    "declaration": "SectorLisp.WasmBridge.list_cons_suffix_atom_head_host_limit_failure",
+    "title": "list_cons_suffix_atom_head_host_limit_failure",
+    "scope": "Actual cell-tail selection/block/label/native contexts precede complete recursive list35 atomic head host fault; retain every unexecuted list/native caller.",
+    "group": "Original successful list heads before tail host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListConsHostFailure SectorLisp.WasmBridge.list_cons_suffix_atom_head_host_limit_failure"
+  },
+  {
+    "key": "list-tail-host-list_native_original_head_cons_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.ListConsHostFailure",
+    "declaration": "SectorLisp.WasmBridge.list_native_original_head_cons_host_limit_failure",
+    "title": "list_native_original_head_cons_host_limit_failure",
+    "scope": "Complete native35 source-generated ANY finite ORIGINAL successful head, then cell-tail/hit36/nested native35/space32/atomic head/name-prefix host fault. Exact head/fault states/I/O/frames/ANY later tail and both list callers survive; no head IH/future failure/run.",
+    "group": "Original successful list heads before tail host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.ListConsHostFailure SectorLisp.WasmBridge.list_native_original_head_cons_host_limit_failure"
+  },
+  {
+    "key": "list-tail-host-raw_list_original_head_cons_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawListConsHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_list_original_head_cons_host_limit_failure",
+    "title": "raw_list_original_head_cons_host_limit_failure",
+    "scope": "Current ORIGINAL raw records derive names/non-NUL/heap memory for complete native35 original successful arbitrary head then cell-tail nested atomic head fault. FULL raw head/fault states, exact counters/earlier I/O/frames/pending native/ANY later tails retained. No head IH/future failed run/successor raw state; initial source/raw/fuel/capacity/no mutations explicit.",
+    "group": "Original successful list heads before tail host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawListConsHostFailure SectorLisp.WasmBridge.RepairedReader.raw_list_original_head_cons_host_limit_failure"
   }
 ]
