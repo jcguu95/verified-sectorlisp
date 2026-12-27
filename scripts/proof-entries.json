@@ -5768,5 +5768,545 @@
     "title": "raw_apply_read_correct",
     "scope": "Construct full READ Apply19: actual tick, dispatch, field fetches, hit16, pending reset, native31 and both caller returns, with the full raw-record state. Source/resource/host capacities remain explicit.",
     "group": "WASM raw READ source costs and observations"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_read_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceCost",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_read_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceCost SectorLisp.WasmBridge.raw_record_named_read_cost_erases",
+    "title": "raw_record_named_read_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_print_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceCost",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_print_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceCost SectorLisp.WasmBridge.raw_record_named_print_cost_erases",
+    "title": "raw_record_named_print_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_read_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceCost",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_read_cost_extension",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceCost SectorLisp.WasmBridge.raw_record_named_read_cost_extension",
+    "title": "raw_record_named_read_cost_extension",
+    "scope": "Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_print_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceCost",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_print_cost_extension",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceCost SectorLisp.WasmBridge.raw_record_named_print_cost_extension",
+    "title": "raw_record_named_print_cost_extension",
+    "scope": "Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_eval_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_eval_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_cost_erases",
+    "title": "raw_record_named_eval_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_eval_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_eval_cost_extension",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_cost_extension",
+    "title": "raw_record_named_eval_cost_extension",
+    "scope": "Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_eval_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_eval_original",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_original",
+    "title": "raw_record_named_eval_original",
+    "scope": "Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_eval_preserves_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_eval_preserves_spelling",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_preserves_spelling",
+    "title": "raw_record_named_eval_preserves_spelling",
+    "scope": "Preserve each established source spelling through the named recursive source execution.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_eval_source_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_eval_source_trace",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_source_trace",
+    "title": "raw_record_named_eval_source_trace",
+    "scope": "Derive exact source keyboard-prefix and ordered I/O facts through the raw named source constructors.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evlis_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evlis_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_cost_erases",
+    "title": "raw_record_named_evlis_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evlis_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evlis_cost_extension",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_cost_extension",
+    "title": "raw_record_named_evlis_cost_extension",
+    "scope": "Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evlis_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evlis_original",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_original",
+    "title": "raw_record_named_evlis_original",
+    "scope": "Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evlis_preserves_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evlis_preserves_spelling",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_preserves_spelling",
+    "title": "raw_record_named_evlis_preserves_spelling",
+    "scope": "Preserve each established source spelling through the named recursive source execution.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evlis_source_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evlis_source_trace",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_source_trace",
+    "title": "raw_record_named_evlis_source_trace",
+    "scope": "Derive exact source keyboard-prefix and ordered I/O facts through the raw named source constructors.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evcon_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evcon_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_cost_erases",
+    "title": "raw_record_named_evcon_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evcon_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evcon_cost_extension",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_cost_extension",
+    "title": "raw_record_named_evcon_cost_extension",
+    "scope": "Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evcon_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evcon_original",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_original",
+    "title": "raw_record_named_evcon_original",
+    "scope": "Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evcon_preserves_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evcon_preserves_spelling",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_preserves_spelling",
+    "title": "raw_record_named_evcon_preserves_spelling",
+    "scope": "Preserve each established source spelling through the named recursive source execution.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_evcon_source_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_evcon_source_trace",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_source_trace",
+    "title": "raw_record_named_evcon_source_trace",
+    "scope": "Derive exact source keyboard-prefix and ordered I/O facts through the raw named source constructors.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_apply_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_apply_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_cost_erases",
+    "title": "raw_record_named_apply_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_apply_cost_extension",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_apply_cost_extension",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_cost_extension",
+    "title": "raw_record_named_apply_cost_extension",
+    "scope": "Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_apply_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_apply_original",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_original",
+    "title": "raw_record_named_apply_original",
+    "scope": "Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_apply_preserves_spelling",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_apply_preserves_spelling",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_preserves_spelling",
+    "title": "raw_record_named_apply_preserves_spelling",
+    "scope": "Preserve each established source spelling through the named recursive source execution.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_named_apply_source_trace",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_named_apply_source_trace",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_source_trace",
+    "title": "raw_record_named_apply_source_trace",
+    "scope": "Derive exact source keyboard-prefix and ordered I/O facts through the raw named source constructors.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_eval_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_eval_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_eval_cost_erases",
+    "title": "raw_record_certified_eval_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_eval_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_eval_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_eval_resources",
+    "title": "raw_record_certified_eval_resources",
+    "scope": "Recover the explicitly certified final heap and atom ceilings; this does not derive those certificates from arbitrary source execution.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_eval_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_eval_original",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_eval_original",
+    "title": "raw_record_certified_eval_original",
+    "scope": "Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_evlis_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_evlis_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evlis_cost_erases",
+    "title": "raw_record_certified_evlis_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_evlis_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_evlis_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evlis_resources",
+    "title": "raw_record_certified_evlis_resources",
+    "scope": "Recover the explicitly certified final heap and atom ceilings; this does not derive those certificates from arbitrary source execution.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_evlis_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_evlis_original",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evlis_original",
+    "title": "raw_record_certified_evlis_original",
+    "scope": "Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_evcon_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_evcon_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evcon_cost_erases",
+    "title": "raw_record_certified_evcon_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_evcon_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_evcon_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evcon_resources",
+    "title": "raw_record_certified_evcon_resources",
+    "scope": "Recover the explicitly certified final heap and atom ceilings; this does not derive those certificates from arbitrary source execution.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_evcon_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_evcon_original",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evcon_original",
+    "title": "raw_record_certified_evcon_original",
+    "scope": "Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_apply_cost_erases",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_apply_cost_erases",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_apply_cost_erases",
+    "title": "raw_record_certified_apply_cost_erases",
+    "scope": "Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_apply_resources",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_apply_resources",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_apply_resources",
+    "title": "raw_record_certified_apply_resources",
+    "scope": "Recover the explicitly certified final heap and atom ceilings; this does not derive those certificates from arbitrary source execution.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.raw_record_certified_apply_original",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedSourceProperties",
+    "declaration": "SectorLisp.WasmBridge.raw_record_certified_apply_original",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_apply_original",
+    "title": "raw_record_certified_apply_original",
+    "scope": "Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.printMemory",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrint",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.printMemory",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrint SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.printMemory",
+    "title": "printMemory",
+    "scope": "Derive physical PRINT name bytes and bounds from the actual ordered raw-record state.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.RepairedReader.raw_apply_print_result_bounded",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrintResult",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_print_result_bounded",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintResult SectorLisp.WasmBridge.RepairedReader.raw_apply_print_result_bounded",
+    "title": "raw_apply_print_result_bounded",
+    "scope": "Construct full actual PRINT Apply19 with raw-record state and exact ordered output. Only the returned pointer must fit AX; no global 8192-cell heap bound is assumed.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.RepairedReader.raw_record_named_source_print_result_bounded",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrintResult",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_record_named_source_print_result_bounded",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintResult SectorLisp.WasmBridge.RepairedReader.raw_record_named_source_print_result_bounded",
+    "title": "raw_record_named_source_print_result_bounded",
+    "scope": "Return the uniform raw-record machine/source contract from actual PRINT with current names and explicit returned-pointer width.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.RepairedReader.raw_record_named_source_read_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawNamedPrimitiveSource",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_record_named_source_read_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedPrimitiveSource SectorLisp.WasmBridge.RepairedReader.raw_record_named_source_read_simulation",
+    "title": "raw_record_named_source_read_simulation",
+    "scope": "Return the uniform raw-record machine/source contract from original finite raw READ with exact before/after source names and explicit capacities.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.RepairedReader.raw_record_certified_eval_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedMutualSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_record_certified_eval_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.raw_record_certified_eval_simulation",
+    "title": "raw_record_certified_eval_simulation",
+    "scope": "Discharge all18 recursive constructors by the four source recursors and construct actual machine execution with the full raw-record state and ordered I/O. Explicit source certificates, car-first GC compatibility and PRINT result width remain premises; full intended certificate existence is open.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.RepairedReader.raw_record_certified_evlis_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedMutualSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_record_certified_evlis_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.raw_record_certified_evlis_simulation",
+    "title": "raw_record_certified_evlis_simulation",
+    "scope": "Discharge all18 recursive constructors by the four source recursors and construct actual machine execution with the full raw-record state and ordered I/O. Explicit source certificates, car-first GC compatibility and PRINT result width remain premises; full intended certificate existence is open.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.RepairedReader.raw_record_certified_evcon_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedMutualSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_record_certified_evcon_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.raw_record_certified_evcon_simulation",
+    "title": "raw_record_certified_evcon_simulation",
+    "scope": "Discharge all18 recursive constructors by the four source recursors and construct actual machine execution with the full raw-record state and ordered I/O. Explicit source certificates, car-first GC compatibility and PRINT result width remain premises; full intended certificate existence is open.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-mutual-SectorLisp.WasmBridge.RepairedReader.raw_record_certified_apply_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawCertifiedMutualSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_record_certified_apply_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.raw_record_certified_apply_simulation",
+    "title": "raw_record_certified_apply_simulation",
+    "scope": "Discharge all18 recursive constructors by the four source recursors and construct actual machine execution with the full raw-record state and ordered I/O. Explicit source certificates, car-first GC compatibility and PRINT result width remain premises; full intended certificate existence is open.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-program-SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.toRaw",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawStateFromRecord",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.toRaw",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawStateFromRecord SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.toRaw",
+    "title": "RecordEvaluationState.toRaw",
+    "scope": "Derive decoder-admitted raw field memory from the same actual initialized heap and ordered name bytes. Only the source field view is refreshed.",
+    "group": "WASM raw initialized READ and certified program"
+  },
+  {
+    "key": "raw-program-SectorLisp.WasmBridge.RepairedReader.ParseBoundary.raw_record_state",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawParseBoundary",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ParseBoundary.raw_record_state",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParseBoundary SectorLisp.WasmBridge.RepairedReader.ParseBoundary.raw_record_state",
+    "title": "ParseBoundary.raw_record_state",
+    "scope": "Preserve the full raw-record state through actual cache/pending resets and the optional host input replacement.",
+    "group": "WASM raw initialized READ and certified program"
+  },
+  {
+    "key": "raw-program-SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.initialized_read_record",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawParsedRead",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.initialized_read_record",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedRead SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.initialized_read_record",
+    "title": "RawParsedProgram.initialized_read_record",
+    "scope": "Construct full exported READ31 from the actual initialized store and one-page memory, returning the raw-record state, source names, result and ordered parsing observations.",
+    "group": "WASM raw initialized READ and certified program"
+  },
+  {
+    "key": "raw-program-SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.evaluation_inputs",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawParsedRead",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.evaluation_inputs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedRead SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.evaluation_inputs",
+    "title": "RawParsedProgram.evaluation_inputs",
+    "scope": "Derive evaluator entry duties from the actual raw READ post-state and exact intervening host/cache boundary, with scalar source/host capacities explicit.",
+    "group": "WASM raw initialized READ and certified program"
+  },
+  {
+    "key": "raw-program-SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.certified_program",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawParsedProgram",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.certified_program",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedProgram SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.certified_program",
+    "title": "RawParsedProgram.certified_program",
+    "scope": "Construct both exported READ31 and all18 Eval22 calls from the actual initialized store, through the exact host boundary. Recursive source certificates remain explicit; their full intended existence and raw alias/mixed-GC correspondence remain open.",
+    "group": "WASM raw initialized READ and certified program"
+  },
+  {
+    "key": "raw-program-SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.Execution.observations",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawParsedProgram",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.Execution.observations",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedProgram SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.Execution.observations",
+    "title": "RawParsedProgram.Execution.observations",
+    "scope": "Recover separately the exact parser and evaluator output/events, combined fuel/steps and final full raw-record state.",
+    "group": "WASM raw initialized READ and certified program"
+  },
+  {
+    "key": "raw-program-SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.read_fields_program",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawParsedProgram",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.read_fields_program",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedProgram SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.read_fields_program",
+    "title": "RawParsedProgram.read_fields_program",
+    "scope": "Construct the finite READ cost from the original raw READ boundary and compose the initialized program with a subsequent explicitly certified evaluator. No READ cost, machine run or future state is assumed.",
+    "group": "WASM raw initialized READ and certified program"
+  },
+  {
+    "key": "raw-unordered-raw_collect_source_pointer_bounds_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationUnorderedCollection",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_collect_source_pointer_bounds_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationUnorderedCollection SectorLisp.WasmBridge.RepairedReader.raw_collect_source_pointer_bounds_simulation",
+    "title": "raw_collect_source_pointer_bounds_simulation",
+    "scope": "Construct actual native16 using finite child-pointer bounds and exact source peak capacity. Global heap ordering is unnecessary; unreachable forward edges and cycles are admitted. Root representation and source car-first identity remain explicit.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-unordered-raw_evaluation_application_pointer_bounds",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationUnorderedCollection",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_pointer_bounds",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationUnorderedCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_pointer_bounds",
+    "title": "raw_evaluation_application_pointer_bounds",
+    "scope": "Construct complete application20 and actual collect16 from two uniform Evlis/Apply hypotheses using finite heap child-pointer bounds, without global heap ordering.",
+    "group": "WASM raw all18 certified mutual simulation"
+  },
+  {
+    "key": "raw-unordered-raw_evaluation_ordinary_pointer_bounds",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationUnorderedCollection",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_pointer_bounds",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationUnorderedCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_pointer_bounds",
+    "title": "raw_evaluation_ordinary_pointer_bounds",
+    "scope": "Construct ordinary Eval22/dynamic21 and the full application/collector with finite child-pointer bounds. This weaker GC contract is used in all four raw certified mutual simulations.",
+    "group": "WASM raw all18 certified mutual simulation"
   }
 ]

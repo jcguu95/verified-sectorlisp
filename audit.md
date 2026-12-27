@@ -3798,3 +3798,342 @@ These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. Actu
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawApplyRead SectorLisp.WasmBridge.RepairedReader.raw_apply_read_correct
   ```
+
+
+## WASM raw all18 certified mutual simulation
+
+The raw record state now passes through all18 source constructors in the four actual machine simulations. The source recursors discharge every recursive child hypothesis; runs, caller returns and actual native16 collection are constructed. These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. Their source certificates explicitly carry node resources, symbol/environment encoding, car-first GC compatibility and PRINT result width. Certificate existence from the full intended source, arbitrary older metadata and raw PRINT aliases/mixed-GC correspondence remain open. This is not the final full-scope interpreter theorem.
+
+- **raw_record_named_read_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceCost SectorLisp.WasmBridge.raw_record_named_read_cost_erases
+  ```
+
+- **raw_record_named_print_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceCost SectorLisp.WasmBridge.raw_record_named_print_cost_erases
+  ```
+
+- **raw_record_named_read_cost_extension** — Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceCost SectorLisp.WasmBridge.raw_record_named_read_cost_extension
+  ```
+
+- **raw_record_named_print_cost_extension** — Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceCost SectorLisp.WasmBridge.raw_record_named_print_cost_extension
+  ```
+
+- **raw_record_named_eval_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_cost_erases
+  ```
+
+- **raw_record_named_eval_cost_extension** — Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_cost_extension
+  ```
+
+- **raw_record_named_eval_original** — Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_original
+  ```
+
+- **raw_record_named_eval_preserves_spelling** — Preserve each established source spelling through the named recursive source execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_preserves_spelling
+  ```
+
+- **raw_record_named_eval_source_trace** — Derive exact source keyboard-prefix and ordered I/O facts through the raw named source constructors.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_eval_source_trace
+  ```
+
+- **raw_record_named_evlis_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_cost_erases
+  ```
+
+- **raw_record_named_evlis_cost_extension** — Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_cost_extension
+  ```
+
+- **raw_record_named_evlis_original** — Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_original
+  ```
+
+- **raw_record_named_evlis_preserves_spelling** — Preserve each established source spelling through the named recursive source execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_preserves_spelling
+  ```
+
+- **raw_record_named_evlis_source_trace** — Derive exact source keyboard-prefix and ordered I/O facts through the raw named source constructors.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evlis_source_trace
+  ```
+
+- **raw_record_named_evcon_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_cost_erases
+  ```
+
+- **raw_record_named_evcon_cost_extension** — Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_cost_extension
+  ```
+
+- **raw_record_named_evcon_original** — Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_original
+  ```
+
+- **raw_record_named_evcon_preserves_spelling** — Preserve each established source spelling through the named recursive source execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_preserves_spelling
+  ```
+
+- **raw_record_named_evcon_source_trace** — Derive exact source keyboard-prefix and ordered I/O facts through the raw named source constructors.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_evcon_source_trace
+  ```
+
+- **raw_record_named_apply_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_cost_erases
+  ```
+
+- **raw_record_named_apply_cost_extension** — Derive source name-boundary extension from the original parser and unchanged PRINT name boundary.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_cost_extension
+  ```
+
+- **raw_record_named_apply_original** — Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_original
+  ```
+
+- **raw_record_named_apply_preserves_spelling** — Preserve each established source spelling through the named recursive source execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_preserves_spelling
+  ```
+
+- **raw_record_named_apply_source_trace** — Derive exact source keyboard-prefix and ordered I/O facts through the raw named source constructors.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedSourceProperties SectorLisp.WasmBridge.raw_record_named_apply_source_trace
+  ```
+
+- **raw_record_certified_eval_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_eval_cost_erases
+  ```
+
+- **raw_record_certified_eval_resources** — Recover the explicitly certified final heap and atom ceilings; this does not derive those certificates from arbitrary source execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_eval_resources
+  ```
+
+- **raw_record_certified_eval_original** — Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_eval_original
+  ```
+
+- **raw_record_certified_evlis_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evlis_cost_erases
+  ```
+
+- **raw_record_certified_evlis_resources** — Recover the explicitly certified final heap and atom ceilings; this does not derive those certificates from arbitrary source execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evlis_resources
+  ```
+
+- **raw_record_certified_evlis_original** — Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evlis_original
+  ```
+
+- **raw_record_certified_evcon_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evcon_cost_erases
+  ```
+
+- **raw_record_certified_evcon_resources** — Recover the explicitly certified final heap and atom ceilings; this does not derive those certificates from arbitrary source execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evcon_resources
+  ```
+
+- **raw_record_certified_evcon_original** — Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_evcon_original
+  ```
+
+- **raw_record_certified_apply_cost_erases** — Erase explicit source annotations or certificates while retaining exact raw READ/original PRINT source states, tick costs, results and ordered events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_apply_cost_erases
+  ```
+
+- **raw_record_certified_apply_resources** — Recover the explicitly certified final heap and atom ceilings; this does not derive those certificates from arbitrary source execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_apply_resources
+  ```
+
+- **raw_record_certified_apply_original** — Recover the exact finite raw READ/original PRINT source derivation by erasure; this does not prove annotation or certificate existence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedSourceProperties SectorLisp.WasmBridge.raw_record_certified_apply_original
+  ```
+
+- **printMemory** — Derive physical PRINT name bytes and bounds from the actual ordered raw-record state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrint SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.printMemory
+  ```
+
+- **raw_apply_print_result_bounded** — Construct full actual PRINT Apply19 with raw-record state and exact ordered output. Only the returned pointer must fit AX; no global 8192-cell heap bound is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintResult SectorLisp.WasmBridge.RepairedReader.raw_apply_print_result_bounded
+  ```
+
+- **raw_record_named_source_print_result_bounded** — Return the uniform raw-record machine/source contract from actual PRINT with current names and explicit returned-pointer width.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintResult SectorLisp.WasmBridge.RepairedReader.raw_record_named_source_print_result_bounded
+  ```
+
+- **raw_record_named_source_read_simulation** — Return the uniform raw-record machine/source contract from original finite raw READ with exact before/after source names and explicit capacities.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNamedPrimitiveSource SectorLisp.WasmBridge.RepairedReader.raw_record_named_source_read_simulation
+  ```
+
+- **raw_record_certified_eval_simulation** — Discharge all18 recursive constructors by the four source recursors and construct actual machine execution with the full raw-record state and ordered I/O. Explicit source certificates, car-first GC compatibility and PRINT result width remain premises; full intended certificate existence is open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.raw_record_certified_eval_simulation
+  ```
+
+- **raw_record_certified_evlis_simulation** — Discharge all18 recursive constructors by the four source recursors and construct actual machine execution with the full raw-record state and ordered I/O. Explicit source certificates, car-first GC compatibility and PRINT result width remain premises; full intended certificate existence is open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.raw_record_certified_evlis_simulation
+  ```
+
+- **raw_record_certified_evcon_simulation** — Discharge all18 recursive constructors by the four source recursors and construct actual machine execution with the full raw-record state and ordered I/O. Explicit source certificates, car-first GC compatibility and PRINT result width remain premises; full intended certificate existence is open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.raw_record_certified_evcon_simulation
+  ```
+
+- **raw_record_certified_apply_simulation** — Discharge all18 recursive constructors by the four source recursors and construct actual machine execution with the full raw-record state and ordered I/O. Explicit source certificates, car-first GC compatibility and PRINT result width remain premises; full intended certificate existence is open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCertifiedMutualSimulation SectorLisp.WasmBridge.RepairedReader.raw_record_certified_apply_simulation
+  ```
+
+
+## WASM raw initialized READ and certified program
+
+These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. The actual initialized memory, raw READ31 post-state, host reset and Eval22 execution are derived. The evaluator still requires explicit source certificates and scalar source/host capacities; this does not establish their existence for the full intended original specification. Raw PRINT aliases, arbitrary older metadata/mixed-GC correspondence and full success/failure correctness remain open.
+
+- **RecordEvaluationState.toRaw** — Derive decoder-admitted raw field memory from the same actual initialized heap and ordered name bytes. Only the source field view is refreshed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawStateFromRecord SectorLisp.WasmBridge.RepairedReader.RecordEvaluationState.toRaw
+  ```
+
+- **ParseBoundary.raw_record_state** — Preserve the full raw-record state through actual cache/pending resets and the optional host input replacement.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParseBoundary SectorLisp.WasmBridge.RepairedReader.ParseBoundary.raw_record_state
+  ```
+
+- **RawParsedProgram.initialized_read_record** — Construct full exported READ31 from the actual initialized store and one-page memory, returning the raw-record state, source names, result and ordered parsing observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedRead SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.initialized_read_record
+  ```
+
+- **RawParsedProgram.evaluation_inputs** — Derive evaluator entry duties from the actual raw READ post-state and exact intervening host/cache boundary, with scalar source/host capacities explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedRead SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.evaluation_inputs
+  ```
+
+- **RawParsedProgram.certified_program** — Construct both exported READ31 and all18 Eval22 calls from the actual initialized store, through the exact host boundary. Recursive source certificates remain explicit; their full intended existence and raw alias/mixed-GC correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedProgram SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.certified_program
+  ```
+
+- **RawParsedProgram.Execution.observations** — Recover separately the exact parser and evaluator output/events, combined fuel/steps and final full raw-record state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedProgram SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.Execution.observations
+  ```
+
+- **RawParsedProgram.read_fields_program** — Construct the finite READ cost from the original raw READ boundary and compose the initialized program with a subsequent explicitly certified evaluator. No READ cost, machine run or future state is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawParsedProgram SectorLisp.WasmBridge.RepairedReader.RawParsedProgram.read_fields_program
+  ```
+
+
+## WASM raw collection without global heap ordering
+
+These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. Raw all18 certificates now require finite heap child-pointer bounds instead of global heap ordering. Unreachable forward edges and cycles are admitted. Source car-first identity, a finite representation of the copied root and peak capacity remain explicit; arbitrary dangling fields and mixed-GC correspondence remain open.
+
+- **raw_collect_source_pointer_bounds_simulation** — Construct actual native16 using finite child-pointer bounds and exact source peak capacity. Global heap ordering is unnecessary; unreachable forward edges and cycles are admitted. Root representation and source car-first identity remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationUnorderedCollection SectorLisp.WasmBridge.RepairedReader.raw_collect_source_pointer_bounds_simulation
+  ```
+
+- **raw_evaluation_application_pointer_bounds** — Construct complete application20 and actual collect16 from two uniform Evlis/Apply hypotheses using finite heap child-pointer bounds, without global heap ordering.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationUnorderedCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_application_pointer_bounds
+  ```
+
+- **raw_evaluation_ordinary_pointer_bounds** — Construct ordinary Eval22/dynamic21 and the full application/collector with finite child-pointer bounds. This weaker GC contract is used in all four raw certified mutual simulations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationUnorderedCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_pointer_bounds
+  ```
