@@ -571,3 +571,4 @@ import SectorLispWasm.RepairedInitializedPrintAliasEval
 import SectorLispWasm.RepairedRawGcHalfwordBoundary
 
 import SectorLispWasm.RepairedRawGcHalfwordContinuation
+import SectorLispWasm.RepairedOriginalFieldEmbedding

@@ -8958,5 +8958,25 @@
     "title": "raw_read_application_collect_then_eq_halfword",
     "scope": "Original finite READ, heap validity and all18 source children derive prefix closure and collection order, then construct actual native16/drop/EQ with no selected atomic-fetch premise when the actual source entry mark\u22658192. The actual GC-entry common state supplies raw fields; exact copy/fuel/heap/host resources and bindings remain explicit. Both original mixed-GC outcomes, names, full state, memory growth and ordered effects are retained. Smaller marks and full original metadata/alias/recursive/host/successfailure correspondence remain open.",
     "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "original-field-embedding-EvalMemory-original_raw_field",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalFieldEmbedding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.EvalMemory.original_raw_field",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalFieldEmbedding SectorLisp.WasmBridge.RepairedReader.EvalMemory.original_raw_field",
+    "title": "EvalMemory.original_raw_field",
+    "scope": "Same actual evaluator memory embeds every defined original atomic pair into the byte-derived raw view; no refreshed-map equality, ASCII assumption or future native execution is a premise.",
+    "group": "WASM original frozen-field embedding"
+  },
+  {
+    "key": "original-field-embedding-ReaderMemory-original_raw_fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalFieldEmbedding",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.ReaderMemory.original_raw_fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalFieldEmbedding SectorLisp.WasmBridge.RepairedReader.ReaderMemory.original_raw_fetch",
+    "title": "ReaderMemory.original_raw_fetch",
+    "scope": "Actual READ record-memory and original evaluator memory retain every selected frozen-map fetch in the raw record view, with exact heap identity. These actual boundary representations remain explicit; full recursive metadata transport is open.",
+    "group": "WASM original frozen-field embedding"
   }
 ]

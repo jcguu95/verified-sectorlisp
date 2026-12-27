@@ -5813,3 +5813,15 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq_halfword
   ```
+
+- **EvalMemory.original_raw_field** — Same actual evaluator memory embeds every defined original atomic pair into the byte-derived raw view; no refreshed-map equality, ASCII assumption or future native execution is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalFieldEmbedding SectorLisp.WasmBridge.RepairedReader.EvalMemory.original_raw_field
+  ```
+
+- **ReaderMemory.original_raw_fetch** — Actual READ record-memory and original evaluator memory retain every selected frozen-map fetch in the raw record view, with exact heap identity. These actual boundary representations remain explicit; full recursive metadata transport is open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalFieldEmbedding SectorLisp.WasmBridge.RepairedReader.ReaderMemory.original_raw_fetch
+  ```
