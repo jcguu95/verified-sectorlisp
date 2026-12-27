@@ -10,6 +10,9 @@ No original requirement was closed by this documentation change. Gate sizes vary
 these counts provide neither a completion percentage nor a time estimate.
 
 The detailed gates are in [the original roadmap](../progtree/interpreter-wasm.md).
+The [expanded acceptance register](wasm-expanded-gates.md) assigns stable IDs
+to all34 leaves and records their dependencies and concrete acceptance artifacts.
+All34 remain open; prerequisite theorems are tracked separately.
 Each parent remains open until its entire original scope and all dependencies
 are supported by actual source, execution, Lean and delivery evidence.
 

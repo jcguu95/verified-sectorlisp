@@ -346,6 +346,12 @@ is not proved or refuted. Full recursive alias correspondence remains unchecked.
 
 ## Remaining full-scope requirements
 
+The [expanded acceptance register](../docs/wasm-expanded-gates.md) preserves all34
+leaf requirements with stable IDs, explicit dependencies and acceptance artifacts.
+The count includes5 overlapping parent duties and11 original child duties;
+50 open tree boxes are not50 independent tasks. No requirement is closed by
+this expansion. Existing prerequisite evidence remains separately recorded.
+
 Successful correctness is being pursued under the owner's accepted non-exhaustion assumption. The failure-path entries below record additional coverage; successful correctness still requires the full intended source correspondence and host contract. A child is complete only when its linked source establishes the stated connection.
 
 - [ ] Connect every interpreter failure trigger to actual execution.
