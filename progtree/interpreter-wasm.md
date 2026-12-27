@@ -57,6 +57,18 @@ This tree records the current proof status. Each completed item links to its pro
   The compositional proofs retain uniform child hypotheses and finite binding
   ceilings, and pass pinned Lean4.36.0 with standard-axiom audits.
   [Verify the Apply entries](../audit.md#wasm-raw-record-apply-transport).
+- [x] Derive raw-source heap growth, recursive child budgets and GC peak capacity from one parent tick/heap budget —
+  [RepairedRawNodeResources](../wasm-interpreter-proof/SectorLispWasm/RepairedRawNodeResources.lean) and
+  [RepairedRawGcSourceCertificate](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcSourceCertificate.lean).
+  Exact finite car-first copy identity and the final name ceiling remain explicit;
+  no future machine state, global child liveness or represented tree is assumed.
+- [x] Construct raw named costs directly from all18 finite carried-source rules —
+  [RepairedRawConcreteAnnotation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawConcreteAnnotation.lean).
+  The source carries exact records/names, decoder-admitted READ fields, finite
+  executable car-first GC and PRINT's actual decoded AX result. No annotation,
+  cost, resource certificate or machine execution is a premise. Arbitrary older
+  metadata, original PRINT aliases and mixed-order GC correspondence remain open.
+  [Verify these source-only entries](../audit.md#wasm-raw-source-budgets-and-carried-source-annotation).
 - [ ] Thread this raw-record state through all18 recursive source certificates
   and the full program theorem. The preceding local entry and preservation
   results do not complete raw aliases, mixed-GC or success/failure correspondence.

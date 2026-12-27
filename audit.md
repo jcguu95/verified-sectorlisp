@@ -4220,3 +4220,145 @@ These exact Lean4.36.0 proofs use `autoImplicit=false` and standard axioms. The 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationFiniteCollection SectorLisp.WasmBridge.RepairedReader.raw_evaluation_ordinary_finite_collected
   ```
+
+## WASM raw source budgets and carried-source annotation
+
+These source-only entries derive budgets and costs; the full raw source-certificate existence and intended metadata/PRINT/mixed-GC correspondence remain open. Each entry is checked with pinned Lean4.36.0 and `autoImplicit=false`; only standard Lean axioms are admitted.
+
+- **raw_record_named_read_heap_growth** — Derive monotone source heap frontier and tick-bounded growth through raw READ and all18 Eval rules. No machine run or resource certificate is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawHeapGrowth SectorLisp.WasmBridge.raw_record_named_read_heap_growth
+  ```
+
+- **raw_record_named_eval_heap_growth** — Derive monotone source heap frontier and tick-bounded growth through raw READ and all18 Eval rules. No machine run or resource certificate is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawHeapGrowth SectorLisp.WasmBridge.raw_record_named_eval_heap_growth
+  ```
+
+- **raw_record_named_evlis_heap_growth** — Derive raw named Evlis/Evcon/Apply heap growth from their finite source costs, retaining original READ/PRINT and collection.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallHeapGrowth SectorLisp.WasmBridge.raw_record_named_evlis_heap_growth
+  ```
+
+- **raw_record_named_evcon_heap_growth** — Derive raw named Evlis/Evcon/Apply heap growth from their finite source costs, retaining original READ/PRINT and collection.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallHeapGrowth SectorLisp.WasmBridge.raw_record_named_evcon_heap_growth
+  ```
+
+- **raw_record_named_apply_heap_growth** — Derive raw named Evlis/Evcon/Apply heap growth from their finite source costs, retaining original READ/PRINT and collection.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallHeapGrowth SectorLisp.WasmBridge.raw_record_named_apply_heap_growth
+  ```
+
+- **raw_application_source_budgets** — Derive application child budgets, collection peak and final frontier from one parent heap/tick budget and finite source costs.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCallBudgets SectorLisp.WasmBridge.raw_application_source_budgets
+  ```
+
+- **raw_record_eval_node_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_record_eval_node_resources
+  ```
+
+- **raw_record_evlis_node_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_record_evlis_node_resources
+  ```
+
+- **raw_record_evcon_node_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_record_evcon_node_resources
+  ```
+
+- **raw_record_apply_node_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_record_apply_node_resources
+  ```
+
+- **raw_evlis_cons_source_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_evlis_cons_source_resources
+  ```
+
+- **raw_evcon_selected_source_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_evcon_selected_source_resources
+  ```
+
+- **raw_evcon_skipped_source_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_evcon_skipped_source_resources
+  ```
+
+- **raw_anonymous_apply_source_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_anonymous_apply_source_resources
+  ```
+
+- **raw_application_child_source_resources** — Derive endpoint and recursive child resources from one source heap/tick budget and final name ceiling, with no future machine state premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawNodeResources SectorLisp.WasmBridge.raw_application_child_source_resources
+  ```
+
+- **raw_gc_certificate_from_source_budget** — Construct raw finite-copy GC compatibility and endpoint resources from exact source-copy identity and one call budget; peak capacity is derived. No global child liveness, ordering or represented tree is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcSourceCertificate SectorLisp.WasmBridge.raw_gc_certificate_from_source_budget
+  ```
+
+- **raw_application_gc_certificate_from_entry_budget** — Construct raw finite-copy GC compatibility and endpoint resources from exact source-copy identity and one call budget; peak capacity is derived. No global child liveness, ordering or represented tree is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcSourceCertificate SectorLisp.WasmBridge.raw_application_gc_certificate_from_entry_budget
+  ```
+
+- **finite_heap_collect_cost_exists** — Finite executable car-first source collection derives its original logical cost; actual decoded PRINT results derive their AX width. Arbitrary original PRINT aliases and mixed-order correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteSource SectorLisp.WasmBridge.RawConcrete.finite_heap_collect_cost_exists
+  ```
+
+- **PrintEffect.word_fits** — Finite executable car-first source collection derives its original logical cost; actual decoded PRINT results derive their AX width. Arbitrary original PRINT aliases and mixed-order correspondence remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteSource SectorLisp.WasmBridge.RawConcrete.PrintEffect.word_fits
+  ```
+
+- **eval_annotation** — Construct exact raw named costs for all18 carried-source Eval/Evlis/Evcon/Apply rules with raw READ, finite executable car-first GC and actual decoded PRINT. No cost, annotation, resource certificate or machine execution premise. This does not prove arbitrary older metadata, PRINT aliases or full machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteAnnotation SectorLisp.WasmBridge.RawConcrete.eval_annotation
+  ```
+
+- **evlis_annotation** — Construct exact raw named costs for all18 carried-source Eval/Evlis/Evcon/Apply rules with raw READ, finite executable car-first GC and actual decoded PRINT. No cost, annotation, resource certificate or machine execution premise. This does not prove arbitrary older metadata, PRINT aliases or full machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteAnnotation SectorLisp.WasmBridge.RawConcrete.evlis_annotation
+  ```
+
+- **evcon_annotation** — Construct exact raw named costs for all18 carried-source Eval/Evlis/Evcon/Apply rules with raw READ, finite executable car-first GC and actual decoded PRINT. No cost, annotation, resource certificate or machine execution premise. This does not prove arbitrary older metadata, PRINT aliases or full machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteAnnotation SectorLisp.WasmBridge.RawConcrete.evcon_annotation
+  ```
+
+- **apply_annotation** — Construct exact raw named costs for all18 carried-source Eval/Evlis/Evcon/Apply rules with raw READ, finite executable car-first GC and actual decoded PRINT. No cost, annotation, resource certificate or machine execution premise. This does not prove arbitrary older metadata, PRINT aliases or full machine correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawConcreteAnnotation SectorLisp.WasmBridge.RawConcrete.apply_annotation
+  ```
