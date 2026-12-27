@@ -11418,5 +11418,275 @@
     "scope": "Construct full actual Apply19/native31 and the same precise paired Eval result for original frozen named READ, retaining unchanged source atomic fields, metadata and protected entry domain. Cost+1 fuel suffices with unread input; original source byte-prefix facts derive inclusion. Metadata annotation completeness and full all18 integration remain open.",
     "group": "Exact-cost original READ and complete paired callers",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseFrozenRead SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_frozen_read"
+  },
+  {
+    "key": "precise-recursion-RepairedExactEvaluationPrefix-RawRecordExactEvaluationInputs.tracePrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedExactEvaluationPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.tracePrefix",
+    "title": "tracePrefix",
+    "scope": "Derive exact-cost recursive inputs from the actual completed source/machine prefix, preserving unread input, ordered host effects, returned raw state and remaining fuel. Initial representation/capacity duties remain explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.tracePrefix"
+  },
+  {
+    "key": "precise-recursion-RepairedExactEvaluationPrefix-RawRecordExactEvaluationInputs.afterPrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedExactEvaluationPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterPrefix",
+    "title": "afterPrefix",
+    "scope": "Derive exact-cost recursive inputs from the actual completed source/machine prefix, preserving unread input, ordered host effects, returned raw state and remaining fuel. Initial representation/capacity duties remain explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterPrefix"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOrdinary-paired_precise_evaluation_ordinary",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOrdinary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary",
+    "title": "paired_precise_evaluation_ordinary",
+    "scope": "Construct complete ordinary Eval22/native21/global11/application20/native16 and actual returns with uniform precise Evlis/Apply children, full final paired state/maps/counters/ordered I/O. Initial source frontier/closure/trace/capacity duties remain explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseEvlis-paired_precise_evaluation_evlis_cons",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseEvlis",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_cons",
+    "title": "paired_precise_evaluation_evlis_cons",
+    "scope": "Construct full Evlis17 cons from SAME precise Eval22 head and Evlis17 tail, real alloc12 and returns, full pair/maps/raw state/counters/ordered observations. Original pointer/frontier/trace/allocation capacity duties remain explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlis SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_cons"
+  },
+  {
+    "key": "precise-recursion-RepairedExactEvaluationHit-RawRecordExactEvaluationInputs.afterHit",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedExactEvaluationHit",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterHit",
+    "title": "afterHit",
+    "scope": "Transport exact-cost inputs through the real silent dispatch hit, preserving complete returned state, memory and host resources.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationHit SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterHit"
+  },
+  {
+    "key": "precise-recursion-RepairedRawPreciseCollectorInitial-RawRecordExactEvaluationInputs.collectorInitial",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPreciseCollectorInitial",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.collectorInitial",
+    "title": "collectorInitial",
+    "scope": "Derive the actual copy runtime state from the same current exact evaluator state and explicit representation/capacity bounds; no future copy run or unread-input fuel reserve.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPreciseCollectorInitial SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.collectorInitial"
+  },
+  {
+    "key": "precise-recursion-RepairedRawPreciseFiniteCollectorSimulation-raw_precise_finite_collect_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPreciseFiniteCollectorSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_precise_finite_collect_simulation",
+    "title": "raw_precise_finite_collect_simulation",
+    "scope": "Construct complete native16 from the finite source copy and its exact tick cost, preserving root encoding, full raw state, memory and ordered I/O. Initial pointer encoding and physical bounds remain explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPreciseFiniteCollectorSimulation SectorLisp.WasmBridge.RepairedReader.raw_precise_finite_collect_simulation"
+  },
+  {
+    "key": "precise-recursion-RepairedPreciseSavedCollector-raw_precise_paired_collect_saved",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPreciseSavedCollector",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_precise_paired_collect_saved",
+    "title": "raw_precise_paired_collect_saved",
+    "scope": "Transport each original finite mixed collection through real car-first native copying with the parent saved map, complete heap/root correspondence, raw state and observations. Both original source GC orders remain allowed; cut/closure/peak/encoding duties are explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPreciseSavedCollector SectorLisp.WasmBridge.RawGcBoundary.raw_precise_paired_collect_saved"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseCollectionResult-paired_precise_collection_result",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseCollectionResult",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_collection_result",
+    "title": "paired_precise_collection_result",
+    "scope": "Construct the full same PairedEvaluationResult and original saved parent map from original finite collection and exact-cost inputs; representation/closure/peak duties remain explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseCollectionResult SectorLisp.WasmBridge.RawGcBoundary.paired_precise_collection_result"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseResolve-paired_precise_evaluation_resolve",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseResolve",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_resolve",
+    "title": "paired_precise_evaluation_resolve",
+    "scope": "Construct complete actual Apply19 resolution from original finite lookup and a child under the SAME precise paired contract, retaining all returns, final pairing/maps/state/counters/I/O.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseResolve SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_resolve"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseEvcon-paired_precise_evaluation_evcon_predicate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseEvcon",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_predicate",
+    "title": "paired_precise_evaluation_evcon_predicate",
+    "scope": "Construct the real guardless Evcon18 entry and predicate child under the SAME precise paired contract, with current source refetch, actual returned prefix resources and saved/current maps.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvcon SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_predicate"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseEvconCases-paired_precise_evaluation_evcon_selected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_selected",
+    "title": "paired_precise_evaluation_evcon_selected",
+    "scope": "Construct selected/skipped Evcon18 continuations using SAME precise children, original current source fetches, actual dispatch hits, labels and returns, and full final state/maps/ordered observations.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_selected"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseEvconCases-paired_precise_evaluation_evcon_skipped",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_skipped",
+    "title": "paired_precise_evaluation_evcon_skipped",
+    "scope": "Construct selected/skipped Evcon18 continuations using SAME precise children, original current source fetches, actual dispatch hits, labels and returns, and full final state/maps/ordered observations.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_skipped"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseConditional-paired_precise_evaluation_conditional",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseConditional",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_conditional",
+    "title": "paired_precise_evaluation_conditional",
+    "scope": "Construct complete Eval22/native21 COND18 dispatch and returns with the SAME precise Evcon child, full final pairing/maps/raw state/counters/ordered observations.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseConditional SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_conditional"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseApplication-paired_precise_evaluation_application",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseApplication",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application",
+    "title": "paired_precise_evaluation_application",
+    "scope": "Construct complete application20 Evlis17/Apply19/native16 and all caller returns using SAME precise children, exact counters/I/O and original saved map. Original frontier/closure/peak/trace bounds remain explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplication SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseAnonymous-paired_precise_evaluation_anonymous",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseAnonymous",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_anonymous",
+    "title": "paired_precise_evaluation_anonymous",
+    "scope": "Transport original finite Pairlis through real binding allocations and current source refetch, then construct full anonymous Apply19 with the SAME precise Eval22 child and all returns. Binding capacity and initial representation duties remain explicit.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseAnonymous SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_anonymous"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalSourceBranches-paired_precise_evaluation_evlis_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_frozen_source",
+    "title": "paired_precise_evaluation_evlis_frozen_source",
+    "scope": "Derive saved liveness, frontiers, current old closure and source traces from original finite all18 source children, then construct the corresponding precise callers. Source validity/encoding and SAME precise child hypotheses remain explicit; no replacement of frozen READ, PRINT aliases or either GC order.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_frozen_source"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalSourceBranches-paired_precise_evaluation_evcon_selected_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_selected_frozen_source",
+    "title": "paired_precise_evaluation_evcon_selected_frozen_source",
+    "scope": "Derive saved liveness, frontiers, current old closure and source traces from original finite all18 source children, then construct the corresponding precise callers. Source validity/encoding and SAME precise child hypotheses remain explicit; no replacement of frozen READ, PRINT aliases or either GC order.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_selected_frozen_source"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalSourceBranches-paired_precise_evaluation_evcon_skipped_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_skipped_frozen_source",
+    "title": "paired_precise_evaluation_evcon_skipped_frozen_source",
+    "scope": "Derive saved liveness, frontiers, current old closure and source traces from original finite all18 source children, then construct the corresponding precise callers. Source validity/encoding and SAME precise child hypotheses remain explicit; no replacement of frozen READ, PRINT aliases or either GC order.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_skipped_frozen_source"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalSourceBranches-paired_precise_evaluation_application_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application_frozen_source",
+    "title": "paired_precise_evaluation_application_frozen_source",
+    "scope": "Derive saved liveness, frontiers, current old closure and source traces from original finite all18 source children, then construct the corresponding precise callers. Source validity/encoding and SAME precise child hypotheses remain explicit; no replacement of frozen READ, PRINT aliases or either GC order.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application_frozen_source"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalSourceOrdinary-paired_precise_evaluation_ordinary_frozen_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalSourceOrdinary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary_frozen_source",
+    "title": "paired_precise_evaluation_ordinary_frozen_source",
+    "scope": "Derive source boundary duties from original Evlis/Apply children and construct complete ordinary Eval22/native21/application20/native16 under the SAME precise child contract; no separate application induction hypothesis.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary_frozen_source"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalBudget-paired_precise_evaluation_application_original_budget",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalBudget",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application_original_budget",
+    "title": "paired_precise_evaluation_application_original_budget",
+    "scope": "Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application_original_budget"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalBudget-paired_precise_evaluation_ordinary_original_budget",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalBudget",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary_original_budget",
+    "title": "paired_precise_evaluation_ordinary_original_budget",
+    "scope": "Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary_original_budget"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalBudget-paired_precise_evaluation_evlis_original_budget",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalBudget",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_original_budget",
+    "title": "paired_precise_evaluation_evlis_original_budget",
+    "scope": "Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_original_budget"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalBudget-paired_precise_evaluation_anonymous_original_budget",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalBudget",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_anonymous_original_budget",
+    "title": "paired_precise_evaluation_anonymous_original_budget",
+    "scope": "Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_anonymous_original_budget"
+  },
+  {
+    "key": "precise-recursion-RepairedPairedPreciseOriginalBudget-paired_precise_evaluation_frozen_read_original_budget",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedPreciseOriginalBudget",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_frozen_read_original_budget",
+    "title": "paired_precise_evaluation_frozen_read_original_budget",
+    "scope": "Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_frozen_read_original_budget"
+  },
+  {
+    "key": "precise-recursion-RepairedCollectorZeroAbort-EvaluatorState.collect_zero_abort",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedCollectorZeroAbort",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.EvaluatorState.collect_zero_abort",
+    "title": "collect_zero_abort",
+    "scope": "Construct actual collect16 entry/frontier save and copy15 zero-fuel tick abort4 from the SAME returned zero-fuel evaluator state. Retain real collector/copy frames and unexecuted GC continuation; no future failure/copy execution premise. READ-before-collector composition remains open.",
+    "group": "Exact-cost original recursive evaluator and collector",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCollectorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.collect_zero_abort"
   }
 ]

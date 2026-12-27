@@ -7353,3 +7353,171 @@ The full original finite READ cost now suffices without charging the unconsumed 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseFrozenRead SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_frozen_read
   ```
+
+## Exact-cost original recursive evaluator and collector
+
+Original recursive evaluator callers now share the exact-cost input contract used by READ. Original finite source children derive liveness, frontier, closure and trace duties; one sufficient source entry budget supplies collector/allocation capacities. Actual mixed collection retains the saved parent map, full heap/state and ordered observations. Actual collect16 first saves the frontier and then copy15 reaches the zero-fuel tick abort, retaining its pending GC continuation. These proofs were aided by Muse Spark and Codex.
+
+The final all18 mutual induction has not yet discharged every child hypothesis. Initial pointer/atomic encoding, named metadata, protected READ domain, source/physical/host bounds remain explicit. Original PRINT aliases, both source GC orders and frozen/refreshed READ remain distinct. READ-before-collector failure composition, initialized/admitted host correctness and the whole interpreter remain open.
+
+- **tracePrefix** — Derive exact-cost recursive inputs from the actual completed source/machine prefix, preserving unread input, ordered host effects, returned raw state and remaining fuel. Initial representation/capacity duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.tracePrefix
+  ```
+
+- **afterPrefix** — Derive exact-cost recursive inputs from the actual completed source/machine prefix, preserving unread input, ordered host effects, returned raw state and remaining fuel. Initial representation/capacity duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterPrefix
+  ```
+
+- **paired_precise_evaluation_ordinary** — Construct complete ordinary Eval22/native21/global11/application20/native16 and actual returns with uniform precise Evlis/Apply children, full final paired state/maps/counters/ordered I/O. Initial source frontier/closure/trace/capacity duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary
+  ```
+
+- **paired_precise_evaluation_evlis_cons** — Construct full Evlis17 cons from SAME precise Eval22 head and Evlis17 tail, real alloc12 and returns, full pair/maps/raw state/counters/ordered observations. Original pointer/frontier/trace/allocation capacity duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvlis SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_cons
+  ```
+
+- **afterHit** — Transport exact-cost inputs through the real silent dispatch hit, preserving complete returned state, memory and host resources.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedExactEvaluationHit SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.afterHit
+  ```
+
+- **collectorInitial** — Derive the actual copy runtime state from the same current exact evaluator state and explicit representation/capacity bounds; no future copy run or unread-input fuel reserve.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPreciseCollectorInitial SectorLisp.WasmBridge.RepairedReader.RawRecordExactEvaluationInputs.collectorInitial
+  ```
+
+- **raw_precise_finite_collect_simulation** — Construct complete native16 from the finite source copy and its exact tick cost, preserving root encoding, full raw state, memory and ordered I/O. Initial pointer encoding and physical bounds remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPreciseFiniteCollectorSimulation SectorLisp.WasmBridge.RepairedReader.raw_precise_finite_collect_simulation
+  ```
+
+- **raw_precise_paired_collect_saved** — Transport each original finite mixed collection through real car-first native copying with the parent saved map, complete heap/root correspondence, raw state and observations. Both original source GC orders remain allowed; cut/closure/peak/encoding duties are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPreciseSavedCollector SectorLisp.WasmBridge.RawGcBoundary.raw_precise_paired_collect_saved
+  ```
+
+- **paired_precise_collection_result** — Construct the full same PairedEvaluationResult and original saved parent map from original finite collection and exact-cost inputs; representation/closure/peak duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseCollectionResult SectorLisp.WasmBridge.RawGcBoundary.paired_precise_collection_result
+  ```
+
+- **paired_precise_evaluation_resolve** — Construct complete actual Apply19 resolution from original finite lookup and a child under the SAME precise paired contract, retaining all returns, final pairing/maps/state/counters/I/O.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseResolve SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_resolve
+  ```
+
+- **paired_precise_evaluation_evcon_predicate** — Construct the real guardless Evcon18 entry and predicate child under the SAME precise paired contract, with current source refetch, actual returned prefix resources and saved/current maps.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvcon SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_predicate
+  ```
+
+- **paired_precise_evaluation_evcon_selected** — Construct selected/skipped Evcon18 continuations using SAME precise children, original current source fetches, actual dispatch hits, labels and returns, and full final state/maps/ordered observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_selected
+  ```
+
+- **paired_precise_evaluation_evcon_skipped** — Construct selected/skipped Evcon18 continuations using SAME precise children, original current source fetches, actual dispatch hits, labels and returns, and full final state/maps/ordered observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseEvconCases SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_skipped
+  ```
+
+- **paired_precise_evaluation_conditional** — Construct complete Eval22/native21 COND18 dispatch and returns with the SAME precise Evcon child, full final pairing/maps/raw state/counters/ordered observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseConditional SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_conditional
+  ```
+
+- **paired_precise_evaluation_application** — Construct complete application20 Evlis17/Apply19/native16 and all caller returns using SAME precise children, exact counters/I/O and original saved map. Original frontier/closure/peak/trace bounds remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseApplication SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application
+  ```
+
+- **paired_precise_evaluation_anonymous** — Transport original finite Pairlis through real binding allocations and current source refetch, then construct full anonymous Apply19 with the SAME precise Eval22 child and all returns. Binding capacity and initial representation duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseAnonymous SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_anonymous
+  ```
+
+- **paired_precise_evaluation_evlis_frozen_source** — Derive saved liveness, frontiers, current old closure and source traces from original finite all18 source children, then construct the corresponding precise callers. Source validity/encoding and SAME precise child hypotheses remain explicit; no replacement of frozen READ, PRINT aliases or either GC order.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_frozen_source
+  ```
+
+- **paired_precise_evaluation_evcon_selected_frozen_source** — Derive saved liveness, frontiers, current old closure and source traces from original finite all18 source children, then construct the corresponding precise callers. Source validity/encoding and SAME precise child hypotheses remain explicit; no replacement of frozen READ, PRINT aliases or either GC order.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_selected_frozen_source
+  ```
+
+- **paired_precise_evaluation_evcon_skipped_frozen_source** — Derive saved liveness, frontiers, current old closure and source traces from original finite all18 source children, then construct the corresponding precise callers. Source validity/encoding and SAME precise child hypotheses remain explicit; no replacement of frozen READ, PRINT aliases or either GC order.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evcon_skipped_frozen_source
+  ```
+
+- **paired_precise_evaluation_application_frozen_source** — Derive saved liveness, frontiers, current old closure and source traces from original finite all18 source children, then construct the corresponding precise callers. Source validity/encoding and SAME precise child hypotheses remain explicit; no replacement of frozen READ, PRINT aliases or either GC order.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceBranches SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application_frozen_source
+  ```
+
+- **paired_precise_evaluation_ordinary_frozen_source** — Derive source boundary duties from original Evlis/Apply children and construct complete ordinary Eval22/native21/application20/native16 under the SAME precise child contract; no separate application induction hypothesis.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalSourceOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary_frozen_source
+  ```
+
+- **paired_precise_evaluation_application_original_budget** — Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_application_original_budget
+  ```
+
+- **paired_precise_evaluation_ordinary_original_budget** — Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_ordinary_original_budget
+  ```
+
+- **paired_precise_evaluation_evlis_original_budget** — Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_evlis_original_budget
+  ```
+
+- **paired_precise_evaluation_anonymous_original_budget** — Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_anonymous_original_budget
+  ```
+
+- **paired_precise_evaluation_frozen_read_original_budget** — Derive GC scratch/final allocation/binding capacity from one sufficient original source entry budget for application, ordinary Eval, Evlis, anonymous Apply and original frozen READ. Initial encoding/name/domain/resource and appropriate precise child duties remain explicit; this sufficient budget is not claimed for every native success.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPreciseOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_frozen_read_original_budget
+  ```
+
+- **collect_zero_abort** — Construct actual collect16 entry/frontier save and copy15 zero-fuel tick abort4 from the SAME returned zero-fuel evaluator state. Retain real collector/copy frames and unexecuted GC continuation; no future failure/copy execution premise. READ-before-collector composition remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedCollectorZeroAbort SectorLisp.WasmBridge.RepairedReader.EvaluatorState.collect_zero_abort
+  ```
