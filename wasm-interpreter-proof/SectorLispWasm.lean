@@ -578,3 +578,5 @@ import SectorLispWasm.RepairedPartialFieldLift
 import SectorLispWasm.RepairedPartialFieldGcContinuation
 
 import SectorLispWasm.RepairedOriginalReadBoundary
+
+import SectorLispWasm.RepairedMixedGcPrintTransport

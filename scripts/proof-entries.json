@@ -9228,5 +9228,95 @@
     "title": "original_warmup_read",
     "scope": "Every finite original initialized READ derives its own source-only cost, then constructs actual warmup36 and native31 under ordinary source-size/fuel/host duties. No named-cost certificate, selected expression, refreshed source map, future run or post-state representation is a premise. Full interpreter metadata/native22/failure coverage remains open.",
     "group": "Original native READ field boundary"
+  },
+  {
+    "key": "mixed-gc-print-object_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.object_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.object_cost",
+    "title": "object_cost",
+    "scope": "Every original finite atom/name/list PRINT object derivation transports across the node permutation, retaining exact incoming/outgoing raw registers, ordered requests and tick cost. Only the forward heap-field relation is required.",
+    "group": "Original PRINT across mixed GC"
+  },
+  {
+    "key": "mixed-gc-print-list_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.list_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.list_cost",
+    "title": "list_cost",
+    "scope": "Original proper, cell-tail and dotted PRINT lists retain exact registers, ordered requests and costs under heap-field transport; no target PRINT derivation or atomic-field fixedness is assumed.",
+    "group": "Original PRINT across mixed GC"
+  },
+  {
+    "key": "mixed-gc-print-arguments_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.arguments_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.arguments_cost",
+    "title": "arguments_cost",
+    "scope": "The original NIL/non-NIL argument marker and initial CR are preserved under pointer relocation, retaining incoming DX and complete recursive PRINT observations.",
+    "group": "Original PRINT across mixed GC"
+  },
+  {
+    "key": "mixed-gc-print-builtin_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.builtin_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.builtin_cost",
+    "title": "builtin_cost",
+    "scope": "Complete original PRINT transports to the other heap with every chosen returned alias unchanged, exact cost/events and full state components. Common frontier and incoming world/registers are explicit; the returned alias is not asserted equal to its relocation.",
+    "group": "Original PRINT across mixed GC"
+  },
+  {
+    "key": "mixed-gc-print-alias_live",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.alias_live",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.alias_live",
+    "title": "alias_live",
+    "scope": "Every original PRINT alias remains live after the node permutation at the common compacted frontier; no global sixteen-bit heap window is imposed.",
+    "group": "Original PRINT across mixed GC"
+  },
+  {
+    "key": "mixed-gc-print-alias_registers_iff",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.alias_registers_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.alias_registers_iff",
+    "title": "alias_registers_iff",
+    "scope": "At the same actual PRINT return registers, a relocated typed alias is allowed exactly when its original sixteen-bit encoding agrees. Liveness follows from the common frontier; encoding agreement does not assert typed pointer equality.",
+    "group": "Original PRINT across mixed GC"
+  },
+  {
+    "key": "mixed-gc-print-builtin_mapped_alias",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.builtin_mapped_alias",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.builtin_mapped_alias",
+    "title": "builtin_mapped_alias",
+    "scope": "Complete original PRINT can return the relocated alias under the exact raw-register encoding duty, with full state/cost/events retained. The unconditional unchanged-alias entry still retains every original outcome.",
+    "group": "Original PRINT across mixed GC"
+  },
+  {
+    "key": "mixed-gc-print-mixed_gc_builtin",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.mixed_gc_builtin",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.mixed_gc_builtin",
+    "title": "mixed_gc_builtin",
+    "scope": "Any two genuine original mixed-GC outcomes transport complete original recursive PRINT with the same chosen alias and full state/cost/I-O. Original old-prefix closure and an old environment derive heap and DX duties; no target PRINT or future native run is a premise. The alias itself is not silently relocated.",
+    "group": "Original PRINT across mixed GC"
+  },
+  {
+    "key": "mixed-gc-print-mixed_gc_builtin_same_dx",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedMixedGcPrintTransport",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.mixed_gc_builtin_same_dx",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.mixed_gc_builtin_same_dx",
+    "title": "mixed_gc_builtin_same_dx",
+    "scope": "Any two genuine original mixed-GC outcomes retain arbitrary original incoming DX and every returned alias, exact cost/I-O and full state, without an old-environment premise. The environment operand stays unchanged; its typed relocation is a separate duty. Original old-prefix closure remains explicit.",
+    "group": "Original PRINT across mixed GC"
   }
 ]

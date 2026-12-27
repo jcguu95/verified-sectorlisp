@@ -5981,3 +5981,59 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.original_warmup_read
   ```
+
+## Original PRINT across mixed GC
+
+- **object_cost** — Every original finite atom/name/list PRINT object derivation transports across the node permutation, retaining exact incoming/outgoing raw registers, ordered requests and tick cost. Only the forward heap-field relation is required.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.object_cost
+  ```
+
+- **list_cost** — Original proper, cell-tail and dotted PRINT lists retain exact registers, ordered requests and costs under heap-field transport; no target PRINT derivation or atomic-field fixedness is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.list_cost
+  ```
+
+- **arguments_cost** — The original NIL/non-NIL argument marker and initial CR are preserved under pointer relocation, retaining incoming DX and complete recursive PRINT observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.arguments_cost
+  ```
+
+- **builtin_cost** — Complete original PRINT transports to the other heap with every chosen returned alias unchanged, exact cost/events and full state components. Common frontier and incoming world/registers are explicit; the returned alias is not asserted equal to its relocation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.builtin_cost
+  ```
+
+- **alias_live** — Every original PRINT alias remains live after the node permutation at the common compacted frontier; no global sixteen-bit heap window is imposed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.alias_live
+  ```
+
+- **alias_registers_iff** — At the same actual PRINT return registers, a relocated typed alias is allowed exactly when its original sixteen-bit encoding agrees. Liveness follows from the common frontier; encoding agreement does not assert typed pointer equality.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.alias_registers_iff
+  ```
+
+- **builtin_mapped_alias** — Complete original PRINT can return the relocated alias under the exact raw-register encoding duty, with full state/cost/events retained. The unconditional unchanged-alias entry still retains every original outcome.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.builtin_mapped_alias
+  ```
+
+- **mixed_gc_builtin** — Any two genuine original mixed-GC outcomes transport complete original recursive PRINT with the same chosen alias and full state/cost/I-O. Original old-prefix closure and an old environment derive heap and DX duties; no target PRINT or future native run is a premise. The alias itself is not silently relocated.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.mixed_gc_builtin
+  ```
+
+- **mixed_gc_builtin_same_dx** — Any two genuine original mixed-GC outcomes retain arbitrary original incoming DX and every returned alias, exact cost/I-O and full state, without an old-environment premise. The environment operand stays unchanged; its typed relocation is a separate duty. Original old-prefix closure remains explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedMixedGcPrintTransport SectorLisp.WasmBridge.RawGcBoundary.MixedPrint.mixed_gc_builtin_same_dx
+  ```
