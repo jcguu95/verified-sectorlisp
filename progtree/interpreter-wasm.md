@@ -24,6 +24,16 @@ This tree records the current proof status. Each completed item links to its pro
   [RawWordEncoding](../wasm-interpreter-proof/SectorLispWasm/RawWordEncoding.lean) and
   [RepairedRawFieldView](../wasm-interpreter-proof/SectorLispWasm/RepairedRawFieldView.lean).
   No whole-heap8192 bound or cell-liveness premise is added.
+- [x] Extend the same raw-record recursive contract to saved-tail Evlis cons —
+  [RepairedRawEvaluationEvlis](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationEvlis.lean).
+  The proof transports exact source keyboard-prefix effects and uniform child
+  hypotheses through the actual caller and allocation, with the saved tail from
+  before head Eval. It passes pinned Lean4.36.0 and standard-axiom audits.
+  It is a compositional induction step, not certificate construction.
+  [RepairedRawEvaluationSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationSimulation.lean)
+  defines the wider common contract;
+  [the recursive transport audit](../audit.md#wasm-raw-record-recursive-transport)
+  records its prefix/resource lemmas and uniform base/primitive entries.
 - [ ] Thread this raw-record state through all18 recursive source certificates
   and the full program theorem. The preceding local entry and preservation
   results do not complete raw aliases, mixed-GC or success/failure correspondence.

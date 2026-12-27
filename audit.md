@@ -3522,3 +3522,92 @@ These entries extend the existing repaired interpreter invariant to decoder-admi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawReadValue SectorLisp.WasmBridge.RepairedReader.raw_read_value_correct
   ```
+
+
+## WASM raw-record recursive transport
+
+These source modules pass pinned Lean4.36.0 with `autoImplicit=false`, using only standard Lean axioms. The uniform contract retains the existing machine and complete current record state. The Evlis theorem is a compositional induction step; source-only certificate construction and full all18 raw-field simulation remain open.
+
+- **RawRecordEvaluationInputs.afterSilent** — An actual silent prefix transports the full raw-record state and derives child host, input and fuel duties.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationResources SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterSilent
+  ```
+
+- **RawRecordEvaluationInputs.tracePrefix** — A parent source trace supplies a smaller child trace and its resource bounds.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.tracePrefix
+  ```
+
+- **RawRecordEvaluationInputs.afterPrefix** — Exact source keyboard-prefix effects and actual ordered I/O transport the wider raw state and remaining child capacities.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterPrefix
+  ```
+
+- **raw_evaluation_evlis_cons** — Compositional Evlis cons induction step: uniform head/tail child hypotheses, an exact source keyboard trace and an allocation ceiling construct the saved-tail caller, alloc12 and complete raw-record result. The two child simulations and source certificates are not constructed by this lemma.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationEvlis SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evlis_cons
+  ```
+
+- **raw_uniform_nil** — The actual nil entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_nil
+  ```
+
+- **raw_uniform_eval_nil** — The actual eval_nil entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_eval_nil
+  ```
+
+- **raw_uniform_evlis_nil** — The actual evlis_nil entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_evlis_nil
+  ```
+
+- **raw_uniform_symbol** — The actual symbol entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_symbol
+  ```
+
+- **raw_uniform_quote** — The actual quote entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_quote
+  ```
+
+- **raw_uniform_apply_atom** — Actual Apply19 ATOM satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_atom
+  ```
+
+- **raw_uniform_apply_eq** — Actual Apply19 EQ satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_eq
+  ```
+
+- **raw_uniform_apply_car** — Actual Apply19 CAR satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_car
+  ```
+
+- **raw_uniform_apply_cdr** — Actual Apply19 CDR satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_cdr
+  ```
+
+- **raw_uniform_apply_cons** — Actual Apply19 CONS satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_cons
+  ```

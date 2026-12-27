@@ -5358,5 +5358,145 @@
     "title": "raw_read_value_correct",
     "scope": "Full actual native31 resets arbitrary runtime pending exactly once and returns the complete raw-record state at final RAM with original parse result and ordered events. Finite ReadCost, initial state and resource/host duties remain explicit. All18 raw-field integration remains open.",
     "group": "WASM raw-record evaluator continuation"
+  },
+  {
+    "key": "raw-recursive-RawRecordEvaluationInputs-afterSilent",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationResources",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterSilent",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationResources SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterSilent",
+    "title": "RawRecordEvaluationInputs.afterSilent",
+    "scope": "An actual silent prefix transports the full raw-record state and derives child host, input and fuel duties. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-RawRecordEvaluationInputs-tracePrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.tracePrefix",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.tracePrefix",
+    "title": "RawRecordEvaluationInputs.tracePrefix",
+    "scope": "A parent source trace supplies a smaller child trace and its resource bounds. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-RawRecordEvaluationInputs-afterPrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationPrefix",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterPrefix",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationPrefix SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterPrefix",
+    "title": "RawRecordEvaluationInputs.afterPrefix",
+    "scope": "Exact source keyboard-prefix effects and actual ordered I/O transport the wider raw state and remaining child capacities. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_evaluation_evlis_cons",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationEvlis",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evlis_cons",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationEvlis SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evlis_cons",
+    "title": "raw_evaluation_evlis_cons",
+    "scope": "Compositional Evlis cons induction step: uniform head/tail child hypotheses, an exact source keyboard trace and an allocation ceiling construct the saved-tail caller, alloc12 and complete raw-record result. The two child simulations and source certificates are not constructed by this lemma. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_nil",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_nil",
+    "title": "raw_uniform_nil",
+    "scope": "The actual nil entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_eval_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_eval_nil",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_eval_nil",
+    "title": "raw_uniform_eval_nil",
+    "scope": "The actual eval_nil entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_evlis_nil",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_evlis_nil",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_evlis_nil",
+    "title": "raw_uniform_evlis_nil",
+    "scope": "The actual evlis_nil entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_symbol",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_symbol",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_symbol",
+    "title": "raw_uniform_symbol",
+    "scope": "The actual symbol entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_quote",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformBase",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_quote",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformBase SectorLisp.WasmBridge.RepairedReader.raw_uniform_quote",
+    "title": "raw_uniform_quote",
+    "scope": "The actual quote entry satisfies the full raw-record recursive contract, including source ceilings, fuel/steps, growth, ordered effects and remaining input. Entry source and finite resource duties remain explicit. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_apply_atom",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_atom",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_atom",
+    "title": "raw_uniform_apply_atom",
+    "scope": "Actual Apply19 ATOM satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_apply_eq",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_eq",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_eq",
+    "title": "raw_uniform_apply_eq",
+    "scope": "Actual Apply19 EQ satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_apply_car",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_car",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_car",
+    "title": "raw_uniform_apply_car",
+    "scope": "Actual Apply19 CAR satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_apply_cdr",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_cdr",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_cdr",
+    "title": "raw_uniform_apply_cdr",
+    "scope": "Actual Apply19 CDR satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-recursive-raw_uniform_apply_cons",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawUniformPrimitives",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_cons",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_cons",
+    "title": "raw_uniform_apply_cons",
+    "scope": "Actual Apply19 CONS satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced. Full all18 raw-field correspondence remains open.",
+    "group": "WASM raw-record recursive transport"
   }
 ]

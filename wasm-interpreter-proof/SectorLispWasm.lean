@@ -445,3 +445,5 @@ import SectorLispWasm.ObjectCellFuelFailure
 
 import SectorLispWasm.RepairedRawEvaluationBase
 import SectorLispWasm.RepairedRawReadValue
+import SectorLispWasm.RepairedRawUniformPrimitives
+import SectorLispWasm.RepairedRawEvaluationEvlis
