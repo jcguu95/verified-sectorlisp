@@ -5699,14 +5699,52 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.conditions
   ```
 
-- **initialized_native_read** — Construct the complete actual native31 READ from the verified restored one-page initialized store, using the exact5000-leaf input and unchanged defaults. Return the full raw evaluator state, rootcell10006/frontier10007/names+newA478/finish480, exact fuel944943/steps55057, memory growth, ordered BIOS effects and remaining stream. Caller instance equality and the admitted host bindings remain explicit; no future run or post-state representation is assumed. Eval22 and full intended correspondence remain open.
+- **initialized_native_read** — Construct the complete actual native31 READ from the verified restored one-page initialized store, using the exact5000-leaf input and unchanged defaults. Return the full raw evaluator state, rootcell10006/frontier10007/names+newA478/finish480, exact fuel944943/steps55057, memory growth, ordered BIOS effects and remaining stream. Caller instance equality and the admitted host bindings remain explicit; no future run or post-state representation is assumed. This READ-only entry is followed by the concrete initialized Eval22 entry; full intended correspondence remains open.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.initialized_native_read
   ```
 
-- **initialized_warmup_read** — Connect actual run36 warmup to that complete native31 READ through the exact host fuel/steps writes and rule reset, retaining the initialized caller/memory/default settings and full returned READ state. These are two real native calls with an explicit JavaScript boundary, not an invented combined call. Subsequent Eval execution and full intended correspondence remain open.
+- **initialized_warmup_read** — Connect actual run36 warmup to that complete native31 READ through the exact host fuel/steps writes and rule reset, retaining the initialized caller/memory/default settings and full returned READ state. These are two real native calls with an explicit JavaScript boundary, not an invented combined call. The concrete initialized Eval22 entry supplies subsequent execution; full intended correspondence remains open.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalInitializedNativeRead SectorLisp.WasmBridge.OriginalInitializedNativeRead.initialized_warmup_read
+  ```
+
+## Initialized native PRINT alias evaluator
+
+- **certified_atom_print** — Construct the canonical PRINT/ATOM source branch at exactly20 ticks from its actual nine-field heap shell and spelling. Derive every temporary allocation, stopped finite copy, per-node capacity and final unchanged heap, with exact EQ output. No future run or source certificate is a premise. The original NIL alias and full original correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInitializedPrintAliasEval SectorLisp.WasmBridge.InitializedPrintAliasEval.certified_atom_print
+  ```
+
+- **initialized_source** — The exact ORIGINAL initialized20032-key READ derives the complete native evaluator certificate: rootcell10006/frontier10007/names+A478/finish480, canonical T result at20 ticks, exact EQ output and final parsed heap. Preserve the original frozen source READ separately from reader-only raw field transport. No post-READ shell oracle, complete READ or evaluator certificate is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInitializedPrintAliasEval SectorLisp.WasmBridge.InitializedPrintAliasEval.initialized_source
+  ```
+
+- **conditions** — All scalar queue/fuel/heap/atom/output/event duties for READ55057 and Eval20 follow under unchanged default limits, with a finite peak ceiling10009/480 and the actual two-event source trace. No target execution or represented successor state is a duty.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInitializedPrintAliasEval SectorLisp.WasmBridge.InitializedPrintAliasEval.conditions
+  ```
+
+- **initialized_read_eval** — Construct actual native31 READ and native22 Eval from the exact5000-leaf original input, restored initialized store and one-page memory, connected by the real parse host boundary. The result is T at20 evaluator ticks with EQ output and the exact parsed heap; full raw state, names, memory growth and ordered effects are retained. No successful machine run or source certificate is a premise. Full original metadata/mixed-GC/alias/host/successfailure correspondence remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInitializedPrintAliasEval SectorLisp.WasmBridge.InitializedPrintAliasEval.initialized_read_eval
+  ```
+
+- **initialized_observations** — Derive separated parser/evaluator host observations and full final raw state from those actual calls: fuel944923/steps55077, exact parsed heap, evaluator output EQ and two ordered events. The original source READ and full actual READ/Eval Execution are retained, not replaced by runtime observations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInitializedPrintAliasEval SectorLisp.WasmBridge.InitializedPrintAliasEval.initialized_observations
+  ```
+
+- **initialized_warmup_read_eval** — Construct all three actual calls, run36 warmup plus native31 READ and native22 Eval, with exact intermediate fuel/steps/rules restoration and parse boundary. Default limits, original initialized input, full returned state, exact parsed heap and T/EQ result are preserved. These explicit native calls and host boundaries do not discharge the full original interpreter correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInitializedPrintAliasEval SectorLisp.WasmBridge.InitializedPrintAliasEval.initialized_warmup_read_eval
   ```

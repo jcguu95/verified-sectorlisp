@@ -101,8 +101,20 @@ initialized store and retains explicit caller instance equality and host binding
 No successor representation or future run is a premise.
 [Verify entries](../audit.md#original-initialized-native-warmup-and-read).
 
-The next obligation is formal actual Eval22 execution and the required full
-correspondence. Runtime observations alone do not discharge it.
+[RepairedInitializedPrintAliasEval](../wasm-interpreter-proof/SectorLispWasm/RepairedInitializedPrintAliasEval.lean)
+now constructs actual native22 Eval and its complete run36/native31/native22
+composition with explicit host boundaries. The finite source certificate derives
+every temporary allocation and stopped copy within peak10009/480, returns T at20
+ticks, emits exactly EQ and restores the exact parsed heap. All scalar resource
+and host duties follow under unchanged defaults. The full final raw state has
+fuel944923/steps55077, retaining the actual names/frontier, memory growth and
+ordered effects. Parser observations are kept separately from cleared evaluator
+output. No post-READ heap, evaluator certificate or future machine run is assumed.
+[Verify six entries](../audit.md#initialized-native-print-alias-evaluator).
+
+This is the concrete initialized execution, not the full required original
+correspondence. The original NIL alias remains admitted separately; its existence
+alone does not reject every refinement direction.
 The original metadata, mixed-GC, full success/failure and admitted host scope
 remain unchanged and open.
 
