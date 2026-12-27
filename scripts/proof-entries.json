@@ -12328,5 +12328,75 @@
     "scope": "Current ORIGINAL records derive name bytes/non-NUL/atom/memory capacities and construct complete actual raw-record Apply19PRINT28 with BOTH markers, arbitrary successful name-prefix output/event exception, exact store/ticks/earlier I/O/suspended callers. Initial raw state/fuel/host capacities/no mutations explicit; no name memory oracle, child failure/run. Other mutation/GC/failures/initialized host/full Goal stay open.",
     "group": "Complete raw Apply19 PRINT28 host limit failures",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintHostFailure SectorLisp.WasmBridge.RepairedReader.raw_apply_print_atom_host_limit_failure"
+  },
+  {
+    "key": "outer-print-host-print_prefix_frame",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintFaultState",
+    "declaration": "SectorLisp.WasmBridge.print_prefix_frame",
+    "title": "print_prefix_frame",
+    "scope": "Every finite actual PRINT tick prefix preserves all non-counter globals and memory instances.",
+    "group": "Full application and ordinary Eval PRINT host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintFaultState SectorLisp.WasmBridge.print_prefix_frame"
+  },
+  {
+    "key": "outer-print-host-list_print_prefix_state",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintFaultState",
+    "declaration": "SectorLisp.WasmBridge.list_print_prefix_state",
+    "title": "list_print_prefix_state",
+    "scope": "The list/count view retains exact fuel and wrapping steps through arbitrary PRINT tick prefixes.",
+    "group": "Full application and ordinary Eval PRINT host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintFaultState SectorLisp.WasmBridge.list_print_prefix_state"
+  },
+  {
+    "key": "outer-print-host-afterPrintPrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintFaultState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterPrintPrefix",
+    "title": "afterPrintPrefix",
+    "scope": "Full raw-record evaluator state retains heap, cache, ordered names, limits, pending input, dynamic count and memory through arbitrary PRINT prefixes.",
+    "group": "Full application and ordinary Eval PRINT host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintFaultState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterPrintPrefix"
+  },
+  {
+    "key": "outer-print-host-afterApplyPrintPrefix",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintFaultState",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterApplyPrintPrefix",
+    "title": "afterApplyPrintPrefix",
+    "scope": "Actual Apply19 entry and object34/name33 tick prefix retain every raw field at the precise fault store.",
+    "group": "Full application and ordinary Eval PRINT host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintFaultState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterApplyPrintPrefix"
+  },
+  {
+    "key": "outer-print-host-paired_precise_application_print_atom_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedApplicationPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_print_atom_host_limit_failure",
+    "title": "paired_precise_application_print_atom_host_limit_failure",
+    "scope": "Complete application20 constructs a precise Evlis success prefix followed by the actual raw Apply19PRINT28 atomic name-prefix output/event fault; paired heap/map, raw prefix/fault state, earlier I/O and suspended collector/callers survive. No second IH/future failure/run.",
+    "group": "Full application and ordinary Eval PRINT host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_print_atom_host_limit_failure"
+  },
+  {
+    "key": "outer-print-host-paired_precise_application_quote_print_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedApplicationPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_quote_print_host_limit_failure",
+    "title": "paired_precise_application_quote_print_host_limit_failure",
+    "scope": "Genuine original single QUOTE/NIL/alloc12 Evlis constructs the complete application20PRINT failure without a child IH, future fault or run; initial source/raw/fuel/host capacities/no mutations explicit.",
+    "group": "Full application and ordinary Eval PRINT host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_quote_print_host_limit_failure"
+  },
+  {
+    "key": "outer-print-host-paired_precise_ordinary_quote_print_host_limit_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedOrdinaryPrintHostFailure",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_host_limit_failure",
+    "title": "paired_precise_ordinary_quote_print_host_limit_failure",
+    "scope": "Actual Eval22 tick/CAR-CDR/native21/dynamic11 and original QUOTE/NIL/alloc12 application20 construct the full raw Apply19PRINT28 output/event fault; full paired/raw prefix/fault state and pending outer callers/collector retained. No child IH/future failure/run; initialized reachability/other guards/mutations/whole Goal open.",
+    "group": "Full application and ordinary Eval PRINT host faults",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_host_limit_failure"
   }
 ]

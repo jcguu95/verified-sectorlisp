@@ -7965,3 +7965,51 @@ Initial raw representation/heap fetch/fuel/host capacities and no-mutation dutie
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintHostFailure SectorLisp.WasmBridge.RepairedReader.raw_apply_print_atom_host_limit_failure
   ```
+
+## Full application and ordinary Eval PRINT host faults
+
+Complete ordinary Eval22 now constructs its tick, CAR/CDR, native21 and dynamic11 increment, then original single QUOTE/NIL Evlis17 and alloc12, application20 and the complete raw Apply19/PRINT28 atomic name-prefix output/event fault. Both paired heap/maps and full raw-record state survive at the successful prefix and precise fault store, with earlier I/O, pending input and all suspended outer native/collector/PRINT continuations. A separate application theorem composes a SAME precise Evlis construction with the actual raw PRINT fault, without a second IH. No child IH, future fault/run or normal return is supplied in the original QUOTE or Eval22 constructions. These proofs were aided by Muse Spark and Codex.
+
+Initial source fetch/name records, liveness, allocation, raw representation, fuel and host capacities remain explicit; no mutations are admitted here. Successful prefix capacity is charged separately from PRINT's failing call. These are concrete output/event failure paths, not all recursive guards/import/GC/mutation failures or initialized host reachability. Original typed all18/aliases/metadata/mixed-GC/success obligations and the initialized alias counterexample remain; no whole-interpreter checkbox is closed.
+
+- **print_prefix_frame** — Every finite actual PRINT tick prefix preserves all non-counter globals and memory instances.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintFaultState SectorLisp.WasmBridge.print_prefix_frame
+  ```
+
+- **list_print_prefix_state** — The list/count view retains exact fuel and wrapping steps through arbitrary PRINT tick prefixes.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintFaultState SectorLisp.WasmBridge.list_print_prefix_state
+  ```
+
+- **afterPrintPrefix** — Full raw-record evaluator state retains heap, cache, ordered names, limits, pending input, dynamic count and memory through arbitrary PRINT prefixes.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintFaultState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterPrintPrefix
+  ```
+
+- **afterApplyPrintPrefix** — Actual Apply19 entry and object34/name33 tick prefix retain every raw field at the precise fault store.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintFaultState SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationState.afterApplyPrintPrefix
+  ```
+
+- **paired_precise_application_print_atom_host_limit_failure** — Complete application20 constructs a precise Evlis success prefix followed by the actual raw Apply19PRINT28 atomic name-prefix output/event fault; paired heap/map, raw prefix/fault state, earlier I/O and suspended collector/callers survive. No second IH/future failure/run.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_print_atom_host_limit_failure
+  ```
+
+- **paired_precise_application_quote_print_host_limit_failure** — Genuine original single QUOTE/NIL/alloc12 Evlis constructs the complete application20PRINT failure without a child IH, future fault or run; initial source/raw/fuel/host capacities/no mutations explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_quote_print_host_limit_failure
+  ```
+
+- **paired_precise_ordinary_quote_print_host_limit_failure** — Actual Eval22 tick/CAR-CDR/native21/dynamic11 and original QUOTE/NIL/alloc12 application20 construct the full raw Apply19PRINT28 output/event fault; full paired/raw prefix/fault state and pending outer callers/collector retained. No child IH/future failure/run; initialized reachability/other guards/mutations/whole Goal open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_host_limit_failure
+  ```
