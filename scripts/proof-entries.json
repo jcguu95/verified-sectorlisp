@@ -9178,5 +9178,55 @@
     "title": "initial_field_inclusion",
     "scope": "The same actual initialized memory derives inclusion of the entire original frozen atomic-field domain into the raw view of all original ordered records. No source-map equality, selected finite expression, ASCII projection, metadata witness or future runtime execution is assumed.",
     "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "original-read-boundary-read_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadBoundary",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.read_correct",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.read_correct",
+    "title": "read_correct",
+    "scope": "Every original finite READ constructs actual native31 with exact state, frozen atomic map, names, bytes frame and ordered I/O. The same final memory derives defined-field inclusion and atom-only fields. Entry memory/domain, atom-only initial fields and finite resource/host inputs remain explicit.",
+    "group": "Original native READ field boundary"
+  },
+  {
+    "key": "original-read-boundary-initialized_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadBoundary",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_read",
+    "title": "initialized_read",
+    "scope": "Every finite original READ under every admitted browser option constructs native31 from actual initialized memory and closures, retaining the frozen source map and deriving inclusion/atom-only duties. Only ordinary source-size, fuel and host capacities remain explicit; no chosen expression, refreshed-map equality or successful future run is assumed.",
+    "group": "Original native READ field boundary"
+  },
+  {
+    "key": "original-read-boundary-initialized_read_lift_eval",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadBoundary",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_read_lift_eval",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_read_lift_eval",
+    "title": "initialized_read_lift_eval",
+    "scope": "Actual initialized original READ supplies entry inclusion and atom-only fields for all18 record-named Eval branches, deriving the exact raw source child and both final duties while retaining all original PRINT aliases and both mixed-GC orders. This is a source lift after native31; native22 and arbitrary original metadata annotation are not claimed.",
+    "group": "Original native READ field boundary"
+  },
+  {
+    "key": "original-read-boundary-initialized_warmup_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadBoundary",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_warmup_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_warmup_read",
+    "title": "initialized_warmup_read",
+    "scope": "Every admitted browser setting and finite original READ constructs both actual warmup36 and native31, separated by exact fuel/steps restoration and host rule reset. Full original frozen-map state, memory and ordered observations are retained; scalar capacities and host duties remain explicit.",
+    "group": "Original native READ field boundary"
+  },
+  {
+    "key": "original-read-boundary-original_warmup_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadBoundary",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.original_warmup_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.original_warmup_read",
+    "title": "original_warmup_read",
+    "scope": "Every finite original initialized READ derives its own source-only cost, then constructs actual warmup36 and native31 under ordinary source-size/fuel/host duties. No named-cost certificate, selected expression, refreshed source map, future run or post-state representation is a premise. Full interpreter metadata/native22/failure coverage remains open.",
+    "group": "Original native READ field boundary"
   }
 ]

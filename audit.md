@@ -5949,3 +5949,35 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.initial_field_inclusion
   ```
+
+## Original native READ field boundary
+
+- **read_correct** — Every original finite READ constructs actual native31 with exact state, frozen atomic map, names, bytes frame and ordered I/O. The same final memory derives defined-field inclusion and atom-only fields. Entry memory/domain, atom-only initial fields and finite resource/host inputs remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.read_correct
+  ```
+
+- **initialized_read** — Every finite original READ under every admitted browser option constructs native31 from actual initialized memory and closures, retaining the frozen source map and deriving inclusion/atom-only duties. Only ordinary source-size, fuel and host capacities remain explicit; no chosen expression, refreshed-map equality or successful future run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_read
+  ```
+
+- **initialized_read_lift_eval** — Actual initialized original READ supplies entry inclusion and atom-only fields for all18 record-named Eval branches, deriving the exact raw source child and both final duties while retaining all original PRINT aliases and both mixed-GC orders. This is a source lift after native31; native22 and arbitrary original metadata annotation are not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_read_lift_eval
+  ```
+
+- **initialized_warmup_read** — Every admitted browser setting and finite original READ constructs both actual warmup36 and native31, separated by exact fuel/steps restoration and host rule reset. Full original frozen-map state, memory and ordered observations are retained; scalar capacities and host duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.initialized_warmup_read
+  ```
+
+- **original_warmup_read** — Every finite original initialized READ derives its own source-only cost, then constructs actual warmup36 and native31 under ordinary source-size/fuel/host duties. No named-cost certificate, selected expression, refreshed source map, future run or post-state representation is a premise. Full interpreter metadata/native22/failure coverage remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadBoundary SectorLisp.WasmBridge.RepairedReader.OriginalReadBoundary.original_warmup_read
+  ```

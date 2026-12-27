@@ -576,3 +576,5 @@ import SectorLispWasm.RepairedOriginalFieldEmbedding
 import SectorLispWasm.RepairedPartialFieldLift
 
 import SectorLispWasm.RepairedPartialFieldGcContinuation
+
+import SectorLispWasm.RepairedOriginalReadBoundary
