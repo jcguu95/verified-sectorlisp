@@ -582,3 +582,5 @@ import SectorLispWasm.RepairedOriginalReadBoundary
 import SectorLispWasm.RepairedMixedGcPrintTransport
 
 import SectorLispWasm.RepairedRawGcThenPrint
+
+import SectorLispWasm.RepairedReadChildrenGcThenPrint

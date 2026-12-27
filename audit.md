@@ -6045,3 +6045,29 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcThenPrint SectorLisp.WasmBridge.RawGcBoundary.raw_collect_then_print_alias
   ```
+
+## Original READ and application children to GC PRINT
+
+- **print_cost_field_lift** — Every original finite PRINT derivation retains its chosen alias, raw return registers, cost, ordered events and final state when replacing only the atomic-field view. Neither metadata stability nor defined-field inclusion is required.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadChildrenGcThenPrint SectorLisp.WasmBridge.RawGcBoundary.print_cost_field_lift
+  ```
+
+- **raw_read_application_collect_then_print** — Original READ and every raw named application child derive collection order and prefix closure before actual native16/drop/Apply19 PRINT. Either original mixed-GC outcome and every chosen alias are retained with exact AX/full raw state/ordered effects. GC-entry runtime/resources, old environment and the one selected atomic-fetch duty remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadChildrenGcThenPrint SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_print
+  ```
+
+- **partial_children_collect_then_print** — All18 record-named children derive the actual selected raw fetch and atomic duty from entry defined-field inclusion and atom-only fields. Original READ derives closure/order, and finite PRINT lifts without a metadata duty. Actual GC/PRINT has exact AX and full state/effects; metadata stability, entry field invariants, old environment and GC-entry runtime/resources remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadChildrenGcThenPrint SectorLisp.WasmBridge.RawGcBoundary.partial_children_collect_then_print
+  ```
+
+- **original_native_read_children_collect_then_print** — The same completed original native31 return supplies entry field inclusion and atom-only invariants; its original READ cost derives erased READ/prefix closure. All18 source children then lead to actual native16/drop/Apply19 PRINT with exact AX and full state/effects. No initial field/selected-atomic/closed-prefix/order premise is needed. The intervening source children are lifted, rather than claimed to be machine runs; metadata stability, old environment and actual GC-entry runtime/resources remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadChildrenGcThenPrint SectorLisp.WasmBridge.RawGcBoundary.original_native_read_children_collect_then_print
+  ```
