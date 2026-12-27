@@ -8335,3 +8335,31 @@ These six execution theorems construct full Eval22/native21/dynamic11/COND18 cal
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvlisTailPrintHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evlis_completed_head_print_cons_tail_host_limit_failure
   ```
+
+## Skipped Evcon and full COND PRINT tail faults
+
+These four execution theorems construct the previously missing NIL-predicate branch: actual Evcon18 completes ANY precise successful predicate trace, re-fetches the CURRENT original clause tail, executes hit8 and recursive18, and constructs the original QUOTE/NIL/alloc12/PRINT successful head followed by dotted/cons atomic-tail host failure. Full Eval22/native21/dynamic11/COND18 wrappers retain all nested labels and returns. Only the successful predicate IH remains explicit; no failed-tail/PRINT-head IH or future target run/failure/state is assumed. All THREE raw PRINT states, current pairing, saved environment/map, memory growth, exact counters, consumed input and combined earlier I/O survive. No normal return is invented after failure. Source/fields/old-pointer/frontier/trace/pairing/raw/exact fuel/separate capacities/no mutations remain explicit. Arbitrary deeper/mixed recursion, original metadata/typed PRINT aliases/mixed-GC outcomes, remaining guards/import/mutations/admitted hosts and full all18 initialization and success/failure correspondence remain open. The initialized counterexample and refinement direction are preserved. These proofs were aided by Muse Spark and Codex.
+
+- **paired_precise_evcon_skipped_quote_print_dotted_tail_host_limit_failure** — Actual guardless Evcon18 completes ANY precise successful NIL predicate trace, re-fetches the CURRENT original tail, executes hit8 and recursive18, then constructs genuine QUOTE/NIL/alloc12 and PRINT with ANY finite ORIGINAL successful head before a dotted atomic-tail host fault. Only the successful predicate IH is explicit; no failed-tail/PRINT-head IH or future target source/run/failure/state. All THREE raw PRINT states, saved maps/environment, exact counters, consumed input, ordered earlier I/O and every pending return survive. Initial original source/fields/old pointers/frontier/trace/pairing/raw/exact fuel/separate output-event capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconSkippedPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_skipped_quote_print_dotted_tail_host_limit_failure
+  ```
+
+- **paired_precise_evcon_skipped_quote_print_cons_tail_host_limit_failure** — Actual guardless Evcon18 completes ANY precise successful NIL predicate trace, re-fetches the CURRENT original tail, executes hit8 and recursive18, then constructs genuine QUOTE/NIL/alloc12 and PRINT with ANY finite ORIGINAL successful head before a cons atomic-tail host fault. Only the successful predicate IH is explicit; no failed-tail/PRINT-head IH or future target source/run/failure/state. All THREE raw PRINT states, saved maps/environment, exact counters, consumed input, ordered earlier I/O and every pending return survive. Initial original source/fields/old pointers/frontier/trace/pairing/raw/exact fuel/separate output-event capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedEvconSkippedPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evcon_skipped_quote_print_cons_tail_host_limit_failure
+  ```
+
+- **paired_precise_conditional_skipped_quote_print_dotted_tail_host_limit_failure** — Full actual Eval22 tick/current ORIGINAL COND node/native21/dynamic11/hit3 constructs the skipped Evcon and its tail fault in suspended label0/return/dynamic/native contexts. Actual guardless Evcon18 completes ANY precise successful NIL predicate trace, re-fetches the CURRENT original tail, executes hit8 and recursive18, then constructs genuine QUOTE/NIL/alloc12 and PRINT with ANY finite ORIGINAL successful head before a dotted atomic-tail host fault. Only the successful predicate IH is explicit; no failed-tail/PRINT-head IH or future target source/run/failure/state. All THREE raw PRINT states, saved maps/environment, exact counters, consumed input, ordered earlier I/O and every pending return survive. Initial original source/fields/old pointers/frontier/trace/pairing/raw/exact fuel/separate output-event capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedConditionalSkippedPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_conditional_skipped_quote_print_dotted_tail_host_limit_failure
+  ```
+
+- **paired_precise_conditional_skipped_quote_print_cons_tail_host_limit_failure** — Full actual Eval22 tick/current ORIGINAL COND node/native21/dynamic11/hit3 constructs the skipped Evcon and its tail fault in suspended label0/return/dynamic/native contexts. Actual guardless Evcon18 completes ANY precise successful NIL predicate trace, re-fetches the CURRENT original tail, executes hit8 and recursive18, then constructs genuine QUOTE/NIL/alloc12 and PRINT with ANY finite ORIGINAL successful head before a cons atomic-tail host fault. Only the successful predicate IH is explicit; no failed-tail/PRINT-head IH or future target source/run/failure/state. All THREE raw PRINT states, saved maps/environment, exact counters, consumed input, ordered earlier I/O and every pending return survive. Initial original source/fields/old pointers/frontier/trace/pairing/raw/exact fuel/separate output-event capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedConditionalSkippedPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_conditional_skipped_quote_print_cons_tail_host_limit_failure
+  ```
