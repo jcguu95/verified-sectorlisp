@@ -28,3 +28,41 @@ JavaScript syntax/coercion semantics proof or a completed interpreter theorem.
 The original metadata/READ scope and all remaining unchecked duties are kept.
 
 Work aided by Muse Spark and Codex.
+
+## Count bounds from allocation and collection
+
+[SignedHostAllocCollect](../wasm-interpreter-proof/SectorLispWasm/SignedHostAllocCollect.lean)
+derives the current exported-count bound internally at two concrete return
+boundaries. `allocation_event_outcome_matches` uses the full allocator's exact
+returned count update and successful limit guard. `collected_event_outcome_matches`
+uses the count lookup and reduced-frontier bound in the actual collector's
+returned `CollectedState`. Both match the complete event outcome for every
+ordered mutation list, including normal replies and faults; neither takes an
+additional current-count bound or successful mutation as a premise.
+
+The host count address must match the concrete allocator/collector count
+address, and the runtime heap limit must be accepted by the wrapper. These
+results discharge the current-count premise at those two boundaries only.
+Global propagation through initialization, failed prefixes and arbitrary
+recursive interpreter callers remains open. Existing original metadata/READ
+scope, mixed-GC obligations and all unchecked requirements are retained.
+Work aided by Muse Spark and Codex.
+
+## Complete image count-writer classification
+
+[CountGlobalWrites](../wasm-interpreter-proof/SectorLispWasm/CountGlobalWrites.lean)
+traverses every native body and every nested block, loop and both if branches.
+`count_writers` proves that the complete current module's count-writing native
+function indices are exactly `[12,16]`, the allocator and collector.
+`decoded_count_writers` transports this classification through the existing
+whole-module decoder equality for the exact shipped `RepairedImage.bytes`.
+This checks the full module, rather than a selected body subset or raw byte
+pattern. Calls are classified at their module bodies; imported host mutations
+preserve globals by the preceding signed mutation proof.
+
+This is a static write-site certificate. It does not itself prove a bound
+through every machine prefix, or arbitrary host/global changes. The dynamic
+invariant must still justify allocator guards, collector saved marks/frontiers
+and call frames at every reachable update. The two return-boundary results
+above remain partial dependencies of that full proof.
+Work aided by Muse Spark and Codex.

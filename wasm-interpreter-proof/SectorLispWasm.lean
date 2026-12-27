@@ -726,3 +726,5 @@ import SectorLispWasm.RepairedPairedOriginalReadEvlisTailPrintHostFailure
 import SectorLispWasm.OriginalReadDeterminism
 import SectorLispWasm.OriginalFrozenReadEvalGap
 import SectorLispWasm.SignedHostMutations
+import SectorLispWasm.SignedHostAllocCollect
+import SectorLispWasm.CountGlobalWrites

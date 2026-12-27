@@ -8447,3 +8447,40 @@ lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
 
 The OD serial-cache root build and five declaration/axiom audits pass with
 standard axioms only. Work aided by Muse Spark and Codex.
+
+## Signed count bounds at allocator and collector return
+
+[SignedHostAllocCollect](wasm-interpreter-proof/SectorLispWasm/SignedHostAllocCollect.lean)
+exports `SignedHost.allocation_event_outcome_matches` and
+`SignedHost.collected_event_outcome_matches`. They derive the count bound from
+the exact `fullAllocStore` count update/successful limit guard and from the
+returned `CollectedState`, respectively. Complete signed event normal/fault
+outcomes then match the existing host model for arbitrary ordered mutations.
+No additional current-count bound, mutation success or future run is assumed.
+Host count binding and accepted heap limit remain explicit. Arbitrary recursive
+caller and failed-prefix bound propagation still require proof.
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/SignedHostAllocCollect.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+The OD serial-cache root build and both declaration/axiom audits verify the
+new source with standard axioms only. Work aided by Muse Spark and Codex.
+
+## Complete shipped count-writer scan
+
+[CountGlobalWrites](wasm-interpreter-proof/SectorLispWasm/CountGlobalWrites.lean)
+exports `count_writers` and `decoded_count_writers`. The recursive AST scan
+includes every native body and all nested blocks, loops and both if branches;
+its exact result is `[12,16]`. The second theorem uses the existing whole-image
+decoder certificate. This is a full static write-site classification, not a
+dynamic bound invariant or arbitrary host-change guarantee.
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/CountGlobalWrites.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+The current root build and four new count-state/write-site theorem audits
+verify standard axioms only. Work aided by Muse Spark and Codex.

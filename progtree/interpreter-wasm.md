@@ -511,3 +511,20 @@ arbitrary ordered mutations and event replies/faults, then constructs successful
 and failed typed event import calls. Concrete exported count ≤ accepted heap
 limit ≤ 1000000 remains explicit; deriving it through the whole interpreter is
 still open. No source scope or unchecked requirement is changed.
+
+## Returned allocation and collector count bounds
+
+[The two concrete count-bound bridges](../docs/wasm-signed-host-count.md#count-bounds-from-allocation-and-collection) derive the current count
+bound internally from the actual allocator return update/limit guard and the
+collector's returned reduced-frontier state. Complete signed event outcomes
+match for arbitrary ordered mutations, including faults and earlier writes.
+Accepted heap limit and host count binding remain explicit; full recursive
+count-bound propagation and the original whole-interpreter scope remain open.
+
+## Complete shipped count-writer classification
+
+[The kernel-certified module scan](../docs/wasm-signed-host-count.md#complete-image-count-writer-classification) proves that only alloc12 and
+collect16 write the count global in any native body of the complete decoded
+shipped image, traversing all nested branches/blocks/loops. Dynamic prefix,
+saved-mark/frontier and call-frame invariants still require proof; this static
+certificate does not close the full host or interpreter requirements.
