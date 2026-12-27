@@ -8518,3 +8518,21 @@ lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
 
 The final OD root and four-declaration axiom audit must pass with standard
 axioms only. Work aided by Muse Spark and Codex.
+
+## Actual machine global-frame and update-path certificates
+
+[GlobalFrameExecution](wasm-interpreter-proof/SectorLispWasm/GlobalFrameExecution.lean)
+exports six theorems: normal host/terminal fault global frames, Core/browser
+single-step update classification, and exact in-bounds global-write paths for
+arbitrary actual finite prefixes and host-failed executions. Native contexts,
+memory growth/writes, invocation and trap-producing operations are included.
+The path certificate does not yet prove reachable writer identity or numerical
+count/saved-mark bounds; original interpreter requirements remain open.
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/GlobalFrameExecution.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+The OD current module/root and six-declaration audit must pass with standard
+axioms only. Work aided by Muse Spark and Codex.

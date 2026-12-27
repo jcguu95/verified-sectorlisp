@@ -100,3 +100,30 @@ host replies. Signed event correspondence at bounded count and actual native
 call execution remain supplied by the preceding bridge. Full dynamic count,
 saved-mark and call-frame induction are still required; no full interpreter
 requirement is closed. Work aided by Muse Spark and Codex.
+
+## Actual machine global-write paths
+
+[GlobalFrameExecution](../wasm-interpreter-proof/SectorLispWasm/GlobalFrameExecution.lean)
+connects the all-import frame result to real `BrowserStep` host returns and
+`BrowserFaultAt` exceptions. `host_step_globals` preserves the complete globals
+at a normal typed pending host call; `fault_at_globals` preserves them at a
+terminal exception, without supplying a return or native resumption.
+
+`reduce_globals` classifies every Core reduction, including label/local
+contexts: globals are unchanged or exactly one existing global is replaced,
+retaining its mutability. Invocation, memory writes/growth and trap-producing
+operations contribute no global update. `browser_step_globals` extends this
+classification to all actual browser steps; imported hosts preserve globals.
+
+`browser_run_globals` constructs a `GlobalWrites` path for every actual finite
+Core/host prefix, with an in-bounds lookup for each native global replacement.
+`failed_execution_globals` constructs the same path through a full actual
+host-failed execution; the terminal exception adds no global write. No capacity,
+count bound, successful-source-program or future-run premise is introduced.
+
+This is a dynamic update-path certificate, not a count bound. It does not yet
+identify each reachable update with alloc12/collect16 or establish their saved
+marks/frontiers, nor prove original all18 metadata/mixed-GC refinement. The
+complete decoded image writer scan and returned-count bridges remain separate
+dependencies for that next induction. No remaining requirement is closed.
+Work aided by Muse Spark and Codex.

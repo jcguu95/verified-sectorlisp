@@ -717,3 +717,13 @@ preserves the entire global list for every computed browser outcome, including
 all five typed imports, mutation faults, output/event-limit errors and abort.
 It needs no count/capacity bound and retains earlier memory writes. This is a
 model frame theorem; the full dynamic count/call-frame induction remains open.
+
+## Actual Core/host global-write paths
+
+[The dynamic global-frame certificate](../docs/wasm-signed-host-count.md#actual-machine-global-write-paths)
+connects all import outcomes to actual normal steps and terminal failures. Every
+Core step either preserves globals or replaces one existing global, including
+nested label/local contexts. Every actual finite browser prefix and host-failed
+execution has the corresponding in-bounds global-write path. Reachable writer
+provenance and count/saved-mark bounds still require proof; no unchecked duty
+is closed and the original metadata/mixed-GC scope is retained.
