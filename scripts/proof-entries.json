@@ -7698,5 +7698,145 @@
     "title": "RepairedIntern.original_capacity_terminal",
     "scope": "Specialize the complete native28 capacity failure to the original ordered name records: the fast table introduces no extra source names. Representation, finite token bounds and concrete bindings are explicit; no successful run or future failure certificate is a premise.",
     "group": "WASM complete Intern28 capacity failure"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.decode_call_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrFailureBindings",
+    "declaration": "SectorLisp.WasmBridge.decode_call_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailureBindings SectorLisp.WasmBridge.decode_call_failure",
+    "title": "decode_call_failure",
+    "scope": "Reuse the existing invalid decoder-body proof and retain its exact pending abort through actual native decoder8. The original DecodeFailure module and its earlier entries are unchanged.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.addr_atomic_field_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrFieldFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_atomic_field_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFieldFailure SectorLisp.WasmBridge.addr_atomic_field_failure",
+    "title": "addr_atomic_field_failure",
+    "scope": "Construct actual atomic load16_u/decoder8 failures, including a bad second field after successful first validation, through the full addr9 body. Also construct the unaligned non-atom body rejection. Preserve exact code6/loaded-word detail, whole store and suspended early-return/cell suffixes; actual memory and finite load bounds are explicit.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.addr_first_field_body_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrFieldFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_first_field_body_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFieldFailure SectorLisp.WasmBridge.addr_first_field_body_failure",
+    "title": "addr_first_field_body_failure",
+    "scope": "Construct actual atomic load16_u/decoder8 failures, including a bad second field after successful first validation, through the full addr9 body. Also construct the unaligned non-atom body rejection. Preserve exact code6/loaded-word detail, whole store and suspended early-return/cell suffixes; actual memory and finite load bounds are explicit.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.addr_second_field_body_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrFieldFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_second_field_body_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFieldFailure SectorLisp.WasmBridge.addr_second_field_body_failure",
+    "title": "addr_second_field_body_failure",
+    "scope": "Construct actual atomic load16_u/decoder8 failures, including a bad second field after successful first validation, through the full addr9 body. Also construct the unaligned non-atom body rejection. Preserve exact code6/loaded-word detail, whole store and suspended early-return/cell suffixes; actual memory and finite load bounds are explicit.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.addr_unaligned_body_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrFieldFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_unaligned_body_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFieldFailure SectorLisp.WasmBridge.addr_unaligned_body_failure",
+    "title": "addr_unaligned_body_failure",
+    "scope": "Construct actual atomic load16_u/decoder8 failures, including a bad second field after successful first validation, through the full addr9 body. Also construct the unaligned non-atom body rejection. Preserve exact code6/loaded-word detail, whole store and suspended early-return/cell suffixes; actual memory and finite load bounds are explicit.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.addr_bound_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrCountFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_bound_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrCountFailure SectorLisp.WasmBridge.addr_bound_failure",
+    "title": "addr_bound_failure",
+    "scope": "Execute the successful raw-cell decoder, index assignment and actual unsigned count guard through the complete addr9 body to abort4 code4/index. Retain changed internal local1 and unchanged whole store; no address arithmetic, cell loads or future failure run is assumed.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.addr_cell_count_body_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.AddrCountFailure",
+    "declaration": "SectorLisp.WasmBridge.addr_cell_count_body_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrCountFailure SectorLisp.WasmBridge.addr_cell_count_body_failure",
+    "title": "addr_cell_count_body_failure",
+    "scope": "Execute the successful raw-cell decoder, index assignment and actual unsigned count guard through the complete addr9 body to abort4 code4/index. Retain changed internal local1 and unchanged whole store; no address arithmetic, cell loads or future failure run is assumed.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.field_calls_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.FieldFailureCalls",
+    "declaration": "SectorLisp.WasmBridge.field_calls_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureCalls SectorLisp.WasmBridge.field_calls_failure",
+    "title": "field_calls_failure",
+    "scope": "Every concrete atom-span, first/second stored-halfword, unaligned input or cell-count trigger propagates through all actual native9/CAR10/CDR11 calls. BrowserRun reaches exact abort4 reason/detail with complete store, caller and host world unchanged and no normal resumption. Source conditions and bindings contain no machine-run/future-failure premise; cell CAR/CDR loads have no separate decoder8 call.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.field_calls_terminal",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.FieldFailureCalls",
+    "declaration": "SectorLisp.WasmBridge.field_calls_terminal",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureCalls SectorLisp.WasmBridge.field_calls_terminal",
+    "title": "field_calls_terminal",
+    "scope": "Every concrete atom-span, first/second stored-halfword, unaligned input or cell-count trigger propagates through all actual native9/CAR10/CDR11 calls. BrowserRun reaches exact abort4 reason/detail with complete store, caller and host world unchanged and no normal resumption. Source conditions and bindings contain no machine-run/future-failure premise; cell CAR/CDR loads have no separate decoder8 call.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.aligned_raw_cell",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.FieldFailureConditions",
+    "declaration": "SectorLisp.WasmBridge.aligned_raw_cell",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureConditions SectorLisp.WasmBridge.aligned_raw_cell",
+    "title": "aligned_raw_cell",
+    "scope": "Derive an exact source cell encoding from every raw aligned non-atom i32, without liveness/window assumptions; turn the actual full-domain unsigned count rejection or any invalid finite atomic field pair into the complete native-call failure triggers.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.raw_count_failure_trigger",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.FieldFailureConditions",
+    "declaration": "SectorLisp.WasmBridge.raw_count_failure_trigger",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureConditions SectorLisp.WasmBridge.raw_count_failure_trigger",
+    "title": "raw_count_failure_trigger",
+    "scope": "Derive an exact source cell encoding from every raw aligned non-atom i32, without liveness/window assumptions; turn the actual full-domain unsigned count rejection or any invalid finite atomic field pair into the complete native-call failure triggers.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.atomic_invalid_failure_trigger",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.FieldFailureConditions",
+    "declaration": "SectorLisp.WasmBridge.atomic_invalid_failure_trigger",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureConditions SectorLisp.WasmBridge.atomic_invalid_failure_trigger",
+    "title": "atomic_invalid_failure_trigger",
+    "scope": "Derive an exact source cell encoding from every raw aligned non-atom i32, without liveness/window assumptions; turn the actual full-domain unsigned count rejection or any invalid finite atomic field pair into the complete native-call failure triggers.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.initialized_field_count_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedFieldFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_field_count_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedFieldFailure SectorLisp.WasmBridge.initialized_field_count_failure",
+    "title": "initialized_field_count_failure",
+    "scope": "Derive actual address/CAR/CDR/decoder/require/abort bindings from the restored shipped module. Construct all three full initialized calls for every encodable cell when initial count is zero, and every unaligned non-atom input; retain exact abort detail and complete store/caller/world with no normal resumption.",
+    "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "complete-field-failure-SectorLisp.WasmBridge.initialized_field_unaligned_failure",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.InitializedFieldFailure",
+    "declaration": "SectorLisp.WasmBridge.initialized_field_unaligned_failure",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedFieldFailure SectorLisp.WasmBridge.initialized_field_unaligned_failure",
+    "title": "initialized_field_unaligned_failure",
+    "scope": "Derive actual address/CAR/CDR/decoder/require/abort bindings from the restored shipped module. Construct all three full initialized calls for every encodable cell when initial count is zero, and every unaligned non-atom input; retain exact abort detail and complete store/caller/world with no normal resumption.",
+    "group": "WASM complete address and field failure calls"
   }
 ]

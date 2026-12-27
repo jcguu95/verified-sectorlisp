@@ -515,3 +515,9 @@ import SectorLispWasm.RepairedRecordParsedFieldLift
 import SectorLispWasm.InternCapacityFailure
 import SectorLispWasm.InternCreationFailure
 import SectorLispWasm.RepairedInternFailure
+import SectorLispWasm.AddrFailureBindings
+import SectorLispWasm.AddrFieldFailure
+import SectorLispWasm.AddrCountFailure
+import SectorLispWasm.FieldFailureCalls
+import SectorLispWasm.FieldFailureConditions
+import SectorLispWasm.InitializedFieldFailure

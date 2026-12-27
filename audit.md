@@ -5000,3 +5000,89 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedInternFailure SectorLisp.WasmBridge.RepairedIntern.original_capacity_terminal
   ```
+
+## WASM complete address and field failure calls
+
+- **decode_call_failure** — Reuse the existing invalid decoder-body proof and retain its exact pending abort through actual native decoder8. The original DecodeFailure module and its earlier entries are unchanged.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFailureBindings SectorLisp.WasmBridge.decode_call_failure
+  ```
+
+- **addr_atomic_field_failure** — Construct actual atomic load16_u/decoder8 failures, including a bad second field after successful first validation, through the full addr9 body. Also construct the unaligned non-atom body rejection. Preserve exact code6/loaded-word detail, whole store and suspended early-return/cell suffixes; actual memory and finite load bounds are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFieldFailure SectorLisp.WasmBridge.addr_atomic_field_failure
+  ```
+
+- **addr_first_field_body_failure** — Construct actual atomic load16_u/decoder8 failures, including a bad second field after successful first validation, through the full addr9 body. Also construct the unaligned non-atom body rejection. Preserve exact code6/loaded-word detail, whole store and suspended early-return/cell suffixes; actual memory and finite load bounds are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFieldFailure SectorLisp.WasmBridge.addr_first_field_body_failure
+  ```
+
+- **addr_second_field_body_failure** — Construct actual atomic load16_u/decoder8 failures, including a bad second field after successful first validation, through the full addr9 body. Also construct the unaligned non-atom body rejection. Preserve exact code6/loaded-word detail, whole store and suspended early-return/cell suffixes; actual memory and finite load bounds are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFieldFailure SectorLisp.WasmBridge.addr_second_field_body_failure
+  ```
+
+- **addr_unaligned_body_failure** — Construct actual atomic load16_u/decoder8 failures, including a bad second field after successful first validation, through the full addr9 body. Also construct the unaligned non-atom body rejection. Preserve exact code6/loaded-word detail, whole store and suspended early-return/cell suffixes; actual memory and finite load bounds are explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrFieldFailure SectorLisp.WasmBridge.addr_unaligned_body_failure
+  ```
+
+- **addr_bound_failure** — Execute the successful raw-cell decoder, index assignment and actual unsigned count guard through the complete addr9 body to abort4 code4/index. Retain changed internal local1 and unchanged whole store; no address arithmetic, cell loads or future failure run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrCountFailure SectorLisp.WasmBridge.addr_bound_failure
+  ```
+
+- **addr_cell_count_body_failure** — Execute the successful raw-cell decoder, index assignment and actual unsigned count guard through the complete addr9 body to abort4 code4/index. Retain changed internal local1 and unchanged whole store; no address arithmetic, cell loads or future failure run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.AddrCountFailure SectorLisp.WasmBridge.addr_cell_count_body_failure
+  ```
+
+- **field_calls_failure** — Every concrete atom-span, first/second stored-halfword, unaligned input or cell-count trigger propagates through all actual native9/CAR10/CDR11 calls. BrowserRun reaches exact abort4 reason/detail with complete store, caller and host world unchanged and no normal resumption. Source conditions and bindings contain no machine-run/future-failure premise; cell CAR/CDR loads have no separate decoder8 call.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureCalls SectorLisp.WasmBridge.field_calls_failure
+  ```
+
+- **field_calls_terminal** — Every concrete atom-span, first/second stored-halfword, unaligned input or cell-count trigger propagates through all actual native9/CAR10/CDR11 calls. BrowserRun reaches exact abort4 reason/detail with complete store, caller and host world unchanged and no normal resumption. Source conditions and bindings contain no machine-run/future-failure premise; cell CAR/CDR loads have no separate decoder8 call.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureCalls SectorLisp.WasmBridge.field_calls_terminal
+  ```
+
+- **aligned_raw_cell** — Derive an exact source cell encoding from every raw aligned non-atom i32, without liveness/window assumptions; turn the actual full-domain unsigned count rejection or any invalid finite atomic field pair into the complete native-call failure triggers.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureConditions SectorLisp.WasmBridge.aligned_raw_cell
+  ```
+
+- **raw_count_failure_trigger** — Derive an exact source cell encoding from every raw aligned non-atom i32, without liveness/window assumptions; turn the actual full-domain unsigned count rejection or any invalid finite atomic field pair into the complete native-call failure triggers.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureConditions SectorLisp.WasmBridge.raw_count_failure_trigger
+  ```
+
+- **atomic_invalid_failure_trigger** — Derive an exact source cell encoding from every raw aligned non-atom i32, without liveness/window assumptions; turn the actual full-domain unsigned count rejection or any invalid finite atomic field pair into the complete native-call failure triggers.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.FieldFailureConditions SectorLisp.WasmBridge.atomic_invalid_failure_trigger
+  ```
+
+- **initialized_field_count_failure** — Derive actual address/CAR/CDR/decoder/require/abort bindings from the restored shipped module. Construct all three full initialized calls for every encodable cell when initial count is zero, and every unaligned non-atom input; retain exact abort detail and complete store/caller/world with no normal resumption.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedFieldFailure SectorLisp.WasmBridge.initialized_field_count_failure
+  ```
+
+- **initialized_field_unaligned_failure** — Derive actual address/CAR/CDR/decoder/require/abort bindings from the restored shipped module. Construct all three full initialized calls for every encodable cell when initial count is zero, and every unaligned non-atom input; retain exact abort detail and complete store/caller/world with no normal resumption.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedFieldFailure SectorLisp.WasmBridge.initialized_field_unaligned_failure
+  ```
