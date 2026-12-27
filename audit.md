@@ -6579,3 +6579,79 @@ These results use the same general heap-relating child contract as Evlis, Resolv
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary
   ```
+
+## Paired anonymous Apply and READ
+
+Anonymous Apply now consumes the SAME general paired child contract after constructing original Pairlis on the actual heap. READ transports every finite original parser cost through all five mutual constructors, then constructs real native31 and full READ Apply19 with mapped results and complete output heap/name/raw-state/observation contracts. Original partial atomic fields are retained; the actual raw view follows the decoder. Source validity/liveness/capacity and original metadata inclusion, PRINT refinement/alias duties and admitted host/successfailure remain open. These proofs do not close the full all18 or program checkboxes.
+
+- **paired_live_pointer_encoded** — A filled original heap and source pointer liveness derive actual mapped environment encoding from raw memory, with no encoded relocated pointer premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedAnonymous SectorLisp.WasmBridge.RawGcBoundary.paired_live_pointer_encoded
+  ```
+
+- **paired_original_fetch_changed_data** — CURRENT original body fetches transport through completed binding heap pairing and the initial partial atomic record view, without a future raw machine state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedAnonymous SectorLisp.WasmBridge.RawGcBoundary.paired_original_fetch_changed_data
+  ```
+
+- **paired_evaluation_anonymous** — Original finite Pairlis constructs all actual binding allocations and CURRENT body fetches, then the SAME general paired Eval child constructs full native19/caller return and final pairing, saved parent-map continuity, counters, growth and ordered observations. Source validity/liveness/binding capacity remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedAnonymous SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_anonymous
+  ```
+
+- **PairedReaderState.scan** — Scanning shared keys preserves complete paired heaps, cache/world, records, finish and pending without equating original atomic field maps.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedRead SectorLisp.WasmBridge.RawGcBoundary.PairedReaderState.scan
+  ```
+
+- **PairedReaderState.intern** — Interning preserves paired heaps and exact names/cache/world while retaining the original partial atomic fields.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedRead SectorLisp.WasmBridge.RawGcBoundary.PairedReaderState.intern
+  ```
+
+- **PairedReaderState.alloc** — Actual parser allocation preserves mapped fields, complete output pairing and the fixed future root.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedRead SectorLisp.WasmBridge.RawGcBoundary.PairedReaderState.alloc
+  ```
+
+- **PairedReaderState.raw** — The one native31 pending reset from the shared raw cache preserves reader pairing.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedRead SectorLisp.WasmBridge.RawGcBoundary.PairedReaderState.raw
+  ```
+
+- **paired_read_cost** — Every finite original ReadCost constructs an actual paired parser derivation with exact cost/events/mapped result/full heap and names. All five mutual constructors are discharged without a child IH or target derivation premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedRead SectorLisp.WasmBridge.RawGcBoundary.paired_read_cost
+  ```
+
+- **paired_read_object_cost** — Every finite original ReadObjectCost constructs the same paired parser contract, with all five mutual constructors discharged.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedRead SectorLisp.WasmBridge.RawGcBoundary.paired_read_object_cost
+  ```
+
+- **paired_read_list_cost** — Every finite original ReadListCost constructs the same paired parser contract, including both recursive children and actual paired cons allocation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedRead SectorLisp.WasmBridge.RawGcBoundary.paired_read_list_cost
+  ```
+
+- **paired_read_value_correct** — Original finite parser cost constructs native31 with one pending reset, actual mapped return and complete paired output heap/names/raw-record state/counters/growth/ordered observations. Actual raw atomic fields derive from decoder coherence; original partial fields remain untouched. Host/scalar duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedReadValue SectorLisp.WasmBridge.RawGcBoundary.paired_read_value_correct
+  ```
+
+- **paired_apply_read_correct** — Original parser cost and selected argument fetch construct full actual Apply19 tick/dispatch/hit16/native31 and both returns, retaining mapped result, complete output heap/names/raw state/counters/growth/I/O. Original partial field inclusion, source metadata lifting and host/scalar duties remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplyRead SectorLisp.WasmBridge.RawGcBoundary.paired_apply_read_correct
+  ```

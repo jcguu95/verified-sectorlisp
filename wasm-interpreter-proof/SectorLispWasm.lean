@@ -611,3 +611,7 @@ import SectorLispWasm.RepairedPairedBaseCases
 import SectorLispWasm.RepairedPairedCollectionResult
 import SectorLispWasm.RepairedPairedApplication
 import SectorLispWasm.RepairedPairedOrdinary
+import SectorLispWasm.RepairedPairedAnonymous
+import SectorLispWasm.RepairedPairedRead
+import SectorLispWasm.RepairedPairedReadValue
+import SectorLispWasm.RepairedPairedApplyRead
