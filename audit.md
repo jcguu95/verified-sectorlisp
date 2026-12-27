@@ -8213,3 +8213,43 @@ The SAME complete Apply19/PRINT28 tail failures are now constructed from the ORI
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplyPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_raw_apply_print_original_head_cons_host_limit_failure
   ```
+
+## Original Evlis application and ordinary Eval PRINT tail faults
+
+These six execution theorems carry the source-generated successful PRINT head and actual dotted/cell-tail host faults through application20 and ordinary Eval22. The general application theorem retains ANY ordered READ/PRINT Evlis trace and BOTH original NIL/non-NIL markers, including exact CR/LF requests; it uses one explicit precise Evlis success IH. The QUOTE/NIL/alloc12 and ordinary Eval instances construct that child prefix themselves, with no child/head IH. All THREE full raw states, the current original pair/map, memory growth, consumed input, counters, combined effects and PRINT frames survive; collectors and every remaining caller stay suspended. The two result definitions specify these observations; they are contracts, not additional execution proofs. Initial original source/fields/pairing/raw/exact fuel/separate host capacities/no mutations remain explicit. This does not close the whole-interpreter requirements or change original typed PRINT aliases, mixed-GC outcomes, the initialized counterexample, or the refinement direction. These proofs were aided by Muse Spark and Codex.
+
+- **paired_precise_application_print_dotted_tail_host_limit_failure** — Actual application20 constructs the SAME precise Evlis prefix with ANY ordered READ/PRINT events and BOTH original NIL/non-NIL markers, then full Apply19/PRINT28 with ANY finite ORIGINAL successful head and an atomic tail host limit fault. One explicit precise Evlis success IH; no second/head IH or future target source/run/failure/successor raw state. Actual dotted-tail contexts and all THREE full raw states, current original pair/map, memory growth, consumed input, exact counters, earlier I/O, combined effects and PRINT frames survive; all unexecuted collector/parent/object/list/decoder/return contexts stay suspended. Initial original source/fields/pairing/raw/fuel/separate capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_print_dotted_tail_host_limit_failure
+  ```
+
+- **paired_precise_application_print_cons_tail_host_limit_failure** — Actual application20 constructs the SAME precise Evlis prefix with ANY ordered READ/PRINT events and BOTH original NIL/non-NIL markers, then full Apply19/PRINT28 with ANY finite ORIGINAL successful head and an atomic tail host limit fault. One explicit precise Evlis success IH; no second/head IH or future target source/run/failure/successor raw state. Actual cons-tail contexts and all THREE full raw states, current original pair/map, memory growth, consumed input, exact counters, earlier I/O, combined effects and PRINT frames survive; all unexecuted collector/parent/object/list/decoder/return contexts stay suspended. Initial original source/fields/pairing/raw/fuel/separate capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedApplicationPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_print_cons_tail_host_limit_failure
+  ```
+
+- **paired_precise_application_quote_print_dotted_tail_host_limit_failure** — Genuine ORIGINAL cell-valued QUOTE/NIL Evlis and alloc12 construct the four-tick prefix, then full application20/Apply19/PRINT28 with ANY finite ORIGINAL successful head and an atomic tail host limit fault. Neither child IH nor future target source/run/failure/successor raw state is supplied. Actual dotted-tail contexts and all THREE full raw states, current original pair/map, memory growth, consumed input, exact counters, earlier I/O, combined effects and PRINT frames survive; all unexecuted collector/parent/object/list/decoder/return contexts stay suspended. Initial original source/fields/pairing/raw/fuel/separate capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedQuoteApplicationPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_quote_print_dotted_tail_host_limit_failure
+  ```
+
+- **paired_precise_application_quote_print_cons_tail_host_limit_failure** — Genuine ORIGINAL cell-valued QUOTE/NIL Evlis and alloc12 construct the four-tick prefix, then full application20/Apply19/PRINT28 with ANY finite ORIGINAL successful head and an atomic tail host limit fault. Neither child IH nor future target source/run/failure/successor raw state is supplied. Actual cons-tail contexts and all THREE full raw states, current original pair/map, memory growth, consumed input, exact counters, earlier I/O, combined effects and PRINT frames survive; all unexecuted collector/parent/object/list/decoder/return contexts stay suspended. Initial original source/fields/pairing/raw/fuel/separate capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedQuoteApplicationPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_application_quote_print_cons_tail_host_limit_failure
+  ```
+
+- **paired_precise_ordinary_quote_print_dotted_tail_host_limit_failure** — Actual Eval22 tick/CAR-CDR/native21/dynamic11 increment and genuine ORIGINAL cell-valued QUOTE/NIL Evlis/alloc12 construct the five-tick prefix, then full application20/Apply19/PRINT28 with ANY finite ORIGINAL successful head and an atomic tail host limit fault. No child/head IH or future target source/run/failure/successor raw state. Actual dotted-tail contexts and all THREE full raw states, current original pair/map, memory growth, consumed input, exact counters, earlier I/O, combined effects and PRINT frames survive; all unexecuted collector/parent/object/list/decoder/return contexts stay suspended. Initial original source/fields/pairing/raw/fuel/separate capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_dotted_tail_host_limit_failure
+  ```
+
+- **paired_precise_ordinary_quote_print_cons_tail_host_limit_failure** — Actual Eval22 tick/CAR-CDR/native21/dynamic11 increment and genuine ORIGINAL cell-valued QUOTE/NIL Evlis/alloc12 construct the five-tick prefix, then full application20/Apply19/PRINT28 with ANY finite ORIGINAL successful head and an atomic tail host limit fault. No child/head IH or future target source/run/failure/successor raw state. Actual cons-tail contexts and all THREE full raw states, current original pair/map, memory growth, consumed input, exact counters, earlier I/O, combined effects and PRINT frames survive; all unexecuted collector/parent/object/list/decoder/return contexts stay suspended. Initial original source/fields/pairing/raw/fuel/separate capacities/no mutations remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOrdinaryPrintTailHostFailure SectorLisp.WasmBridge.RawGcBoundary.paired_precise_ordinary_quote_print_cons_tail_host_limit_failure
+  ```
