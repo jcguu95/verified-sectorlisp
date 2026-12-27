@@ -7827,3 +7827,57 @@ Original returned-alias fit and initial paired/raw/host representation remain ex
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintAtom SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_print_atomic_environment
   ```
+
+## All original PRINT trees and actual raw returned values
+
+EVERY original finite PRINT tree now constructs complete actual Apply19/PRINT28 with its exact observed returned-value shape, preserving every original alias, zero/one/many atomic names, short cell environments, both argument markers and all proper/cell-tail/dotted lists. Canonical width/liveness are derived from exact source register operations and initial environment liveness; no original returned-fit, stable-name, trace, target source or future execution is supplied. Full paired state, saved map, raw counters/memory, ordered I/O, arbitrary unread input and exact cost+1 remain. ORIGINAL NamedPrintCost metadata/name boundaries are preserved. These proofs were aided by Muse Spark and Codex.
+
+Atomic actual values use the displayed mapped-environment register formula; cell actual values decode the original AX word after source-derived register independence. This is a complete PRINT raw-result observation connection. Mapped original alias identity is a separate duty and is not asserted universally; existing original alias counterexamples remain unchanged. Initial paired/raw/host representation and environment liveness are explicit. Full typed source/all18 mutual induction, metadata annotation, same-binary initialization/admitted host and arbitrary failure scope remain open; no whole-interpreter checkbox is closed.
+
+- **print_clear_pointer** — Canonical silent AL clearing preserves returned pointer fit/liveness and exact encoded word; only that pointer must fit, no whole heap bound or arbitrary raw alignment assumption.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintClearPointer SectorLisp.WasmBridge.RawGcBoundary.print_clear_pointer
+  ```
+
+- **print_cleared_environment_pointer** — ANY live original environment, including large cell aliases, derives a fitting live canonical cleared pointer and exact clearLow word. Original alias identity is not assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintClearPointer SectorLisp.WasmBridge.RawGcBoundary.print_cleared_environment_pointer
+  ```
+
+- **atom_print_result_correct** — Every original atomic name/marker length computes a fitting live canonical pointer with exact AX encoding from environment liveness; returned width/liveness are conclusions, including short cell environments.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.atom_print_result_correct
+  ```
+
+- **paired_precise_print_atom_canonical_word** — EVERY original finite atomic PRINT tree and EVERY original returned alias constructs complete actual Apply19/PRINT28 with exact computed canonical word, full paired/raw state/maps/counters/memory/ordered I/O/input/cost. Initial representation/environment liveness explicit; no original result-fit/stable-name/target source/run premise. Actual value displayed separately from mapped original identity.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_atom_canonical_word
+  ```
+
+- **paired_precise_named_print_atom_canonical_word** — ORIGINAL NamedPrintCost and unchanged metadata/name boundary preserve all atomic aliases/short cell environments while deriving the actual canonical result/full paired raw state. Raw observation connection is not typed source identity.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_named_print_atom_canonical_word
+  ```
+
+- **paired_precise_print_cell_canonical_word** — ALL original finite cell PRINT aliases derive complete actual canonical returned word/full paired raw result from source-derived register independence and canonical width/liveness. No original alias fit, DX equality, supplied trace or future target source/run; mapped alias identity not claimed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_cell_canonical_word
+  ```
+
+- **paired_precise_print_raw_result** — EVERY original finite PRINT tree/returned alias/name/list/argument marker derives complete actual Apply19/PRINT28 with fitting observed value shape/full paired raw state/maps/counters/memory/I/O/input/exact cost+1. Initial representation/environment liveness explicit; target source/run and returned width are conclusions. Full typed all18/source/initialization/host correspondence remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_raw_result
+  ```
+
+- **paired_precise_named_print_raw_result** — ORIGINAL NamedPrintCost supplies unchanged metadata/name boundaries to the complete raw result connection for every original PRINT alias/name/list. Exact actual value shape displayed; raw observation correctness does not replace typed all18/full Goal correctness.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_named_print_raw_result
+  ```

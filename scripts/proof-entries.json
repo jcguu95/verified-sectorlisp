@@ -12128,5 +12128,85 @@
     "scope": "ORIGINAL NamedPrintCost retains its own metadata/name boundary and full precise paired result for every atomic name with live original atomic environment/fitting original alias. Non-fitting aliases and short cell-environment branches stay in full scope.",
     "group": "Original atomic PRINT registers and precise calls",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrintAtom SectorLisp.WasmBridge.RawGcBoundary.paired_precise_evaluation_named_print_atomic_environment"
+  },
+  {
+    "key": "print-canonical-print_clear_pointer",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintClearPointer",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.print_clear_pointer",
+    "title": "print_clear_pointer",
+    "scope": "Canonical silent AL clearing preserves returned pointer fit/liveness and exact encoded word; only that pointer must fit, no whole heap bound or arbitrary raw alignment assumption.",
+    "group": "All original PRINT trees and actual raw returned values",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintClearPointer SectorLisp.WasmBridge.RawGcBoundary.print_clear_pointer"
+  },
+  {
+    "key": "print-canonical-print_cleared_environment_pointer",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintClearPointer",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.print_cleared_environment_pointer",
+    "title": "print_cleared_environment_pointer",
+    "scope": "ANY live original environment, including large cell aliases, derives a fitting live canonical cleared pointer and exact clearLow word. Original alias identity is not assumed.",
+    "group": "All original PRINT trees and actual raw returned values",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintClearPointer SectorLisp.WasmBridge.RawGcBoundary.print_cleared_environment_pointer"
+  },
+  {
+    "key": "print-canonical-atom_print_result_correct",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAtomCanonical",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.atom_print_result_correct",
+    "title": "atom_print_result_correct",
+    "scope": "Every original atomic name/marker length computes a fitting live canonical pointer with exact AX encoding from environment liveness; returned width/liveness are conclusions, including short cell environments.",
+    "group": "All original PRINT trees and actual raw returned values",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.atom_print_result_correct"
+  },
+  {
+    "key": "print-canonical-paired_precise_print_atom_canonical_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAtomCanonical",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_atom_canonical_word",
+    "title": "paired_precise_print_atom_canonical_word",
+    "scope": "EVERY original finite atomic PRINT tree and EVERY original returned alias constructs complete actual Apply19/PRINT28 with exact computed canonical word, full paired/raw state/maps/counters/memory/ordered I/O/input/cost. Initial representation/environment liveness explicit; no original result-fit/stable-name/target source/run premise. Actual value displayed separately from mapped original identity.",
+    "group": "All original PRINT trees and actual raw returned values",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_atom_canonical_word"
+  },
+  {
+    "key": "print-canonical-paired_precise_named_print_atom_canonical_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAtomCanonical",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_named_print_atom_canonical_word",
+    "title": "paired_precise_named_print_atom_canonical_word",
+    "scope": "ORIGINAL NamedPrintCost and unchanged metadata/name boundary preserve all atomic aliases/short cell environments while deriving the actual canonical result/full paired raw state. Raw observation connection is not typed source identity.",
+    "group": "All original PRINT trees and actual raw returned values",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_named_print_atom_canonical_word"
+  },
+  {
+    "key": "print-canonical-paired_precise_print_cell_canonical_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAtomCanonical",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_cell_canonical_word",
+    "title": "paired_precise_print_cell_canonical_word",
+    "scope": "ALL original finite cell PRINT aliases derive complete actual canonical returned word/full paired raw result from source-derived register independence and canonical width/liveness. No original alias fit, DX equality, supplied trace or future target source/run; mapped alias identity not claimed.",
+    "group": "All original PRINT trees and actual raw returned values",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_cell_canonical_word"
+  },
+  {
+    "key": "print-canonical-paired_precise_print_raw_result",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAtomCanonical",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_raw_result",
+    "title": "paired_precise_print_raw_result",
+    "scope": "EVERY original finite PRINT tree/returned alias/name/list/argument marker derives complete actual Apply19/PRINT28 with fitting observed value shape/full paired raw state/maps/counters/memory/I/O/input/exact cost+1. Initial representation/environment liveness explicit; target source/run and returned width are conclusions. Full typed all18/source/initialization/host correspondence remains open.",
+    "group": "All original PRINT trees and actual raw returned values",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_print_raw_result"
+  },
+  {
+    "key": "print-canonical-paired_precise_named_print_raw_result",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAtomCanonical",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_precise_named_print_raw_result",
+    "title": "paired_precise_named_print_raw_result",
+    "scope": "ORIGINAL NamedPrintCost supplies unchanged metadata/name boundaries to the complete raw result connection for every original PRINT alias/name/list. Exact actual value shape displayed; raw observation correctness does not replace typed all18/full Goal correctness.",
+    "group": "All original PRINT trees and actual raw returned values",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAtomCanonical SectorLisp.WasmBridge.RawGcBoundary.paired_precise_named_print_raw_result"
   }
 ]
