@@ -86,6 +86,14 @@ This tree records the current proof status. Each completed item links to its pro
   Scalar budgets/capacities remain explicit; this is not the full intended original
   metadata, PRINT-alias or mixed-GC theorem.
   [Verify all source-certificate/program entries](../audit.md#wasm-raw-source-certificates-and-actual-carried-source-program).
+[RepairedRawGcEqExecution](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcEqExecution.lean)
+connects two original mixed-order GC outcomes to complete actual EQ Apply19.
+The plan bijection derives both heap operand fetches, preserving typed EQ,
+full raw state, exact tick and host effects across distinct allocation orders.
+Cell argument/rest pointers, old-prefix closure and the target raw runtime
+state are explicit; initialized closure, atomic fields and all18 recursive
+composition remain open. [Verify the actual EQ entry](../audit.md#wasm-mixed-gc-heap-correspondence-and-actual-eq).
+
 - [ ] Complete the intended original source correspondence for raw all18 certificates
   and the full program theorem. The finite raw carried-source certificate/program
   results above do not complete original metadata, raw aliases, mixed-GC or

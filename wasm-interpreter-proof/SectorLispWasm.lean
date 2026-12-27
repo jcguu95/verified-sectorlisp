@@ -525,3 +525,4 @@ import SectorLispWasm.RepairedRawPrintWordSimulation
 import SectorLispWasm.RepairedRecordPrintWordSimulation
 import SectorLispWasm.RepairedPrintAliasIdentity
 import SectorLispWasm.RepairedPrintAliasObservation
+import SectorLispWasm.RepairedRawGcEqExecution

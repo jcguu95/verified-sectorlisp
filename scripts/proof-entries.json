@@ -7958,5 +7958,15 @@
     "title": "raw_print_eq_spelling_alias_observation",
     "scope": "Under the actual raw runtime, name, memory and finite host/fuel contracts, construct complete Apply19 PRINT returning word3584 with full raw state, unchanged memory and exact ordered effects. The same finite original source execution admits both atom3584 and cell9088. Initialized reachability and full recursive alias correspondence remain open.",
     "group": "WASM PRINT alias identity and native observations"
+  },
+  {
+    "key": "mixed-gc-actual-eq",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcEqExecution",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcEqExecution SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc",
+    "title": "raw_eq_after_mixed_gc",
+    "scope": "From two genuine original mixed-order GC outcomes, derive both target heap operand fetches through the exact allocation-plan bijection and construct complete actual EQ Apply19. The call preserves the original typed EQ result, exact tick, full raw state, encodability and host effects without requiring equal heap allocation orders or a future run. Arguments and their saved rest are cell pointers; old-prefix closure, positive fuel and the target actual raw runtime state remain explicit. Initialized closure, atomic-field transport and all18 recursive composition remain open.",
+    "group": "WASM mixed-GC heap correspondence and actual EQ"
   }
 ]

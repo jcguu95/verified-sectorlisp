@@ -5162,3 +5162,11 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservation SectorLisp.WasmBridge.RepairedReader.raw_print_eq_spelling_alias_observation
   ```
+
+## WASM mixed-GC heap correspondence and actual EQ
+
+- **raw_eq_after_mixed_gc** — From two genuine original mixed-order GC outcomes, derive both target heap operand fetches through the exact allocation-plan bijection and construct complete actual EQ Apply19. The call preserves the original typed EQ result, exact tick, full raw state, encodability and host effects without requiring equal heap allocation orders or a future run. Arguments and their saved rest are cell pointers; old-prefix closure, positive fuel and the target actual raw runtime state remain explicit. Initialized closure, atomic-field transport and all18 recursive composition remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcEqExecution SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc
+  ```
