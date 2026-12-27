@@ -728,3 +728,5 @@ import SectorLispWasm.OriginalFrozenReadEvalGap
 import SectorLispWasm.SignedHostMutations
 import SectorLispWasm.SignedHostAllocCollect
 import SectorLispWasm.CountGlobalWrites
+import SectorLispWasm.SignedHostGlobalFrame
+import SectorLispWasm.BrowserHostGlobalFrame

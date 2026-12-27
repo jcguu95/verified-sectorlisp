@@ -528,3 +528,20 @@ collect16 write the count global in any native body of the complete decoded
 shipped image, traversing all nested branches/blocks/loops. Dynamic prefix,
 saved-mark/frontier and call-frame invariants still require proof; this static
 certificate does not close the full host or interpreter requirements.
+
+## Signed host frames and initialization anchor
+
+[The global-frame and constructor results](../docs/wasm-signed-host-count.md#signed-host-global-frames-and-actual-initialization)
+preserve the complete globals for every signed mutation/event normal or fault
+outcome, without count/capacity bounds. The actual restored constructor supplies
+zero count for every accepted option, including heap limit zero. Arbitrary
+recursive count propagation, saved marks and remaining original-scope duties
+still require proof; no unchecked requirement is closed.
+
+## Complete browser outcome global frames
+
+[The all-import frame theorem](../docs/wasm-signed-host-count.md#all-browser-import-outcome-global-frames)
+preserves the entire global list for every computed browser outcome, including
+all five typed imports, mutation faults, output/event-limit errors and abort.
+It needs no count/capacity bound and retains earlier memory writes. This is a
+model frame theorem; the full dynamic count/call-frame induction remains open.

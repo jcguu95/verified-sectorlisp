@@ -8484,3 +8484,37 @@ lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
 
 The current root build and four new count-state/write-site theorem audits
 verify standard axioms only. Work aided by Muse Spark and Codex.
+
+## Signed host global frames and initialization
+
+[SignedHostGlobalFrame](wasm-interpreter-proof/SectorLispWasm/SignedHostGlobalFrame.lean)
+exports `mutations_globals`, `event_globals` and
+`initialized_event_outcome_matches`. The first two cover normal and failed
+outcomes with no count/capacity premise. The constructor result uses the actual
+restored state, accepted option bounds and concrete host count export address 1.
+Dynamic count propagation and full interpreter requirements remain open.
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/SignedHostGlobalFrame.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+OD module/root checks and the three declaration/axiom audit must pass with
+standard axioms only. Work aided by Muse Spark and Codex.
+
+## Every browser outcome preserves globals
+
+[BrowserHostGlobalFrame](wasm-interpreter-proof/SectorLispWasm/BrowserHostGlobalFrame.lean)
+exports `browser_outcome_globals` for arbitrary computed import outcomes. All
+five typed imports and all modeled normal/fault outcomes preserve the globals,
+without count or capacity assumptions. Unsupported/malformed cases are absent,
+not fabricated failures. This does not prove global count bounds or arbitrary
+external host behavior.
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/BrowserHostGlobalFrame.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+```
+
+The final OD root and four-declaration axiom audit must pass with standard
+axioms only. Work aided by Muse Spark and Codex.

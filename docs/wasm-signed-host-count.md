@@ -66,3 +66,37 @@ invariant must still justify allocator guards, collector saved marks/frontiers
 and call frames at every reachable update. The two return-boundary results
 above remain partial dependencies of that full proof.
 Work aided by Muse Spark and Codex.
+
+## Signed host global frames and actual initialization
+
+[SignedHostGlobalFrame](../wasm-interpreter-proof/SectorLispWasm/SignedHostGlobalFrame.lean)
+proves `mutations_globals` and `event_globals` for every computed signed mutation
+or event outcome. The entire global list is preserved, including failures after
+arbitrary earlier writes and event-limit failure after event push. Neither
+statement assumes a count bound, memory capacity or successful mutation.
+
+`initialized_event_outcome_matches` derives zero count from the actual
+`RepairedReader.BrowserWarmup.restored_state` constructor for every accepted
+option, including heap limit zero. The host count address is the actual export
+address 1; accepted-limit bounds come from the option record, without a separate
+current-count premise. This is an initialization anchor, not propagation of the
+count bound through every interpreter prefix.
+All original READ/metadata, mixed-GC, call-frame and failure duties remain open.
+Work aided by Muse Spark and Codex.
+
+## All browser import outcome global frames
+
+[BrowserHostGlobalFrame](../wasm-interpreter-proof/SectorLispWasm/BrowserHostGlobalFrame.lean)
+exports `browser_outcome_globals` for every computed outcome of the existing
+browser model, with arbitrary import index and argument list. All five typed
+imports are included: read, write, event, hit and abort. Normal replies and
+output/event-limit, mutation and abort faults preserve the entire globals.
+Unsupported bindings or malformed arguments yield no fabricated outcome.
+The event proof retains all earlier mutation writes and both fault guards;
+no count bound, memory capacity or mutation-success premise is used.
+
+This result concerns the actual computed browser model, not arbitrary external
+host replies. Signed event correspondence at bounded count and actual native
+call execution remain supplied by the preceding bridge. Full dynamic count,
+saved-mark and call-frame induction are still required; no full interpreter
+requirement is closed. Work aided by Muse Spark and Codex.
