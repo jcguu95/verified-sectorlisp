@@ -1,13 +1,14 @@
 # Expanded WASM acceptance gates
 
 This register expands the remaining roadmap into reviewable work. The original
-16 open boxes comprise 5 parent duties and 11 child duties; they overlap. The
-[roadmap](../progtree/interpreter-wasm.md) preserves those requirements and has 34
-open leaf gates, 50 open boxes including ancestors, and 54 original checked boxes.
-These are accounting counts, not a completion percentage or a time estimate.
-The 34 leaf statements below are copied from that roadmap, in order. Stable IDs,
-dependencies and acceptance artifacts clarify their meaning; every leaf remains
-**open**. No proof obligation is discharged by splitting or documenting it.
+16 open boxes comprise5 parent duties and11 child duties; they overlap. The
+[roadmap](../progtree/interpreter-wasm.md) retains those requirements and34 leaf
+gates. H06 is now verified:33 leaves remain open,49 open boxes include ancestors,
+and55 boxes are checked (the original54 plus H06). These are accounting counts,
+not a completion percentage or time estimate. Every leaf statement below is
+preserved verbatim; stable IDs, dependencies and acceptance artifacts clarify
+its meaning. Splitting a requirement does not prove it. H06 is closed by actual
+source/Lean evidence, documented in its acceptance record.
 
 ## Evidence and completion policy
 
@@ -22,12 +23,11 @@ or a revised dependency. A revision must preserve the original requirement.
 
 Existing [verified prerequisites](wasm-proof-checklist.md) include the published
 historical count-write association (5 public declarations, combined 66 audit).
-The caller/scope bridge and collector invocation modules now add24 strictly
-verified formal declarations, with current root/combined90 audit passing.
-The actual collector-record/innermost-caller20 extraction and explicit invoke16
-argument slice are proved under the stated seeded profile and initial/export
-restriction. Next: temporal caller PC/local3 provenance, generic seeded
-count-write coverage, saved mark and numeric prefix invariants in H06–H10.
+The caller/scope and invocation modules add24 verified formal declarations;
+SeededCountWrite adds3 more, with current root/combined93 audit passing. The same
+actual collector/caller20/argument slice and arbitrary-seed count-write origin
+are established. H06 is verified; next is H07 temporal application20 local3
+provenance/saved mark, then H08–H11 numeric prefix and host-boundary invariants.
 
 The original [wrapper](../sLispCompiler/browser-interpreter/interpreter.js)
 lines 35–85 includes warmup, option bounds, seed, parse and evaluate. In particular,
@@ -160,7 +160,7 @@ Goal stays active; work remains on proof/wasm-interpreter, away from main.
 
 **Acceptance artifact:** Construct remaining recursive object/name/list PRINT guard failures, preserving earlier output, caller contexts and exact failure state.
 
-## Accumulated host effects and resource invariants — 11 open leaves
+## Accumulated host effects and resource invariants — 10 open leaves, H06 verified
 
 <a id="h01"></a>
 
@@ -214,13 +214,15 @@ Goal stays active; work remains on proof/wasm-interpreter, away from main.
 
 <a id="h06"></a>
 
-### H06 · Open
+### H06 · Verified (native entry/opcode origin)
 
 **Preserved requirement:** Extract correlated native entry/address and frame/code evolution histories for every active child local frame; derive actual count-writing owner/PC12 or16 rather than merely inspecting the closure table.
 
 **Dependencies / inputs:** published JournalCountWrite and actual caller extraction.
 
 **Acceptance artifact:** Retain the same direct count-write leaf, native entry12/16, historical invocation slice, chronological parent journal and stateful scope. Complete actual opcode/call-site provenance; a table-membership result alone is insufficient.
+
+**Accepted evidence:** [H06 clause-by-clause source and theorem comparison](wasm-seeded-count-write.md): every actual seeded journal retains all active native origins; the same direct count-write opcode/context has entry12/16 and a fully correlated historical parent/scope history. Strict formal module/root/combined93 audit pass. Temporal application20 local3/call-site/mark duties remain H07.
 
 <a id="h07"></a>
 

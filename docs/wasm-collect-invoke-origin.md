@@ -63,10 +63,14 @@ caller20 scope just extracted; retain local3 across nested calls and derive the
 required mark order and all numeric prefix/return/failure bounds. A static body
 observation alone does not discharge that obligation.
 
-The original wrapper's seed admission audit remains necessary. The historical
-count-write result still has its stated restored-call scope; its generic seeded
-extension and complete opcode/mark/resource obligations must be reviewed before
-closing the original H06–H10 gates. All34 original leaf requirements remain open.
+The original wrapper's numeric seed admission audit remains necessary. The
+[subsequent seeded count-write module](wasm-seeded-count-write.md) extends the
+historical count association to arbitrary seed globals/memory and closes H06's
+native-entry/opcode-origin requirement.33 original leaves remain open; temporal
+local3/mark and numeric bounds remain separate. Original frozen READ versus
+ReadFields, older metadata, raw PRINT aliases, all18 source cases and all allowed
+mixed-GC outcomes remain in scope.
+
 Original frozen READ versus ReadFields, older metadata, raw PRINT aliases,
 all18 source cases and all allowed mixed-GC outcomes remain in scope.
 

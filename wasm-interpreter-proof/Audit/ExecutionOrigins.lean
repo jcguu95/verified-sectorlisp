@@ -1,0 +1,202 @@
+import SectorLispWasm.SeededCountWrite
+import SectorLispWasm.CollectInvokeOwners
+import SectorLispWasm.CollectInvokeLeaf
+import SectorLispWasm.CollectCallScopes
+import SectorLispWasm.CollectCallerBridge
+import SectorLispWasm.ResolvedGlobalIndices
+import SectorLispWasm.NativeScopeWrites
+import SectorLispWasm.NativeFrameOrigins
+import SectorLispWasm.ActiveStackShape
+import SectorLispWasm.StatefulFrameOrigins
+import SectorLispWasm.StatefulCountWrite
+import SectorLispWasm.JournalFrameOrigins
+import SectorLispWasm.JournalCountWrite
+#check SectorLisp.WasmBridge.ResolvedGlobalIndices.reduce_updates
+#print axioms SectorLisp.WasmBridge.ResolvedGlobalIndices.reduce_updates
+#check SectorLisp.WasmBridge.ResolvedGlobalIndices.browser_updates
+#print axioms SectorLisp.WasmBridge.ResolvedGlobalIndices.browser_updates
+#check SectorLisp.WasmBridge.ResolvedGlobalIndices.initialized_count_update
+#print axioms SectorLisp.WasmBridge.ResolvedGlobalIndices.initialized_count_update
+#check SectorLisp.WasmBridge.NativeScopeWrites.code_append
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.code_append
+#check SectorLisp.WasmBridge.NativeScopeWrites.simple_free
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.simple_free
+#check SectorLisp.WasmBridge.NativeScopeWrites.reduce_free
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.reduce_free
+#check SectorLisp.WasmBridge.NativeScopeWrites.browser_step_free
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.browser_step_free
+#check SectorLisp.WasmBridge.NativeScopeWrites.browser_run_free
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.browser_run_free
+#check SectorLisp.WasmBridge.NativeScopeWrites.initialized_run_free
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.initialized_run_free
+#check SectorLisp.WasmBridge.NativeScopeWrites.reduce_changed_local
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.reduce_changed_local
+#check SectorLisp.WasmBridge.NativeScopeWrites.browser_changed_local
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.browser_changed_local
+#check SectorLisp.WasmBridge.NativeScopeWrites.initialized_changed_local
+#print axioms SectorLisp.WasmBridge.NativeScopeWrites.initialized_changed_local
+#check SectorLisp.WasmBridge.NativeFrameOrigins.code_append
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.code_append
+#check SectorLisp.WasmBridge.NativeFrameOrigins.simple_origins
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.simple_origins
+#check SectorLisp.WasmBridge.NativeFrameOrigins.reduce_origins
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.reduce_origins
+#check SectorLisp.WasmBridge.NativeFrameOrigins.browser_step_origins
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.browser_step_origins
+#check SectorLisp.WasmBridge.NativeFrameOrigins.browser_run_origins
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.browser_run_origins
+#check SectorLisp.WasmBridge.NativeFrameOrigins.initialized_run_origins
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.initialized_run_origins
+#check SectorLisp.WasmBridge.NativeFrameOrigins.trace_free
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.trace_free
+#check SectorLisp.WasmBridge.NativeFrameOrigins.origin_writer
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.origin_writer
+#check SectorLisp.WasmBridge.NativeFrameOrigins.reduce_count_write
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.reduce_count_write
+#check SectorLisp.WasmBridge.NativeFrameOrigins.direct_nonfree
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.direct_nonfree
+#check SectorLisp.WasmBridge.NativeFrameOrigins.owned_writer
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.owned_writer
+#check SectorLisp.WasmBridge.NativeFrameOrigins.initialized_count_write
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.initialized_count_write
+#check SectorLisp.WasmBridge.NativeFrameOrigins.initialized_count_writer
+#print axioms SectorLisp.WasmBridge.NativeFrameOrigins.initialized_count_writer
+#check SectorLisp.WasmBridge.ActiveStackShape.plain_append
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.plain_append
+#check SectorLisp.WasmBridge.ActiveStackShape.code_append
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.code_append
+#check SectorLisp.WasmBridge.ActiveStackShape.reduce_nonconstant
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.reduce_nonconstant
+#check SectorLisp.WasmBridge.ActiveStackShape.simple_shape
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.simple_shape
+#check SectorLisp.WasmBridge.ActiveStackShape.reduce_shape
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.reduce_shape
+#check SectorLisp.WasmBridge.ActiveStackShape.browser_step_shape
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.browser_step_shape
+#check SectorLisp.WasmBridge.ActiveStackShape.browser_run_shape
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.browser_run_shape
+#check SectorLisp.WasmBridge.ActiveStackShape.initialized_run_shape
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.initialized_run_shape
+#check SectorLisp.WasmBridge.ActiveStackShape.focus_shape
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.focus_shape
+#check SectorLisp.WasmBridge.ActiveStackShape.plain_basic
+#print axioms SectorLisp.WasmBridge.ActiveStackShape.plain_basic
+#check SectorLisp.WasmBridge.StatefulFrameOrigins.code_append
+#print axioms SectorLisp.WasmBridge.StatefulFrameOrigins.code_append
+#check SectorLisp.WasmBridge.StatefulFrameOrigins.simple_origins
+#print axioms SectorLisp.WasmBridge.StatefulFrameOrigins.simple_origins
+#check SectorLisp.WasmBridge.StatefulFrameOrigins.reduce_origins
+#print axioms SectorLisp.WasmBridge.StatefulFrameOrigins.reduce_origins
+#check SectorLisp.WasmBridge.StatefulFrameOrigins.browser_step_origins
+#print axioms SectorLisp.WasmBridge.StatefulFrameOrigins.browser_step_origins
+#check SectorLisp.WasmBridge.StatefulFrameOrigins.browser_run_origins
+#print axioms SectorLisp.WasmBridge.StatefulFrameOrigins.browser_run_origins
+#check SectorLisp.WasmBridge.StatefulFrameOrigins.initialized_run_origins
+#print axioms SectorLisp.WasmBridge.StatefulFrameOrigins.initialized_run_origins
+#check SectorLisp.WasmBridge.StatefulCountWrite.scope_trace
+#print axioms SectorLisp.WasmBridge.StatefulCountWrite.scope_trace
+#check SectorLisp.WasmBridge.StatefulCountWrite.owned_stateful_origin
+#print axioms SectorLisp.WasmBridge.StatefulCountWrite.owned_stateful_origin
+#check SectorLisp.WasmBridge.StatefulCountWrite.initialized_stateful_count_write
+#print axioms SectorLisp.WasmBridge.StatefulCountWrite.initialized_stateful_count_write
+#check SectorLisp.WasmBridge.StatefulCountWrite.origin_writer
+#print axioms SectorLisp.WasmBridge.StatefulCountWrite.origin_writer
+#check SectorLisp.WasmBridge.StatefulCountWrite.owned_stateful
+#print axioms SectorLisp.WasmBridge.StatefulCountWrite.owned_stateful
+#check SectorLisp.WasmBridge.StatefulCountWrite.owned_writer
+#print axioms SectorLisp.WasmBridge.StatefulCountWrite.owned_writer
+#check SectorLisp.WasmBridge.StatefulCountWrite.initialized_owned_count_write
+#print axioms SectorLisp.WasmBridge.StatefulCountWrite.initialized_owned_count_write
+#check SectorLisp.WasmBridge.StatefulCountWrite.initialized_stateful_count_writer
+#print axioms SectorLisp.WasmBridge.StatefulCountWrite.initialized_stateful_count_writer
+#check SectorLisp.WasmBridge.JournalFrameOrigins.to_browser_run
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.to_browser_run
+#check SectorLisp.WasmBridge.JournalFrameOrigins.split_member
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.split_member
+#check SectorLisp.WasmBridge.JournalFrameOrigins.origin_extend
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.origin_extend
+#check SectorLisp.WasmBridge.JournalFrameOrigins.code_append
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.code_append
+#check SectorLisp.WasmBridge.JournalFrameOrigins.simple_origins
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.simple_origins
+#check SectorLisp.WasmBridge.JournalFrameOrigins.reduce_origins
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.reduce_origins
+#check SectorLisp.WasmBridge.JournalFrameOrigins.browser_step_origins
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.browser_step_origins
+#check SectorLisp.WasmBridge.JournalFrameOrigins.browser_run_origins
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.browser_run_origins
+#check SectorLisp.WasmBridge.JournalFrameOrigins.initialized_run_origins
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.initialized_run_origins
+#check SectorLisp.WasmBridge.JournalFrameOrigins.origin_parent_split
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.origin_parent_split
+#check SectorLisp.WasmBridge.JournalFrameOrigins.journal_run_origins
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.journal_run_origins
+#check SectorLisp.WasmBridge.JournalFrameOrigins.initialized_journal_origins
+#print axioms SectorLisp.WasmBridge.JournalFrameOrigins.initialized_journal_origins
+#check SectorLisp.WasmBridge.JournalCountWrite.owned_journal
+#print axioms SectorLisp.WasmBridge.JournalCountWrite.owned_journal
+#check SectorLisp.WasmBridge.JournalCountWrite.origin_writer
+#print axioms SectorLisp.WasmBridge.JournalCountWrite.origin_writer
+#check SectorLisp.WasmBridge.JournalCountWrite.owned_writer
+#print axioms SectorLisp.WasmBridge.JournalCountWrite.owned_writer
+#check SectorLisp.WasmBridge.JournalCountWrite.initialized_owned_count_write
+#print axioms SectorLisp.WasmBridge.JournalCountWrite.initialized_owned_count_write
+#check SectorLisp.WasmBridge.JournalCountWrite.initialized_count_writer
+#print axioms SectorLisp.WasmBridge.JournalCountWrite.initialized_count_writer
+
+#check SectorLisp.WasmBridge.CollectCallScopes.code_append
+#print axioms SectorLisp.WasmBridge.CollectCallScopes.code_append
+#check SectorLisp.WasmBridge.CollectCallScopes.simple_free
+#print axioms SectorLisp.WasmBridge.CollectCallScopes.simple_free
+#check SectorLisp.WasmBridge.CollectCallScopes.reduce_free
+#print axioms SectorLisp.WasmBridge.CollectCallScopes.reduce_free
+#check SectorLisp.WasmBridge.CollectCallScopes.browser_step_free
+#print axioms SectorLisp.WasmBridge.CollectCallScopes.browser_step_free
+#check SectorLisp.WasmBridge.CollectCallScopes.browser_run_free
+#print axioms SectorLisp.WasmBridge.CollectCallScopes.browser_run_free
+#check SectorLisp.WasmBridge.CollectCallScopes.initialized_run_free
+#print axioms SectorLisp.WasmBridge.CollectCallScopes.initialized_run_free
+#check SectorLisp.WasmBridge.CollectCallerBridge.exports_not_collect
+#print axioms SectorLisp.WasmBridge.CollectCallerBridge.exports_not_collect
+#check SectorLisp.WasmBridge.CollectCallerBridge.export_index_ne
+#print axioms SectorLisp.WasmBridge.CollectCallerBridge.export_index_ne
+#check SectorLisp.WasmBridge.CollectCallerBridge.slice_result_frames
+#print axioms SectorLisp.WasmBridge.CollectCallerBridge.slice_result_frames
+#check SectorLisp.WasmBridge.CollectCallerBridge.scope_run_free
+#print axioms SectorLisp.WasmBridge.CollectCallerBridge.scope_run_free
+#check SectorLisp.WasmBridge.CollectCallerBridge.scope_caller
+#print axioms SectorLisp.WasmBridge.CollectCallerBridge.scope_caller
+#check SectorLisp.WasmBridge.CollectCallerBridge.initial_call_free
+#print axioms SectorLisp.WasmBridge.CollectCallerBridge.initial_call_free
+
+#check SectorLisp.WasmBridge.CollectInvokeOwners.direct_nonfree
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.direct_nonfree
+#check SectorLisp.WasmBridge.CollectInvokeOwners.slice_source_origins
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.slice_source_origins
+#check SectorLisp.WasmBridge.CollectInvokeOwners.slice_classify
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.slice_classify
+#check SectorLisp.WasmBridge.CollectInvokeOwners.observed_owned
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.observed_owned
+#check SectorLisp.WasmBridge.CollectInvokeOwners.owned_caller
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.owned_caller
+#check SectorLisp.WasmBridge.CollectInvokeOwners.initial_observed_owned
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.initial_observed_owned
+#check SectorLisp.WasmBridge.CollectInvokeOwners.initial_observed_caller
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.initial_observed_caller
+#check SectorLisp.WasmBridge.CollectInvokeOwners.owned_slice_caller
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.owned_slice_caller
+#check SectorLisp.WasmBridge.CollectInvokeOwners.journal_observed_caller
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.journal_observed_caller
+#check SectorLisp.WasmBridge.CollectInvokeOwners.exported_observed_owned
+#print axioms SectorLisp.WasmBridge.CollectInvokeOwners.exported_observed_owned
+#check SectorLisp.WasmBridge.CollectInvokeLeaf.direct_leaf
+#print axioms SectorLisp.WasmBridge.CollectInvokeLeaf.direct_leaf
+#check SectorLisp.WasmBridge.CollectInvokeLeaf.owned_leaf_caller
+#print axioms SectorLisp.WasmBridge.CollectInvokeLeaf.owned_leaf_caller
+
+#check SectorLisp.WasmBridge.SeededCountWrite.reduce_count_write
+#print axioms SectorLisp.WasmBridge.SeededCountWrite.reduce_count_write
+#check SectorLisp.WasmBridge.SeededCountWrite.seeded_owned_count_write
+#print axioms SectorLisp.WasmBridge.SeededCountWrite.seeded_owned_count_write
+#check SectorLisp.WasmBridge.SeededCountWrite.seeded_count_writer
+#print axioms SectorLisp.WasmBridge.SeededCountWrite.seeded_count_writer

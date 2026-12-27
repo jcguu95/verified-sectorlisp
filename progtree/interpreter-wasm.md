@@ -376,7 +376,7 @@ Successful correctness is being pursued under the owner's accepted non-exhaustio
     - [ ] Complete remaining recursive PRINT/name/list host-failure caller executions, including ordered mutation failures after earlier writes.
     - [ ] Complete remaining GC and enclosing caller host-failure executions, retaining all earlier copy/collect work and mutation effects.
   - [ ] Discharge the admitted host contract's count bounds and all allowed mutation cases at the actual interpreter boundary; retain exact output/event/write state without synthetic normal resumption — [HostFaultModel](../wasm-interpreter-proof/SectorLispWasm/HostFaultModel.lean). Generic unsigned count modeling alone does not discharge the JavaScript signed-count connection.
-    - [ ] Extract correlated native entry/address and frame/code evolution histories for every active child local frame; derive actual count-writing owner/PC12 or16 rather than merely inspecting the closure table.
+    - [x] Extract correlated native entry/address and frame/code evolution histories for every active child local frame; derive actual count-writing owner/PC12 or16 rather than merely inspecting the closure table.
     - [ ] Derive application20 local3's saved pre-Evlis count and its bounds through nested Evlis/Apply/GC, using the actual collect16 caller and return contexts.
     - [ ] Prove alloc12 count/frontier bounds at every actual prefix, including guard/ensure/write failures and both memory.grow alternatives.
     - [ ] Prove copy15/collect16 active mark/base/next/scratch bounds and count replacements at every actual prefix, including recursion, early return and failures.
@@ -710,3 +710,14 @@ export exclusion is separately instantiated. Earlier collector-extraction notes
 are superseded by these results. Temporal local3/PC/mark and numeric obligations,
 generic seeded count-write coverage and full original scope remain open. No
 original combined leaf gate is closed solely by these prerequisites.
+
+[H06 native entry/opcode-origin acceptance](../docs/wasm-seeded-count-write.md)
+now closes that one original leaf after explicit clause-by-clause source and
+strict module/root/combined93 verification. The same count-write leaf/address12
+or16 and actual parent history now cover arbitrary seeded globals/memory.
+The wording and all other requirements are preserved:33 leaf gates remain open,
+49 open tree boxes include ancestors, and55 boxes are checked (the original54
+plus H06). All5 original parent duties and11 child duties remain open. Earlier
+34-open/50-tree/54-checked notes are historical observations superseded by this
+verified gate change; remaining temporal local3/mark/numeric/full-source duties
+are not closed.

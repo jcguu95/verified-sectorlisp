@@ -1,18 +1,17 @@
 # Remaining WASM proof duties and evidence
 
 The original roadmap had5 open parent duties and11 open child duties:16 boxes
-with parent/child overlap. It now retains those original requirements and adds34
-actionable open leaf gates. All50 open tree boxes include ancestors and must not
-be counted as independent remaining work. The34 leaves span the same5 duties:
-original all18 correspondence; complete failure triggers; accumulated host
-failures; original raw-field/mixed-GC behavior; and the final successful theorem.
-No original requirement was closed by this documentation change. Gate sizes vary;
-these counts provide neither a completion percentage nor a time estimate.
+with parent/child overlap. The expansion retains all34 leaf requirements. H06 is
+now verified by its actual source/Lean acceptance record:33 leaves remain open,
+49 open tree boxes include ancestors, and55 boxes are checked (the original54
+plus H06). All5 parent duties and11 child duties remain open. The leaves span the
+same original source/failure/host/raw-field/final-success scope. Counts provide
+neither a completion percentage nor a time estimate.
 
 The detailed gates are in [the original roadmap](../progtree/interpreter-wasm.md).
 The [expanded acceptance register](wasm-expanded-gates.md) assigns stable IDs
 to all34 leaves and records their dependencies and concrete acceptance artifacts.
-All34 remain open; prerequisite theorems are tracked separately.
+H06 is verified; the remaining33 leaves and prerequisite theorems are tracked separately.
 Each parent remains open until its entire original scope and all dependencies
 are supported by actual source, execution, Lean and delivery evidence.
 
@@ -85,9 +84,16 @@ the stated seeded-root profile and actual initial/export restriction. Temporal
 PC/local3 marks, generic seeded count-write coverage and numeric bounds remain
 open; no original combined leaf gate is closed by this narrower prerequisite.
 
+- [x] H06: every active native child has its fully correlated journal history, and every arbitrary-seed count change has the SAME actual direct opcode/native entry12/16 and historical parent/scope association: `SeededCountWrite.seeded_owned_count_write` and `seeded_count_writer`.
+
+[H06 acceptance and arbitrary-seed count-write origins](wasm-seeded-count-write.md)
+add3 declarations; strict module/current root/combined93 checks pass. This closes
+one original leaf, with33 remaining. Temporal local3/mark/numeric and full-source
+obligations remain open.
+
 ## Immediate dependency order
 
-1. Use the actual collector-record/caller20 slice and explicit export restriction now proved; extend the historical count-write association to the original arbitrary seeded root profile and derive the required opcode/local-state provenance.
+1. Use the actual collector-record/caller20 slice and explicit export restriction, together with the arbitrary-seed count-write association now proved, to derive application20 temporal local-state provenance.
 2. Connect caller/PC provenance to application20 local3 and its saved pre-Evlis count at the actual collect16 invocation.
 3. Derive application20 local3's saved pre-Evlis count, its order relative to active marks and its bounds across Evlis/Apply/GC.
 4. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.

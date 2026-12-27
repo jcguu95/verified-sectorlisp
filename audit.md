@@ -8598,3 +8598,39 @@ lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
 
 The final OD root and twenty-three-declaration call/table/frame audit must pass
 with standard axioms only. Work aided by Muse Spark and Codex.
+
+## Actual native origins, collector arguments and seeded count writes
+
+The actual execution-origin chain now includes CollectCallScopes6,
+CollectCallerBridge6, CollectInvokeOwners10, CollectInvokeLeaf2 and
+SeededCountWrite3 (27 new public declarations). The current root and the
+[93-entry audit](wasm-interpreter-proof/Audit/ExecutionOrigins.lean) pass strict
+Lean4.36.0 with standard axioms and no warnings/errors/sorry. Earlier historical
+entry/count-write modules are dependencies retained in the combined audit.
+
+[Collector origins](docs/wasm-collect-invoke-origin.md) retain the same actual
+collector record, prior native caller20 entry/stateful scope and exact parent
+source/result/argument slice. [Seeded count-write/H06 acceptance](docs/wasm-seeded-count-write.md)
+retains arbitrary initial globals/memory, all active origins and the same direct
+count-write opcode/native entry12/16 with actual chronological parent history.
+No numerical count/capacity, successful-callee or future-run premise is added;
+both memory.grow alternatives and exact typed host resumptions are covered.
+H06's native-address/opcode-origin obligation is met. Temporal application20
+local3/marks, numeric bounds and the full original source theorem remain open.
+
+Run from wasm-interpreter-proof on OD with the pinned existing toolchain and
+dependencies; do not install or build Lean on a local workstation:
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/CollectCallScopes.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/CollectCallerBridge.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/CollectInvokeOwners.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/CollectInvokeLeaf.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/SeededCountWrite.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+lake env lean -j1 -DautoImplicit=false Audit/ExecutionOrigins.lean
+```
+
+Exact source declarations and standard-axiom reports are in the linked public
+audit. Source support, strict verification, branch delivery and upstream
+acceptance remain separate evidence. Work aided by Muse Spark and Codex.
