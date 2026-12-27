@@ -9828,5 +9828,115 @@
     "title": "raw_paired_apply_cons",
     "scope": "Complete actual paired CONS retains original dispatch and selected fetches, mapped result, exact cost and the full common raw-state/resources/observations. Original atomic fields require only partial inclusion and atom-only shape; no successor-state or callee-run premise. Both actual future-address allocations preserve the complete original/target heap pairing and original allocation ceiling.",
     "group": "Paired original fields and actual base branches"
+  },
+  {
+    "key": "saved-pairing-saved_pair_map_trans",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.saved_pair_map_trans",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_map_trans",
+    "title": "saved_pair_map_trans",
+    "scope": "Compose original old-address mappings across successive child collections.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-saved_pair_map_mono",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.saved_pair_map_mono",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_map_mono",
+    "title": "saved_pair_map_mono",
+    "scope": "Retain every smaller saved prefix from a larger continuity certificate.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-saved_pair_pointer",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.saved_pair_pointer",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_pointer",
+    "title": "saved_pair_pointer",
+    "scope": "Every opaque saved old pointer retains its exact mapped value, including atoms; no allocation or represented tree is required.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-saved_pair_cut",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.saved_pair_cut",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_cut",
+    "title": "saved_pair_cut",
+    "scope": "A bijective original map and injective current map retain the saved cut when old-map continuity is explicit. A later current frontier is insufficient.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-mixed_collection_pairing_old",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.mixed_collection_pairing_old",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.mixed_collection_pairing_old",
+    "title": "mixed_collection_pairing_old",
+    "scope": "The actual traversal-layout bijection fixes the entire old prefix and future addresses while retaining complete heap and root pairing.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-paired_heap_collect_native_saved",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_native_saved",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_native_saved",
+    "title": "paired_heap_collect_native_saved",
+    "scope": "Every finite original mixed collection constructs the finite native copy and complete output heap/root/cost pairing, while preserving the incoming map below the saved mark. Both original orders remain represented; no target copy/run is assumed.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-raw_paired_collect_saved",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_paired_collect_saved",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.raw_paired_collect_saved",
+    "title": "raw_paired_collect_saved",
+    "scope": "Complete native16 preserves saved old-map continuity alongside actual BrowserRun, full raw state/fuel/steps/growth/effects/input and original heap/root pairing. Actual RawInputs derive freshness; closure/cut/encoding/original peak remain explicit.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-saved_pair_current_fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_fetch",
+    "title": "saved_pair_current_fetch",
+    "scope": "Current post-child fetch uses the original saved pointer encoding and current mapped fields, supporting Evcon refetch without assuming pre-child field equality. Original partial fields use inclusion and atom-only shape.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-saved_pair_current_assoc",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_assoc",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_assoc",
+    "title": "saved_pair_current_assoc",
+    "scope": "Association lookup after a child consumes the saved environment and current mapped result at the original finite cost.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-saved_pair_allocation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.saved_pair_allocation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_allocation",
+    "title": "saved_pair_allocation",
+    "scope": "Evlis final allocation consumes an earlier mapped head and current tail, retaining complete final heap/root pairing through saved-map continuity below the tail child mark.",
+    "group": "Saved-map continuity across native collection"
+  },
+  {
+    "key": "saved-pairing-saved_pair_current_pairlis",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedSavedPairing",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_pairlis",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_pairlis",
+    "title": "saved_pair_current_pairlis",
+    "scope": "Anonymous Apply parameter binding consumes saved parameters/environment and current arguments, retaining both allocations per binding, exact cost/environment and full final heap pairing. Full all18 machine induction remains open.",
+    "group": "Saved-map continuity across native collection"
   }
 ]

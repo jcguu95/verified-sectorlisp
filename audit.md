@@ -6361,3 +6361,71 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedPrimitives SectorLisp.WasmBridge.RawGcBoundary.raw_paired_apply_cons
   ```
+
+## Saved-map continuity across native collection
+
+- **saved_pair_map_trans** — Compose original old-address mappings across successive child collections.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_map_trans
+  ```
+
+- **saved_pair_map_mono** — Retain every smaller saved prefix from a larger continuity certificate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_map_mono
+  ```
+
+- **saved_pair_pointer** — Every opaque saved old pointer retains its exact mapped value, including atoms; no allocation or represented tree is required.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_pointer
+  ```
+
+- **saved_pair_cut** — A bijective original map and injective current map retain the saved cut when old-map continuity is explicit. A later current frontier is insufficient.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_cut
+  ```
+
+- **mixed_collection_pairing_old** — The actual traversal-layout bijection fixes the entire old prefix and future addresses while retaining complete heap and root pairing.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.mixed_collection_pairing_old
+  ```
+
+- **paired_heap_collect_native_saved** — Every finite original mixed collection constructs the finite native copy and complete output heap/root/cost pairing, while preserving the incoming map below the saved mark. Both original orders remain represented; no target copy/run is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.paired_heap_collect_native_saved
+  ```
+
+- **raw_paired_collect_saved** — Complete native16 preserves saved old-map continuity alongside actual BrowserRun, full raw state/fuel/steps/growth/effects/input and original heap/root pairing. Actual RawInputs derive freshness; closure/cut/encoding/original peak remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.raw_paired_collect_saved
+  ```
+
+- **saved_pair_current_fetch** — Current post-child fetch uses the original saved pointer encoding and current mapped fields, supporting Evcon refetch without assuming pre-child field equality. Original partial fields use inclusion and atom-only shape.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_fetch
+  ```
+
+- **saved_pair_current_assoc** — Association lookup after a child consumes the saved environment and current mapped result at the original finite cost.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_assoc
+  ```
+
+- **saved_pair_allocation** — Evlis final allocation consumes an earlier mapped head and current tail, retaining complete final heap/root pairing through saved-map continuity below the tail child mark.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_allocation
+  ```
+
+- **saved_pair_current_pairlis** — Anonymous Apply parameter binding consumes saved parameters/environment and current arguments, retaining both allocations per binding, exact cost/environment and full final heap pairing. Full all18 machine induction remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedSavedPairing SectorLisp.WasmBridge.RawGcBoundary.saved_pair_current_pairlis
+  ```

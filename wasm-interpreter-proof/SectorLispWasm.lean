@@ -598,3 +598,5 @@ import SectorLispWasm.RepairedPairedCompaction
 import SectorLispWasm.RepairedPairedNativeCollector
 
 import SectorLispWasm.RepairedPairedPrimitives
+
+import SectorLispWasm.RepairedSavedPairing
