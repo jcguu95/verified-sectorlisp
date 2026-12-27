@@ -547,3 +547,7 @@ import SectorLispWasm.RepairedRawGcWordContinuation
 
 import SectorLispWasm.RepairedPrintAliasContext
 import SectorLispWasm.RepairedPrintAliasObservedShell
+
+import SectorLispWasm.RepairedOriginalReadCompute
+
+import SectorLispWasm.RepairedOriginalSourceGcThenEq

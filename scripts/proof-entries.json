@@ -8326,7 +8326,7 @@
     "declaration": "SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias",
     "title": "original_atom_print_alias",
-    "scope": "Construct ORIGINAL NamedEvalCost for the nine-cell ATOM/PRINT/QUOTE shell, with source frontier above9088, actual EQ spelling and printer metadata. PRINT chooses cell9088 and outer ATOM returns NIL with cost20 and two events. The payload and other heap cells are unrestricted; concrete source READ is not proved.",
+    "scope": "Construct ORIGINAL NamedEvalCost for the nine-cell ATOM/PRINT/QUOTE shell, with source frontier above9088, actual EQ spelling and printer metadata. PRINT chooses cell9088 and outer ATOM returns NIL with cost20 and two events. The payload and other heap cells are unrestricted; this entry does not prove concrete source READ.",
     "group": "WASM initialized PRINT alias source context"
   },
   {
@@ -8366,7 +8366,87 @@
     "declaration": "SectorLisp.WasmBridge.PrintAliasContext.observed_original_nil",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_original_nil",
     "title": "observed_original_nil",
-    "scope": "For any background heap, the exact observed nine-cell shell and original initialized records admit ORIGINAL AssemblyLisp.Eval returning NIL through the noncanonical PRINT choice, with a named cost20 witness and two events, using existing carriedMetadata. Actual native execution separately returns T. Concrete original source READ and formal actual whole-program machine execution remain unproved.",
+    "scope": "For any background heap, the exact observed nine-cell shell and original initialized records admit ORIGINAL AssemblyLisp.Eval returning NIL through the noncanonical PRINT choice, with a named cost20 witness and two events, using existing carriedMetadata. Actual native execution separately returns T. This entry does not prove original source READ or formal actual whole-program machine execution.",
     "group": "WASM initialized PRINT alias source context"
+  },
+  {
+    "key": "original-read-compute-source_scan",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompute",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompute.source_scan",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.source_scan",
+    "title": "source_scan",
+    "scope": "The finite reader mirror scan operation equals ORIGINAL scanState for arbitrary fixed atomic fields, preserving full heap, cache, names, queue and ordered echo chunks.",
+    "group": "WASM original initialized READ and PRINT alias context"
+  },
+  {
+    "key": "original-read-compute-source_intern",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompute",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompute.source_intern",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.source_intern",
+    "title": "source_intern",
+    "scope": "The finite reader mirror intern operation equals ORIGINAL internState with its first-match records, cache update and unchanged atomic fields.",
+    "group": "WASM original initialized READ and PRINT alias context"
+  },
+  {
+    "key": "original-read-compute-source_alloc",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompute",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompute.source_alloc",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.source_alloc",
+    "title": "source_alloc",
+    "scope": "The finite reader mirror allocation equals ORIGINAL allocState with the exact heap write and frontier increment.",
+    "group": "WASM original initialized READ and PRINT alias context"
+  },
+  {
+    "key": "original-read-compute-sound",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompute",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompute.sound",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.sound",
+    "title": "sound",
+    "scope": "Every successful finite computational parse produces ORIGINAL ReadCost, ReadObjectCost or ReadListCost, preserving exact state, pointer, cost and ordered events. Fuel bounds recursion depth; no source or machine run is an oracle, and atomic fields remain arbitrary but frozen.",
+    "group": "WASM original initialized READ and PRINT alias context"
+  },
+  {
+    "key": "original-read-compute-read_sound",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompute",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompute.read_sound",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.read_sound",
+    "title": "read_sound",
+    "scope": "Every successful read of the finite reader mirror gives an ORIGINAL ReadCost derivation with exact final state, pointer and cost, for arbitrary fixed atomic fields.",
+    "group": "WASM original initialized READ and PRINT alias context"
+  },
+  {
+    "key": "original-source-gc-original_fetch_old",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalSourceGcThenEq",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.original_fetch_old",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceGcThenEq SectorLisp.WasmBridge.RawGcBoundary.original_fetch_old",
+    "title": "original_fetch_old",
+    "scope": "A defined ORIGINAL partial atomic field pair is necessarily two atoms, so its selected old-pointer duty holds at every mark. Cell arguments require no atomic duty. Original partial-view coherence and actual source fetch remain explicit.",
+    "group": "WASM original partial fields and actual mixed-GC continuation"
+  },
+  {
+    "key": "original-source-gc-original_collected_fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalSourceGcThenEq",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.original_collected_fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceGcThenEq SectorLisp.WasmBridge.RawGcBoundary.original_collected_fetch",
+    "title": "original_collected_fetch",
+    "scope": "The actual collected original partial-field fetch derives its exact lifted raw fetch and outside-interval duty, without raw load bounds, a target-fetch premise or a global raw atomic-field condition. Original partial coherence and selected source fetch remain explicit.",
+    "group": "WASM original partial fields and actual mixed-GC continuation"
+  },
+  {
+    "key": "original-source-gc-record_children_collect_then_eq",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalSourceGcThenEq",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.record_children_collect_then_eq",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceGcThenEq SectorLisp.WasmBridge.RawGcBoundary.record_children_collect_then_eq",
+    "title": "record_children_collect_then_eq",
+    "scope": "All18 RecordNamed partial-field Evlis/Apply children, StableMetadata and initial partial coherence derive RawRecordNamed children and final partial coherence. Two actual original partial-field EQ fetches then derive raw fetches and outside duties; construct complete native16/drop/EQ for either original mixed-GC outcome, retaining exact returned runtime/result/closure/ticks/host effects. RecordNamed uses corrected READ fields; it is not the frozen original Named relation. GC-entry raw runtime/resources, metadata stability and source fetches remain explicit; full original initialization/PRINT/host scope remains open.",
+    "group": "WASM original partial fields and actual mixed-GC continuation"
   }
 ]

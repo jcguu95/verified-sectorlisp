@@ -5395,7 +5395,7 @@ The original shipped module executes a concrete initialized input with frontier1
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.collect_kept_stopped
   ```
 
-- **original_atom_print_alias** — Construct ORIGINAL NamedEvalCost for the nine-cell ATOM/PRINT/QUOTE shell, with source frontier above9088, actual EQ spelling and printer metadata. PRINT chooses cell9088 and outer ATOM returns NIL with cost20 and two events. The payload and other heap cells are unrestricted; concrete source READ is not proved.
+- **original_atom_print_alias** — Construct ORIGINAL NamedEvalCost for the nine-cell ATOM/PRINT/QUOTE shell, with source frontier above9088, actual EQ spelling and printer metadata. PRINT chooses cell9088 and outer ATOM returns NIL with cost20 and two events. The payload and other heap cells are unrestricted; this entry does not prove concrete source READ.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasContext SectorLisp.WasmBridge.PrintAliasContext.original_atom_print_alias
@@ -5419,8 +5419,64 @@ The original shipped module executes a concrete initialized input with frontier1
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_eq_spelling
   ```
 
-- **observed_original_nil** — For any background heap, the exact observed nine-cell shell and original initialized records admit ORIGINAL AssemblyLisp.Eval returning NIL through the noncanonical PRINT choice, with a named cost20 witness and two events, using existing carriedMetadata. Actual native execution separately returns T. Concrete original source READ and formal actual whole-program machine execution remain unproved.
+- **observed_original_nil** — For any background heap, the exact observed nine-cell shell and original initialized records admit ORIGINAL AssemblyLisp.Eval returning NIL through the noncanonical PRINT choice, with a named cost20 witness and two events, using existing carriedMetadata. Actual native execution separately returns T. This entry does not prove original source READ or formal actual whole-program machine execution.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasObservedShell SectorLisp.WasmBridge.PrintAliasContext.observed_original_nil
+  ```
+
+## Original initialized READ computation and PRINT context
+
+The reader mirror is proved sound for the unchanged original mutual READ relations and arbitrary frozen atomic fields. The concrete5000-leaf certificate is still being checked and is not part of these entries. Concrete original READ and formal actual whole-program machine execution remain open.
+
+- **source_scan** — The finite reader mirror scan operation equals ORIGINAL scanState for arbitrary fixed atomic fields, preserving full heap, cache, names, queue and ordered echo chunks.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.source_scan
+  ```
+
+- **source_intern** — The finite reader mirror intern operation equals ORIGINAL internState with its first-match records, cache update and unchanged atomic fields.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.source_intern
+  ```
+
+- **source_alloc** — The finite reader mirror allocation equals ORIGINAL allocState with the exact heap write and frontier increment.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.source_alloc
+  ```
+
+- **sound** — Every successful finite computational parse produces ORIGINAL ReadCost, ReadObjectCost or ReadListCost, preserving exact state, pointer, cost and ordered events. Fuel bounds recursion depth; no source or machine run is an oracle, and atomic fields remain arbitrary but frozen.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.sound
+  ```
+
+- **read_sound** — Every successful read of the finite reader mirror gives an ORIGINAL ReadCost derivation with exact final state, pointer and cost, for arbitrary fixed atomic fields.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompute SectorLisp.WasmBridge.OriginalReadCompute.read_sound
+  ```
+
+## Original partial-field fetches and record-named GC continuation
+
+The selected original partial view derives the raw fetch and old/outside duty. This connection preserves the distinction between corrected record-named READ and frozen original READ.
+
+- **original_fetch_old** — A defined ORIGINAL partial atomic field pair is necessarily two atoms, so its selected old-pointer duty holds at every mark. Cell arguments require no atomic duty. Original partial-view coherence and actual source fetch remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceGcThenEq SectorLisp.WasmBridge.RawGcBoundary.original_fetch_old
+  ```
+
+- **original_collected_fetch** — The actual collected original partial-field fetch derives its exact lifted raw fetch and outside-interval duty, without raw load bounds, a target-fetch premise or a global raw atomic-field condition. Original partial coherence and selected source fetch remain explicit.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceGcThenEq SectorLisp.WasmBridge.RawGcBoundary.original_collected_fetch
+  ```
+
+- **record_children_collect_then_eq** — All18 RecordNamed partial-field Evlis/Apply children, StableMetadata and initial partial coherence derive RawRecordNamed children and final partial coherence. Two actual original partial-field EQ fetches then derive raw fetches and outside duties; construct complete native16/drop/EQ for either original mixed-GC outcome, retaining exact returned runtime/result/closure/ticks/host effects. RecordNamed uses corrected READ fields; it is not the frozen original Named relation. GC-entry raw runtime/resources, metadata stability and source fetches remain explicit; full original initialization/PRINT/host scope remains open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceGcThenEq SectorLisp.WasmBridge.RawGcBoundary.record_children_collect_then_eq
   ```
