@@ -6831,3 +6831,229 @@ The ORIGINAL frozen READ path also constructs the SAME paired Eval contract with
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalSourceOrdinary SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary_frozen_source
   ```
+
+## Original recursive resource certificates and paired entry budgets
+
+One original finite named source entry heap budget and final name ceiling now construct resource annotations at EVERY nested Eval/Evlis/Evcon/Apply node. All18 original constructors retain frozen READ, every PRINT alias and both mixed GC orders. GC scratch capacity is derived from the exact copy-count/tick equation, without car-first identity compatibility. Erasure proves the annotations imply the exact original named semantics; it does not prove arbitrary existential metadata has a coherent named annotation. The actual paired application, ordinary Eval, Evlis, anonymous Apply and frozen READ callers use the same entry budget to derive their capacity duties. Full machine mutual construction, encoding/initialized source scope, metadata coverage, PRINT refinement and admitted host success/failure remain open. The entry budget is an explicit sufficient condition; this does not assert every successful machine run satisfies it. Work aided by Muse Spark and Codex.
+
+- **original_named_read_heap_growth** — Exact original frozen named source heap frontier is monotone and bounded by its finite cost; all18 mutual source constructors, every PRINT alias and both mixed GC orders are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceHeapGrowth SectorLisp.WasmBridge.original_named_read_heap_growth
+  ```
+
+- **original_named_eval_heap_growth** — Exact original frozen named source heap frontier is monotone and bounded by its finite cost; all18 mutual source constructors, every PRINT alias and both mixed GC orders are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceHeapGrowth SectorLisp.WasmBridge.original_named_eval_heap_growth
+  ```
+
+- **original_named_evlis_heap_growth** — Exact original frozen named source heap frontier is monotone and bounded by its finite cost; all18 mutual source constructors, every PRINT alias and both mixed GC orders are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceHeapGrowth SectorLisp.WasmBridge.original_named_evlis_heap_growth
+  ```
+
+- **original_named_evcon_heap_growth** — Exact original frozen named source heap frontier is monotone and bounded by its finite cost; all18 mutual source constructors, every PRINT alias and both mixed GC orders are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceHeapGrowth SectorLisp.WasmBridge.original_named_evcon_heap_growth
+  ```
+
+- **original_named_apply_heap_growth** — Exact original frozen named source heap frontier is monotone and bounded by its finite cost; all18 mutual source constructors, every PRINT alias and both mixed GC orders are retained.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceHeapGrowth SectorLisp.WasmBridge.original_named_apply_heap_growth
+  ```
+
+- **original_application_source_budgets** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_application_source_budgets
+  ```
+
+- **original_eval_node_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_eval_node_resources
+  ```
+
+- **original_evlis_node_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_evlis_node_resources
+  ```
+
+- **original_evcon_node_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_evcon_node_resources
+  ```
+
+- **original_apply_node_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_apply_node_resources
+  ```
+
+- **original_evlis_cons_source_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_evlis_cons_source_resources
+  ```
+
+- **original_evcon_selected_source_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_evcon_selected_source_resources
+  ```
+
+- **original_evcon_skipped_source_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_evcon_skipped_source_resources
+  ```
+
+- **original_anonymous_apply_source_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_anonymous_apply_source_resources
+  ```
+
+- **original_application_child_source_resources** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_application_child_source_resources
+  ```
+
+- **original_application_core_source_budgets** — One original source entry heap budget and final name ceiling derive child/endpoint resources, allocation and mixed-GC scratch capacity without copy-identity compatibility or future target state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceResources SectorLisp.WasmBridge.original_application_core_source_budgets
+  ```
+
+- **original_eval_resource_certificate** — Construct every recursive original resource annotation from the exact original named cost and one entry heap/name budget. All18 branches retain frozen READ, all PRINT aliases and both GC orders. Encoding, metadata annotation completeness and machine/initialized host execution remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceCertificates SectorLisp.WasmBridge.original_eval_resource_certificate
+  ```
+
+- **original_evlis_resource_certificate** — Construct every recursive original resource annotation from the exact original named cost and one entry heap/name budget. All18 branches retain frozen READ, all PRINT aliases and both GC orders. Encoding, metadata annotation completeness and machine/initialized host execution remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceCertificates SectorLisp.WasmBridge.original_evlis_resource_certificate
+  ```
+
+- **original_evcon_resource_certificate** — Construct every recursive original resource annotation from the exact original named cost and one entry heap/name budget. All18 branches retain frozen READ, all PRINT aliases and both GC orders. Encoding, metadata annotation completeness and machine/initialized host execution remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceCertificates SectorLisp.WasmBridge.original_evcon_resource_certificate
+  ```
+
+- **original_apply_resource_certificate** — Construct every recursive original resource annotation from the exact original named cost and one entry heap/name budget. All18 branches retain frozen READ, all PRINT aliases and both GC orders. Encoding, metadata annotation completeness and machine/initialized host execution remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceCertificates SectorLisp.WasmBridge.original_apply_resource_certificate
+  ```
+
+- **original_resource_eval_cost_erases** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_eval_cost_erases
+  ```
+
+- **original_resource_eval_resources** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_eval_resources
+  ```
+
+- **original_resource_eval_original** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_eval_original
+  ```
+
+- **original_resource_evlis_cost_erases** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_evlis_cost_erases
+  ```
+
+- **original_resource_evlis_resources** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_evlis_resources
+  ```
+
+- **original_resource_evlis_original** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_evlis_original
+  ```
+
+- **original_resource_evcon_cost_erases** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_evcon_cost_erases
+  ```
+
+- **original_resource_evcon_resources** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_evcon_resources
+  ```
+
+- **original_resource_evcon_original** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_evcon_original
+  ```
+
+- **original_resource_apply_cost_erases** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_apply_cost_erases
+  ```
+
+- **original_resource_apply_resources** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_apply_resources
+  ```
+
+- **original_resource_apply_original** — Erase original resource annotations to the exact named/original source semantics or expose final capacities, without selecting a GC order or PRINT alias. This resource certificate does not assert actual machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalResourceProperties SectorLisp.WasmBridge.original_resource_apply_original
+  ```
+
+- **paired_evaluation_application_original_budget** — One original source entry budget derives allocation or GC scratch capacity for the full actual paired caller, retaining complete final heap/map/raw state/counters/growth/I/O and the same general child contracts. Frozen READ protected domain, source validity/environment encoding and final name bounds remain explicit where needed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_application_original_budget
+  ```
+
+- **paired_evaluation_ordinary_original_budget** — One original source entry budget derives allocation or GC scratch capacity for the full actual paired caller, retaining complete final heap/map/raw state/counters/growth/I/O and the same general child contracts. Frozen READ protected domain, source validity/environment encoding and final name bounds remain explicit where needed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_ordinary_original_budget
+  ```
+
+- **paired_evaluation_evlis_original_budget** — One original source entry budget derives allocation or GC scratch capacity for the full actual paired caller, retaining complete final heap/map/raw state/counters/growth/I/O and the same general child contracts. Frozen READ protected domain, source validity/environment encoding and final name bounds remain explicit where needed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_evlis_original_budget
+  ```
+
+- **paired_evaluation_anonymous_original_budget** — One original source entry budget derives allocation or GC scratch capacity for the full actual paired caller, retaining complete final heap/map/raw state/counters/growth/I/O and the same general child contracts. Frozen READ protected domain, source validity/environment encoding and final name bounds remain explicit where needed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_anonymous_original_budget
+  ```
+
+- **paired_evaluation_frozen_read_original_budget** — One original source entry budget derives allocation or GC scratch capacity for the full actual paired caller, retaining complete final heap/map/raw state/counters/growth/I/O and the same general child contracts. Frozen READ protected domain, source validity/environment encoding and final name bounds remain explicit where needed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedOriginalBudget SectorLisp.WasmBridge.RawGcBoundary.paired_evaluation_frozen_read_original_budget
+  ```
