@@ -567,3 +567,7 @@ import SectorLispWasm.RepairedReadAtomicFrame
 import SectorLispWasm.RepairedOriginalInitializedNativeRead
 
 import SectorLispWasm.RepairedInitializedPrintAliasEval
+
+import SectorLispWasm.RepairedRawGcHalfwordBoundary
+
+import SectorLispWasm.RepairedRawGcHalfwordContinuation

@@ -8858,5 +8858,105 @@
     "title": "initialized_warmup_read_eval",
     "scope": "Construct all three actual calls, run36 warmup plus native31 READ and native22 Eval, with exact intermediate fuel/steps/rules restoration and parse boundary. Default limits, original initialized input, full returned state, exact parsed heap and T/EQ result are preserved. These explicit native calls and host boundaries do not discharge the full original interpreter correspondence.",
     "group": "WASM initialized native PRINT alias evaluator"
+  },
+  {
+    "key": "gc-halfword-boundary-decoded_pointer_old_iff",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordBoundary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.decoded_pointer_old_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordBoundary SectorLisp.WasmBridge.RawGcBoundary.decoded_pointer_old_iff",
+    "title": "decoded_pointer_old_iff",
+    "scope": "For every decoder-admitted word and arbitrary mark, typed OldPtr is equivalent to the actual word being below32768+4*mark. Allocation/liveness is not asserted, and unsigned width alone is not assumed to imply oldness.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-boundary-raw_fields_old_iff",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordBoundary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_fields_old_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordBoundary SectorLisp.WasmBridge.RawGcBoundary.raw_fields_old_iff",
+    "title": "raw_fields_old_iff",
+    "scope": "Exact necessary and sufficient oldness conditions for both selected raw halfwords at every mark. Retain the original decoder domain, cell-valued fields and the smaller-mark duties.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-boundary-raw_fields_old",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordBoundary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_fields_old",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordBoundary SectorLisp.WasmBridge.RawGcBoundary.raw_fields_old",
+    "title": "raw_fields_old",
+    "scope": "Any coherent raw field map has all pointers old when the actual mark is at least8192, because every decoded unsigned halfword cell is below8192. No ASCII-only table, cell allocation/liveness or target fetch is assumed.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-boundary-raw_record_state_atomic_old",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordBoundary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_record_state_atomic_old",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordBoundary SectorLisp.WasmBridge.RawGcBoundary.raw_record_state_atomic_old",
+    "title": "raw_record_state_atomic_old",
+    "scope": "The actual common raw runtime supplies field coherence, so mark\u22658192 derives the global atomic oldness duty without any extra field-map or atomic-oldness premise.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-boundary-raw_record_state_selected_outside",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordBoundary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_record_state_selected_outside",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordBoundary SectorLisp.WasmBridge.RawGcBoundary.raw_record_state_selected_outside",
+    "title": "raw_record_state_selected_outside",
+    "scope": "The actual common raw state and mark\u22658192 derive the selected outside-pointer duty for any source fetch in another collected heap. Collection retains the same atomic fields; no target fetch or separate numeric-load bound is supplied.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-boundary-raw_eval_atomic_old",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordBoundary",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_eval_atomic_old",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordBoundary SectorLisp.WasmBridge.RawGcBoundary.raw_eval_atomic_old",
+    "title": "raw_eval_atomic_old",
+    "scope": "All18 raw named source Eval preserves the large-frontier region and derives atomic oldness at its returned frontier from entry source coherence. Retain arbitrary original PRINT aliases and both mixed-GC orders; no metadata stability, successor-field oracle, liveness or machine run is assumed. Older existential source annotation remains open.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-continuation-raw_eq_after_mixed_gc_halfword",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc_halfword",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_eq_after_mixed_gc_halfword",
+    "title": "raw_eq_after_mixed_gc_halfword",
+    "scope": "Complete actual EQ after either original mixed-GC outcome derives both selected atomic duties from its actual common raw state and mark\u22658192. Retain source fetches, typed equality, fuel/steps, full returned state and ordered host effects. The inherited actual target runtime, old-prefix closure and ordinary entry resources remain explicit.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-continuation-raw_projection_after_mixed_gc_halfword",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_projection_after_mixed_gc_halfword",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_projection_after_mixed_gc_halfword",
+    "title": "raw_projection_after_mixed_gc_halfword",
+    "scope": "Complete actual CAR/CDR after either original mixed-GC outcome derives both selected atomic duties from its common raw state and mark\u22658192. Both target fetches, typed relocated results, tick, full state and host effects follow; target runtime, old-prefix closure and ordinary entry resources remain explicit.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-continuation-raw_cons_after_mixed_gc_halfword",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_cons_after_mixed_gc_halfword",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_cons_after_mixed_gc_halfword",
+    "title": "raw_cons_after_mixed_gc_halfword",
+    "scope": "Complete actual CONS after either original mixed-GC outcome derives both selected atomic duties from its common raw state and mark\u22658192. Retain two ticks, physical allocation, memory growth, related result and the complete two-sided heap field relation for later callers. Actual target runtime, old-prefix closure and physical room remain explicit.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
+  },
+  {
+    "key": "gc-halfword-continuation-raw_read_application_collect_then_eq_halfword",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcHalfwordContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq_halfword",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcHalfwordContinuation SectorLisp.WasmBridge.RawGcBoundary.raw_read_application_collect_then_eq_halfword",
+    "title": "raw_read_application_collect_then_eq_halfword",
+    "scope": "Original finite READ, heap validity and all18 source children derive prefix closure and collection order, then construct actual native16/drop/EQ with no selected atomic-fetch premise when the actual source entry mark\u22658192. The actual GC-entry common state supplies raw fields; exact copy/fuel/heap/host resources and bindings remain explicit. Both original mixed-GC outcomes, names, full state, memory growth and ordered effects are retained. Smaller marks and full original metadata/alias/recursive/host/successfailure correspondence remain open.",
+    "group": "WASM raw GC halfword boundary and actual continuation"
   }
 ]
