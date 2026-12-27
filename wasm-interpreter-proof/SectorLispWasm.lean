@@ -551,3 +551,9 @@ import SectorLispWasm.RepairedPrintAliasObservedShell
 import SectorLispWasm.RepairedOriginalReadCompute
 
 import SectorLispWasm.RepairedOriginalSourceGcThenEq
+
+import SectorLispWasm.RepairedPrintAliasInput
+
+import SectorLispWasm.RepairedOriginalReadWords
+
+import SectorLispWasm.RepairedOriginalReadCompose

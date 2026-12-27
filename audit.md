@@ -5480,3 +5480,113 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalSourceGcThenEq SectorLisp.WasmBridge.RawGcBoundary.record_children_collect_then_eq
   ```
+
+## Original input certificates
+
+- **ascii_append** — ASCII bounds are preserved by concatenation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.ascii_append
+  ```
+
+- **tree_ascii** — Every structurally generated balanced A-tree is ASCII, for arbitrary depth and leaf count.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.tree_ascii
+  ```
+
+- **tree_length** — A positive leaf count supported by the depth serializes to exactly 4*leaves-3 bytes.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.tree_length
+  ```
+
+- **header_length** — The exact original ATOM/PRINT/QUOTE header contains 32 bytes.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.header_length
+  ```
+
+- **header_ascii** — The exact original header satisfies the ASCII bound.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.header_ascii
+  ```
+
+- **input_length** — The complete original 5000-leaf normalized input contains exactly 20032 BIOS keys, derived from the generic tree-length theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.input_length
+  ```
+
+- **input_ascii** — The complete original 5000-leaf input satisfies the ASCII bound, derived compositionally.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.input_ascii
+  ```
+
+- **input_valid** — Every BIOS key of the complete original input has scan0 and ASCII at most127. No original READ run is assumed or certified by this input theorem.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.input_valid
+  ```
+
+
+## Original word and punctuation scanning
+
+- **scan_buffered_word** — A buffered ordinary word, arbitrary prefix accumulator and suffix, and a non-CR delimiter at most41 determine the exact original token, pending/cache, remaining keys and consumed count.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadWords SectorLisp.WasmBridge.OriginalReadWords.scan_buffered_word
+  ```
+
+- **scan_word** — From a whitespace pending byte, a nonempty ordinary word and non-CR delimiter at most41 determine the original scan result and exact word.length+1 consumed keys, for any suffix.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadWords SectorLisp.WasmBridge.OriginalReadWords.scan_word
+  ```
+
+- **scan_punctuation** — A buffered punctuation byte32<old<=41 is scanned as a singleton, consuming any following BIOS key as lookahead with its exact normalized pending and full cache.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadWords SectorLisp.WasmBridge.OriginalReadWords.scan_punctuation
+  ```
+
+- **read_word** — Construct ORIGINAL ReadCost for a nonempty ordinary word from its actual input queue and delimiter conditions, at exact word.length+2 cost, preserving full state, first-match interned symbol and ordered events. No scanner or reader run is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadWords SectorLisp.WasmBridge.OriginalReadWords.read_word
+  ```
+
+
+## Original READ composition
+
+- **scan_advance_state** — One actual whitespace-repeat key followed by the child scan produces the same full original scan state as the combined scan, including ordered echo requests.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.scan_advance_state
+  ```
+
+- **scan_advance_events** — One actual whitespace-repeat key contributes precisely its BIOS event prefix before the child scan events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.scan_advance_events
+  ```
+
+- **read_after_space** — An ORIGINAL ReadCost of the state after the actual whitespace-repeat key constructs the preceding ORIGINAL ReadCost with one extra tick and exact ordered BIOS prefix. This source composition theorem assumes the child source derivation, not a future machine execution.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.read_after_space
+  ```
+
+- **list_cons_from_read** — An original READ head with a non-closing first token and an original list-tail derivation construct the original list cons, with post-tail allocation, exact pointer/state/events and cost2+headCost+tailCost. The head is consumed once.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.list_cons_from_read
+  ```
+
+- **list_close** — An actual buffered right parenthesis and following BIOS key construct the ORIGINAL NIL list branch at exact cost2, retaining the normalized lookahead, cache, remaining queue and events.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.list_close
+  ```

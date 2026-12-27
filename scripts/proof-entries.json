@@ -8448,5 +8448,175 @@
     "title": "record_children_collect_then_eq",
     "scope": "All18 RecordNamed partial-field Evlis/Apply children, StableMetadata and initial partial coherence derive RawRecordNamed children and final partial coherence. Two actual original partial-field EQ fetches then derive raw fetches and outside duties; construct complete native16/drop/EQ for either original mixed-GC outcome, retaining exact returned runtime/result/closure/ticks/host effects. RecordNamed uses corrected READ fields; it is not the frozen original Named relation. GC-entry raw runtime/resources, metadata stability and source fetches remain explicit; full original initialization/PRINT/host scope remains open.",
     "group": "WASM original partial fields and actual mixed-GC continuation"
+  },
+  {
+    "key": "original-read-input-ascii_append",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasInput",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasInput.ascii_append",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.ascii_append",
+    "title": "ascii_append",
+    "scope": "ASCII bounds are preserved by concatenation.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-input-tree_ascii",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasInput",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasInput.tree_ascii",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.tree_ascii",
+    "title": "tree_ascii",
+    "scope": "Every structurally generated balanced A-tree is ASCII, for arbitrary depth and leaf count.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-input-tree_length",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasInput",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasInput.tree_length",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.tree_length",
+    "title": "tree_length",
+    "scope": "A positive leaf count supported by the depth serializes to exactly 4*leaves-3 bytes.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-input-header_length",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasInput",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasInput.header_length",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.header_length",
+    "title": "header_length",
+    "scope": "The exact original ATOM/PRINT/QUOTE header contains 32 bytes.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-input-header_ascii",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasInput",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasInput.header_ascii",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.header_ascii",
+    "title": "header_ascii",
+    "scope": "The exact original header satisfies the ASCII bound.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-input-input_length",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasInput",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasInput.input_length",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.input_length",
+    "title": "input_length",
+    "scope": "The complete original 5000-leaf normalized input contains exactly 20032 BIOS keys, derived from the generic tree-length theorem.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-input-input_ascii",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasInput",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasInput.input_ascii",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.input_ascii",
+    "title": "input_ascii",
+    "scope": "The complete original 5000-leaf input satisfies the ASCII bound, derived compositionally.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-input-input_valid",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPrintAliasInput",
+    "declaration": "SectorLisp.WasmBridge.PrintAliasInput.input_valid",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPrintAliasInput SectorLisp.WasmBridge.PrintAliasInput.input_valid",
+    "title": "input_valid",
+    "scope": "Every BIOS key of the complete original input has scan0 and ASCII at most127. No original READ run is assumed or certified by this input theorem.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-words-scan_buffered_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadWords",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadWords.scan_buffered_word",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadWords SectorLisp.WasmBridge.OriginalReadWords.scan_buffered_word",
+    "title": "scan_buffered_word",
+    "scope": "A buffered ordinary word, arbitrary prefix accumulator and suffix, and a non-CR delimiter at most41 determine the exact original token, pending/cache, remaining keys and consumed count.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-words-scan_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadWords",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadWords.scan_word",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadWords SectorLisp.WasmBridge.OriginalReadWords.scan_word",
+    "title": "scan_word",
+    "scope": "From a whitespace pending byte, a nonempty ordinary word and non-CR delimiter at most41 determine the original scan result and exact word.length+1 consumed keys, for any suffix.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-words-scan_punctuation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadWords",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadWords.scan_punctuation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadWords SectorLisp.WasmBridge.OriginalReadWords.scan_punctuation",
+    "title": "scan_punctuation",
+    "scope": "A buffered punctuation byte32<old<=41 is scanned as a singleton, consuming any following BIOS key as lookahead with its exact normalized pending and full cache.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-words-read_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadWords",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadWords.read_word",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadWords SectorLisp.WasmBridge.OriginalReadWords.read_word",
+    "title": "read_word",
+    "scope": "Construct ORIGINAL ReadCost for a nonempty ordinary word from its actual input queue and delimiter conditions, at exact word.length+2 cost, preserving full state, first-match interned symbol and ordered events. No scanner or reader run is a premise.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-compose-scan_advance_state",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompose",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompose.scan_advance_state",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.scan_advance_state",
+    "title": "scan_advance_state",
+    "scope": "One actual whitespace-repeat key followed by the child scan produces the same full original scan state as the combined scan, including ordered echo requests.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-compose-scan_advance_events",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompose",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompose.scan_advance_events",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.scan_advance_events",
+    "title": "scan_advance_events",
+    "scope": "One actual whitespace-repeat key contributes precisely its BIOS event prefix before the child scan events.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-compose-read_after_space",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompose",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompose.read_after_space",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.read_after_space",
+    "title": "read_after_space",
+    "scope": "An ORIGINAL ReadCost of the state after the actual whitespace-repeat key constructs the preceding ORIGINAL ReadCost with one extra tick and exact ordered BIOS prefix. This source composition theorem assumes the child source derivation, not a future machine execution.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-compose-list_cons_from_read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompose",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompose.list_cons_from_read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.list_cons_from_read",
+    "title": "list_cons_from_read",
+    "scope": "An original READ head with a non-closing first token and an original list-tail derivation construct the original list cons, with post-tail allocation, exact pointer/state/events and cost2+headCost+tailCost. The head is consumed once.",
+    "group": "WASM original READ input and source composition"
+  },
+  {
+    "key": "original-read-compose-list_close",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedOriginalReadCompose",
+    "declaration": "SectorLisp.WasmBridge.OriginalReadCompose.list_close",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedOriginalReadCompose SectorLisp.WasmBridge.OriginalReadCompose.list_close",
+    "title": "list_close",
+    "scope": "An actual buffered right parenthesis and following BIOS key construct the ORIGINAL NIL list branch at exact cost2, retaining the normalized lookahead, cache, remaining queue and events.",
+    "group": "WASM original READ input and source composition"
   }
 ]
