@@ -6167,3 +6167,29 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedHeapPairing SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_closed
   ```
+
+## Paired original logical and executable copy
+
+- **heap_pairing_empty** — Two-sided heap pairing preserves absent cells, including the exact guard needed for actual executable copy freshness. No global width or liveness assumption is added.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_empty
+  ```
+
+- **paired_logical_copy_cost** — Every finite original logical copy in either recursive order transports paired immutable sources and destinations at the same cost, with the complete final heap pairing and mapped root. The saved mark cut is explicit. No target result or run is a premise.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.paired_logical_copy_cost
+  ```
+
+- **paired_logical_copy** — Every uncosted original logical copy supplies its own cost derivation and retains both recursive orders, the complete final heap pairing and mapped root over paired sources and destinations.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.paired_logical_copy
+  ```
+
+- **paired_executable_copy** — Every successful actual fuel-bounded copy transports paired sources and destinations with the same fuel, checked freshness guards, both actual recursive calls and complete final heap/root pairing. This executable uses its native car-first order; the original logical theorems retain both orders. Compaction and the full all18 machine contract remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.paired_executable_copy
+  ```

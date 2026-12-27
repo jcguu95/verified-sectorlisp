@@ -9518,5 +9518,45 @@
     "title": "heap_pairing_closed",
     "scope": "Two-sided pairing carries old-prefix closure through an explicitly preserved cut, including a saved mark below the current allocation frontier. No equality of old layouts or condition on unused atomic fields is added.",
     "group": "Recursive heap pairing after mixed GC"
+  },
+  {
+    "key": "paired-copy-heap_pairing_empty",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedLogicalCopy",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_empty",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.heap_pairing_empty",
+    "title": "heap_pairing_empty",
+    "scope": "Two-sided heap pairing preserves absent cells, including the exact guard needed for actual executable copy freshness. No global width or liveness assumption is added.",
+    "group": "Paired original logical and executable copy"
+  },
+  {
+    "key": "paired-copy-paired_logical_copy_cost",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedLogicalCopy",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_logical_copy_cost",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.paired_logical_copy_cost",
+    "title": "paired_logical_copy_cost",
+    "scope": "Every finite original logical copy in either recursive order transports paired immutable sources and destinations at the same cost, with the complete final heap pairing and mapped root. The saved mark cut is explicit. No target result or run is a premise.",
+    "group": "Paired original logical and executable copy"
+  },
+  {
+    "key": "paired-copy-paired_logical_copy",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedLogicalCopy",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_logical_copy",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.paired_logical_copy",
+    "title": "paired_logical_copy",
+    "scope": "Every uncosted original logical copy supplies its own cost derivation and retains both recursive orders, the complete final heap pairing and mapped root over paired sources and destinations.",
+    "group": "Paired original logical and executable copy"
+  },
+  {
+    "key": "paired-copy-paired_executable_copy",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPairedLogicalCopy",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.paired_executable_copy",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPairedLogicalCopy SectorLisp.WasmBridge.RawGcBoundary.paired_executable_copy",
+    "title": "paired_executable_copy",
+    "scope": "Every successful actual fuel-bounded copy transports paired sources and destinations with the same fuel, checked freshness guards, both actual recursive calls and complete final heap/root pairing. This executable uses its native car-first order; the original logical theorems retain both orders. Compaction and the full all18 machine contract remain open.",
+    "group": "Paired original logical and executable copy"
   }
 ]
