@@ -7838,5 +7838,65 @@
     "title": "initialized_field_unaligned_failure",
     "scope": "Derive actual address/CAR/CDR/decoder/require/abort bindings from the restored shipped module. Construct all three full initialized calls for every encodable cell when initial count is zero, and every unaligned non-atom input; retain exact abort detail and complete store/caller/world with no normal resumption.",
     "group": "WASM complete address and field failure calls"
+  },
+  {
+    "key": "print-alias-word-SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_source",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrintWordSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_source",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintWordSimulation SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_source",
+    "title": "raw_named_print_word_source",
+    "scope": "For every original raw named PRINT alias, retain the exact AX word, metadata, source heap, carried records and ordered events. Derive the decoded result and PRINT branch of the all18 raw certificates, then construct the complete common raw simulation and actual Apply19 BrowserRun returning zero-extended original AX with unchanged memory, exact fuel/steps and full raw fields. Result-fit and global heap-window premises are removed; existing finite runtime/host capacities remain explicit. Typed alias equality, recursive EQ/fetch and full mixed-GC transport are separate duties.",
+    "group": "WASM original PRINT alias words and raw machine execution"
+  },
+  {
+    "key": "print-alias-word-SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_certificate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrintWordSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_certificate",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintWordSimulation SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_certificate",
+    "title": "raw_named_print_word_certificate",
+    "scope": "For every original raw named PRINT alias, retain the exact AX word, metadata, source heap, carried records and ordered events. Derive the decoded result and PRINT branch of the all18 raw certificates, then construct the complete common raw simulation and actual Apply19 BrowserRun returning zero-extended original AX with unchanged memory, exact fuel/steps and full raw fields. Result-fit and global heap-window premises are removed; existing finite runtime/host capacities remain explicit. Typed alias equality, recursive EQ/fetch and full mixed-GC transport are separate duties.",
+    "group": "WASM original PRINT alias words and raw machine execution"
+  },
+  {
+    "key": "print-alias-word-SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrintWordSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintWordSimulation SectorLisp.WasmBridge.RepairedReader.raw_named_print_word_simulation",
+    "title": "raw_named_print_word_simulation",
+    "scope": "For every original raw named PRINT alias, retain the exact AX word, metadata, source heap, carried records and ordered events. Derive the decoded result and PRINT branch of the all18 raw certificates, then construct the complete common raw simulation and actual Apply19 BrowserRun returning zero-extended original AX with unchanged memory, exact fuel/steps and full raw fields. Result-fit and global heap-window premises are removed; existing finite runtime/host capacities remain explicit. Typed alias equality, recursive EQ/fetch and full mixed-GC transport are separate duties.",
+    "group": "WASM original PRINT alias words and raw machine execution"
+  },
+  {
+    "key": "print-alias-word-SectorLisp.WasmBridge.RepairedReader.raw_apply_print_alias_word",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawPrintWordSimulation",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_apply_print_alias_word",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawPrintWordSimulation SectorLisp.WasmBridge.RepairedReader.raw_apply_print_alias_word",
+    "title": "raw_apply_print_alias_word",
+    "scope": "For every original raw named PRINT alias, retain the exact AX word, metadata, source heap, carried records and ordered events. Derive the decoded result and PRINT branch of the all18 raw certificates, then construct the complete common raw simulation and actual Apply19 BrowserRun returning zero-extended original AX with unchanged memory, exact fuel/steps and full raw fields. Result-fit and global heap-window premises are removed; existing finite runtime/host capacities remain explicit. Typed alias equality, recursive EQ/fetch and full mixed-GC transport are separate duties.",
+    "group": "WASM original PRINT alias words and raw machine execution"
+  },
+  {
+    "key": "print-alias-word-SectorLisp.WasmBridge.FieldLift.print_word_simulation",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrintWordSimulation",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.print_word_simulation",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrintWordSimulation SectorLisp.WasmBridge.FieldLift.print_word_simulation",
+    "title": "print_word_simulation",
+    "scope": "Connect original partial-field named PRINT with arbitrary result aliases directly to the actual raw machine simulation and all18 PRINT source certificate. Preserve the same metadata family and both boundaries, exact decoded AX, state, costs and events. Initial partial-field coherence and metadata stability are explicit; no future machine run or result-fit premise is supplied. This is the concrete PRINT connection, not completion of all18 recursive alias/mixed-GC transport.",
+    "group": "WASM original PRINT alias words and raw machine execution"
+  },
+  {
+    "key": "print-alias-word-SectorLisp.WasmBridge.FieldLift.print_word_certificate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRecordPrintWordSimulation",
+    "declaration": "SectorLisp.WasmBridge.FieldLift.print_word_certificate",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRecordPrintWordSimulation SectorLisp.WasmBridge.FieldLift.print_word_certificate",
+    "title": "print_word_certificate",
+    "scope": "Connect original partial-field named PRINT with arbitrary result aliases directly to the actual raw machine simulation and all18 PRINT source certificate. Preserve the same metadata family and both boundaries, exact decoded AX, state, costs and events. Initial partial-field coherence and metadata stability are explicit; no future machine run or result-fit premise is supplied. This is the concrete PRINT connection, not completion of all18 recursive alias/mixed-GC transport.",
+    "group": "WASM original PRINT alias words and raw machine execution"
   }
 ]

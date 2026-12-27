@@ -209,6 +209,18 @@ These completed results concern finite carried-source execution with explicit ro
   machine realization of all lifted outcomes and full alias behavior remain open.
   [Verify these entries](../audit.md#wasm-original-partial-field-source-and-raw-record-lifting).
 
+PRINT now connects arbitrary original alias words to actual complete Apply19
+execution with the common raw state, literal heap, unchanged memory and ordered
+I/O — [RepairedRawPrintWordSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawPrintWordSimulation.lean).
+Result width is derived from the original AX word; no whole-heap window or
+result-fit premise is added. [RepairedRecordPrintWordSimulation](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordPrintWordSimulation.lean)
+also connects original partial-field PRINT to this machine contract under the
+same metadata-stability/coherence duties. Both construct the all18 PRINT source
+certificate from initial resources. The decoded result is admitted by the same
+original source primitive; it is not equated with every large typed alias.
+Recursive alias/EQ/fetch and mixed-GC transport remain unchecked below.
+[Verify the word and full-state entries](../audit.md#wasm-original-print-alias-words-and-raw-machine-execution).
+
 - [x] Connect partial-field READ, the existing host-input reset and all18 named
   Eval to the raw-record source program boundary —
   [RepairedRecordParsedFieldLift](../wasm-interpreter-proof/SectorLispWasm/RepairedRecordParsedFieldLift.lean).

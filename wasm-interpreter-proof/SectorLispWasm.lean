@@ -521,3 +521,5 @@ import SectorLispWasm.AddrCountFailure
 import SectorLispWasm.FieldFailureCalls
 import SectorLispWasm.FieldFailureConditions
 import SectorLispWasm.InitializedFieldFailure
+import SectorLispWasm.RepairedRawPrintWordSimulation
+import SectorLispWasm.RepairedRecordPrintWordSimulation
