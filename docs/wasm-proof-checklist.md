@@ -55,10 +55,17 @@ declarations; formal module/current root/combined61-declaration audit pass stric
 Lean4.36.0. The exact count-write witness still needs its journal-record/slice
 association; caller/PC/mark and numerical gates remain open.
 
+- [x] Every count change after every specified actual initialized journal has the SAME innermost direct leaf, concrete entry12/16, historical invocation slice, exact chronological parent prefix/suffix and stateful scope BrowserRun; complete Core contexts are retained: `JournalCountWrite.initialized_count_writer` and `initialized_owned_count_write`.
+
+[The historical count-write association](wasm-journal-count-write.md) adds5 public
+declarations; formal module/current root/combined66-declaration audit pass strict
+Lean4.36.0. Actual collect16 caller20/call-site, marks and numerical gates remain
+open. The earlier journal/count-write association dependencies are now met.
+
 ## Immediate dependency order
 
-1. Strengthen the actual innermost count-write witness with the same native entry's proved journal record, chronological parent prefix/suffix and historical invocation slice, preserving all source/result contexts.
-2. Use that combined journal/write witness to derive actual caller/PC provenance. Historical journal origins are proved for all surviving frames; their association with the exact count-writing leaf still needs integration.
+1. Derive collect16's actual caller20 and active call-site/caller frame from the combined historical count-write witness. Audit the original wrapper's initial export restriction separately from the generic arbitrary-index theorem; use actual empty tables to exclude indirect invocation.
+2. Connect caller/PC provenance to application20 local3 and its saved pre-Evlis count at the actual collect16 invocation.
 3. Derive application20 local3's saved pre-Evlis count, its order relative to active marks and its bounds across Evlis/Apply/GC.
 4. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.
 5. Prove copy/collector mark/base/next/scratch bounds for every real prefix and return/failure branch.

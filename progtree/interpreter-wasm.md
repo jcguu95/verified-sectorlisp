@@ -674,3 +674,12 @@ The exact count-write witness still needs its journal-record/slice association,
 then actual caller/PC, mark provenance and numerical bounds. These verified
 prerequisites retain all5 original duties,34 open leaf gates and54 original
 checked boxes; no combined original requirement is closed.
+
+## Historical count-write association
+
+[The same count-writing leaf and journal entry](../docs/wasm-journal-count-write.md)
+now retain concrete entry12/16, its historical invocation slice, exact
+chronological parent prefix/suffix and stateful scope BrowserRun together, with
+complete Core contexts. Actual collect16 caller20/call-site, caller/PC/mark and
+numerical prefix bounds still require proof. All5 original duties,34 open leaf
+gates and54 original checked boxes remain unchanged.

@@ -743,3 +743,4 @@ import SectorLispWasm.ActiveStackShape
 import SectorLispWasm.StatefulFrameOrigins
 import SectorLispWasm.StatefulCountWrite
 import SectorLispWasm.JournalFrameOrigins
+import SectorLispWasm.JournalCountWrite

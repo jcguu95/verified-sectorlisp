@@ -64,3 +64,11 @@ original theorem. All18 original source cases, frozen READ/ReadFields, older
 metadata, raw PRINT aliases, mixed-GC outcomes and full failures remain in scope.
 
 Development aided by Muse Spark and Codex.
+
+## Subsequent exact count-write association
+
+[The historical count-write proof](wasm-journal-count-write.md) now associates the
+same innermost direct leaf and concrete entry12/16 with its journal record,
+historical invocation slice, real chronological parent prefix/suffix and stateful
+scope BrowserRun, preserving all Core contexts. The remaining dependency is
+actual caller20/call-site and caller/PC/mark/numerical provenance.
