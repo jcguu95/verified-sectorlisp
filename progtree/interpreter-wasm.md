@@ -34,6 +34,14 @@ This tree records the current proof status. Each completed item links to its pro
   defines the wider common contract;
   [the recursive transport audit](../audit.md#wasm-raw-record-recursive-transport)
   records its prefix/resource lemmas and uniform base/primitive entries.
+- [x] Extend raw-record transport to current predicate/body/tail refetch in
+  Evcon selected/skipped and full conditional Eval22 —
+  [RepairedRawEvaluationEvconCases](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationEvconCases.lean)
+  and [RepairedRawEvaluationConditional](../wasm-interpreter-proof/SectorLispWasm/RepairedRawEvaluationConditional.lean).
+  The compositional proofs use the same uniform child hypotheses and exact
+  source keyboard trace, without an atom-only field map. They pass pinned
+  Lean4.36.0 with standard-axiom audits; source certificate construction remains
+  separate. [Verify the entries](../audit.md#wasm-raw-record-evcon-and-conditional-transport).
 - [ ] Thread this raw-record state through all18 recursive source certificates
   and the full program theorem. The preceding local entry and preservation
   results do not complete raw aliases, mixed-GC or success/failure correspondence.

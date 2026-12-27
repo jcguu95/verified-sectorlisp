@@ -5498,5 +5498,55 @@
     "title": "raw_uniform_apply_cons",
     "scope": "Actual Apply19 CONS satisfies the same wider recursive contract. Source fetches and finite resource duties remain explicit; no atom-only field premise is introduced. Full all18 raw-field correspondence remains open.",
     "group": "WASM raw-record recursive transport"
+  },
+  {
+    "key": "raw-evcon-RawRecordEvaluationInputs-afterHit",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationHit",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterHit",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationHit SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterHit",
+    "title": "RawRecordEvaluationInputs.afterHit",
+    "scope": "An actual hit preserves the wider common recursive input contract. Full all18 certificate construction and raw-field correctness remain open.",
+    "group": "WASM raw-record Evcon and conditional transport"
+  },
+  {
+    "key": "raw-evcon-raw_evaluation_evcon_predicate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationEvcon",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_predicate",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationEvcon SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_predicate",
+    "title": "raw_evaluation_evcon_predicate",
+    "scope": "The predicate induction hypothesis and exact source keyboard-prefix transport construct current clause/tail refetch and the full raw-record state after predicate Eval22. Full all18 certificate construction and raw-field correctness remain open.",
+    "group": "WASM raw-record Evcon and conditional transport"
+  },
+  {
+    "key": "raw-evcon-raw_evaluation_evcon_selected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_selected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_selected",
+    "title": "raw_evaluation_evcon_selected",
+    "scope": "Uniform predicate/body induction hypotheses construct actual selected Evcon18, current body fetches, hit7, tail Eval22 and caller return with the same raw-record state. Full all18 certificate construction and raw-field correctness remain open.",
+    "group": "WASM raw-record Evcon and conditional transport"
+  },
+  {
+    "key": "raw-evcon-raw_evaluation_evcon_skipped",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationEvconCases",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_skipped",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_skipped",
+    "title": "raw_evaluation_evcon_skipped",
+    "scope": "Uniform predicate/tail induction hypotheses construct actual skipped Evcon18, current tail refetch, hit8, recursive18 and both return labels. Full all18 certificate construction and raw-field correctness remain open.",
+    "group": "WASM raw-record Evcon and conditional transport"
+  },
+  {
+    "key": "raw-evcon-raw_evaluation_conditional",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawEvaluationConditional",
+    "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_evaluation_conditional",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationConditional SectorLisp.WasmBridge.RepairedReader.raw_evaluation_conditional",
+    "title": "raw_evaluation_conditional",
+    "scope": "The same uniform Evcon induction hypothesis constructs full conditional Eval22, including tick, static dispatch, native21 dynamic increment, COND18 transfer and caller returns. Full all18 certificate construction and raw-field correctness remain open.",
+    "group": "WASM raw-record Evcon and conditional transport"
   }
 ]

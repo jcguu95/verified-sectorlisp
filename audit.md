@@ -3611,3 +3611,38 @@ These source modules pass pinned Lean4.36.0 with `autoImplicit=false`, using onl
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawUniformPrimitives SectorLisp.WasmBridge.RepairedReader.raw_uniform_apply_cons
   ```
+
+
+## WASM raw-record Evcon and conditional transport
+
+These pinned Lean4.36.0 modules pass with `autoImplicit=false` and standard Lean axioms. They are compositional source-induction steps over the wider raw-record state. Uniform child hypotheses, source keyboard-prefix facts, successful source fetches and finite resource duties remain explicit. They do not construct all18 source certificates or establish full intended success/failure correspondence.
+
+- **RawRecordEvaluationInputs.afterHit** — An actual hit preserves the wider common recursive input contract.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationHit SectorLisp.WasmBridge.RepairedReader.RawRecordEvaluationInputs.afterHit
+  ```
+
+- **raw_evaluation_evcon_predicate** — The predicate induction hypothesis and exact source keyboard-prefix transport construct current clause/tail refetch and the full raw-record state after predicate Eval22.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationEvcon SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_predicate
+  ```
+
+- **raw_evaluation_evcon_selected** — Uniform predicate/body induction hypotheses construct actual selected Evcon18, current body fetches, hit7, tail Eval22 and caller return with the same raw-record state.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_selected
+  ```
+
+- **raw_evaluation_evcon_skipped** — Uniform predicate/tail induction hypotheses construct actual skipped Evcon18, current tail refetch, hit8, recursive18 and both return labels.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationEvconCases SectorLisp.WasmBridge.RepairedReader.raw_evaluation_evcon_skipped
+  ```
+
+- **raw_evaluation_conditional** — The same uniform Evcon induction hypothesis constructs full conditional Eval22, including tick, static dispatch, native21 dynamic increment, COND18 transfer and caller returns.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawEvaluationConditional SectorLisp.WasmBridge.RepairedReader.raw_evaluation_conditional
+  ```
