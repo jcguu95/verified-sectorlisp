@@ -6071,3 +6071,23 @@ The selected original partial view derives the raw fetch and old/outside duty. T
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedReadChildrenGcThenPrint SectorLisp.WasmBridge.RawGcBoundary.original_native_read_children_collect_then_print
   ```
+
+## Actual application and ordinary Eval with mixed GC
+
+- **mixed_finite_copy_match** — Any original mixed-order HeapCollectCost and finite native copy derive exact equal cost plus common node/frontier, root relocation and every two-sided heap-field correspondence. Old-prefix closure and mark/base order are explicit; no equality to a car-first source heap is assumed.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedApplication SectorLisp.WasmBridge.RawGcBoundary.mixed_finite_copy_match
+  ```
+
+- **raw_evaluation_application_mixed_collected** — Construct full actual application20, both child calls, collect16 and real caller return for any original mixed-GC outcome. The original heap/root are matched to the actual heap/root by an explicit bijection, with the exact original cost and full raw state/fuel/steps/memory/ordered observations. Two same-contract Evlis/Apply child IHs, old-prefix closure, finite copy and peak capacity remain explicit; exact car-first source identity and a collector IH are not premises.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedApplication SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_application_mixed_collected
+  ```
+
+- **raw_evaluation_ordinary_mixed_collected** — Construct the full ordinary Eval22/native21/application20/collect16 path and original caller return for either original mixed-GC outcome, retaining exact cost and two-sided root/field correspondence. The two same-contract child IHs and ordinary finite-copy/prefix/resource duties remain explicit. Full all18 recursive heap-relating IHs, original metadata and PRINT/host scope remain open.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedApplication SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_ordinary_mixed_collected
+  ```

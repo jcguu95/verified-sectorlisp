@@ -9368,5 +9368,35 @@
     "title": "original_native_read_children_collect_then_print",
     "scope": "The same completed original native31 return supplies entry field inclusion and atom-only invariants; its original READ cost derives erased READ/prefix closure. All18 source children then lead to actual native16/drop/Apply19 PRINT with exact AX and full state/effects. No initial field/selected-atomic/closed-prefix/order premise is needed. The intervening source children are lifted, rather than claimed to be machine runs; metadata stability, old environment and actual GC-entry runtime/resources remain explicit.",
     "group": "Original READ and application children to GC PRINT"
+  },
+  {
+    "key": "mixed-application-mixed_finite_copy_match",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawMixedApplication",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.mixed_finite_copy_match",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedApplication SectorLisp.WasmBridge.RawGcBoundary.mixed_finite_copy_match",
+    "title": "mixed_finite_copy_match",
+    "scope": "Any original mixed-order HeapCollectCost and finite native copy derive exact equal cost plus common node/frontier, root relocation and every two-sided heap-field correspondence. Old-prefix closure and mark/base order are explicit; no equality to a car-first source heap is assumed.",
+    "group": "Actual application and ordinary Eval with mixed GC"
+  },
+  {
+    "key": "mixed-application-raw_evaluation_application_mixed_collected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawMixedApplication",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_application_mixed_collected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedApplication SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_application_mixed_collected",
+    "title": "raw_evaluation_application_mixed_collected",
+    "scope": "Construct full actual application20, both child calls, collect16 and real caller return for any original mixed-GC outcome. The original heap/root are matched to the actual heap/root by an explicit bijection, with the exact original cost and full raw state/fuel/steps/memory/ordered observations. Two same-contract Evlis/Apply child IHs, old-prefix closure, finite copy and peak capacity remain explicit; exact car-first source identity and a collector IH are not premises.",
+    "group": "Actual application and ordinary Eval with mixed GC"
+  },
+  {
+    "key": "mixed-application-raw_evaluation_ordinary_mixed_collected",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawMixedApplication",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_ordinary_mixed_collected",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedApplication SectorLisp.WasmBridge.RawGcBoundary.raw_evaluation_ordinary_mixed_collected",
+    "title": "raw_evaluation_ordinary_mixed_collected",
+    "scope": "Construct the full ordinary Eval22/native21/application20/collect16 path and original caller return for either original mixed-GC outcome, retaining exact cost and two-sided root/field correspondence. The two same-contract child IHs and ordinary finite-copy/prefix/resource duties remain explicit. Full all18 recursive heap-relating IHs, original metadata and PRINT/host scope remain open.",
+    "group": "Actual application and ordinary Eval with mixed GC"
   }
 ]

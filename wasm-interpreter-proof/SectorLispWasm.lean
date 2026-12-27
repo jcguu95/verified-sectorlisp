@@ -584,3 +584,5 @@ import SectorLispWasm.RepairedMixedGcPrintTransport
 import SectorLispWasm.RepairedRawGcThenPrint
 
 import SectorLispWasm.RepairedReadChildrenGcThenPrint
+
+import SectorLispWasm.RepairedRawMixedApplication
