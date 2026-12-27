@@ -91,6 +91,17 @@ add3 declarations; strict module/current root/combined93 checks pass. This close
 one original leaf, with33 remaining. Temporal local3/mark/numeric and full-source
 obligations remain open.
 
+- [x] Actual native20 entry derives its exact instance, six-local frame, arity1 and body: `ApplicationMarkOrigins.entry_shape`.
+- [x] Actual native20 entry and actual global1 lookup construct the hit4/read/save prefix with its exact store/world and saved slot: `ApplicationMarkSave.entry_prefix`.
+- [x] Every specified real suffix from the actual post-save application configuration retains local3 through nested Evlis/Apply/GC: `NativeLocalSlots.application_tail_slot` and `ApplicationMarkSave.application_suffix`.
+
+[Application mark prerequisites](wasm-application-mark.md) add17 declarations;
+three formal modules/current root/public110-entry audit pass strict Lean4.36.0.
+The seven H07 milestones distinguish these3 verified prerequisites from4 open
+history/argument/order/bound obligations. H07 remains open;33 original leaves
+remain. Existential prefix construction does not establish unavoidable passage
+in an arbitrary observed collector run.
+
 ## Immediate dependency order
 
 1. Use the actual collector-record/caller20 slice and explicit export restriction, together with the arbitrary-seed count-write association now proved, to derive application20 temporal local-state provenance.

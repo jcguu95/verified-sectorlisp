@@ -749,3 +749,7 @@ import SectorLispWasm.CollectCallerBridge
 import SectorLispWasm.CollectInvokeOwners
 import SectorLispWasm.CollectInvokeLeaf
 import SectorLispWasm.SeededCountWrite
+import SectorLispWasm.NativeLocalSlots
+
+import SectorLispWasm.ApplicationMarkOrigins
+import SectorLispWasm.ApplicationMarkSave

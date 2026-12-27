@@ -1,3 +1,6 @@
+import SectorLispWasm.ApplicationMarkOrigins
+import SectorLispWasm.ApplicationMarkSave
+import SectorLispWasm.NativeLocalSlots
 import SectorLispWasm.SeededCountWrite
 import SectorLispWasm.CollectInvokeOwners
 import SectorLispWasm.CollectInvokeLeaf
@@ -200,3 +203,45 @@ import SectorLispWasm.JournalCountWrite
 #print axioms SectorLisp.WasmBridge.SeededCountWrite.seeded_owned_count_write
 #check SectorLisp.WasmBridge.SeededCountWrite.seeded_count_writer
 #print axioms SectorLisp.WasmBridge.SeededCountWrite.seeded_count_writer
+
+#check SectorLisp.WasmBridge.NativeLocalSlots.code_append
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.code_append
+#check SectorLisp.WasmBridge.NativeLocalSlots.simple_free
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.simple_free
+#check SectorLisp.WasmBridge.NativeLocalSlots.reduce_free
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.reduce_free
+#check SectorLisp.WasmBridge.NativeLocalSlots.browser_step_free
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.browser_step_free
+#check SectorLisp.WasmBridge.NativeLocalSlots.browser_run_free
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.browser_run_free
+#check SectorLisp.WasmBridge.NativeLocalSlots.reduce_slot
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.reduce_slot
+#check SectorLisp.WasmBridge.NativeLocalSlots.browser_step_slot
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.browser_step_slot
+#check SectorLisp.WasmBridge.NativeLocalSlots.browser_run_slot
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.browser_run_slot
+#check SectorLisp.WasmBridge.NativeLocalSlots.application_tail_free
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.application_tail_free
+#check SectorLisp.WasmBridge.NativeLocalSlots.application_tail_slot
+#print axioms SectorLisp.WasmBridge.NativeLocalSlots.application_tail_slot
+
+#check SectorLisp.WasmBridge.ApplicationMarkOrigins.allocated_application
+#print axioms SectorLisp.WasmBridge.ApplicationMarkOrigins.allocated_application
+
+#check SectorLisp.WasmBridge.ApplicationMarkOrigins.entry_shape
+#print axioms SectorLisp.WasmBridge.ApplicationMarkOrigins.entry_shape
+
+#check SectorLisp.WasmBridge.ApplicationMarkSave.saved_slot
+#print axioms SectorLisp.WasmBridge.ApplicationMarkSave.saved_slot
+
+#check SectorLisp.WasmBridge.ApplicationMarkSave.save_steps
+#print axioms SectorLisp.WasmBridge.ApplicationMarkSave.save_steps
+
+#check SectorLisp.WasmBridge.ApplicationMarkSave.application_prefix
+#print axioms SectorLisp.WasmBridge.ApplicationMarkSave.application_prefix
+
+#check SectorLisp.WasmBridge.ApplicationMarkSave.entry_prefix
+#print axioms SectorLisp.WasmBridge.ApplicationMarkSave.entry_prefix
+
+#check SectorLisp.WasmBridge.ApplicationMarkSave.application_suffix
+#print axioms SectorLisp.WasmBridge.ApplicationMarkSave.application_suffix

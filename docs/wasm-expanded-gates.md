@@ -234,6 +234,13 @@ Goal stays active; work remains on proof/wasm-interpreter, away from main.
 
 **Acceptance artifact:** At the same actual collect16 call, derive application20 local3 from the count saved before Evlis, prove its survival across Evlis/Apply/GC and derive the required nested-mark order and bounds.
 
+**Milestones and current evidence:** [Seven H07 milestones](wasm-application-mark.md)
+separate actual entry/frame, finite save-prefix construction, suffix preservation,
+unavoidable save-point passage, the same collector arguments, nested order and
+numerical bounds. The first3 are verified by17 new formal declarations and the
+strict public110-entry audit. The last4 remain open. These refine H07 without
+altering its requirement or closing it; the original register remains33 open.
+
 <a id="h08"></a>
 
 ### H08 · Open

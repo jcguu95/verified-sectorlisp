@@ -8634,3 +8634,28 @@ lake env lean -j1 -DautoImplicit=false Audit/ExecutionOrigins.lean
 Exact source declarations and standard-axiom reports are in the linked public
 audit. Source support, strict verification, branch delivery and upstream
 acceptance remain separate evidence. Work aided by Muse Spark and Codex.
+
+## Actual application20 local3 prerequisites
+
+[Application mark milestones](docs/wasm-application-mark.md) separate three
+verified prerequisites from four remaining H07 history/argument/order/bound
+obligations. NativeLocalSlots10, ApplicationMarkOrigins2 and ApplicationMarkSave5
+add17 public declarations. Their formal modules/current root and the public
+110-entry execution-origin audit pass strict Lean4.36.0 with standard axioms and
+no warnings/errors/sorry. Actual native20 entry supplies its frame and body;
+the finite hit/read/save prefix preserves the store and records hit4. Every
+specified real suffix starting at that saved configuration retains local3.
+H07 remains open; an arbitrary observed collect16 run still needs the same
+save-point history and actual argument identification, plus nested mark bounds.
+
+Run on OD with the existing pinned environment:
+
+```sh
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/NativeLocalSlots.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/ApplicationMarkOrigins.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm/ApplicationMarkSave.lean
+lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
+lake env lean -j1 -DautoImplicit=false Audit/ExecutionOrigins.lean
+```
+
+Work aided by Muse Spark and Codex.
