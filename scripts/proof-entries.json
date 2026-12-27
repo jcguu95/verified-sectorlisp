@@ -4745,7 +4745,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.PrintMutationFailure",
     "declaration": "SectorLisp.WasmBridge.put_mutation_heap_failure",
-    "scope": "Constructed complete put32→emit24→emit23→event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_mutation_heap_failure",
     "group": "WASM PRINT mutation failure execution"
   },
@@ -4755,7 +4755,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.PrintMutationFailure",
     "declaration": "SectorLisp.WasmBridge.put_mutation_memory_failure",
-    "scope": "Constructed complete put32→emit24→emit23→event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_mutation_memory_failure",
     "group": "WASM PRINT mutation failure execution"
   },
@@ -4765,7 +4765,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.PrintMutationFailure",
     "declaration": "SectorLisp.WasmBridge.put_output_limit_failure",
-    "scope": "Constructed complete put32→emit24→emit23→event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_output_limit_failure",
     "group": "WASM PRINT mutation failure execution"
   },
@@ -4775,7 +4775,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.PrintMutationFailure",
     "declaration": "SectorLisp.WasmBridge.put_event_limit_failure",
-    "scope": "Constructed complete put32→emit24→emit23→event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
+    "scope": "Constructed complete put32\u2192emit24\u2192emit23\u2192event2 failure retains byte/hit/earlier write or appended event; original caller, LF and packed-register suffix stay suspended. Initial resource/closure/count/memory/mutation inputs explicit, no future execution premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.PrintMutationFailure SectorLisp.WasmBridge.put_event_limit_failure",
     "group": "WASM PRINT mutation failure execution"
   },
@@ -4885,7 +4885,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.NameFuelFailure",
     "declaration": "SectorLisp.WasmBridge.print_exhausted_state",
-    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel≤name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.print_exhausted_state",
     "group": "WASM recursive name failure execution"
   },
@@ -4895,7 +4895,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.NameFuelFailure",
     "declaration": "SectorLisp.WasmBridge.name_zero_fuel_failure",
-    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel≤name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.name_zero_fuel_failure",
     "group": "WASM recursive name failure execution"
   },
@@ -4905,7 +4905,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.NameFuelFailure",
     "declaration": "SectorLisp.WasmBridge.name_recursive_fuel_failure",
-    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel≤name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
+    "scope": "Complete native33 recursive fuel failure for arbitrary finite stored non-NUL names with fuel\u2264name length; actual tick/store and exactly first fuel name characters/CR-LF observations derived by induction. Initial name/memory and host capacities explicit; no child run or future failure state premise.",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.NameFuelFailure SectorLisp.WasmBridge.name_recursive_fuel_failure",
     "group": "WASM recursive name failure execution"
   },
@@ -4915,7 +4915,7 @@
     "project": "wasm-interpreter-proof",
     "module": "SectorLispWasm.InitializedNameFuelFailure",
     "declaration": "SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure",
-    "scope": "Complete native33 fuel exhaustion for all twelve actual initialized builtin names; original decoded memory and restored runtime derived, exact prefix observations and exhausted store. Initial fuel≤name length and host capacities/no mutations explicit; full interpreter failure correctness remains open.",
+    "scope": "Complete native33 fuel exhaustion for all twelve actual initialized builtin names; original decoded memory and restored runtime derived, exact prefix observations and exhausted store. Initial fuel\u2264name length and host capacities/no mutations explicit; full interpreter failure correctness remains open.",
     "group": "WASM recursive name failure execution",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.InitializedNameFuelFailure SectorLisp.WasmBridge.initialized_builtin_name_fuel_failure"
   },
@@ -6386,7 +6386,7 @@
     "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_renumber_encoded",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawCollectorEncoding SectorLisp.WasmBridge.RepairedReader.raw_renumber_encoded",
     "title": "raw_renumber_encoded",
-    "scope": "Preserve arbitrary encodable fields when mark≤base; renumbering never increases a cell index.",
+    "scope": "Preserve arbitrary encodable fields when mark\u2264base; renumbering never increases a cell index.",
     "group": "WASM raw finite-copy collector and recursive integration"
   },
   {
@@ -7126,7 +7126,177 @@
     "declaration": "SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation",
     "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedCollectorLayout SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation",
     "title": "raw_mixed_collect_layout_simulation",
-    "scope": "Construct actual native16 from arbitrary finite original mixed-GC cost and actual raw inputs, with complete actual raw state/I/O, the same root/frontier/ticks, actual source/output allocation plans and an explicit new-node address bijection. Heap child-field, raw atomic-field and recursive evaluator correspondence remain open.",
+    "scope": "Construct actual native16 from arbitrary finite original mixed-GC cost and actual raw inputs, with complete actual raw state/I/O, the same root/frontier/ticks, actual source/output allocation plans and an explicit new-node address bijection. Derive two-sided CAR/CDR fetch correspondence for every new-region cell. Old-prefix, raw atomic-field and recursive evaluator correspondence remain open.",
     "group": "WASM mixed-GC allocation plans and pointer identity"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.laid_out_old_bounds",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcCanonicalFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_old_bounds",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCanonicalFields SectorLisp.WasmBridge.RawGcBoundary.laid_out_old_bounds",
+    "title": "laid_out_old_bounds",
+    "scope": "Define canonical atom/old/node references, derive their bounds from actual allocation layouts, and transport their resolved pointers under the occurrence permutation.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.root_ref_valid",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcCanonicalFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.root_ref_valid",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCanonicalFields SectorLisp.WasmBridge.RawGcBoundary.root_ref_valid",
+    "title": "root_ref_valid",
+    "scope": "Define canonical atom/old/node references, derive their bounds from actual allocation layouts, and transport their resolved pointers under the occurrence permutation.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.node_fields_refs_valid",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcCanonicalFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.node_fields_refs_valid",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCanonicalFields SectorLisp.WasmBridge.RawGcBoundary.node_fields_refs_valid",
+    "title": "node_fields_refs_valid",
+    "scope": "Define canonical atom/old/node references, derive their bounds from actual allocation layouts, and transport their resolved pointers under the occurrence permutation.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.resolve_ref_relocate",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcCanonicalFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.resolve_ref_relocate",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCanonicalFields SectorLisp.WasmBridge.RawGcBoundary.resolve_ref_relocate",
+    "title": "resolve_ref_relocate",
+    "scope": "Define canonical atom/old/node references, derive their bounds from actual allocation layouts, and transport their resolved pointers under the occurrence permutation.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.root_ref_shift",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcStoredFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.root_ref_shift",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.root_ref_shift",
+    "title": "root_ref_shift",
+    "scope": "Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.resolve_head_ref",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcStoredFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.resolve_head_ref",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.resolve_head_ref",
+    "title": "resolve_head_ref",
+    "scope": "Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.resolve_tail_ref",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcStoredFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.resolve_tail_ref",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.resolve_tail_ref",
+    "title": "resolve_tail_ref",
+    "scope": "Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.laid_out_root_reference",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcStoredFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_root_reference",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.laid_out_root_reference",
+    "title": "laid_out_root_reference",
+    "scope": "Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.laid_out_node_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcStoredFields",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_node_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.laid_out_node_fields",
+    "title": "laid_out_node_fields",
+    "scope": "Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.node_fields_total",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcFetchCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.node_fields_total",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcFetchCorrespondence SectorLisp.WasmBridge.RawGcBoundary.node_fields_total",
+    "title": "node_fields_total",
+    "scope": "Derive two-sided exact CAR/CDR fetch correspondence throughout the new allocation region under the occurrence-address bijection. Old-prefix, raw atomic fields and recursive evaluator correspondence remain separate.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.laid_out_new_region_fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcFetchCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_new_region_fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcFetchCorrespondence SectorLisp.WasmBridge.RawGcBoundary.laid_out_new_region_fetch",
+    "title": "laid_out_new_region_fetch",
+    "scope": "Derive two-sided exact CAR/CDR fetch correspondence throughout the new allocation region under the occurrence-address bijection. Old-prefix, raw atomic fields and recursive evaluator correspondence remain separate.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.laid_out_new_region_fetch_iff",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcFetchCorrespondence",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.laid_out_new_region_fetch_iff",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcFetchCorrespondence SectorLisp.WasmBridge.RawGcBoundary.laid_out_new_region_fetch_iff",
+    "title": "laid_out_new_region_fetch_iff",
+    "scope": "Derive two-sided exact CAR/CDR fetch correspondence throughout the new allocation region under the occurrence-address bijection. Old-prefix, raw atomic fields and recursive evaluator correspondence remain separate.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.car_first_runs",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcOrderObservation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.car_first_runs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.car_first_runs",
+    "title": "car_first_runs",
+    "scope": "Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.cdr_first_runs",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcOrderObservation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.cdr_first_runs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.cdr_first_runs",
+    "title": "cdr_first_runs",
+    "scope": "Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.both_collections_run",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcOrderObservation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.both_collections_run",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.both_collections_run",
+    "title": "both_collections_run",
+    "scope": "Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.old_field_observation_differs",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcOrderObservation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.old_field_observation_differs",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.old_field_observation_differs",
+    "title": "old_field_observation_differs",
+    "scope": "Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.",
+    "group": "WASM mixed-GC heap fields and order observations"
+  },
+  {
+    "key": "raw-gc-fields-SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.source_not_old_closed",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedRawGcOrderObservation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.source_not_old_closed",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.source_not_old_closed",
+    "title": "source_not_old_closed",
+    "scope": "Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.",
+    "group": "WASM mixed-GC heap fields and order observations"
   }
 ]

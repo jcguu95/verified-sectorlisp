@@ -4645,8 +4645,112 @@ These pinned Lean4.36.0 entries derive actual mixed-GC allocation plans and a bi
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcPointerPermutation SectorLisp.WasmBridge.RawGcBoundary.relocate_pointer_encoded
   ```
 
-- **raw_mixed_collect_layout_simulation** — Construct actual native16 from arbitrary finite original mixed-GC cost and actual raw inputs, with complete actual raw state/I/O, the same root/frontier/ticks, actual source/output allocation plans and an explicit new-node address bijection. Heap child-field, raw atomic-field and recursive evaluator correspondence remain open.
+- **raw_mixed_collect_layout_simulation** — Construct actual native16 from arbitrary finite original mixed-GC cost and actual raw inputs, with complete actual raw state/I/O, the same root/frontier/ticks, actual source/output allocation plans and an explicit new-node address bijection. Derive two-sided CAR/CDR fetch correspondence for every new-region cell. Old-prefix, raw atomic-field and recursive evaluator correspondence remain open.
 
   ```sh
   lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawMixedCollectorLayout SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation
+  ```
+
+## WASM mixed-GC heap fields and order observations
+
+- **laid_out_old_bounds** — Define canonical atom/old/node references, derive their bounds from actual allocation layouts, and transport their resolved pointers under the occurrence permutation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCanonicalFields SectorLisp.WasmBridge.RawGcBoundary.laid_out_old_bounds
+  ```
+
+- **root_ref_valid** — Define canonical atom/old/node references, derive their bounds from actual allocation layouts, and transport their resolved pointers under the occurrence permutation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCanonicalFields SectorLisp.WasmBridge.RawGcBoundary.root_ref_valid
+  ```
+
+- **node_fields_refs_valid** — Define canonical atom/old/node references, derive their bounds from actual allocation layouts, and transport their resolved pointers under the occurrence permutation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCanonicalFields SectorLisp.WasmBridge.RawGcBoundary.node_fields_refs_valid
+  ```
+
+- **resolve_ref_relocate** — Define canonical atom/old/node references, derive their bounds from actual allocation layouts, and transport their resolved pointers under the occurrence permutation.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcCanonicalFields SectorLisp.WasmBridge.RawGcBoundary.resolve_ref_relocate
+  ```
+
+- **root_ref_shift** — Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.root_ref_shift
+  ```
+
+- **resolve_head_ref** — Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.resolve_head_ref
+  ```
+
+- **resolve_tail_ref** — Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.resolve_tail_ref
+  ```
+
+- **laid_out_root_reference** — Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.laid_out_root_reference
+  ```
+
+- **laid_out_node_fields** — Derive actual stored CAR/CDR fields from canonical node references and disjoint allocation plans, without assuming a heap correspondence.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcStoredFields SectorLisp.WasmBridge.RawGcBoundary.laid_out_node_fields
+  ```
+
+- **node_fields_total** — Derive two-sided exact CAR/CDR fetch correspondence throughout the new allocation region under the occurrence-address bijection. Old-prefix, raw atomic fields and recursive evaluator correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcFetchCorrespondence SectorLisp.WasmBridge.RawGcBoundary.node_fields_total
+  ```
+
+- **laid_out_new_region_fetch** — Derive two-sided exact CAR/CDR fetch correspondence throughout the new allocation region under the occurrence-address bijection. Old-prefix, raw atomic fields and recursive evaluator correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcFetchCorrespondence SectorLisp.WasmBridge.RawGcBoundary.laid_out_new_region_fetch
+  ```
+
+- **laid_out_new_region_fetch_iff** — Derive two-sided exact CAR/CDR fetch correspondence throughout the new allocation region under the occurrence-address bijection. Old-prefix, raw atomic fields and recursive evaluator correspondence remain separate.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcFetchCorrespondence SectorLisp.WasmBridge.RawGcBoundary.laid_out_new_region_fetch_iff
+  ```
+
+- **car_first_runs** — Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.car_first_runs
+  ```
+
+- **cdr_first_runs** — Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.cdr_first_runs
+  ```
+
+- **both_collections_run** — Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.both_collections_run
+  ```
+
+- **old_field_observation_differs** — Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.old_field_observation_differs
+  ```
+
+- **source_not_old_closed** — Exhibit two permitted original mixed-order collections whose unchanged old field observes different new atoms. This finite non-closed source example diagnoses the old-prefix closure duty; it does not refute initialized reachability or theorems with explicit closure.
+
+  ```sh
+  lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedRawGcOrderObservation SectorLisp.WasmBridge.RawGcBoundary.OrderObservation.source_not_old_closed
   ```

@@ -149,9 +149,26 @@ These completed results concern finite carried-source execution with explicit ro
   [RepairedRawGcPointerPermutation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcPointerPermutation.lean)
   preserves typed identity, EQ/ATOM and finite word encodings, fixing uncopied
   addresses. Equal-valued nodes stay distinct. Complete actual raw state/I/O
-  are retained; corresponding heap/atomic fields, fetches and recursive evaluator
-  transport remain open. This does not complete the full mixed-GC box.
+  are retained; new-region fields and fetches are proved below. Old-prefix/raw
+  atomic fields and recursive evaluator transport remain open. This does not complete the full mixed-GC box.
   [Verify the identity entries](../audit.md#wasm-mixed-gc-allocation-plans-and-pointer-identity).
+
+- [x] Derive two-sided CAR/CDR fetch correspondence for every collected new-region
+  cell under the actual mixed-GC node bijection —
+  [RepairedRawGcCanonicalFields](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcCanonicalFields.lean),
+  [RepairedRawGcStoredFields](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcStoredFields.lean)
+  and [RepairedRawGcFetchCorrespondence](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcFetchCorrespondence.lean).
+  Canonical fields and their bounds are derived from actual disjoint layouts,
+  rather than assumed as a heap relation. The actual native16 theorem in
+  [RepairedRawMixedCollectorLayout](../wasm-interpreter-proof/SectorLispWasm/RepairedRawMixedCollectorLayout.lean)
+  now carries this field relation and complete actual raw state/I/O.
+  [RepairedRawGcOrderObservation](../wasm-interpreter-proof/SectorLispWasm/RepairedRawGcOrderObservation.lean)
+  proves a finite non-closed source counterexample: two allowed orders leave an
+  old field unchanged while its dereference observes different new atoms.
+  It does not refute initialized reachability or closure-qualified theorems.
+  Old-prefix closure/reachability, raw atomic fields and recursive transport
+  remain open; the full mixed-GC box stays unchecked.
+  [Verify these entries](../audit.md#wasm-mixed-gc-heap-fields-and-order-observations).
 
 ## Completed failure-path foundation
 

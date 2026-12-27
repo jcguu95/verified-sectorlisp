@@ -1,5 +1,6 @@
 import SectorLispWasm.RepairedRawGcCompactedLayout
 import SectorLispWasm.RepairedRawGcPointerPermutation
+import SectorLispWasm.RepairedRawGcFetchCorrespondence
 import SectorLispWasm.RepairedRawFiniteCollectorSimulation
 
 namespace SectorLisp.WasmBridge.RepairedReader
@@ -9,7 +10,8 @@ open Wasm SlispCompiler.Wasm RawGcBoundary
     car-first execution with the same root, frontier, exact tick cost and visited
     allocation plan and a bijection between copied node occurrences. Full actual
     raw memory/state and ordered I/O are retained.
-    Heap child-field correspondence, raw atomic fields and recursive evaluator
+    Every new-region heap field fetch is related in both directions by that
+    bijection. Old heap fields, raw atomic fields and recursive evaluator
     transport remain separate obligations; heap equality is not claimed. -/
 theorem raw_mixed_collect_layout_simulation {env : EvaluatorRuntime} {bounds : ScanBounds}
     (profile : EvaluatorCopyProfile env) (maximum : profile.runtime.maxPages=bounds.maxPages)
@@ -32,7 +34,10 @@ theorem raw_mixed_collect_layout_simulation {env : EvaluatorRuntime} {bounds : S
       Encodable root ∧ lengthMem m≤lengthMem m' ∧ EvaluationEffects w w' [] ∧ ScanInput w' st.world.keys ∧
       LaidOut mark heap mark root sourcePlan ∧ LaidOut mark actualHeap mark root actualPlan ∧
       Function.Injective (relocate sourcePlan actualPlan mark) ∧
-      Function.Surjective (relocate sourcePlan actualPlan mark) := by
+      Function.Surjective (relocate sourcePlan actualPlan mark) ∧
+      (∀ (address : Nat) (p q : Ptr), mark≤address → address<next →
+        Iff (heap address=some (p,q)) (actualHeap (relocate sourcePlan actualPlan mark address)=
+          some (mapPtr (relocate sourcePlan actualPlan mark) p,mapPtr (relocate sourcePlan actualPlan mark) q))) := by
   have fresh : RawGcBoundary.FreshFrom st.data.heap st.data.next := by
     intro index bound
     cases found : st.data.heap index with
@@ -58,8 +63,11 @@ theorem raw_mixed_collect_layout_simulation {env : EvaluatorRuntime} {bounds : S
   rw [←rootEq] at actualLayout
   rw [←rootEq] at run encoded'
   rw [←nextEq] at state
-  exact ⟨_,shape,sourcePlan,actualPlan,actions,s',m',w',run,state,encoded',growth,effects,input,
-    originalLayout,actualLayout,injective,surjective⟩
+  refine ⟨_,shape,sourcePlan,actualPlan,actions,s',m',w',run,state,encoded',growth,effects,input,
+    originalLayout,actualLayout,injective,surjective,?_⟩
+  intro address p q lower upper
+  rw [sourceCount] at upper
+  exact laid_out_new_region_fetch_iff originalLayout actualLayout (Nat.le_refl _) lower upper
 
 end SectorLisp.WasmBridge.RepairedReader
 #print axioms SectorLisp.WasmBridge.RepairedReader.raw_mixed_collect_layout_simulation
