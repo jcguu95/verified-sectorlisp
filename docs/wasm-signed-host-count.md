@@ -236,3 +236,30 @@ This establishes the mapping needed for the count invariant. Active native
 instruction ownership/program counters, the updated value's numerical bound and
 application20's saved mark remain to be proved. Original all18 source duties,
 metadata, mixed GC and raw aliases are retained.
+
+## Direct write provenance in actual execution scopes
+
+`NativeScopeWrites.codeFree` tracks absence of logical count writes in the
+current scope, recursively checking blocks, loops, both conditional branches and
+label bodies/continuations. An administrative local frame opens a separate
+scope. `simple_free` and `reduce_free` prove that actual reductions cannot
+introduce a direct count write into the enclosing scope. Both memory.grow
+alternatives and all Core label/local contexts are covered.
+
+`browser_step_free` recovers the exact saved host hole before proving the same
+property through typed host resumption. `browser_run_free` covers every finite
+Core/host prefix. `initialized_run_free` anchors it in the actual constructor's
+call syntax, without successful-callee, closure-table or numerical premises.
+
+`LocalCountWrite` records a concrete count-changing child local-frame reduction
+and its exact surrounding label contexts. `reduce_changed_local` and
+`browser_changed_local` show that a count change in a free enclosing scope must
+cross such a real local-frame step. `initialized_changed_local` derives this
+for every actual initialized-call prefix: host outcomes preserve globals and
+non-count logical updates cannot alias physical countslot1 in the common frame
+map. This supplies dynamic scope evidence beyond the static body classification.
+
+The witness identifies an actual child-frame reduction. It does not yet identify
+that frame's native address/program counter, prove its saved mark's provenance,
+or bound the replacement count. These obligations and all original source
+requirements remain open.

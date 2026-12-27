@@ -593,3 +593,12 @@ shows that every changed physical count slot1 after an actual initialized-call
 prefix comes from logical global1 in the common current/nested frame instance.
 Real hosts preserve globals. Active native opcode ownership, numerical count and
 saved-mark bounds remain open; no original unchecked requirement is closed.
+
+## Dynamic count-writing scope
+
+[Actual execution-scope proofs](../docs/wasm-signed-host-count.md#direct-write-provenance-in-actual-execution-scopes)
+show that every initialized-call prefix keeps its enclosing scope free of count
+writes. A changed physical countslot1 must cross an actual child local-frame
+reduction, with exact label contexts. Precise native address/PC, saved-mark
+provenance and numerical bounds still require proof. All16 unchecked duties and
+the original all18 source/metadata/mixed-GC/raw-alias scope remain unchanged.
