@@ -651,3 +651,14 @@ do not imply a completion percentage or time estimate.
 verified count/frame prerequisites from remaining native ownership, saved-mark,
 resource and original-source duties. A proved prerequisite does not automatically
 complete its parent requirement.
+
+## Native origins and exact innermost count writer
+
+[The native-frame origin proof](../docs/wasm-native-frame-origins.md) establishes
+a concrete native-entry and real frame/code projection history for every local
+frame at every initialized-call prefix. Any actual physical count change has
+an exact innermost logical1 write leaf with entry address12 or16. Core label/local
+contexts, both memory.grow alternatives and typed saved-hole host resumptions
+are included. Full parent-prefix/store/world correlation, native PC/mark
+provenance and numerical bounds still require proof. All34 original expanded
+leaf gates and the full all18 source scope remain open.

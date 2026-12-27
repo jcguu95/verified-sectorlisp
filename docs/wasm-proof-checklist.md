@@ -22,6 +22,13 @@ are supported by actual source, execution, Lean and delivery evidence.
 - [x] Every actual initialized-call prefix keeps its enclosing scope free of direct count writes, including exact host resumption and both memory.grow alternatives: `NativeScopeWrites.initialized_run_free`.
 - [x] Any count-changing step after such a prefix crosses an actual child local-frame reduction with exact label contexts: `NativeScopeWrites.initialized_changed_local`. This witness does not yet identify that frame's native address.
 
+- [x] Every surviving local frame at every initialized-call prefix has a concrete native invocation entry and real frame/code projection history: `NativeFrameOrigins.initialized_run_origins`. Full parent-prefix/store/world correlation remains open.
+- [x] Every actual count change has an exact innermost logical1 write scope with concrete native-entry address12/16: `NativeFrameOrigins.initialized_count_writer`. Numeric count/saved-mark bounds remain open.
+
+[The native-origin proof and its precise history scope](wasm-native-frame-origins.md)
+separate these new execution results from the remaining correlated-history/PC
+and numerical gates.
+
 The latest two proof commits,0968e758 and a842d011 on
 `proof/wasm-interpreter`, added3 mapping and9 scope theorems. Each module, the
 current root and the combined12-theorem audit passed strict Lean4.36.0 checks

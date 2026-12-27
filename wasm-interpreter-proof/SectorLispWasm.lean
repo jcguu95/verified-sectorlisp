@@ -738,3 +738,4 @@ import SectorLispWasm.StoreTableFrames
 import SectorLispWasm.CallFrameInstances
 import SectorLispWasm.ResolvedGlobalIndices
 import SectorLispWasm.NativeScopeWrites
+import SectorLispWasm.NativeFrameOrigins
