@@ -585,3 +585,11 @@ local frames through every real Core/host prefix, including native invocation,
 label/local contexts, exact saved host resumption and both memory.grow branches.
 The actual restored-constructor call supplies the initial frames. Active native
 instruction ownership and numerical saved-mark/count bounds remain open.
+
+## Actual logical count-update mapping
+
+[The logical-to-physical update proof](../docs/wasm-signed-host-count.md#logical-count-updates-through-actual-initialized-frames)
+shows that every changed physical count slot1 after an actual initialized-call
+prefix comes from logical global1 in the common current/nested frame instance.
+Real hosts preserve globals. Active native opcode ownership, numerical count and
+saved-mark bounds remain open; no original unchecked requirement is closed.

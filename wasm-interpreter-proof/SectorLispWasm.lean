@@ -736,3 +736,4 @@ import SectorLispWasm.ReachableNativeWriters
 import SectorLispWasm.NativeCallerGraph
 import SectorLispWasm.StoreTableFrames
 import SectorLispWasm.CallFrameInstances
+import SectorLispWasm.ResolvedGlobalIndices

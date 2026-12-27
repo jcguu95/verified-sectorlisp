@@ -217,3 +217,22 @@ not identify the active instruction's native owner/program counter or prove
 application20's saved-mark bounds. Original all18 metadata/mixed-GC/raw-alias,
 full failure and initialization duties remain open. No unchecked requirement is
 closed. Work aided by Muse Spark and Codex.
+
+## Logical count updates through actual initialized frames
+
+`ResolvedGlobalIndices.reduce_updates` classifies every real Core step: globals
+are unchanged, or a single replacement uses the common current and nested
+frame instance's logical-to-physical global map. `browser_updates` includes real
+imported host steps, which preserve globals. Both memory.grow branches and all
+label/local contexts are included.
+
+`initialized_count_update` applies after any finite Core/host prefix from an
+actual restored-constructor call. A step changing physical global slot1 must
+update logical global1 through the exact initialized instance. The instance has
+twelve global mappings; the proof derives the index rather than assuming it.
+There is no successful-callee, count-bound, capacity-bound or future-run premise.
+
+This establishes the mapping needed for the count invariant. Active native
+instruction ownership/program counters, the updated value's numerical bound and
+application20's saved mark remain to be proved. Original all18 source duties,
+metadata, mixed GC and raw aliases are retained.
