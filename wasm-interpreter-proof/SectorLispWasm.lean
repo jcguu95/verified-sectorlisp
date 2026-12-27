@@ -572,3 +572,7 @@ import SectorLispWasm.RepairedRawGcHalfwordBoundary
 
 import SectorLispWasm.RepairedRawGcHalfwordContinuation
 import SectorLispWasm.RepairedOriginalFieldEmbedding
+
+import SectorLispWasm.RepairedPartialFieldLift
+
+import SectorLispWasm.RepairedPartialFieldGcContinuation

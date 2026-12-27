@@ -8978,5 +8978,205 @@
     "title": "ReaderMemory.original_raw_fetch",
     "scope": "Actual READ record-memory and original evaluator memory retain every selected frozen-map fetch in the raw record view, with exact heap identity. These actual boundary representations remain explicit; full recursive metadata transport is open.",
     "group": "WASM original frozen-field embedding"
+  },
+  {
+    "key": "partial-field-lift-eval",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldLift",
+    "declaration": "SectorLisp.WasmBridge.PartialFieldLift.eval",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldLift SectorLisp.WasmBridge.PartialFieldLift.eval",
+    "title": "Partial-field record-named eval",
+    "scope": "All18 record-named source constructors lift using only inclusion of defined fields, retaining final inclusion, exact heap/pointers, all original PRINT aliases, either mixed GC order, metadata predicate, cost and ordered events. Metadata stability and entry inclusion remain explicit. Record-named READ uses corrected partial-field refresh; this is not universal original primitive annotation.",
+    "group": "Partial-field recursive lifting"
+  },
+  {
+    "key": "partial-field-lift-evlis",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldLift",
+    "declaration": "SectorLisp.WasmBridge.PartialFieldLift.evlis",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldLift SectorLisp.WasmBridge.PartialFieldLift.evlis",
+    "title": "Partial-field record-named evlis",
+    "scope": "All18 record-named source constructors lift using only inclusion of defined fields, retaining final inclusion, exact heap/pointers, all original PRINT aliases, either mixed GC order, metadata predicate, cost and ordered events. Metadata stability and entry inclusion remain explicit. Record-named READ uses corrected partial-field refresh; this is not universal original primitive annotation.",
+    "group": "Partial-field recursive lifting"
+  },
+  {
+    "key": "partial-field-lift-evcon",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldLift",
+    "declaration": "SectorLisp.WasmBridge.PartialFieldLift.evcon",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldLift SectorLisp.WasmBridge.PartialFieldLift.evcon",
+    "title": "Partial-field record-named evcon",
+    "scope": "All18 record-named source constructors lift using only inclusion of defined fields, retaining final inclusion, exact heap/pointers, all original PRINT aliases, either mixed GC order, metadata predicate, cost and ordered events. Metadata stability and entry inclusion remain explicit. Record-named READ uses corrected partial-field refresh; this is not universal original primitive annotation.",
+    "group": "Partial-field recursive lifting"
+  },
+  {
+    "key": "partial-field-lift-apply",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldLift",
+    "declaration": "SectorLisp.WasmBridge.PartialFieldLift.apply",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldLift SectorLisp.WasmBridge.PartialFieldLift.apply",
+    "title": "Partial-field record-named apply",
+    "scope": "All18 record-named source constructors lift using only inclusion of defined fields, retaining final inclusion, exact heap/pointers, all original PRINT aliases, either mixed GC order, metadata predicate, cost and ordered events. Metadata stability and entry inclusion remain explicit. Record-named READ uses corrected partial-field refresh; this is not universal original primitive annotation.",
+    "group": "Partial-field recursive lifting"
+  },
+  {
+    "key": "partial-field-lift-ReaderMemory-included",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldLift",
+    "declaration": "SectorLisp.WasmBridge.PartialFieldLift.ReaderMemory.included",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldLift SectorLisp.WasmBridge.PartialFieldLift.ReaderMemory.included",
+    "title": "ReaderMemory.included",
+    "scope": "The same actual READ record-memory and original evaluator-memory representations derive inclusion of every defined frozen source field into the current raw record view; global map equality is not required.",
+    "group": "Partial-field recursive lifting"
+  },
+  {
+    "key": "partial-field-lift-fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldLift",
+    "declaration": "SectorLisp.WasmBridge.PartialFieldLift.fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldLift SectorLisp.WasmBridge.PartialFieldLift.fetch",
+    "title": "fetch",
+    "scope": "Defined-field inclusion retains each actual selected source fetch and exact heap fields in the raw record view.",
+    "group": "Partial-field recursive lifting"
+  },
+  {
+    "key": "partial-field-lift-read",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldLift",
+    "declaration": "SectorLisp.WasmBridge.PartialFieldLift.read",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldLift SectorLisp.WasmBridge.PartialFieldLift.read",
+    "title": "read",
+    "scope": "Corrected record-named READ establishes final inclusion independently of the initial source map and lifts its exact metadata/cost/events to raw record READ. Metadata stability remains explicit.",
+    "group": "Partial-field recursive lifting"
+  },
+  {
+    "key": "partial-field-lift-print",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldLift",
+    "declaration": "SectorLisp.WasmBridge.PartialFieldLift.print",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldLift SectorLisp.WasmBridge.PartialFieldLift.print",
+    "title": "print",
+    "scope": "Record-named PRINT retains defined-field inclusion, all allowed original returned aliases, exact registers, names, cost and ordered events under explicit metadata stability.",
+    "group": "Partial-field recursive lifting"
+  },
+  {
+    "key": "partial-field-gc-initial_atom_fields",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.initial_atom_fields",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.initial_atom_fields",
+    "title": "initial_atom_fields",
+    "scope": "Every defined field of the actual original initialized frozen source map is atom-valued; undefined offsets and raw cell fields are not restricted.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-original_read_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.original_read_atoms",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.original_read_atoms",
+    "title": "original_read_atoms",
+    "scope": "Every finite original READ, through arbitrary nested lists, preserves atom-only defined source fields by its actual frozen-map heap frame.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-initialized_read_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.initialized_read_atoms",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.initialized_read_atoms",
+    "title": "initialized_read_atoms",
+    "scope": "Every finite original READ from the actual initialized reader has atom-only defined fields, with no chosen expression, refreshed-map equality or future runtime execution premise.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-record_read_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.record_read_atoms",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.record_read_atoms",
+    "title": "record_read_atoms",
+    "scope": "Corrected record-named READ establishes atom-only partial fields without initial map equality or metadata stability.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-eval_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.eval_atoms",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.eval_atoms",
+    "title": "eval_atoms",
+    "scope": "All18 record-named source constructors retain atom-only defined fields. Corrected READ establishes the property; PRINT, allocation, Pairlis and either original mixed GC order preserve it. No machine execution or metadata stability is assumed.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-evlis_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.evlis_atoms",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.evlis_atoms",
+    "title": "evlis_atoms",
+    "scope": "All18 record-named source constructors retain atom-only defined fields. Corrected READ establishes the property; PRINT, allocation, Pairlis and either original mixed GC order preserve it. No machine execution or metadata stability is assumed.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-evcon_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.evcon_atoms",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.evcon_atoms",
+    "title": "evcon_atoms",
+    "scope": "All18 record-named source constructors retain atom-only defined fields. Corrected READ establishes the property; PRINT, allocation, Pairlis and either original mixed GC order preserve it. No machine execution or metadata stability is assumed.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-apply_atoms",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.apply_atoms",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.apply_atoms",
+    "title": "apply_atoms",
+    "scope": "All18 record-named source constructors retain atom-only defined fields. Corrected READ establishes the property; PRINT, allocation, Pairlis and either original mixed GC order preserve it. No machine execution or metadata stability is assumed.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-partial_fetch_old",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.partial_fetch_old",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.partial_fetch_old",
+    "title": "partial_fetch_old",
+    "scope": "Atom-only defined source fields give each actual selected atomic fetch the old duty at every GC mark; heap-cell operands require no atomic duty.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-partial_collected_fetch",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.partial_collected_fetch",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.partial_collected_fetch",
+    "title": "partial_collected_fetch",
+    "scope": "Defined-field inclusion and atom-only source fields derive the exact lifted selected fetch and outside duty after either original collection, at every mark; no target fetch or global refreshed-map equality is assumed.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-partial_children_collect_then_eq",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.partial_children_collect_then_eq",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.partial_children_collect_then_eq",
+    "title": "partial_children_collect_then_eq",
+    "scope": "All18 record-named application children with defined-field inclusion and atom-only source fields construct actual native16/drop/EQ after either original mixed-GC outcome. The caller derives final inclusion/atom-only fields and both selected duties, retaining exact names, related typed results, full raw state, closure, memory growth and ordered effects. Metadata stability, actual GC-entry representation and finite runtime/resources remain explicit. Record-named READ is corrected partial-field semantics; full original primitive annotation/alias/host/successfailure correspondence remains open.",
+    "group": "Partial-field GC and actual continuation"
+  },
+  {
+    "key": "partial-field-gc-initial_field_inclusion",
+    "project": "wasm-interpreter-proof",
+    "module": "SectorLispWasm.RepairedPartialFieldGcContinuation",
+    "declaration": "SectorLisp.WasmBridge.RawGcBoundary.initial_field_inclusion",
+    "command": "lean --run scripts/CheckProof.lean wasm-interpreter-proof SectorLispWasm.RepairedPartialFieldGcContinuation SectorLisp.WasmBridge.RawGcBoundary.initial_field_inclusion",
+    "title": "initial_field_inclusion",
+    "scope": "The same actual initialized memory derives inclusion of the entire original frozen atomic-field domain into the raw view of all original ordered records. No source-map equality, selected finite expression, ASCII projection, metadata witness or future runtime execution is assumed.",
+    "group": "Partial-field GC and actual continuation"
   }
 ]
