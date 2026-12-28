@@ -1,22 +1,22 @@
 # Actual application mark: verified prerequisites and remaining gates
 
-H07 remains open. The original three formal modules add17 public declarations.
-Two further modules add11 audited theorems proving mandatory saves on specified
-actual caller20 scope runs. The earlier strict OD module/root/public110-entry
-audit passed. They establish the actual native20
-frame, an actual finite hit/read/save prefix, and preservation of local3 in every
-specified actual suffix from its saved configuration. The complete collector
-history and numerical mark obligations below still need proof.
+H07 remains open. The earlier17 declarations establish native20 entry/frame,
+a finite save prefix and suffix preservation;11 further audited theorems prove
+unavoidable saves in specified actual scope runs. The new
+[recorded save proof](wasm-recorded-application-save.md) adds21 audited entries
+that locate the save in the SAME original parent journal of the observed
+collector. Actual collector arguments, nested order and numerical bounds remain
+open.
 
 ## H07 proof milestones
 
 These seven milestones refine H07; they do not add seven original requirements
-or change the original34-leaf register. Three are verified and four remain open.
+or change the original34-leaf register. Four are verified and three remain open.
 
 - [x] M1: derive the actual native20 instance, six locals, result arity1 and exact application body from a concrete native entry.
 - [x] M2: construct the actual hit4/getGlobal1/setLocal3 prefix from that entry and a successful actual global lookup, retaining its store/world and saved value.
 - [x] M3: preserve that saved local3 value through every specified actual suffix starting at the post-save application configuration, including nested Evlis/Apply/GC and both memory.grow alternatives.
-- [ ] M4: retain the save point in the same chronological parent history of the observed collect16 invocation. Necessity, exact action splitting and saved-local preservation on every specified actual caller20 scope run are verified; an explicit save-step embedding in that parent journal remains open.
+- [x] M4: retain the real save point in the SAME chronological parent journal of every specified observed collect16, with its prior caller20 entry, actual setLocal3 CoreSlice, projected scope prefix/suffix and saved local3 at that same innermost caller.
 - [ ] M5: extract the actual getLocal3/getLocal5 argument transitions at that same collect16 slice and identify its argument with the saved count.
 - [ ] M6: derive nested active-mark order through Evlis/Apply/GC and their return contexts.
 - [ ] M7: derive the required numerical mark bounds at every relevant actual prefix without adding a new seed restriction or assuming successful future execution.
@@ -88,12 +88,17 @@ is added. `owned_observed_save` retains the same observed caller entry record,
 parent CoreSlice, direct invocation and scope action list from
 [collector origins](wasm-collect-invoke-origin.md), together with its save split.
 
-These conclusions strengthen M4 without asserting that the scope save itself
-has been located as an embedded step in the original parent journal. The
-existing origin invariant supplies an actual scope history existentially; the
-new theorem splits that supplied history. Exact parent-journal save association,
-actual getLocal3/getLocal5 argument transitions, nested order and numerical
-bounds remain open.
+Those scope-run conclusions alone did not locate the save as a parent record.
+The [recorded application save](wasm-recorded-application-save.md) now closes that
+M4 gap. JournalScopeHistory retains actual scope steps with their parent
+projections and chronological sublist. ApplicationRecordedSave extracts the
+real fifth scope step and setLocal3 leaf. RecordedCollectSave retains the SAME
+owned collector source/result slice and derives the chronological
+`[callerEntry,saveRecord,collectorRecord]` sublist in its specified original
+journal, together with the real save step and saved local3. The exported variant
+derives the noncollect initial-index restriction from the actual descriptor.
+No global-presence, child-success or numeric bound is assumed. M5 actual
+getLocal3/getLocal5 arguments, M6 nested order and M7 numerical bounds remain open.
 
 ## Verification and scope
 
@@ -105,6 +110,9 @@ The two new modules separately pass the same strict checks, with all11
 standard-axiom reports in [ApplicationSaveHistory](../wasm-interpreter-proof/Audit/ApplicationSaveHistory.lean).
 The integrated current root and both public audits (11+110 entries) pass
 strict OD checking with no errors, warnings or sorry and only standard axioms.
+The three recorded-history modules, integrated current root and public21-entry
+RecordedApplicationHistory audit also pass those checks; the earlier11+110
+entries remain checked. M4 is verified and H07 remains open.
 Private failed drafts and successful receipts are retained; completed jobs are
 not replayed. Formal integration checks use the exact verified source bytes.
 

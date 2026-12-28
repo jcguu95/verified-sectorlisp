@@ -756,3 +756,7 @@ import SectorLispWasm.ApplicationMarkSave
 
 import SectorLispWasm.ApplicationPreambleRead
 import SectorLispWasm.ApplicationPreambleHistory
+
+import SectorLispWasm.JournalScopeHistory
+import SectorLispWasm.ApplicationRecordedSave
+import SectorLispWasm.RecordedCollectSave

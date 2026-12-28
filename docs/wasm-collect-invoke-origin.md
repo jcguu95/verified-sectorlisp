@@ -4,7 +4,7 @@
 formal modules, current root and combined90-declaration dependency audit pass
 strict Lean4.36.0 with standard axioms and no warnings/errors/sorry. Together with
 the preceding12-declaration caller bridge, they locate collect16 inside its actual
-parent journal and identify its innermost native caller20. Saved marks, numeric
+parent journal and identify its innermost native caller20. Collector arguments, nested mark order, numeric
 bounds and the full original source theorem remain open.
 
 ## Exact invocation slice
@@ -58,10 +58,11 @@ assumed or established by these entry results.
 
 The [original application body](../sLispCompiler/browser-interpreter/interpreter.wat)
 lines197–203 saves heap_count in local3 before Evlis/Apply, then passes local3 and
-local5 to collect. Prove that temporal saved-count provenance in the actual
-caller20 scope just extracted; retain local3 across nested calls and derive the
-required mark order and all numeric prefix/return/failure bounds. A static body
-observation alone does not discharge that obligation.
+local5 to collect. The [recorded application save](wasm-recorded-application-save.md)
+now proves its actual parent save step in the SAME caller/collector journal and
+retains local3 across the specified real suffix. The actual getLocal3/getLocal5
+argument transitions, nested mark order and all numeric prefix/return/failure
+bounds remain open. A static body observation alone does not establish them.
 
 The original wrapper's numeric seed admission audit remains necessary. The
 [subsequent seeded count-write module](wasm-seeded-count-write.md) extends the

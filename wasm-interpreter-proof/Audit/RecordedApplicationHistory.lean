@@ -1,0 +1,47 @@
+import SectorLispWasm.JournalScopeHistory
+import SectorLispWasm.ApplicationRecordedSave
+import SectorLispWasm.RecordedCollectSave
+
+#check SectorLisp.WasmBridge.JournalScopeHistory.to_browser_run
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.to_browser_run
+#check SectorLisp.WasmBridge.JournalScopeHistory.split_member
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.split_member
+#check SectorLisp.WasmBridge.JournalScopeHistory.origin_extend
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.origin_extend
+#check SectorLisp.WasmBridge.JournalScopeHistory.code_append
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.code_append
+#check SectorLisp.WasmBridge.JournalScopeHistory.simple_origins
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.simple_origins
+#check SectorLisp.WasmBridge.JournalScopeHistory.reduce_origins
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.reduce_origins
+#check SectorLisp.WasmBridge.JournalScopeHistory.browser_step_origins
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.browser_step_origins
+#check SectorLisp.WasmBridge.JournalScopeHistory.browser_run_origins
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.browser_run_origins
+#check SectorLisp.WasmBridge.JournalScopeHistory.initialized_run_origins
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.initialized_run_origins
+#check SectorLisp.WasmBridge.JournalScopeHistory.origin_parent_split
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.origin_parent_split
+#check SectorLisp.WasmBridge.JournalScopeHistory.journal_run_origins
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.journal_run_origins
+#check SectorLisp.WasmBridge.JournalScopeHistory.initialized_journal_origins
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.initialized_journal_origins
+#check SectorLisp.WasmBridge.JournalScopeHistory.ProjectedRun.to_browser_run
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.ProjectedRun.to_browser_run
+#check SectorLisp.WasmBridge.JournalScopeHistory.ProjectedRun.uncons
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.ProjectedRun.uncons
+#check SectorLisp.WasmBridge.JournalScopeHistory.slice_source_origins
+#print axioms SectorLisp.WasmBridge.JournalScopeHistory.slice_source_origins
+#check SectorLisp.WasmBridge.ApplicationRecordedSave.projected_observed_save
+#print axioms SectorLisp.WasmBridge.ApplicationRecordedSave.projected_observed_save
+#check SectorLisp.WasmBridge.ApplicationRecordedSave.save_projection
+#print axioms SectorLisp.WasmBridge.ApplicationRecordedSave.save_projection
+#check SectorLisp.WasmBridge.ApplicationRecordedSave.entry_projected_save
+#print axioms SectorLisp.WasmBridge.ApplicationRecordedSave.entry_projected_save
+#check SectorLisp.WasmBridge.RecordedCollectSave.owned_caller_trace
+#print axioms SectorLisp.WasmBridge.RecordedCollectSave.owned_caller_trace
+#check SectorLisp.WasmBridge.RecordedCollectSave.journal_observed_save
+#print axioms SectorLisp.WasmBridge.RecordedCollectSave.journal_observed_save
+
+#check SectorLisp.WasmBridge.RecordedCollectSave.exported_journal_observed_save
+#print axioms SectorLisp.WasmBridge.RecordedCollectSave.exported_journal_observed_save

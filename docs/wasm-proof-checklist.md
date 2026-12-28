@@ -95,17 +95,19 @@ obligations remain open.
 - [x] Actual native20 entry and actual global1 lookup construct the hit4/read/save prefix with its exact store/world and saved slot: `ApplicationMarkSave.entry_prefix`.
 - [x] Every specified real suffix from the actual post-save application configuration retains local3 through nested Evlis/Apply/GC: `NativeLocalSlots.application_tail_slot` and `ApplicationMarkSave.application_suffix`.
 
-[Application mark prerequisites](wasm-application-mark.md) add17 declarations;
-three formal modules/current root/public110-entry audit pass strict Lean4.36.0.
-The seven H07 milestones distinguish these3 verified prerequisites from4 open
-history/argument/order/bound obligations. H07 remains open;33 original leaves
-remain. Existential prefix construction does not establish unavoidable passage
-in an arbitrary observed collector run.
+- [x] Every specified observed collect16 in the same actual initial-call journal has its prior caller20 entry, real setLocal3 parent step and saved local3, with chronological record sublist and exact scope prefix/suffix: `RecordedCollectSave.journal_observed_save`; the exported variant derives its index restriction from the actual descriptor.
+
+[Application mark milestones](wasm-application-mark.md) now verify M1–M4. The
+[recorded save proof](wasm-recorded-application-save.md) adds21 audited entries to
+the earlier17 prerequisites and11 scope-run theorems. Strict current root and
+public21+11+110 audits pass Lean4.36.0. M5 arguments, M6 nested order and M7 bounds
+remain open. H07 stays open and33 original leaves remain; actual saved-record
+provenance does not establish the collector argument transitions or bounds.
 
 ## Immediate dependency order
 
-1. Use the actual collector-record/caller20 slice and explicit export restriction, together with the arbitrary-seed count-write association now proved, to derive application20 temporal local-state provenance.
-2. Connect caller/PC provenance to application20 local3 and its saved pre-Evlis count at the actual collect16 invocation.
+1. Use the verified SAME caller/save/collector journal and explicit export restriction to derive the actual getLocal3/getLocal5 argument transitions at that collect16 slice.
+2. Identify those actual collector arguments with the saved local3 value and local5 result, retaining the exact invocation source/result slice.
 3. Derive application20 local3's saved pre-Evlis count, its order relative to active marks and its bounds across Evlis/Apply/GC.
 4. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.
 5. Prove copy/collector mark/base/next/scratch bounds for every real prefix and return/failure branch.

@@ -237,9 +237,13 @@ Goal stays active; work remains on proof/wasm-interpreter, away from main.
 **Milestones and current evidence:** [Seven H07 milestones](wasm-application-mark.md)
 separate actual entry/frame, finite save-prefix construction, suffix preservation,
 unavoidable save-point passage, the same collector arguments, nested order and
-numerical bounds. The first3 are verified by17 new formal declarations and the
-strict public110-entry audit. The last4 remain open. These refine H07 without
-altering its requirement or closing it; the original register remains33 open.
+numerical bounds. M1–M4 are verified. The earlier17 declarations and11 scope-run
+theorems are strengthened by the [recorded save proof](wasm-recorded-application-save.md)
+with21 audited entries: the SAME caller entry/save/collector records have a
+chronological sublist in the original journal, with an actual save CoreSlice and
+projected prefix/suffix. Strict current-root/public21+11+110 checks pass. M5–M7
+remain open. These refine H07 without altering its requirement or closing it;
+the original register remains33 open.
 
 <a id="h08"></a>
 

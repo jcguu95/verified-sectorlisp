@@ -8645,8 +8645,9 @@ add17 public declarations. Their formal modules/current root and the public
 no warnings/errors/sorry. Actual native20 entry supplies its frame and body;
 the finite hit/read/save prefix preserves the store and records hit4. Every
 specified real suffix starting at that saved configuration retains local3.
-H07 remains open; the observed collect16 still needs exact parent-journal
-save-step association and actual argument identification, plus nested mark bounds.
+H07 remains open; the recorded proof below now establishes parent-journal
+save-step association. Actual argument identification and nested mark bounds
+remain open.
 
 Run on OD with the existing pinned environment:
 
@@ -8677,13 +8678,40 @@ propext/Classical.choice/Quot.sound. Their11 entries are exposed in
 [ApplicationSaveHistory](wasm-interpreter-proof/Audit/ApplicationSaveHistory.lean).
 The integrated current root and both public audits (11+110 entries) pass
 strict OD checking with no errors, warnings or sorry and only standard axioms.
-M4's exact parent-journal save embedding, M5 arguments, M6 nested order and M7
-numeric bounds remain open. H07 and33 original leaves stay open; see the
+The recorded-history proof below now verifies M4's parent-journal save embedding.
+M5 arguments, M6 nested order and M7 numeric bounds remain open. H07 and33 original leaves stay open; see the
 [precise milestone scope](docs/wasm-application-mark.md).
 
 Validation uses the existing official Lean4.36.0 binary directly on OD, with
 `-j1 -DautoImplicit=false` and the five fixed dependency pins. Source-matched
 historical caches are reused only with verified receipts; unknown jobs are not
 replayed. Personal GitHub CI remains disabled.
+
+Work aided by Muse Spark and Codex.
+
+
+## Recorded save in the SAME observed collector journal
+
+[Recorded application save](docs/wasm-recorded-application-save.md) verifies M4.
+JournalScopeHistory15, ApplicationRecordedSave3 and RecordedCollectSave3 add21
+audited entries. Every specified observed collect16 in the original actual
+initial-call journal has its SAME prior caller20 entry, actual setLocal3 parent
+step/CoreSlice, chronological `[callerEntry,saveRecord,collectorRecord]` sublist,
+projected scope prefix/suffix and saved local3 at the innermost collector caller.
+The exported variant derives the initial-index restriction from an actual
+allocated descriptor. No new seed bound, global-presence, child-success or
+collector-success premise is supplied; both memory.grow alternatives remain.
+
+The three modules/current root and public
+[RecordedApplicationHistory](wasm-interpreter-proof/Audit/RecordedApplicationHistory.lean)
+with21 entries pass strict official Lean4.36.0 on OD, with standard axioms and no
+warnings/errors/sorry. The previous11+110 public entries remain checked. Exact
+source/output receipts and failed drafts are retained privately; no UNKNOWN job
+is replayed and no dependency, runtime, main or personal CI policy is changed.
+
+M1–M4 are verified; M5 actual arguments, M6 nested order and M7 numeric bounds
+remain open. H07 stays open and33 original leaves remain. The original unbounded
+seed, frozen READ/ReadFields, old metadata/raw PRINT, all18 source cases and
+allowed mixed-GC/success/failure/host scope remain in the native Goal.
 
 Work aided by Muse Spark and Codex.
