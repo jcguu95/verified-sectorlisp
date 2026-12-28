@@ -111,6 +111,16 @@ three actual records are explicit prefix-theorem premises; this does not check
 M5. Derive the whole-suffix marker invariant and its association with the same
 observed invocation next.
 
+The [actual application child history](wasm-application-child-history.md) adds
+19 audited entries. M4's actual saved suffix necessarily supplies four actual
+Evlis-prefix records, with no new record-count/start/child-success premise. The
+same original journal contains chronological caller20/save/Evlis17/collector16
+records and retains the actual projected prefix/suffix and owned slice. Complete
+Core/typed-host child boundaries and actual call phases supply the next steps;
+both child completions, set4, Apply19, set5 and collector arguments remain open.
+Current root and public19+16+21+11+110 entries pass strict OD Lean4.36.0. This is
+progress within M5; H07/M5–M7/all33 original leaves remain open.
+
 ## Immediate dependency order
 
 1. Use the verified SAME caller/save/collector journal and explicit export restriction to derive the actual getLocal3/getLocal5 argument transitions at that collect16 slice.

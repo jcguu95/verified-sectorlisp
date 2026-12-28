@@ -1,0 +1,61 @@
+import SectorLispWasm.ApplicationChildBarrier
+import SectorLispWasm.ApplicationCallPhases
+import SectorLispWasm.ApplicationEvlisHistory
+import SectorLispWasm.RecordedApplicationEvlis
+
+#check SectorLisp.WasmBridge.ApplicationChildBarrier.reduce_head_child
+#print axioms SectorLisp.WasmBridge.ApplicationChildBarrier.reduce_head_child
+
+#check SectorLisp.WasmBridge.ApplicationChildBarrier.reduce_child_cases
+#print axioms SectorLisp.WasmBridge.ApplicationChildBarrier.reduce_child_cases
+
+#check SectorLisp.WasmBridge.ApplicationChildBarrier.host_child_context
+#print axioms SectorLisp.WasmBridge.ApplicationChildBarrier.host_child_context
+
+#check SectorLisp.WasmBridge.ApplicationChildBarrier.browser_child_cases
+#print axioms SectorLisp.WasmBridge.ApplicationChildBarrier.browser_child_cases
+
+#check SectorLisp.WasmBridge.ApplicationChildBarrier.reduce_labeled_child
+#print axioms SectorLisp.WasmBridge.ApplicationChildBarrier.reduce_labeled_child
+
+#check SectorLisp.WasmBridge.ApplicationChildBarrier.host_labeled_child_context
+#print axioms SectorLisp.WasmBridge.ApplicationChildBarrier.host_labeled_child_context
+
+#check SectorLisp.WasmBridge.ApplicationChildBarrier.browser_labeled_child_cases
+#print axioms SectorLisp.WasmBridge.ApplicationChildBarrier.browser_labeled_child_cases
+
+#check SectorLisp.WasmBridge.ApplicationChildBarrier.child_projection
+#print axioms SectorLisp.WasmBridge.ApplicationChildBarrier.child_projection
+
+#check SectorLisp.WasmBridge.ApplicationCallPhases.resolve_step
+#print axioms SectorLisp.WasmBridge.ApplicationCallPhases.resolve_step
+
+#check SectorLisp.WasmBridge.ApplicationCallPhases.native_step
+#print axioms SectorLisp.WasmBridge.ApplicationCallPhases.native_step
+
+#check SectorLisp.WasmBridge.ApplicationCallPhases.evlis_step
+#print axioms SectorLisp.WasmBridge.ApplicationCallPhases.evlis_step
+
+#check SectorLisp.WasmBridge.ApplicationCallPhases.apply_step
+#print axioms SectorLisp.WasmBridge.ApplicationCallPhases.apply_step
+
+#check SectorLisp.WasmBridge.ApplicationEvlisHistory.allocated_evlis
+#print axioms SectorLisp.WasmBridge.ApplicationEvlisHistory.allocated_evlis
+
+#check SectorLisp.WasmBridge.ApplicationEvlisHistory.allocated_apply
+#print axioms SectorLisp.WasmBridge.ApplicationEvlisHistory.allocated_apply
+
+#check SectorLisp.WasmBridge.ApplicationEvlisHistory.invoke_projection
+#print axioms SectorLisp.WasmBridge.ApplicationEvlisHistory.invoke_projection
+
+#check SectorLisp.WasmBridge.ApplicationEvlisHistory.projected_evlis_prefix
+#print axioms SectorLisp.WasmBridge.ApplicationEvlisHistory.projected_evlis_prefix
+
+#check SectorLisp.WasmBridge.ApplicationEvlisHistory.saved_evlis_prefix
+#print axioms SectorLisp.WasmBridge.ApplicationEvlisHistory.saved_evlis_prefix
+
+#check SectorLisp.WasmBridge.RecordedApplicationEvlis.journal_evlis_entry
+#print axioms SectorLisp.WasmBridge.RecordedApplicationEvlis.journal_evlis_entry
+
+#check SectorLisp.WasmBridge.RecordedApplicationEvlis.exported_journal_evlis_entry
+#print axioms SectorLisp.WasmBridge.RecordedApplicationEvlis.exported_journal_evlis_entry

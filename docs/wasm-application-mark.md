@@ -130,3 +130,14 @@ upstream acceptance are separate. The native Goal remains active on
 `proof/wasm-interpreter`; personal GitHub CI stays disabled.
 
 This work was aided by Muse Spark and Codex.
+
+
+The [actual application child history](wasm-application-child-history.md) adds19
+audited entries for complete Core/typed-host child boundaries, actual native
+call phases and the mandatory Evlis17 entry from M4's real saved suffix. Every
+specified observed collector retains its SAME original chronological caller20/
+save/Evlis17/collector16 records and actual projected Evlis prefix/suffix. No
+record-count, initial-slot/value, future-child-success or numeric-seed premise
+is introduced. The integrated root and public19+16+21+11+110 entries pass strict
+OD Lean4.36.0. M5 still requires Evlis/Apply completions, set4/set5 and the actual
+collector reads; M1–M4 stay verified and H07/M5–M7/all33 original leaves stay open.

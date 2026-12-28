@@ -8741,3 +8741,34 @@ premise is supplied. Explicit prefix scope above is retained; no UNKNOWN replay,
 dependency/main/runtime/CI change occurs.
 
 Work aided by Muse Spark and Codex.
+
+
+## Actual application child history
+
+[Actual application child history](docs/wasm-application-child-history.md) adds19
+audited entries: ApplicationChildBarrier8, ApplicationCallPhases4,
+ApplicationEvlisHistory5 and RecordedApplicationEvlis2. Actual Core/typed-host
+child boundaries retain the passive caller suffix and SAME parent projection.
+Actual call/invoke phases derive the precise native child, with explicit primitive
+closure/binding/input-length premises. Kernel-checked allocated17/19 closures
+and the initialized instance discharge those premises at the real Evlis prefix.
+
+Every specified observed collect16 now has a chronological
+`[caller20Record,saveRecord,evlis17Record,collector16Record]` sublist in the SAME
+original initialized-call journal. M4's real saved suffix supplies the mandatory
+four actual Evlis records and remaining ProjectedRun to the SAME owned collector.
+No record-count, initial local-slot/value, future-child-success or numeric-seed
+premise is added. The generic index≠16 restriction remains explicit; the exported
+variant derives it from the actual allocated descriptor. Both growth outcomes
+and arbitrary initial globals/memory are preserved.
+
+The four modules, integrated root and public
+[ApplicationChildHistory](wasm-interpreter-proof/Audit/ApplicationChildHistory.lean)19
+plus previous16+21+11+110 entries pass strict official Lean4.36.0 on OD, with
+standard axioms and no warnings/errors/sorry. Exact sources/outputs, failed
+variants and receipts are retained privately. M5 still needs both child
+completions, set4, Apply19, set5 and the actual collector argument history.
+M1–M4 stay verified; H07/M5–M7/all33 original leaves remain open with the complete
+original scope. No UNKNOWN replay, runtime, main, dependency or CI change.
+
+Work aided by Muse Spark and Codex.

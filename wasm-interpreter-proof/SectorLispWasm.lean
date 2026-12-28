@@ -763,3 +763,8 @@ import SectorLispWasm.RecordedCollectSave
 
 import SectorLispWasm.CollectorLocalRead
 import SectorLispWasm.CollectorReadHistory
+
+import SectorLispWasm.ApplicationChildBarrier
+import SectorLispWasm.ApplicationCallPhases
+import SectorLispWasm.ApplicationEvlisHistory
+import SectorLispWasm.RecordedApplicationEvlis
