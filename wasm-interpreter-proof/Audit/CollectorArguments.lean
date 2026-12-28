@@ -1,0 +1,55 @@
+import SectorLispWasm.ApplicationApplyHistory
+import SectorLispWasm.ApplicationApplyResult
+import SectorLispWasm.ScopeSourceLift
+import SectorLispWasm.CollectorArgumentEmbedding
+import SectorLispWasm.CollectorInvokeStop
+import SectorLispWasm.CollectorArgumentHistory
+import SectorLispWasm.ApplicationCollectorArguments
+import SectorLispWasm.SavedApplicationPrefix
+import SectorLispWasm.RecordedCollectorArguments
+
+#check SectorLisp.WasmBridge.ApplicationApplyHistory.invoke_projection
+#print axioms SectorLisp.WasmBridge.ApplicationApplyHistory.invoke_projection
+
+#check SectorLisp.WasmBridge.ApplicationApplyHistory.projected_prefix
+#print axioms SectorLisp.WasmBridge.ApplicationApplyHistory.projected_prefix
+
+#check SectorLisp.WasmBridge.ApplicationApplyResult.write5
+#print axioms SectorLisp.WasmBridge.ApplicationApplyResult.write5
+
+#check SectorLisp.WasmBridge.ScopeSourceLift.refill
+#print axioms SectorLisp.WasmBridge.ScopeSourceLift.refill
+
+#check SectorLisp.WasmBridge.ScopeSourceLift.lift
+#print axioms SectorLisp.WasmBridge.ScopeSourceLift.lift
+
+#check SectorLisp.WasmBridge.ScopeSourceLift.starts
+#print axioms SectorLisp.WasmBridge.ScopeSourceLift.starts
+
+#check SectorLisp.WasmBridge.CollectorArgumentEmbedding.allocated_collect
+#print axioms SectorLisp.WasmBridge.CollectorArgumentEmbedding.allocated_collect
+
+#check SectorLisp.WasmBridge.CollectorArgumentEmbedding.known_step
+#print axioms SectorLisp.WasmBridge.CollectorArgumentEmbedding.known_step
+
+#check SectorLisp.WasmBridge.CollectorArgumentEmbedding.argument_embedding
+#print axioms SectorLisp.WasmBridge.CollectorArgumentEmbedding.argument_embedding
+
+#check SectorLisp.WasmBridge.CollectorInvokeStop.terminal
+#print axioms SectorLisp.WasmBridge.CollectorInvokeStop.terminal
+
+#check SectorLisp.WasmBridge.CollectorArgumentHistory.projected_arguments
+#print axioms SectorLisp.WasmBridge.CollectorArgumentHistory.projected_arguments
+
+#check SectorLisp.WasmBridge.ApplicationCollectorArguments.projected_arguments
+#print axioms SectorLisp.WasmBridge.ApplicationCollectorArguments.projected_arguments
+
+#check SectorLisp.WasmBridge.SavedApplicationPrefix.saved_apply
+#print axioms SectorLisp.WasmBridge.SavedApplicationPrefix.saved_apply
+
+#check SectorLisp.WasmBridge.RecordedCollectorArguments.journal_arguments
+#print axioms SectorLisp.WasmBridge.RecordedCollectorArguments.journal_arguments
+
+#check SectorLisp.WasmBridge.RecordedCollectorArguments.exported_journal_arguments
+#print axioms SectorLisp.WasmBridge.RecordedCollectorArguments.exported_journal_arguments
+

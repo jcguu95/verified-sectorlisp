@@ -5,19 +5,20 @@ a finite save prefix and suffix preservation;11 further audited theorems prove
 unavoidable saves in specified actual scope runs. The new
 [recorded save proof](wasm-recorded-application-save.md) adds21 audited entries
 that locate the save in the SAME original parent journal of the observed
-collector. Actual collector arguments, nested order and numerical bounds remain
-open.
+collector. Actual collector arguments are now proved in the
+[collector-argument acceptance](wasm-collector-arguments.md); nested order and
+numerical bounds remain open.
 
 ## H07 proof milestones
 
 These seven milestones refine H07; they do not add seven original requirements
-or change the original34-leaf register. Four are verified and three remain open.
+or change the original34-leaf register. Five are verified and two remain open.
 
 - [x] M1: derive the actual native20 instance, six locals, result arity1 and exact application body from a concrete native entry.
 - [x] M2: construct the actual hit4/getGlobal1/setLocal3 prefix from that entry and a successful actual global lookup, retaining its store/world and saved value.
 - [x] M3: preserve that saved local3 value through every specified actual suffix starting at the post-save application configuration, including nested Evlis/Apply/GC and both memory.grow alternatives.
 - [x] M4: retain the real save point in the SAME chronological parent journal of every specified observed collect16, with its prior caller20 entry, actual setLocal3 CoreSlice, projected scope prefix/suffix and saved local3 at that same innermost caller.
-- [ ] M5: extract the actual getLocal3/getLocal5 argument transitions at that same collect16 slice and identify its argument with the saved count.
+- [x] M5: extract the actual getLocal3/getLocal5 argument transitions at that same collect16 slice and identify its argument with the saved count.
 - [ ] M6: derive nested active-mark order through Evlis/Apply/GC and their return contexts.
 - [ ] M7: derive the required numerical mark bounds at every relevant actual prefix without adding a new seed restriction or assuming successful future execution.
 
@@ -151,3 +152,24 @@ run. Trap is excluded by the supplied actual suffix; child success and assignmen
 slot presence are conclusions, with no new seed bound. Strict OD root/public
 24+19+16+21+11+110 entries pass. M5 still needs Apply/read/set5/collector arguments;
 M1–M4 stay verified and H07/M5–M7/all33 original leaves stay open.
+
+
+## Current collector-argument acceptance
+
+[The actual collector arguments](wasm-collector-arguments.md) now verify M5.
+For every specified observed collect16 in the SAME original initialized-call
+JournalRun, its exact two-argument embedding uses the saved pre-Evlis global1
+count and the actual Apply result. Original chronological caller/save/Apply
+completion/set5/read3/read5/call16/collector parent records, exact projections
+and both caller slots are retained. The actual allocated collector has two
+inputs, six locals and one result. Its empty passive suffix excludes another
+later direct16 in the same scope, including unrelated nested collectors.
+
+Nine modules add15 strict entries; current root/new15+previous201 audit targets
+are verified with exact source/output hashes on OD Lean4.36.0. M1–M5 are now
+verified; M6 nested active-mark order and M7 numerical bounds remain open.
+H07 and all33 original leaves remain open. No initial-slot/count/seed/future
+child-success premise or growth determinism was introduced. Earlier M5-open
+progress notes above are historical milestones superseded by this acceptance.
+
+Work aided by Muse Spark and Codex.

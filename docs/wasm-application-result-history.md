@@ -1,9 +1,11 @@
 # Actual Evlis completion and result assignment
 
-H07/M5 remains open. Six modules add 24 audited entries that derive the actual
+This historical increment left H07/M5 open. The later
+[collector-argument proof](wasm-collector-arguments.md) verifies M5 while M6/M7
+and H07 remain open. These six modules add 24 audited entries that derive the actual
 Evlis completion and setLocal4 record before every specified observed collector
-in the same original initialized-call journal. The remaining actual Apply19,
-setLocal5 and collector-argument association still need proof.
+in the same original initialized-call journal. The subsequent proof supplies the actual Apply19,
+setLocal5 and collector-argument association.
 
 ## Arbitrary actual child execution
 
@@ -77,7 +79,7 @@ Lean 4.36.0 on OD. These targets have no warnings, errors or sorry and use only
 propext/Classical.choice/Quot.sound. Exact source/output hashes, source excerpts,
 failed variants and successful receipts are retained privately.
 
-M1–M4 stay verified. M5 still needs actual read0/read4/read2/call19/invoke19,
+At this earlier milestone M1–M4 were verified and M5 still needed actual read0/read4/read2/call19/invoke19,
 Apply completion, setLocal5 and collector reads/invoke arguments in this SAME
 history. M6 nested marks and M7 numerical bounds remain separate. H07 and all
 33 original leaves stay open with the full original unbounded initial_count,
@@ -85,5 +87,6 @@ frozen READ/ReadFields, older metadata/raw PRINT aliases, all 18 source cases
 and all allowed mixed-GC/success/failure/host outcomes. Source support, formal
 verification, branch delivery and upstream acceptance remain separate. The
 native Goal stays active on proof/wasm-interpreter; personal CI stays disabled.
+Current M1–M5 verification is recorded in the linked collector-argument proof.
 
 This work was aided by Muse Spark and Codex.

@@ -132,12 +132,11 @@ reads/call/entry/completion, set5 and collector arguments; H07/M5–M7/all33 rem
 
 ## Immediate dependency order
 
-1. Use the verified SAME caller/save/collector journal and explicit export restriction to derive the actual getLocal3/getLocal5 argument transitions at that collect16 slice.
-2. Identify those actual collector arguments with the saved local3 value and local5 result, retaining the exact invocation source/result slice.
-3. Derive application20 local3's saved pre-Evlis count, its order relative to active marks and its bounds across Evlis/Apply/GC.
-4. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.
-5. Prove copy/collector mark/base/next/scratch bounds for every real prefix and return/failure branch.
-6. Audit the original wrapper/metadata admission hypotheses, including supplied seed counts, then derive the numerical facts required by each signed host mutation boundary. The existing count≤limit≤1m bridge is sufficient; its premise is not yet universal.
+1. Use the verified M5 SAME saved-count/Apply-result collector association to derive nested active-mark order across Evlis/Apply/GC and their return contexts.
+2. Derive application20 numerical mark bounds at every actual prefix, without a new seed restriction or successful future-execution premise.
+3. Prove allocator bounds for every real prefix, including guards, ensure, writes and failures.
+4. Prove copy/collector mark/base/next/scratch bounds for every real prefix and return/failure branch.
+5. Audit original wrapper/metadata admission hypotheses and derive the numerical facts required by each signed host mutation boundary. The existing count≤limit≤1m bridge is sufficient; its premise is not yet universal.
 
 Both memory.grow alternatives remain required. Qualified `reduce_det` is not
 unconditional successor equality and cannot justify checking only a chosen
@@ -159,3 +158,24 @@ the full original theorem. Source support, Lean verification, public delivery
 and upstream acceptance are separate gates. Existing completed and UNKNOWN
 external jobs remain preserved without replay. Personal GitHub CI remains
 disabled; the proof and required verification stay on OD.
+
+
+## Current collector-argument acceptance
+
+[The actual collector arguments](wasm-collector-arguments.md) now verify M5.
+For every specified observed collect16 in the SAME original initialized-call
+JournalRun, its exact two-argument embedding uses the saved pre-Evlis global1
+count and the actual Apply result. Original chronological caller/save/Apply
+completion/set5/read3/read5/call16/collector parent records, exact projections
+and both caller slots are retained. The actual allocated collector has two
+inputs, six locals and one result. Its empty passive suffix excludes another
+later direct16 in the same scope, including unrelated nested collectors.
+
+Nine modules add15 strict entries; current root/new15+previous201 audit targets
+are verified with exact source/output hashes on OD Lean4.36.0. M1–M5 are now
+verified; M6 nested active-mark order and M7 numerical bounds remain open.
+H07 and all33 original leaves remain open. No initial-slot/count/seed/future
+child-success premise or growth determinism was introduced. Earlier M5-open
+progress notes above are historical milestones superseded by this acceptance.
+
+Work aided by Muse Spark and Codex.

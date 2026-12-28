@@ -8801,3 +8801,28 @@ H07/M5–M7/all33 original leaves remain open with full original scope. No exter
 UNKNOWN replay, runtime, dependency, main or personal CI change.
 
 Work aided by Muse Spark and Codex.
+
+
+## Current collector-argument acceptance
+
+[The actual collector arguments](docs/wasm-collector-arguments.md) now verify M5.
+For every specified observed collect16 in the SAME original initialized-call
+JournalRun, its exact two-argument embedding uses the saved pre-Evlis global1
+count and the actual Apply result. Original chronological caller/save/Apply
+completion/set5/read3/read5/call16/collector parent records, exact projections
+and both caller slots are retained. The actual allocated collector has two
+inputs, six locals and one result. Its empty passive suffix excludes another
+later direct16 in the same scope, including unrelated nested collectors.
+
+Nine modules add15 strict entries; current root/new15+previous201 audit targets
+are verified with exact source/output hashes on OD Lean4.36.0. M1–M5 are now
+verified; M6 nested active-mark order and M7 numerical bounds remain open.
+H07 and all33 original leaves remain open. No initial-slot/count/seed/future
+child-success premise or growth determinism was introduced. Earlier M5-open
+progress notes above are historical milestones superseded by this acceptance.
+
+Work aided by Muse Spark and Codex.
+
+Public theorem audit: [CollectorArguments](wasm-interpreter-proof/Audit/CollectorArguments.lean).
+Run its existing project theorem check with the pinned Lean4.36.0 environment.
+The current integrated total is216 public entries; no personal GitHub CI added.

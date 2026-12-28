@@ -775,3 +775,13 @@ import SectorLispWasm.ApplicationChildReturn
 import SectorLispWasm.CollectorLocalWrite
 import SectorLispWasm.ApplicationEvlisResult
 import SectorLispWasm.RecordedApplicationResult
+
+import SectorLispWasm.ApplicationApplyHistory
+import SectorLispWasm.ApplicationApplyResult
+import SectorLispWasm.ScopeSourceLift
+import SectorLispWasm.CollectorArgumentEmbedding
+import SectorLispWasm.CollectorInvokeStop
+import SectorLispWasm.CollectorArgumentHistory
+import SectorLispWasm.ApplicationCollectorArguments
+import SectorLispWasm.SavedApplicationPrefix
+import SectorLispWasm.RecordedCollectorArguments
