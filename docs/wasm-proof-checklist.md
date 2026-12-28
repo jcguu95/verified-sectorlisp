@@ -104,6 +104,13 @@ public21+11+110 audits pass Lean4.36.0. M5 arguments, M6 nested order and M7 bou
 remain open. H07 stays open and33 original leaves remain; actual saved-record
 provenance does not establish the collector argument transitions or bounds.
 
+The [actual collector-read prerequisites](wasm-collector-read-history.md) verify
+local lookup/exact successor and a supplied read-prefix parent history, plus the
+whole saved suffix marker base. The starting read configuration and at least
+three actual records are explicit prefix-theorem premises; this does not check
+M5. Derive the whole-suffix marker invariant and its association with the same
+observed invocation next.
+
 ## Immediate dependency order
 
 1. Use the verified SAME caller/save/collector journal and explicit export restriction to derive the actual getLocal3/getLocal5 argument transitions at that collect16 slice.

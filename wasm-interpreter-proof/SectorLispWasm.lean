@@ -760,3 +760,6 @@ import SectorLispWasm.ApplicationPreambleHistory
 import SectorLispWasm.JournalScopeHistory
 import SectorLispWasm.ApplicationRecordedSave
 import SectorLispWasm.RecordedCollectSave
+
+import SectorLispWasm.CollectorLocalRead
+import SectorLispWasm.CollectorReadHistory

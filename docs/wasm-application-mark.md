@@ -100,6 +100,12 @@ derives the noncollect initial-index restriction from the actual descriptor.
 No global-presence, child-success or numeric bound is assumed. M5 actual
 getLocal3/getLocal5 arguments, M6 nested order and M7 numerical bounds remain open.
 
+The [actual collector-read prerequisites](wasm-collector-read-history.md) add
+16 audited entries: real local lookups with constant prefixes, the same three
+parent read/call records and the full saved suffix marker base. The whole-suffix
+marker invariant and same observed-collector association still need proof; M5
+remains open.
+
 ## Verification and scope
 
 The existing official Lean4.36.0 toolchain and five fixed dependency pins are

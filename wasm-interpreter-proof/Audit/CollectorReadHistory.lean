@@ -1,0 +1,35 @@
+import SectorLispWasm.CollectorLocalRead
+import SectorLispWasm.CollectorReadHistory
+
+#check SectorLisp.WasmBridge.CollectorLocalRead.reduce_lookup
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.reduce_lookup
+#check SectorLisp.WasmBridge.CollectorLocalRead.missing_lookup_no_reduce
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.missing_lookup_no_reduce
+#check SectorLisp.WasmBridge.CollectorLocalRead.reduce_read
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.reduce_read
+#check SectorLisp.WasmBridge.CollectorLocalRead.labeled_lookup
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.labeled_lookup
+#check SectorLisp.WasmBridge.CollectorLocalRead.labeled_read
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.labeled_read
+#check SectorLisp.WasmBridge.CollectorLocalRead.browser_labeled_read
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.browser_labeled_read
+#check SectorLisp.WasmBridge.CollectorLocalRead.prefixed_lookup
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.prefixed_lookup
+#check SectorLisp.WasmBridge.CollectorLocalRead.prefixed_read
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.prefixed_read
+#check SectorLisp.WasmBridge.CollectorLocalRead.labeled_prefixed_read
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.labeled_prefixed_read
+#check SectorLisp.WasmBridge.CollectorLocalRead.browser_labeled_prefixed_read
+#print axioms SectorLisp.WasmBridge.CollectorLocalRead.browser_labeled_prefixed_read
+#check SectorLisp.WasmBridge.CollectorReadHistory.read3_step
+#print axioms SectorLisp.WasmBridge.CollectorReadHistory.read3_step
+#check SectorLisp.WasmBridge.CollectorReadHistory.read5_step
+#print axioms SectorLisp.WasmBridge.CollectorReadHistory.read5_step
+#check SectorLisp.WasmBridge.CollectorReadHistory.resolve_step
+#print axioms SectorLisp.WasmBridge.CollectorReadHistory.resolve_step
+#check SectorLisp.WasmBridge.CollectorReadHistory.projected_collect_prefix
+#print axioms SectorLisp.WasmBridge.CollectorReadHistory.projected_collect_prefix
+#check SectorLisp.WasmBridge.CollectorReadHistory.local_read_leaf
+#print axioms SectorLisp.WasmBridge.CollectorReadHistory.local_read_leaf
+#check SectorLisp.WasmBridge.CollectorReadHistory.saved_marker_shape
+#print axioms SectorLisp.WasmBridge.CollectorReadHistory.saved_marker_shape

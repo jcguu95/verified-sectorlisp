@@ -8715,3 +8715,29 @@ seed, frozen READ/ReadFields, old metadata/raw PRINT, all18 source cases and
 allowed mixed-GC/success/failure/host scope remain in the native Goal.
 
 Work aided by Muse Spark and Codex.
+
+
+## Actual collector-read prerequisites
+
+[Actual collector reads](docs/wasm-collector-read-history.md) add 16 audited entries:
+CollectorLocalRead10 and CollectorReadHistory6. Actual getLocal reductions supply
+lookup values for arbitrary indices and constant prefixes, preserving the exact
+store/frame/suffix. The same three parent records supply read3/read5/call16
+projections and an actual projected prefix/suffix; each read has its exact parent
+leaf. The real post-save application suffix has its entire free16 prefix and
+final read marker as an invariant base.
+
+The prefix theorem explicitly assumes that read3 start and at least three actual
+records. It does not yet derive the start from the whole saved suffix or identify
+the same observed collector at the suffix endpoint. M5 remains open; M1–M4 stay
+verified and H07/M5–M7/all33 original leaves remain open with full original scope.
+
+Both modules, current root and public
+[CollectorReadHistory](wasm-interpreter-proof/Audit/CollectorReadHistory.lean)16
+plus prior21+11+110 entries pass strict official Lean4.36.0 on OD: standard axioms
+and no warnings/errors/sorry. Exact receipts/failed drafts are retained. No new
+seed bound, initial local-presence, future child-success or grow-determinism
+premise is supplied. Explicit prefix scope above is retained; no UNKNOWN replay,
+dependency/main/runtime/CI change occurs.
+
+Work aided by Muse Spark and Codex.
