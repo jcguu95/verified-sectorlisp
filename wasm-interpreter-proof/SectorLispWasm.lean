@@ -753,3 +753,6 @@ import SectorLispWasm.NativeLocalSlots
 
 import SectorLispWasm.ApplicationMarkOrigins
 import SectorLispWasm.ApplicationMarkSave
+
+import SectorLispWasm.ApplicationPreambleRead
+import SectorLispWasm.ApplicationPreambleHistory

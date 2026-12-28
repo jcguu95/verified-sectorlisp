@@ -1,7 +1,9 @@
 # Actual application mark: verified prerequisites and remaining gates
 
-H07 remains open. Three formal modules add17 public declarations and the strict
-OD module/root/public110-entry audit passes. They establish the actual native20
+H07 remains open. The original three formal modules add17 public declarations.
+Two further modules add11 audited theorems proving mandatory saves on specified
+actual caller20 scope runs. The earlier strict OD module/root/public110-entry
+audit passed. They establish the actual native20
 frame, an actual finite hit/read/save prefix, and preservation of local3 in every
 specified actual suffix from its saved configuration. The complete collector
 history and numerical mark obligations below still need proof.
@@ -14,7 +16,7 @@ or change the original34-leaf register. Three are verified and four remain open.
 - [x] M1: derive the actual native20 instance, six locals, result arity1 and exact application body from a concrete native entry.
 - [x] M2: construct the actual hit4/getGlobal1/setLocal3 prefix from that entry and a successful actual global lookup, retaining its store/world and saved value.
 - [x] M3: preserve that saved local3 value through every specified actual suffix starting at the post-save application configuration, including nested Evlis/Apply/GC and both memory.grow alternatives.
-- [ ] M4: show that every specified actual caller20 run reaching the observed collect16 invocation necessarily passes this save point; retain the same chronological history.
+- [ ] M4: retain the save point in the same chronological parent history of the observed collect16 invocation. Necessity, exact action splitting and saved-local preservation on every specified actual caller20 scope run are verified; an explicit save-step embedding in that parent journal remains open.
 - [ ] M5: extract the actual getLocal3/getLocal5 argument transitions at that same collect16 slice and identify its argument with the saved count.
 - [ ] M6: derive nested active-mark order through Evlis/Apply/GC and their return contexts.
 - [ ] M7: derive the required numerical mark bounds at every relevant actual prefix without adding a new seed restriction or assuming successful future execution.
@@ -69,12 +71,29 @@ only additional store premise is `store.globals[1]? = some global`.
 `application_suffix` preserves `global.val` along every specified real suffix
 from that saved configuration.
 
-The prefix theorem is existential. The suffix theorem starts at its actual
-saved configuration. Their conjunction does not yet show that an arbitrary
-observed collector record belongs to that suffix. Missing global lookup cases
-are not silently excluded from H07. The already verified
-[collector origins](wasm-collect-invoke-origin.md) provide the same observed
-caller20 entry, parent journal and invoke16 slice needed for M4/M5.
+[ApplicationPreambleRead](../wasm-interpreter-proof/SectorLispWasm/ApplicationPreambleRead.lean)
+adds7 audited theorems. An actual getGlobal1 reduction supplies the successful
+`sglobVal` lookup as a conclusion, including label contexts and typed browser
+steps. A missing lookup has no actual successor at that phase. Exact successor
+proofs use the foundation's qualified determinism result only at the nongrow,
+nontrap preamble instruction; later growth alternatives remain unrestricted.
+
+[ApplicationPreambleHistory](../wasm-interpreter-proof/SectorLispWasm/ApplicationPreambleHistory.lean)
+adds4 audited theorems. `observed_save` proves that every specified actual caller20
+scope run reaching a direct collect16 invocation contains the real hit/read/save
+prefix. It returns the exact action split, both actual subruns and local3 at the
+observed slice. `entry_observed_save` derives the frame and slot from the actual
+native20 entry. No global-presence, future child-success or numeric-bound premise
+is added. `owned_observed_save` retains the same observed caller entry record,
+parent CoreSlice, direct invocation and scope action list from
+[collector origins](wasm-collect-invoke-origin.md), together with its save split.
+
+These conclusions strengthen M4 without asserting that the scope save itself
+has been located as an embedded step in the original parent journal. The
+existing origin invariant supplies an actual scope history existentially; the
+new theorem splits that supplied history. Exact parent-journal save association,
+actual getLocal3/getLocal5 argument transitions, nested order and numerical
+bounds remain open.
 
 ## Verification and scope
 
@@ -82,6 +101,10 @@ The existing official Lean4.36.0 toolchain and five fixed dependency pins are
 unchanged. All17 declarations, the current root and public
 `Audit/ExecutionOrigins.lean` with110 dependency entries pass strict OD checking:
 no errors, warnings or sorry, and only propext/Classical.choice/Quot.sound.
+The two new modules separately pass the same strict checks, with all11
+standard-axiom reports in [ApplicationSaveHistory](../wasm-interpreter-proof/Audit/ApplicationSaveHistory.lean).
+The integrated current root and both public audits (11+110 entries) pass
+strict OD checking with no errors, warnings or sorry and only standard axioms.
 Private failed drafts and successful receipts are retained; completed jobs are
 not replayed. Formal integration checks use the exact verified source bytes.
 

@@ -8645,8 +8645,8 @@ add17 public declarations. Their formal modules/current root and the public
 no warnings/errors/sorry. Actual native20 entry supplies its frame and body;
 the finite hit/read/save prefix preserves the store and records hit4. Every
 specified real suffix starting at that saved configuration retains local3.
-H07 remains open; an arbitrary observed collect16 run still needs the same
-save-point history and actual argument identification, plus nested mark bounds.
+H07 remains open; the observed collect16 still needs exact parent-journal
+save-step association and actual argument identification, plus nested mark bounds.
 
 Run on OD with the existing pinned environment:
 
@@ -8657,5 +8657,33 @@ lake env lean -j1 -DautoImplicit=false SectorLispWasm/ApplicationMarkSave.lean
 lake env lean -j1 -DautoImplicit=false SectorLispWasm.lean
 lake env lean -j1 -DautoImplicit=false Audit/ExecutionOrigins.lean
 ```
+
+Work aided by Muse Spark and Codex.
+
+
+## Mandatory saves in actual caller20 scope histories
+
+[ApplicationPreambleRead](wasm-interpreter-proof/SectorLispWasm/ApplicationPreambleRead.lean)
+and [ApplicationPreambleHistory](wasm-interpreter-proof/SectorLispWasm/ApplicationPreambleHistory.lean)
+add11 audited theorems. Actual getGlobal1 reductions supply their successful lookup;
+a specified actual caller20 scope run reaching collect16 supplies its real save
+prefix, exact action split and saved local3 at the observed slice. Native entry
+provides the frame and slot. The same owned collector retains its entry record,
+parent CoreSlice and supplied scope history. No global-presence, child-success
+or numeric-bound premise is added; later memory.grow alternatives remain intact.
+
+The two modules pass strict Lean4.36.0 with no errors, warnings or sorry and only
+propext/Classical.choice/Quot.sound. Their11 entries are exposed in
+[ApplicationSaveHistory](wasm-interpreter-proof/Audit/ApplicationSaveHistory.lean).
+The integrated current root and both public audits (11+110 entries) pass
+strict OD checking with no errors, warnings or sorry and only standard axioms.
+M4's exact parent-journal save embedding, M5 arguments, M6 nested order and M7
+numeric bounds remain open. H07 and33 original leaves stay open; see the
+[precise milestone scope](docs/wasm-application-mark.md).
+
+Validation uses the existing official Lean4.36.0 binary directly on OD, with
+`-j1 -DautoImplicit=false` and the five fixed dependency pins. Source-matched
+historical caches are reused only with verified receipts; unknown jobs are not
+replayed. Personal GitHub CI remains disabled.
 
 Work aided by Muse Spark and Codex.

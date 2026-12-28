@@ -1,0 +1,25 @@
+import SectorLispWasm.ApplicationPreambleRead
+import SectorLispWasm.ApplicationPreambleHistory
+
+#check SectorLisp.WasmBridge.ApplicationPreambleRead.reduce_lookup
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleRead.reduce_lookup
+#check SectorLisp.WasmBridge.ApplicationPreambleRead.missing_lookup_no_reduce
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleRead.missing_lookup_no_reduce
+#check SectorLisp.WasmBridge.ApplicationPreambleRead.reduce_read
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleRead.reduce_read
+#check SectorLisp.WasmBridge.ApplicationPreambleRead.labeled_lookup
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleRead.labeled_lookup
+#check SectorLisp.WasmBridge.ApplicationPreambleRead.labeled_read
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleRead.labeled_read
+#check SectorLisp.WasmBridge.ApplicationPreambleRead.application_lookup
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleRead.application_lookup
+#check SectorLisp.WasmBridge.ApplicationPreambleRead.browser_labeled_read
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleRead.browser_labeled_read
+#check SectorLisp.WasmBridge.ApplicationPreambleHistory.direct_first
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleHistory.direct_first
+#check SectorLisp.WasmBridge.ApplicationPreambleHistory.observed_save
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleHistory.observed_save
+#check SectorLisp.WasmBridge.ApplicationPreambleHistory.entry_observed_save
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleHistory.entry_observed_save
+#check SectorLisp.WasmBridge.ApplicationPreambleHistory.owned_observed_save
+#print axioms SectorLisp.WasmBridge.ApplicationPreambleHistory.owned_observed_save
