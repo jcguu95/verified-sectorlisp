@@ -260,3 +260,23 @@ open. UNKNOWN handles, native Goal/status/model, main and personal CI are
 preserved.
 
 Work aided by Muse Spark and Codex.
+
+
+## Current native allocation save history
+
+[Actual native allocation entry and saved count history](wasm-native-alloc-save.md)
+adds9 audited entries. Every supplied actual native12 projected history to the
+same caller's count-write source contains tick's real empty return, the actual
+global1 read and local2 save. Native entry supplies the body/instance/four-local
+frame; the save supplies slot presence. Actual read supplies the physical global
+and saved value. No separate initial phase-shape/global-presence/future-return
+premise is added by the entry theorem.
+
+Four modules/current root/public audit have6 exact source/output pairs on OD
+Lean4.36.0. Previous274 entries remain unchanged and are not rerun; cumulative283.
+Full outer-journal native12 origin, later comparison/read/add/write phase
+association, oldglobal identity, copy count order and numeric mark bounds remain
+open. M1–M5 stay verified; M6/M7/H07/all33 original leaves remain open, with the
+full original source/host/seed scope and all UNKNOWN handles preserved.
+
+Work aided by Muse Spark and Codex.

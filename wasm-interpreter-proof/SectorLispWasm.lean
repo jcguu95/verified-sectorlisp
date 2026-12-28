@@ -803,3 +803,8 @@ import SectorLispWasm.AllocLocalSlots
 import SectorLispWasm.AllocIndexSteps
 import SectorLispWasm.ActualGlobalWrite
 import SectorLispWasm.AllocSavedCount
+
+import SectorLispWasm.AllocEntryOrigins
+import SectorLispWasm.NativeVoidCallReturn
+import SectorLispWasm.ActualGlobalRead
+import SectorLispWasm.AllocSaveHistory

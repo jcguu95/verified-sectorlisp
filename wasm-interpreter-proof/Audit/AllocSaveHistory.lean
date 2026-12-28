@@ -1,0 +1,20 @@
+import SectorLispWasm
+
+#check SectorLisp.WasmBridge.AllocEntryOrigins.allocated_alloc
+#print axioms SectorLisp.WasmBridge.AllocEntryOrigins.allocated_alloc
+#check SectorLisp.WasmBridge.AllocEntryOrigins.entry_shape
+#print axioms SectorLisp.WasmBridge.AllocEntryOrigins.entry_shape
+#check SectorLisp.WasmBridge.NativeVoidCallReturn.call_return
+#print axioms SectorLisp.WasmBridge.NativeVoidCallReturn.call_return
+#check SectorLisp.WasmBridge.ActualGlobalRead.physical_lookup
+#print axioms SectorLisp.WasmBridge.ActualGlobalRead.physical_lookup
+#check SectorLisp.WasmBridge.ActualGlobalRead.browser_count_read
+#print axioms SectorLisp.WasmBridge.ActualGlobalRead.browser_count_read
+#check SectorLisp.WasmBridge.AllocSaveHistory.allocated_tick
+#print axioms SectorLisp.WasmBridge.AllocSaveHistory.allocated_tick
+#check SectorLisp.WasmBridge.AllocSaveHistory.projected_save
+#print axioms SectorLisp.WasmBridge.AllocSaveHistory.projected_save
+#check SectorLisp.WasmBridge.AllocSaveHistory.entry_projected_save
+#print axioms SectorLisp.WasmBridge.AllocSaveHistory.entry_projected_save
+#check SectorLisp.WasmBridge.AllocSaveHistory.entry_physical_save
+#print axioms SectorLisp.WasmBridge.AllocSaveHistory.entry_physical_save
