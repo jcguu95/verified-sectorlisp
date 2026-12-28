@@ -785,3 +785,8 @@ import SectorLispWasm.CollectorArgumentHistory
 import SectorLispWasm.ApplicationCollectorArguments
 import SectorLispWasm.SavedApplicationPrefix
 import SectorLispWasm.RecordedCollectorArguments
+
+import SectorLispWasm.ProjectedScopeOrigins
+import SectorLispWasm.ApplicationAnyPrefix
+import SectorLispWasm.ActiveLocalOrigins
+import SectorLispWasm.RecordedActiveMarks

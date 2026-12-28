@@ -179,3 +179,24 @@ child-success premise or growth determinism was introduced. Earlier M5-open
 progress notes above are historical milestones superseded by this acceptance.
 
 Work aided by Muse Spark and Codex.
+
+
+## Current active-mark temporal provenance
+
+[Active nested marks](wasm-active-mark-origins.md) now add14 audited entries.
+EVERY actual native20 prefix is pre-save or contains its real five-step save
+and preserved current local3, without a future collector or child-success
+premise. Every active descendant at any specified prefix of the SAME original
+M4 saved suffix has its entry and complete current trace within those post-save
+parent records. Original chronological caller20/outerSave/childEntry/outerCollect
+records, actual parent steps and exact collector scope are retained. Active
+child20 frames are pre-save or have original outerSave/childEntry/childSave
+chronology, actual global1/save embedding and preserved current mark.
+
+This proves temporal provenance, not numerical mark order or bounds. M1–M5
+remain verified; M6/M7/H07/all33 original leaves stay open. Strict current root,
+new14 and previous216 related entries pass OD Lean4.36.0 with exact source/output
+hashes and standard axioms. All initial seeds, actual Core/typed-host prefixes,
+both growth outcomes and the full original source scope remain.
+
+Work aided by Muse Spark and Codex.

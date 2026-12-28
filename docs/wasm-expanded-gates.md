@@ -235,15 +235,15 @@ Goal stays active; work remains on proof/wasm-interpreter, away from main.
 **Acceptance artifact:** At the same actual collect16 call, derive application20 local3 from the count saved before Evlis, prove its survival across Evlis/Apply/GC and derive the required nested-mark order and bounds.
 
 **Milestones and current evidence:** [Seven H07 milestones](wasm-application-mark.md)
-separate actual entry/frame, finite save-prefix construction, suffix preservation,
-unavoidable save-point passage, the same collector arguments, nested order and
-numerical bounds. M1–M4 are verified. The earlier17 declarations and11 scope-run
-theorems are strengthened by the [recorded save proof](wasm-recorded-application-save.md)
-with21 audited entries: the SAME caller entry/save/collector records have a
-chronological sublist in the original journal, with an actual save CoreSlice and
-projected prefix/suffix. Strict current-root/public21+11+110 checks pass. M5–M7
-remain open. These refine H07 without altering its requirement or closing it;
-the original register remains33 open.
+retain the original requirement. M1–M5 are verified: the
+[collector-argument proof](wasm-collector-arguments.md) identifies the SAME
+observed collector's actual saved count and Apply result, exact argument
+embedding and original parent chronology. The
+[active-mark origins](wasm-active-mark-origins.md) add14 entries for arbitrary
+actual prefixes and temporal outerSave/childEntry/childSave order through
+surviving child scopes. Numerical mark order and bounds remain unproved, so
+M6/M7 and H07 stay open. Strict current-root/new14+previous216 audits use
+standard axioms. The original register remains33 open leaves.
 
 <a id="h08"></a>
 
