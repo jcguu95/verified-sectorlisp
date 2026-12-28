@@ -798,3 +798,8 @@ import SectorLispWasm.RequireCountReturn
 import SectorLispWasm.RequireZeroBarrier
 import SectorLispWasm.RequireGuardValue
 import SectorLispWasm.AllocGuardCount
+
+import SectorLispWasm.AllocLocalSlots
+import SectorLispWasm.AllocIndexSteps
+import SectorLispWasm.ActualGlobalWrite
+import SectorLispWasm.AllocSavedCount

@@ -240,3 +240,23 @@ M6/M7/H07/all33 original leaves and the full original scope remain open.
 UNKNOWN handles, Goal/status/model, main and personal CI remain unchanged.
 
 Work aided by Muse Spark and Codex.
+
+
+## Current saved count write
+
+[Saved allocation index at the actual count write](wasm-saved-count-write.md)
+adds21 audited entries. Actual caller local2 is preserved from the real save
+through arbitrary decoded alloc-tail prefixes. The same comparison/require/
+read/add/write records derive the saved operand, unsigned room, nonwrapping
+successor and exact successful global update. Initial slot/global presence,
+room, nonzero and future success are not additional initial premises.
+
+Four modules/current root/public audit have6 exact source/output pairs on OD
+Lean4.36.0. Previous253 entries remain unchanged and are not rerun; cumulative274.
+Whole native12 journal phase association, old global equals saved index,
+copy-phase count order and numerical mark bounds remain open. M1–M5 stay
+verified; M6/M7/H07/all33 original leaves and the full original scope remain
+open. UNKNOWN handles, native Goal/status/model, main and personal CI are
+preserved.
+
+Work aided by Muse Spark and Codex.
