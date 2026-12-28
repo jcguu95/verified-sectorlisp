@@ -790,3 +790,5 @@ import SectorLispWasm.ProjectedScopeOrigins
 import SectorLispWasm.ApplicationAnyPrefix
 import SectorLispWasm.ActiveLocalOrigins
 import SectorLispWasm.RecordedActiveMarks
+
+import SectorLispWasm.UnsignedCountArithmetic

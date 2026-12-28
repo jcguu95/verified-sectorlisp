@@ -1,0 +1,32 @@
+import SectorLispWasm.UnsignedCountArithmetic
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.guard_nonzero_iff
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.guard_nonzero_iff
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.comparison_step
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.comparison_step
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.comparison_nonzero
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.comparison_nonzero
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.increment_nowrap
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.increment_nowrap
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.increment_step
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.increment_step
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.collect_nowrap
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.collect_nowrap
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.collect_subtract_step
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.collect_subtract_step
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.collect_reset_step
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.collect_reset_step
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.alloc_increment_fragment
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.alloc_increment_fragment
+
+#check SectorLisp.WasmBridge.UnsignedCountArithmetic.collect_reset_fragment
+#print axioms SectorLisp.WasmBridge.UnsignedCountArithmetic.collect_reset_fragment
+

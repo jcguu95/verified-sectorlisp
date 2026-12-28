@@ -200,3 +200,22 @@ hashes and standard axioms. All initial seeds, actual Core/typed-host prefixes,
 both growth outcomes and the full original source scope remain.
 
 Work aided by Muse Spark and Codex.
+
+
+## Current unsigned count prerequisites
+
+[Unsigned allocation and collector arithmetic](wasm-unsigned-count-arithmetic.md)
+adds10 audited operation-level entries. Every supplied actual unsigned
+comparison/add/subtract/reset reduction has its exact result with an arbitrary
+passive tail. A nonzero actual comparison gives unsigned room and a
+nonwrapping increment without an initial_count or constructor-limit bound.
+Collector difference/reset bounds retain explicit mark/base/newCount order
+premises. Exact decoded fragments identify the following count writes; their
+execution and the required guard-return/history association remain open.
+
+The current root and new10-entry audit are checked on OD Lean4.36.0, with exact
+source/output receipts; previous230 entries are unchanged. M1–M5 stay verified;
+M6/M7/H07 and all33 original leaves stay open. Full source/admission/host scope
+and UNKNOWN handles remain preserved.
+
+Work aided by Muse Spark and Codex.
