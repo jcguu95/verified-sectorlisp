@@ -121,6 +121,15 @@ both child completions, set4, Apply19, set5 and collector arguments remain open.
 Current root and public19+16+21+11+110 entries pass strict OD Lean4.36.0. This is
 progress within M5; H07/M5–M7/all33 original leaves remain open.
 
+The [actual Evlis result history](wasm-application-result-history.md) adds24
+entries. The SAME original journal now retains caller20/save/Evlis17/completion/
+set4/collector16 chronology, actual parent completion/write records, precise
+completion embedding, actual local4 result, real Apply start and remaining
+owned run. Child success and assignment slot presence are derived from actual
+steps/suffix, with no new seed/count/initial-slot premise. Strict integrated
+OD root/public24+19+16+21+11+110 entries pass. M5 still requires actual Apply
+reads/call/entry/completion, set5 and collector arguments; H07/M5–M7/all33 remainopen.
+
 ## Immediate dependency order
 
 1. Use the verified SAME caller/save/collector journal and explicit export restriction to derive the actual getLocal3/getLocal5 argument transitions at that collect16 slice.

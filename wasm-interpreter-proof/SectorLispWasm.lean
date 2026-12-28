@@ -768,3 +768,10 @@ import SectorLispWasm.ApplicationChildBarrier
 import SectorLispWasm.ApplicationCallPhases
 import SectorLispWasm.ApplicationEvlisHistory
 import SectorLispWasm.RecordedApplicationEvlis
+
+import SectorLispWasm.ApplicationChildExit
+import SectorLispWasm.ApplicationTrapHistory
+import SectorLispWasm.ApplicationChildReturn
+import SectorLispWasm.CollectorLocalWrite
+import SectorLispWasm.ApplicationEvlisResult
+import SectorLispWasm.RecordedApplicationResult

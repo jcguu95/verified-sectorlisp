@@ -8772,3 +8772,32 @@ M1–M4 stay verified; H07/M5–M7/all33 original leaves remain open with the co
 original scope. No UNKNOWN replay, runtime, main, dependency or CI change.
 
 Work aided by Muse Spark and Codex.
+
+
+## Actual Evlis completion and setLocal4 history
+
+[Application result history](docs/wasm-application-result-history.md) adds24
+entries: ApplicationChildExit5, ApplicationTrapHistory7, ApplicationChildReturn3,
+CollectorLocalWrite5, ApplicationEvlisResult2 and RecordedApplicationResult2.
+Every specified observed collect16 in the SAME original initialized-call journal
+now retains chronological caller20/save/Evlis17/completion/set4/collector16
+records. The completion and set4 are actual parent steps, with exact completion
+embedding/write projection, real stored local4, Apply start and remaining owned
+ProjectedRun. M4 savedlocal3 and the innermost collector CoreSlice remain.
+
+Actual child and parent prefixes retain the SAME parent records. Complete trap
+propagation excludes the specified endpoint, so actual arity1 child result is
+derived without a successful-child premise. Every actual setLocal derives its
+slot bound; no initial-slot/value or numerical seed premise is introduced.
+Generic index≠16 remains explicit and the exported variant derives it from the
+actual allocated descriptor. Arbitrary initial globals/memory and all actual
+Core/typed-host prefixes/both growth outcomes remain.
+
+The six modules, current root and public24+19+16+21+11+110 entries pass strict
+OD Lean4.36.0, standard axioms/no warnings/errors/sorry. Exact sources/outputs,
+failed variants and receipts remain private. M5 still requires actual Apply
+reads/call/entry/completion, set5 and collector arguments. M1–M4 stay verified;
+H07/M5–M7/all33 original leaves remain open with full original scope. No external
+UNKNOWN replay, runtime, dependency, main or personal CI change.
+
+Work aided by Muse Spark and Codex.

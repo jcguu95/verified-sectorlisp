@@ -141,3 +141,13 @@ record-count, initial-slot/value, future-child-success or numeric-seed premise
 is introduced. The integrated root and public19+16+21+11+110 entries pass strict
 OD Lean4.36.0. M5 still requires Evlis/Apply completions, set4/set5 and the actual
 collector reads; M1–M4 stay verified and H07/M5–M7/all33 original leaves stay open.
+
+
+The [actual result history](wasm-application-result-history.md) adds24 entries.
+Every specified original-journal collector has its SAME chronological caller20/
+save/Evlis17/completion/set4/collector16 records, actual parent steps/completion
+embedding/write projection, local4 result, real Apply start and remaining owned
+run. Trap is excluded by the supplied actual suffix; child success and assignment
+slot presence are conclusions, with no new seed bound. Strict OD root/public
+24+19+16+21+11+110 entries pass. M5 still needs Apply/read/set5/collector arguments;
+M1–M4 stay verified and H07/M5–M7/all33 original leaves stay open.
