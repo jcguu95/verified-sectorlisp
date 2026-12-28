@@ -792,3 +792,9 @@ import SectorLispWasm.ActiveLocalOrigins
 import SectorLispWasm.RecordedActiveMarks
 
 import SectorLispWasm.UnsignedCountArithmetic
+
+import SectorLispWasm.CallerOpcodeExit
+import SectorLispWasm.RequireCountReturn
+import SectorLispWasm.RequireZeroBarrier
+import SectorLispWasm.RequireGuardValue
+import SectorLispWasm.AllocGuardCount

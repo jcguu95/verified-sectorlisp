@@ -219,3 +219,24 @@ M6/M7/H07 and all33 original leaves stay open. Full source/admission/host scope
 and UNKNOWN handles remain preserved.
 
 Work aided by Muse Spark and Codex.
+
+
+## Current require guard history
+
+[Actual require before a caller count write](wasm-require-guard-history.md) adds13
+audited entries. Caller opcodes are located through labels without entering
+nested local children. EVERY supplied actual projected continuation from call5
+to the same caller's setGlobal1 source contains the real require entry and empty
+return. Zero require's eight actual Core steps reach abort4, which has no normal
+browser response. The same continuation therefore derives a nonzero guard;
+alloc's actual unsigned comparison then derives room and a nonwrapping
+successor without supplied initial_count/room/future-success premises.
+
+Five modules/current root/new public audit pass OD Lean4.36.0 with7 exact
+source/output pairs and standard axioms. Previous240 entries are unchanged and
+not rerun; cumulative253. Actual later add/write operand identity, copy-phase
+count order and active numerical mark bounds remain open. M1–M5 stay verified;
+M6/M7/H07/all33 original leaves and the full original scope remain open.
+UNKNOWN handles, Goal/status/model, main and personal CI remain unchanged.
+
+Work aided by Muse Spark and Codex.
